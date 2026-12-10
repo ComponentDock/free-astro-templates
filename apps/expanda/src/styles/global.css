@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html>; templates that ship no dark UI simply never flip it. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Template brand tokens (Expanda: indigo primary, purple accent). */
+@theme {
+  --color-indigo-brand: #6366f1;
+  --color-purple-brand: #a855f7;
+}

@@ -1,0 +1,46 @@
+---
+import '../styles/global.css'
+import ExpandaAccordion from '../components/ExpandaAccordion'
+
+const title = 'Expanda — Dashboard & Accordion'
+const description =
+  'Expanda — a dashboard and settings accordion template with centered white cards, collapsible management panels, icons, and item lists, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col justify-between antialiased">
+    <header class="py-8 px-4 text-center border-b border-slate-200 bg-white shadow-sm">
+      <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-indigo-600">Expanda</h1>
+      <p class="text-sm text-slate-500 mt-1">Interactive Management &amp; Settings Dashboard</p>
+    </header>
+
+    <main class="max-w-2xl w-full mx-auto px-4 py-12 flex-grow">
+      <ExpandaAccordion client:load />
+    </main>
+
+    <footer class="py-6 text-center text-sm text-slate-500 border-t border-slate-200 bg-white">
+      <p>
+        More templates at
+        <a
+          href="https://www.componentdock.com/"
+          class="text-indigo-600 font-medium hover:underline"
+        >
+          Component Dock
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>
