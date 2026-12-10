@@ -1,0 +1,40 @@
+schema: spec-driven
+
+context: |
+  free-astro-templates: a monorepo of free Astro website templates (npm
+  workspaces: apps/*, packages/*). Each app in apps/ is one standalone static
+  template; shared design tokens (tokens.css) and React components used only
+  inside islands live in packages/ui.
+
+  Tech stack: Astro (current major, output: 'static', no server adapter),
+  Tailwind CSS 4 via @tailwindcss/vite, TypeScript (strict), React islands
+  (@astrojs/react) only where the design needs behaviour. Tests: Vitest +
+  Testing Library with 100% coverage on shared packages and island code;
+  `.astro` files are verified by `npx astro check` + the per-app build-output
+  test instead of coverage. Lint: ESLint (flat config). Format: prettier.
+
+  Conventions: conventional commits; pushes use
+  `git -c core.hooksPath=/dev/null commit` and `git push --no-verify origin
+  main`. Templates are recreated from colorlib.com designs under different
+  names (see TEMPLATES.md checklist, one spec per template in
+  openspec/specs/template-<name>/) — the React pipeline's app source is the
+  primary reference. No deployment config: the Astro demo deploy target is an
+  open decision (PIPELINE.md).
+
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always include a "Non-goals" section
+  tasks:
+    - Break tasks into chunks of max 2 hours
+    - Every task must include its test (TDD — tests first)
+
+operations:
+  apply:
+    guidance:
+      - Tests are written first (red), then implementation (green). Keep 100% coverage.
+      - Run `npm run check && npm run lint && npm run build && npm test` before finishing.
+  archive:
+    guidance:
+      - Update TEMPLATES.md: mark the template's checklist item as done
+      - Refresh README status counts (`npm run readme:status`) and PIPELINE.md
