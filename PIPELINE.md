@@ -2,32 +2,36 @@
 
 ## Current state
 
-- **Iteration:** 2 (2026-12-10). Iteration 0 = bootstrap (reference port
-  `apps/expanda`), iteration 1 = `apps/drift`.
-- **Current template:** `apps/orbit` — DONE and marked `[x]` in TEMPLATES.md.
+- **Iteration:** 3 (2026-12-10). Iteration 0 = bootstrap (reference port
+  `apps/expanda`), iteration 1 = `apps/drift`, iteration 2 = `apps/orbit`.
+- **Current template:** `apps/vista` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-10, iteration 2 — `apps/orbit`)
+## Last gates (measured 2026-12-10, iteration 3 — `apps/vista`)
 
 | Gate | Command | Result |
 | ---- | ------- | ------ |
-| Spec | `npm run spec:validate` | 3 passed, 0 failed (`spec/template-drift`, `spec/template-expanda`, `spec/template-orbit`) |
-| Astro check | `npx astro check` (in `apps/orbit`) | 0 errors, 0 warnings, 0 hints — 7 files |
+| Spec | `npm run spec:validate` | 4 passed, 0 failed (drift, expanda, orbit, vista) |
+| Astro check | `npx astro check` (in `apps/vista`) | 0 errors, 0 warnings, 0 hints — 9 files |
 | Lint | `npx eslint .` | exit 0, 0 errors, 0 warnings |
-| Tests + coverage | `npx vitest run` | 11 test files, 67/67 passed; coverage statements 100% (39/39), branches 100% (16/16), functions 100% (23/23), lines 100% (37/37) |
-| Build | `npm run build` | exit 0; `apps/orbit` 1 page → `dist/index.html` (10,169 B) + `_astro/` (ThemeToggle island JS, react runtime, 18,712 B CSS); drift + expanda rebuilt clean |
+| Tests + coverage | `npx vitest run` | 14 test files, 78/78 passed; coverage statements 100% (49/49), branches 100% (18/18), functions 100% (30/30), lines 100% (46/46) |
+| Build | `npm run build` | exit 0; `apps/vista` 1 page → `dist/index.html` (12,586 B) + `_astro/` (SearchForm + ThemeToggle islands, react runtime); drift + orbit + expanda rebuilt clean |
 
 Gate order: `npm run gate` = check → lint → build → test. The build-output
 test builds `dist/` itself when it is missing, so test and build can run in
-either order. Provenance sweep: `grep -ri colorlib apps/orbit` = 0 hits.
+either order. Provenance sweep: `grep -ri colorlib apps/vista` = 0 hits.
+
+Note: `@types/react` 19.3.3 deprecates `FormEvent`/`FormEventHandler`
+(`astro check` flags them as hints) — use `SubmitEvent<T>` / `SubmitEventHandler<T>`
+in island event handlers.
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Colorlib Error 404 11** → `apps/vista` (react demo: componentdock-demo-vista.surge.sh) — category "404 Error"
-2. **Colorlib Error 404 12** → `apps/tears` (react demo: componentdock-demo-tears.surge.sh) — category "404 Error"
-3. **Colorlib Error 404 13** → `apps/blaze` (react demo: componentdock-demo-blaze.surge.sh) — category "404 Error"
+1. **Colorlib Error 404 12** → `apps/tears` (react demo: componentdock-demo-tears.surge.sh) — category "404 Error"
+2. **Colorlib Error 404 13** → `apps/blaze` (react demo: componentdock-demo-blaze.surge.sh) — category "404 Error"
+3. **Colorlib Error 404 14** → `apps/cloud` (react demo: componentdock-demo-cloud.surge.sh) — category "404 Error"
 
-2,925 entries not started (1,717 unique source designs across 83 categories).
+2,924 entries not started (1,717 unique source designs across 83 categories).
 
 ## Open decisions / blockers
 
@@ -55,10 +59,15 @@ either order. Provenance sweep: `grep -ri colorlib apps/orbit` = 0 hits.
   spec under `openspec/specs/`); secondary: the live preview + screenshot.
 - `packages/ui/src/tokens.css` carries the full primary scale (50–700 incl.
   200/300/400 for dark-mode accents) — apps should not redeclare
-  `--color-primary-*` in their own `@theme`.
-- New app folders are cheap to copy: `apps/drift` and `apps/orbit` are the
-  same 404-page skeleton (package.json name, `src/pages/index.astro` content,
-  `src/build-output.test.ts` assertions); `npm install` after adding a
-  workspace so `package-lock.json` stays committed.
+  `--color-primary-*` in their own `@theme`. App-specific tokens (brand,
+  accent, fonts) DO live in the app's `global.css` `@theme` — see
+  `apps/vista`.
+- Island policy so far: dark-mode toggle (all apps); search/form demos that
+  must not navigate (vista). Everything else ships as static `.astro` markup.
+- New app folders are cheap to copy: `apps/drift`, `apps/orbit` and
+  `apps/vista` are the same 404-page skeleton (package.json name,
+  `src/pages/index.astro` content, `src/build-output.test.ts` assertions);
+  run `npm install` after adding a workspace so `package-lock.json` stays
+  committed.
 - `rm -rf` is blocked in this environment (cron, no approver) — clean build
   output with `npx rimraf <path>` or leave `dist/` for the build to overwrite.
