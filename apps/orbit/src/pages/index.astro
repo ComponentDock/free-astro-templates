@@ -1,0 +1,142 @@
+---
+import '../styles/global.css'
+import ThemeToggle from '../components/ThemeToggle'
+
+const title = 'Orbit — Error Page Template'
+const description =
+  'Orbit — a space-themed 404 error page template with a rocket illustration, large 404 display, back-home button, dark-mode toggle, and minimal footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-gray-50 text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <header class="border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Orbit</span>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/"
+            class="text-sm font-medium text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400"
+          >
+            Home
+          </a>
+          <ThemeToggle client:load />
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="mx-auto flex max-w-6xl flex-col items-center px-4 py-24 text-center sm:px-6">
+        <svg
+          role="img"
+          aria-label="Rocket in orbit"
+          viewBox="0 0 160 120"
+          class="mb-8 h-32 w-40 text-primary-600 dark:text-primary-400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="130" cy="20" r="14" class="fill-primary-200 dark:fill-primary-900"></circle>
+          <circle cx="130" cy="20" r="6" class="fill-primary-500"></circle>
+          <path
+            d="M70 110c6-18 8-34 4-46l10-8 4-6 4 6 10 8c-4 12-2 28 4 46H70Z"
+            class="fill-primary-100 stroke-primary-400 dark:fill-primary-900/60 dark:stroke-primary-500"
+            stroke-width="2"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M88 40c10-14 26-22 40-24-2 14-10 30-24 40l-6-4-10-12Z"
+            class="fill-primary-200 dark:fill-primary-900"
+          ></path>
+          <path
+            d="M80 92c-4-6-6-14-4-20l12 8c-4 4-6 10-8 12Z"
+            class="fill-primary-300 dark:fill-primary-700"
+          ></path>
+          <path
+            d="M88 44l-14-10M74 52l-16-4M90 62l-18 2"
+            class="stroke-primary-300 dark:stroke-primary-700"
+            stroke-width="2"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+
+        <h1 class="text-8xl font-black tracking-tight text-primary-600 sm:text-9xl dark:text-primary-400">
+          404
+        </h1>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+          Page not found
+        </h2>
+        <p class="mt-4 max-w-xl text-lg text-gray-600 dark:text-gray-400">
+          The page you are looking for might have been moved or no longer exists.
+        </p>
+        <a
+          href="/"
+          class="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-medium text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 focus-visible:ring-offset-2"
+        >
+          Back to home
+        </a>
+      </section>
+    </main>
+
+    <footer class="border-t border-gray-200 bg-white py-10 dark:border-gray-800 dark:bg-gray-900">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-between sm:px-6">
+        <div class="text-center sm:text-left">
+          <p class="font-bold text-gray-900 dark:text-white">Orbit</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            You're lost in orbit — let's get you back to Earth.
+          </p>
+        </div>
+        <ul class="flex gap-6">
+          <li>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noreferrer"
+              class="text-sm font-medium text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400"
+            >
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noreferrer"
+              class="text-sm font-medium text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400"
+            >
+              X
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              class="text-sm font-medium text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400"
+            >
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+        More templates at
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
