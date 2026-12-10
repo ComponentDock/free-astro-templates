@@ -2,27 +2,27 @@
 
 ## Current state
 
-- **Iteration:** 8 (2026-12-10). Iteration 0 = bootstrap (reference port
+- **Iteration:** 9 (2026-12-10). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
-  iteration 8 = `apps/scarlet`.
-- **Current template:** `apps/scarlet` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 8 = `apps/scarlet`; iteration 9 = `apps/lagoon`.
+- **Current template:** `apps/lagoon` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-10, iteration 8 — `apps/scarlet`)
+## Last gates (measured 2026-12-10, iteration 9 — `apps/lagoon`)
 
 | Gate | Command | Result |
 | ---- | ------- | ------ |
-| Spec | `npm run spec:validate` | 9 passed, 0 failed (drift, expanda, orbit, tears, vista, blaze, cloud, flick, scarlet) |
-| Astro check | `npx astro check` (in `apps/scarlet`) | 0 errors, 0 warnings, 0 hints |
+| Spec | `npm run spec:validate` | 10 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet) |
+| Astro check | `npx astro check` (in `apps/lagoon`) | 0 errors, 0 warnings, 0 hints (8 files) |
 | Lint | `npx eslint .` | exit 0, 0 errors, 0 warnings |
-| Tests + coverage | `npx vitest run` | 24 test files, 123/123 passed; coverage statements 100% (89/89), branches 100% (28/28), functions 100% (55/55), lines 100% (81/81) |
-| Build | `npm run build` | exit 0; `apps/scarlet` 1 page → `dist/index.html` (13,764 B); all 9 apps built clean |
+| Tests + coverage | `npx vitest run` | 26 test files, 132/132 passed; coverage statements 100% (97/97), branches 100% (30/30), functions 100% (60/60), lines 100% (88/88) |
+| Build | `npm run build` | exit 0; `apps/lagoon` 1 page → `dist/index.html` (11,373 B); all 10 apps built clean |
 
 Gate order: `npm run gate` = check → lint → build → test. The build-output
 test builds `dist/` itself when it is missing, so test and build can run in
-either order. Provenance sweep: `grep -ri colorlib apps/scarlet` = 0 hits.
+either order. Provenance sweep: `grep -ri colorlib apps/lagoon` = 0 hits.
 
 Note: `@types/react` 19.3.3 deprecates `FormEvent`/`FormEventHandler`
 (`astro check` flags them as hints) — use `SubmitEvent<T>` / `SubmitEventHandler<T>`
@@ -30,11 +30,11 @@ in island event handlers.
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Colorlib Error 404 17** → `apps/lagoon` (react demo: componentdock-demo-lagoon.surge.sh) — category "404 Error"
-2. **Colorlib Error 404 18** → `apps/cove` (react demo: componentdock-demo-cove.surge.sh) — category "404 Error"
-3. **Colorlib Error 404 19** → `apps/nova` (react demo: componentdock-demo-nova.surge.sh) — category "404 Error"
+1. **Colorlib Error 404 18** → `apps/cove` (react demo: componentdock-demo-cove.surge.sh) — category "404 Error"
+2. **Colorlib Error 404 19** → `apps/nova` (react demo: componentdock-demo-nova.surge.sh) — category "404 Error"
+3. **Colorlib Error 404 2** → `apps/sky` (react demo: componentdock-demo-sky.surge.sh) — category "404 Error"
 
-2,919 entries not started (1,717 unique source designs across 83 categories).
+2,918 entries not started (1,717 unique source designs across 83 categories).
 
 ## Open decisions / blockers
 

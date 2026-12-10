@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css):
+     teal brand, near-black ink / gray body text from the reference
+     stylesheet. */
+  --color-brand: #00b5c3;
+  --color-ink: #292929;
+  --color-body: #333333;
+
+  /* Reference fonts: "Passion One" (display emoticon) + "Raleway" (body). */
+  --font-display: 'Passion One', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Raleway', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
