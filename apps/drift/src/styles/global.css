@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
