@@ -1,0 +1,98 @@
+---
+import '../styles/global.css'
+import ThemeToggle from '../components/ThemeToggle'
+import SocialLinks from '../components/SocialLinks.astro'
+
+const title = 'Flick — Error Page Template'
+const description =
+  'Flick — a playful animated 404 error page template with a twinkling spark illustration, large 404 display, back-home button, social icons, dark-mode toggle, and minimal footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-violet-50 text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <header class="border-b border-violet-100 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Flick</span>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/"
+            class="text-sm font-medium text-gray-600 transition-colors hover:text-brand dark:text-gray-300 dark:hover:text-brand"
+          >
+            Home
+          </a>
+          <ThemeToggle client:load />
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="mx-auto flex max-w-6xl flex-col items-center px-4 py-24 sm:px-6">
+        <div
+          role="img"
+          aria-label="Spark illustration"
+          class="animate-flicker mb-8 flex h-44 w-44 items-center justify-center text-violet-400"
+        >
+          <svg viewBox="0 0 200 200" class="h-full w-full" aria-hidden="true">
+            <circle cx="100" cy="100" r="18" class="fill-current"></circle>
+            <path
+              d="M100 30 L112 82 L162 100 L112 118 L100 170 L88 118 L38 100 L88 82 Z"
+              class="fill-current"></path>
+            <circle cx="42" cy="44" r="10" class="fill-current text-violet-300"></circle>
+            <circle cx="162" cy="52" r="8" class="fill-current text-violet-300"></circle>
+            <circle cx="154" cy="146" r="12" class="fill-current text-violet-300"></circle>
+            <circle cx="46" cy="150" r="7" class="fill-current text-violet-300"></circle>
+          </svg>
+        </div>
+        <h1 class="font-display text-7xl font-bold tracking-tight text-violet-500 sm:text-8xl">404</h1>
+        <h2 class="mt-4 font-display text-2xl font-semibold text-gray-900 sm:text-3xl dark:text-white">
+          Page not found
+        </h2>
+        <p class="mt-4 max-w-xl text-center text-base text-gray-700 dark:text-gray-300">
+          The page you are looking for might have been moved, deleted, or never existed. Don&apos;t
+          worry — even a flicker can light the way home.
+        </p>
+        <a
+          href="/"
+          class="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-medium text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 focus-visible:ring-offset-2"
+        >
+          Back to home
+        </a>
+        <div class="mt-10">
+          <SocialLinks />
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-violet-100 bg-white py-10 dark:border-gray-800 dark:bg-gray-900">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-between sm:px-6">
+        <div class="text-center sm:text-left">
+          <p class="font-bold text-gray-900 dark:text-white">Flick</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            Don&apos;t let a wrong turn dim your spark — find your way back home.
+          </p>
+        </div>
+        <SocialLinks />
+      </div>
+      <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+        More templates at
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
