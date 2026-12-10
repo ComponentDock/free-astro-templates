@@ -1,0 +1,116 @@
+---
+import '../styles/global.css'
+import ThemeToggle from '../components/ThemeToggle'
+
+const title = 'Blaze — Error Page Template'
+const description =
+  'Blaze — a bold 404 error page template with a red exclamation block, large Error 404 display, back-home link, dark-mode toggle, and minimal footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chango&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-gray-50 text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <header class="border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Blaze</span>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/"
+            class="text-sm font-medium text-gray-600 transition-colors hover:text-brand dark:text-gray-300 dark:hover:text-brand"
+          >
+            Home
+          </a>
+          <ThemeToggle client:load />
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="mx-auto flex max-w-6xl flex-col items-center px-4 py-24 sm:px-6">
+        <div class="flex flex-col items-center gap-10 sm:flex-row sm:gap-12">
+          <div
+            role="img"
+            aria-label="Exclamation mark icon"
+            class="flex h-[170px] w-[170px] shrink-0 items-center justify-center rounded-[7px] bg-brand shadow-[inset_0_0_0_10px_#e01818,inset_0_0_0_20px_#fff]"
+          >
+            <span class="font-display text-[118px] leading-[60px] text-white">!</span>
+          </div>
+          <h1 class="font-display text-6xl uppercase tracking-tight text-gray-900 sm:text-7xl dark:text-white">
+            Error
+            <br />
+            404
+          </h1>
+        </div>
+        <p class="mt-12 max-w-xl text-center text-base text-gray-700 dark:text-gray-300">
+          The page you are looking for might have been removed had its name changed or is temporarily
+          unavailable.
+          <a href="/" class="font-medium text-brand transition-colors hover:text-brand/80">
+            Back to homepage
+          </a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="border-t border-gray-200 bg-white py-10 dark:border-gray-800 dark:bg-gray-900">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-between sm:px-6">
+        <div class="text-center sm:text-left">
+          <p class="font-bold text-gray-900 dark:text-white">Blaze</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            Don&apos;t get lost — blaze a trail back to where you belong.
+          </p>
+        </div>
+        <ul class="flex gap-6">
+          <li>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noreferrer"
+              class="text-sm font-medium text-gray-600 transition-colors hover:text-brand dark:text-gray-300 dark:hover:text-brand"
+            >
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noreferrer"
+              class="text-sm font-medium text-gray-600 transition-colors hover:text-brand dark:text-gray-300 dark:hover:text-brand"
+            >
+              X
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              class="text-sm font-medium text-gray-600 transition-colors hover:text-brand dark:text-gray-300 dark:hover:text-brand"
+            >
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+        More templates at
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
