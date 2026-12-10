@@ -1,0 +1,101 @@
+---
+import '../styles/global.css'
+import ThemeToggle from '../components/ThemeToggle'
+import SocialLinks from '../components/SocialLinks.astro'
+
+const title = 'Scarlet — Error Page Template'
+const description =
+  'Scarlet — a bold 404 error page template with a photographic background and red overlay, giant 404 display, go-home and contact buttons, social icons, dark-mode toggle, and minimal footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <header class="border-b border-red-100 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Scarlet</span>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/"
+            class="text-sm font-medium text-gray-600 transition-colors hover:text-brand dark:text-gray-300 dark:hover:text-brand"
+          >
+            Home
+          </a>
+          <ThemeToggle client:load />
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="relative flex min-h-[65vh] items-center justify-center overflow-hidden">
+        <div
+          role="img"
+          aria-label="Photographic background"
+          class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url(https://picsum.photos/seed/scarlet-404/1600/900)"
+        >
+          <div class="h-full w-full bg-brand/70" aria-hidden="true"></div>
+        </div>
+
+        <div class="relative z-10 mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
+          <h1 class="font-display text-[9rem] font-black uppercase leading-none tracking-[0.08em] text-white sm:text-[11rem] lg:text-[13.75rem]">
+            404
+          </h1>
+          <h2 class="font-display mt-5 text-lg font-bold uppercase tracking-wide text-white sm:text-2xl">
+            We are sorry, but the page you requested was not found
+          </h2>
+
+          <div class="mt-8 flex flex-col items-center justify-center gap-2 sm:flex-row">
+            <a
+              href="/"
+              class="inline-block rounded-full bg-white px-7 py-3.5 text-base font-bold uppercase tracking-wide text-brand transition-opacity hover:opacity-90"
+            >
+              Go Home
+            </a>
+            <a
+              href="mailto:hello@example.com"
+              class="inline-block rounded-full border-2 border-white/90 px-7 py-3.5 text-base font-bold uppercase tracking-wide text-white/90 transition-opacity hover:opacity-90"
+            >
+              Contact us
+            </a>
+          </div>
+
+          <div class="mt-8 flex justify-center">
+            <SocialLinks />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-red-100 bg-white py-10 dark:border-gray-800 dark:bg-gray-900">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-between sm:px-6">
+        <div class="text-center sm:text-left">
+          <p class="font-bold text-gray-900 dark:text-white">Scarlet</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            Even a lost page can glow — find your way back home.
+          </p>
+        </div>
+        <SocialLinks />
+      </div>
+      <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+        More templates at
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
