@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 28 (2026-12-11). Iteration 0 = bootstrap (reference port
+- **Iteration:** 29 (2026-12-11). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -16,68 +16,74 @@
   iteration 22 = `apps/pawcare`; iteration 23 = `apps/wagly`;
   iteration 24 = `apps/barkly`; iteration 25 = `apps/houndly`;
   iteration 26 = `apps/harvest`; iteration 27 = `apps/canter`;
-  iteration 28 = `apps/snoutly`.
-- **Current template:** `apps/snoutly` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 28 = `apps/snoutly`; iteration 29 = `apps/groomly`.
+- **Current template:** `apps/groomly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-11, iteration 28 — `apps/snoutly`)
+## Last gates (measured 2026-12-11, iteration 29 — `apps/groomly`)
 
-| Gate             | Command                                                     | Result                                                                                                                                                                                                                                        |
-| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 29 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly) |
-| Astro check      | `npm run check` (`astro check` per app; snoutly = 17 files) | 0 errors, 0 warnings, 0 hints — all 29 apps clean                                                                                                                                                                                             |
-| Lint             | `npx eslint .`                                              | exit 0, 0 errors, 0 warnings (empty log)                                                                                                                                                                                                      |
-| Tests + coverage | `npx vitest run`                                            | 77 test files, 393/393 passed; coverage statements 100% (379/379), branches 100% (102/102), functions 100% (226/226), lines 100% (344/344)                                                                                                    |
-| Build            | `npm run build`                                             | exit 0; all 29 apps built (`Complete!` × 29); `apps/snoutly` 1 page → `dist/index.html` (23,572 B)                                                                                                                                            |
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                                 |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec             | `npx openspec validate --specs`                             | 30 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly, groomly) |
+| Astro check      | `npm run check` (`astro check` per app; groomly = 16 files) | 0 errors, 0 warnings, 0 hints — all 30 apps clean                                                                                                                                                                                                      |
+| Lint             | `npx eslint .`                                              | exit 0, 0 errors, 0 warnings (empty log)                                                                                                                                                                                                               |
+| Tests + coverage | `npx vitest run`                                            | 79 test files, 407/407 passed; coverage statements 100% (387/387), branches 100% (106/106), functions 100% (231/231), lines 100% (351/351)                                                                                                             |
+| Build            | `npm run build`                                             | exit 0; all 30 apps built (`Complete!` × 30); `apps/groomly` 1 page → `dist/index.html` (36,566 B)                                                                                                                                                     |
 
 Gate order: `npm run gate` = check → lint → build → test (exit 0 for the
 whole chain). The build-output test builds `dist/` itself when it is
 missing, so test and build can run in either order. Provenance sweep:
-`grep -ri 'colorlib\|leopet' apps/snoutly` = 0 hits (source
+`grep -ri 'colorlib\|pawpal' apps/groomly` = 0 hits (source
 name excluded from `apps/*`, lives only in the spec/TEMPLATES.md/commits).
 
-Iteration 28 fidelity notes:
+Iteration 29 fidelity notes:
 
-- Seven static `.astro` sections (Navbar with phone link, Hero, About,
-  Services, Adoption, Testimonials, Footer + SocialLinks) and exactly
-  **two React islands**: `ThemeToggle` (dark-mode flip on `<html>`) and
-  `NewsletterForm` (controlled email, clears on submit, HTML5
-  `required` — no validation library, matching the React port).
-- Teal `#53c9bb` brand design: top nav with `tel:+02213256365` phone,
-  six section anchors (Home/About/Services/Adopt/Reviews/Contact), a
-  "Become a Volunteer" pill (hidden below `md`); Quicksand
-  hero eyebrow "Welcome to Snoutly" + h1 "Give your pet Best Care";
-  3 service cards (Pet Surgeries / Pet Adoption / Pet Care) on the
-  `#f2f8f8` band; adoption stats 590+/300+ with red `#ff5b5b` "Browse
-  Now"; night `#2c3563` testimonials (3 quotes) and footer with the
-  white newsletter card + Menu/Contact/Address/Opening Hour columns.
-- lucide icon geometry (Phone, Mail, MapPin, Stethoscope, PawPrint,
-  HeartHandshake) ported as inline SVG — extracted programmatically
-  from the reference repo's `lucide-react/dist/esm/icons/*.mjs`
-  (`__iconData.node`); services icons render via an array-driven
-  `paths`/`circles` loop inside `Services.astro`.
-- React 19 types: `FormEvent` is deprecated — use
-  `type SubmitEvent<HTMLFormElement>` for `onSubmit` handlers (2
-  `astro check` hints caused, fixed at the root).
-- Copyright year is computed at build time in `Footer.astro`
-  (`new Date().getFullYear()` frontmatter), so the static page stays
-  correct without hydration.
-- All new files Prettier-formatted (`npx prettier --write apps/snoutly
-openspec/specs/template-snoutly`), then gates re-run from a deleted
-  `dist/` so the build-output test exercised the formatted source.
+- Eight static `.astro` sections (sticky Navbar, Hero, Services,
+  WhyUs, Gallery, Testimonials, Cta, Footer + SocialLinks) and exactly
+  **one React island**: `ThemeToggle` (icon-only Moon/Sun button,
+  aria-label flips between "Switch to dark mode"/"Switch to light
+  mode", owns `.dark` on `<html>`) — no other behaviour in the design,
+  so nothing else is hydrated.
+- Pink primary design: the app's `@theme` redeclares the full
+  `--color-primary-*` scale (50–900, `#db2777` 600 / `#be185d` 700)
+  AFTER the shared `tokens.css` import — later definition wins, so
+  every `primary-*` utility (and the shared Button primary variant)
+  resolves to pink, exactly like the React port. The build test
+  asserts `#4f46e5` (shared indigo) is absent from the emitted CSS,
+  so a regression in the override order fails the gate. Fonts
+  Poppins (sans) + Lora (serif headings) via Google Fonts.
+- Section content: hero "Where Every Pet Gets the Royal Treatment"
+  with 10K+/8+/4.9 stats; six service cards with durations
+  (Full Grooming … Puppy Package); four Why-Us feature cards; six
+  lazy gallery photos (seeds `groomly-1..6`); four testimonials;
+  pink gradient "Ready to Pamper Your Pet?" CTA; gray-950 footer with
+  Austin contact details, Services/Company/Support columns, hours,
+  socials + Component Dock credit.
+- lucide icon geometry (Scissors, Bath, Dog, Moon, Hand, Baby,
+  BadgeCheck, Heart, Sparkles, Snowflake, Quote, MapPin, Phone, Mail,
+  Sun) ported as inline SVG — extracted programmatically from the
+  reference repo's `lucide-react/dist/esm/icons/*.mjs`
+  (`__iconData.node`); services/why-us icons render via array-driven
+  `paths`/`circles` loops inside the `.astro` files.
+- Regex gotcha in the build-output test: `?` in copy must be escaped
+  (`Pet\?`) or `toMatch` silently matches less than intended.
+- All new files Prettier-formatted (`npx prettier --write apps/groomly
+openspec/specs/template-groomly`), then the full `npm run gate` was
+  run from a deleted `dist/` (via `npx rimraf apps/groomly/dist`), so
+  the build-output test exercised the formatted source.
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Pawpal** → `apps/groomly` (react demo: componentdock-demo-groomly.surge.sh) — category "Animal"
-2. **Petcare** → `apps/pawly` (react demo: componentdock-demo-pawly.surge.sh) — category "Animal"
-3. **Petsitting** → `apps/pawstay` (react demo: componentdock-demo-pawstay.surge.sh) — category "Animal"
+1. **Petcare** → `apps/pawly` (react demo: componentdock-demo-pawly.surge.sh) — category "Animal"
+2. **Petsitting** → `apps/pawstay` (react demo: componentdock-demo-pawstay.surge.sh) — category "Animal"
+3. **Petvet** → `apps/vetora` (react demo: componentdock-demo-vetora.surge.sh) — category "Animal"
 
-2,899 entries not started — 1,678 unique source templates / 1,693 unique
+2,898 entries not started — 1,678 unique source templates / 1,693 unique
 design names across 83 categories (measured from TEMPLATES.md `grep`
 counts; the older hand-written "unique source designs" figure was not
-reproducible, so it was replaced with these). Leopet's duplicate
-line at TEMPLATES.md:440 is still `[ ]`, so the unique counts did not
-change at iteration 28.
+reproducible, so it was replaced with these). Duplicate source lines
+(Leopet at TEMPLATES.md:440, Pawpal at 158 and 3010) stay `[ ]`, so
+the unique counts did not change at iteration 29.
 
 ## Open decisions / blockers
 
@@ -103,14 +109,20 @@ change at iteration 28.
   generator — it resets every status mark.
 - Primary port reference: `/root/free-react-templates/apps/<name>` (+ its
   spec under `openspec/specs/`); secondary: the live preview + screenshot.
-- `packages/ui/src/tokens.css` carries the primary scale (50–700) — apps
-  should not redeclare `--color-primary-*`. App-specific tokens (brand,
-  accent, fonts) DO live in the app's `@theme` in `global.css` — see
+- `packages/ui/src/tokens.css` carries the primary scale (50–700) — most
+  apps should not redeclare `--color-primary-*`; they use app-local
+  `--color-brand`/accent tokens instead (App-specific tokens DO live in
+  the app's `@theme` in `global.css` — see
   `apps/blaze` (red `#e01818`, Chango/Montserrat), `apps/cloud`
   (sky `#0ea5e9`, Baloo 2/Nunito Sans), `apps/flick` (violet `#8b5cf6`,
   Fredoka/Nunito Sans), `apps/scarlet` (scarlet `#ff0024`, Montserrat),
   `apps/pawcare` (red-orange `#ff3500`, Poppins), `apps/wagly`
-  (amber `#ffc107`, Open Sans).
+  (amber `#ffc107`, Open Sans)). **Exception:** when the React port
+  itself keys the design on a pink/red `primary-*` scale (see React
+  `apps/groomly`), redeclare the whole `--color-primary-*` range in the
+  app's `@theme` AFTER the tokens.css import (later `@theme` wins) and
+  assert in the build test that the shared indigo `#4f46e5` is absent —
+  see `apps/groomly`.
 - Island policy so far: dark-mode toggle (all apps); search/form demos that
   must not navigate (vista); a real carousel/slider (wagly `HeroSlider` —
   prev/next + dots need state); expand/collapse or reset-on-submit state
@@ -121,9 +133,9 @@ change at iteration 28.
   `apps/scarlet`), and repeated static sub-components as `.astro` files
   (`SocialLinks.astro` in cloud/flick/scarlet/pawcare/wagly/barkly).
 - New app folders are cheap to copy: drift/orbit/tears/blaze/cloud/flick/
-  scarlet/pawcare/wagly/barkly are the same skeleton (package.json name,
-  `src/pages/index.astro` content, `src/build-output.test.ts` assertions);
-  run `npm install` after adding a workspace so `package-lock.json` stays
-  committed.
+  scarlet/pawcare/wagly/barkly/groomly are the same skeleton (package.json
+  name, `src/pages/index.astro` content, `src/build-output.test.ts`
+  assertions); run `npm install` after adding a workspace so
+  `package-lock.json` stays committed.
 - `rm -rf` is blocked in this environment (cron, no approver) — clean build
   output with `npx rimraf <path>` or leave `dist/` for the build to overwrite.
