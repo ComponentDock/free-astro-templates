@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). The error section itself
+   is dark in both modes — it is part of the design. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Glow pink #ff005a — the neon 3D shadow bottom-right offset and the
+     "Go to homepage" link text/border. Flare purple #8400ff — the neon 3D
+     shadow top-left offset, the "Page not found" drop shadow, and the link
+     hover color. Abyss near-black #030005 — page background and "404" glyph
+     fill (the fill matches the background so only the neon 3D shadow reads).
+     Original font: "Montserrat" (weights 700/900) via Google Fonts (loaded
+     in index.astro's <head>). */
+  --color-glow: #ff005a;
+  --color-flare: #8400ff;
+  --color-abyss: #030005;
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Neon 3D offset on the "404" display (matches the original
+   text-shadow: -1px -1px 0 #8400ff, 1px 1px 0 #ff005a). */
+@utility text-shadow-neon {
+  text-shadow:
+    -1px -1px 0 var(--color-flare),
+    1px 1px 0 var(--color-glow);
+}
+
+/* Purple drop shadow under the "Page not found" label (matches the
+   original text-shadow: 0 2px 0 #8400ff). */
+@utility text-shadow-label {
+  text-shadow: 0 2px 0 var(--color-flare);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
