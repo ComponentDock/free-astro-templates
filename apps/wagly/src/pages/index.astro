@@ -1,0 +1,43 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import HeroSlider from '../components/HeroSlider'
+import About from '../components/About.astro'
+import Team from '../components/Team.astro'
+import Breeds from '../components/Breeds.astro'
+import Blog from '../components/Blog.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Wagly — Dog Breed Template'
+const description =
+  'Wagly — a free dog breed landing template with a two-slide photo hero, an about block, a team row, a breed collection grid, a blog section, and a dark footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body
+    class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white"
+  >
+    <Navbar />
+    <main class="flex-1">
+      <HeroSlider client:load />
+      <About />
+      <Team />
+      <Breeds />
+      <Blog />
+    </main>
+    <Footer />
+  </body>
+</html>

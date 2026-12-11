@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand amber #ffc107 — the navbar brand span, the about sub heading, footer
+     link hovers; brand-hover #ffce3a — the "Read more" button hover fill;
+     paper #f8f9fa — the team band; night #262626 — the navbar and footer
+     surface (the reference stylesheet paints dark surfaces #262626). Font:
+     "Open Sans" (300/400/600/700) via Google Fonts (loaded in index.astro's
+     <head>). */
+  --color-brand: #ffc107;
+  --color-brand-hover: #ffce3a;
+  --color-paper: #f8f9fa;
+  --color-night: #262626;
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

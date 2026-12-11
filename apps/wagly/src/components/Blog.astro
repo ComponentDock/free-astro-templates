@@ -1,0 +1,65 @@
+---
+/**
+ * Blog section — three post cards (date, title, excerpt, "Read more" amber
+ * button). Static markup; photos are seeded picsum placeholders.
+ */
+const posts = [
+  {
+    title: 'How to Train Your Dog',
+    excerpt:
+      'Simple, reward-based training tips that turn everyday moments into lessons your dog will love to learn.',
+    seed: 1,
+  },
+  {
+    title: 'Find The Right Food For Your Dogs',
+    excerpt:
+      'What to look for on the label, how to read portion sizes, and when to switch your dog to a new diet.',
+    seed: 2,
+  },
+  {
+    title: "Dog's Affections To Owner",
+    excerpt:
+      'Science says dogs really do love us. Here is how your dog shows affection — and how to return it.',
+    seed: 3,
+  },
+] as const
+---
+
+<section id="blog" class="py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-4xl font-bold text-gray-900 dark:text-white lg:text-5xl">
+        Recent Blog Post
+      </h2>
+      <p class="mt-5 text-sm font-light leading-relaxed text-gray-600 dark:text-gray-300">
+        Fresh tips, stories, and expert advice for dog lovers — published every week.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-10 md:grid-cols-3">
+      {
+        posts.map((post) => (
+          <article>
+            <img
+              src={`https://picsum.photos/seed/wagly-blog-${post.seed}/600/400`}
+              alt=""
+              class="w-full object-cover"
+            />
+            <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
+              Feb 26th, 2018
+            </p>
+            <h3 class="mt-3 text-xl font-bold text-gray-900 dark:text-white">{post.title}</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-gray-600 dark:text-gray-300">
+              {post.excerpt}
+            </p>
+            <a
+              href="#blog"
+              class="mt-5 inline-block border-2 border-brand bg-brand px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:border-brand-hover hover:bg-brand-hover"
+            >
+              Read more
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

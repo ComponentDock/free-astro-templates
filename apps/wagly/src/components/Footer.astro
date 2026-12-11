@@ -1,0 +1,114 @@
+---
+/**
+ * Site footer — dark night background with About Wagly / Contact Info /
+ * Quick Links columns, the copyright + Component Dock credit line, and the
+ * social icon row. Static markup; contact icons are inline SVG (lucide
+ * geometry: mail, map-pin, phone).
+ */
+import SocialLinks from './SocialLinks.astro'
+
+const quickLinks = ['About', 'Terms of Use', 'Disclaimers', 'Contact'] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-night py-16 text-white/50">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-3">
+    <div>
+      <h3 class="text-base font-bold text-white">About Wagly</h3>
+      <p class="mt-5 text-sm font-light leading-relaxed">
+        A loving community for dog owners and breeders — breed guides, care tips, and everything
+        your furry friend needs to live its best life.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-base font-bold text-white">Contact Info</h3>
+      <ul class="mt-5 space-y-4 text-sm font-light">
+        <li class="flex items-start gap-3">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            aria-hidden="true"
+          >
+            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>34 Street Name, City Name Here, United States</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-4 w-4 shrink-0 text-brand"
+            aria-hidden="true"
+          >
+            <path
+              d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
+            ></path>
+          </svg>
+          <a href="tel:+124****2290" class="transition-colors hover:text-white">
+            +1 242 4942 290
+          </a>
+        </li>
+        <li class="flex items-center gap-3">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-4 w-4 shrink-0 text-brand"
+            aria-hidden="true"
+          >
+            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          </svg>
+          <a href="mailto:info@yourdomain.com" class="transition-colors hover:text-white">
+            info@yourdomain.com
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-base font-bold text-white">Quick Links</h3>
+      <ul class="mt-5 space-y-3 text-sm font-light">
+        {
+          quickLinks.map((link) => (
+            <li>
+              <a href="#top" class="transition-colors hover:text-white">
+                {link}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div
+    class="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-6 border-t border-white/10 px-4 pt-8 sm:flex-row sm:px-6"
+  >
+    <p class="text-sm font-light">
+      Copyright © {year} Wagly. All rights reserved.
+    </p>
+    <SocialLinks />
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
