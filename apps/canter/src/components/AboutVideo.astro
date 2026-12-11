@@ -1,0 +1,29 @@
+---
+/**
+ * About/video — static section (heading + copy + seeded photo) with the
+ * VideoPlay island: the play button toggles a one-line description, which is
+ * behaviour static markup cannot provide.
+ */
+import VideoPlay from './VideoPlay'
+---
+
+<section id="about" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="text-3xl font-bold text-ink dark:text-white lg:text-4xl">
+        We are here to listen from you deliver exellence
+      </h2>
+      <p class="mt-6 text-sm font-light leading-relaxed text-muted dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+        laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+      <VideoPlay client:load />
+    </div>
+    <img
+      src="https://picsum.photos/seed/canter-about/800/600"
+      alt="Rider training a horse in the arena"
+      class="w-full rounded-3xl object-cover shadow-lg"
+    />
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+/**
+ * Booking — static section (heading, copy, two testimonial blockquotes) with
+ * the AppointmentForm island: zod-validated controlled fields with per-field
+ * errors and a confirmation that resets the form.
+ */
+import AppointmentForm from './AppointmentForm'
+
+const testimonials = [
+  {
+    name: 'Fannie Rowe',
+    copy: 'Here you can find the best equestrian services for your horse — lessons, boarding, and care delivered with true passion.',
+  },
+  {
+    name: 'Hulda Sutton',
+    copy: 'Accessories and training programs that helped our whole family ride with confidence and joy.',
+  },
+] as const
+---
+
+<section id="consultancy" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="text-3xl font-bold text-ink dark:text-white lg:text-4xl">Appointment Form</h2>
+      <p class="mt-4 text-sm font-light leading-relaxed text-muted dark:text-gray-400">
+        Book a consultancy session with our equestrian experts — we will get back to you within one
+        business day.
+      </p>
+      <AppointmentForm client:load />
+    </div>
+    <div>
+      <h3 class="text-xl font-semibold text-ink dark:text-white">What riders say</h3>
+      <div class="mt-6 space-y-6">
+        {testimonials.map((testimonial) => (
+          <blockquote class="rounded-2xl bg-paper p-8 dark:bg-gray-900">
+            <p class="text-sm font-light leading-relaxed text-muted dark:text-gray-400">
+              {testimonial.copy}
+            </p>
+            <div class="mt-4">
+              <h4 class="text-base font-semibold text-ink dark:text-white">{testimonial.name}</h4>
+            </div>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

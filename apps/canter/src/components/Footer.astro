@@ -1,0 +1,57 @@
+---
+/**
+ * Footer — four static columns (brand blurb, About Us, Contact Us, Newsletter)
+ * plus the NewsletterForm island, the bottom bar with dynamic-year copyright
+ * and social links, and the Component Dock credit line.
+ */
+import NewsletterForm from './NewsletterForm'
+import SocialLinks from './SocialLinks.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-ink py-16 text-gray-300">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <h3 class="text-xl font-bold uppercase tracking-wide text-white">Canter</h3>
+      <p class="mt-5 text-sm font-light leading-relaxed text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua.
+      </p>
+    </div>
+    <div>
+      <h4 class="text-lg font-semibold uppercase text-white">About Us</h4>
+      <p class="mt-5 text-sm font-light leading-relaxed text-gray-400">
+        A community of riders, trainers, and horses — built on care, skill, and a lifelong love of
+        equestrian sport.
+      </p>
+    </div>
+    <div>
+      <h4 class="text-lg font-semibold uppercase text-white">Contact Us</h4>
+      <ul class="mt-5 space-y-3 text-sm font-light text-gray-400">
+        <li>012-6532-568-9746</li>
+        <li>012-6532-569-9748</li>
+        <li>info@canter.com</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-lg font-semibold uppercase text-white">Newsletter</h4>
+      <p class="mt-5 text-sm font-light text-gray-400">
+        Subscribe our newsletter to get updates about our events and offers.
+      </p>
+      <div class="mt-6">
+        <NewsletterForm client:load />
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-6 border-t border-white/10 px-4 pt-8 sm:flex-row sm:px-6">
+    <p class="text-sm font-light text-gray-400">Copyright © {year} Canter. All rights reserved.</p>
+    <SocialLinks />
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

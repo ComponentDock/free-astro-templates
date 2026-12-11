@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand pink-red #f6214b — hero background, primary pill buttons, links,
+     feature icon tints, form focus borders, newsletter submit; ink #222222
+     (headings) and muted #777777 (body copy) painted on white; paper #f9f9ff
+     — the top bar, features/pricing/blog section bands, form field
+     backgrounds; feature-icon palette (cyan #4cd3e3, sun #f4e700, azure
+     #38a4ff, tangerine #f45622, coral #f44a40) — the six feature card icon
+     tints. Font: "Poppins" (300/400/600/700, body + headings) via Google
+     Fonts (loaded in index.astro). */
+  --color-brand: #f6214b;
+  --color-cyan: #4cd3e3;
+  --color-sun: #f4e700;
+  --color-azure: #38a4ff;
+  --color-tangerine: #f45622;
+  --color-coral: #f44a40;
+  --color-ink: #222222;
+  --color-muted: #777777;
+  --color-paper: #f9f9ff;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

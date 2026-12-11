@@ -1,0 +1,47 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import AboutVideo from '../components/AboutVideo.astro'
+import Features from '../components/Features.astro'
+import HomeAbout from '../components/HomeAbout.astro'
+import Pricing from '../components/Pricing.astro'
+import Booking from '../components/Booking.astro'
+import Blog from '../components/Blog.astro'
+import Gallery from '../components/Gallery.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Canter — Equestrian Club Website Template'
+const description =
+  'Canter — a free equestrian club landing template with a pink-red hero, feature cards, a pricing table, an appointment form, a blog, and a gallery, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <AboutVideo />
+      <Features />
+      <HomeAbout />
+      <Pricing />
+      <Booking />
+      <Blog />
+      <Gallery />
+    </main>
+    <Footer />
+  </body>
+</html>
