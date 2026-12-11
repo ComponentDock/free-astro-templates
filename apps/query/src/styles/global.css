@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand blue #57a3f8 — the original "Search" button background, the "Go
+     Back" link color and the input focus border; mist #e3e3e3 — the light
+     gray giant "404"; ink #222 — the near-black heading and link text.
+     Original font: "Poppins" (weights 400/700) via Google Fonts (loaded in
+     index.astro's <head>). */
+  --color-brand: #57a3f8;
+  --color-mist: #e3e3e3;
+  --color-ink: #222;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
