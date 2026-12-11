@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css):
+     cove brand blue, near-navy ink, gray body text, light-gray emoji circle,
+     Nunito throughout. */
+  --color-brand: #388dbc;
+  --color-ink: #151723;
+  --color-body: #999fa5;
+  --color-circle: #f2f5f8;
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
