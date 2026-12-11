@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand amber #ffab00 — the "0" neon outline and the home-link hover color;
+     flare orange #ff8700 — the orange glow around the "0" (text-shadow);
+     mist #c9c9c9 — the light-gray 404 neon outline, paragraph text and the
+     home-link border/text; ink #222 — the near-black section background and
+     the 404 glyph fill (the fill matches the background so only the outline
+     reads). Font: "Josefin Sans" (400/700) via Google Fonts (loaded in
+     index.astro's <head>). */
+  --color-brand: #ffab00;
+  --color-flare: #ff8700;
+  --color-mist: #c9c9c9;
+  --color-ink: #222;
+  --font-sans: 'Josefin Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
