@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css):
+     nova brand coral — measured from the reference stylesheet (css/style.css):
+     "Return to homepage" link color and gradient end (#ff6f68); gradient start
+     is #ffa34f (orange). Kanit (weight 200) throughout. */
+  --color-brand: #ff6f68;
+  --color-flame: #ffa34f;
+  --font-sans: 'Kanit', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
