@@ -1,0 +1,103 @@
+---
+import '../styles/global.css'
+import ThemeToggle from '../components/ThemeToggle'
+import SocialLinks from '../components/SocialLinks.astro'
+
+const title = 'Sky — Error Page Template'
+const description =
+  'Sky — a free 404 error page template with a giant "404" display whose middle zero is bright blue, an uppercase error message, a pill search form, social icons, dark-mode toggle, and minimal footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <header class="border-b border-brand/20 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Sky</span>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/"
+            class="text-sm font-medium text-gray-600 transition-colors hover:text-brand dark:text-gray-300 dark:hover:text-brand"
+          >
+            Home
+          </a>
+          <ThemeToggle client:load />
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="bg-gray-100 py-16 dark:bg-gray-900 sm:py-24">
+        <div
+          class="mx-auto max-w-[767px] bg-white px-10 py-24 text-center shadow-[0_15px_15px_-10px_rgba(0,0,0,0.1)] dark:bg-gray-800 sm:py-28"
+        >
+          <div class="flex h-[180px] items-center justify-center">
+            <h1
+              class="font-display text-[165px] font-bold uppercase leading-none text-[#262626] max-[480px]:text-[141px] dark:text-white"
+            >
+              4<span class="text-brand">0</span>4
+            </h1>
+          </div>
+          <h2
+            class="font-display mb-6 text-[22px] font-normal uppercase text-[#151515] max-[767px]:text-[18px] dark:text-gray-100"
+          >
+            the page you requested could not found
+          </h2>
+          <form role="search" action="https://www.google.com/search" class="relative mx-auto w-full max-w-[320px]">
+            <label for="sky-search" class="sr-only">
+              Search
+            </label>
+            <input
+              id="sky-search"
+              type="text"
+              name="q"
+              placeholder="Search..."
+              class="h-[50px] w-full rounded-full border-2 border-[#c5c5c5] bg-transparent pl-[30px] pr-[65px] text-base text-[#151515] transition-colors focus:border-brand focus:outline-none dark:border-gray-600 dark:text-white"
+            />
+            <button
+              type="submit"
+              aria-label="Search"
+              class="absolute right-[15px] top-[5px] flex h-10 w-10 items-center justify-center rounded-full text-[#c5c5c5] transition-colors hover:text-brand dark:text-gray-400"
+            >
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-brand/20 bg-white py-10 dark:border-gray-800 dark:bg-gray-900">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-between sm:px-6">
+        <div class="text-center sm:text-left">
+          <p class="font-bold text-gray-900 dark:text-white">Sky</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            Lost in the blue? Search your way back home.
+          </p>
+        </div>
+        <SocialLinks />
+      </div>
+      <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+        More templates at
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
