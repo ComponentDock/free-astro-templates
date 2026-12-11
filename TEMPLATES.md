@@ -31,7 +31,7 @@
 - [x] **Colorlib Error 404 4** — [colorlib](https://colorlib.com/wp/template/colorlib-error-404-4/) · [react demo](https://componentdock-demo-punch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/colorlib-error-404-4.jpg)
 - [x] **Colorlib Error 404 5** — [colorlib](https://colorlib.com/wp/template/colorlib-error-404-5/) · [react demo](https://componentdock-demo-query.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/colorlib-error-404-5.jpg)
 - [x] **Colorlib Error 404 6** — [colorlib](https://colorlib.com/wp/template/colorlib-error-404-6/) · [react demo](https://componentdock-demo-glitch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/colorlib-error-404-6.jpg)
-- [ ] **Colorlib Error 404 7** — [colorlib](https://colorlib.com/wp/template/colorlib-error-404-7/) · [react demo](https://componentdock-demo-pop.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/colorlib-error-404-7.jpg)
+- [~] **Colorlib Error 404 7** — [colorlib](https://colorlib.com/wp/template/colorlib-error-404-7/) · [react demo](https://componentdock-demo-pop.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/colorlib-error-404-7.jpg)
 - [ ] **Colorlib Error 404 8** — [colorlib](https://colorlib.com/wp/template/colorlib-error-404-8/) · [react demo](https://componentdock-demo-glow.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/colorlib-error-404-8.jpg)
 - [ ] **Colorlib Error 404 9** — [colorlib](https://colorlib.com/wp/template/colorlib-error-404-9/) · [react demo](https://componentdock-demo-diamond.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/colorlib-error-404-9.jpg)
 
