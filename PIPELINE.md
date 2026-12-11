@@ -2,25 +2,25 @@
 
 ## Current state
 
-- **Iteration:** 12 (2026-12-11). Iteration 0 = bootstrap (reference port
+- **Iteration:** 13 (2026-12-11). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
   iteration 8 = `apps/scarlet`; iteration 9 = `apps/lagoon`;
   iteration 10 = `apps/cove`; iteration 11 = `apps/nova`;
-  iteration 12 = `apps/sky`.
-- **Current template:** `apps/sky` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 12 = `apps/sky`; iteration 13 = `apps/azure`.
+- **Current template:** `apps/azure` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-11, iteration 12 — `apps/sky`)
+## Last gates (measured 2026-12-11, iteration 13 — `apps/azure`)
 
 | Gate | Command | Result |
 | ---- | ------- | ------ |
-| Spec | `npm run spec:validate` | 13 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky) |
-| Astro check | `npx astro check` (in `apps/sky`) | 0 errors, 0 warnings, 0 hints |
+| Spec | `npm run spec:validate` | 14 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure) |
+| Astro check | `npx astro check` (in `apps/azure`) | 0 errors, 0 warnings, 0 hints (8 files) |
 | Lint | `npx eslint .` | exit 0, 0 errors, 0 warnings |
-| Tests + coverage | `npx vitest run` | 32 test files, 160/160 passed; coverage statements 100% (121/121), branches 100% (36/36), functions 100% (75/75), lines 100% (109/109) |
-| Build | `npm run build` | exit 0; `apps/sky` 1 page → `dist/index.html` (11,692 B); all 13 apps built clean |
+| Tests + coverage | `npx vitest run` | 34 test files, 170/170 passed; coverage statements 100% (129/129), branches 100% (38/38), functions 100% (80/80), lines 100% (116/116) |
+| Build | `npm run build` | exit 0, 0 errors; all 14 apps built; `apps/azure` 1 page → `dist/index.html` (11,280 B) |
 
 Gate order: `npm run gate` = check → lint → build → test. The build-output
 test builds `dist/` itself when it is missing, so test and build can run in
@@ -30,13 +30,15 @@ Note: `@types/react` 19.3.3 deprecates `FormEvent`/`FormEventHandler`
 (`astro check` flags them as hints) — use `SubmitEvent<T>` / `SubmitEventHandler<T>`
 in island event handlers.
 
+Provenance sweep (iteration 13): `grep -ri colorlib apps/azure` = 0 hits.
+
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Colorlib Error 404 20** → `apps/azure` (react demo: componentdock-demo-azure.surge.sh) — category "404 Error"
-2. **Colorlib Error 404 3** → `apps/slice` (react demo: componentdock-demo-slice.surge.sh) — category "404 Error"
-3. **Colorlib Error 404 4** → `apps/punch` (react demo: componentdock-demo-punch.surge.sh) — category "404 Error"
+1. **Colorlib Error 404 3** → `apps/slice` (react demo: componentdock-demo-slice.surge.sh) — category "404 Error"
+2. **Colorlib Error 404 4** → `apps/punch` (react demo: componentdock-demo-punch.surge.sh) — category "404 Error"
+3. **Colorlib Error 404 5** → `apps/query` (react demo: componentdock-demo-query.surge.sh) — category "404 Error"
 
-2,916 entries not started (1,716 unique source designs across 83 categories).
+2,914 entries not started (1,715 unique source designs across 83 categories).
 
 ## Open decisions / blockers
 

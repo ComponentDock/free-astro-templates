@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css):
+     azure brand blue — measured from the reference stylesheet (css/style.css):
+     the "Back To Homepage" pill and its hover inversion (#189cf0). Maven Pro
+     (900 watermark/heading, 400 body) throughout — the reference's typeface. */
+  --color-brand: #189cf0;
+  --font-display: 'Maven Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Maven Pro', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
