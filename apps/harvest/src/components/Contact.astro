@@ -1,0 +1,90 @@
+---
+/** Contact — static headings + contact details; the form is an island. */
+import ContactForm from './ContactForm'
+
+const details = [
+  {
+    label: 'address',
+    href: null,
+    text: '120 Raymond Rd, New York',
+    rects: [],
+    paths: [
+      'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+    ],
+    circles: [{ cx: 12, cy: 10, r: 3 }],
+  },
+  {
+    label: 'phone',
+    href: 'tel:+842****9000',
+    text: '+84 223 9000',
+    rects: [],
+    paths: [
+      'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+    ],
+    circles: [],
+  },
+  {
+    label: 'email',
+    href: 'mailto:info.deercreative@gmail.com',
+    text: 'info.deercreative@gmail.com',
+    paths: ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'],
+    circles: [],
+    rects: [{ x: 2, y: 4, width: 20, height: 16, rx: 2 }],
+  },
+] as const
+---
+
+<section id="contact" class="py-14 md:py-20">
+  <div class="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="text-3xl font-extrabold text-black dark:text-white">Get In Touch With Us</h2>
+      <ContactForm client:load />
+    </div>
+
+    <div>
+      <h2 class="text-3xl font-extrabold text-black dark:text-white">Contact Details</h2>
+      <ul class="mt-8 space-y-6 text-sm font-light text-gray-600 dark:text-gray-300">
+        {details.map((detail) => (
+          <li class="flex items-start gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-5 w-5"
+                aria-hidden="true"
+              >
+                {detail.paths.map((d) => (
+                  <path d={d} />
+                ))}
+                {detail.circles?.map((circle) => (
+                  <circle cx={circle.cx} cy={circle.cy} r={circle.r} />
+                ))}
+                {detail.rects?.map((rect) => (
+                  <rect
+                    x={rect.x}
+                    y={rect.y}
+                    width={rect.width}
+                    height={rect.height}
+                    rx={rect.rx}
+                  />
+                ))}
+              </svg>
+            </span>
+            {detail.href ? (
+              <a href={detail.href} class="pt-2 transition-colors hover:text-brand">
+                {detail.text}
+              </a>
+            ) : (
+              <span class="pt-2">{detail.text}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

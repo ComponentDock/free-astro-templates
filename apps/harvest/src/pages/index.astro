@@ -1,0 +1,55 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import Benefits from '../components/Benefits.astro'
+import About from '../components/About.astro'
+import FarmToTable from '../components/FarmToTable.astro'
+import Services from '../components/Services.astro'
+import Products from '../components/Products.astro'
+import Newsletter from '../components/Newsletter.astro'
+import Practices from '../components/Practices.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Contact from '../components/Contact.astro'
+import News from '../components/News.astro'
+import TrustBadges from '../components/TrustBadges.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Harvest — Farm & Organic Shop Website Template'
+const description =
+  'Harvest — a free farm and organic shop website template with a photo hero, benefit blocks, a story section, a farm-to-table process, produce and product cards, a newsletter band, farming practices, testimonials, a contact form, news posts, and certification badges, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <Benefits />
+      <About />
+      <FarmToTable />
+      <Services />
+      <Products />
+      <Newsletter />
+      <Practices />
+      <Testimonials />
+      <Contact />
+      <News />
+      <TrustBadges />
+    </main>
+    <Footer />
+  </body>
+</html>

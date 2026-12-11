@@ -1,0 +1,39 @@
+---
+/** Hero — paper band with the farm headline, supporting copy, two pill CTAs
+ *  and a seeded placeholder photo (no source assets copied). */
+---
+
+<section id="top" class="relative overflow-hidden bg-paper dark:bg-gray-900">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-20 sm:px-6 md:flex-row md:py-28">
+    <div class="flex-1 text-center md:text-left">
+      <h1 class="text-4xl font-extrabold leading-tight text-black sm:text-5xl dark:text-white">
+        The hearth of the farm is the true center of our universe.
+      </h1>
+      <p class="mt-6 max-w-md text-lg font-light leading-relaxed text-gray-500 dark:text-gray-400">
+        Fresh organic produce grown with care, delivered from our farm straight to your table.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
+        <a
+          href="#products"
+          class="inline-block rounded-full bg-brand px-10 py-4 text-sm font-semibold text-white transition-colors hover:bg-brand-strong"
+        >
+          Shop Now
+        </a>
+        <a
+          href="#about"
+          class="inline-block rounded-full border border-brand px-10 py-4 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
+        >
+          Learn More
+        </a>
+      </div>
+    </div>
+    <div class="flex-1">
+      <img
+        src="https://picsum.photos/seed/harvest-hero/640/520"
+        alt=""
+        class="mx-auto w-full max-w-md rounded-lg"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>

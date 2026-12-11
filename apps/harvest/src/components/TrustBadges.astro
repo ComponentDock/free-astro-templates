@@ -1,0 +1,91 @@
+---
+/**
+ * Trust badges — five certification chips with icon circles (leaf, sprout,
+ * badge-check, recycle, wheat geometry from the lucide set).
+ */
+const badges = [
+  {
+    title: 'USDA Organic',
+    paths: [
+      'M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20',
+      'M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13',
+    ],
+    circles: [],
+  },
+  {
+    title: 'Non-GMO',
+    paths: [
+      'M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3',
+      'M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4',
+      'M5 21h14',
+    ],
+    circles: [],
+  },
+  {
+    title: 'Fair Trade',
+    paths: [
+      'M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z',
+      'm16 9-5.5 5.5L8 12',
+    ],
+    circles: [],
+  },
+  {
+    title: 'Eco-Friendly',
+    paths: [
+      'M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5',
+      'M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12',
+      'm14 16-3 3 3 3',
+      'M8.293 13.596 7.196 9.5 3.1 10.598',
+      'm9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843',
+      'm13.378 9.633 4.096 1.098 1.097-4.096',
+    ],
+    circles: [],
+  },
+  {
+    title: 'Quality Assured',
+    paths: [
+      'M2 22 16 8',
+      'M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z',
+      'M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z',
+      'M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z',
+      'M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z',
+      'M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z',
+      'M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z',
+      'M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z',
+    ],
+    circles: [],
+  },
+] as const
+---
+
+<section id="badges" class="bg-paper py-14 dark:bg-gray-900 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-black dark:text-white">
+      Our Certifications &amp; Guarantees
+    </h2>
+    <div class="mt-14 flex flex-wrap justify-center gap-8">
+      {badges.map((badge) => (
+        <article class="flex w-40 flex-col items-center text-center">
+          <span class="flex h-16 w-16 items-center justify-center rounded-full bg-brand/15 text-brand">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-8 w-8"
+              aria-hidden="true"
+            >
+              {badge.paths.map((d) => (
+                <path d={d} />
+              ))}
+            </svg>
+          </span>
+          <h3 class="mt-4 text-sm font-bold text-black dark:text-white">{badge.title}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

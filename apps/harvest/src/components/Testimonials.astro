@@ -1,0 +1,59 @@
+---
+/** Testimonials — three quote figures with avatar and author on paper. */
+const testimonials = [
+  {
+    author: 'Mrs Lara Sullivan',
+    role: 'Customer',
+    quote:
+      'Thank you for your organic products. My children like your products and they use them for breakfast. We are loving the pure milk, freshly picked fruit, and our staple, brown rice bread.',
+    seed: 'harvest-testimonial-1',
+  },
+  {
+    author: 'Ajoy Das',
+    role: 'Client',
+    quote:
+      'The quality of the produce is outstanding. Everything arrives fresh and tastes like it was picked the same morning. Delivery is always on time and friendly.',
+    seed: 'harvest-testimonial-2',
+  },
+  {
+    author: 'Akash Khan',
+    role: 'Customer',
+    quote:
+      'I have been ordering from Harvest for over a year now. The eggs, vegetables, and dairy are consistently the best I have found anywhere in the city.',
+    seed: 'harvest-testimonial-3',
+  },
+] as const
+---
+
+<section id="testimonials" class="bg-paper py-14 dark:bg-gray-900 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-black dark:text-white">
+      What Our Customers Say
+    </h2>
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {testimonials.map((item) => (
+        <figure class="m-0">
+          <blockquote class="rounded-lg bg-white p-6 text-base font-light italic leading-relaxed text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
+            &ldquo;{item.quote}&rdquo;
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <img
+              src={`https://picsum.photos/seed/${item.seed}/64/64`}
+              alt=""
+              loading="lazy"
+              class="h-12 w-12 rounded-full object-cover"
+            />
+            <span>
+              <span class="block text-sm font-semibold text-gray-800 dark:text-gray-100">
+                {item.author}
+              </span>
+              <span class="block text-xs font-light text-gray-400 dark:text-gray-500">
+                {item.role}
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

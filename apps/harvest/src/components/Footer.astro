@@ -1,0 +1,83 @@
+---
+/**
+ * Site footer — night background with About Us (blurb + address), Quick
+ * Link, Recent News and Stay Connected columns, then the copyright +
+ * Component Dock credit line. Static markup; the social row is inline SVG.
+ */
+import SocialLinks from './SocialLinks.astro'
+
+const quickLinks = [
+  { label: 'Home', href: '#top' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Shop', href: '#products' },
+  { label: 'News', href: '#news' },
+  { label: 'Contact Us', href: '#contact' },
+] as const
+
+const recentNews = [
+  { label: 'The Best Time To Harvest Organic Strawberries', href: '#news' },
+  { label: 'How We Keep Our Soil Healthy Year After Year', href: '#news' },
+  { label: 'From Pasture To Plate: Our Grass-Fed Beef', href: '#news' },
+] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-night py-16 text-white/50">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-4">
+    <div>
+      <h3 class="text-base font-bold text-white">About Us</h3>
+      <p class="mt-5 text-sm font-light leading-relaxed">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts.
+      </p>
+      <address class="mt-5 space-y-2 text-sm font-light not-italic">
+        <p>120 Raymond Rd, New York</p>
+        <p>info.deercreative@gmail.com</p>
+        <p>+84 223 9000</p>
+      </address>
+    </div>
+    <div>
+      <h3 class="text-base font-bold text-white">Quick Link</h3>
+      <ul class="mt-5 space-y-3 text-sm font-light">
+        {quickLinks.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-white">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-base font-bold text-white">Recent News</h3>
+      <ul class="mt-5 space-y-3 text-sm font-light">
+        {recentNews.map((item) => (
+          <li>
+            <a href={item.href} class="transition-colors hover:text-white">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-base font-bold text-white">Stay Connected</h3>
+      <div class="mt-5">
+        <SocialLinks />
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-6 border-t border-white/10 px-4 pt-8 sm:flex-row sm:px-6">
+    <p class="text-sm font-light">Copyright © {year} Harvest. All rights reserved.</p>
+    <p class="text-sm font-light">
+      More templates at
+      <a
+        href="https://www.componentdock.com/"
+        class="underline underline-offset-4 transition-colors hover:text-white"
+      >
+        Component Dock
+      </a>
+    </p>
+  </div>
+</footer>

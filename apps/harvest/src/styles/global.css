@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand green #77b122 — primary pill buttons, icon circles, sale badge,
+     navbar link hover; brand-muted #e8f5d5 is the on-brand text tone
+     (declared for design parity, unused in markup) and brand-strong #5c8a1a
+     is the button hover. paper #f8f9fa — hero, about, farm-to-table,
+     products, testimonials, news and trust-badge bands. night #303030 —
+     the footer background and the "Go to Store" buttons. Font: "Karla"
+     (400/700) for UI and headings, via Google Fonts (loaded in
+     index.astro). */
+  --color-brand: #77b122;
+  --color-brand-muted: #e8f5d5;
+  --color-brand-strong: #5c8a1a;
+  --color-paper: #f8f9fa;
+  --color-night: #303030;
+  --font-sans: 'Karla', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

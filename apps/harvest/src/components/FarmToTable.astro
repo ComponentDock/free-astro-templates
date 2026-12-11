@@ -1,0 +1,44 @@
+---
+/** Farm to table — four numbered process steps on the paper band. */
+const steps = [
+  {
+    step: '01',
+    title: 'Grow',
+    copy: 'Seeds are planted in rich, chemical-free soil and tended by hand.',
+  },
+  {
+    step: '02',
+    title: 'Harvest',
+    copy: 'Produce is picked at peak ripeness for the best flavor and nutrition.',
+  },
+  {
+    step: '03',
+    title: 'Quality Check',
+    copy: 'Every batch is inspected for quality, freshness, and safety.',
+  },
+  {
+    step: '04',
+    title: 'Deliver',
+    copy: 'Fresh goods reach your table quickly, straight from the farm.',
+  },
+] as const
+---
+
+<section id="farm-to-table" class="bg-paper py-14 dark:bg-gray-900 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-black dark:text-white">
+      From Farm To Your Table
+    </h2>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((item) => (
+        <article class="text-center">
+          <span class="text-5xl font-extrabold text-brand/25">{item.step}</span>
+          <h3 class="mt-4 text-xl font-bold text-black dark:text-white">{item.title}</h3>
+          <p class="mt-3 text-sm font-light leading-relaxed text-gray-500 dark:text-gray-400">
+            {item.copy}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
