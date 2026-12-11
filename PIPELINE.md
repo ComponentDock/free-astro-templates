@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 27 (2026-12-11). Iteration 0 = bootstrap (reference port
+- **Iteration:** 28 (2026-12-11). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -15,63 +15,69 @@
   iteration 20 = `apps/diamond`; iteration 21 = `apps/furhaven`;
   iteration 22 = `apps/pawcare`; iteration 23 = `apps/wagly`;
   iteration 24 = `apps/barkly`; iteration 25 = `apps/houndly`;
-  iteration 26 = `apps/harvest`; iteration 27 = `apps/canter`.
-- **Current template:** `apps/canter` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 26 = `apps/harvest`; iteration 27 = `apps/canter`;
+  iteration 28 = `apps/snoutly`.
+- **Current template:** `apps/snoutly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-11, iteration 27 — `apps/canter`)
+## Last gates (measured 2026-12-11, iteration 28 — `apps/snoutly`)
 
-| Gate             | Command                                                    | Result                                                                                                                                                                                                                               |
-| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Spec             | `npx openspec validate --specs`                            | 28 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter) |
-| Astro check      | `npm run check` (`astro check` per app; canter = 24 files) | 0 errors, 0 warnings, 0 hints — all 28 apps clean                                                                                                                                                                                    |
-| Lint             | `npx eslint .`                                             | exit 0, 0 errors, 0 warnings (empty log)                                                                                                                                                                                             |
-| Tests + coverage | `npx vitest run`                                           | 74 test files, 377/377 passed; coverage statements 100% (365/365), branches 100% (100/100), functions 100% (218/218), lines 100% (331/331)                                                                                           |
-| Build            | `npm run build`                                            | exit 0; all 28 apps built; `apps/canter` 1 page → `dist/index.html` (36,552 B)                                                                                                                                                       |
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                        |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 29 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly) |
+| Astro check      | `npm run check` (`astro check` per app; snoutly = 17 files) | 0 errors, 0 warnings, 0 hints — all 29 apps clean                                                                                                                                                                                             |
+| Lint             | `npx eslint .`                                              | exit 0, 0 errors, 0 warnings (empty log)                                                                                                                                                                                                      |
+| Tests + coverage | `npx vitest run`                                            | 77 test files, 393/393 passed; coverage statements 100% (379/379), branches 100% (102/102), functions 100% (226/226), lines 100% (344/344)                                                                                                    |
+| Build            | `npm run build`                                             | exit 0; all 29 apps built (`Complete!` × 29); `apps/snoutly` 1 page → `dist/index.html` (23,572 B)                                                                                                                                            |
 
 Gate order: `npm run gate` = check → lint → build → test (exit 0 for the
 whole chain). The build-output test builds `dist/` itself when it is
 missing, so test and build can run in either order. Provenance sweep:
-`grep -ri 'colorlib\|horseclub\|horse club' apps/canter` = 0 hits (source
+`grep -ri 'colorlib\|leopet' apps/snoutly` = 0 hits (source
 name excluded from `apps/*`, lives only in the spec/TEMPLATES.md/commits).
 
-Iteration 27 fidelity notes:
+Iteration 28 fidelity notes:
 
-- Four React islands: `ThemeToggle` (dark-mode flip), `VideoPlay`
-  (play button reveals a one-line description), `AppointmentForm`
-  (4 controlled fields — Name / Phone / Email / Service — zod v4
-  validation with per-field errors, confirmation + reset), and
-  `NewsletterForm` (email clears on submit). Everything else static
-  `.astro`: Poppins (Google Fonts) hero with brand `#f6214b`
-  full-bleed photo band, top bar with email/phone, 8 section anchors,
-  6 feature cards (multi-color icon tints cyan/sun/azure/tangerine/
-  coral), second about block, 4-tier pricing table (£199–£499),
-  appointment section + 2 testimonials, 3 blog posts, 6-image
-  gallery, ink `#222222` footer with newsletter column.
-- lucide icon geometry (Mail, Phone, Play, Send, Wrench, Users,
-  LifeBuoy, Award, ThumbsUp, HeartHandshake) ported as inline SVG —
-  extracted from the reference repo's `lucide-react/dist/esm/icons/*.mjs`
-  (`__iconData.node`) instead of hand-tracing paths.
-- zod v4: use `z.email({ message })` (not the deprecated
-  `z.string().email()`) and read `result.error.issues` (not the
-  deprecated `.flatten()`) so `astro check` stays at 0 hints.
-- CSS minifier lesson: the build shortens shorthandable hex tokens —
-  `#222222` lands as `#222`, `#777777` as `#777` (while `#303030`,
-  `#f9f9ff` etc. are not shorthandable and survive verbatim), so the
-  build-output test asserts the emitted form with a comment.
+- Seven static `.astro` sections (Navbar with phone link, Hero, About,
+  Services, Adoption, Testimonials, Footer + SocialLinks) and exactly
+  **two React islands**: `ThemeToggle` (dark-mode flip on `<html>`) and
+  `NewsletterForm` (controlled email, clears on submit, HTML5
+  `required` — no validation library, matching the React port).
+- Teal `#53c9bb` brand design: top nav with `tel:+02213256365` phone,
+  six section anchors (Home/About/Services/Adopt/Reviews/Contact), a
+  "Become a Volunteer" pill (hidden below `md`); Quicksand
+  hero eyebrow "Welcome to Snoutly" + h1 "Give your pet Best Care";
+  3 service cards (Pet Surgeries / Pet Adoption / Pet Care) on the
+  `#f2f8f8` band; adoption stats 590+/300+ with red `#ff5b5b` "Browse
+  Now"; night `#2c3563` testimonials (3 quotes) and footer with the
+  white newsletter card + Menu/Contact/Address/Opening Hour columns.
+- lucide icon geometry (Phone, Mail, MapPin, Stethoscope, PawPrint,
+  HeartHandshake) ported as inline SVG — extracted programmatically
+  from the reference repo's `lucide-react/dist/esm/icons/*.mjs`
+  (`__iconData.node`); services icons render via an array-driven
+  `paths`/`circles` loop inside `Services.astro`.
+- React 19 types: `FormEvent` is deprecated — use
+  `type SubmitEvent<HTMLFormElement>` for `onSubmit` handlers (2
+  `astro check` hints caused, fixed at the root).
+- Copyright year is computed at build time in `Footer.astro`
+  (`new Date().getFullYear()` frontmatter), so the static page stays
+  correct without hydration.
+- All new files Prettier-formatted (`npx prettier --write apps/snoutly
+openspec/specs/template-snoutly`), then gates re-run from a deleted
+  `dist/` so the build-output test exercised the formatted source.
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Leopet** → `apps/snoutly` (react demo: componentdock-demo-snoutly.surge.sh) — category "Animal"
-2. **Pawpal** → `apps/groomly` (react demo: componentdock-demo-groomly.surge.sh) — category "Animal"
-3. **Petcare** → `apps/pawly` (react demo: componentdock-demo-pawly.surge.sh) — category "Animal"
+1. **Pawpal** → `apps/groomly` (react demo: componentdock-demo-groomly.surge.sh) — category "Animal"
+2. **Petcare** → `apps/pawly` (react demo: componentdock-demo-pawly.surge.sh) — category "Animal"
+3. **Petsitting** → `apps/pawstay` (react demo: componentdock-demo-pawstay.surge.sh) — category "Animal"
 
-2,900 entries not started — 1,678 unique source templates / 1,693 unique
+2,899 entries not started — 1,678 unique source templates / 1,693 unique
 design names across 83 categories (measured from TEMPLATES.md `grep`
 counts; the older hand-written "unique source designs" figure was not
-reproducible, so it was replaced with these). Horse Club's duplicate
-line at TEMPLATES.md:1112 is still `[ ]`, so the unique counts did not
-change at iteration 27.
+reproducible, so it was replaced with these). Leopet's duplicate
+line at TEMPLATES.md:440 is still `[ ]`, so the unique counts did not
+change at iteration 28.
 
 ## Open decisions / blockers
 
