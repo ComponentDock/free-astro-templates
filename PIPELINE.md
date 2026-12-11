@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 25 (2026-12-11). Iteration 0 = bootstrap (reference port
+- **Iteration:** 26 (2026-12-11). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -14,53 +14,58 @@
   iteration 18 = `apps/pop`; iteration 19 = `apps/glow`;
   iteration 20 = `apps/diamond`; iteration 21 = `apps/furhaven`;
   iteration 22 = `apps/pawcare`; iteration 23 = `apps/wagly`;
-  iteration 24 = `apps/barkly`; iteration 25 = `apps/houndly`.
-- **Current template:** `apps/houndly` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 24 = `apps/barkly`; iteration 25 = `apps/houndly`;
+  iteration 26 = `apps/harvest`.
+- **Current template:** `apps/harvest` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-11, iteration 25 — `apps/houndly`)
+## Last gates (measured 2026-12-11, iteration 26 — `apps/harvest`)
 
 | Gate | Command | Result |
 | ---- | ------- | ------ |
-| Spec | `npx openspec validate --specs` | 26 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly) |
-| Astro check | `npm run gate` step 1 (`astro check` per app; houndly = 25 files) | 0 errors, 0 warnings, 0 hints — all 26 apps clean |
+| Spec | `npx openspec validate --specs` | 27 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest) |
+| Astro check | `npm run check` (`astro check` per app; harvest = 26 files) | 0 errors, 0 warnings, 0 hints — all 27 apps clean |
 | Lint | `npx eslint .` | exit 0, 0 errors, 0 warnings (empty log) |
-| Tests + coverage | `npx vitest run` | 65 test files, 327/327 passed; coverage statements 100% (295/295), branches 100% (80/80), functions 100% (181/181), lines 100% (267/267) |
-| Build | `npm run build` | exit 0, 0 error lines; all 26 apps built; `apps/houndly` 1 page → `dist/index.html` (47,825 B) |
+| Tests + coverage | `npx vitest run` | 69 test files, 351/351 passed; coverage statements 100% (319/319), branches 100% (82/82), functions 100% (197/197), lines 100% (289/289) |
+| Build | `npm run build` | exit 0; all 27 apps built; `apps/harvest` 1 page → `dist/index.html` (56,679 B) |
 
 Gate order: `npm run gate` = check → lint → build → test (exit 0 for the
 whole chain). The build-output test builds `dist/` itself when it is
 missing, so test and build can run in either order. Provenance sweep:
-`grep -ri 'colorlib\|doglife' apps/houndly` = 0 hits (source name excluded
+`grep -ri 'colorlib\|farmie' apps/harvest` = 0 hits (source name excluded
 from `apps/*`, lives only in the spec/TEMPLATES.md/commits).
 
-Iteration 25 fidelity notes:
-- Four React islands (same set as barkly): `ThemeToggle` (dark-mode
-  flip), `FaqAccordion` (4 lorem questions, per-question expand/collapse),
-  `ContactForm` (5 controlled fields, reset on submit), `NewsletterForm`
-  (email clears on submit). Everything else static `.astro`: serif
-  (Vollkorn) headings, 10 green-check feature rows (`bg-mint` circles),
-  3 pricing cards (Basic/Professional burgundy `#9c2c2c`, Premium dark
-  `#212529`), 4 testimonials, 4 blog posts, 6 paw-icon service cards,
-  burgundy footer.
-- **Lesson:** Tailwind 4 tree-shakes `@theme` variables that no utility
-  references — `--color-brand-muted` (#f3d9d9) is declared for design
-  parity but never used in markup, so it does NOT appear in the built
-  CSS. The build-output test must assert only tokens a utility actually
-  consumes (barkly asserted its brand-muted because Trainers.astro uses
-  `text-brand-muted`).
-- React 19 types deprecate `FormEvent` — use `type SubmitEvent` from
-  'react' for form submit handlers (4 `astro check` hints otherwise).
-- FAQ test lesson (from iteration 24): assert the answer belonging to
-  the question you actually clicked.
+Iteration 26 fidelity notes:
+- Three React islands: `ThemeToggle` (dark-mode flip),
+  `NewsletterForm` (email clears on submit), `ContactForm` (4
+  controlled fields — Your Name / Your Email / Subject / Message —
+  reset on submit). Everything else static `.astro`: Karla (Google
+  Fonts) headings, 14 sections in reference order, 4 benefit icon
+  blocks, 4 numbered farm-to-table steps, 4 produce category cards,
+  4 product cards (one Sale badge with struck-through $29.99),
+  brand-green `#77b122` newsletter band, 6 practice cards with
+  overlaid icon circles, 3 testimonials, 4 news posts, 5 certification
+  badges, night `#303030` footer with address block.
+- lucide icon geometry (ShoppingCart, Award, Tractor, Leaf, Sprout,
+  Apple, Beef, Milk, Wheat, Flame, Send, MapPin, Phone, Mail,
+  CalendarDays, BadgeCheck, Recycle) ported as inline SVG — extracted
+  from the reference repo's `lucide-react/dist/esm/icons/*.mjs`
+  (`__iconData.node`) instead of hand-tracing paths.
+- Same `brand-muted` tree-shake rule as iteration 25: `#e8f5d5` is
+  declared but unused in markup, so the build test asserts only the
+  tokens utilities consume (`#77b122`, `#5c8a1a`, `#f8f9fa`,
+  `#303030`).
+- Carried lessons: React 19 types deprecate `FormEvent` — use
+  `type SubmitEvent` from 'react' for form submit handlers; FAQ-style
+  tests must assert the answer belonging to the question clicked.
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Farmie** → `apps/harvest` (react demo: componentdock-demo-harvest.surge.sh) — category "Farm"
-2. **Horse Club** → `apps/canter` (react demo: componentdock-demo-canter.surge.sh) — category "Animal & Pet"
-3. **Leopet** → `apps/snoutly` (react demo: componentdock-demo-snoutly.surge.sh) — category "Animal & Pet"
+1. **Horse Club** → `apps/canter` (react demo: componentdock-demo-canter.surge.sh) — category "Animal & Pet"
+2. **Leopet** → `apps/snoutly` (react demo: componentdock-demo-snoutly.surge.sh) — category "Animal & Pet"
+3. **Pawpal** → `apps/groomly` (react demo: componentdock-demo-groomly.surge.sh) — category "Animal & Pet"
 
-2,902 entries not started — 1,678 unique source templates / 1,693 unique
+2,901 entries not started — 1,678 unique source templates / 1,693 unique
 design names across 83 categories (measured from TEMPLATES.md `grep`
 counts; the older hand-written "unique source designs" figure was not
 reproducible, so it was replaced with these).
