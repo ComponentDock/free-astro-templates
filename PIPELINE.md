@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 24 (2026-12-11). Iteration 0 = bootstrap (reference port
+- **Iteration:** 25 (2026-12-11). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -14,48 +14,56 @@
   iteration 18 = `apps/pop`; iteration 19 = `apps/glow`;
   iteration 20 = `apps/diamond`; iteration 21 = `apps/furhaven`;
   iteration 22 = `apps/pawcare`; iteration 23 = `apps/wagly`;
-  iteration 24 = `apps/barkly`.
-- **Current template:** `apps/barkly` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 24 = `apps/barkly`; iteration 25 = `apps/houndly`.
+- **Current template:** `apps/houndly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-11, iteration 24 — `apps/barkly`)
+## Last gates (measured 2026-12-11, iteration 25 — `apps/houndly`)
 
 | Gate | Command | Result |
 | ---- | ------- | ------ |
-| Spec | `npm run spec:validate` | 25 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly) |
-| Astro check | `npm run gate` step 1 (`astro check` per app; barkly = 27 files) | 0 errors, 0 warnings, 0 hints — all 25 apps clean |
+| Spec | `npx openspec validate --specs` | 26 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly) |
+| Astro check | `npm run gate` step 1 (`astro check` per app; houndly = 25 files) | 0 errors, 0 warnings, 0 hints — all 26 apps clean |
 | Lint | `npx eslint .` | exit 0, 0 errors, 0 warnings (empty log) |
-| Tests + coverage | `npx vitest run` | 60 test files, 303/303 passed; coverage statements 100% (257/257), branches 100% (70/70), functions 100% (159/159), lines 100% (231/231) |
-| Build | `npm run build` | exit 0, 0 error lines; all 25 apps built; `apps/barkly` 1 page → `dist/index.html` (46,705 B) |
+| Tests + coverage | `npx vitest run` | 65 test files, 327/327 passed; coverage statements 100% (295/295), branches 100% (80/80), functions 100% (181/181), lines 100% (267/267) |
+| Build | `npm run build` | exit 0, 0 error lines; all 26 apps built; `apps/houndly` 1 page → `dist/index.html` (47,825 B) |
 
 Gate order: `npm run gate` = check → lint → build → test (exit 0 for the
 whole chain). The build-output test builds `dist/` itself when it is
 missing, so test and build can run in either order. Provenance sweep:
-`grep -ri 'colorlib\|dogger' apps/barkly` = 0 hits (source name excluded
+`grep -ri 'colorlib\|doglife' apps/houndly` = 0 hits (source name excluded
 from `apps/*`, lives only in the spec/TEMPLATES.md/commits).
 
-Iteration 24 fidelity notes:
-- Four React islands (most so far): `ThemeToggle` (dark-mode flip),
-  `FaqAccordion` (per-question expand/collapse), `ContactForm`
-  (controlled fields, reset on submit without navigating),
-  `NewsletterForm` (email input clears on submit). Everything else is
-  static `.astro` markup, including all lucide-geometry icons as inline
-  SVG (paw, play, chevron, calendar, stethoscope, sparkles, shield,
-  heart-pulse, wind, syringe, arrow, map-pin, phone, mail).
-- React 19 types deprecate `FormEvent` ("doesn't actually exist") — it
-  shows up as 4 `astro check` hints. Use `type SubmitEvent` from 'react'
-  (same pattern as vista's SearchForm) for form submit handlers.
-- Test lesson: assert the answer belonging to the question you actually
-  clicked — FAQ test initially checked question 3's answer after opening
-  questions 1–2 and failed with "Unable to find an element with the text".
+Iteration 25 fidelity notes:
+- Four React islands (same set as barkly): `ThemeToggle` (dark-mode
+  flip), `FaqAccordion` (4 lorem questions, per-question expand/collapse),
+  `ContactForm` (5 controlled fields, reset on submit), `NewsletterForm`
+  (email clears on submit). Everything else static `.astro`: serif
+  (Vollkorn) headings, 10 green-check feature rows (`bg-mint` circles),
+  3 pricing cards (Basic/Professional burgundy `#9c2c2c`, Premium dark
+  `#212529`), 4 testimonials, 4 blog posts, 6 paw-icon service cards,
+  burgundy footer.
+- **Lesson:** Tailwind 4 tree-shakes `@theme` variables that no utility
+  references — `--color-brand-muted` (#f3d9d9) is declared for design
+  parity but never used in markup, so it does NOT appear in the built
+  CSS. The build-output test must assert only tokens a utility actually
+  consumes (barkly asserted its brand-muted because Trainers.astro uses
+  `text-brand-muted`).
+- React 19 types deprecate `FormEvent` — use `type SubmitEvent` from
+  'react' for form submit handlers (4 `astro check` hints otherwise).
+- FAQ test lesson (from iteration 24): assert the answer belonging to
+  the question you actually clicked.
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Doglife** → `apps/houndly` (react demo: componentdock-demo-houndly.surge.sh) — category "Animal & Pet"
-2. **Farmie** → `apps/harvest` (react demo: componentdock-demo-harvest.surge.sh) — category "Farm"
-3. **Horse Club** → `apps/canter` (react demo: componentdock-demo-canter.surge.sh) — category "Animal & Pet"
+1. **Farmie** → `apps/harvest` (react demo: componentdock-demo-harvest.surge.sh) — category "Farm"
+2. **Horse Club** → `apps/canter` (react demo: componentdock-demo-canter.surge.sh) — category "Animal & Pet"
+3. **Leopet** → `apps/snoutly` (react demo: componentdock-demo-snoutly.surge.sh) — category "Animal & Pet"
 
-2,903 entries not started (1,715 unique source designs across 83 categories).
+2,902 entries not started — 1,678 unique source templates / 1,693 unique
+design names across 83 categories (measured from TEMPLATES.md `grep`
+counts; the older hand-written "unique source designs" figure was not
+reproducible, so it was replaced with these).
 
 ## Open decisions / blockers
 

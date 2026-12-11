@@ -21,7 +21,7 @@ and the Next.js twin; all three reuse the same assigned template names, so
 ## Status
 
 <!-- status:start -->
-- Checklist entries: 2928 · Done: 25 · In progress: 0 · Not started: 2903
+- Checklist entries: 2928 · Done: 26 · In progress: 0 · Not started: 2902
 <!-- status:end -->
 
 Legend: `[ ]` not started · `[~]` in progress · `[x]` done (see `TEMPLATES.md`).
