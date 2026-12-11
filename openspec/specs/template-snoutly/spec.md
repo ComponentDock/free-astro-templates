@@ -247,14 +247,14 @@ own credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit
-- [ ] Navigation bar — site name "Snoutly", phone `tel:` link, six section anchors, "Become a Volunteer" button, dark-mode toggle
-- [ ] Hero section — level-1 heading "Give your pet Best Care" with eyebrow, lead copy and both CTAs
-- [ ] About section — heading "We care your pet As you care" with image, copy and "About Us" button
-- [ ] Services section — heading "We Provide Best Services" with the three cards (Pet Surgeries, Pet Adoption, Pet Care)
-- [ ] Adoption section — heading "We need your help Adopt Us" with both counters and "Browse Now"
-- [ ] Testimonials section — heading "What Pet Owners Say" with three quotes
-- [ ] Footer — newsletter input + four link columns + three social links; newsletter island clears on submit
-- [ ] Page composition — exported HTML has banner/main/contentinfo landmarks, title "Snoutly — Pet Care Website Template", exactly two React islands
-- [ ] Coverage — 100% on the React islands (`ThemeToggle`, `NewsletterForm`); `.astro` files verified by `astro check` + the build-output test
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit
+- [x] Navigation bar — site name "Snoutly", phone `tel:` link, six section anchors, "Become a Volunteer" button, dark-mode toggle
+- [x] Hero section — level-1 heading "Give your pet Best Care" with eyebrow, lead copy and both CTAs
+- [x] About section — heading "We care your pet As you care" with image, copy and "About Us" button
+- [x] Services section — heading "We Provide Best Services" with the three cards (Pet Surgeries, Pet Adoption, Pet Care)
+- [x] Adoption section — heading "We need your help Adopt Us" with both counters and "Browse Now"
+- [x] Testimonials section — heading "What Pet Owners Say" with three quotes
+- [x] Footer — newsletter input + four link columns + three social links; newsletter island clears on submit
+- [x] Page composition — exported HTML has banner/main/contentinfo landmarks, title "Snoutly — Pet Care Website Template", exactly two React islands
+- [x] Coverage — 100% on the React islands (`ThemeToggle`, `NewsletterForm`); `.astro` files verified by `astro check` + the build-output test
