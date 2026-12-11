@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand teal #53c9bb — navbar hover, hero/about pills, service icon tints,
+     testimonial author lines; brand-strong #3fb3a4 is the hover tone. accent
+     #ff5b5b — the red "Browse Now" CTA. heading #415094 — purple headings.
+     paper #f9f9ff — hero and adoption bands. night #2c3563 — testimonial
+     band and footer (derived from the heading purple). Font: "Quicksand"
+     (400/500/600/700) for body + headings, via Google Fonts (loaded in
+     index.astro). */
+  --color-brand: #53c9bb;
+  --color-brand-strong: #3fb3a4;
+  --color-accent: #ff5b5b;
+  --color-heading: #415094;
+  --color-paper: #f9f9ff;
+  --color-night: #2c3563;
+  --font-sans: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
