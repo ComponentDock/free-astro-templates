@@ -1,0 +1,51 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import Welcome from '../components/Welcome.astro'
+import Highlights from '../components/Highlights.astro'
+import Pricing from '../components/Pricing.astro'
+import Faq from '../components/Faq.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Blog from '../components/Blog.astro'
+import Services from '../components/Services.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Houndly — Dog Care Website Template'
+const description =
+  'Houndly — a free dog care website template with a photo hero, welcome and vet intro blocks, a highlights checklist, a pricing table, an FAQ accordion, testimonials, a blog, services, and a contact form, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Vollkorn:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body
+    class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white"
+  >
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <Welcome />
+      <Highlights />
+      <Pricing />
+      <Faq />
+      <Testimonials />
+      <Blog />
+      <Services />
+      <Contact />
+    </main>
+    <Footer />
+  </body>
+</html>

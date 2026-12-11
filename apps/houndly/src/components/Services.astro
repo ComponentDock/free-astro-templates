@@ -1,0 +1,79 @@
+---
+/**
+ * Services — six paw-icon cards on the paper band; the paw is the same
+ * lucide-geometry inline SVG on every card (the reference repeats it).
+ */
+const services = [
+  {
+    title: 'Dog Checkup',
+    blurb: 'Regular wellness exams keep your dog healthy and catch small problems early.',
+  },
+  {
+    title: 'Dog Dermatology',
+    blurb: 'Expert care for itchy skin, allergies, and everything in between.',
+  },
+  {
+    title: 'For Strong Teeth',
+    blurb: 'Dental cleaning and checkups for a bright, healthy smile.',
+  },
+  {
+    title: 'Dog First Aid',
+    blurb: 'Quick, gentle treatment for cuts, scrapes, and minor injuries.',
+  },
+  {
+    title: 'Dog Dryer',
+    blurb: 'Calm, low-noise drying that leaves coats fluffy and clean.',
+  },
+  {
+    title: 'Expert Veterinarian',
+    blurb: 'Compassionate vets you can trust with your best friend health.',
+  },
+] as const
+---
+
+<section id="services" class="bg-paper py-14 dark:bg-gray-900 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-serif text-3xl font-extrabold text-black dark:text-white">
+      Our Services
+    </h2>
+    <p
+      class="mx-auto mt-4 max-w-xl text-center text-sm font-light leading-relaxed text-gray-500 dark:text-gray-400"
+    >
+      Everything your dog needs, from routine checkups to specialist care.
+    </p>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        services.map((service) => (
+          <article
+            class="flex flex-col items-center rounded-lg bg-white p-10 text-center shadow-sm transition-shadow hover:shadow-md dark:bg-gray-800"
+          >
+            <span class="flex h-20 w-20 items-center justify-center rounded-full bg-brand/15 text-brand">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-9 w-9"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="4" r="2"></circle>
+                <circle cx="18" cy="8" r="2"></circle>
+                <circle cx="20" cy="16" r="2"></circle>
+                <path
+                  d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"
+                ></path>
+              </svg>
+            </span>
+            <h3 class="mt-6 text-xl font-bold text-black dark:text-white">{service.title}</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-gray-500 dark:text-gray-400">
+              {service.blurb}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

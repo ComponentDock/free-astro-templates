@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand burgundy #9c2c2c — navbar link hover, hero/welcome pill buttons,
+     accordion open circle, feature-check circles, pricing Basic/Professional
+     cards, footer surface; brand-muted #f3d9d9 and brand-strong #7a2020 are
+     on-brand text tones. mint #71bc42 — the green feature checks in the
+     highlights columns. paper #f8f9fa — hero, highlights, testimonials and
+     services bands + the contact form card. night #212529 — the Premium
+     pricing card. Fonts: "Open Sans" (300/400/600/700) for UI and
+     "Vollkorn" (400/700, italic) serif for display headings and testimonial
+     quotes, both via Google Fonts (loaded in index.astro). */
+  --color-brand: #9c2c2c;
+  --color-brand-muted: #f3d9d9;
+  --color-brand-strong: #7a2020;
+  --color-mint: #71bc42;
+  --color-paper: #f8f9fa;
+  --color-night: #212529;
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Vollkorn', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

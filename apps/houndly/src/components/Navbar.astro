@@ -1,0 +1,41 @@
+---
+/**
+ * Site header — static markup (white bar, brand wordmark, seven section
+ * anchors) plus the ThemeToggle island for the dark-mode flip.
+ */
+import ThemeToggle from './ThemeToggle'
+
+const links = [
+  { label: 'Home', href: '#top' },
+  { label: 'About', href: '#about' },
+  { label: 'Doctor', href: '#doctor' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Services', href: '#services' },
+  { label: 'Contact', href: '#contact' },
+] as const
+---
+
+<header class="bg-white/95 backdrop-blur dark:bg-gray-950/95">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <a href="#top" class="text-2xl font-extrabold text-black dark:text-white">
+      hound<span class="text-brand">ly</span>
+    </a>
+
+    <div class="flex items-center gap-4">
+      <nav class="hidden items-center lg:flex" aria-label="Main">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              class="px-4 py-2 text-sm font-medium text-gray-800 transition-colors hover:text-brand dark:text-gray-200 dark:hover:text-brand"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

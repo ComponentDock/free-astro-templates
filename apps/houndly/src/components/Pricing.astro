@@ -1,0 +1,55 @@
+---
+/**
+ * Pricing — three plan cards (Basic/Professional burgundy, Premium dark),
+ * each with the shared feature list and a black pill button. Static markup.
+ */
+const plans = [
+  { name: 'Basic', price: '$50', dark: false },
+  { name: 'Premium', price: '$100', dark: true },
+  { name: 'Professional', price: '$200', dark: false },
+] as const
+
+const features = [
+  'Officia quaerat eaque neque',
+  'Possimus aut consequuntur incidunt',
+  'Lorem ipsum dolor sit amet',
+  'Consectetur adipisicing elit',
+  'Dolorum esse odio quas architecto sint',
+] as const
+---
+
+<section id="pricing" class="py-14 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-serif text-3xl font-extrabold text-black dark:text-white">
+      Pricing Table
+    </h2>
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {
+        plans.map((plan) => (
+          <article class={`p-8 text-center md:p-10 ${plan.dark ? 'bg-night' : 'bg-brand'}`}>
+            <h3 class="text-xl font-bold text-white">{plan.name}</h3>
+            <p class="mt-4 text-5xl font-extrabold text-white">
+              <span class="align-top text-2xl">$</span>
+              {plan.price.slice(1)}
+              <span class="block text-sm font-light text-white/60">per year</span>
+            </p>
+            <ul class="mt-8 space-y-4 text-left text-sm font-light text-white">
+              {features.map((feature) => (
+                <li class="flex items-start gap-3">
+                  <span aria-hidden="true">›</span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#contact"
+              class="mt-10 inline-block rounded-full bg-black px-10 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black"
+            >
+              Buy Now
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
