@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 20 (2026-12-11). Iteration 0 = bootstrap (reference port
+- **Iteration:** 21 (2026-12-11). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -12,37 +12,41 @@
   iteration 14 = `apps/slice`; iteration 15 = `apps/punch`;
   iteration 16 = `apps/query`; iteration 17 = `apps/glitch`;
   iteration 18 = `apps/pop`; iteration 19 = `apps/glow`;
-  iteration 20 = `apps/diamond`.
-- **Current template:** `apps/diamond` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 20 = `apps/diamond`; iteration 21 = `apps/furhaven`.
+- **Current template:** `apps/furhaven` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-11, iteration 20 — `apps/diamond`)
+## Last gates (measured 2026-12-11, iteration 21 — `apps/furhaven`)
 
 | Gate | Command | Result |
 | ---- | ------- | ------ |
-| Spec | `npm run spec:validate` | 21 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond) |
-| Astro check | `npx astro check` (in `apps/diamond`) | 0 errors, 0 warnings, 0 hints (8 files) |
+| Spec | `npm run spec:validate` | 22 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven) |
+| Astro check | `npx astro check` (in `apps/furhaven`) | 0 errors, 0 warnings, 0 hints (18 files) |
 | Lint | `npx eslint .` | exit 0, 0 errors, 0 warnings (empty log) |
-| Tests + coverage | `npx vitest run` | 48 test files, 233/233 passed; coverage statements 100% (185/185), branches 100% (52/52), functions 100% (115/115), lines 100% (165/165) |
-| Build | `npm run build` | exit 0, 0 error lines; all 21 apps built; `apps/diamond` 1 page → `dist/index.html` (11,209 B) |
+| Tests + coverage | `npx vitest run` | 50 test files, 246/246 passed; coverage statements 100% (193/193), branches 100% (54/54), functions 100% (120/120), lines 100% (172/172) |
+| Build | `npm run build` | exit 0, 0 error lines; all 22 apps built; `apps/furhaven` 1 page → `dist/index.html` (25,075 B) |
 
 Gate order: `npm run gate` = check → lint → build → test. The build-output
 test builds `dist/` itself when it is missing, so test and build can run in
-either order. Provenance sweep: `grep -ri colorlib apps/diamond` = 0 hits.
+either order. Provenance sweep: `grep -ri colorlib apps/furhaven` = 0 hits.
 
 Note: `@types/react` 19.3.3 deprecates `FormEvent`/`FormEventHandler`
 (`astro check` flags them as hints) — use `SubmitEvent<T>` / `SubmitEventHandler<T>`
 in island event handlers.
 
-Provenance sweep (iteration 20): `grep -ri colorlib apps/diamond` = 0 hits.
+Provenance sweep (iteration 21): `grep -ri colorlib apps/furhaven` = 0 hits.
+
+Test fix during iteration 21: the exported stylesheet minifies hex colors
+(`#222222` → `#222`, `#777777` → `#777`) — the build-output assertions now
+check the minified forms.
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Animal Shelter** → `apps/furhaven` (react demo: componentdock-demo-furhaven.surge.sh) — category "Animal & Pet"
-2. **Anipat** → `apps/pawcare` (react demo: componentdock-demo-pawcare.surge.sh) — category "Animal & Pet"
-3. **Breed** → `apps/wagly` (react demo: componentdock-demo-wagly.surge.sh) — category "Animal & Pet"
+1. **Anipat** → `apps/pawcare` (react demo: componentdock-demo-pawcare.surge.sh) — category "Animal & Pet"
+2. **Breed** → `apps/wagly` (react demo: componentdock-demo-wagly.surge.sh) — category "Animal & Pet"
+3. **Dogger** → `apps/barkly` (react demo: componentdock-demo-barkly.surge.sh) — category "Animal & Pet"
 
-2,907 entries not started (1,715 unique source designs across 83 categories).
+2,906 entries not started (1,715 unique source designs across 83 categories).
 
 ## Open decisions / blockers
 

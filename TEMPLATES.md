@@ -37,7 +37,7 @@
 
 ## Animal (13)
 
-- [~] **Animal Shelter** — [colorlib](https://colorlib.com/wp/template/animal-shelter/) · [react demo](https://componentdock-demo-furhaven.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/animalshelter-free-template-1.jpg)
+- [x] **Animal Shelter** — [colorlib](https://colorlib.com/wp/template/animal-shelter/) · [react demo](https://componentdock-demo-furhaven.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/animalshelter-free-template-1.jpg)
 - [ ] **Anipat** — [colorlib](https://colorlib.com/wp/template/anipat/) · [react demo](https://componentdock-demo-pawcare.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/anipat-free-template.jpg)
 - [ ] **Breed** — [colorlib](https://colorlib.com/wp/template/breed/) · [react demo](https://componentdock-demo-wagly.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/breed-free-template.jpg)
 - [ ] **Dogger** — [colorlib](https://colorlib.com/wp/template/dogger/) · [react demo](https://componentdock-demo-barkly.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/dogger-free-template.jpg)
