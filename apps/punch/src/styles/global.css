@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand orange #ff6300 — the original "Go TO Homepage" button background;
+     ink #211b19 — the near-black "Oops!" display and CTA hover fill.
+     Original font: "Montserrat" (weights 200/400/700) via Google Fonts
+     (loaded in index.astro's <head>). */
+  --color-brand: #ff6300;
+  --color-ink: #211b19;
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
