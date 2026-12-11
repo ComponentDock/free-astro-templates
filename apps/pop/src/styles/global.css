@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand pink #ff508e — the giant "404" display and the "Search" button
+     background. Accent teal #39b1cb — the "Return To Homepage" link and
+     arrow. Ink #222 — heading/link text; frost #f8fafb — the search input
+     background. Fonts: "Fredoka One" (display) and "Raleway" (400/700) via
+     Google Fonts (loaded in index.astro's <head>). */
+  --color-brand: #ff508e;
+  --color-accent: #39b1cb;
+  --color-ink: #222;
+  --color-frost: #f8fafb;
+  --font-sans: 'Raleway', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fredoka One', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

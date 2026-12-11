@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 17 (2026-12-11). Iteration 0 = bootstrap (reference port
+- **Iteration:** 18 (2026-12-11). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -10,37 +10,38 @@
   iteration 10 = `apps/cove`; iteration 11 = `apps/nova`;
   iteration 12 = `apps/sky`; iteration 13 = `apps/azure`;
   iteration 14 = `apps/slice`; iteration 15 = `apps/punch`;
-  iteration 16 = `apps/query`; iteration 17 = `apps/glitch`.
-- **Current template:** `apps/glitch` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 16 = `apps/query`; iteration 17 = `apps/glitch`;
+  iteration 18 = `apps/pop`.
+- **Current template:** `apps/pop` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-11, iteration 17 — `apps/glitch`)
+## Last gates (measured 2026-12-11, iteration 18 — `apps/pop`)
 
 | Gate | Command | Result |
 | ---- | ------- | ------ |
-| Spec | `npm run spec:validate` | 18 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch) |
-| Astro check | `npx astro check` (in `apps/glitch`) | 0 errors, 0 warnings, 0 hints |
+| Spec | `npm run spec:validate` | 19 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop) |
+| Astro check | `npx astro check` (in `apps/pop`) | 0 errors, 0 warnings, 0 hints |
 | Lint | `npx eslint .` | exit 0, 0 errors, 0 warnings |
-| Tests + coverage | `npx vitest run` | 42 test files, 206/206 passed; coverage statements 100% (161/161), branches 100% (46/46), functions 100% (100/100), lines 100% (144/144) |
-| Build | `npm run build` | exit 0, 0 error lines; all 18 apps built; `apps/glitch` 1 page → `dist/index.html` (10,980 B) |
+| Tests + coverage | `npx vitest run` | 44 test files, 215/215 passed; coverage statements 100% (169/169), branches 100% (48/48), functions 100% (105/105), lines 100% (151/151) |
+| Build | `npm run build` | exit 0, 0 error lines; all 19 apps built; `apps/pop` 1 page → `dist/index.html` (11,801 B) |
 
 Gate order: `npm run gate` = check → lint → build → test. The build-output
 test builds `dist/` itself when it is missing, so test and build can run in
-either order. Provenance sweep: `grep -ri colorlib apps/glitch` = 0 hits.
+either order. Provenance sweep: `grep -ri colorlib apps/pop` = 0 hits.
 
 Note: `@types/react` 19.3.3 deprecates `FormEvent`/`FormEventHandler`
 (`astro check` flags them as hints) — use `SubmitEvent<T>` / `SubmitEventHandler<T>`
 in island event handlers.
 
-Provenance sweep (iteration 17): `grep -ri colorlib apps/glitch` = 0 hits.
+Provenance sweep (iteration 18): `grep -ri colorlib apps/pop` = 0 hits.
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Colorlib Error 404 7** → `apps/pop` (react demo: componentdock-demo-pop.surge.sh) — category "404 Error"
-2. **Colorlib Error 404 8** → `apps/glow` (react demo: componentdock-demo-glow.surge.sh) — category "404 Error"
-3. **Colorlib Error 404 9** → `apps/diamond` (react demo: componentdock-demo-diamond.surge.sh) — category "404 Error"
+1. **Colorlib Error 404 8** → `apps/glow` (react demo: componentdock-demo-glow.surge.sh) — category "404 Error"
+2. **Colorlib Error 404 9** → `apps/diamond` (react demo: componentdock-demo-diamond.surge.sh) — category "404 Error"
+3. **Animal Shelter** → `apps/furhaven` (react demo: componentdock-demo-furhaven.surge.sh) — category "Animal & Pet"
 
-2,910 entries not started (1,715 unique source designs across 83 categories).
+2,909 entries not started (1,715 unique source designs across 83 categories).
 
 ## Open decisions / blockers
 
