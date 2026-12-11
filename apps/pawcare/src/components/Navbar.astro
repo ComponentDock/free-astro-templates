@@ -1,0 +1,31 @@
+---
+/**
+ * Site header — static markup (section anchors, no behaviour) plus the
+ * ThemeToggle island for the dark-mode flip.
+ */
+import ThemeToggle from './ThemeToggle'
+---
+
+<header class="border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Pawcare</span>
+
+    <div class="flex items-center gap-4">
+      <nav class="hidden items-center gap-4 sm:flex">
+        <a
+          href="#about"
+          class="text-sm font-medium text-gray-600 transition-colors hover:text-brand dark:text-gray-300 dark:hover:text-brand"
+        >
+          About
+        </a>
+        <a
+          href="#contact"
+          class="text-sm font-medium text-gray-600 transition-colors hover:text-brand dark:text-gray-300 dark:hover:text-brand"
+        >
+          Contact
+        </a>
+      </nav>
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

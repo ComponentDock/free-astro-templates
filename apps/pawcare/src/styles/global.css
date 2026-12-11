@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand red-orange #ff3500 — the outlined CTA border/text and its hover
+     fill; paper #f9f9ff — the services and testimonial bands; lavender
+     #f0e9ff — the service icon chip; ink #222222 — headings; mist #999999 —
+     body text; night #222222 — the dark CTA band and footer surface (the
+     reference stylesheet paints dark surfaces #222222). Font: "Poppins"
+     (300/400/500/600) via Google Fonts (loaded in index.astro's <head>). */
+  --color-brand: #ff3500;
+  --color-paper: #f9f9ff;
+  --color-lavender: #f0e9ff;
+  --color-ink: #222222;
+  --color-mist: #999999;
+  --color-night: #222222;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
