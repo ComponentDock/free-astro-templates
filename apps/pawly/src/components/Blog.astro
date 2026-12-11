@@ -1,0 +1,54 @@
+---
+const posts = [
+  {
+    title: 'Amazing Places To Visit In Summer',
+    seed: 'pawly-blog-1',
+    excerpt:
+      'Planning a summer trip? Here are the most pet-friendly destinations to explore together.',
+  },
+  {
+    title: 'Developing Creativithout Losing Visual',
+    seed: 'pawly-blog-2',
+    excerpt: 'Simple enrichment games that keep your pet sharp, engaged, and wonderfully creative.',
+  },
+  {
+    title: 'Winter Photography Tips from Glenn',
+    seed: 'pawly-blog-3',
+    excerpt: 'Capture the perfect winter portrait of your furry friend with these expert tips.',
+  },
+] as const
+---
+
+<section id="blog" class="py-14 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-navy dark:text-white">Our Recent Blog</h2>
+    <p class="mx-auto mt-4 max-w-xl text-center font-light text-muted dark:text-gray-400">
+      Tips and stories from our team of pet experts.
+    </p>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <article class="overflow-hidden rounded-lg bg-white shadow-sm dark:bg-gray-800">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/480/320`}
+            alt=""
+            loading="lazy"
+            class="w-full object-cover"
+          />
+          <div class="p-7">
+            <p class="text-xs font-semibold uppercase tracking-wide text-brand">Pet Care Tips</p>
+            <h3 class="mt-3 text-lg font-bold text-navy dark:text-white">{post.title}</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-muted dark:text-gray-400">
+              {post.excerpt}
+            </p>
+            <a
+              href="#blog"
+              class="mt-5 inline-block text-sm font-bold uppercase tracking-wide text-brand transition-colors hover:text-red-600"
+            >
+              Read More
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

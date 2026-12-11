@@ -1,0 +1,33 @@
+---
+const contact = '#contact'
+---
+
+<section id="top" class="relative overflow-hidden bg-paper dark:bg-gray-900">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-20 sm:px-6 md:flex-row md:py-28">
+    <div class="flex-1 text-center md:text-left">
+      <h1 class="text-4xl font-extrabold leading-tight text-navy sm:text-5xl lg:text-6xl dark:text-white">
+        We Care Your Pets.
+      </h1>
+      <p class="mt-6 max-w-md text-lg font-light leading-relaxed text-muted dark:text-gray-400">
+        Your pets deserve the very best care — comfortable boarding, gentle treatment, and complete
+        peace of mind while you are away.
+      </p>
+      <div class="mt-8">
+        <a
+          href={contact}
+          class="inline-block rounded-full bg-brand px-10 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-red-600"
+        >
+          Contact Now
+        </a>
+      </div>
+    </div>
+    <div class="flex-1">
+      <img
+        src="https://picsum.photos/seed/pawly-hero/640/520"
+        alt=""
+        class="mx-auto w-full max-w-md rounded-lg"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>

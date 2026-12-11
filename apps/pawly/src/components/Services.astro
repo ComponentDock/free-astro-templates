@@ -1,0 +1,105 @@
+---
+/**
+ * Three pet service cards — static markup with lucide geometries (House,
+ * Stethoscope, Syringe) inlined as SVG paths, ported from the reference
+ * design's multi-color icon palette.
+ */
+type IconGeometry = { paths: string[]; circles: { cx: number; cy: number; r: number }[] }
+
+const services: {
+  title: string
+  copy: string
+  tint: string
+  icon: IconGeometry
+}[] = [
+  {
+    title: 'Pet Boarding',
+    copy: 'A safe, cozy home away from home with round-the-clock supervision and daily playtime.',
+    tint: 'bg-[#4cd3e3]/15 text-[#38a4ff]',
+    icon: {
+      paths: [
+        'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8',
+        'M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+      ],
+      circles: [],
+    },
+  },
+  {
+    title: 'Pet Treatment',
+    copy: 'Gentle, experienced veterinary care to keep your pets healthy, happy, and pain-free.',
+    tint: 'bg-[#f4e700]/20 text-[#f44a40]',
+    icon: {
+      paths: [
+        'M11 2v2',
+        'M5 2v2',
+        'M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1',
+        'M8 15a6 6 0 0 0 12 0v-3',
+      ],
+      circles: [{ cx: 20, cy: 10, r: 2 }],
+    },
+  },
+  {
+    title: 'Vaccinations',
+    copy: 'Complete vaccination schedules that protect your pets from preventable diseases.',
+    tint: 'bg-[#38a4ff]/15 text-[#4cd3e3]',
+    icon: {
+      paths: [
+        'm18 2 4 4',
+        'm17 7 3-3',
+        'M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5',
+        'm9 11 4 4',
+        'm5 19-3 3',
+        'm14 4 6 6',
+      ],
+      circles: [],
+    },
+  },
+]
+---
+
+<section id="services" class="py-14 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-navy dark:text-white">
+      Best Pet Care Services
+    </h2>
+    <p class="mx-auto mt-4 max-w-xl text-center font-light text-muted dark:text-gray-400">
+      Everything your pet needs, under one caring roof.
+    </p>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map(({ title, copy, tint, icon }) => (
+        <article class="rounded-lg border border-gray-100 bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-800">
+          <span class={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${tint}`}>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-8 w-8"
+              aria-hidden="true"
+            >
+              {icon.paths.map((d) => (
+                <path d={d} />
+              ))}
+              {icon.circles.map((circle) => (
+                <circle cx={circle.cx} cy={circle.cy} r={circle.r} />
+              ))}
+            </svg>
+          </span>
+          <h3 class="mt-5 text-lg font-bold text-navy dark:text-white">{title}</h3>
+          <p class="mt-3 text-sm font-light leading-relaxed text-muted dark:text-gray-400">
+            {copy}
+          </p>
+          <a
+            href="#contact"
+            class="mt-5 inline-block text-sm font-bold uppercase tracking-wide text-brand transition-colors hover:text-red-600"
+          >
+            Read More
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

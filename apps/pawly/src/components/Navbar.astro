@@ -1,0 +1,57 @@
+---
+/**
+ * Site header — static markup (white bar, brand wordmark, five section
+ * anchors, red phone pill) plus the ThemeToggle island for the dark-mode
+ * flip. The design has no other behaviour, so nothing else is hydrated.
+ */
+import ThemeToggle from './ThemeToggle'
+
+const links = [
+  { label: 'Home', href: '#top' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Contact', href: '#contact' },
+] as const
+---
+
+<header class="bg-white/95 backdrop-blur dark:bg-gray-950/95">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <a href="#top" class="text-2xl font-extrabold text-black dark:text-white">
+      paw<span class="text-brand">ly</span>
+    </a>
+
+    <div class="flex items-center gap-4">
+      <nav aria-label="Main" class="hidden items-center lg:flex">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class="px-4 py-2 text-sm font-semibold uppercase tracking-wide text-gray-800 transition-colors hover:text-brand dark:text-gray-200 dark:hover:text-brand"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <a
+        href="tel:+01654066456"
+        class="hidden items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-red-600 md:flex"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-4 w-4"
+          aria-hidden="true"
+        >
+          <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
+        </svg>
+        01654.066.456
+      </a>
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>
