@@ -1,0 +1,128 @@
+---
+/** Services — six cards on the paper band, lucide-geometry inline SVG icons. */
+const services = [
+  {
+    title: 'Dog Checkup',
+    blurb: 'Regular wellness exams keep your dog healthy and catch small problems early.',
+    icon: [
+      ['path', 'M11 2v2'],
+      ['path', 'M5 2v2'],
+      ['path', 'M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1'],
+      ['path', 'M8 15a6 6 0 0 0 12 0v-3'],
+      ['circle', '20,10,2'],
+    ],
+  },
+  {
+    title: 'Dog Dermatology',
+    blurb: 'Expert care for itchy skin, allergies, and everything in between.',
+    icon: [
+      [
+        'path',
+        'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
+      ],
+      ['path', 'M20 2v4'],
+      ['path', 'M22 4h-4'],
+      ['circle', '4,20,2'],
+    ],
+  },
+  {
+    title: 'For Strong Teeth',
+    blurb: 'Dental cleaning and checkups for a bright, healthy smile.',
+    icon: [
+      [
+        'path',
+        'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+      ],
+      ['path', 'm9 12 2 2 4-4'],
+    ],
+  },
+  {
+    title: 'Dog First Aid',
+    blurb: 'Quick, gentle treatment for cuts, scrapes, and minor injuries.',
+    icon: [
+      [
+        'path',
+        'M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5',
+      ],
+      ['path', 'M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27'],
+    ],
+  },
+  {
+    title: 'Dog Dryer',
+    blurb: 'Calm, low-noise drying that leaves coats fluffy and clean.',
+    icon: [
+      ['path', 'M12.8 19.6A2 2 0 1 0 14 16H2'],
+      ['path', 'M17.5 8a2.5 2.5 0 1 1 2 4H2'],
+      ['path', 'M9.8 4.4A2 2 0 1 1 11 8H2'],
+    ],
+  },
+  {
+    title: 'Expert Veterinarian',
+    blurb: 'Compassionate vets you can trust with your best friend health.',
+    icon: [
+      ['path', 'm18 2 4 4'],
+      ['path', 'm17 7 3-3'],
+      [
+        'path',
+        'M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5',
+      ],
+      ['path', 'm9 11 4 4'],
+      ['path', 'm5 19-3 3'],
+      ['path', 'm14 4 6 6'],
+    ],
+  },
+] as const
+
+/** Render one lucide-geometry icon: stroke paths + circles (`cx,cy,r`). */
+function iconAttrs(shape: readonly [string, string]) {
+  if (shape[0] === 'circle') {
+    const [cx, cy, r] = shape[1].split(',')
+    return { cx, cy, r }
+  }
+  return { d: shape[1] }
+}
+---
+
+<section id="services" class="bg-paper py-14 dark:bg-gray-900 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-black dark:text-white">Our Services</h2>
+    <p
+      class="mx-auto mt-4 max-w-xl text-center text-sm font-light leading-relaxed text-gray-500 dark:text-gray-400"
+    >
+      Everything your dog needs, from routine checkups to specialist care.
+    </p>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        services.map((service) => (
+          <article class="flex flex-col items-center rounded-lg bg-white p-10 text-center shadow-sm transition-shadow hover:shadow-md dark:bg-gray-800">
+            <span class="flex h-20 w-20 items-center justify-center rounded-full bg-brand/15 text-brand">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-9 w-9"
+                aria-hidden="true"
+              >
+                {service.icon.map((shape) =>
+                  shape[0] === 'circle' ? (
+                    <circle {...iconAttrs(shape)} />
+                  ) : (
+                    <path {...iconAttrs(shape)} />
+                  ),
+                )}
+              </svg>
+            </span>
+            <h3 class="mt-6 text-xl font-bold text-black dark:text-white">{service.title}</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-gray-500 dark:text-gray-400">
+              {service.blurb}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

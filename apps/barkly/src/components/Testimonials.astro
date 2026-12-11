@@ -1,0 +1,47 @@
+---
+/** Testimonials — four quote cards on the paper band, Vollkorn italic. */
+const testimonials = [
+  {
+    author: 'Ricky Fisher',
+    quote:
+      'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.',
+  },
+  {
+    author: 'Ken Davis',
+    quote:
+      'Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.',
+  },
+  {
+    author: 'Mellisa Griffin',
+    quote:
+      'A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+  },
+  {
+    author: 'Robert Steward',
+    quote:
+      'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life.',
+  },
+] as const
+---
+
+<section id="testimonials" class="bg-paper py-14 dark:bg-gray-900 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-black dark:text-white">
+      Happy Customers
+    </h2>
+    <div class="mt-14 grid gap-8 md:grid-cols-2">
+      {
+        testimonials.map(({ author, quote }) => (
+          <figure class="m-0">
+            <blockquote class="rounded-lg bg-brand p-6 font-serif text-lg italic leading-relaxed text-black shadow-lg">
+              {quote}
+            </blockquote>
+            <figcaption class="mt-5 text-sm font-semibold text-gray-600 dark:text-gray-300">
+              {author}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

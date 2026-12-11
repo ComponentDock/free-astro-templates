@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand sage green #a2c0be — navbar link hover, "Read More" / primary pill
+     buttons, accordion open circle, testimonial blockquote background,
+     trainers + pricing section background, form focus borders;
+     brand-muted #567876 and brand-strong #405a58 — body text and headings
+     painted on the brand background. paper #f8f9fa — light section bands and
+     the contact form card; night #333333 — the footer surface.
+     Fonts: "Open Sans" (300/400/600/700) for UI and "Vollkorn" italic serif
+     for testimonial quotes, both via Google Fonts (loaded in index.astro). */
+  --color-brand: #a2c0be;
+  --color-brand-muted: #567876;
+  --color-brand-strong: #405a58;
+  --color-paper: #f8f9fa;
+  --color-night: #333333;
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Vollkorn', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

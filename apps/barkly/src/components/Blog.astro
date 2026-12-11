@@ -1,0 +1,86 @@
+---
+/** Blog — four post cards with a shared post-meta date. */
+const posts = [
+  {
+    title: '5 Things You Need To Know About Dog Massage',
+    excerpt:
+      'Gentle massage eases stiff joints, improves circulation, and deepens the bond between you and your dog.',
+    seed: 'barkly-blog-1',
+  },
+  {
+    title: 'How to Choose the Right Dog Food',
+    excerpt:
+      'Look at the first five ingredients, match the formula to your dog age and activity, and switch gradually.',
+    seed: 'barkly-blog-2',
+  },
+  {
+    title: 'Why Regular Walks Keep Dogs Happy',
+    excerpt:
+      'Daily walks provide exercise, mental stimulation, and the scents and sights dogs naturally crave.',
+    seed: 'barkly-blog-3',
+  },
+  {
+    title: 'Understanding Your Dog Body Language',
+    excerpt:
+      'A wagging tail, relaxed ears, and soft eyes all carry meaning — learn to read what your dog is saying.',
+    seed: 'barkly-blog-4',
+  },
+] as const
+---
+
+<section id="blog" class="py-14 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-black dark:text-white">Barkly Blog</h2>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        posts.map((post) => (
+          <article class="flex flex-col">
+            <img
+              src={`https://picsum.photos/seed/${post.seed}/480/320`}
+              alt=""
+              loading="lazy"
+              class="w-full rounded-lg object-cover"
+            />
+            <div class="mt-5 flex flex-1 flex-col">
+              <p class="flex items-center gap-2 text-xs font-medium text-gray-400 dark:text-gray-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-3.5 w-3.5"
+                  aria-hidden="true"
+                >
+                  <path d="M8 2v3"></path>
+                  <path d="M16 2v3"></path>
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M8 13h.01"></path>
+                  <path d="M12 13h.01"></path>
+                  <path d="M16 13h.01"></path>
+                  <path d="M8 17h.01"></path>
+                  <path d="M12 17h.01"></path>
+                  <path d="M16 17h.01"></path>
+                </svg>
+                April 17, 2019
+              </p>
+              <h3 class="mt-3 text-base font-bold leading-snug text-black dark:text-white">
+                {post.title}
+              </h3>
+              <p class="mt-3 text-sm font-light leading-relaxed text-gray-500 dark:text-gray-400">
+                {post.excerpt}
+              </p>
+              <a
+                href="#blog"
+                class="mt-4 text-sm font-semibold text-brand transition-colors hover:text-black dark:hover:text-white"
+              >Read more</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

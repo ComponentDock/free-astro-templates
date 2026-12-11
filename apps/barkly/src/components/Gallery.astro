@@ -1,0 +1,29 @@
+---
+/** Photo gallery — six seeded photos, first one wide. */
+const photos = [
+  { seed: 'barkly-gallery-1' },
+  { seed: 'barkly-gallery-2' },
+  { seed: 'barkly-gallery-3' },
+  { seed: 'barkly-gallery-4' },
+  { seed: 'barkly-gallery-5' },
+  { seed: 'barkly-gallery-6' },
+] as const
+---
+
+<section id="gallery" class="py-14 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-black dark:text-white">Photo Gallery</h2>
+    <div class="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3">
+      {
+        photos.map((photo, index) => (
+          <img
+            src={`https://picsum.photos/seed/${photo.seed}/640/480`}
+            alt=""
+            loading="lazy"
+            class={`w-full rounded-lg object-cover ${index === 0 ? 'aspect-[4/3]' : 'aspect-square'}`}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
