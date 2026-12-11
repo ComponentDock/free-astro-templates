@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand amber #ffa200 — the rotated diamond badge background; smoke #8f8f8f
+     — the pill "Go to homepage" button background; charcoal #2c2c2c — the
+     pill hover background. Font: "Cabin" (400/700) via Google Fonts (loaded
+     in index.astro's <head>). */
+  --color-brand: #ffa200;
+  --color-smoke: #8f8f8f;
+  --color-charcoal: #2c2c2c;
+  --font-sans: 'Cabin', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
