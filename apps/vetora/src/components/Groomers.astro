@@ -1,0 +1,32 @@
+---
+/**
+ * Groomers — paper band with four team cards (seeded portrait photos).
+ */
+const groomers = [
+  { name: 'Lloyd Wilson', role: 'CEO, Founder' },
+  { name: 'Rachel Parker', role: 'Trainer' },
+  { name: 'Ian Smith', role: 'Groomer' },
+  { name: 'Alicia Henderson', role: 'Groomer' },
+]
+---
+
+<section id="groomers" class="bg-paper py-16 dark:bg-gray-900 md:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-black text-gray-900 sm:text-4xl dark:text-white">
+      Our Groomers
+    </h2>
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {groomers.map((groomer, index) => (
+        <article class="rounded-2xl bg-white p-6 text-center shadow-sm dark:bg-gray-800">
+          <img
+            src={`https://picsum.photos/seed/vetora-groomer-${index + 1}/300/300`}
+            alt={`Portrait of ${groomer.name}`}
+            class="mx-auto h-32 w-32 rounded-full object-cover"
+          />
+          <h3 class="mt-5 text-lg font-bold text-gray-900 dark:text-white">{groomer.name}</h3>
+          <p class="mt-1 text-sm font-semibold text-brand">{groomer.role}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

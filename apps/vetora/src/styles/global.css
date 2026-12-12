@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand pink #fd4c82 — primary buttons, hero eyebrow, heading accents;
+     brand-strong #e0356b — hover tone; accent green #91c235 — services
+     checklist icons; paper #f8f9fa — light section bands; night #1a1a2e —
+     footer surface. Font: "Roboto" (400/500/700/900) via Google Fonts
+     (loaded in index.astro). */
+  --color-brand: #fd4c82;
+  --color-brand-strong: #e0356b;
+  --color-accent: #91c235;
+  --color-paper: #f8f9fa;
+  --color-night: #1a1a2e;
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

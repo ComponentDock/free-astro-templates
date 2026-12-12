@@ -1,0 +1,73 @@
+---
+/**
+ * Services — heading, four stat cards, appointment CTA and the offered
+ * services checklist (CircleCheck lucide geometry inlined as SVG).
+ */
+const stats = [
+  { value: '500+', label: 'Qualified Groomer' },
+  { value: '20+', label: 'Years of Experienced' },
+  { value: '850+', label: 'Animal Lover' },
+  { value: '1200+', label: 'Best Pet Care' },
+]
+
+const offeredServices = ['Pet Adoption', 'Pet Grooming', 'Vaccination']
+---
+
+<section id="services" class="py-16 dark:bg-gray-950 md:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-center text-sm font-bold uppercase tracking-[0.3em] text-brand">
+      Welcome to Vetora
+    </p>
+    <h2 class="mx-auto mt-4 max-w-2xl text-center text-3xl font-black text-gray-900 sm:text-4xl dark:text-white">
+      We Are Best Agency For Your Pets
+    </h2>
+    <p class="mx-auto mt-5 max-w-2xl text-center text-base font-medium text-gray-500 dark:text-gray-400">
+      A small river named Duden flows by their place and supplies it with the necessary regelialia —
+      a paradisematic country where roasted parts of sentences fly into your mouth.
+    </p>
+
+    <dl class="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div class="rounded-2xl bg-paper p-6 text-center dark:bg-gray-900">
+          <dt class="text-3xl font-black text-brand">{stat.value}</dt>
+          <dd class="mt-2 text-sm font-semibold text-gray-600 dark:text-gray-300">{stat.label}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="mt-12 flex flex-col items-center gap-8 lg:flex-row lg:justify-center lg:gap-16">
+      <a
+        href="#contact"
+        class="rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white transition-colors hover:bg-brand-strong"
+      >
+        Make An Appointment
+      </a>
+      <div>
+        <h3 class="text-center text-base font-bold text-gray-900 lg:text-left dark:text-white">
+          Select Your Services
+        </h3>
+        <ul class="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3 lg:justify-start">
+          {offeredServices.map((service) => (
+            <li class="flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-4 w-4 text-accent"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="m16 9-5.5 5.5L8 12" />
+              </svg>
+              {service}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
