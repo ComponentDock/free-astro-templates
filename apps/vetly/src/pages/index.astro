@@ -1,0 +1,45 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Services from '../components/Services.astro'
+import Video from '../components/Video.astro'
+import Quote from '../components/Quote.astro'
+import Emergency from '../components/Emergency.astro'
+import Volunteer from '../components/Volunteer.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Vetly — Animal Care & Donation Website Template'
+const description =
+  'Vetly — a free animal care and donation landing template with hero, about, pet care services, video, emergency call, volunteer CTA, and newsletter footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka+One&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <About />
+      <Services />
+      <Video />
+      <Quote />
+      <Emergency />
+      <Volunteer />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css),
+     measured from the reference stylesheet: brand pink #ff3e7e — primary
+     buttons/accents, hover tone navy3 #023c5a; navy scale #140c40/#232f55/
+     #023c5a for headings and alt sections; heading #415094; paper #f9f9ff —
+     light section bands; lavender #f0e9ff — icon chips; sky #4cd3e3 —
+     accent teal; mist #999999 — muted body text. Fonts: "Fredoka One"
+     (display) + "DM Sans" (body) via Google Fonts (loaded in index.astro). */
+  --color-brand: #ff3e7e;
+  --color-navy: #140c40;
+  --color-navy2: #232f55;
+  --color-navy3: #023c5a;
+  --color-heading: #415094;
+  --color-paper: #f9f9ff;
+  --color-lavender: #f0e9ff;
+  --color-sky: #4cd3e3;
+  --color-mist: #999999;
+  --font-display: 'Fredoka One', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
