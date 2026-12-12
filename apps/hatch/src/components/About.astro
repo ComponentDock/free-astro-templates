@@ -1,0 +1,32 @@
+---
+/**
+ * About — text left, rounded photo right, pill outline "see details" link.
+ * Static `.astro` markup.
+ */
+---
+
+<section id="about" class="bg-white py-24 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="font-display text-3xl font-bold leading-tight text-night dark:text-white sm:text-4xl">
+        We Believe that Interior beautifies the Total Architecture
+      </h2>
+      <p class="mt-6 leading-relaxed text-muted dark:text-gray-400">
+        Inappropriate behavior is often laughed off as &ldquo;boys will be boys&rdquo; — women face
+        higher conduct standards, especially in the workplace. That is why we craft interfaces that
+        are as considerate as they are beautiful.
+      </p>
+      <a
+        href="#features"
+        class="mt-8 inline-flex h-[42px] items-center rounded-full border border-night px-10 text-night transition-colors hover:border-transparent hover:bg-gradient-to-r hover:from-primary-500 hover:to-azure hover:text-white dark:border-gray-300 dark:text-gray-200"
+      >
+        see details
+      </a>
+    </div>
+    <img
+      src="https://picsum.photos/seed/hatch-about/640/560"
+      alt="Hatch app illustration"
+      class="mx-auto w-full max-w-lg rounded-2xl shadow-2xl"
+    />
+  </div>
+</section>

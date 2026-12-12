@@ -1,0 +1,59 @@
+---
+/**
+ * Categories — three white shadowed cards with gradient circular icons.
+ * Static `.astro` markup; lucide geometries (Wrench, House, Briefcase) via
+ * the shared Icon helper.
+ */
+import Icon from './Icon.astro'
+
+const categories = [
+  {
+    title: 'Maintenance',
+    blurb: 'Keep your app healthy with regular upkeep, patches, and performance tuning.',
+    paths: [
+      'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z',
+    ],
+  },
+  {
+    title: 'Residental Service',
+    blurb: 'A cozy, personal touch for household and family-friendly applications.',
+    paths: [
+      'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8',
+      'M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+    ],
+  },
+  {
+    title: 'Commercial Service',
+    blurb: 'Scalable tooling built for teams, dashboards, and business workloads.',
+    paths: ['M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'],
+    rects: [{ x: 2, y: 6, width: 20, height: 14, rx: 2 }],
+  },
+]
+---
+
+<section id="categories" class="bg-paper py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold text-night dark:text-white sm:text-4xl">
+        Latest News from all categories
+      </h2>
+      <p class="mt-4 leading-relaxed text-muted dark:text-gray-400">
+        Who are in extremely love with eco friendly system.
+      </p>
+    </div>
+
+    <div class="mt-16 grid gap-8 md:grid-cols-3">
+      {categories.map((category) => (
+        <article class="bg-white p-10 text-center shadow-[0_10px_30px_rgba(0,0,0,0.06)] transition-transform hover:-translate-y-1 dark:bg-gray-900">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-primary-500 to-azure text-white">
+            <Icon paths={category.paths} rects={category.rects} />
+          </span>
+          <h3 class="mt-6 font-display text-xl font-semibold text-night dark:text-white">
+            {category.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted dark:text-gray-400">{category.blurb}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+/**
+ * FAQ section — heading, blurb, the accordion island (the only interactive
+ * part) and the static stats row with gradient numerals.
+ */
+import FaqAccordion from './FaqAccordion'
+
+const stats = [
+  { value: '5962', label: 'Projects Completed' },
+  { value: '2394', label: 'New Projects' },
+  { value: '1439', label: 'Tickets Submitted' },
+  { value: '933', label: 'Cups of Coffee' },
+]
+---
+
+<section id="faq" class="bg-white py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold text-night dark:text-white sm:text-4xl">
+        Frequently Asked Questions
+      </h2>
+      <p class="mt-4 leading-relaxed text-muted dark:text-gray-400">
+        Who are in extremely love with eco friendly system.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-3xl">
+      <FaqAccordion client:load />
+    </div>
+
+    <div class="mx-auto mt-16 grid max-w-4xl gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div>
+          <p class="bg-gradient-to-b from-primary-500 to-azure bg-clip-text font-display text-4xl font-bold text-transparent">
+            {stat.value}
+          </p>
+          <p class="mt-2 text-sm text-muted dark:text-gray-400">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

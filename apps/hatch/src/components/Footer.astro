@@ -1,0 +1,72 @@
+---
+/**
+ * Footer — dark night band: Top Products links, the newsletter island, the
+ * Instagram grid, a copyright bar with socials, and the Component Dock
+ * credit. Everything static except the newsletter form island.
+ */
+import NewsletterForm from './NewsletterForm'
+import SocialLinks from './SocialLinks.astro'
+
+const topProducts = ['Managed Website', 'Manage Reputation', 'Power Tools', 'Marketing Service']
+
+const instagramImages = [
+  'https://picsum.photos/seed/hatch-ig-1/120/120',
+  'https://picsum.photos/seed/hatch-ig-2/120/120',
+  'https://picsum.photos/seed/hatch-ig-3/120/120',
+  'https://picsum.photos/seed/hatch-ig-4/120/120',
+]
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-night py-16 text-gray-300">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
+    <div>
+      <h4 class="text-sm font-semibold uppercase tracking-wide text-white">Top Products</h4>
+      <ul class="mt-5 space-y-3 text-sm">
+        {topProducts.map((product) => (
+          <li>
+            <a href="#home" class="text-gray-500 transition-colors hover:text-white">
+              {product}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-sm font-semibold uppercase tracking-wide text-white">Newsletter</h4>
+      <p class="mt-5 text-sm text-gray-500">You can trust us — we only send promo offers.</p>
+      <NewsletterForm client:load />
+    </div>
+
+    <div>
+      <h4 class="text-sm font-semibold uppercase tracking-wide text-white">Instagram Feed</h4>
+      <ul class="mt-5 grid grid-cols-2 gap-2">
+        {instagramImages.map((src) => (
+          <li>
+            <a href="#home" class="block">
+              <img
+                src={src}
+                alt="Instagram feed post"
+                class="h-14 w-14 object-cover"
+                loading="lazy"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-6 border-t border-white/10 px-4 pt-8 sm:flex-row sm:px-6">
+    <p class="text-sm text-gray-500">Copyright © {year} Hatch. All rights reserved.</p>
+    <SocialLinks />
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

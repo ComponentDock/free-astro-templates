@@ -1,0 +1,36 @@
+---
+/**
+ * Store buttons — two frosted pill links with Apple / Smartphone lucide
+ * geometries. Static `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const stores = [
+  {
+    name: 'Available on App Store',
+    href: '#pricing',
+    paths: [
+      'M12 6.528V3a1 1 0 0 1 1-1h0',
+      'M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21',
+    ],
+  },
+  {
+    name: 'Available on Play Store',
+    href: '#pricing',
+    paths: ['M12 18h.01'],
+    rects: [{ x: 5, y: 2, width: 14, height: 20, rx: 2 }],
+  },
+]
+---
+
+<div class="flex flex-wrap justify-center gap-4">
+  {stores.map((store) => (
+    <a
+      href={store.href}
+      class="flex items-center gap-3 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-white backdrop-blur transition-colors hover:bg-white hover:text-night"
+    >
+      <Icon paths={store.paths} rects={store.rects} class="h-6 w-6" />
+      <span class="text-sm font-medium leading-tight">{store.name}</span>
+    </a>
+  ))}
+</div>

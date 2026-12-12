@@ -1,0 +1,56 @@
+---
+/**
+ * Page shell — title, Google Fonts (Poppins display + body) and the section
+ * composition (Navbar over the dark hero, sections in main, Footer in
+ * contentinfo). All sections are static `.astro` markup; the dark-mode
+ * toggle, the FAQ accordion and the newsletter form are the page's only
+ * React islands.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import Categories from '../components/Categories.astro'
+import About from '../components/About.astro'
+import Services from '../components/Services.astro'
+import Video from '../components/Video.astro'
+import Features from '../components/Features.astro'
+import Pricing from '../components/Pricing.astro'
+import Faq from '../components/Faq.astro'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Hatch — App Landing Template'
+const description =
+  'Hatch — a free app landing page template with a hero, category cards, services, pricing plans, an FAQ, and a download CTA, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <Categories />
+      <About />
+      <Services />
+      <Video />
+      <Features />
+      <Pricing />
+      <Faq />
+      <Cta />
+    </main>
+    <Footer />
+  </body>
+</html>

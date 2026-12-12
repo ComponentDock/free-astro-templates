@@ -20,75 +20,86 @@
   iteration 30 = `apps/pawly`; iteration 31 = `apps/pawstay`;
   iteration 32 = `apps/vetora`; iteration 33 = `apps/vetly`;
   iteration 34 = `apps/flowly`; iteration 35 = `apps/velocity`;
-  iteration 36 = `apps/knotly`; iteration 37 = `apps/rocket`.
-- **Current template:** `apps/rocket` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 36 = `apps/knotly`; iteration 37 = `apps/rocket`;
+  iteration 38 = `apps/hatch`.
+- **Current template:** `apps/hatch` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-12, iteration 37 — `apps/rocket`)
+## Last gates (measured 2026-12-12, iteration 38 — `apps/hatch`)
 
-| Gate             | Command                                                   | Result                                                                                                                                                                                                                                                                                |
-| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                           | 38 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly, groomly, pawly, pawstay, vetora, vetly, flowly, velocity, knotly, rocket) |
-| Astro check      | `npm run check` (`astro check` per app; rocket = 23 files) | 0 errors, 0 warnings, 0 hints — all 38 apps clean (38 `Result` blocks)                                                                                                                                                                                                                |
-| Lint             | `npx eslint .`                                            | exit 0, 0 errors, 0 warnings (gate chain `GATE_EXIT=0`)                                                                                                                                                                                                                                |
-| Tests + coverage | `npx vitest run`                                          | 102 test files, 554/554 passed; coverage statements 100% (518/518), branches 100% (156/156), functions 100% (297/297), lines 100% (470/470)                                                                                                                                           |
-| Build            | `npm run build`                                           | exit 0; all 38 apps built (`Complete!` × 38); `apps/rocket` 1 page → `dist/index.html`                                                                                                                                                                                               |
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                                                                                                                         |
+| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec             | `npx openspec validate --specs`                           | 39 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly, groomly, pawly, pawstay, vetora, vetly, flowly, velocity, knotly, rocket, hatch) |
+| Astro check      | `npm run check` (`astro check` per app; hatch = 25 files) | 0 errors, 0 warnings, 0 hints — all 39 apps clean (39 `Result` blocks)                                                                                                                                                                                                                                                         |
+| Lint             | `npx eslint .`                                            | exit 0, 0 errors, 0 warnings (gate chain `GATE_EXIT=0`)                                                                                                                                                                                                                                                                        |
+| Tests + coverage | `npx vitest run`                                          | 106 test files, 576/576 passed; coverage statements 100% (537/537), branches 100% (164/164), functions 100% (308/308), lines 100% (488/488)                                                                                                                                                                                    |
+| Build            | `npm run build`                                           | exit 0; all 39 apps built (`Complete!` × 39); `apps/hatch` 1 page → `dist/index.html`                                                                                                                                                                                                                                          |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration, `GATE_EXIT=0`); `SPEC_EXIT=0` afterwards. Provenance sweep:
-`grep -ri 'colorlib\|appco\|appru' apps/rocket` = 0 hits (source name and
-source site excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
+`grep -ri 'colorlib' apps/hatch` = 0 hits (the source name and source site
+are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
 
-Iteration 37 fidelity notes:
+Iteration 38 fidelity notes:
 
 - Ported section-for-section from the React reference
-  (`free-react-templates/apps/rocket`): Navbar (transparent `bg-night/60`
-  over the hero — brand "Rocket" with cyan left border + 6 anchors
-  Home/About/Pricing/Features/Blog/Contact + icon toggle), Hero (`#home`,
-  photo bg + gradient overlay, "App That Suits You Better" + blurb +
-  dark App Store/Play Store boxes + phone mockup), Stats (shadowed box,
-  100K+/10K+/50K+/0.02%/15K+ with cyan→blue bg-clip-text numerals),
-  Features (`#features`, "Unique Features" + 3 tiles: Expert Technicians,
-  Professional Service, Great Support in gradient icon squares), AboutOne
-  (`#about-1`, image first + "Get Details" square gradient button),
-  AboutTwo (`#about-2`, mist band, reversed + store buttons), Video
-  (full-bleed photo + round gradient play button → YouTube), Testimonials
-  (`#testimonials`, Quote glyph, Fanny Spencer, 5-star rating with
-  sr-only label, 4 avatars), Screenshots (`#screens`, "Featured Screens"
-  × 4), Pricing (`#pricing`, Standard £199 / Business £399 / Ultimate
-  £499 + 5 features each + bordered "Purchase Plan"), Footer (`#contact`,
-  night — Top Products / Quick Links / Features / Resources + Newsletter +
-  copyright + GitHub/X/LinkedIn socials + Component Dock credit).
-- **Exactly two React islands** (`client:load`): `ThemeToggle` (Moon/Sun
-  icon button — aria-label swaps "Switch to dark mode"/"Switch to light
-  mode") and `NewsletterForm` (clear-on-submit without navigating, the
-  same justification as barkly). Everything else zero-JS `.astro` markup.
+  (`free-react-templates/apps/hatch`): Navbar (transparent `bg-night/60`
+  over the hero — brand "Hatch" with cyan left border + 5 anchors
+  Home/Service/Features/Pricing/FAQ + icon toggle), Hero (`#home`, photo bg
+  - gradient overlay, "The Best App in the Universe" + blurb + pill "Load
+    More Item"), Categories (`#categories`, paper band, "Latest News from all
+    categories" + 3 white shadowed cards: Maintenance (Wrench), Residental
+    Service (House), Commercial Service (Briefcase)), About (`#about`, "We
+    Believe that Interior beautifies the Total Architecture" + pill outline
+    "see details" + rounded photo), Services (`#service`, "Some Features that
+    Made us Unique" + 3 gradient-circle tiles that flip to the gradient on
+    hover), Video (full-bleed photo + "Being unique is the preference" +
+    round gradient play button → YouTube), Features (`#features`, same
+    heading + 3 pale-square icon tiles: Cpu, ShieldCheck, Zap), Pricing
+    (`#pricing`, Standard £199 / Business £399 / Ultimate £499 + 5 features
+    each + pill "Purchase Plan"), FAQ (`#faq`, 3-question accordion + stats
+    5962/2394/1439/933 with gradient bg-clip-text numerals), CTA
+    (blue→cyan gradient band, "Download This App Today!" + store buttons),
+    Footer (night `#222222` — Top Products / Newsletter / Instagram Feed × 4
+  - copyright + GitHub/X/LinkedIn socials + Component Dock credit).
+- **Exactly three React islands** (`client:load`): `ThemeToggle` (Moon/Sun
+  icon button — aria-label swaps), `FaqAccordion` (single-open
+  expand/collapse with `aria-expanded`; answers rendered in a `hidden` div
+  so the SSR HTML carries them) and `NewsletterForm` (clear-on-submit
+  without navigating, the same justification as barkly/rocket). Everything
+  else zero-JS `.astro` markup.
 - Tokens: full `--color-primary-50…900` blue scale redeclared in `@theme`
-  after shared `tokens.css` (`#204be3` at 600; build test asserts shared
-  `#4f46e5` absent) + cyan `#46dbf9`, night `#04091e`, ink `#222222`,
-  paper `#f9f9ff`, mist `#f8fcff`, muted `#777777`; Poppins (display) +
-  Roboto (body) via Google Fonts. Build-test note: Tailwind minifies
-  hex (`#222222`→`#222`, `#777777`→`#777`) and only emits used `@theme`
-  vars — assert the minified/used values.
-- `src/components/Icon.astro` (from velocity/knotly, extended with a
-  `rects` prop for the Smartphone geometry) renders 11 lucide geometries
-  extracted from the reference repo: Moon, Sun (inline in the island),
-  Apple, Smartphone (rect+path), BookOpen, Wrench, Headphones, Play,
-  Quote, Star, Send (inline in the island). SocialLinks = the reference's
-  3 inline SVG paths (GitHub, X, LinkedIn).
-- All new files Prettier-formatted (`npx prettier --write apps/rocket
-  openspec/specs/template-rocket`, `--check` clean), then the full
+  after shared `tokens.css` (both 500 and 600 = `#3ea7ff`, matching the
+  reference gradient `0deg, #3ea7ff → #42d1ff`; build test asserts shared
+  `#4f46e5` absent) + cyan `#42d1ff`, night `#222222`, paper `#f9f9ff`,
+  fog `#f1f1f1`, muted `#777777`; Poppins only (display + body) via Google
+  Fonts. Build-test note: Tailwind minifies hex (`#222222`→`#222`,
+  `#777777`→`#777`) and only emits used `@theme` vars — assert the
+  minified/used values.
+- `src/components/Icon.astro` (from velocity/knotly) renders 10 lucide
+  geometries extracted from the reference repo: Wrench, House, Briefcase
+  (path+rect), Headphones, LifeBuoy (2 circles + 4 paths), Cpu (12 paths +
+  2 rects), ShieldCheck, Zap, Play (fill path in the video band), Apple +
+  Smartphone (rect+path in `StoreButtons.astro`); Moon/Sun, ChevronDown
+  and Send are inlined in the islands. SocialLinks = the reference's 3
+  inline SVG paths (GitHub, X, LinkedIn).
+- Gotcha fixed: `astro check` needs the jest-dom matcher types — a
+  `src/test/setup.ts` importing `@testing-library/jest-dom/vitest` must
+  ship with every app that tests with `toBeInTheDocument`/`toHaveAttribute`
+  (first gate run failed with 19 ts(2339) errors without it).
+- All new files Prettier-formatted (`npx prettier --write apps/hatch
+openspec/specs/template-hatch`, `--check` clean), then the full
   `npm run gate` was run for real (exit 0).
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Apps** → `apps/hatch` (react demo: componentdock-demo-hatch.surge.sh) — category "App Landing Page"
-2. **Circles** → `apps/closeknit` (react demo: componentdock-demo-closeknit.surge.sh) — category "App Landing Page"
-3. **Appson** → `apps/takeoff` (react demo: componentdock-demo-takeoff.surge.sh) — category "App Landing Page"
+1. **Circles** → `apps/closeknit` (react demo: componentdock-demo-closeknit.surge.sh) — category "App Landing Page"
+2. **Appson** → `apps/takeoff` (react demo: componentdock-demo-takeoff.surge.sh) — category "App Landing Page"
+3. **Appy** → `apps/tandem` (react demo: componentdock-demo-tandem.surge.sh) — category "App Landing Page"
 
-2,890 entries not started (README status: total 2928 · done 38 · wip 0 ·
-todo 2890 — measured from `node scripts/readme-status.mjs` after marking
-Appru done). Duplicate source lines stay `[ ]` until reached — when the
+2,889 entries not started (README status: total 2928 · done 39 · wip 0 ·
+todo 2889 — measured from `node scripts/readme-status.mjs` after marking
+Apps done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 
