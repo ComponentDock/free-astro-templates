@@ -1,0 +1,29 @@
+---
+/**
+ * Footer — night band: brand, blurb, social tiles, copyright line and the
+ * marketplace credit. Fully static — the newsletter form lives in
+ * `Contact.astro`.
+ */
+import SocialLinks from './SocialLinks.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-night py-16">
+  <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+    <p class="font-display text-2xl font-bold text-white">Takeoff</p>
+    <p class="mt-3 text-sm text-gray-400">
+      Recreated from scratch with Astro, Tailwind CSS, and TypeScript.
+    </p>
+    <div class="mt-6 flex justify-center">
+      <SocialLinks />
+    </div>
+    <p class="mt-8 text-sm text-gray-500">Copyright © {year} Takeoff. All rights reserved.</p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

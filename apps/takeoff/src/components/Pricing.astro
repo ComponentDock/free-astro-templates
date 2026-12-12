@@ -1,0 +1,98 @@
+---
+/**
+ * Pricing — three plan cards (Premium featured with the Popular ribbon),
+ * each with the shared six-feature list and a pill Purchase link.
+ * Static `.astro` markup.
+ */
+type Plan = {
+  name: string
+  price: string
+  blurb: string
+  features: string[]
+  popular: boolean
+}
+
+const planFeatures = [
+  '10 User',
+  '50 Email Accounts',
+  '100 MB Disk Space',
+  '2 Subdomains',
+  'Free Updates',
+  'Support 24/7',
+]
+
+const plans: Plan[] = [
+  {
+    name: 'Basic',
+    price: '$50/m',
+    blurb: 'For individuals getting started.',
+    features: planFeatures,
+    popular: false,
+  },
+  {
+    name: 'Premium',
+    price: '$150/m',
+    blurb: 'For growing teams that need more.',
+    features: planFeatures,
+    popular: true,
+  },
+  {
+    name: 'Unlimited',
+    price: '$250/m',
+    blurb: 'For businesses that want it all.',
+    features: planFeatures,
+    popular: false,
+  },
+]
+---
+
+<section id="pricing" class="bg-white py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+        Pricing Plan
+      </h2>
+      <p class="mt-4 leading-relaxed text-muted dark:text-gray-400">
+        Simple, transparent pricing that grows with you.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {plans.map((plan) => (
+        <article
+          class:list={[
+            'relative flex flex-col rounded-2xl border p-8',
+            plan.popular
+              ? 'border-primary-600 shadow-xl shadow-primary-600/10'
+              : 'border-gray-100 shadow-sm dark:border-gray-800',
+          ]}
+        >
+          {plan.popular && (
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary-600 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+              Popular
+            </span>
+          )}
+          <h3 class="font-display text-xl font-bold text-ink dark:text-white">{plan.name}</h3>
+          <p class="mt-1 text-sm text-muted dark:text-gray-400">{plan.blurb}</p>
+          <p class="mt-6 font-display text-4xl font-bold text-primary-600">{plan.price}</p>
+          <ul class="mt-8 space-y-3 text-sm text-ink dark:text-gray-300">
+            {plan.features.map((feature) => (
+              <li>{feature}</li>
+            ))}
+          </ul>
+          <a
+            href="#contact"
+            class:list={[
+              'mt-10 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+              plan.popular
+                ? 'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+                : 'border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 focus-visible:ring-primary-500/40 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800',
+            ]}
+          >
+            Purchase
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

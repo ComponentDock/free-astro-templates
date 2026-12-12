@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the ThemeToggle island owns
+   the flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Takeoff brand orange — from the reference stylesheet
+     (`.bg-theme { background-color: #ff6818; }`). The full scale is
+     redeclared AFTER the shared tokens.css import (later @theme wins), so
+     the shared indigo never leaks into this app — the build test asserts
+     that. Scale keyed on primary-600 (#ff6818). */
+  --color-primary-50: #fff4ec;
+  --color-primary-100: #ffe6d5;
+  --color-primary-200: #ffc9a8;
+  --color-primary-300: #ffa670;
+  --color-primary-400: #ff8340;
+  --color-primary-500: #ff6f26;
+  --color-primary-600: #ff6818;
+  --color-primary-700: #e0550c;
+  --color-primary-800: #b8450d;
+  --color-primary-900: #93390f;
+
+  /* Supporting blue accent #00b0ff — store-button hover gradient end. */
+  --color-azure: #00b0ff;
+
+  /* Dark headings #272727, near-black #1a1a1a. */
+  --color-ink: #272727;
+  --color-night: #1a1a1a;
+
+  /* Light section backgrounds (#f3f3f3, white) and muted body text
+     (#666666). */
+  --color-paper: #f3f3f3;
+  --color-muted: #666666;
+
+  /* Original font: "Montserrat" (Google Fonts, loaded in index.astro). */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff6818;
+    outline-offset: 2px;
+  }
+}

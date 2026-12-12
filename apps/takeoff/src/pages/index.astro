@@ -1,0 +1,57 @@
+---
+/**
+ * Page shell — title, Google Fonts (Montserrat display + body) and the
+ * section composition (Navbar in banner, sections in main, Footer in
+ * contentinfo). All sections are static `.astro` markup; the dark-mode
+ * toggle and the newsletter form are the page's only React islands.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Features from '../components/Features.astro'
+import Screenshots from '../components/Screenshots.astro'
+import Download from '../components/Download.astro'
+import Pricing from '../components/Pricing.astro'
+import Team from '../components/Team.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Blog from '../components/Blog.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Takeoff — App Landing Template'
+const description =
+  'Takeoff — a free app landing page template with a hero, feature band, screenshots, store buttons, pricing plans, a team, a testimonial, a blog and a contact form, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <About />
+      <Features />
+      <Screenshots />
+      <Download />
+      <Pricing />
+      <Team />
+      <Testimonials />
+      <Blog />
+      <Contact />
+    </main>
+    <Footer />
+  </body>
+</html>

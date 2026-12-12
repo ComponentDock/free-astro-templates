@@ -21,105 +21,94 @@
   iteration 32 = `apps/vetora`; iteration 33 = `apps/vetly`;
   iteration 34 = `apps/flowly`; iteration 35 = `apps/velocity`;
   iteration 36 = `apps/knotly`; iteration 37 = `apps/rocket`;
-  iteration 38 = `apps/hatch`; iteration 39 = `apps/closeknit`.
-- **Current template:** `apps/closeknit` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 38 = `apps/hatch`; iteration 39 = `apps/closeknit`; iteration 40 =
+  `apps/takeoff`.
+- **Current template:** `apps/takeoff` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-12, iteration 39 — `apps/closeknit`)
+## Last gates (measured 2026-12-12, iteration 40 — `apps/takeoff`)
 
-| Gate             | Command                                                       | Result                                                                                                                                      |
-| ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                               | 40 passed, 0 failed (all previous specs + `template-closeknit`)                                                                             |
-| Astro check      | `npm run check` (`astro check` per app; closeknit = 43 files) | 0 errors, 0 warnings, 0 hints — all 40 apps clean (40 `Result` blocks)                                                                      |
-| Lint             | `npx eslint .`                                                | exit 0, 0 errors, 0 warnings (gate chain `GATE_EXIT=0`)                                                                                     |
-| Tests + coverage | `npx vitest run`                                              | 120 test files, 655/655 passed; coverage statements 100% (801/801), branches 100% (308/308), functions 100% (421/421), lines 100% (728/728) |
-| Build            | `npm run build`                                               | exit 0; all 40 apps built (`Complete!` × 40); `apps/closeknit` 1 page → `dist/index.html`                                                   |
+| Gate             | Command                                                     | Result                                                                                                                                      |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 41 passed, 0 failed (all previous specs + `template-takeoff`)                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; takeoff = 24 files) | 0 errors, 0 warnings, 0 hints — all 41 apps clean (41 `Result` blocks)                                                                      |
+| Lint             | `npx eslint .`                                              | exit 0, 0 errors, 0 warnings (gate chain `GATE_EXIT=0`)                                                                                     |
+| Tests + coverage | `npx vitest run`                                            | 123 test files, 676/676 passed; coverage statements 100% (814/814), branches 100% (312/312), functions 100% (429/429), lines 100% (740/740) |
+| Build            | `npm run build`                                             | exit 0; all 41 apps built (`Complete!` × 41); `apps/takeoff` 1 page → `dist/index.html`                                                     |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration, `GATE_EXIT=0`); `npx openspec validate --specs` afterwards.
-Provenance sweep: `grep -ri 'colorlib' apps/closeknit` = **0 hits** (the
-source name and source site are excluded from `apps/*`, live only in the
-spec/TEMPLATES.md/commits).
+this iteration as a background process, `GATE_EXIT=0`);
+`npx openspec validate --specs` afterwards. Provenance sweep:
+`grep -ri 'colorlib' apps/takeoff` = **0 hits** (the source name and source
+site are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
 
-Iteration 39 fidelity notes:
+Iteration 40 fidelity notes:
 
 - Ported section-for-section from the React reference
-  (`free-react-templates/apps/closeknit`): page chrome (skip link + scroll
-  progress + preloader + back-to-top + cookie strip in one `Chrome` island,
-  static mobile action bar), sticky blurred `Navbar` (three-circle wordmark,
-  eight links, `Create your circle` CTA, mobile disclosure with Escape,
-  shadow past 50 px, scroll-spy `aria-current`), Hero (`#top`, sky-gradient
-  ground + two float blobs, badge with ping dot, h1 "Share with the people" +
-  typewriter line `you actually meant` / `who were there` / `who will care`,
-  solid/outline/play-disc controls, four stats, framed figure, local demo
-  modal), counter band (`9 avg` / `100%` / `0` / `31 sec`), feed
-  (`#feed`, five-post `columns-1 sm:columns-2` masonry with `Photo`/`Poll`
-  badges and heart/comment counts), circles (`#circles`, six cards with
-  `Private`/`Invite only` pills, single link target via `after:` overlay),
-  people (`#people`, four gradient-avatar cards + `Follow` toggle), privacy
-  (`#privacy`, six read-only switches whose `role="img"` name mirrors the
-  status line + bordered call-out), pricing (`#pricing`, `role="switch"`
-  billing toggle `$0/$5/$12` ↔ `$0/$50/$120` with derived notes, featured
-  `Most Popular` ring), testimonials (`#testimonials`, 3/2/1-slot carousel,
-  dots widen to `w-8`, arrows hidden at `lg`, 5 s autoplay paused on hover),
-  FAQ (`#faq`, five exclusive rows, `+` disc rotates 45°), closing CTA
-  (`#contact`, `#0284c7→#075985` gradient + white dot grid), footer
-  (`gray-900` brand/link/newsletter columns + legal bar with the Component
-  Dock credit).
-- **Exactly nine React islands** (all `client:load`, asserted in the
-  build-output test): `Chrome`, `Navbar`, `Hero`, `CounterBand`,
-  `PeopleCards`, `PricingPlans`, `Testimonials`, `FaqAccordion`,
-  `NewsletterForm`. Everything else is static `.astro` (SectionHead,
-  Wordmark, Icon, Feed, Circles, People/Privacy/Pricing/Faq wrappers,
-  ClosingCta, Footer, MobileCta).
-- **SSR gotchas fixed before the first green build** (Astro server-renders
-  islands, the React reference never did):
-  - `window`/`document` in a `useState` initializer or during render crashes
-    `astro build` — `motion.ts` reads `globalThis.matchMedia`, `Preloader`
-    starts `loaded = true` and drops the sheet from its mount effect, and
-    `useSlots` starts at the desktop slot count (1024) and syncs to the real
-    viewport in its mount effect (which also keeps hydration mismatch-free).
-  - `CounterBand` gained a `mounted` flag: server render + hydration frame
-    print the settled strings the build emitted; only after mount does the
-    band fall back to `0` and wait for the viewport — no hydration warning,
-    and a no-JS visitor still sees the final figures.
-- Tokens: the full `--color-primary-50…800` **sky** ramp (brand
-  `#0284c7`, gradient end `#38bdf8`, CTA end `#075985`) plus the fuchsia
-  `accent` ramp redeclared in `@theme` after shared `tokens.css` (build test
-  asserts shared indigo `#4f46e5` **absent** from the emitted CSS), radii
-  `.5–1.5 rem`, `shadow-soft`/`shadow-soft-lg`, `text-gradient`
-  (`linear-gradient(90deg,#0284c7,#38bdf8)` after Tailwind's compile),
-  `.btn-primary`/`.btn-secondary`/`.pill-*` component classes, Manrope
-  300–800 via Google Fonts. Light-only (no theme toggle — same recorded
-  deviation as the React port).
-- Icons: lucide geometries extracted from the reference repo — static bands
-  render them through `Icon.astro` (Heart, MessageCircle, ArrowRight, Phone,
-  Mail, MapPin), islands inline their own SVGs (Menu/X, ArrowUp, Plus, Star,
-  ChevronLeft/Right, Play, Check, X). Wordmark = three inline circles
-  (`#0284c7`/`#38bdf8`/`#c026d3`), shared by the Navbar island and
-  `Footer.astro` (rendered statically there — no extra island).
-- Build-test gotchas: React SSR inserts an HTML comment between adjacent
-  text nodes, so the price spans ship as `$<!-- -->0`; Tailwind compiles
-  `to right` to `90deg` in the minified gradient — assert what actually
-  ships. `FormEvent` is deprecated in the React 19 types — the newsletter
-  island types its handler `SubmitEvent<HTMLFormElement>` (2 `astro check`
-  hints otherwise).
-- Bookkeeping: TEMPLATES.md line 61 `[~]`→`[x]`, `node scripts/readme-status.mjs`
-  → 2928 total · done 40 · wip 0 · todo 2888 (README regenerated), this file
-  → iteration 39.
-- All new files Prettier-formatted (`npx prettier --write apps/closeknit
-openspec/specs/template-closeknit`, `--check` clean), then the full
+  (`free-react-templates/apps/takeoff`): absolute orange-gradient header
+  (white-bordered brand, seven anchors, toggle island), hero
+  (`#home`, `from-primary-400 to-primary-600`, "Perfect Landing Page",
+  dark pill `Download Now` → `#download`, framed phone mockup), about
+  (`#about`, "Work the way you live", two blurbs, three check-disc
+  features, pill CTA), features (`#features`, `bg-primary-600` band, six
+  `bg-white/10` tiles with lucide Infinity/Cloud/Sparkles/Smartphone/
+  Compass/MonitorSmartphone geometries), screenshots (`#screenshot`, four
+  labelled seeded screens), download band (`#download`, App Store / Play
+  Store tiles whose hover flips to `from-azure to-primary-600`), pricing
+  (`#pricing`, `$50/m`/`$150/m`/`$250/m`, six shared features each,
+  `Popular` ribbon + brand ring on Premium, three pill `Purchase` links),
+  team (`#team`, four members, `20K`/`5K`/`30K`/`50` stats), testimonial
+  (`#review`, quote glyph, `John Deo` / `CEO Of iphone`), blog (`#blog`,
+  three `Work For Success` cards), contact (`#contact`, static message
+  form with a non-submitting `Send Message` button — the reference's
+  button carries no handler either — plus the orange newsletter card),
+  footer (`bg-night`, brand/blurb/socials/copyright + Component Dock
+  credit).
+- **Exactly two React islands** (both `client:load`, asserted in the
+  build-output test): `ThemeToggle` (`.dark` class on `<html>`, Moon/Sun
+  swap) and `NewsletterForm` (clears the email field on submit without
+  navigating). Everything else is static `.astro` (Navbar shell, Hero,
+  About, Features, Screenshots, Download + StoreButtons, Pricing, Team,
+  Testimonials, Blog, Contact shell, Footer, SocialLinks, Icon).
+- Tokens: the full orange `--color-primary-50…900` ramp (brand
+  `#ff6818`, hero start `#ff8340`) redeclared in `@theme` **after** shared
+  `tokens.css` (build test asserts shared indigo `#4f46e5` **absent**),
+  azure `#00b0ff`, ink `#272727`, night `#1a1a1a`, paper `#f3f3f3`,
+  muted `#666666`, `@custom-variant dark` (the reference is dark-mode
+  aware — same as the React port), Montserrat 300–800 via Google Fonts.
+- Static-button fidelity: the shared ui `Button`/`ButtonLink` classes were
+  merged by hand into the plain `<a>`/`<button>` markup (base + variant +
+  size + override, `rounded-full`/`bg-night`/`px-*` winning) so the static
+  page renders what the React page rendered — without shipping a React
+  island for a link.
+- Gotcha fixed before the first green build: heterogeneous arrays in
+  `.astro` frontmatter (feature tiles, store buttons, contact fields)
+  union-infer and then reject `?.`/property access — annotate them with an
+  explicit element type (`FeatureTile[]`, `Store[]`, `ContactField[]` where
+  `type: 'text' | 'email'`, otherwise `astro check` ts(2322) fires on
+  `type={field.type}`).
+- The newsletter label ships as `<label for="takeoff-newsletter">` (React
+  `htmlFor`), so the build test asserts `for="…"` — an `aria-label`
+  assertion fails against what actually renders.
+- Footer blurb adapts the reference's stack sentence to this twin:
+  "Recreated from scratch with Astro, Tailwind CSS, and TypeScript."
+- Bookkeeping: TEMPLATES.md line 62 `[~]`→`[x]` (the duplicate Appson row
+  at line 2369 stays `[ ]` — duplicates are only marked when reached),
+  `node scripts/readme-status.mjs` → 2928 total · done 41 · wip 0 ·
+  todo 2887 (README regenerated), this file → iteration 40.
+- All new files Prettier-formatted (`npx prettier --write apps/takeoff
+openspec/specs/template-takeoff`, `--check` clean), then the full
   `npm run gate` was run for real (exit 0).
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Appson** → `apps/takeoff` (react demo: componentdock-demo-takeoff.surge.sh) — category "App Landing Page"
-2. **Appy** → `apps/tandem` (react demo: componentdock-demo-tandem.surge.sh) — category "App Landing Page"
-3. **Bold** → `apps/strive` (react demo: componentdock-demo-strive.surge.sh) — category "App Landing Page"
+1. **Appy** → `apps/tandem` (react demo: componentdock-demo-tandem.surge.sh) — category "App Landing Page"
+2. **Bold** → `apps/strive` (react demo: componentdock-demo-strive.surge.sh) — category "App Landing Page"
+3. **Bulkapp** → `apps/bundle` (react demo: componentdock-demo-bundle.surge.sh) — category "App Landing Page"
 
-2,888 entries not started (README status: total 2928 · done 40 · wip 0 ·
-todo 2888 — measured from `node scripts/readme-status.mjs` after marking
-Circles done). Duplicate source lines stay `[ ]` until reached — when the
+2,887 entries not started (README status: total 2928 · done 41 · wip 0 ·
+todo 2887 — measured from `node scripts/readme-status.mjs` after marking
+Takeoff done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 

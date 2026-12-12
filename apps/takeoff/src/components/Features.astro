@@ -1,0 +1,88 @@
+---
+/**
+ * Features — the orange band: "Best Features" and six glassy tiles with
+ * lucide geometries. Static `.astro` markup, no JS.
+ */
+import Icon from './Icon.astro'
+
+type FeatureTile = {
+  title: string
+  blurb: string
+  paths: string[]
+  circles?: { cx: number; cy: number; r: number }[]
+  rects?: { x: number; y: number; width: number; height: number; rx: number }[]
+}
+
+const features: FeatureTile[] = [
+  {
+    title: 'Unlimited Features',
+    blurb: 'Everything you need ships included.',
+    paths: ['M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8'],
+  },
+  {
+    title: 'Cloud Storage',
+    blurb: 'Your data stays safe and always in sync.',
+    paths: ['M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'],
+  },
+  {
+    title: 'Modern Design',
+    blurb: 'Clean visuals crafted for today.',
+    paths: [
+      'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
+      'M20 2v4',
+      'M22 4h-4',
+    ],
+    circles: [{ cx: 4, cy: 20, r: 2 }],
+  },
+  {
+    title: 'Android Platform',
+    blurb: 'Native feel on every Android device.',
+    paths: ['M12 18h.01'],
+    rects: [{ x: 5, y: 2, width: 14, height: 20, rx: 2 }],
+  },
+  {
+    title: 'Strategy Solutions',
+    blurb: 'Built to grow with your ambitions.',
+    paths: [
+      'm16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z',
+    ],
+    circles: [{ cx: 12, cy: 12, r: 10 }],
+  },
+  {
+    title: 'Fully Responsive Design',
+    blurb: 'Flawless on every screen size.',
+    paths: [
+      'M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8',
+      'M10 19v-3.96 3.15',
+      'M7 19h5',
+    ],
+    rects: [{ x: 16, y: 12, width: 6, height: 10, rx: 2 }],
+  },
+]
+---
+
+<section id="features" class="bg-primary-600 py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Best Features</h2>
+      <p class="mt-4 leading-relaxed text-white/85">
+        Every feature your app needs, ready out of the box.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <article class="rounded-2xl bg-white/10 p-8 backdrop-blur transition-colors hover:bg-white/15">
+          <Icon
+            paths={feature.paths}
+            circles={feature.circles ?? []}
+            rects={feature.rects ?? []}
+            class="h-8 w-8 text-white"
+          />
+          <h3 class="mt-5 font-display text-lg font-semibold text-white">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/80">{feature.blurb}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
