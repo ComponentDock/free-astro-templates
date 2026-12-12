@@ -1,0 +1,97 @@
+---
+/**
+ * Welcome — black band (`bg-band`): play button + heading, seeded feature
+ * photo, and four service items with lucide geometry (Smartphone, Puzzle,
+ * Paintbrush, MessageCircle). Static `.astro` markup; no JS.
+ */
+import Icon from './Icon.astro'
+
+const services = [
+  {
+    title: 'Web Design',
+    rects: [{ x: 5, y: 2, width: 14, height: 20, rx: 2 }],
+    paths: ['M12 18h.01'],
+  },
+  {
+    title: 'Branding & Identity',
+    rects: [],
+    paths: [
+      'M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z',
+    ],
+  },
+  {
+    title: 'Art Direction',
+    rects: [],
+    paths: [
+      'm14.622 17.897-10.68-2.913',
+      'M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z',
+      'M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15',
+    ],
+  },
+  {
+    title: 'Copywriting',
+    rects: [],
+    paths: [
+      'M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719',
+    ],
+  },
+]
+
+const playPath =
+  'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'
+---
+
+<section id="services" class="bg-band py-16 text-white sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <div class="flex items-center gap-5">
+          <a
+            href="https://vimeo.com/317571768"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Play the welcome video"
+            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-600 text-white transition-colors hover:bg-primary-700"
+          >
+            <Icon class="h-5 w-5 fill-current" paths={[playPath]} />
+          </a>
+          <h2 class="text-xl font-bold leading-snug sm:text-2xl">
+            Welcome To Craftora An Awward Winning Web Agency
+          </h2>
+        </div>
+        <img
+          src="https://picsum.photos/seed/craftora-about/640/480"
+          alt="Craftora studio team at work"
+          class="mt-8 w-full rounded-lg object-cover"
+        />
+      </div>
+
+      <div class="grid gap-10 sm:grid-cols-2">
+        {services.map((service) => (
+          <div>
+            <h3 class="flex items-center gap-3 text-lg font-bold">
+              <Icon
+                class="h-7 w-7 shrink-0 text-primary-400"
+                paths={service.paths}
+                rects={service.rects}
+              />
+              {service.title}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-gray-400">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque ab nihil quam
+              nesciunt.
+            </p>
+            <p class="mt-3">
+              <a
+                href="#services"
+                class="text-sm text-white underline underline-offset-4 transition-colors hover:no-underline"
+              >
+                Read More
+              </a>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

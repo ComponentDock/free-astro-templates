@@ -1,0 +1,28 @@
+---
+/**
+ * Hero — full-viewport photo band with a 40 % black overlay; the rotating
+ * headline word is the ExpertWords island, everything else static.
+ * ButtonLink classes hand-merged into the plain CTA anchor.
+ */
+import ExpertWords from './ExpertWords'
+---
+
+<section id="home" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+  <img
+    src="https://picsum.photos/seed/craftora-hero/1920/1080"
+    alt="Craftora hero workspace"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-4xl px-4 py-24 text-center sm:px-6">
+    <ExpertWords client:load />
+    <p class="mt-6 text-xl leading-relaxed text-white/50">We Make Beautiful Things</p>
+    <a
+      href="#contact"
+      class="mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-primary-600 px-8 py-4 text-xs font-medium uppercase tracking-[0.1em] text-white transition-colors hover:bg-primary-700 focus-visible:ring-primary-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+    >
+      Hire Us
+    </a>
+  </div>
+</section>

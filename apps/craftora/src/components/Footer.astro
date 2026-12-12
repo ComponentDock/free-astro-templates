@@ -1,0 +1,62 @@
+---
+/**
+ * Footer — four columns (About Us blurb spanning two, Features links,
+ * Follow Us social circles), the Subscribe Newsletter island, copyright
+ * with the current year, and the Component Dock credit line.
+ * Static `.astro` markup except for the newsletter form island.
+ */
+import SocialLinks from './SocialLinks.astro'
+import NewsletterForm from './NewsletterForm'
+
+const featureLinks = ['About Us', 'Services', 'Testimonials', 'Contact Us']
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-night py-16 dark:bg-black sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <h2 class="text-base font-bold text-white">About Us</h2>
+        <p class="mt-5 max-w-md text-sm leading-relaxed text-muted">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque facere laudantium magnam
+          voluptatum autem. Amet aliquid nesciunt veritatis aliquam.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-base font-bold text-white">Features</h2>
+        <ul class="mt-5 space-y-2.5">
+          {featureLinks.map((link) => (
+            <li>
+              <a href="#home" class="text-sm text-gray-500 transition-colors hover:text-white">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-base font-bold text-white">Follow Us</h2>
+        <div class="mt-5">
+          <SocialLinks variant="circle" />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 max-w-md">
+      <h2 class="text-base font-bold text-white">Subscribe Newsletter</h2>
+      <NewsletterForm client:load />
+    </div>
+
+    <p class="mt-14 border-t border-white/10 pt-8 text-center text-sm text-muted">
+      Copyright © {year} Craftora. All rights reserved.
+    </p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

@@ -23,28 +23,94 @@
   iteration 36 = `apps/knotly`; iteration 37 = `apps/rocket`;
   iteration 38 = `apps/hatch`; iteration 39 = `apps/closeknit`; iteration 40 =
   `apps/takeoff`; iteration 41 = `apps/tandem`; iteration 42 = `apps/strive`;
-  iteration 43 = `apps/bundle`.
-- **Current template:** `apps/bundle` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 43 = `apps/bundle`; iteration 44 = `apps/craftora`.
+- **Current template:** `apps/craftora` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-12, iteration 43 — `apps/bundle`)
+## Last gates (measured 2026-12-12, iteration 44 — `apps/craftora`)
 
-| Gate             | Command                                                    | Result                                                                                                                                      |
-| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 44 passed, 0 failed (all previous specs + `template-bundle`)                                                                                |
-| Astro check      | `npm run check` (`astro check` per app; bundle = 21 files) | 0 errors, 0 warnings, 0 hints — all 44 apps clean (44 `Result` blocks) + `ui` `tsc --noEmit` clean                                          |
-| Lint             | `npx eslint .`                                             | exit 0, no output (gate chain `GATE_EXIT=0`)                                                                                                |
-| Tests + coverage | `npx vitest run`                                           | 133 test files, 736/736 passed; coverage statements 100% (867/867), branches 100% (332/332), functions 100% (457/457), lines 100% (789/789) |
-| Build            | `npm run build`                                            | exit 0; all 44 apps built (`Complete!` × 44); `apps/bundle` 1 page → `dist/index.html`                                                      |
+| Gate             | Command                                                      | Result                                                                                                                                      |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 45 passed, 0 failed (all previous specs + `template-craftora`)                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; craftora = 23 files) | 0 errors, 0 warnings, 0 hints — all 45 apps clean (45 `Result` blocks) + `ui` `tsc --noEmit` clean                                          |
+| Lint             | `npx eslint .`                                               | exit 0, no output (gate chain `GATE_EXIT=0`)                                                                                                |
+| Tests + coverage | `npx vitest run`                                             | 138 test files, 761/761 passed; coverage statements 100% (906/906), branches 100% (346/346), functions 100% (481/481), lines 100% (822/822) |
+| Build            | `npm run build`                                              | exit 0; all 45 apps built (`Complete!` × 45); `apps/craftora` 1 page → `dist/index.html`                                                    |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, `GATE_EXIT=0`, ~11 min);
-`npx openspec validate --specs` beforehand (44 passed). Provenance sweep:
-`grep -ri 'colorlib' apps/bundle` = **0 hits** and
-`grep -riE 'bulkapp|preview\.colorlib' apps/bundle` = **0 hits** (the
+this iteration as a background process, `GATE_EXIT=0`, ~16 min);
+`npx openspec validate --specs` beforehand (45 passed). Provenance sweep:
+`grep -ri 'colorlib' apps/craftora` = **0 hits** and
+`grep -riE 'chimper|preview\.colorlib' apps/craftora` = **0 hits** (the
 source name and source site are excluded from `apps/*`, live only in the
-spec/TEMPLATES.md/commits — this source slug has no collision with app
-text, but keep grepping it with delimiters anyway).
+spec/TEMPLATES.md/commits).
+
+Iteration 44 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/craftora`): contact top bar (phone `tel:`
+  - email `mailto:` + four plain social icons), sticky header (brand
+    `Craftora` in `font-display`, five anchors Home/Work/About/Blog/Contact,
+    `Services` dropdown with four items, toggle island), hero (`#home`,
+    `min-h-screen`, seeded photo + `bg-black/40` overlay, "We Are Expert in"
+  - rotating word, "We Make Beautiful Things", pill `Hire Us` → `#contact`),
+    welcome band (`#services`, `bg-band` black: circular `Play` button →
+    vimeo + "Welcome To Craftora An Awward Winning Web Agency", seeded
+    photo, four services — Web Design / Branding &amp; Identity / Art
+    Direction / Copywriting — with lucide Smartphone/Puzzle/Paintbrush/
+    MessageCircle geometry and `Read More` ×4), values (`#about`, three
+    cards with ghost `01.`/`02.`/`03.` numbers), featured projects (`#work`,
+    100 px brand underline, three `group-hover` reveal cards, `Show All
+Works`), testimonials carousel (four quotes, prev/next chevrons + dots),
+    blog (`#blog`, `bg-paper`, three cards with `Jan 18, 2019` meta),
+    CTA band (`#contact`, `Hire Us &amp; Let's Get Started`), footer
+    (`bg-night`, About Us / Features / Follow Us circles / Subscribe
+    Newsletter island, copyright with current year, Component Dock credit).
+- **Exactly four React islands** (all `client:load`, asserted in the
+  build-output test): `Navbar` (dark flip + Services dropdown),
+  `ExpertWords` (2 s headline rotation), `Testimonials` (4-slide carousel),
+  `NewsletterForm` (submit prevented). Everything else is static `.astro`.
+  This is the first app to need a 4-island budget — the design has four
+  genuinely independent behaviours.
+- Tokens: full indigo `--color-primary-50…900` (brand `#0d0cb5`,
+  `600 #0b0a9c`, `400 #4d4bcf`) redeclared in `@theme` after shared
+  `tokens.css` (build test asserts indigo `#4f46e5` **absent**), paper
+  `#cccccc`, band `#000000`, night `#333333`, ghost `#f2f4f5`,
+  ink `#4d4d4d`, muted `#737373`, `@custom-variant dark`, Quicksand
+  300–900 (both `--font-sans` and `--font-display`) via Google Fonts.
+- Static-button fidelity: shared ui `ButtonLink` classes hand-merged into
+  plain `<a>` markup (hero `Hire Us` and `Show All Works` keep
+  `bg-primary-600 … hover:bg-primary-700`, `rounded-full px-8 py-4
+text-xs uppercase tracking-[0.1em]`, dropping the base `rounded-lg/
+h-10/px-4/text-sm` conflicts).
+- `Icon.astro` (paths/circles/dots/rects/lines) renders the five lucide
+  geometries; the Smartphone `rect` ships attribute order
+  `x y width height rx ry`; social brand SVG paths copied 1:1 from the
+  React `SocialLinks` (plain variant in the top bar, circle variant in
+  the footer — 8 `aria-label`s total, asserted).
+- Gotchas found and fixed:
+  - The rotating word and the other three testimonial quotes live in the
+    island's JS payload, **not** in `dist/index.html` — only the SSR'd
+    first slide is in the HTML; assert the rest in the island tests.
+  - lightningcss shortens repeated-triplet hex: `#cccccc`→`#ccc`,
+    `#333333`→`#333`, `#737373`→`#737` — and the short form of `#737373`
+    is `#737` (pairs `73 73 73`, so the regex after `#737` must be
+    `373`, not `737`).
+  - `Branding &amp; Identity` written as a JS string renders through an
+    Astro expression, which escapes `&` → `&amp;` (matches the React
+    reference); the CTA ships `Let's` unescaped as a text node.
+  - `.astro` imports of islands must NOT carry the `.tsx` extension
+    (ts 5097), and the app needs `src/test/setup.ts` importing
+    `@testing-library/jest-dom/vitest` or `astro check` reports every
+    matcher as missing (41 errors).
+- Bookkeeping: spec `openspec/specs/template-craftora/spec.md` (15
+  requirements incl. 4-island budget + verification strategy, checklist
+  `[x]`), TEMPLATES.md line 66 `[~]`→`[x]`, `node scripts/readme-status.mjs`
+  → 2928 total · done 45 · wip 0 · todo 2883 (README regenerated), this
+  file → iteration 44.
+- All new files Prettier-formatted (`npx prettier --write apps/craftora
+openspec/specs/template-craftora`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0, ~16 min).
 
 Iteration 43 fidelity notes:
 
@@ -166,13 +232,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Chimper** → `apps/craftora` (react demo: componentdock-demo-craftora.surge.sh) — category "App Landing Page"
-2. **Colid** → `apps/pitchly` (react demo: componentdock-demo-pitchly.surge.sh) — category "App Landing Page"
-3. **Commons** → `apps/veranda` (react demo: componentdock-demo-veranda.surge.sh) — category "App Landing Page"
+1. **Colid** → `apps/pitchly` (react demo: componentdock-demo-pitchly.surge.sh) — category "App Landing Page"
+2. **Commons** → `apps/veranda` (react demo: componentdock-demo-veranda.surge.sh) — category "App Landing Page"
+3. **Crafted** → `apps/makerly` (react demo: componentdock-demo-makerly.surge.sh) — category "App Landing Page"
 
-2,884 entries not started (README status: total 2928 · done 44 · wip 0 ·
-todo 2884 — measured from `node scripts/readme-status.mjs` after marking
-Bundle done). Duplicate source lines stay `[ ]` until reached — when the
+2,883 entries not started (README status: total 2928 · done 45 · wip 0 ·
+todo 2883 — measured from `node scripts/readme-status.mjs` after marking
+Craftora done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 
@@ -250,7 +316,10 @@ without re-doing the template.
   billing switch, `Follow` toggles, typewriter + demo modal, counters and a
   combined `Chrome` island for the four fixed surfaces; tandem adds the
   single-open `FaqAccordion` + `SubscribeForm`; strive adds a controlled
-  `ContactForm` with a thank-you status). Everything else
+  `ContactForm` with a thank-you status); craftora ships four
+  (`Navbar` — dark flip + Services dropdown, `ExpertWords` — 2 s
+  headline rotation, `Testimonials` — 4-slide carousel,
+  `NewsletterForm` — submit prevented). Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
   full-bleed photo backgrounds via inline `style` + seeded picsum (see
@@ -259,10 +328,10 @@ without re-doing the template.
   cloud/flick/scarlet/pawcare/wagly/barkly/pawstay/knotly/tandem/strive).
 - New app folders are cheap to copy: drift/orbit/tears/blaze/cloud/flick/
   scarlet/pawcare/wagly/barkly/groomly/pawly/pawstay/knotly/closeknit/
-  takeoff/tandem/strive are the same skeleton (package.json name,
-  `src/pages/index.astro` content, `src/build-output.test.ts` assertions);
-  run `npm install` after adding a workspace so `package-lock.json` stays
-  committed.
+  takeoff/tandem/strive/bundle/craftora are the same skeleton
+  (package.json name, `src/pages/index.astro` content,
+  `src/build-output.test.ts` assertions); run `npm install` after adding a
+  workspace so `package-lock.json` stays committed.
 - React 19 types: `FormEvent` is deprecated — type submit handlers as
   `SubmitEvent<HTMLFormElement>` (`ChangeEvent` is fine); `astro check`
   reports the deprecation as a hint, which would break the 0-hint bar.
