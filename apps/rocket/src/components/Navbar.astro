@@ -1,0 +1,42 @@
+---
+/**
+ * Header — static `.astro` markup (cyan-bordered brand, section anchors);
+ * the header floats over the dark photo hero and the dark-mode toggle is a
+ * React island.
+ */
+import ThemeToggle from './ThemeToggle'
+
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Features', href: '#features' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Contact', href: '#contact' },
+]
+---
+
+<header class="absolute inset-x-0 top-0 z-50 bg-night/60">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
+    <a
+      href="#home"
+      class="border-l-4 border-azure pl-3 font-display text-2xl font-bold tracking-wide text-white"
+    >
+      Rocket
+    </a>
+
+    <div class="flex items-center gap-4">
+      <nav aria-label="Main navigation" class="hidden items-center gap-7 lg:flex">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-white/85 transition-colors hover:text-azure"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

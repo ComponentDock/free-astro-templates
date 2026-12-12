@@ -1,0 +1,62 @@
+---
+/**
+ * Pricing (`#pricing`) — three plans (Standard £199 / Business £399 /
+ * Ultimate £499), each with audience line, five features and the bordered
+ * light "Purchase Plan" button. Static `.astro` markup.
+ */
+const planFeatures = [
+  '2.5 GB Free Photos',
+  'Secure Online Transfer Indeed',
+  'Unlimited Styles for interface',
+  'Reliable Customer Service',
+  'Manual Backup Provided',
+]
+
+const plans = [
+  { name: 'Standard', audience: 'For the individuals', price: '£199' },
+  { name: 'Business', audience: 'For small Company', price: '£399' },
+  { name: 'Ultimate', audience: 'For large Company', price: '£499' },
+]
+---
+
+<section id="pricing" class="bg-white py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+        Suitable Pricing Plans
+      </h2>
+      <p class="mt-4 leading-relaxed text-muted dark:text-gray-400">
+        Pick the plan that matches your team — upgrade or cancel anytime.
+      </p>
+    </div>
+
+    <div class="mt-16 grid gap-8 md:grid-cols-3">
+      {plans.map((plan) => (
+        <article class="bg-white text-center shadow-[0_10px_30px_rgba(0,0,0,0.08)] dark:bg-gray-900">
+          <div class="flex items-start justify-between border-b border-gray-100 px-10 pb-6 pt-10 text-left dark:border-gray-800">
+            <div>
+              <h3 class="font-display text-xl font-semibold text-ink dark:text-white">
+                {plan.name}
+              </h3>
+              <p class="mt-2 text-sm leading-snug text-muted dark:text-gray-400">{plan.audience}</p>
+            </div>
+            <p class="font-display text-3xl font-bold text-ink dark:text-white">{plan.price}</p>
+          </div>
+          <div class="px-10 py-10">
+            <ul class="space-y-5 text-sm text-muted dark:text-gray-400">
+              {planFeatures.map((feature) => (
+                <li>{feature}</li>
+              ))}
+            </ul>
+            <a
+              href="#pricing"
+              class="mt-8 block w-full border border-gray-300 bg-paper px-10 py-4 text-sm font-medium uppercase tracking-wide text-ink transition-colors hover:border-transparent hover:bg-gradient-to-r hover:from-azure hover:to-primary-600 hover:text-white dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
+            >
+              Purchase Plan
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

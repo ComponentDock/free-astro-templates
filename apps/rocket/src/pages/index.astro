@@ -1,0 +1,55 @@
+---
+/**
+ * Page shell — title, Google Fonts (Poppins display + Roboto body) and the
+ * section composition (Navbar over the dark hero, sections in main, Footer in
+ * contentinfo). All sections are static `.astro` markup; the dark-mode
+ * toggle and the newsletter form are the page's only React islands.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import Stats from '../components/Stats.astro'
+import Features from '../components/Features.astro'
+import AboutOne from '../components/AboutOne.astro'
+import AboutTwo from '../components/AboutTwo.astro'
+import Video from '../components/Video.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Screenshots from '../components/Screenshots.astro'
+import Pricing from '../components/Pricing.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Rocket — App Landing Template'
+const description =
+  'Rocket — a free app landing page template with a photo hero, stats band, feature tiles, pricing plans, and a dark footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <Stats />
+      <Features />
+      <AboutOne />
+      <AboutTwo />
+      <Video />
+      <Testimonials />
+      <Screenshots />
+      <Pricing />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,30 @@
+---
+/**
+ * About two (`#about-2`, mist band, reversed) — shared heading with copy on
+ * the left, store buttons beneath it, phone image on the right. Static
+ * `.astro` markup.
+ */
+import StoreButtons from './StoreButtons.astro'
+---
+
+<section id="about-2" class="bg-mist py-24 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="font-display text-3xl font-bold leading-snug text-ink dark:text-white sm:text-4xl">
+        We Believe that Interior beautifies the Total Architecture
+      </h2>
+      <p class="mt-6 leading-relaxed text-muted dark:text-gray-400">
+        Download Rocket today and let the architecture of your app work for you — thoughtful
+        details, honest design, and a standard of conduct your whole team can stand behind.
+      </p>
+      <div class="mt-10">
+        <StoreButtons />
+      </div>
+    </div>
+    <img
+      src="https://picsum.photos/seed/rocket-about-2/600/800"
+      alt="Rocket app on a phone screen"
+      class="mx-auto w-full max-w-sm rounded-3xl shadow-xl"
+    />
+  </div>
+</section>
