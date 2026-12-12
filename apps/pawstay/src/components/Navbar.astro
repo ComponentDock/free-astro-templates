@@ -1,0 +1,46 @@
+---
+/**
+ * Site header — static markup (blurred white bar, brand wordmark, seven
+ * section anchors, Get Started pill) plus the ThemeToggle island for the
+ * dark-mode flip.
+ */
+import ThemeToggle from './ThemeToggle'
+
+const links = [
+  { label: 'Home', href: '#top' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Contact', href: '#contact' },
+] as const
+---
+
+<header class="bg-white/95 backdrop-blur dark:bg-gray-950/95">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <a href="#top" class="text-2xl font-extrabold text-night dark:text-white">
+      Paw<span class="text-brand">stay</span>
+    </a>
+
+    <div class="flex items-center gap-4">
+      <nav class="hidden items-center lg:flex" aria-label="Main">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class="px-3 py-2 text-sm font-semibold text-gray-700 transition-colors hover:text-brand dark:text-gray-200 dark:hover:text-brand"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <a
+        href="#pricing"
+        class="hidden rounded-full bg-brand px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-strong md:inline-block"
+      >
+        Get Started
+      </a>
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,27 @@
+---
+/**
+ * Counters — night stat strip (static accessible numbers, no animation
+ * behaviour in the design).
+ */
+const counters = [
+  { value: '354+', label: 'Happy Clients' },
+  { value: '120+', label: 'Team Members' },
+  { value: '980+', label: 'Pets Cared For' },
+  { value: '15+', label: 'Years Experience' },
+] as const
+---
+
+<section aria-label="Our results" class="bg-night py-14 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <ul class="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
+      {counters.map((counter) => (
+        <li>
+          <span class="block text-4xl font-extrabold text-brand">{counter.value}</span>
+          <span class="mt-2 block text-sm font-light uppercase tracking-wide text-white/60">
+            {counter.label}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

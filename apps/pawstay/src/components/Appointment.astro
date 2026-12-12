@@ -1,0 +1,14 @@
+---
+/** Appointment — brand-green band with static heading/copy; the form is an island. */
+import AppointmentForm from './AppointmentForm'
+---
+
+<section id="contact" class="bg-brand py-16 dark:bg-gray-900 md:py-20">
+  <div class="mx-auto max-w-2xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-white">Free Consultation</h2>
+    <p class="mt-4 text-center font-light text-white/90">
+      Tell us about your pet and we will get back to you within one business day.
+    </p>
+    <AppointmentForm client:load />
+  </div>
+</section>

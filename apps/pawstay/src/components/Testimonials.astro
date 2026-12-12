@@ -1,0 +1,56 @@
+---
+/**
+ * Testimonials — two quote cards with the lucide Quote geometry inlined.
+ */
+const testimonials = [
+  {
+    quote:
+      'I left my golden retriever with them for a week and he came back happier than ever. Daily photos and walks — I could relax completely.',
+    name: 'Sofia Martinez',
+    role: 'Dog owner',
+  },
+  {
+    quote:
+      'They groomed my cat beautifully and were so gentle with her. Booking was easy and the team clearly adores animals.',
+    name: 'James Wilson',
+    role: 'Cat owner',
+  },
+] as const
+---
+
+<section id="testimonials" class="py-14 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-night dark:text-white">
+      Happy Clients &amp; Feedbacks
+    </h2>
+    <div class="mt-14 grid gap-8 md:grid-cols-2">
+      {testimonials.map((testimonial) => (
+        <figure class="rounded-lg bg-paper p-8 dark:bg-gray-800">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-8 w-8 text-brand"
+            aria-hidden="true"
+          >
+            <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+            <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+          </svg>
+          <blockquote class="mt-4 font-light leading-relaxed text-gray-600 dark:text-gray-300">
+            &ldquo;{testimonial.quote}&rdquo;
+          </blockquote>
+          <figcaption class="mt-6">
+            <span class="block font-bold text-night dark:text-white">{testimonial.name}</span>
+            <span class="text-sm font-light text-gray-500 dark:text-gray-400">
+              {testimonial.role}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

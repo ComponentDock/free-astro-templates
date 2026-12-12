@@ -1,0 +1,51 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import Intro from '../components/Intro.astro'
+import WhyChooseUs from '../components/WhyChooseUs.astro'
+import Counters from '../components/Counters.astro'
+import Faq from '../components/Faq.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Pricing from '../components/Pricing.astro'
+import Gallery from '../components/Gallery.astro'
+import Blog from '../components/Blog.astro'
+import Appointment from '../components/Appointment.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Pawstay — Pet Sitting Services Website Template'
+const description =
+  'Pawstay — a free pet sitting services landing template with hero, services, why-choose-us, counters, FAQ accordion, testimonials, pricing, gallery, blog, and a consultation form, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <Intro />
+      <WhyChooseUs />
+      <Counters />
+      <Faq />
+      <Testimonials />
+      <Pricing />
+      <Gallery />
+      <Blog />
+      <Appointment />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens (the shared primary scale lives in tokens.css).
+     Brand green #00bd56 — hero band, primary pills, counter values, accents,
+     focus borders; brand-strong #00a34a — hover tone; accent #207dff —
+     "Why Choose Us" icon tint and blog meta labels; paper #f8f9fa — light
+     section bands; night #212529 — counter strip and footer surface.
+     Font: "Montserrat" (300/400/600/700/800) via Google Fonts (loaded in
+     index.astro). */
+  --color-brand: #00bd56;
+  --color-brand-strong: #00a34a;
+  --color-accent: #207dff;
+  --color-paper: #f8f9fa;
+  --color-night: #212529;
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

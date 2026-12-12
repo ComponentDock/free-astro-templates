@@ -1,0 +1,86 @@
+---
+/**
+ * Footer — night surface with brand blurb, Latest News / Quick Links /
+ * contact columns, copyright and the Component Dock credit. The credit line
+ * keeps its text and link on one source line so the separating space is not
+ * collapsed.
+ */
+import SocialLinks from './SocialLinks.astro'
+
+const quickLinks = [
+  { label: 'Home', href: '#top' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Contact', href: '#contact' },
+] as const
+
+const latestNews = [
+  { label: 'The Best Diet for Senior Dogs', href: '#blog' },
+  { label: 'How to Introduce a New Kitten', href: '#blog' },
+  { label: 'Keeping Cats Entertained Indoors', href: '#blog' },
+] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-night py-16 text-white/60 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-4">
+    <div>
+      <a href="#top" class="text-2xl font-extrabold text-white">
+        Paw<span class="text-brand">stay</span>
+      </a>
+      <p class="mt-5 text-sm font-light leading-relaxed">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts.
+      </p>
+      <div class="mt-5">
+        <SocialLinks />
+      </div>
+    </div>
+    <div>
+      <h3 class="text-base font-bold text-white">Latest News</h3>
+      <ul class="mt-5 space-y-3 text-sm font-light">
+        {latestNews.map((item) => (
+          <li>
+            <a href={item.href} class="transition-colors hover:text-white">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-base font-bold text-white">Quick Links</h3>
+      <ul class="mt-5 space-y-3 text-sm font-light">
+        {quickLinks.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-white">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-base font-bold text-white">Have a Questions?</h3>
+      <address class="mt-5 space-y-3 text-sm font-light not-italic">
+        <p>120 Raymond Rd, New York</p>
+        <p>hello@pawstay.example</p>
+        <a href="tel:+1234567890" class="block transition-colors hover:text-white">
+          +1 234 567 890
+        </a>
+      </address>
+    </div>
+  </div>
+  <div class="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-6 border-t border-white/10 px-4 pt-8 sm:flex-row sm:px-6">
+    <p class="text-sm font-light">Copyright © {year} Pawstay. All rights reserved.</p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

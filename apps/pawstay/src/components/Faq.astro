@@ -1,0 +1,13 @@
+---
+/** FAQ — static heading; the single-open accordion itself is an island. */
+import FaqAccordion from './FaqAccordion'
+---
+
+<section id="faq" class="bg-paper py-14 dark:bg-gray-900 md:py-20">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-extrabold text-night dark:text-white">
+      Frequently Asks Questions
+    </h2>
+    <FaqAccordion client:load />
+  </div>
+</section>
