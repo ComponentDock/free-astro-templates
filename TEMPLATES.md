@@ -49,7 +49,7 @@
 - [x] **Petcare** — [colorlib](https://colorlib.com/wp/template/petcare/) · [react demo](https://componentdock-demo-pawly.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/petcare-free-template.jpg)
 - [x] **Petsitting** — [colorlib](https://colorlib.com/wp/template/petsitting/) · [react demo](https://componentdock-demo-pawstay.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/petsitting-free-template.jpg)
 - [x] **Petvet** — [colorlib](https://colorlib.com/wp/template/petvet/) · [react demo](https://componentdock-demo-vetora.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/petvet-free-template.jpg)
-- [ ] **Thepetcare** — [colorlib](https://colorlib.com/wp/template/thepetcare/) · [react demo](https://componentdock-demo-vetly.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/thepetcare-free-template.jpg)
+- [~] **Thepetcare** — [colorlib](https://colorlib.com/wp/template/thepetcare/) · [react demo](https://componentdock-demo-vetly.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/thepetcare-free-template.jpg)
 
 ## App Landing Page (37)
 
