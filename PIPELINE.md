@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 35 (2026-12-12). Iteration 0 = bootstrap (reference port
+- **Iteration:** 36 (2026-12-12). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -19,77 +19,83 @@
   iteration 28 = `apps/snoutly`; iteration 29 = `apps/groomly`;
   iteration 30 = `apps/pawly`; iteration 31 = `apps/pawstay`;
   iteration 32 = `apps/vetora`; iteration 33 = `apps/vetly`;
-  iteration 34 = `apps/flowly`; iteration 35 = `apps/velocity`.
-- **Current template:** `apps/velocity` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 34 = `apps/flowly`; iteration 35 = `apps/velocity`;
+  iteration 36 = `apps/knotly`.
+- **Current template:** `apps/knotly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-12, iteration 35 — `apps/velocity`)
+## Last gates (measured 2026-12-12, iteration 36 — `apps/knotly`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                                                                                |
-| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                           | 36 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly, groomly, pawly, pawstay, vetora, vetly, flowly, velocity) |
-| Astro check      | `npm run check` (`astro check` per app; velocity = 18 files) | 0 errors, 0 warnings, 0 hints — all 36 apps clean (36 `Result` blocks)                                                                                                                                                                                                                |
+| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 37 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly, groomly, pawly, pawstay, vetora, vetly, flowly, velocity, knotly) |
+| Astro check      | `npm run check` (`astro check` per app; knotly = 20 files) | 0 errors, 0 warnings, 0 hints — all 37 apps clean (37 `Result` blocks)                                                                                                                                                                                                                |
 | Lint             | `npx eslint .`                                            | exit 0, 0 errors, 0 warnings (empty log)                                                                                                                                                                                                                                              |
-| Tests + coverage | `npx vitest run`                                          | 97 test files, 521/521 passed; coverage statements 100% (497/497), branches 100% (150/150), functions 100% (284/284), lines 100% (451/451)                                                                                                                                           |
-| Build            | `npm run build`                                           | exit 0; all 36 apps built (`Complete!` × 36); `apps/velocity` 1 page → `dist/index.html`                                                                                                                                                                                             |
+| Tests + coverage | `npx vitest run`                                          | 99 test files, 536/536 passed; coverage statements 100% (505/505), branches 100% (152/152), functions 100% (289/289), lines 100% (458/458)                                                                                                                                           |
+| Build            | `npm run build`                                           | exit 0; all 37 apps built (`Complete!` × 37); `apps/knotly` 1 page → `dist/index.html`                                                                                                                                                                                               |
 
 Gate order: `npm run gate` = check → lint → build → test (exit 0 for the
 whole chain — run for real this iteration, `GATE_EXIT=0`; `SPEC_EXIT=0`
 afterwards). The build-output test builds `dist/` itself when it is
 missing, so test and build can run in either order. Provenance sweep:
-`grep -ri 'colorlib\|appco' apps/velocity` = 0 hits (source name excluded
-from `apps/*`, lives only in the spec/TEMPLATES.md/commits).
+`grep -ri 'colorlib\|appco' apps/knotly` = 0 hits and no "appli" (source
+name) in `apps/knotly/src` (source name excluded from `apps/*`, lives only
+in the spec/TEMPLATES.md/commits).
 
-Iteration 35 fidelity notes:
+Iteration 36 fidelity notes:
 
 - Ported section-for-section from the React reference
-  (`free-react-templates/apps/velocity`): Navbar (brand "Velocity" + 5
-  anchors + Download pill), Hero (`#home`, eyebrow "App & SaaS Landing
-  Page" + "Promote your app with Velocity" + Get Start Now/Download Now),
-  FeatureBlocks (`#features`, 3 alternating rows: Manage team in One Place
-  / All-powerful Pointing has no control / Establish a solid online
-  presence), HowItWorks (paper band, 01 Sign Up for free / 02 Make your
-  profile / 03 Enjoy the app), Features (`#blog`, 2 rows: Features that
-  give you real feel / Easy setup and management + Download Now pills),
-  Testimonials (4 figures, Quote glyph + 5 stars each), Pricing
-  (`#pricing`, Basic/Team/Business $06/mo, Team featured orange),
-  Cta (`#download`, orange gradient + Apple/Play Store pills), Footer
-  (`#contact`, Services/Useful Links/Downloads columns + socials +
-  Component Dock credit).
+  (`free-react-templates/apps/knotly`): Navbar (transparent over the hero —
+  brand "Knotly" + 6 anchors Home/Features/About/FAQ/Blog/Contact + ghost
+  "Log in" pill), Hero (`#home`, purple→blue gradient "Stay connected
+  together in your own business network" + Get Started Now), ProjectScreen
+  (dashboard mockup overlapping the hero, `-mt-32`/`lg:-mt-40`), Brands
+  (bordered strip: Nexora / Vantum / Brightly / Orbitix / Lumina /
+  Keystone), Services (`#features`, "Finally focus on my marketing
+  strategy and delegate" + 6 icon cards: Design & creatives, Telecommunication,
+  Restaurant, Programing, Architecture, Photography), AboutOne (`#about`,
+  orchid Sparkles badge + "See how it work"), AboutTwo (`#convert`,
+  reversed layout + orchid Target badge), Video (bg photo + round gradient
+  play button, "Play video"), Testimonials (`#testimonials`, "Amazing
+  customer review", Robert Brown / Sarah Mitchell), Cta (`#jobs`, "Start
+  finding your dream job" + pink Browse Job pill), Footer (`#contact`,
+  navy — brand blurb + socials, Our solutions / Company / Support columns,
+  copyright + Component Dock credit).
 - **Exactly one React island** (`client:load`): `ThemeToggle` (the
-  repo-standard dark-mode toggle). The reference design has no other
-  behaviour (no slider, no form, no tabs), so every other section ships
-  zero-JS `.astro` markup — this is the lowest island count so far.
-- Brand tokens: the whole `--color-primary-50…900` orange scale
-  (`--color-primary-600` #ff5e13) is redeclared in the app's `@theme`
-  AFTER the shared `tokens.css` import (later `@theme` wins → the shared
-  Button primary turns orange; build test asserts the shared indigo
-  `#4f46e5` is ABSENT), plus accent #37ef8d, sky #0181f5, navy #415094,
-  muted #999999, paper #f9f9ff, lavender #f0e9ff. Fonts: Poppins
-  (display) + Roboto (body) via Google Fonts.
-- New shared static component: `src/components/Icon.astro` — renders a
-  lucide geometry (`paths` + optional `circles`/`lines` arrays) as inline
-  SVG, used by FeatureBlocks / HowItWorks / Features (13 geometries
-  extracted from the reference repo's `lucide-react/dist/esm/icons/*.mjs`:
-  Rocket, Download, Users, Zap, Globe, UserPlus, UserCircle, Smile,
-  Sparkles, Settings, Quote, Star, Apple). SocialLinks = the reference's
-  3 inline SVG paths (GitHub, X, LinkedIn).
-- Buttons in static sections are plain `<a>` elements styled like
-  `packages/ui` ButtonLink primary/outline (shared React components stay
-  island-only — no hydrated markup for static content).
-- All new files Prettier-formatted (`npx prettier --write apps/velocity
-  openspec/specs/template-velocity`), then the full `npm run gate` was run
+  repo-standard dark-mode toggle; ghost button recoloured white for the
+  transparent header). The reference design has no other behaviour → every
+  other section ships zero-JS `.astro` markup.
+- Brand tokens: the whole `--color-primary-50…900` indigo scale
+  (`--color-primary-600` #404dff) redeclared in the app's `@theme` AFTER
+  the shared `tokens.css` import (later `@theme` wins → build test asserts
+  the shared indigo `#4f46e5` is ABSENT), plus gradient stops grape
+  #c054ff / cobalt #5274ff, blush #f067ff (CTA), orchid #cc51ff (icon
+  badges), navy #1d2547, muted #717b9b / #a5a7c5, paper #f9f9ff, lavender
+  #f0e9ff. Fonts: Raleway (display) + Muli (body) via Google Fonts.
+- Icons: `src/components/Icon.astro` (copied from velocity) renders lucide
+  geometries extracted from the reference repo's
+  `lucide-react/dist/esm/icons/*.mjs` — 10 geometries (Palette, Phone,
+  UtensilsCrossed, Code2→`code-xml`, Building2→`building-complex`,
+  Camera, Sparkles, Target, Play, Quote). Note: `code-2.mjs` /
+  `building-2.mjs` are alias re-exports with no `__iconData` — import the
+  canonical module instead. SocialLinks = the reference's 3 inline SVG
+  paths (X, Facebook, Pinterest).
+- Build-test CSS assertion fix: Tailwind 4 only emits `@theme` variables
+  the markup actually uses, so the test asserts the *used* indigo tones
+  (#c7ccff, #5c68ff, #404dff, #343fd6) rather than the whole 50–900 scale.
+- All new files Prettier-formatted (`npx prettier --write apps/knotly
+  openspec/specs/template-knotly`), then the full `npm run gate` was run
   for real (exit 0).
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Appli** → `apps/knotly` (react demo: componentdock-demo-knotly.surge.sh) — category "App Landing Page"
-2. **Appru** → `apps/rocket` (react demo: componentdock-demo-rocket.surge.sh) — category "App Landing Page"
-3. **Apps** → `apps/hatch` (react demo: componentdock-demo-hatch.surge.sh) — category "App Landing Page"
+1. **Appru** → `apps/rocket` (react demo: componentdock-demo-rocket.surge.sh) — category "App Landing Page"
+2. **Apps** → `apps/hatch` (react demo: componentdock-demo-hatch.surge.sh) — category "App Landing Page"
+3. **Circles** → `apps/closeknit` (react demo: componentdock-demo-closeknit.surge.sh) — category "App Landing Page"
 
-2,892 entries not started (README status: total 2928 · done 36 · wip 0 ·
-todo 2892 — measured from `node scripts/readme-status.mjs` after marking
-Applab done). Duplicate source lines stay `[ ]` until reached — when the
+2,891 entries not started (README status: total 2928 · done 37 · wip 0 ·
+todo 2891 — measured from `node scripts/readme-status.mjs` after marking
+Appli done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 
@@ -128,14 +134,18 @@ without re-doing the template.
   (amber `#ffc107`, Open Sans), `apps/pawstay` (green `#00bd56` +
   accent `#207dff`, Montserrat), `apps/vetora` (pink `#fd4c82` +
   accent `#91c235`, Roboto)). **Exception:** when the React port
-  itself keys the design on a pink/red/orange `primary-*` scale (see React
-  `apps/groomly`, `apps/velocity`), redeclare the whole `--color-primary-*`
-  range in the app's `@theme` AFTER the tokens.css import (later `@theme`
-  wins) and assert in the build test that the shared indigo `#4f46e5` is
-  absent — see `apps/groomly`, `apps/flowly`, `apps/velocity`.
+  itself keys the design on a pink/red/orange/indigo `primary-*` scale
+  (see React `apps/groomly`, `apps/velocity`, `apps/knotly`), redeclare
+  the whole `--color-primary-*` range in the app's `@theme` AFTER the
+  tokens.css import (later `@theme` wins) and assert in the build test
+  that the shared indigo `#4f46e5` is absent — see `apps/groomly`,
+  `apps/flowly`, `apps/velocity`, `apps/knotly`.
 - `src/components/Icon.astro` (velocity) is a reusable static icon
   renderer: takes `paths`/`circles`/`lines` arrays of lucide geometry —
-  copy it into new apps that need several inline icons.
+  copy it into new apps that need several inline icons. Extract geometries
+  from `/root/free-react-templates/node_modules/lucide-react/dist/esm/icons/<name>.mjs`
+  (`__iconData.node`); deprecated aliases (`code-2`, `building-2`, …)
+  re-export the canonical module and carry no `__iconData`.
 - Island policy so far: dark-mode toggle (all apps); search/form demos that
   must not navigate (vista); a real carousel/slider (wagly `HeroSlider` —
   prev/next + dots need state); expand/collapse or reset-on-submit state
@@ -146,10 +156,11 @@ without re-doing the template.
   (`@keyframes` in the app's `global.css`, see `apps/flick`), full-bleed
   photo backgrounds via inline `style` + seeded picsum (see
   `apps/scarlet`), and repeated static sub-components as `.astro` files
-  (`SocialLinks.astro` in cloud/flick/scarlet/pawcare/wagly/barkly/pawstay).
+  (`SocialLinks.astro` in cloud/flick/scarlet/pawcare/wagly/barkly/pawstay/
+  knotly).
 - New app folders are cheap to copy: drift/orbit/tears/blaze/cloud/flick/
-  scarlet/pawcare/wagly/barkly/groomly/pawly/pawstay are the same skeleton
-  (package.json name, `src/pages/index.astro` content,
+  scarlet/pawcare/wagly/barkly/groomly/pawly/pawstay/knotly are the same
+  skeleton (package.json name, `src/pages/index.astro` content,
   `src/build-output.test.ts` assertions); run `npm install` after adding a
   workspace so `package-lock.json` stays committed.
 - React 19 types: `FormEvent` is deprecated — type submit handlers as

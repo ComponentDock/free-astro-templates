@@ -1,0 +1,42 @@
+---
+/**
+ * About two — white band, layout reversed (photo left, copy right) with an
+ * orchid icon badge (Target). Static `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const targetCircles = [
+  { cx: 12, cy: 12, r: 10 },
+  { cx: 12, cy: 12, r: 6 },
+  { cx: 12, cy: 12, r: 2 },
+]
+---
+
+<section id="convert" class="bg-white py-24 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <img
+      src="https://picsum.photos/seed/knotly-about-2/800/700"
+      alt="Knotly conversion insights"
+      class="w-full rounded-2xl shadow-xl"
+    />
+    <div>
+      <div class="flex h-20 w-20 items-center justify-center rounded-full bg-orchid text-white shadow-lg">
+        <Icon circles={targetCircles} class="h-9 w-9" />
+      </div>
+      <h2 class="mt-6 font-display text-3xl font-bold leading-snug text-navy dark:text-white sm:text-4xl">
+        Personalized experiences are proven to increase conversions
+      </h2>
+      <p class="mt-5 leading-relaxed text-muted dark:text-gray-400">
+        What if you could get all your website tasks off your plate and focus only on the fun stuff?
+        Working with Knotly allows you to scale your marketing and grow faster without becoming a
+        designer or developer yourself.
+      </p>
+      <a
+        href="#features"
+        class="mt-6 inline-block text-base font-semibold text-primary-600 underline underline-offset-4 transition-colors hover:text-primary-700"
+      >
+        See how it work
+      </a>
+    </div>
+  </div>
+</section>

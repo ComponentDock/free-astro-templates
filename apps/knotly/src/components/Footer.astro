@@ -1,0 +1,67 @@
+---
+/**
+ * Footer — navy surface (`#contact` anchor target): brand blurb, social
+ * circles, Our solutions / Company / Support columns, copyright bar and
+ * the Component Dock credit. Static `.astro` markup.
+ */
+import SocialLinks from './SocialLinks.astro'
+
+const year = new Date().getFullYear()
+
+const columns = [
+  {
+    title: 'Our solutions',
+    links: ['Design & creatives', 'Telecommunication', 'Restaurant', 'Programing', 'Architecture'],
+  },
+  {
+    title: 'Company',
+    links: ['About us', 'Careers', 'Press', 'Blog', 'Contact'],
+  },
+  {
+    title: 'Support',
+    links: ['Help center', 'Terms of service', 'Privacy policy', 'FAQ'],
+  },
+]
+---
+
+<footer id="contact" class="bg-navy py-16 text-gray-300 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <h3 class="font-display text-2xl font-extrabold text-white">Knotly</h3>
+      <p class="mt-5 text-sm leading-relaxed text-muted-light">
+        Knotly keeps your team connected with personalized experiences — a complete app landing page
+        for your next launch.
+      </p>
+      <div class="mt-6">
+        <SocialLinks />
+      </div>
+    </div>
+
+    {columns.map((column) => (
+      <div>
+        <h4 class="text-sm font-semibold uppercase tracking-wide text-white">{column.title}</h4>
+        <ul aria-label={column.title} class="mt-5 space-y-3 text-sm">
+          {column.links.map((link) => (
+            <li>
+              <a href="#home" class="text-muted-light transition-colors hover:text-white">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="mx-auto mt-14 max-w-6xl border-t border-white/10 px-4 pt-8 sm:px-6">
+    <p class="text-center text-sm text-muted-light">
+      Copyright © {year} Knotly. All rights reserved.
+    </p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the ThemeToggle island owns
+   the flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Knotly brand indigo — from the reference stylesheet
+     (assets/css/style.css): primary buttons/accents #404DFF. Scale keyed on
+     primary-600 so the shared ui Button/ButtonLink "primary" variant works;
+     the whole scale is redeclared AFTER the shared tokens.css import
+     (later @theme wins), which recolors the shared indigo #4f46e5 away —
+     the build test asserts it is absent. */
+  --color-primary-50: #eef0ff;
+  --color-primary-100: #e0e3ff;
+  --color-primary-200: #c7ccff;
+  --color-primary-300: #a3abff;
+  --color-primary-400: #7d88ff;
+  --color-primary-500: #5c68ff;
+  --color-primary-600: #404dff;
+  --color-primary-700: #343fd6;
+  --color-primary-800: #2b34ab;
+  --color-primary-900: #273082;
+
+  /* Hero / band gradient #c054ff → #5274ff (purple → blue). */
+  --color-grape: #c054ff;
+  --color-cobalt: #5274ff;
+
+  /* CTA button #F067FF (wantToWork band) and icon badge #CC51FF. */
+  --color-blush: #f067ff;
+  --color-orchid: #cc51ff;
+
+  /* Headings (#1D2547) and muted body text (#717b9b / #A5A7C5). */
+  --color-navy: #1d2547;
+  --color-muted: #717b9b;
+  --color-muted-light: #a5a7c5;
+
+  /* Light section backgrounds (#f9f9ff, #f0e9ff). */
+  --color-paper: #f9f9ff;
+  --color-lavender: #f0e9ff;
+
+  /* Original fonts: "Raleway" (headings/buttons) + "Muli" (body) via
+     Google Fonts (loaded in index.astro). */
+  --font-sans: 'Muli', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Raleway', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
