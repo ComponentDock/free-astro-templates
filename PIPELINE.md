@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 31 (2026-12-12). Iteration 0 = bootstrap (reference port
+- **Iteration:** 32 (2026-12-12). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -17,72 +17,68 @@
   iteration 24 = `apps/barkly`; iteration 25 = `apps/houndly`;
   iteration 26 = `apps/harvest`; iteration 27 = `apps/canter`;
   iteration 28 = `apps/snoutly`; iteration 29 = `apps/groomly`;
-  iteration 30 = `apps/pawly`; iteration 31 = `apps/pawstay`.
-- **Current template:** `apps/pawstay` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 30 = `apps/pawly`; iteration 31 = `apps/pawstay`;
+  iteration 32 = `apps/vetora`.
+- **Current template:** `apps/vetora` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-12, iteration 31 — `apps/pawstay`)
+## Last gates (measured 2026-12-12, iteration 32 — `apps/vetora`)
 
-| Gate             | Command                                                     | Result                                                                                                                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 32 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly, groomly, pawly, pawstay) |
-| Astro check      | `npm run check` (`astro check` per app; pawstay = 26 files) | 0 errors, 0 warnings, 0 hints — all 32 apps clean                                                                                                                                                                                                                      |
-| Lint             | `npx eslint .`                                              | exit 0, 0 errors, 0 warnings (empty log)                                                                                                                                                                                                                               |
-| Tests + coverage | `npx vitest run`                                            | 86 test files, 451/451 passed; coverage statements 100% (447/447), branches 100% (138/138), functions 100% (255/255), lines 100% (405/405)                                                                                                                             |
-| Build            | `npm run build`                                             | exit 0; all 32 apps built (`Complete!` × 32); `apps/pawstay` 1 page → `dist/index.html`                                                                                                                                                                                |
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                                                         |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec             | `npx openspec validate --specs`                            | 33 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly, groomly, pawly, pawstay, vetora) |
+| Astro check      | `npm run check` (`astro check` per app; vetora = 17 files) | 0 errors, 0 warnings, 0 hints — all 33 apps clean                                                                                                                                                                                                                              |
+| Lint             | `npx eslint .`                                             | exit 0, 0 errors, 0 warnings (empty log)                                                                                                                                                                                                                                       |
+| Tests + coverage | `npx vitest run`                                           | 88 test files, 466/466 passed; coverage statements 100% (455/455), branches 100% (140/140), functions 100% (260/260), lines 100% (412/412)                                                                                                                                     |
+| Build            | `npm run build`                                            | exit 0; all 33 apps built (`Complete!` × 33); `apps/vetora` 1 page → `dist/index.html`                                                                                                                                                                                         |
 
 Gate order: `npm run gate` = check → lint → build → test (exit 0 for the
 whole chain — run for real this iteration, `GATE_EXIT=0`). The build-output
 test builds `dist/` itself when it is missing, so test and build can run in
-either order. Provenance sweep: `grep -ri 'colorlib\|petsitting' apps/pawstay`
+either order. Provenance sweep: `grep -ri 'colorlib\|petvet' apps/vetora`
 = 0 hits (source name excluded from `apps/*`, lives only in the
 spec/TEMPLATES.md/commits).
 
-Iteration 31 fidelity notes:
+Iteration 32 fidelity notes:
 
 - Ported section-for-section from the React reference
-  (`free-react-templates/apps/pawstay`): Navbar (7 anchors + Get Started
-  pill), Hero ("Highest Quality Care For Pets You'll Love"), Intro (paper
-  band, 3 service cards), Why Choose Us (4 accent-tinted features), night
-  Counters (354+/120+/980+/15+), FAQ (paper band), Testimonials, Pricing
-  (paper band), Gallery (6 breeds), Blog (3 posts), Appointment (green
-  band), night Footer.
-- **Four React islands** (all `client:load`), justified by real behaviour:
-  `ThemeToggle` (dark flip), `FaqAccordion` (single-open — matches the
-  React reference's `open === index` behaviour), `PricingPlans`
-  (Monthly/Yearly toggle; yearly = 20% off rounded → 23/47/79),
-  `AppointmentForm` (regex validation + booked status swap, no navigation).
-  Everything else is zero-JS `.astro`.
+  (`free-react-templates/apps/vetora`): Navbar (7 anchors + Free
+  Consultation pill), Hero ("The Kind of Care Your Pets Deserve", phone
+  11-234-5678-9102), Intro (paper band, 3 service cards), Services
+  (eyebrow + heading + 4 stat cards 500+/20+/850+/1200+ + offered-services
+  checklist), Groomers (paper band, 4 team cards), Testimonials (3 quotes),
+  Pricing (paper band, Basic $49 / Personal $79 / Business $109 per month),
+  Blog (3 posts), night Footer (`#contact`).
+- **One React island** (`client:load`): `ThemeToggle` only — the design has
+  no menu toggle, carousel, tabs or form, so every other section is
+  zero-JS `.astro` markup (lowest island count so far).
 - Brand tokens in the app's `@theme` AFTER the tokens.css import:
-  `--color-brand` #00bd56, `--color-brand-strong` #00a34a,
-  `--color-accent` #207dff, `--color-paper` #f8f9fa, `--color-night`
-  #212529. Montserrat (300–800) via Google Fonts.
-- lucide icon geometry (Footprints, PawPrint, Scissors, HeartHandshake,
-  Headphones, Siren, Stethoscope, Quote, Check, ChevronDown, CalendarCheck)
+  `--color-brand` #fd4c82, `--color-brand-strong` #e0356b,
+  `--color-accent` #91c235, `--color-paper` #f8f9fa, `--color-night`
+  #1a1a2e. Roboto (400/500/700/900) via Google Fonts.
+- lucide icon geometry (Phone, HeartPulse, Scissors, Sofa, CircleCheck)
   extracted from the reference repo's `lucide-react/dist/esm/icons/*.mjs`
-  (`__iconData.node`); Intro/WhyChooseUs render via array-driven
-  `paths`/`circles` loops.
-- Gotchas hit: (1) `FormEvent` is deprecated in React 19 types — use
-  `SubmitEvent` (same as barkly/canter); (2) Astro component imports need
-  the `.astro` extension (`./SocialLinks.astro`); (3) React SSR splits
-  interpolated text — prices export as `$<!-- -->29`, so the build test
-  asserts with `/\$<!-- -->29</` rather than a plain substring.
-- Footer credit line keeps text + link on one source line (JSX/whitespace
-  gotcha from iteration 30).
-- All new files Prettier-formatted (`npx prettier --write apps/pawstay
-openspec/specs/template-pawstay`), then the full `npm run gate` was run
+  (`__iconData.node`); Intro renders via an array-driven `paths`/`circles`
+  loop; CircleCheck is used inline in the services checklist.
+- Static pricing exports plain `$49<span …>` (no React SSR text splitting),
+  so the build test asserts `>$49<` directly — unlike island-rendered prices
+  (`$<!-- -->29` in pawstay).
+- All new files Prettier-formatted (`npx prettier --write apps/vetora
+openspec/specs/template-vetora`), then the full `npm run gate` was run
   for real (exit 0).
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Petvet** → `apps/vetora` (react demo: componentdock-demo-vetora.surge.sh) — category "Animal"
-2. **Thepetcare** → `apps/vetly` (react demo: componentdock-demo-vetly.surge.sh) — category "Animal"
-3. **Appco** → `apps/flowly` (react demo: componentdock-demo-flowly.surge.sh) — category "App Landing Page"
+1. **Thepetcare** → `apps/vetly` (react demo: componentdock-demo-vetly.surge.sh) — category "Animal"
+2. **Appco** → `apps/flowly` (react demo: componentdock-demo-flowly.surge.sh) — category "App Landing Page"
+3. **Applab** → `apps/velocity` (react demo: componentdock-demo-velocity.surge.sh) — category "App Landing Page"
 
-2,896 entries not started (README status: total 2928 · done 32 · wip 0 ·
-todo 2896 — measured from `node scripts/readme-status.mjs` after marking
-Petsitting done). Duplicate source lines stay `[ ]`, so unique counts are
-unchanged.
+2,895 entries not started (README status: total 2928 · done 33 · wip 0 ·
+todo 2895 — measured from `node scripts/readme-status.mjs` after marking
+Petvet done). Duplicate source lines stay `[ ]`, so unique counts are
+unchanged (e.g. Petvet also appears a second time around line 1205 — when
+the pipeline reaches a duplicate of an already-built app, mark it `[x]`
+without re-doing the template).
 
 ## Open decisions / blockers
 
@@ -117,7 +113,8 @@ unchanged.
   Fredoka/Nunito Sans), `apps/scarlet` (scarlet `#ff0024`, Montserrat),
   `apps/pawcare` (red-orange `#ff3500`, Poppins), `apps/wagly`
   (amber `#ffc107`, Open Sans), `apps/pawstay` (green `#00bd56` +
-  accent `#207dff`, Montserrat)). **Exception:** when the React port
+  accent `#207dff`, Montserrat), `apps/vetora` (pink `#fd4c82` +
+  accent `#91c235`, Roboto)). **Exception:** when the React port
   itself keys the design on a pink/red `primary-*` scale (see React
   `apps/groomly`), redeclare the whole `--color-primary-*` range in the
   app's `@theme` AFTER the tokens.css import (later `@theme` wins) and
