@@ -1,0 +1,46 @@
+---
+/**
+ * Header — static `.astro` markup (brand, section anchors, Download CTA);
+ * the dark-mode toggle is one of the page's three React islands.
+ */
+import ThemeToggle from './ThemeToggle'
+
+const links = [
+  { label: 'Features', href: '#features' },
+  { label: 'Services', href: '#services' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#contact' },
+]
+---
+
+<header class="sticky top-0 z-50 bg-white/95 shadow-sm backdrop-blur dark:bg-gray-950/95">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <a
+      href="#home"
+      class="font-display text-2xl font-extrabold text-primary-600 dark:text-primary-400"
+    >
+      Flowly
+    </a>
+
+    <div class="flex items-center gap-4">
+      <nav aria-label="Main navigation" class="hidden items-center gap-6 lg:flex">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-gray-700 transition-colors hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <a
+        href="#download"
+        class="rounded-full bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600"
+      >
+        Download
+      </a>
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

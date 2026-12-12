@@ -1,0 +1,93 @@
+---
+/**
+ * Services — lavender band, three blocks (Workflow, CreditCard,
+ * MessageSquare) on purple icon circles. Icon geometries extracted from
+ * the reference repo's lucide-react icon modules; array-driven loop.
+ */
+interface Service {
+  paths: string[]
+  title: string
+  copy: string
+}
+
+const services: Service[] = [
+  {
+    paths: ['M7 11v4a2 2 0 0 0 2 2h4'],
+    title: 'Easily Manage',
+    copy: 'Organize your workflow, projects, and tasks in one simple, collaborative space.',
+  },
+  {
+    paths: ['M6 14h2'],
+    title: 'Get Payments Easily',
+    copy: 'Accept payments from customers anywhere in the world with instant settlement.',
+  },
+  {
+    paths: [
+      'M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z',
+    ],
+    title: 'Quick Messaging',
+    copy: 'Instant messaging with your team keeps everyone aligned and moving fast.',
+  },
+]
+
+// Workflow and CreditCard are rect/line-based; render them as extra shapes.
+const shapes = [
+  {
+    rects: [
+      { x: '3', y: '3', w: '8', h: '8', rx: '2' },
+      { x: '13', y: '13', w: '8', h: '8', rx: '2' },
+    ],
+  },
+  {
+    rects: [{ x: '2', y: '5', w: '20', h: '14', rx: '2' }],
+    lines: [{ x1: '2', y1: '10', x2: '22', y2: '10' }],
+  },
+]
+---
+
+<section id="services" class="bg-lavender py-20 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+        Services
+      </p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold text-ink dark:text-white sm:text-4xl lg:text-5xl">
+        How Can We Help Your with Flowly!
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {services.map((service, index) => (
+        <article class="rounded-3xl bg-white p-10 text-center shadow-sm transition-shadow hover:shadow-lg dark:bg-gray-800">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-600 text-white">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-8 w-8"
+              aria-hidden="true"
+            >
+              {shapes[index]?.rects?.map((rect) => (
+                <rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} rx={rect.rx} />
+              ))}
+              {shapes[index]?.lines?.map((line) => (
+                <line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} />
+              ))}
+              {service.paths.map((d) => (
+                <path d={d} />
+              ))}
+            </svg>
+          </div>
+          <h3 class="mt-6 font-display text-xl font-bold text-ink dark:text-white">
+            {service.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist dark:text-gray-400">{service.copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+/**
+ * Footer — dark gray surface: brand blurb, Quick Links and Support
+ * columns, the newsletter signup (React island), copyright bar with social
+ * links, and the Component Dock credit. `#contact` anchor target.
+ */
+import SocialLinks from './SocialLinks.astro'
+import NewsletterForm from './NewsletterForm'
+
+const year = new Date().getFullYear()
+
+const columns = [
+  {
+    title: 'Quick Links',
+    links: ['Features', 'Services', 'Pricing', 'Testimonials'],
+  },
+  {
+    title: 'Support',
+    links: ['Help Center', 'API Docs', 'System Status', 'Contact Us'],
+  },
+]
+---
+
+<footer id="contact" class="bg-gray-950 py-16 text-gray-300">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <h3 class="font-display text-2xl font-extrabold text-white">Flowly</h3>
+      <p class="mt-5 text-sm leading-relaxed text-gray-400">
+        A powerful app for better productivity — trusted by teams in over 120 countries.
+      </p>
+    </div>
+
+    {columns.map((column) => (
+      <div>
+        <h4 class="text-sm font-semibold uppercase tracking-wide text-white">{column.title}</h4>
+        <ul class="mt-5 space-y-3 text-sm">
+          {column.links.map((link) => (
+            <li>
+              <a href="#home" class="text-gray-400 transition-colors hover:text-primary-400">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <div>
+      <h4 class="text-sm font-semibold uppercase tracking-wide text-white">Newsletter</h4>
+      <p class="mt-5 text-sm text-gray-400">Subscribe for product updates and productivity tips.</p>
+      <NewsletterForm client:load />
+    </div>
+  </div>
+
+  <div class="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-6 border-t border-white/10 px-4 pt-8 sm:flex-row sm:px-6">
+    <p class="text-sm text-gray-400">Copyright © {year} Flowly. All rights reserved.</p>
+    <SocialLinks />
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

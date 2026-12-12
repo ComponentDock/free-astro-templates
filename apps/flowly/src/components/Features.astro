@@ -1,0 +1,120 @@
+---
+/**
+ * Features — paper band, four cards (Sliders, ShieldCheck, Headset,
+ * Palette). Icon geometries extracted from the reference repo's
+ * lucide-react icon modules; rendered through one array-driven
+ * paths/circles loop.
+ */
+interface FeatureIcon {
+  paths: string[]
+  circles?: { cx: string; cy: string; r: string }[]
+}
+
+interface Feature {
+  icon: FeatureIcon
+  title: string
+  copy: string
+}
+
+const features: Feature[] = [
+  {
+    icon: {
+      paths: [
+        'M10 8h4',
+        'M12 21v-9',
+        'M12 8V3',
+        'M17 16h4',
+        'M19 12V3',
+        'M19 21v-5',
+        'M3 14h4',
+        'M5 10V3',
+        'M5 21v-7',
+      ],
+    },
+    title: 'Easy to Costomize',
+    copy: 'Fully customizable layouts and themes so the app matches your brand out of the box.',
+  },
+  {
+    icon: {
+      paths: [
+        'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+        'm9 12 2 2 4-4',
+      ],
+    },
+    title: 'Extreme Security',
+    copy: 'Bank-grade encryption and continuous monitoring keep your data safe at all times.',
+  },
+  {
+    icon: {
+      paths: [
+        'M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z',
+        'M21 16v2a4 4 0 0 1-4 4h-5',
+      ],
+    },
+    title: 'Customer Support',
+    copy: 'Friendly 24/7 support from real humans whenever you need a helping hand.',
+  },
+  {
+    icon: {
+      paths: [
+        'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+      ],
+      circles: [
+        { cx: '13.5', cy: '6.5', r: '.5' },
+        { cx: '17.5', cy: '10.5', r: '.5' },
+        { cx: '6.5', cy: '12.5', r: '.5' },
+        { cx: '8.5', cy: '7.5', r: '.5' },
+      ],
+    },
+    title: 'Creative Design',
+    copy: 'A modern, pixel-perfect design crafted to delight your users on every screen.',
+  },
+]
+---
+
+<section id="features" class="bg-paper py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+        Features
+      </p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold text-ink dark:text-white sm:text-4xl lg:text-5xl">
+        Some of the best features Of Our App!
+      </h2>
+      <p class="mt-4 text-mist dark:text-gray-400">
+        Everything you need to run your work, your team, and your life — beautifully simple.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map((feature) => (
+        <article class="rounded-3xl border border-gray-100 bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-100 text-primary-600 dark:bg-primary-900/40 dark:text-primary-400">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-7 w-7"
+              aria-hidden="true"
+            >
+              {feature.icon.paths.map((d) => (
+                <path d={d} />
+              ))}
+              {feature.icon.circles?.map((circle) => (
+                <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill="currentColor" />
+              ))}
+            </svg>
+          </div>
+          <h3 class="mt-6 font-display text-lg font-bold text-ink dark:text-white">
+            {feature.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist dark:text-gray-400">{feature.copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

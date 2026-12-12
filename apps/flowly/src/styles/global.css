@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* App-local design tokens — this template's brand is the purple primary
+     scale (buttons, links, icon tints, the pricing/CTA bands), so
+     `--color-primary-*` is redeclared here AFTER the shared tokens.css
+     import: same variable names, later definition wins, which also recolors
+     the shared Button/ButtonLink primary variant to purple (same approach as
+     the React port). Pink accent #f9218d for secondary highlights (gradient
+     end, testimonial stars). Headings #222222/#415094; muted #999999 (minified
+     to #999 in the built CSS) and #828bb2; light bands #f9f9ff (paper) and
+     #f0e9ff (lavender). Fonts: "Nunito" (display) + "Poppins" (body) via
+     Google Fonts (loaded in index.astro). */
+  --color-primary-50: #f7edfc;
+  --color-primary-100: #eedaf8;
+  --color-primary-200: #dcb5f1;
+  --color-primary-300: #c68fe8;
+  --color-primary-400: #a95edc;
+  --color-primary-500: #9737d4;
+  --color-primary-600: #8f1bdc;
+  --color-primary-700: #7c16c0;
+  --color-primary-800: #6812a1;
+  --color-primary-900: #530e82;
+
+  --color-accent: #f9218d;
+  --color-ink: #222222;
+  --color-navy: #415094;
+  --color-muted: #999999;
+  --color-mist: #828bb2;
+  --color-paper: #f9f9ff;
+  --color-lavender: #f0e9ff;
+
+  --font-display: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
