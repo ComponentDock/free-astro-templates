@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 37 (2026-12-12). Iteration 0 = bootstrap (reference port
+- **Iteration:** 39 (2026-12-12). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -21,85 +21,105 @@
   iteration 32 = `apps/vetora`; iteration 33 = `apps/vetly`;
   iteration 34 = `apps/flowly`; iteration 35 = `apps/velocity`;
   iteration 36 = `apps/knotly`; iteration 37 = `apps/rocket`;
-  iteration 38 = `apps/hatch`.
-- **Current template:** `apps/hatch` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 38 = `apps/hatch`; iteration 39 = `apps/closeknit`.
+- **Current template:** `apps/closeknit` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-12, iteration 38 — `apps/hatch`)
+## Last gates (measured 2026-12-12, iteration 39 — `apps/closeknit`)
 
-| Gate             | Command                                                   | Result                                                                                                                                                                                                                                                                                                                         |
-| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Spec             | `npx openspec validate --specs`                           | 39 passed, 0 failed (drift, expanda, lagoon, orbit, tears, vista, blaze, cloud, flick, scarlet, cove, nova, sky, azure, slice, punch, query, glitch, pop, glow, diamond, furhaven, pawcare, wagly, barkly, houndly, harvest, canter, snoutly, groomly, pawly, pawstay, vetora, vetly, flowly, velocity, knotly, rocket, hatch) |
-| Astro check      | `npm run check` (`astro check` per app; hatch = 25 files) | 0 errors, 0 warnings, 0 hints — all 39 apps clean (39 `Result` blocks)                                                                                                                                                                                                                                                         |
-| Lint             | `npx eslint .`                                            | exit 0, 0 errors, 0 warnings (gate chain `GATE_EXIT=0`)                                                                                                                                                                                                                                                                        |
-| Tests + coverage | `npx vitest run`                                          | 106 test files, 576/576 passed; coverage statements 100% (537/537), branches 100% (164/164), functions 100% (308/308), lines 100% (488/488)                                                                                                                                                                                    |
-| Build            | `npm run build`                                           | exit 0; all 39 apps built (`Complete!` × 39); `apps/hatch` 1 page → `dist/index.html`                                                                                                                                                                                                                                          |
+| Gate             | Command                                                       | Result                                                                                                                                      |
+| ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                               | 40 passed, 0 failed (all previous specs + `template-closeknit`)                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; closeknit = 43 files) | 0 errors, 0 warnings, 0 hints — all 40 apps clean (40 `Result` blocks)                                                                      |
+| Lint             | `npx eslint .`                                                | exit 0, 0 errors, 0 warnings (gate chain `GATE_EXIT=0`)                                                                                     |
+| Tests + coverage | `npx vitest run`                                              | 120 test files, 655/655 passed; coverage statements 100% (801/801), branches 100% (308/308), functions 100% (421/421), lines 100% (728/728) |
+| Build            | `npm run build`                                               | exit 0; all 40 apps built (`Complete!` × 40); `apps/closeknit` 1 page → `dist/index.html`                                                   |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration, `GATE_EXIT=0`); `SPEC_EXIT=0` afterwards. Provenance sweep:
-`grep -ri 'colorlib' apps/hatch` = 0 hits (the source name and source site
-are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
+this iteration, `GATE_EXIT=0`); `npx openspec validate --specs` afterwards.
+Provenance sweep: `grep -ri 'colorlib' apps/closeknit` = **0 hits** (the
+source name and source site are excluded from `apps/*`, live only in the
+spec/TEMPLATES.md/commits).
 
-Iteration 38 fidelity notes:
+Iteration 39 fidelity notes:
 
 - Ported section-for-section from the React reference
-  (`free-react-templates/apps/hatch`): Navbar (transparent `bg-night/60`
-  over the hero — brand "Hatch" with cyan left border + 5 anchors
-  Home/Service/Features/Pricing/FAQ + icon toggle), Hero (`#home`, photo bg
-  - gradient overlay, "The Best App in the Universe" + blurb + pill "Load
-    More Item"), Categories (`#categories`, paper band, "Latest News from all
-    categories" + 3 white shadowed cards: Maintenance (Wrench), Residental
-    Service (House), Commercial Service (Briefcase)), About (`#about`, "We
-    Believe that Interior beautifies the Total Architecture" + pill outline
-    "see details" + rounded photo), Services (`#service`, "Some Features that
-    Made us Unique" + 3 gradient-circle tiles that flip to the gradient on
-    hover), Video (full-bleed photo + "Being unique is the preference" +
-    round gradient play button → YouTube), Features (`#features`, same
-    heading + 3 pale-square icon tiles: Cpu, ShieldCheck, Zap), Pricing
-    (`#pricing`, Standard £199 / Business £399 / Ultimate £499 + 5 features
-    each + pill "Purchase Plan"), FAQ (`#faq`, 3-question accordion + stats
-    5962/2394/1439/933 with gradient bg-clip-text numerals), CTA
-    (blue→cyan gradient band, "Download This App Today!" + store buttons),
-    Footer (night `#222222` — Top Products / Newsletter / Instagram Feed × 4
-  - copyright + GitHub/X/LinkedIn socials + Component Dock credit).
-- **Exactly three React islands** (`client:load`): `ThemeToggle` (Moon/Sun
-  icon button — aria-label swaps), `FaqAccordion` (single-open
-  expand/collapse with `aria-expanded`; answers rendered in a `hidden` div
-  so the SSR HTML carries them) and `NewsletterForm` (clear-on-submit
-  without navigating, the same justification as barkly/rocket). Everything
-  else zero-JS `.astro` markup.
-- Tokens: full `--color-primary-50…900` blue scale redeclared in `@theme`
-  after shared `tokens.css` (both 500 and 600 = `#3ea7ff`, matching the
-  reference gradient `0deg, #3ea7ff → #42d1ff`; build test asserts shared
-  `#4f46e5` absent) + cyan `#42d1ff`, night `#222222`, paper `#f9f9ff`,
-  fog `#f1f1f1`, muted `#777777`; Poppins only (display + body) via Google
-  Fonts. Build-test note: Tailwind minifies hex (`#222222`→`#222`,
-  `#777777`→`#777`) and only emits used `@theme` vars — assert the
-  minified/used values.
-- `src/components/Icon.astro` (from velocity/knotly) renders 10 lucide
-  geometries extracted from the reference repo: Wrench, House, Briefcase
-  (path+rect), Headphones, LifeBuoy (2 circles + 4 paths), Cpu (12 paths +
-  2 rects), ShieldCheck, Zap, Play (fill path in the video band), Apple +
-  Smartphone (rect+path in `StoreButtons.astro`); Moon/Sun, ChevronDown
-  and Send are inlined in the islands. SocialLinks = the reference's 3
-  inline SVG paths (GitHub, X, LinkedIn).
-- Gotcha fixed: `astro check` needs the jest-dom matcher types — a
-  `src/test/setup.ts` importing `@testing-library/jest-dom/vitest` must
-  ship with every app that tests with `toBeInTheDocument`/`toHaveAttribute`
-  (first gate run failed with 19 ts(2339) errors without it).
-- All new files Prettier-formatted (`npx prettier --write apps/hatch
-openspec/specs/template-hatch`, `--check` clean), then the full
+  (`free-react-templates/apps/closeknit`): page chrome (skip link + scroll
+  progress + preloader + back-to-top + cookie strip in one `Chrome` island,
+  static mobile action bar), sticky blurred `Navbar` (three-circle wordmark,
+  eight links, `Create your circle` CTA, mobile disclosure with Escape,
+  shadow past 50 px, scroll-spy `aria-current`), Hero (`#top`, sky-gradient
+  ground + two float blobs, badge with ping dot, h1 "Share with the people" +
+  typewriter line `you actually meant` / `who were there` / `who will care`,
+  solid/outline/play-disc controls, four stats, framed figure, local demo
+  modal), counter band (`9 avg` / `100%` / `0` / `31 sec`), feed
+  (`#feed`, five-post `columns-1 sm:columns-2` masonry with `Photo`/`Poll`
+  badges and heart/comment counts), circles (`#circles`, six cards with
+  `Private`/`Invite only` pills, single link target via `after:` overlay),
+  people (`#people`, four gradient-avatar cards + `Follow` toggle), privacy
+  (`#privacy`, six read-only switches whose `role="img"` name mirrors the
+  status line + bordered call-out), pricing (`#pricing`, `role="switch"`
+  billing toggle `$0/$5/$12` ↔ `$0/$50/$120` with derived notes, featured
+  `Most Popular` ring), testimonials (`#testimonials`, 3/2/1-slot carousel,
+  dots widen to `w-8`, arrows hidden at `lg`, 5 s autoplay paused on hover),
+  FAQ (`#faq`, five exclusive rows, `+` disc rotates 45°), closing CTA
+  (`#contact`, `#0284c7→#075985` gradient + white dot grid), footer
+  (`gray-900` brand/link/newsletter columns + legal bar with the Component
+  Dock credit).
+- **Exactly nine React islands** (all `client:load`, asserted in the
+  build-output test): `Chrome`, `Navbar`, `Hero`, `CounterBand`,
+  `PeopleCards`, `PricingPlans`, `Testimonials`, `FaqAccordion`,
+  `NewsletterForm`. Everything else is static `.astro` (SectionHead,
+  Wordmark, Icon, Feed, Circles, People/Privacy/Pricing/Faq wrappers,
+  ClosingCta, Footer, MobileCta).
+- **SSR gotchas fixed before the first green build** (Astro server-renders
+  islands, the React reference never did):
+  - `window`/`document` in a `useState` initializer or during render crashes
+    `astro build` — `motion.ts` reads `globalThis.matchMedia`, `Preloader`
+    starts `loaded = true` and drops the sheet from its mount effect, and
+    `useSlots` starts at the desktop slot count (1024) and syncs to the real
+    viewport in its mount effect (which also keeps hydration mismatch-free).
+  - `CounterBand` gained a `mounted` flag: server render + hydration frame
+    print the settled strings the build emitted; only after mount does the
+    band fall back to `0` and wait for the viewport — no hydration warning,
+    and a no-JS visitor still sees the final figures.
+- Tokens: the full `--color-primary-50…800` **sky** ramp (brand
+  `#0284c7`, gradient end `#38bdf8`, CTA end `#075985`) plus the fuchsia
+  `accent` ramp redeclared in `@theme` after shared `tokens.css` (build test
+  asserts shared indigo `#4f46e5` **absent** from the emitted CSS), radii
+  `.5–1.5 rem`, `shadow-soft`/`shadow-soft-lg`, `text-gradient`
+  (`linear-gradient(90deg,#0284c7,#38bdf8)` after Tailwind's compile),
+  `.btn-primary`/`.btn-secondary`/`.pill-*` component classes, Manrope
+  300–800 via Google Fonts. Light-only (no theme toggle — same recorded
+  deviation as the React port).
+- Icons: lucide geometries extracted from the reference repo — static bands
+  render them through `Icon.astro` (Heart, MessageCircle, ArrowRight, Phone,
+  Mail, MapPin), islands inline their own SVGs (Menu/X, ArrowUp, Plus, Star,
+  ChevronLeft/Right, Play, Check, X). Wordmark = three inline circles
+  (`#0284c7`/`#38bdf8`/`#c026d3`), shared by the Navbar island and
+  `Footer.astro` (rendered statically there — no extra island).
+- Build-test gotchas: React SSR inserts an HTML comment between adjacent
+  text nodes, so the price spans ship as `$<!-- -->0`; Tailwind compiles
+  `to right` to `90deg` in the minified gradient — assert what actually
+  ships. `FormEvent` is deprecated in the React 19 types — the newsletter
+  island types its handler `SubmitEvent<HTMLFormElement>` (2 `astro check`
+  hints otherwise).
+- Bookkeeping: TEMPLATES.md line 61 `[~]`→`[x]`, `node scripts/readme-status.mjs`
+  → 2928 total · done 40 · wip 0 · todo 2888 (README regenerated), this file
+  → iteration 39.
+- All new files Prettier-formatted (`npx prettier --write apps/closeknit
+openspec/specs/template-closeknit`, `--check` clean), then the full
   `npm run gate` was run for real (exit 0).
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Circles** → `apps/closeknit` (react demo: componentdock-demo-closeknit.surge.sh) — category "App Landing Page"
-2. **Appson** → `apps/takeoff` (react demo: componentdock-demo-takeoff.surge.sh) — category "App Landing Page"
-3. **Appy** → `apps/tandem` (react demo: componentdock-demo-tandem.surge.sh) — category "App Landing Page"
+1. **Appson** → `apps/takeoff` (react demo: componentdock-demo-takeoff.surge.sh) — category "App Landing Page"
+2. **Appy** → `apps/tandem` (react demo: componentdock-demo-tandem.surge.sh) — category "App Landing Page"
+3. **Bold** → `apps/strive` (react demo: componentdock-demo-strive.surge.sh) — category "App Landing Page"
 
-2,889 entries not started (README status: total 2928 · done 39 · wip 0 ·
-todo 2889 — measured from `node scripts/readme-status.mjs` after marking
-Apps done). Duplicate source lines stay `[ ]` until reached — when the
+2,888 entries not started (README status: total 2928 · done 40 · wip 0 ·
+todo 2888 — measured from `node scripts/readme-status.mjs` after marking
+Circles done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 
@@ -127,6 +147,13 @@ without re-doing the template.
   generator — it resets every status mark.
 - Primary port reference: `/root/free-react-templates/apps/<name>` (+ its
   spec under `openspec/specs/`); secondary: the live preview + screenshot.
+- **Islands are server-rendered by `astro build`** — never read `window` /
+  `document` in a `useState` initializer or during render (build crash);
+  start state SSR-safe and sync from a mount effect, and keep the first
+  client render identical to the emitted HTML (see `Chrome.Preloader`,
+  `Testimonials.useSlots`, `CounterBand`'s `mounted` flag in
+  `apps/closeknit`). React SSR also emits `<!-- -->` between adjacent text
+  nodes (`$<!-- -->0`) — assert what actually ships.
 - `packages/ui/src/tokens.css` carries the primary scale (50–700) — most
   apps should not redeclare `--color-primary-*`; they use app-local
   `--color-brand`/accent tokens instead (App-specific tokens DO live in
@@ -138,36 +165,42 @@ without re-doing the template.
   (amber `#ffc107`, Open Sans), `apps/pawstay` (green `#00bd56` +
   accent `#207dff`, Montserrat), `apps/vetora` (pink `#fd4c82` +
   accent `#91c235`, Roboto)). **Exception:** when the React port
-  itself keys the design on a pink/red/orange/indigo `primary-*` scale
-  (see React `apps/groomly`, `apps/velocity`, `apps/knotly`), redeclare
-  the whole `--color-primary-*` range in the app's `@theme` AFTER the
-  tokens.css import (later `@theme` wins) and assert in the build test
-  that the shared indigo `#4f46e5` is absent — see `apps/groomly`,
-  `apps/flowly`, `apps/velocity`, `apps/knotly`.
+  itself keys the design on a pink/red/orange/indigo/sky `primary-*` scale
+  (see React `apps/groomly`, `apps/velocity`, `apps/knotly`,
+  `apps/closeknit`), redeclare the whole `--color-primary-*` range in the
+  app's `@theme` AFTER the tokens.css import (later `@theme` wins) and
+  assert in the build test that the shared indigo `#4f46e5` is absent — see
+  `apps/groomly`, `apps/flowly`, `apps/velocity`, `apps/knotly`,
+  `apps/closeknit`.
 - `src/components/Icon.astro` (velocity) is a reusable static icon
   renderer: takes `paths`/`circles`/`lines` arrays of lucide geometry —
   copy it into new apps that need several inline icons. Extract geometries
   from `/root/free-react-templates/node_modules/lucide-react/dist/esm/icons/<name>.mjs`
   (`__iconData.node`); deprecated aliases (`code-2`, `building-2`, …)
   re-export the canonical module and carry no `__iconData`.
-- Island policy so far: dark-mode toggle (all apps); search/form demos that
-  must not navigate (vista); a real carousel/slider (wagly `HeroSlider` —
-  prev/next + dots need state); expand/collapse or reset-on-submit state
+- Island policy so far: dark-mode toggle (all apps except light-only
+  designs); search/form demos that must not navigate (vista); a real
+  carousel/slider (wagly `HeroSlider`, closeknit `Testimonials` — prev/next +
+  dots + slots need state); expand/collapse or reset-on-submit state
   (barkly `FaqAccordion`, `ContactForm`, `NewsletterForm`; pawstay adds
   `FaqAccordion` single-open, `PricingPlans` billing toggle,
-  `AppointmentForm` validation + success swap). Everything else ships as
-  static `.astro` markup — inline SVG illustrations, CSS-only animations
-  (`@keyframes` in the app's `global.css`, see `apps/flick`), full-bleed
-  photo backgrounds via inline `style` + seeded picsum (see
+  `AppointmentForm` validation + success swap; closeknit adds exclusive FAQ,
+  billing switch, `Follow` toggles, typewriter + demo modal, counters and a
+  combined `Chrome` island for the four fixed surfaces). Everything else
+  ships as static `.astro` markup — inline SVG illustrations, CSS-only
+  animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
+  full-bleed photo backgrounds via inline `style` + seeded picsum (see
   `apps/scarlet`), and repeated static sub-components as `.astro` files
-  (`SocialLinks.astro` in cloud/flick/scarlet/pawcare/wagly/barkly/pawstay/
-  knotly).
+  (`SectionHead.astro` in closeknit, `SocialLinks.astro` in
+  cloud/flick/scarlet/pawcare/wagly/barkly/pawstay/knotly).
 - New app folders are cheap to copy: drift/orbit/tears/blaze/cloud/flick/
-  scarlet/pawcare/wagly/barkly/groomly/pawly/pawstay/knotly are the same
-  skeleton (package.json name, `src/pages/index.astro` content,
+  scarlet/pawcare/wagly/barkly/groomly/pawly/pawstay/knotly/closeknit are the
+  same skeleton (package.json name, `src/pages/index.astro` content,
   `src/build-output.test.ts` assertions); run `npm install` after adding a
   workspace so `package-lock.json` stays committed.
 - React 19 types: `FormEvent` is deprecated — type submit handlers as
   `SubmitEvent<HTMLFormElement>`.
 - `rm -rf` is blocked in this environment (cron, no approver) — clean build
   output with `npx rimraf <path>` or leave `dist/` for the build to overwrite.
+- The full `npm run gate` exceeds the 420 s foreground terminal limit — run
+  it as a background process and poll the log.

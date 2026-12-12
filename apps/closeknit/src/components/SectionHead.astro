@@ -1,0 +1,22 @@
+---
+/**
+ * SectionHead — the page's repeat device: an uppercase pill, an h2, then a
+ * one-line lede, always in that order and centred (except where a band says
+ * otherwise). Static `.astro` markup; no JS.
+ */
+interface Props {
+  pill: string
+  title: string
+  lede?: string
+  tone?: 'primary' | 'accent'
+  align?: 'center' | 'left'
+}
+
+const { pill, title, lede, tone = 'primary', align = 'center' } = Astro.props
+---
+
+<div class:list={['max-w-2xl', align === 'center' ? 'mx-auto text-center' : 'text-left']}>
+  <span class:list={['pill', tone === 'accent' ? 'pill-accent' : 'pill-primary']}>{pill}</span>
+  <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{title}</h2>
+  {lede !== undefined && <p class="mt-4 text-lg text-gray-600">{lede}</p>}
+</div>

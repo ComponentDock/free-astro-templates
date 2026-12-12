@@ -1,0 +1,73 @@
+---
+/**
+ * Feed band — five posts in a true CSS masonry (`columns-*`, not a grid —
+ * the cards have unequal heights). Posts 2 and 4 carry no type badge; that
+ * asymmetry is in the reference. Static `.astro`; no JS.
+ */
+import { POSTS } from '../content'
+import SectionHead from './SectionHead.astro'
+import Icon from './Icon.astro'
+
+const heartPaths = [
+  'M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5',
+]
+const bubblePaths = [
+  'M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719',
+]
+---
+
+<section id="feed" aria-label="Your feed" class="bg-white py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <SectionHead
+      pill="Your feed"
+      tone="accent"
+      title="Everything, in the order it happened"
+      lede="No ranking, no suggested posts, no accounts you did not choose. When you reach the end, it says so and stops."
+    />
+
+    <div class="mx-auto mt-12 max-w-5xl columns-1 gap-5 sm:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
+      {POSTS.map((post) => (
+        <article class="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary-400 to-accent-500 text-xs font-bold text-white">
+              {post.initials}
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="truncate text-sm font-bold">{post.author}</div>
+              <div class="truncate text-xs text-gray-500">
+                in <span class="font-semibold text-primary-600">{post.circle}</span> · {post.time}
+              </div>
+            </div>
+            {post.badge !== undefined && (
+              <span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-gray-600 uppercase">
+                {post.badge}
+              </span>
+            )}
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-gray-700">{post.body}</p>
+
+          {post.image !== undefined && (
+            <img
+              src={post.image}
+              alt=""
+              loading="lazy"
+              class="mt-4 aspect-[4/3] w-full rounded-2xl object-cover"
+            />
+          )}
+
+          <div class="mt-4 flex items-center gap-5 border-t border-gray-100 pt-3 text-sm text-gray-500">
+            <span class="inline-flex items-center gap-1.5">
+              <Icon paths={heartPaths} class="h-4 w-4 text-accent-500" />
+              <span class="font-semibold tabular-nums">{post.hearts}</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <Icon paths={bubblePaths} class="h-4 w-4" />
+              <span class="font-semibold tabular-nums">{post.comments}</span>
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+---
+/**
+ * Page shell — title, Google Fonts (Manrope 300–800) and the section
+ * composition: skip link and mobile action bar as static markup, the fixed
+ * chrome and the sticky header as React islands, the ten bands in `main`,
+ * the footer in `contentinfo`. Static bands are `.astro`; the nine islands
+ * (Chrome, Navbar, Hero, CounterBand, PeopleCards, PricingPlans,
+ * Testimonials, FaqAccordion, NewsletterForm) carry the page's behaviour.
+ */
+import '../styles/global.css'
+import Chrome from '../components/Chrome'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import CounterBand from '../components/CounterBand'
+import Feed from '../components/Feed.astro'
+import Circles from '../components/Circles.astro'
+import People from '../components/People.astro'
+import Privacy from '../components/Privacy.astro'
+import Pricing from '../components/Pricing.astro'
+import Testimonials from '../components/Testimonials'
+import Faq from '../components/Faq.astro'
+import ClosingCta from '../components/ClosingCta.astro'
+import Footer from '../components/Footer.astro'
+import MobileCta from '../components/MobileCta.astro'
+
+const title = 'Closeknit — share with the people you actually meant'
+const description =
+  'Closeknit — a social network landing page for small private circles: no public feed, no ranking, no ads. Built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+    >
+      Skip to content
+    </a>
+
+    <Chrome client:load />
+    <Navbar client:load />
+
+    <main id="main-content">
+      <Hero client:load />
+      <CounterBand client:load />
+      <Feed />
+      <Circles />
+      <People />
+      <Privacy />
+      <Pricing />
+      <Testimonials client:load />
+      <Faq />
+      <ClosingCta />
+    </main>
+
+    <Footer />
+    <MobileCta />
+  </body>
+</html>

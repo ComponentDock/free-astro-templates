@@ -1,0 +1,30 @@
+---
+/**
+ * Fixed bottom action bar below `lg`: a digits-only phone control and the
+ * closing call-out link. Static `.astro`; no JS.
+ */
+import { MOBILE_CTA } from '../content'
+import Icon from './Icon.astro'
+
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+---
+
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white p-3 shadow-lg lg:hidden">
+  <div class="flex gap-3">
+    <a
+      href={MOBILE_CTA.phoneHref}
+      class="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-gray-100 py-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-200"
+    >
+      <Icon paths={phonePaths} class="h-4 w-4" />
+      {MOBILE_CTA.call}
+    </a>
+    <a
+      href={MOBILE_CTA.tourHref}
+      class="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+    >
+      {MOBILE_CTA.tour}
+    </a>
+  </div>
+</div>

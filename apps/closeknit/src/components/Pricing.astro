@@ -1,0 +1,21 @@
+---
+/**
+ * Pricing band — pill, heading and lede are static; the Monthly/Yearly
+ * switch and the three tiers are the `PricingPlans` island, because the
+ * billing toggle rewrites every price and note.
+ */
+import SectionHead from './SectionHead.astro'
+import PricingPlans from './PricingPlans'
+---
+
+<section id="pricing" aria-label="Plans" class="bg-white py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <SectionHead
+      pill="Plans"
+      title="You are the customer, so there is a price"
+      lede="Closeknit is small on purpose. A subscription is the only thing keeping it that way."
+    />
+
+    <PricingPlans client:load />
+  </div>
+</section>
