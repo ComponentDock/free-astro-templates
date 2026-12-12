@@ -1,0 +1,19 @@
+---
+/**
+ * Download — dark band with heading, blurb and the two store tiles.
+ * Static `.astro` markup; the tiles render through StoreButtons.astro.
+ */
+import StoreButtons from './StoreButtons.astro'
+---
+
+<section id="download" class="bg-night py-24">
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Download The App</h2>
+    <p class="mt-4 leading-relaxed text-white/75">
+      Get Tandem on your favorite store and start building today.
+    </p>
+    <div class="mt-10 flex justify-center">
+      <StoreButtons />
+    </div>
+  </div>
+</section>

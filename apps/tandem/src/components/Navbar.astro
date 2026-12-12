@@ -1,0 +1,50 @@
+---
+/**
+ * Header — static `.astro` markup (absolute banner over the hero gradient,
+ * white-bordered brand, six section anchors, Sign Up pill). The dark-mode
+ * toggle is the page's first React island.
+ */
+import ThemeToggle from './ThemeToggle'
+
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Features', href: '#features' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#contact' },
+]
+---
+
+<header class="absolute inset-x-0 top-0 z-50">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
+    <a
+      href="#home"
+      class="border-l-4 border-white pl-3 font-display text-2xl font-bold tracking-wide text-white"
+    >
+      Tandem
+    </a>
+
+    <div class="flex items-center gap-4">
+      <nav aria-label="Main navigation" class="hidden items-center gap-7 lg:flex">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-white/90 transition-colors hover:text-white"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <a
+        href="#contact"
+        class="hidden rounded-full bg-white px-6 py-2.5 text-sm font-bold uppercase tracking-wider text-primary-600 transition-colors hover:bg-primary-50 lg:inline-flex"
+      >
+        Sign Up
+      </a>
+
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the ThemeToggle island owns
+   the flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Tandem brand blue — from the reference stylesheet (style.css):
+     primary #5e88fc with supporting #4a7aff, #768ede, #8790af.
+     The full scale is redeclared AFTER the shared tokens.css import
+     (later @theme wins), so the shared indigo never leaks into this app —
+     the build test asserts that. Scale keyed on primary-600 (#5e88fc). */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #dfe7fe;
+  --color-primary-200: #c3d2fd;
+  --color-primary-300: #9ab3fb;
+  --color-primary-400: #7a99fa;
+  --color-primary-500: #6a8af9;
+  --color-primary-600: #5e88fc;
+  --color-primary-700: #4a6de8;
+  --color-primary-800: #3d58c4;
+  --color-primary-900: #354b9e;
+
+  /* Supporting blue accent #768ede — store-button hover gradient start. */
+  --color-azure: #768ede;
+
+  /* Dark text #434345, dark footer/video band #2b2b3d. */
+  --color-ink: #434345;
+  --color-night: #2b2b3d;
+
+  /* Light section backgrounds (#f5f6ff, #f2f3fc) and muted text
+     (#8790af). */
+  --color-paper: #f5f6ff;
+  --color-mist: #f2f3fc;
+  --color-muted: #8790af;
+
+  /* Original font: "Open Sans" (Google Fonts, loaded in index.astro). */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5e88fc;
+    outline-offset: 2px;
+  }
+}

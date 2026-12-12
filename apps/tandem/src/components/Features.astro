@@ -1,0 +1,95 @@
+---
+/**
+ * Features — brand-blue band with kicker, heading and six icon tiles.
+ * Static `.astro` markup; lucide geometries (Zap, PenLine, Cloud, Bell,
+ * MonitorSmartphone, Layout) render through Icon.astro.
+ */
+import Icon from './Icon.astro'
+
+const zapPaths: string[] = [
+  'M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z',
+]
+const penLinePaths: string[] = [
+  'M13 21h8',
+  'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z',
+]
+const cloudPaths: string[] = ['M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z']
+const bellPaths: string[] = [
+  'M10.268 21a2 2 0 0 0 3.464 0',
+  'M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326',
+]
+const monitorPaths: string[] = [
+  'M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8',
+  'M10 19v-3.96 3.15',
+  'M7 19h5',
+]
+const monitorRects = [{ x: 16, y: 12, width: 6, height: 10, rx: 2 }]
+const layoutRects = [{ x: 3, y: 3, width: 18, height: 18, rx: 2 }]
+const layoutPaths: string[] = ['M3 9h18', 'M9 21V9']
+
+const features = [
+  {
+    title: 'Fast & Powerful',
+    blurb: 'Lightning-quick loads that keep users engaged.',
+    icon: 'zap',
+  },
+  {
+    title: 'Easily Editable',
+    blurb: 'Tweak every section without touching code.',
+    icon: 'pen',
+  },
+  {
+    title: 'Cloud Storage',
+    blurb: 'Your data stays safe and always in sync.',
+    icon: 'cloud',
+  },
+  {
+    title: 'Easy Notifications',
+    blurb: 'Reach your audience the moment it matters.',
+    icon: 'bell',
+  },
+  {
+    title: 'Fully Responsive',
+    blurb: 'Pixel-perfect on phones, tablets, and desktops.',
+    icon: 'monitor',
+  },
+  {
+    title: 'Editable Layout',
+    blurb: 'Arrange blocks to tell your story your way.',
+    icon: 'layout',
+  },
+]
+---
+
+<section id="features" class="bg-primary-600 py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[1.5px] text-white/70">Features</p>
+      <h2 class="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
+        Powerful Features As Always
+      </h2>
+      <p class="mt-4 leading-relaxed text-white/85">
+        Everything you need to impress users and grow downloads.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <article class="rounded-2xl bg-white/10 p-8 backdrop-blur transition-colors hover:bg-white/15">
+          {feature.icon === 'zap' && <Icon paths={zapPaths} class="h-8 w-8 text-white" />}
+          {feature.icon === 'pen' && <Icon paths={penLinePaths} class="h-8 w-8 text-white" />}
+          {feature.icon === 'cloud' && <Icon paths={cloudPaths} class="h-8 w-8 text-white" />}
+          {feature.icon === 'bell' && <Icon paths={bellPaths} class="h-8 w-8 text-white" />}
+          {feature.icon === 'monitor' && (
+            <Icon paths={monitorPaths} rects={monitorRects} class="h-8 w-8 text-white" />
+          )}
+          {feature.icon === 'layout' && (
+            <Icon paths={layoutPaths} rects={layoutRects} class="h-8 w-8 text-white" />
+          )}
+          <h3 class="mt-5 font-display text-lg font-semibold text-white">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/80">{feature.blurb}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

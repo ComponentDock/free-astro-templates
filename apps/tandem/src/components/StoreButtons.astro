@@ -1,0 +1,33 @@
+---
+/**
+ * StoreButtons — Apple / Play store tiles on the dark band; hover flips the
+ * tile to the azure→primary gradient. Static `.astro` markup; lucide
+ * Apple + Smartphone geometries.
+ */
+import Icon from './Icon.astro'
+
+const applePaths: string[] = [
+  'M12 6.528V3a1 1 0 0 1 1-1h0',
+  'M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21',
+]
+const phonePaths: string[] = ['M12 18h.01']
+const phoneRects = [{ x: 5, y: 2, width: 14, height: 20, rx: 2 }]
+
+const stores = [
+  { name: 'Available on App Store', href: '#contact', icon: 'apple' },
+  { name: 'Available on Play Store', href: '#contact', icon: 'phone' },
+]
+---
+
+<div class="flex flex-wrap gap-4">
+  {stores.map((store) => (
+    <a
+      href={store.href}
+      class="flex items-center gap-3 border border-white/25 bg-night/70 px-6 py-3 text-white transition-colors hover:border-transparent hover:bg-gradient-to-r hover:from-azure hover:to-primary-600"
+    >
+      {store.icon === 'apple' && <Icon paths={applePaths} class="h-6 w-6" />}
+      {store.icon === 'phone' && <Icon paths={phonePaths} rects={phoneRects} class="h-6 w-6" />}
+      <span class="text-sm font-medium leading-tight">{store.name}</span>
+    </a>
+  ))}
+</div>

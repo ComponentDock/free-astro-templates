@@ -1,0 +1,50 @@
+---
+/**
+ * About — copy left, "Our Progress" card with three static progress bars
+ * right. Static `.astro` markup (the bars never animate).
+ */
+const bars = [
+  { label: 'UI Design', value: 90 },
+  { label: 'Development', value: 80 },
+  { label: 'Marketing', value: 70 },
+]
+---
+
+<section id="about" class="bg-white py-24 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+        About Tandem
+      </h2>
+      <p class="mt-6 leading-relaxed text-muted dark:text-gray-400">
+        Tandem is a modern landing template crafted for mobile apps — every section is designed to
+        help you introduce your product, highlight its strengths, and convert visitors into
+        downloads.
+      </p>
+    </div>
+
+    <div class="rounded-2xl bg-paper p-8 dark:bg-gray-900">
+      <h3 class="font-display text-xl font-bold text-ink dark:text-white">Our Progress</h3>
+      <div class="mt-8 space-y-6">
+        {bars.map((bar) => (
+          <div>
+            <div class="flex items-center justify-between text-sm text-muted dark:text-gray-400">
+              <span>{bar.label}</span>
+              <span>{bar.value}%</span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label={bar.label}
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow={String(bar.value)}
+              class="mt-2 h-2 rounded-full bg-primary-100 dark:bg-gray-800"
+            >
+              <div class="h-full rounded-full bg-primary-600" style={`width: ${bar.value}%`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
