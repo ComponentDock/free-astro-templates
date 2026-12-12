@@ -1,0 +1,28 @@
+---
+/**
+ * Screenshots — four seeded screenshot placeholders on a white band.
+ */
+const shots = ['bundle-shot-1', 'bundle-shot-2', 'bundle-shot-3', 'bundle-shot-4']
+---
+
+<section id="screens" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-display text-3xl font-semibold text-gray-900 dark:text-white">
+      Unique Screenshots
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center leading-relaxed text-muted">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+      labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+    </p>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {shots.map((seed, index) => (
+        <img
+          src={`https://picsum.photos/seed/${seed}/300/560`}
+          alt={`Bundle screenshot ${index + 1}`}
+          class="w-full rounded-lg border border-gray-100 object-cover shadow-md dark:border-gray-800"
+        />
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+/**
+ * About — two splits sharing one heading: image-left on the paper band,
+ * copy-left on white with a product-tour thumbnail and play overlay.
+ */
+import Icon from './Icon.astro'
+
+const heading = 'We Believe that Interior beautifies the Total Architecture'
+const ctaClass =
+  'mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-gradient-to-r from-brand-start to-brand-end px-4 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:ring-primary-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+---
+
+<section id="about" class="bg-paper py-20">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <img
+      src="https://picsum.photos/seed/bundle-interior-1/560/420"
+      alt="Bundle interior dashboard"
+      class="w-full rounded-lg object-cover shadow-lg"
+    />
+    <div>
+      <h2 class="font-display text-3xl font-semibold leading-tight text-gray-900 dark:text-white">
+        {heading}
+      </h2>
+      <p class="mt-5 leading-relaxed text-muted">
+        Inappropriate behavior is often laughed off as “boys will be boys,” yet women face higher
+        conduct standards especially in the workplace. Bundle helps teams set the bar — with a clean
+        interior that beautifies the total architecture of your workflow.
+      </p>
+      <a href="#pricing" class={ctaClass}>
+        See Details
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="order-2 lg:order-1">
+      <h2 class="font-display text-3xl font-semibold leading-tight text-gray-900 dark:text-white">
+        {heading}
+      </h2>
+      <p class="mt-5 leading-relaxed text-muted">
+        It won’t be a bigger problem to find one video game lover in your neighbor. Since the
+        introduction of Virtual Game, it has been achieving great heights so far as its popularity
+        and technological advancement are concerned.
+      </p>
+      <a href="#pricing" class={ctaClass}>
+        See Details
+      </a>
+    </div>
+
+    <div class="relative order-1 lg:order-2">
+      <img
+        src="https://picsum.photos/seed/bundle-video/560/420"
+        alt="Bundle product tour video thumbnail"
+        class="w-full rounded-lg object-cover shadow-lg"
+      />
+      <a
+        href="#home"
+        aria-label="Play the Bundle video"
+        class="absolute inset-0 flex items-center justify-center"
+      >
+        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-primary-600 shadow-lg transition-transform hover:scale-110">
+          <Icon
+            paths={[
+              'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+            ]}
+            class="ml-0.5 h-7 w-7"
+          />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

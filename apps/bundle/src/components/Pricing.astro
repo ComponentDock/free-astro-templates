@@ -1,0 +1,60 @@
+---
+/**
+ * Pricing — the Standard card rendered three times in a three-column row
+ * (1:1 with the reference), lucide Check geometry on each feature row.
+ */
+import Icon from './Icon.astro'
+
+const plan = {
+  name: 'Standard',
+  audience: 'For the individuals',
+  price: '£199',
+  features: [
+    '2.5 GB Free Photos',
+    'Secure Online Transfer Indeed',
+    'Unlimited Styles for interface',
+    'Reliable Customer Service',
+    'Manual Backup Provided',
+  ],
+}
+
+const ctaClass =
+  'mt-10 inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-gradient-to-r from-brand-start to-brand-end px-4 text-sm font-medium text-white transition-colors hover:opacity-90 focus-visible:ring-primary-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+---
+
+<section id="pricing" class="bg-paper py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-display text-3xl font-semibold text-gray-900 dark:text-white">
+      Pricing Table
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center leading-relaxed text-muted">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+      labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+    </p>
+
+    <!-- The design renders the Standard card three times in a three-column
+         row; kept 1:1. -->
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {[0, 1, 2].map(() => (
+        <div class="rounded-lg bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-md dark:bg-gray-900">
+          <h3 class="font-display text-xl font-semibold text-gray-900 dark:text-white">
+            {plan.name}
+          </h3>
+          <p class="mt-2 text-sm text-muted">{plan.audience}</p>
+          <p class="mt-6 font-display text-5xl font-bold text-primary-600">{plan.price}</p>
+          <ul class="mt-8 space-y-3 text-left">
+            {plan.features.map((feature) => (
+              <li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
+                <Icon paths={['M20 6 9 17l-5-5']} class="h-4 w-4 shrink-0 text-primary-500" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <a href="#screens" class={ctaClass}>
+            Purchase Plan
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

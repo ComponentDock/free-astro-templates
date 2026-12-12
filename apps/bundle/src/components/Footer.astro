@@ -1,0 +1,91 @@
+---
+/**
+ * Footer — night surface: Top Products links, the newsletter signup
+ * (React island), the Instagram grid, social tiles, copyright bar with
+ * Terms/Privacy links, and the Component Dock credit.
+ */
+import SocialLinks from './SocialLinks.astro'
+import NewsletterForm from './NewsletterForm'
+
+const year = new Date().getFullYear()
+
+const columns = [
+  {
+    title: 'Top Products',
+    links: ['Managed Website', 'Manage Reputation', 'Power Tools', 'Marketing Service'],
+  },
+]
+
+const instagramSeeds = [
+  'bundle-ig-1',
+  'bundle-ig-2',
+  'bundle-ig-3',
+  'bundle-ig-4',
+  'bundle-ig-5',
+  'bundle-ig-6',
+]
+---
+
+<footer class="bg-night py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-3">
+      {columns.map((column) => (
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">{column.title}</h3>
+          <ul class="mt-5 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div>
+        <h3 class="font-display text-lg font-bold text-white">Newsletter</h3>
+        <p class="mt-4 text-sm leading-relaxed text-gray-400">
+          You can trust us. We only send promo offers, not a single spam.
+        </p>
+        <NewsletterForm client:load />
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold text-white">Instagram Feed</h3>
+        <div class="mt-5 grid grid-cols-3 gap-2">
+          {instagramSeeds.map((seed, index) => (
+            <img
+              src={`https://picsum.photos/seed/${seed}/100/100`}
+              alt={`Instagram post ${index + 1}`}
+              class="h-20 w-full rounded-md object-cover"
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex justify-center">
+      <SocialLinks />
+    </div>
+
+    <p class="mt-8 border-t border-white/10 pt-8 text-center text-sm text-gray-500">
+      Copyright © {year} Bundle. All rights reserved.
+    </p>
+    <div class="mt-4 flex justify-center gap-6 text-sm text-gray-500">
+      <a href="#home" class="transition-colors hover:text-white">
+        Terms &amp; Conditions
+      </a>
+      <a href="#home" class="transition-colors hover:text-white">
+        Privacy Policy
+      </a>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

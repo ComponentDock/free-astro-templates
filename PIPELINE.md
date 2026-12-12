@@ -22,28 +22,87 @@
   iteration 34 = `apps/flowly`; iteration 35 = `apps/velocity`;
   iteration 36 = `apps/knotly`; iteration 37 = `apps/rocket`;
   iteration 38 = `apps/hatch`; iteration 39 = `apps/closeknit`; iteration 40 =
-  `apps/takeoff`; iteration 41 = `apps/tandem`; iteration 42 = `apps/strive`.
-- **Current template:** `apps/strive` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/takeoff`; iteration 41 = `apps/tandem`; iteration 42 = `apps/strive`;
+  iteration 43 = `apps/bundle`.
+- **Current template:** `apps/bundle` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-12, iteration 42 — `apps/strive`)
+## Last gates (measured 2026-12-12, iteration 43 — `apps/bundle`)
 
 | Gate             | Command                                                    | Result                                                                                                                                      |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 43 passed, 0 failed (all previous specs + `template-strive`)                                                                                |
-| Astro check      | `npm run check` (`astro check` per app; strive = 19 files) | 0 errors, 0 warnings, 0 hints — all 43 apps clean (43 `Result` blocks) + `ui` `tsc --noEmit` clean                                          |
+| Spec             | `npx openspec validate --specs`                            | 44 passed, 0 failed (all previous specs + `template-bundle`)                                                                                |
+| Astro check      | `npm run check` (`astro check` per app; bundle = 21 files) | 0 errors, 0 warnings, 0 hints — all 44 apps clean (44 `Result` blocks) + `ui` `tsc --noEmit` clean                                          |
 | Lint             | `npx eslint .`                                             | exit 0, no output (gate chain `GATE_EXIT=0`)                                                                                                |
-| Tests + coverage | `npx vitest run`                                           | 130 test files, 717/717 passed; coverage statements 100% (853/853), branches 100% (328/328), functions 100% (449/449), lines 100% (776/776) |
-| Build            | `npm run build`                                            | exit 0; all 43 apps built (`Complete!` × 43); `apps/strive` 1 page → `dist/index.html`                                                      |
+| Tests + coverage | `npx vitest run`                                           | 133 test files, 736/736 passed; coverage statements 100% (867/867), branches 100% (332/332), functions 100% (457/457), lines 100% (789/789) |
+| Build            | `npm run build`                                            | exit 0; all 44 apps built (`Complete!` × 44); `apps/bundle` 1 page → `dist/index.html`                                                      |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, `GATE_EXIT=0`, ~8 min);
-`npx openspec validate --specs` beforehand (43 passed). Provenance sweep:
-`grep -ri 'colorlib' apps/strive` = **0 hits** and
-`grep -ri 'colorlib.com|bold-free|template/bold|>Bold<|"bold"' apps/strive`
-= **0 hits** (the source name and source site are excluded from `apps/*`,
-live only in the spec/TEMPLATES.md/commits — note the plain word "bold"
-matches `font-bold` everywhere, so grep the source name with delimiters).
+this iteration as a background process, `GATE_EXIT=0`, ~11 min);
+`npx openspec validate --specs` beforehand (44 passed). Provenance sweep:
+`grep -ri 'colorlib' apps/bundle` = **0 hits** and
+`grep -riE 'bulkapp|preview\.colorlib' apps/bundle` = **0 hits** (the
+source name and source site are excluded from `apps/*`, live only in the
+spec/TEMPLATES.md/commits — this source slug has no collision with app
+text, but keep grepping it with delimiters anyway).
+
+Iteration 43 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/bundle`): absolute header over the hero
+  gradient (purple-bordered brand `border-l-4 border-primary-400`, four
+  anchors Home/Features/Pricing/Screens, toggle island), hero (`#home`,
+  `from-brand-start to-brand-end`, "The Best App in the Universe", white
+  `Explore Now` → `#features`, seeded phone mockup), features
+  (`#features`, `bg-paper`, "Unique Features" + four "Maintenance" tiles
+  with lucide Wrench/ShieldCheck/Zap/Headphones geometry), two about
+  splits sharing "We Believe that Interior beautifies the Total
+  Architecture" (image-left on `bg-paper`, copy-left on white with the
+  video thumbnail + `Play the Bundle video` overlay), pricing (`#pricing`,
+  the Standard £199 card rendered **three times** 1:1 with lucide Check
+  rows, `Purchase Plan` ×3), screenshots (`#screens`, four seeded
+  placeholders), testimonials (quote, `Mark Alviro Wiens` / `CEO at
+Google`), download CTA (gradient band, App Store / Google Play buttons
+  with lucide Download/Play), news (`#news`, three cards with dates),
+  footer (`bg-night`, `Top Products` / `Newsletter` island / `Instagram
+Feed` 6-tile grid, social tiles, copyright with current year,
+  Terms/Privacy, Component Dock credit).
+- **Exactly two React islands** (both `client:load`, asserted in the
+  build-output test): `ThemeToggle` (`.dark` class on `<html>`, Moon/Sun)
+  and `NewsletterForm` (controlled email, submit prevents default and
+  clears the input — native `type="email" required` handles validation).
+  Everything else is static `.astro`.
+- Tokens: full purple `--color-primary-50…900` (brand `#7249fb`,
+  `600 #6247ea`) + gradient endpoints `brand-start #bc2bff` /
+  `brand-end #7249fb` redeclared in `@theme` after shared `tokens.css`
+  (build test asserts indigo `#4f46e5` **absent**), paper `#f9f9ff`,
+  night `#222222`, muted `#777777`, `@custom-variant dark`, Roboto +
+  Open Sans via Google Fonts. Note the minifier shortens `#222222` →
+  `#222` and `#777777` → `#777` in `dist/_astro/*.css` — the build test
+  matches both forms.
+- Static-button fidelity: shared ui `ButtonLink` classes hand-merged into
+  plain `<a>` markup (hero CTA: `bg-white px-10 text-primary-600`;
+  about/pricing CTAs keep `bg-gradient-to-r from-brand-start to-brand-end`
+  — inert `bg-primary-*`/`hover:bg-primary-700` under a gradient dropped).
+- `Icon.astro` (paths-only variant, same shape as strive's) renders the
+  eight lucide geometries; social brand SVG paths copied 1:1 from the
+  React `SocialLinks`.
+- Gotchas found and fixed:
+  - Astro **trims whitespace around text nodes**, so the built HTML is
+    compact (`>Bundle</a>`, `>Standard</h3>`); a whitespace-normalised
+    `flat` copy of the HTML still backs the multi-line text assertions.
+  - `Terms &amp; Conditions` written as an entity ships escaped (matches
+    the React reference's HTML); the build test asserts `&amp;`.
+  - lightningcss minifies 6-digit hex to 3-digit where possible — assert
+    tokens against what the built CSS actually contains.
+- Bookkeeping: spec `openspec/specs/template-bundle/spec.md` (15
+  requirements incl. 2-island budget + verification strategy, checklist
+  `[x]`), TEMPLATES.md line 65 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 44 · wip 0 ·
+  todo 2884 (README regenerated), this file → iteration 43.
+- All new files Prettier-formatted (`npx prettier --write apps/bundle
+openspec/specs/template-bundle`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0, ~11 min).
 
 Iteration 42 fidelity notes:
 
@@ -107,13 +166,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Bulkapp** → `apps/bundle` (react demo: componentdock-demo-bundle.surge.sh) — category "App Landing Page"
-2. **Chimper** → `apps/craftora` (react demo: componentdock-demo-craftora.surge.sh) — category "App Landing Page"
-3. **Colid** → `apps/pitchly` (react demo: componentdock-demo-pitchly.surge.sh) — category "App Landing Page"
+1. **Chimper** → `apps/craftora` (react demo: componentdock-demo-craftora.surge.sh) — category "App Landing Page"
+2. **Colid** → `apps/pitchly` (react demo: componentdock-demo-pitchly.surge.sh) — category "App Landing Page"
+3. **Commons** → `apps/veranda` (react demo: componentdock-demo-veranda.surge.sh) — category "App Landing Page"
 
-2,885 entries not started (README status: total 2928 · done 43 · wip 0 ·
-todo 2885 — measured from `node scripts/readme-status.mjs` after marking
-Strive done). Duplicate source lines stay `[ ]` until reached — when the
+2,884 entries not started (README status: total 2928 · done 44 · wip 0 ·
+todo 2884 — measured from `node scripts/readme-status.mjs` after marking
+Bundle done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 
