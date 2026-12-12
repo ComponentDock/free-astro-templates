@@ -1,0 +1,43 @@
+---
+/**
+ * Feature rows — three identical rows (heading, blurb, `Learn more` CTA,
+ * seeded illustration) alternating the image side: the middle row puts the
+ * text second at `lg` via the arbitrary sibling-order variant, exactly like
+ * the React reference. Static `.astro` markup; no JS.
+ */
+const rows = [1, 2, 3]
+---
+
+<section class="bg-white py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl space-y-24 px-4 sm:px-6">
+    {rows.map((row, index) => (
+      <div
+        class={`grid items-center gap-12 lg:grid-cols-2 ${index % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}
+      >
+        <div>
+          <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+            Far far away Behind the Word Mountains
+          </h2>
+          <p class="mt-6 leading-relaxed text-muted dark:text-gray-400">
+            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia
+            — a feature built to make your everyday work feel effortless.
+          </p>
+          <a
+            href="#contact"
+            class="mt-10 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary-600 px-10 text-sm font-medium text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40"
+          >
+            Learn more
+          </a>
+        </div>
+
+        <div class="flex justify-center">
+          <img
+            src={`https://picsum.photos/seed/strive-feature-${row}/600/450`}
+            alt={`Strive feature illustration ${row}`}
+            class="w-full max-w-md rounded-2xl border border-gray-100 object-cover shadow-xl dark:border-gray-800"
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

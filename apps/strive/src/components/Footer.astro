@@ -1,0 +1,81 @@
+---
+/**
+ * Footer (`bg-night`) — five link columns (About carries a blurb),
+ * social tiles, the copyright line with the current year, Terms/Privacy
+ * links and the Component Dock credit. Static `.astro` markup; no JS.
+ */
+import SocialLinks from './SocialLinks.astro'
+
+const columns = [
+  {
+    title: 'About',
+    blurb:
+      'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.',
+    links: ['Team', 'Careers', 'Press'],
+  },
+  {
+    title: 'Solutions',
+    links: ['Studio', 'Creative', 'Design'],
+  },
+  {
+    title: 'Why Strive',
+    links: ['Marketing', 'Social Media', 'Agencies', 'Internal', 'Enterprise', 'Communications'],
+  },
+  {
+    title: 'Resources',
+    links: ['Blog', 'Customers', 'Video Showcase', 'Watch a Demo'],
+  },
+  {
+    title: 'Company',
+    links: ['About Us', 'Jobs', 'Press'],
+  },
+]
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-night py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
+      {columns.map((column) => (
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">{column.title}</h3>
+          {'blurb' in column && (
+            <p class="mt-4 text-sm leading-relaxed text-gray-400">{column.blurb}</p>
+          )}
+          <ul class="mt-5 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 flex justify-center">
+      <SocialLinks />
+    </div>
+
+    <p class="mt-8 border-t border-white/10 pt-8 text-center text-sm text-gray-500">
+      Copyright © {year} Strive. All rights reserved.
+    </p>
+    <div class="mt-4 flex justify-center gap-6 text-sm text-gray-500">
+      <a href="#home" class="transition-colors hover:text-white">
+        Terms &amp; Conditions
+      </a>
+      <a href="#home" class="transition-colors hover:text-white">
+        Privacy Policy
+      </a>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 py-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
