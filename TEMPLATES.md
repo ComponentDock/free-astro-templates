@@ -55,7 +55,7 @@
 
 - [x] **Appco** — [colorlib](https://colorlib.com/wp/template/appco/) · [react demo](https://componentdock-demo-flowly.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/appco-free-template.jpg)
 - [x] **Applab** — [colorlib](https://colorlib.com/wp/template/applab/) · [react demo](https://componentdock-demo-velocity.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/applab-free-template.jpg)
-- [ ] **Appli** — [colorlib](https://colorlib.com/wp/template/appli/) · [react demo](https://componentdock-demo-knotly.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/appli-free-template.jpg)
+- [~] **Appli** — [colorlib](https://colorlib.com/wp/template/appli/) · [react demo](https://componentdock-demo-knotly.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/appli-free-template.jpg)
 - [ ] **Appru** — [colorlib](https://colorlib.com/wp/template/appru/) · [react demo](https://componentdock-demo-rocket.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/appru-free-template.jpg)
 - [ ] **Apps** — [colorlib](https://colorlib.com/wp/template/apps/) · [react demo](https://componentdock-demo-hatch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/apps-free-app-website-template.jpg)
 - [ ] **Circles** — [colorlib](https://colorlib.com/wp/template/circles/) · [react demo](https://componentdock-demo-closeknit.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/circles-template.jpg)
