@@ -1,0 +1,58 @@
+---
+/**
+ * Page shell — title, Google Fonts (Poppins) and the section composition
+ * (Navbar in banner, sections in main, Contact footer in contentinfo).
+ * All bands are static `.astro` markup; the sticky Navbar (dark toggle),
+ * the hero phone-screen preview, the showcase and testimonial carousels,
+ * the FAQ accordion and the contact form are the page's only React islands.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Highlights from '../components/Highlights.astro'
+import Showcase from '../components/Showcase'
+import SpecialFeatures from '../components/SpecialFeatures.astro'
+import Pricing from '../components/Pricing.astro'
+import Team from '../components/Team.astro'
+import Testimonials from '../components/Testimonials'
+import Faq from '../components/Faq'
+import Clients from '../components/Clients.astro'
+import Blog from '../components/Blog.astro'
+import Contact from '../components/Contact.astro'
+
+const title = 'Pitchly — Business Landing Template'
+const description =
+  'Pitchly — a free business promotion landing template with a hero, highlight tiles, showcase carousel, special features, pricing, team, testimonials, FAQ, blog, and contact footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Highlights />
+      <Showcase client:load />
+      <SpecialFeatures />
+      <Pricing />
+      <Team />
+      <Testimonials client:load />
+      <Faq client:load />
+      <Clients />
+      <Blog />
+    </main>
+    <Contact />
+  </body>
+</html>

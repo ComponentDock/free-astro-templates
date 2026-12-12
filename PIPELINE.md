@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 42 (2026-12-12). Iteration 0 = bootstrap (reference port
+- **Iteration:** 45 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -23,27 +23,95 @@
   iteration 36 = `apps/knotly`; iteration 37 = `apps/rocket`;
   iteration 38 = `apps/hatch`; iteration 39 = `apps/closeknit`; iteration 40 =
   `apps/takeoff`; iteration 41 = `apps/tandem`; iteration 42 = `apps/strive`;
-  iteration 43 = `apps/bundle`; iteration 44 = `apps/craftora`.
-- **Current template:** `apps/craftora` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 43 = `apps/bundle`; iteration 44 = `apps/craftora`;
+  iteration 45 = `apps/pitchly`.
+- **Current template:** `apps/pitchly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-12, iteration 44 — `apps/craftora`)
+## Last gates (measured 2026-12-13, iteration 45 — `apps/pitchly`)
 
-| Gate             | Command                                                      | Result                                                                                                                                      |
-| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                              | 45 passed, 0 failed (all previous specs + `template-craftora`)                                                                              |
-| Astro check      | `npm run check` (`astro check` per app; craftora = 23 files) | 0 errors, 0 warnings, 0 hints — all 45 apps clean (45 `Result` blocks) + `ui` `tsc --noEmit` clean                                          |
-| Lint             | `npx eslint .`                                               | exit 0, no output (gate chain `GATE_EXIT=0`)                                                                                                |
-| Tests + coverage | `npx vitest run`                                             | 138 test files, 761/761 passed; coverage statements 100% (906/906), branches 100% (346/346), functions 100% (481/481), lines 100% (822/822) |
-| Build            | `npm run build`                                              | exit 0; all 45 apps built (`Complete!` × 45); `apps/craftora` 1 page → `dist/index.html`                                                    |
+| Gate             | Command                                                     | Result                                                                                                                                      |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 46 passed, 0 failed (all previous specs + `template-pitchly`)                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; pitchly = 27 files) | 0 errors, 0 warnings, 0 hints — all 46 apps clean (46 `Result` blocks) + `ui` `tsc --noEmit` clean                                          |
+| Lint             | `npx eslint .`                                              | exit 0, no output (gate chain `GATE_EXIT=0`)                                                                                                |
+| Tests + coverage | `npx vitest run`                                            | 145 test files, 792/792 passed; coverage statements 100% (958/958), branches 100% (374/374), functions 100% (517/517), lines 100% (866/866) |
+| Build            | `npm run build`                                             | exit 0; all 46 apps built (`Complete!` × 46); `apps/pitchly` 1 page → `dist/index.html`                                                     |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, `GATE_EXIT=0`, ~16 min);
-`npx openspec validate --specs` beforehand (45 passed). Provenance sweep:
-`grep -ri 'colorlib' apps/craftora` = **0 hits** and
-`grep -riE 'chimper|preview\.colorlib' apps/craftora` = **0 hits** (the
-source name and source site are excluded from `apps/*`, live only in the
-spec/TEMPLATES.md/commits).
+this iteration as a background process, `GATE_EXIT=0`);
+`npx openspec validate --specs` beforehand (46 passed). Provenance sweep:
+`grep -ri 'colorlib' apps/pitchly` = **0 hits** and
+`grep -riE 'colid|preview\.colorlib' apps/pitchly` = **0 hits** (the
+source name and source site are excluded from `apps/*`, live only in
+the spec/TEMPLATES.md/commits).
+
+Iteration 45 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/pitchly`): sticky navbar (brand `Pitchly` in
+  `font-display text-primary-600`, eight anchors Home/Service/Features/
+  Pricing/Team/FAQ/Blog/Contact hidden below `lg`, toggle island), hero
+  (`#home`, `bg-night`, seeded photo `opacity-40` + sky-gradient wash
+  `opacity-20`, "It's all about Promoting your Business", blurb, white
+  "Watch video" pill → vimeo `317571768` with lucide Play geometry,
+  phone-frame screen island), highlights (`#service`, `bg-paper`, three
+  tiles Easy to Use / Awesome Design / Easy to Customize with lucide
+  Zap/Palette (4 dots)/Sliders-vertical geometry), showcase (sky-gradient
+  band, 2 slides Easy to Build / Easy to Use with photo + `Read more` →
+  `#features`, chevrons + dots), special features (`#features`, heading +
+  Creative Design / Unlimited Features / Full Free Chat with lucide
+  Lightbulb/Infinity/MessageCircle), pricing (`#pricing`, parallax photo +
+  gradient `opacity-80`, "Affordable Price", Basic $20 / Standard $39 /
+  Unlimited $59 cards each with the same five features + `Purchase`),
+  team (`#team`, four members with seeded avatars), testimonials
+  (`#testimonials`, "Client Says", 3 AR Rahman quotes, chevrons + dots),
+  FAQ (`#faq`, three single-open accordion questions with ChevronDown
+  rotate-180), clients (`#clients`, `bg-night`, five uppercase names),
+  blog (`#blog`, three cards `Admin | Feb 01, 2017`), contact footer
+  (`#contact`, gradient band: "Contact with us" + MapPin/Phone/Mail rows
+  (Address Box 564, Disneyland USA / +880\*\*\*\*6495 · +880\*\*\*\*0471 /
+  youremail@example.com · example@mail.com) + form island + copyright with
+  current year + Component Dock credit + four social circles).
+- **Exactly six React islands** (all `client:load`, asserted in the
+  build-output test): `Navbar` (dark flip), `HeroScreens` (5-screen phone
+  preview, prev/next + dots), `Showcase` (2-slide carousel),
+  `Testimonials` (3-quote carousel), `Faq` (single-open accordion),
+  `ContactForm` (submit prevented) — the highest island count so far;
+  the design has six genuinely independent behaviours. Everything else is
+  static `.astro`.
+- Tokens: full sky `--color-primary-50…900` (brand `500 #138fc2`,
+  `600 #2f60c3` royal-blue buttons, `300 #75cbe7` gradient top) redeclared
+  in `@theme` after shared `tokens.css` (build test asserts indigo
+  `#4f46e5` absent), paper `#f2fefe`, night `#000000`, muted `#515656`,
+  `@custom-variant dark`, Poppins 300–700 (sans + display) via Google
+  Fonts.
+- Static fidelity: plan prices ship as `$20<span> /Month</span>` (no space
+  before `<span>` — matches the React reference exactly); footer credit
+  line uses `More templates at{' '}` so the space before the link
+  survives Astro's whitespace trimming.
+- `Icon.astro` (paths/circles/dots/rects/lines) renders the seven static
+  lucide geometries; social brand SVG paths copied 1:1 from the React
+  `SocialLinks` (footer only — 4 `aria-label`s total, asserted). Note the
+  `sliders` lucide module is a deprecated alias → resolve to
+  `sliders-vertical.mjs`.
+- Gotchas found/fixed:
+  - The FAQ answer text shares `Ut enim ad minim veniam` with the
+    showcase blurb — assert the FAQ-unique `eiusmodas temporo` substring
+    instead of the shared lorem phrase when checking answers are hidden.
+  - `/…</button>/` inside a regex literal is parsed as a division/unterminated
+    regex (ts 1161) — escape the slash (`<\\/button>`).
+  - Objects in a heterogeneous `.astro` frontmatter array must declare
+    every key the template reads (`circles`, `rects`, `dots`), or `astro
+check` flags the missing property on the variants that lack it.
+- Bookkeeping: spec `openspec/specs/template-pitchly/spec.md` (16
+  requirements incl. 6-island budget + verification strategy, checklist
+  `[x]`), TEMPLATES.md line 67 `[~]`→`[x]`, `node scripts/readme-status.mjs`
+  → 2928 total · done 46 · wip 0 · todo 2882 (README regenerated), this
+  file → iteration 45.
+- All new files Prettier-formatted (`npx prettier --write apps/pitchly
+openspec/specs/template-pitchly`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 44 fidelity notes:
 
@@ -232,13 +300,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Colid** → `apps/pitchly` (react demo: componentdock-demo-pitchly.surge.sh) — category "App Landing Page"
-2. **Commons** → `apps/veranda` (react demo: componentdock-demo-veranda.surge.sh) — category "App Landing Page"
-3. **Crafted** → `apps/makerly` (react demo: componentdock-demo-makerly.surge.sh) — category "App Landing Page"
+1. **Commons** → `apps/veranda` (react demo: componentdock-demo-veranda.surge.sh) — category "App Landing Page"
+2. **Crafted** → `apps/makerly` (react demo: componentdock-demo-makerly.surge.sh) — category "App Landing Page"
+3. **Ecobit** → `apps/nodely` (react demo: componentdock-demo-nodely.surge.sh) — category "App Landing Page"
 
-2,883 entries not started (README status: total 2928 · done 45 · wip 0 ·
-todo 2883 — measured from `node scripts/readme-status.mjs` after marking
-Craftora done). Duplicate source lines stay `[ ]` until reached — when the
+2,882 entries not started (README status: total 2928 · done 46 · wip 0 ·
+todo 2882 — measured from `node scripts/readme-status.mjs` after marking
+Pitchly done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 
@@ -314,12 +382,16 @@ without re-doing the template.
   `FaqAccordion` single-open, `PricingPlans` billing toggle,
   `AppointmentForm` validation + success swap; closeknit adds exclusive FAQ,
   billing switch, `Follow` toggles, typewriter + demo modal, counters and a
-  combined `Chrome` island for the four fixed surfaces; tandem adds the
-  single-open `FaqAccordion` + `SubscribeForm`; strive adds a controlled
+  combined `Chrome` island for the four fixed surfaces; tandem adds
+  the single-open `FaqAccordion` + `SubscribeForm`; strive adds a controlled
   `ContactForm` with a thank-you status); craftora ships four
-  (`Navbar` — dark flip + Services dropdown, `ExpertWords` — 2 s
-  headline rotation, `Testimonials` — 4-slide carousel,
-  `NewsletterForm` — submit prevented). Everything else
+  (`Navbar` — dark flip + Services dropdown, `ExpertWords` — 2 s headline
+  rotation, `Testimonials` — 4-slide carousel,
+  `NewsletterForm` — submit prevented); pitchly ships six — the record
+  (`Navbar` — dark flip, `HeroScreens` — 5-screen phone preview,
+  `Showcase` — 2-slide carousel, `Testimonials` — 3-quote carousel,
+  `Faq` — single-open accordion, `ContactForm` — submit prevented).
+  Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
   full-bleed photo backgrounds via inline `style` + seeded picsum (see

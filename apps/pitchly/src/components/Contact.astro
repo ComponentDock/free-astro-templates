@@ -1,0 +1,90 @@
+---
+/**
+ * Contact footer (`#contact`) — sky-gradient band: "Contact with us"
+ * heading, blurb, MapPin/Phone/Mail detail rows (static) and the contact
+ * form island, then the bottom bar with copyright, marketplace credit and
+ * social circles. MapPin/Phone/Mail lucide geometry via Icon.astro.
+ */
+import Icon from './Icon.astro'
+import SocialLinks from './SocialLinks.astro'
+import ContactForm from './ContactForm'
+
+const details = [
+  {
+    label: 'Address:',
+    value: 'Box 564, Disneyland USA',
+    paths: [
+      'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+    ],
+    circles: [{ cx: 12, cy: 10, r: 3 }],
+    rects: [],
+  },
+  {
+    label: 'Telephone:',
+    value: '+880****6495 · +880****0471',
+    paths: [
+      'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+    ],
+    circles: [],
+    rects: [],
+  },
+  {
+    label: 'E-mail:',
+    value: 'youremail@example.com · example@mail.com',
+    paths: ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'],
+    circles: [],
+    rects: [{ x: 2, y: 4, width: 20, height: 16, rx: 2 }],
+  },
+]
+
+const year = new Date().getFullYear()
+---
+
+<footer
+  id="contact"
+  class="bg-gradient-to-b from-primary-300 to-primary-500 py-16 text-white sm:py-24"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div>
+        <h2 class="text-3xl font-bold sm:text-4xl">Contact with us</h2>
+        <p class="mt-4 max-w-md leading-relaxed text-white/85">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Velit voluptates, temporibus at,
+          facere harum fugiat!
+        </p>
+
+        <div class="mt-10 space-y-6">
+          {details.map((detail) => (
+            <div class="flex gap-4">
+              <Icon
+                class="h-5 w-5 shrink-0"
+                paths={detail.paths}
+                circles={detail.circles}
+                rects={detail.rects}
+              />
+              <p class="text-sm leading-relaxed">
+                <strong>{detail.label}</strong> {detail.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <ContactForm client:load />
+    </div>
+
+    <div class="mt-14 flex flex-col items-center gap-6 border-t border-white/20 pt-8 sm:flex-row sm:justify-between">
+      <p class="text-sm text-white/80">Copyright © {year} Pitchly. All rights reserved.</p>
+      <p class="text-sm text-white/70">
+        More templates at{' '}
+        <a
+          href="https://www.componentdock.com/"
+          class="font-medium text-white underline underline-offset-4 hover:text-primary-200"
+        >
+          Component Dock
+        </a>
+      </p>
+      <SocialLinks />
+    </div>
+  </div>
+</footer>

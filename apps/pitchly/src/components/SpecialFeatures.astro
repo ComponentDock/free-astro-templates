@@ -1,0 +1,59 @@
+---
+/**
+ * Special Features (`#features`) — heading + three static icon tiles on
+ * the light-cyan band: Creative Design (Lightbulb), Unlimited Features
+ * (Infinity), Full Free Chat (MessageCircle). Zero JS; lucide geometry
+ * via Icon.astro.
+ */
+import Icon from './Icon.astro'
+
+const features = [
+  {
+    title: 'Creative Design',
+    paths: [
+      'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5',
+      'M9 18h6',
+      'M10 22h4',
+    ],
+  },
+  {
+    title: 'Unlimited Features',
+    paths: ['M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8'],
+  },
+  {
+    title: 'Full Free Chat',
+    paths: [
+      'M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719',
+    ],
+  },
+]
+---
+
+<section id="features" class="bg-paper py-16 dark:bg-gray-900 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold uppercase tracking-wide text-gray-900 dark:text-white sm:text-4xl">
+        Special Features
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-500 dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Velit voluptates, temporibus at,
+        facere harum fugiat!
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {features.map((feature) => (
+        <div class="rounded-md bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:bg-gray-950">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-500/10 text-primary-500">
+            <Icon paths={feature.paths} class="h-8 w-8" />
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-gray-900 dark:text-white">{feature.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cumque quas nulla est
+            adipisci.
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

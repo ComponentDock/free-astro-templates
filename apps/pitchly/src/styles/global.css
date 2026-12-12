@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Pitchly brand blues — from the reference stylesheet (style.css):
+     sky gradient linear-gradient(to bottom, #75cbe7 0%, #138fc2 100%)
+     (.sky-bg / .overlay:before) and royal-blue buttons #2f60c3. Scale
+     keyed on primary-500 (#138fc2) so the shared ui Button/ButtonLink
+     "primary" variant works. The full scale is redeclared AFTER the
+     shared tokens.css import (later @theme wins), so the shared indigo
+     never leaks into this app — the build test asserts that. */
+  --color-primary-50: #eaf7fc;
+  --color-primary-100: #cdecf8;
+  --color-primary-200: #9edcf2;
+  --color-primary-300: #75cbe7;
+  --color-primary-400: #3baad8;
+  --color-primary-500: #138fc2;
+  --color-primary-600: #2f60c3;
+  --color-primary-700: #274f9f;
+  --color-primary-800: #1f3d7c;
+  --color-primary-900: #172d5c;
+
+  /* Section backgrounds from style.css: gray-bg #f2fefe (light cyan),
+     hero dark photo over #000, price area text #515656. */
+  --color-paper: #f2fefe;
+  --color-night: #000000;
+  --color-muted: #515656;
+
+  /* Original font: "Poppins" (Google Fonts, loaded in index.astro). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

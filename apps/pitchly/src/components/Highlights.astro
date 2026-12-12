@@ -1,0 +1,62 @@
+---
+/**
+ * Highlights (`#service`) — three static icon tiles on the light-cyan
+ * band: Easy to Use (Zap), Awesome Design (Palette), Easy to Customize
+ * (Sliders). Zero JS; lucide geometry via Icon.astro.
+ */
+import Icon from './Icon.astro'
+
+const highlights = [
+  {
+    title: 'Easy to Use',
+    paths: [
+      'M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z',
+    ],
+    dots: [],
+  },
+  {
+    title: 'Awesome Design',
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    dots: [
+      { cx: 13.5, cy: 6.5, r: 0.5 },
+      { cx: 17.5, cy: 10.5, r: 0.5 },
+      { cx: 6.5, cy: 12.5, r: 0.5 },
+      { cx: 8.5, cy: 7.5, r: 0.5 },
+    ],
+  },
+  {
+    title: 'Easy to Customize',
+    paths: [
+      'M10 8h4',
+      'M12 21v-9',
+      'M12 8V3',
+      'M17 16h4',
+      'M19 12V3',
+      'M19 21v-5',
+      'M3 14h4',
+      'M5 10V3',
+      'M5 21v-7',
+    ],
+    dots: [],
+  },
+]
+---
+
+<section id="service" class="bg-paper py-16 dark:bg-gray-900 sm:py-20">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-3">
+    {highlights.map((highlight) => (
+      <div class="rounded-md bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:bg-gray-950">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-500/10 text-primary-500">
+          <Icon paths={highlight.paths} dots={highlight.dots} class="h-8 w-8" />
+        </div>
+        <h3 class="mt-5 text-lg font-bold text-gray-900 dark:text-white">{highlight.title}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+          Lorem ipsum dolor sit amt, consectet adop adipisicing elit, sed do eiusmod tepo
+          raraincididunt ugt labore.
+        </p>
+      </div>
+    ))}
+  </div>
+</section>
