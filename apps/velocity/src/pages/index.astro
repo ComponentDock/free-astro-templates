@@ -1,0 +1,51 @@
+---
+/**
+ * Page shell — title, Google Fonts (Poppins display + Roboto body) and the
+ * section composition (Navbar in the banner, sections in main, Footer in
+ * contentinfo). All sections are static `.astro` markup; the dark-mode
+ * toggle is the page's only React island.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import FeatureBlocks from '../components/FeatureBlocks.astro'
+import HowItWorks from '../components/HowItWorks.astro'
+import Features from '../components/Features.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Pricing from '../components/Pricing.astro'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Velocity — App & SaaS Landing Page Template'
+const description =
+  'Velocity — a free app and SaaS landing page template with hero, feature blocks, three-step how-it-works, testimonials, pricing, and a download CTA, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors antialiased dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <FeatureBlocks />
+      <HowItWorks />
+      <Features />
+      <Testimonials />
+      <Pricing />
+      <Cta />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode, matching the React pipeline: toggling flips `.dark`
+   on <html> (the ThemeToggle island owns the flip). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Velocity brand orange — from the reference stylesheet
+     (css/style.css): primary buttons/accents #ff5e13. The whole
+     primary-50…900 scale is redeclared AFTER the shared tokens.css import
+     (later @theme wins), which also recolors the shared Button primary
+     variant to orange; the build test asserts the shared indigo #4f46e5 is
+     absent. Green accent #37ef8d (star ratings, highlights); blue #0181f5
+     (secondary highlights); heading #415094; muted #999999; light section
+     bands #f9f9ff / #f0e9ff. Fonts: "Poppins" (headings) + Roboto (body)
+     via Google Fonts (loaded in index.astro). */
+  --color-primary-50: #fff4ec;
+  --color-primary-100: #ffe6d5;
+  --color-primary-200: #ffcba8;
+  --color-primary-300: #ffa873;
+  --color-primary-400: #ff8442;
+  --color-primary-500: #ff6b24;
+  --color-primary-600: #ff5e13;
+  --color-primary-700: #e04e0a;
+  --color-primary-800: #b63e08;
+  --color-primary-900: #933206;
+
+  --color-accent: #37ef8d;
+  --color-sky: #0181f5;
+  --color-navy: #415094;
+  --color-muted: #999999;
+  --color-paper: #f9f9ff;
+  --color-lavender: #f0e9ff;
+
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

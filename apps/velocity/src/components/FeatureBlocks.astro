@@ -1,0 +1,69 @@
+---
+/**
+ * Feature blocks — three alternating image/copy rows (Users, Zap, Globe
+ * lucide geometries on orange chips).
+ */
+import Icon from './Icon.astro'
+
+const blocks = [
+  {
+    title: 'Manage team in One Place',
+    copy: 'Keep your whole team, projects, and conversations in a single organized workspace.',
+    image: 'https://picsum.photos/seed/velocity-1/800/600',
+    icon: {
+      paths: [
+        'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+        'M16 3.128a4 4 0 0 1 0 7.744',
+        'M22 21v-2a4 4 0 0 0-3-3.87',
+      ],
+      circles: [{ cx: 9, cy: 7, r: 4 }],
+    },
+  },
+  {
+    title: 'All-powerful Pointing has no control',
+    copy: 'Take full control of your app experience with powerful pointing and precision tools.',
+    image: 'https://picsum.photos/seed/velocity-2/800/600',
+    icon: {
+      paths: [
+        'M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z',
+      ],
+      circles: [],
+    },
+  },
+  {
+    title: 'Establish a solid online presence',
+    copy: 'Launch a polished, credible landing page that makes your product easy to discover.',
+    image: 'https://picsum.photos/seed/velocity-3/800/600',
+    icon: {
+      paths: ['M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20', 'M2 12h20'],
+      circles: [{ cx: 12, cy: 12, r: 10 }],
+    },
+  },
+]
+---
+
+<section id="features" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl space-y-20 px-4 sm:px-6">
+    {blocks.map((block, index) => {
+      const flipped = index % 2 === 1
+      return (
+        <div class="grid items-center gap-10 lg:grid-cols-2">
+          <div class={flipped ? 'lg:order-2' : ''}>
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-100 text-primary-600 dark:bg-primary-900/40 dark:text-primary-400">
+              <Icon paths={block.icon.paths} circles={block.icon.circles} />
+            </div>
+            <h3 class="mt-6 font-display text-2xl font-bold text-navy dark:text-white sm:text-3xl">
+              {block.title}
+            </h3>
+            <p class="mt-4 leading-relaxed text-muted dark:text-gray-400">{block.copy}</p>
+          </div>
+          <img
+            src={block.image}
+            alt={block.title}
+            class={`h-full w-full rounded-3xl object-cover shadow-lg ${flipped ? 'lg:order-1' : ''}`}
+          />
+        </div>
+      )
+    })}
+  </div>
+</section>
