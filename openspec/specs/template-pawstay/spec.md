@@ -330,19 +330,19 @@ Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
-- [ ] Navigation bar — the navbar SHALL show the site name "Pawstay" and links to the main sections
-- [ ] Hero section — it SHALL contain a level-1 heading matching "Highest Quality Care For Pets You'll Love"
-- [ ] Intro services section — it SHALL show the three service blocks (Dog Walking, Pet Daycare, Pet Grooming)
-- [ ] Why-choose-us section — it SHALL show the heading "Why Choose Us?" and four features
-- [ ] Counters section — it SHALL show at least four stat counters
-- [ ] FAQ section — it SHALL show the heading "Frequently Asks Questions" and a single-open accordion
-- [ ] Testimonials section — it SHALL show the heading "Happy Clients & Feedbacks"
-- [ ] Pricing section — it SHALL show the heading "Choose Your Plan" with the billing toggle
-- [ ] Gallery section — it SHALL show the heading "Pets Gallery" with six breeds
-- [ ] Blog section — it SHALL show the heading "Latest news from our blog"
-- [ ] Consultation section — it SHALL show the heading "Free Consultation" with a validating form
-- [ ] Footer — it SHALL show the site name "Pawstay" and an about blurb
-- [ ] Page composition — Navbar in banner, sections in main, Footer in contentinfo; title "Pawstay — Pet Sitting Services Website Template"
-- [ ] React islands budget — exactly four `<astro-island>` elements
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
+- [x] Navigation bar — the navbar SHALL show the site name "Pawstay" and links to the main sections
+- [x] Hero section — it SHALL contain a level-1 heading matching "Highest Quality Care For Pets You'll Love"
+- [x] Intro services section — it SHALL show the three service blocks (Dog Walking, Pet Daycare, Pet Grooming)
+- [x] Why-choose-us section — it SHALL show the heading "Why Choose Us?" and four features
+- [x] Counters section — it SHALL show at least four stat counters
+- [x] FAQ section — it SHALL show the heading "Frequently Asks Questions" and a single-open accordion
+- [x] Testimonials section — it SHALL show the heading "Happy Clients & Feedbacks"
+- [x] Pricing section — it SHALL show the heading "Choose Your Plan" with the billing toggle
+- [x] Gallery section — it SHALL show the heading "Pets Gallery" with six breeds
+- [x] Blog section — it SHALL show the heading "Latest news from our blog"
+- [x] Consultation section — it SHALL show the heading "Free Consultation" with a validating form
+- [x] Footer — it SHALL show the site name "Pawstay" and an about blurb
+- [x] Page composition — Navbar in banner, sections in main, Footer in contentinfo; title "Pawstay — Pet Sitting Services Website Template"
+- [x] React islands budget — exactly four `<astro-island>` elements
