@@ -1,0 +1,49 @@
+---
+/**
+ * About — static split band: seeded studio photo, copy, then the
+ * `bg-counter` four-stat band (the reference's legal-theme labels are
+ * kept verbatim).
+ */
+
+const stats = [
+  { value: '500+', label: 'Qualified Lawyer' },
+  { value: '20,650+', label: 'Solved Cases' },
+  { value: '2.5k+', label: 'Trusted Clients' },
+  { value: '50+', label: 'Achievements' },
+]
+---
+
+<section id="about" class="bg-paper py-16 dark:bg-gray-900 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <img
+        src="https://picsum.photos/seed/makerly-about/720/520"
+        alt="The Makerly studio at work"
+        class="w-full rounded object-cover shadow-lg"
+      />
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+          We Are Makerly. Some Info About Us
+        </h2>
+        <p class="mt-5 leading-relaxed text-body dark:text-gray-400">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+          ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+          ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+        <p class="mt-4 leading-relaxed text-body dark:text-gray-400">
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+          nulla pariatur. Excepteur sint occaecat cupidatat non proident.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-16 grid grid-cols-2 gap-6 rounded bg-counter p-8 dark:bg-gray-800 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div class="text-center">
+          <p class="font-display text-3xl font-bold text-primary-500 sm:text-4xl">{stat.value}</p>
+          <p class="mt-2 text-sm font-medium text-body dark:text-gray-300">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

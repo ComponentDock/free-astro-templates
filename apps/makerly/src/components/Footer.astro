@@ -1,0 +1,72 @@
+---
+/**
+ * Footer — static shell (`#contact`): about blurb + inverted socials,
+ * navigation links, the newsletter island, the legal bar and the
+ * Component Dock credit. Only the newsletter form is a React island.
+ */
+import SocialLinks from './SocialLinks.astro'
+import NewsletterForm from './NewsletterForm'
+
+const year = new Date().getFullYear()
+
+const navLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'Services', href: '#services' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Team', href: '#team' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Contact', href: '#contact' },
+]
+---
+
+<footer id="contact" class="bg-ink py-16 text-gray-300">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-3">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-white">About Makerly</h2>
+        <p class="mt-4 text-sm leading-relaxed text-gray-400">
+          The world has become so fast paced that people don't want to stand by reading a page of
+          information; they would much rather look at a presentation and understand it.
+        </p>
+        <div class="mt-6">
+          <SocialLinks inverted />
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-display text-2xl font-bold text-white">Navigation Links</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-2 text-sm">
+          {navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-gray-400 transition-colors hover:text-primary-300">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-2xl font-bold text-white">Newsletter</h2>
+        <p class="mt-4 text-sm leading-relaxed text-gray-400">
+          For business professionals caught between high OEM price and mediocre print and graphic
+          output.
+        </p>
+        <NewsletterForm client:load />
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col items-center gap-4 border-t border-gray-800 pt-8 text-sm text-gray-500 sm:flex-row sm:justify-between">
+      <p>Copyright © {year} Makerly. All rights reserved.</p>
+      <p>
+        This template is made with <span aria-hidden="true">♥</span> by Makerly
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

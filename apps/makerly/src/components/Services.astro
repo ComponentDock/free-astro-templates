@@ -1,0 +1,76 @@
+---
+/**
+ * Services — static three-tile band with lucide geometry rendered through
+ * Icon.astro (PenTool, Palette with four filled dots, Code).
+ */
+import Icon from './Icon.astro'
+
+const services = [
+  {
+    title: 'Story Boarding',
+    description:
+      'Inappropriate behavior is often laughed off as boys will be boys, women face higher conduct standards especially in the workplace that is why.',
+    paths: [
+      'M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z',
+      'm18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18',
+      'm2.3 2.3 7.286 7.286',
+    ],
+    circles: [{ cx: 11, cy: 11, r: 2 }],
+    dots: [],
+  },
+  {
+    title: 'Creative Design',
+    description:
+      'We craft pixel-perfect interfaces and brand systems that turn raw ideas into visual stories people remember and share.',
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    circles: [],
+    dots: [
+      { cx: 13.5, cy: 6.5, r: 0.5 },
+      { cx: 17.5, cy: 10.5, r: 0.5 },
+      { cx: 6.5, cy: 12.5, r: 0.5 },
+      { cx: 8.5, cy: 7.5, r: 0.5 },
+    ],
+  },
+  {
+    title: 'Web Development',
+    description:
+      'From marketing pages to complex web apps, we build fast, accessible, and maintainable products with modern tooling.',
+    paths: ['m16 18 6-6-6-6', 'm8 6-6 6 6 6'],
+    circles: [],
+    dots: [],
+  },
+]
+---
+
+<section id="services" class="bg-white py-16 dark:bg-gray-950 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+        We Are Makerly. We Provide These Services to Our Customers
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-body dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-10 md:grid-cols-3">
+      {services.map((service) => (
+        <div class="text-center">
+          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-paper dark:bg-gray-900">
+            <Icon
+              class="h-9 w-9 text-primary-500"
+              paths={service.paths}
+              circles={service.circles}
+              dots={service.dots}
+            />
+          </div>
+          <h3 class="mt-6 text-xl font-bold text-ink dark:text-white">{service.title}</h3>
+          <p class="mt-4 leading-relaxed text-body dark:text-gray-400">{service.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

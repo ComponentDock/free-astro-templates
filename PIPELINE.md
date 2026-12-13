@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 46 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 47 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -24,27 +24,96 @@
   iteration 38 = `apps/hatch`; iteration 39 = `apps/closeknit`; iteration 40 =
   `apps/takeoff`; iteration 41 = `apps/tandem`; iteration 42 = `apps/strive`;
   iteration 43 = `apps/bundle`; iteration 44 = `apps/craftora`;
-  iteration 45 = `apps/pitchly`; iteration 46 = `apps/veranda`.
-- **Current template:** `apps/veranda` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 45 = `apps/pitchly`; iteration 46 = `apps/veranda`;
+  iteration 47 = `apps/makerly`.
+- **Current template:** `apps/makerly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 46 — `apps/veranda`)
+## Last gates (measured 2026-12-13, iteration 47 — `apps/makerly`)
 
-| Gate             | Command                                                     | Result                                                                                                                                      |
-| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 47 passed, 0 failed (all previous specs + `template-veranda`)                                                                               |
-| Astro check      | `npm run check` (`astro check` per app; veranda = 26 files) | 0 errors, 0 warnings, 0 hints — all 47 apps clean (47 `Result` blocks) + `ui` `tsc --noEmit` clean                                           |
-| Lint             | `npx eslint .`                                              | exit 0, no output (gate chain continued to build)                                                                                           |
-| Tests + coverage | `npx vitest run`                                            | 157 test files, 854/854 passed; coverage statements 100% (1200/1200), branches 100% (474/474), functions 100% (622/622), lines 100% (1087/1087) |
-| Build            | `npm run build`                                             | exit 0; all 47 apps built (`Complete!` × 47); `apps/veranda` 1 page → `dist/index.html`                                                     |
+| Gate             | Command                                                     | Result                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec             | `npx openspec validate --specs`                             | 48 passed, 0 failed (all previous specs + `template-makerly`)                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; makerly = 22 files) | 0 errors, 0 warnings, 0 hints — all 48 apps clean (48 `Result` blocks) + `ui` `tsc --noEmit` clean                                          |
+| Lint             | `npx eslint .`                                              | exit 0, no output (gate chain continued to build)                                                                                          |
+| Tests + coverage | `npx vitest run`                                            | 161 test files, 876/876 passed; coverage statements 100% (1225/1225), branches 100% (484/484), functions 100% (639/639), lines 100% (1109/1109) |
+| Build            | `npm run build`                                             | exit 0; all 48 apps built (`Complete!` × 48); `apps/makerly` 1 page → `dist/index.html`                                                    |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, full pass);
-`npx openspec validate --specs` beforehand (47 passed). Provenance sweep:
-`grep -ri 'colorlib' apps/veranda` = **0 hits** and
-`grep -riE 'commons|preview\.colorlib' apps/veranda` = **0 hits** (the
-source name and source site are excluded from `apps/*`, live only in
-the spec/TEMPLATES.md/commits).
+this iteration as a background process, full pass, ~13 min);
+`npx openspec validate --specs` beforehand (48 passed). Provenance sweep:
+`grep -rni colorlib apps/makerly` = **0 hits** and
+`grep -rniE 'crafted|preview\.colorlib' apps/makerly` = **0 hits** (the
+source name and source site are excluded from `apps/*`, live only in the
+spec/TEMPLATES.md/commits).
+
+Iteration 47 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/makerly`): sticky navbar island (brand
+  `Makerly` in `font-display text-primary-500`, seven anchors Home /
+  About / Services / Projects / Team / Blog / Contact hidden below `lg`,
+  Moon/Sun dark toggle), hero (`#home`, `bg-ink`, seeded photo
+  `opacity-30` under the `from-ink via-ink/80 to-ink/40` wash, `h1`
+  "We Are Makerly." + `text-primary-300` display line "Design &
+  Development Service Provider.", blurb, square outline "More About Us"
+  → `#about`, "Watch Live Demo" → vimeo `317571768` with the gradient
+  Play disc whose lucide geometry ships `fill-current`), brand strip
+  (six names Hexlab / Vantage / Northwind / Pixelcraft / Orbital /
+  Summit Co on `bg-paper`), services (`#services`, three `bg-paper` icon
+  discs — Story Boarding / Creative Design / Web Development with
+  PenTool / Palette (4 filled `r=.5` dots) / Code geometry), about
+  (`#about`, `bg-paper`, seeded studio photo + copy, `bg-counter` stat
+  band `500+` / `20,650+` / `2.5k+` / `50+` keeping the reference's
+  legal-theme labels), portfolio (`#projects`, three cards with
+  uppercase primary categories + square "View all Works"), team
+  (`#team`, four members with square seeded photos + light socials),
+  testimonials (`#testimonials`, `bg-ink`, Quote glyph, 2-quote
+  carousel with square chevrons + 2 dots), CTA band
+  (`from-primary-500 to-primary-300`, "Get to Know Project Estimate?"
+  + dark square "Get Estimate for Free" → `#contact`), blog (`#blog`,
+  three cards meta `25 June, 2018 | By Mark Wiens`, `Read more →`),
+  footer (`#contact`, `bg-ink` — About blurb + inverted socials /
+  Navigation Links / Newsletter island, legal bar with the `♥` line,
+  Component Dock credit).
+- **Exactly three React islands** (all `client:load`, asserted in the
+  build-output test): `Navbar` (dark-mode flip), `Testimonials`
+  (2-quote carousel), `NewsletterForm` (controlled email, submit
+  prevented). Everything else static `.astro` — the lowest island count
+  since bootstrap; the design has only three genuine behaviours.
+- Tokens: blue `primary` redeclared AFTER the shared `tokens.css`
+  import (brand `400/500 #4ba0f9`, `300 #85c6ff`, `600 #2b7fd9`, hover
+  gradient `#4ba0f9 → #85f3f9`), `sun #f8b600`, `aqua #4cd3e3`,
+  `ink #222222`, `paper #f9f9ff`, `counter #f4f8ff`, `body #777777`,
+  Playfair Display + Roboto via Google Fonts, `@custom-variant dark`.
+  Build test asserts indigo `#4f46e5` **absent**, `#4ba0f9`/`#85c6ff`/
+  `#2b7fd9`/`#f8b600`/`#4cd3e3` present, and (lightningcss-shortened)
+  `#222222|#222`, `#777777|#777`, `#f9f9ff`, `#f4f8ff`.
+- **`@theme static` gotcha:** Tailwind 4 prunes theme variables that no
+  class references, so declared-but-unused tokens (`sun`, `aqua`, the
+  unused primary steps) silently vanish from `dist/_astro/*.css` — the
+  `static` keyword on the app's `@theme` block forces them to ship so
+  the build test can assert them.
+- Socials: four on each of four team cards + four inverted in the
+  footer = **20** `aria-label="(Facebook|X|Instagram|LinkedIn)"` hits in
+  the built HTML (asserted — the first cut wrongly said 8).
+- Gotchas found/fixed:
+  - `Services.astro`'s frontmatter data array must stay mutable: `as
+    const` turns `paths`/`circles`/`dots` into readonly tuples that
+    `astro check` rejects against `Icon.astro`'s array props.
+  - the newsletter input carries `required`, so the island test types a
+    valid address before clicking `Subscribe` (jsdom constraint
+    validation would otherwise swallow the submit event).
+  - `npx prettier --write` on the spec needed a second pass before
+    `--check` came back clean — always finish with `--check`.
+- Bookkeeping: spec `openspec/specs/template-makerly/spec.md` (16
+  requirements incl. 3-island budget + verification strategy, 17-item
+  checklist `[x]`), TEMPLATES.md line 69 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 48 · wip 0 ·
+  todo 2880 (README regenerated), this file → iteration 47.
+- All new files Prettier-formatted (`npx prettier --write apps/makerly
+  openspec/specs/template-makerly`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0, ~13 min).
 
 Iteration 46 fidelity notes:
 
@@ -407,13 +476,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Crafted** → `apps/makerly` (react demo: componentdock-demo-makerly.surge.sh) — category "App Landing Page"
-2. **Ecobit** → `apps/nodely` (react demo: componentdock-demo-nodely.surge.sh) — category "App Landing Page"
-3. **Favison** → `apps/upswing` (react demo: componentdock-demo-upswing.surge.sh) — category "App Landing Page"
+1. **Ecobit** → `apps/nodely` (react demo: componentdock-demo-nodely.surge.sh) — category "App Landing Page"
+2. **Favison** → `apps/upswing` (react demo: componentdock-demo-upswing.surge.sh) — category "App Landing Page"
+3. **Gaas** → `apps/upleap` (react demo: componentdock-demo-upleap.surge.sh) — category "App Landing Page"
 
-2,881 entries not started (README status: total 2928 · done 47 · wip 0 ·
-todo 2881 — measured from `node scripts/readme-status.mjs` after marking
-Veranda done). Duplicate source lines stay `[ ]` until reached — when the
+2,880 entries not started (README status: total 2928 · done 48 · wip 0 ·
+todo 2880 — measured from `node scripts/readme-status.mjs` after marking
+Crafted done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 
@@ -433,6 +502,9 @@ without re-doing the template.
 
 - Orient: `git pull --rebase origin main`, read this file, then claim the
   first `- [ ]` in `TEMPLATES.md` (commit the `[~]` mark early).
+- If a build test must assert a declared-but-unused token (`@theme`
+  variables no class references are pruned from the built CSS), declare
+  the app's `@theme` block as `@theme static` — see `apps/makerly`.
 - Tests run from the repo root only (`npx vitest run`) — there are no
   per-workspace vitest configs; each app ships `src/build-output.test.ts`
   instead of page coverage (`.astro` files cannot be instrumented).
