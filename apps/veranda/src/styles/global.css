@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Veranda tokens — measured from the reference stylesheet (one stylesheet,
+   Tailwind 4 output). Two ramps: `primary` is the indigo that carries every
+   action and the shared tokens.css already ships exactly this ramp
+   (50 #eef2ff … 700 #4338ca), so the app only adds the gradient end
+   800 (#3730a3) plus the rose `accent` counter-colour that keeps the six
+   channel tiles and the member avatars from reading as one hue. Grounds
+   alternate white with the gray-50 band, and the closing band is the only
+   gradient with text on it. Type: Outfit 300–800, one family for the whole
+   page. Shape: 0.5rem controls, 0.75rem tiles, 1rem cards, pills at 9999px. */
+@theme {
+  --font-sans: 'Outfit', system-ui, sans-serif;
+
+  /* brand — indigo; 50–700 come from the shared tokens.css, 800 ends the
+     closing band's `to-primary-800` gradient */
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+
+  /* counter-colour — rose */
+  --color-accent-50: #fff1f2;
+  --color-accent-100: #ffe4e6;
+  --color-accent-500: #f43f5e;
+  --color-accent-700: #be123c;
+
+  --shadow-soft: 0 4px 16px -4px #0000001a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #ffffff;
+    color: #4b5563;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #111827;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.001ms !important;
+      animation-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* .btn — 8px radius, 10/20px padding, 14px medium, as measured. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--radius-lg);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: all 150ms ease;
+  }
+  .btn-primary {
+    background-color: #4f46e5;
+    color: #ffffff;
+    box-shadow:
+      0 10px 15px -3px #4f46e540,
+      0 4px 6px -4px #4f46e540;
+  }
+  .btn-primary:hover {
+    background-color: #4338ca;
+  }
+  .btn-secondary {
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+    color: #374151;
+  }
+  .btn-secondary:hover {
+    background-color: #f9fafb;
+  }
+  .nav-active {
+    color: #111827;
+    font-weight: 600;
+  }
+  /* The rotating half of the h1: gradient fill, still real text. */
+  .text-gradient {
+    background-image: linear-gradient(to right in oklab, #4f46e5, #818cf8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .animate-hero-float {
+    animation: hero-float 8s ease-in-out infinite;
+  }
+  .animate-hero-float-reverse {
+    animation: hero-float 10s ease-in-out infinite reverse;
+  }
+  .animate-phrase-swap {
+    animation: phrase-swap 300ms ease-out;
+  }
+  .animate-slide-up {
+    animation: slide-up 400ms ease-out;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 15px) scale(0.95);
+  }
+}
+
+@keyframes phrase-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

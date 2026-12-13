@@ -1,0 +1,37 @@
+---
+/**
+ * Icon — a static renderer for lucide geometry: arrays of `paths`, `circles`
+ * or `dots` (filled circles with `stroke="none"`). Copied into apps that need
+ * several inline icons without shipping an icon package. No JS.
+ */
+interface Props {
+  paths?: string[]
+  circles?: { cx: number; cy: number; r: number }[]
+  dots?: { cx: number; cy: number; r: number }[]
+  class?: string
+}
+
+const { paths = [], circles = [], dots = [], class: className } = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d} />
+  ))}
+  {circles.map((c) => (
+    <circle cx={c.cx} cy={c.cy} r={c.r} />
+  ))}
+  {dots.map((c) => (
+    <circle cx={c.cx} cy={c.cy} r={c.r} fill="currentColor" stroke="none" />
+  ))}
+</svg>

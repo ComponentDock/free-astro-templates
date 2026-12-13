@@ -1,0 +1,52 @@
+---
+/**
+ * SectionHead — the page's repeat device: an eyebrow pill, an h2, then a
+ * one-line lede, in that order. Static `.astro` markup; no JS.
+ *
+ * Two eyebrow sizes, matching the reference's split: channels/members/events
+ * use the 12 px uppercase pill, pricing/testimonials/FAQ the 14 px medium one.
+ * `accent` is the rose pill the reference uses for `Live now` and `Events`.
+ */
+interface Props {
+  eyebrow: string
+  title: string
+  lede: string
+  tone?: 'primary' | 'accent'
+  size?: 'xs' | 'sm'
+  align?: 'center' | 'left'
+  className?: string
+}
+
+const {
+  eyebrow,
+  title,
+  lede,
+  tone = 'primary',
+  size = 'xs',
+  align = 'center',
+  className,
+} = Astro.props
+
+const TONE = {
+  primary: 'bg-primary-50 text-primary-700',
+  accent: 'bg-accent-50 text-accent-700',
+}
+
+const SIZE = {
+  xs: 'text-xs font-semibold uppercase tracking-wider',
+  sm: 'text-sm font-medium',
+}
+
+const ALIGN = {
+  center: 'mx-auto max-w-2xl text-center',
+  left: 'max-w-2xl',
+}
+---
+
+<div class:list={[ALIGN[align], className]}>
+  <span class:list={['inline-flex items-center rounded-full px-3 py-1', TONE[tone], SIZE[size]]}>
+    {eyebrow}
+  </span>
+  <h2 class="mt-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{title}</h2>
+  <p class="mt-4 text-base leading-relaxed text-gray-600">{lede}</p>
+</div>

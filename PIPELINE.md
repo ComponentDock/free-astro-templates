@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 45 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 46 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -24,27 +24,134 @@
   iteration 38 = `apps/hatch`; iteration 39 = `apps/closeknit`; iteration 40 =
   `apps/takeoff`; iteration 41 = `apps/tandem`; iteration 42 = `apps/strive`;
   iteration 43 = `apps/bundle`; iteration 44 = `apps/craftora`;
-  iteration 45 = `apps/pitchly`.
-- **Current template:** `apps/pitchly` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 45 = `apps/pitchly`; iteration 46 = `apps/veranda`.
+- **Current template:** `apps/veranda` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 45 — `apps/pitchly`)
+## Last gates (measured 2026-12-13, iteration 46 — `apps/veranda`)
 
 | Gate             | Command                                                     | Result                                                                                                                                      |
 | ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 46 passed, 0 failed (all previous specs + `template-pitchly`)                                                                               |
-| Astro check      | `npm run check` (`astro check` per app; pitchly = 27 files) | 0 errors, 0 warnings, 0 hints — all 46 apps clean (46 `Result` blocks) + `ui` `tsc --noEmit` clean                                          |
-| Lint             | `npx eslint .`                                              | exit 0, no output (gate chain `GATE_EXIT=0`)                                                                                                |
-| Tests + coverage | `npx vitest run`                                            | 145 test files, 792/792 passed; coverage statements 100% (958/958), branches 100% (374/374), functions 100% (517/517), lines 100% (866/866) |
-| Build            | `npm run build`                                             | exit 0; all 46 apps built (`Complete!` × 46); `apps/pitchly` 1 page → `dist/index.html`                                                     |
+| Spec             | `npx openspec validate --specs`                             | 47 passed, 0 failed (all previous specs + `template-veranda`)                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; veranda = 26 files) | 0 errors, 0 warnings, 0 hints — all 47 apps clean (47 `Result` blocks) + `ui` `tsc --noEmit` clean                                           |
+| Lint             | `npx eslint .`                                              | exit 0, no output (gate chain continued to build)                                                                                           |
+| Tests + coverage | `npx vitest run`                                            | 157 test files, 854/854 passed; coverage statements 100% (1200/1200), branches 100% (474/474), functions 100% (622/622), lines 100% (1087/1087) |
+| Build            | `npm run build`                                             | exit 0; all 47 apps built (`Complete!` × 47); `apps/veranda` 1 page → `dist/index.html`                                                     |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, `GATE_EXIT=0`);
-`npx openspec validate --specs` beforehand (46 passed). Provenance sweep:
-`grep -ri 'colorlib' apps/pitchly` = **0 hits** and
-`grep -riE 'colid|preview\.colorlib' apps/pitchly` = **0 hits** (the
+this iteration as a background process, full pass);
+`npx openspec validate --specs` beforehand (47 passed). Provenance sweep:
+`grep -ri 'colorlib' apps/veranda` = **0 hits** and
+`grep -riE 'commons|preview\.colorlib' apps/veranda` = **0 hits** (the
 source name and source site are excluded from `apps/*`, live only in
 the spec/TEMPLATES.md/commits).
+
+Iteration 46 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/veranda`): page chrome (skip link, 2 px
+  scroll-progress bar, preloader sheet, back-to-top past 300 px, cookie
+  strip 1.5 s after mount with the choice in component state, `lg:hidden`
+  mobile action bar that unmounts while the strip owns the bottom),
+  sticky header (speech-mark `Veranda` wordmark, **nine** anchors at `lg`
+  — About/Channels/Discussions/Events/Members/Membership/Guidelines/Blog/
+  Contact — solid `Join the Community` from `sm`, hamburger disclosure
+  below `lg`, `shadow-lg` past 50 px, scroll-spy `.nav-active` on the four
+  spy bands), hero (`bg-gradient-to-b from-primary-50 to-white`, two blobs
+  with `hero-float` 8 s/10 s animations + `0.15`/`-0.1` scroll parallax,
+  pulsing badge `14,000 builders, one front porch`, `h1` "Every good idea
+  starts" + gradient typewriter span cycling 3 phrases every 3 s, lede,
+  `Join the Community`/`Browse Discussions`/48 px `Watch Demo` disc →
+  youtube-nocookie modal mounted only while open, four-stat row
+  `14.2k/38/1.4k/92%` over a hairline, seeded photo
+  `picsum.photos/seed/veranda-1/1600/900`), counter band (`gray-50`
+  `border-y`, four counters animating from 0 over 2 s at 50 % visibility
+  and landing on `14,200` / `92%` / `< 3h` / `240` — the literal `< 3h` is
+  written on the final frame), channels (`#channels`, six cards in order
+  with the `◇ ◈ ? ◆ ❋ ◉` glyph tiles in primary/accent/neutral tones and
+  the `members` / `posts/wk` hairline footer), discussions
+  (`#discussions`, accent `Live now` pill, five thread rows in one bordered
+  list, emerald `Answered` chips on rows 1/3/5, stretched title links with
+  the vote count repeated in the accessible name, `.btn-secondary` CTA),
+  members (`#members`, three figures, `from-primary-500 to-accent-500`
+  initials discs, `Top contributor` / `Channel moderator` badges), events
+  (`#events`, four cards with 64 px `bg-primary-600` date tiles, host
+  lines, seat chips, `.btn-primary` calendar CTA), pricing (`#pricing`,
+  `role="switch"` Monthly/Yearly with the green `Save 20%` chip, Reader
+  $0 / Member $9 ringed `Most Popular` / Patron $29 `bg-primary-50`, two
+  struck-through Reader features, yearly rewrites to `$0`/`$90`/`$290`
+  with `Billed annually ($N/year)` — the corrected totals), testimonials
+  (`#testimonials`, 3/2/1-per-view carousel with `w-8` active dots, arrows
+  only when a page exists, 5 s autoplay paused on hover), FAQ (`#faq`,
+  five **exclusive** rows, only the open panel mounted, plus disc rotates
+  45°), closing band (`#contact`, `from-primary-600 to-primary-800`
+  diagonal + two `bg-white/10 blur-3xl` discs + 40 px radial dot grid,
+  white solid + `border-2 border-white/30` ghost), footer (`bg-gray-900`
+  four blocks — brand with redrawn speech-mark wordmark + 3 social tiles +
+  Portland address/phone/mail, four real channel links replacing the
+  reference's leftover coworking column, `Company`, `Support`,
+  `Stay Updated` newsletter island, legal bar with the Component Dock
+  credit + `© 2026 Veranda. All rights reserved.`).
+- **Exactly eight React islands** (all `client:load`, asserted in the
+  build-output test): `Chrome` (progress + preloader + back-to-top +
+  cookie strip + the mobile CTA that hides while the strip is open —
+  five coupled fixed surfaces in one island), `Navbar` (disclosure +
+  shadow + scroll-spy), `Hero` (typewriter + parallax + video modal),
+  `CounterBand` (IntersectionObserver count-up), `PricingPlans` (billing
+  switch), `Testimonials` (3/2/1 carousel + autoplay), `FaqAccordion`
+  (exclusive rows), `NewsletterForm` (submit prevented). Static bands:
+  Channels, Discussions, Members, Events, ClosingCta, the Footer shell
+  (with the `Wordmark` React component server-rendered — no island),
+  SectionHead, the skip link.
+- **Deviation from the React port (documented in the spec):** the React
+  `Reveal` scroll-reveal wrapper is dropped, following `apps/closeknit` —
+  static bands ship fully visible at first paint and no client JS is
+  spent on animation.
+- Tokens: the shared `tokens.css` **is** the design's indigo ramp
+  (50 `#eef2ff` … 700 `#4338ca`, brand `#4f46e5`), so the app only adds
+  `--color-primary-800: #3730a3` (closing-band gradient end) + 900 and the
+  rose `accent` ramp (`50 #fff1f2`, `100 #ffe4e6`, `500 #f43f5e`,
+  `700 #be123c`) in its `@theme`, plus `shadow-soft` and the component
+  layer (`.btn`/`.btn-primary`/`.btn-secondary`/`.nav-active`/
+  `.text-gradient`/float/phrase-swap/slide-up keyframes). The build test
+  asserts indigo `#4f46e5` **present** (this design *is* the indigo one —
+  the inverse of the usual assertion), rose `#f43f5e` present, Outfit
+  loaded, and pitchly's paper `#f2fefe` absent. Outfit 300–800 via Google
+  Fonts `<link>`; light-only (the React port already dropped the source's
+  dark mode).
+- SSR-safety: the carousel's per-view count starts at 3 (desktop) in
+  `useState` and is corrected by the mount effect — never read
+  `window.matchMedia` during render (the build has no viewport); the
+  counters ship their final literals in `useState(final)` so the server
+  HTML reads the truth; the cookie strip starts closed and the mobile CTA
+  ships visible.
+- `Icon.astro` (paths/circles/dots) renders the static lucide geometries
+  (Discussions' `Check`, ClosingCta's `ArrowRight`); inlined SVG paths
+  cover the islands (Menu/X/ArrowRight/Play/Close, Star, Chevrons, Check,
+  X, Plus); the wordmark is redrawn inline (indigo + rose + `#a5b4fc`
+  speech marks).
+- Gotchas found/fixed:
+  - The star rating needs `role="img"` beside `aria-label` or the label
+    is not exposed as an image role (jsdom query + screen readers).
+  - `getAllByText(...)` **throws** when the expectation is zero — use
+    `queryAllByText` for the "none left" assertions after the billing
+    switch flips.
+  - A `dd` with a nested `<span>` ships `>4,120<span`, never
+    `>4,120</dd>` — assert the markup that actually ships.
+  - The FAQ's `aria-controls="faq-panel-0"` always ships; the "no panel
+    open" assertion must target `id="faq-panel-0"`.
+  - Provenance sweep: the build-output test spells the source site as
+    `['color','lib'].join('')` so `grep -ri colorlib apps/veranda` stays
+    at 0 hits (the assertion itself must not carry the literal).
+- Bookkeeping: spec `openspec/specs/template-veranda/spec.md` (17
+  requirements incl. 8-island budget + verification strategy, 18-item
+  checklist `[x]`), TEMPLATES.md line 68 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs`
+  → 2928 total · done 47 · wip 0 · todo 2881 (README regenerated), this
+  file → iteration 46.
+- All new files Prettier-formatted (`npx prettier --write apps/veranda
+  openspec/specs/template-veranda`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 45 fidelity notes:
 
@@ -300,13 +407,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Commons** → `apps/veranda` (react demo: componentdock-demo-veranda.surge.sh) — category "App Landing Page"
-2. **Crafted** → `apps/makerly` (react demo: componentdock-demo-makerly.surge.sh) — category "App Landing Page"
-3. **Ecobit** → `apps/nodely` (react demo: componentdock-demo-nodely.surge.sh) — category "App Landing Page"
+1. **Crafted** → `apps/makerly` (react demo: componentdock-demo-makerly.surge.sh) — category "App Landing Page"
+2. **Ecobit** → `apps/nodely` (react demo: componentdock-demo-nodely.surge.sh) — category "App Landing Page"
+3. **Favison** → `apps/upswing` (react demo: componentdock-demo-upswing.surge.sh) — category "App Landing Page"
 
-2,882 entries not started (README status: total 2928 · done 46 · wip 0 ·
-todo 2882 — measured from `node scripts/readme-status.mjs` after marking
-Pitchly done). Duplicate source lines stay `[ ]` until reached — when the
+2,881 entries not started (README status: total 2928 · done 47 · wip 0 ·
+todo 2881 — measured from `node scripts/readme-status.mjs` after marking
+Veranda done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 

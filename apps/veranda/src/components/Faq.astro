@@ -1,0 +1,23 @@
+---
+/**
+ * FAQ band — pill, heading and lede are static; the five exclusive rows are
+ * the `FaqAccordion` island, because single-open expansion is real state.
+ */
+import SectionHead from './SectionHead.astro'
+import FaqAccordion from './FaqAccordion'
+---
+
+<section id="faq" class="scroll-mt-24 bg-white py-20 lg:py-28">
+  <div class="container mx-auto px-4 lg:px-8">
+    <SectionHead
+      size="sm"
+      eyebrow="Questions"
+      title="Before you join"
+      lede="The five things people ask before they pay for anything."
+    />
+
+    <div class="mx-auto max-w-3xl">
+      <FaqAccordion client:load />
+    </div>
+  </div>
+</section>

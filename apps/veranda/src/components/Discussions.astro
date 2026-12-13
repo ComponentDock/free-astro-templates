@@ -1,0 +1,78 @@
+---
+/**
+ * Discussions band — five thread rows inside one bordered container. The
+ * vote column is decoration (the count is repeated in the row's accessible
+ * name), and each row's title link stretches over the whole row with
+ * `after:absolute after:inset-0`. Static `.astro`; no behaviour.
+ */
+import { DISCUSSIONS } from '../content'
+import Icon from './Icon.astro'
+import SectionHead from './SectionHead.astro'
+
+const checkPaths = ['M20 6 9 17l-5-5']
+---
+
+<section id="discussions" class="scroll-mt-24 bg-gray-50 py-20 sm:py-28">
+  <div class="mx-auto max-w-5xl px-4 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHead
+        align="left"
+        tone="accent"
+        eyebrow="Live now"
+        title="What the community is working through today"
+        lede="Public to read, every thread, no login. Five of the ones people are answering right now."
+      />
+      <a href="#pricing" class="btn btn-secondary mb-1">
+        See all discussions
+      </a>
+    </div>
+
+    <ul class="mt-10 divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-200 bg-white">
+      {DISCUSSIONS.map((thread) => (
+        <li class="relative flex gap-4 p-5 sm:p-6">
+          <div class="flex flex-col items-center gap-1 pt-1" aria-hidden="true">
+            <span class="h-0 w-0 border-x-[5px] border-b-[7px] border-x-transparent border-b-gray-400" />
+            <span class="text-sm font-semibold tabular-nums text-gray-700">{thread.votes}</span>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700">
+                {thread.channel}
+              </span>
+              {thread.answered && (
+                <span class="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                  <Icon paths={checkPaths} class="h-3 w-3" />
+                  Answered
+                </span>
+              )}
+            </div>
+
+            <h3 class="mt-2 text-base leading-snug font-semibold text-gray-900">
+              <a
+                href="#discussions"
+                aria-label={`${thread.title} — ${thread.votes} votes, ${thread.replies}`}
+                class="after:absolute after:inset-0 hover:text-primary-600"
+              >
+                {thread.title}
+              </a>
+            </h3>
+
+            <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500">
+              <span class="inline-flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-gray-200 text-[10px] font-semibold text-gray-700">
+                  {thread.initials}
+                </span>
+                {thread.author}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{thread.replies}</span>
+              <span aria-hidden="true">·</span>
+              <time>{thread.when}</time>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

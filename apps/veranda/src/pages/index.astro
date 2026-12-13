@@ -1,0 +1,72 @@
+---
+/**
+ * Page shell — title, Google Fonts (Outfit 300–800) and the section
+ * composition: the skip link as static markup, the fixed chrome and the
+ * sticky header as React islands, the bands in `main`, the footer in
+ * `contentinfo`. Static bands are `.astro`; the eight islands (Chrome,
+ * Navbar, Hero, CounterBand, PricingPlans, Testimonials, FaqAccordion,
+ * NewsletterForm) carry the page's behaviour.
+ */
+import '../styles/global.css'
+import Chrome from '../components/Chrome'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import CounterBand from '../components/CounterBand'
+import Channels from '../components/Channels.astro'
+import Discussions from '../components/Discussions.astro'
+import Members from '../components/Members.astro'
+import Events from '../components/Events.astro'
+import Pricing from '../components/Pricing.astro'
+import Testimonials from '../components/Testimonials'
+import Faq from '../components/Faq.astro'
+import ClosingCta from '../components/ClosingCta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Veranda — a moderated community for people who build in public'
+const description =
+  'Veranda — a membership landing page for a moderated community: every discussion public to read, membership pays the moderators. Built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white">
+    <div id="top" class="min-h-screen bg-white">
+      <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+      >
+        Skip to content
+      </a>
+
+      <Chrome client:load />
+      <Navbar client:load />
+
+      <main id="main-content">
+        <Hero client:load />
+        <CounterBand client:load />
+        <Channels />
+        <Discussions />
+        <Members />
+        <Events />
+        <Pricing />
+        <Testimonials client:load />
+        <Faq />
+        <ClosingCta />
+      </main>
+
+      <Footer />
+    </div>
+  </body>
+</html>
