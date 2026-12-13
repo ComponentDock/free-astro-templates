@@ -1,0 +1,32 @@
+---
+/**
+ * About — static `.astro` split band (photo left, copy right). Photo is a
+ * seeded picsum placeholder; the CTA hand-merges the shared ui ButtonLink
+ * classes the same way the Hero CTA does.
+ */
+---
+
+<section id="about" aria-label="About" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <img
+      src="https://picsum.photos/seed/landing-about/640/560"
+      alt="Landing about preview"
+      class="mx-auto w-full max-w-md rounded-2xl shadow-xl"
+    />
+    <div>
+      <h2 class="font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        Built for modern teams
+      </h2>
+      <p class="mt-5 max-w-xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Ship faster with a page that feels like your product — every section is customizable,
+        accessible, and ready for your brand in minutes.
+      </p>
+      <a
+        href="#contact"
+        class="mt-9 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary-600 px-10 py-3.5 text-sm font-medium text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40"
+      >
+        Learn More
+      </a>
+    </div>
+  </div>
+</section>

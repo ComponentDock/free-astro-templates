@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so the declared-but-unused primary steps still ship in the built
+   stylesheet — the build test asserts them. */
+@theme static {
+  /* Landing brand colors — sampled from the reference screenshot
+     (landing-page-themes.jpg, 1200×891): white/very light-gray
+     backgrounds (#ffffff, #f4f4f4, #fafafa) with a violet brand. Deep
+     violet #7020c0 (buttons/CTAs), mid violet #7c44d6 (average of all
+     sampled violet pixels — primary), light violet #8060e0/#9050e0
+     (gradients/accents). The full primary scale is redeclared AFTER the
+     shared tokens.css import (later @theme wins), so the shared indigo
+     never leaks into this app — the build test asserts that. */
+  --color-primary-50: #f7f3fc;
+  --color-primary-100: #efe7f9;
+  --color-primary-200: #dfd0f2;
+  --color-primary-300: #c3a8e8;
+  --color-primary-400: #a37cdd;
+  --color-primary-500: #7c44d6;
+  --color-primary-600: #6d22bd;
+  --color-primary-700: #5a1b9c;
+  --color-primary-800: #4a1680;
+  --color-primary-900: #3d1266;
+
+  --color-ink: #1d1d1d;
+  --color-paper: #f4f4f4;
+
+  /* Poppins (Google Fonts <link> in index.astro) — approximation, the
+     original font is not extractable from a screenshot. The markup also
+     carries `font-display` classes, but no `--font-display` token is
+     declared (same as the React reference) — they are inert there and here,
+     and headings inherit Poppins from `--font-sans`. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 51 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 52 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -27,26 +27,73 @@
   iteration 45 = `apps/pitchly`; iteration 46 = `apps/veranda`;
   iteration 47 = `apps/makerly`; iteration 48 = `apps/nodely`;
   iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`;
-  iteration 51 = `apps/vantix`.
-- **Current template:** `apps/vantix` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`.
+- **Current template:** `apps/landing` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 51 — `apps/vantix`)
+## Last gates (measured 2026-12-13, iteration 52 — `apps/landing`)
 
-| Gate             | Command                                                    | Result                                                                                                                                          |
-| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 52 passed, 0 failed (all previous specs + `template-vantix`)                                                                                    |
-| Astro check      | `npm run check` (`astro check` per app; vantix = 19 files) | 0 errors, 0 warnings, 0 hints — all 52 apps clean (52 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
-| Lint             | `npx eslint .`                                             | exit 0, no output                                                                                                                               |
-| Tests + coverage | `npx vitest run`                                           | 174 test files, 946/946 passed; coverage statements 100% (1292/1292), branches 100% (506/506), functions 100% (683/683), lines 100% (1170/1170) |
-| Build            | `npm run build`                                            | exit 0; all 52 apps built (`Complete!` × 52); `apps/vantix` 1 page → `dist/index.html`                                                          |
+| Gate             | Command                                                     | Result                                                                                                                                          |
+| ---------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 53 passed, 0 failed (all previous specs + `template-landing`)                                                                                   |
+| Astro check      | `npm run check` (`astro check` per app; landing = 13 files) | 0 errors, 0 warnings, 0 hints — all 53 apps clean (53 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                             |
+| Tests + coverage | `npx vitest run`                                            | 176 test files, 956/956 passed; coverage statements 100% (1302/1302), branches 100% (510/510), functions 100% (689/689), lines 100% (1179/1179) |
+| Build            | `npm run build`                                             | exit 0; all 53 apps built (`Complete!` × 53); `apps/landing` 1 page → `dist/index.html`                                                         |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process, full pass, `GATE_EXIT=0`);
-`npx openspec validate --specs` beforehand (52 passed). Provenance sweep:
-`grep -rniE 'colorlib|itkol' apps/vantix` = **0 hits** (the source name
-and source site are excluded from `apps/*`, live only in the
-spec/TEMPLATES.md/commits).
+`npx openspec validate --specs` beforehand (53 passed). Provenance sweep:
+`grep -rniE 'colorlib|landing-page-wordpress' apps/landing` = **0 hits**
+(the source name and source site are excluded from `apps/*`, live only in
+the spec/TEMPLATES.md/commits).
+
+Iteration 52 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/landing`): sticky navbar island (brand
+  `Landing` in `font-display text-primary-600`, four anchors Home /
+  Features / About / Contact hidden below `lg`, Moon/Sun dark toggle),
+  hero (`#home`, `bg-gradient-to-b from-primary-50 to-white`, "Landing
+  pages that convert", Poppins blurb, "Get Started" → `#contact` with the
+  shared ButtonLink classes hand-merged by running the real
+  `tailwind-merge` against base + primary + md size + `mt-9 rounded-full
+px-10 py-3.5` — the resolved set keeps `h-10 text-sm` — seeded
+  `landing-hero/640/560`), features (`#features`, `bg-paper`, "Everything
+  you need to launch" + Lightning Fast / Team Ready / Grows With You
+  cards with lucide Zap / Users / TrendingUp geometry, `mx-auto h-12 w-12
+text-primary-500`), about (`#about`, seeded `landing-about/640/560`,
+  "Built for modern teams", "Learn More" → `#contact` with the same
+  merged CTA classes), footer (`#contact`, `bg-paper`, three columns —
+  About Us + ringed socials / Explore ×4 / Contact Info MapPin+Phone+Mail
+  with `hello@landing.example` — `Copyright © 2026 Landing. All rights
+reserved.` + `♥` line + Component Dock credit).
+- **Exactly one React island** (asserted in the build-output test):
+  `Navbar` (dark flip). Everything else static `.astro` — the lowest
+  island count in the pipeline; the design has a single behavior.
+- Tokens: violet primary 50–900 redeclared after shared `tokens.css`
+  (brand `500 #7c44d6`, `600 #6d22bd`), `ink #1d1d1d`, `paper #f4f4f4`,
+  Poppins via Google Fonts, all `@theme static` (unused primary steps
+  ship); build test asserts shared indigo `#4f46e5` absent.
+- Gotchas found/fixed:
+  - the React markup carries `font-display` classes but never declares
+    `--font-display` (only `--font-sans`), so they are inert there — the
+    Astro port ships the same classes with no token, headings inherit
+    Poppins (documented in `global.css` instead of "fixing" it, which
+    would diverge from the reference's rendering).
+  - `tailwind-merge` resolution for the CTA was computed for real (a
+    scratch script importing the reference repo's `tailwind-merge`) rather
+    than eyeballed: `h-10 text-sm` survive the merge, so the static
+    markup keeps them (unlike earlier ports that dropped the size
+    classes).
+- Bookkeeping: spec `openspec/specs/template-landing/spec.md` (10
+  requirements incl. island budget + static-verification strategy, 11
+  scenarios, 10-item checklist `[x]`), TEMPLATES.md line 74 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 53 · wip 0 ·
+  todo 2875 (README regenerated), this file → iteration 52.
+- All new files Prettier-formatted (`npx prettier --write apps/landing
+openspec/specs/template-landing`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 51 fidelity notes:
 
@@ -719,15 +766,15 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Landing Page Wordpress Themes** → `apps/landing` (react demo: componentdock-demo-landing.surge.sh) — category "App Landing Page"
-2. **Launch** → `apps/embark` (react demo: componentdock-demo-embark.surge.sh) — category "App Landing Page"
-3. **Massive** → `apps/appmint` (react demo: componentdock-demo-appmint.surge.sh) — category "App Landing Page"
+1. **Launch** → `apps/embark` (react demo: componentdock-demo-embark.surge.sh) — category "App Landing Page"
+2. **Massive** → `apps/appmint` (react demo: componentdock-demo-appmint.surge.sh) — category "App Landing Page"
+3. **Mosh** → `apps/motif` (react demo: componentdock-demo-motif.surge.sh) — category "App Landing Page"
 
-2,876 entries not started (README status: total 2928 · done 52 · wip 0 ·
-todo 2876 — measured from `node scripts/readme-status.mjs` after marking
-Itkol done). Duplicate source lines stay `[ ]` until reached — when the
-pipeline meets a duplicate of an already-built app, mark it `[x]`
-without re-doing the template.
+2,875 entries not started (README status: total 2928 · done 53 · wip 0 ·
+todo 2875 — measured from `node scripts/readme-status.mjs` after marking
+the Landing Page Wordpress Themes entry done). Duplicate source lines stay
+`[ ]` until reached — when the pipeline meets a duplicate of an
+already-built app, mark it `[x]` without re-doing the template.
 
 ## Open decisions / blockers
 
