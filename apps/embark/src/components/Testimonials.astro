@@ -1,0 +1,74 @@
+---
+/**
+ * Testimonials — static `.astro` band: three quote cards with lucide Quote
+ * (two paths) and five filled Stars each (the `fill-amber-400` class
+ * overrides the SVG's `fill="none"` presentation attribute).
+ */
+import Icon from './Icon.astro'
+
+const quotePaths = [
+  'M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+  'M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+]
+const starPaths = [
+  'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z',
+]
+const stars = [0, 1, 2, 3, 4]
+
+const testimonials = [
+  {
+    quote:
+      'Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+    author: 'James Anderson',
+    role: 'Facebook, Product Lead',
+  },
+  {
+    quote:
+      'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live right at the coast of the Semantics.',
+    author: 'Emma Rodriguez',
+    role: 'Twitter, Marketing Manager',
+  },
+  {
+    quote:
+      'The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word.',
+    author: 'Michael Chen',
+    role: 'Google, Product Designer',
+  },
+]
+---
+
+<section
+  id="testimonials"
+  aria-label="Testimonials"
+  class="bg-white py-16 sm:py-24 dark:bg-gray-950"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        Our Customers Feedback
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Real words from teams who grow with us every day.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {testimonials.map((testimonial) => (
+        <figure class="rounded-2xl border border-gray-100 bg-paper p-8 dark:border-gray-800 dark:bg-gray-900">
+          <Icon paths={quotePaths} class="h-8 w-8 text-primary-500" />
+          <div class="mt-4 flex gap-1" aria-label="5 out of 5 stars">
+            {stars.map(() => (
+              <Icon paths={starPaths} class="h-4 w-4 fill-amber-400 text-amber-400" />
+            ))}
+          </div>
+          <blockquote class="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {testimonial.quote}
+          </blockquote>
+          <figcaption class="mt-6">
+            <p class="font-display font-semibold text-ink dark:text-white">{testimonial.author}</p>
+            <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{testimonial.role}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

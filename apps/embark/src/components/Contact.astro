@@ -1,0 +1,77 @@
+---
+/**
+ * Contact — static `.astro` shell (eyebrow, heading, blurb, info cards with
+ * lucide MapPin/Phone/Mail geometry and the inverted socials). The message
+ * form itself is the ContactForm island (submit prevented, no backend).
+ */
+import Icon from './Icon.astro'
+import SocialLinks from './SocialLinks.astro'
+import ContactForm from './ContactForm'
+
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const cardClass =
+  'rounded-2xl border border-gray-100 bg-paper p-6 dark:border-gray-800 dark:bg-gray-900'
+const headingClass = 'font-display text-lg font-semibold text-ink dark:text-white'
+const lineClass = 'mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400'
+const lineClassTight = 'text-sm leading-relaxed text-gray-600 dark:text-gray-400'
+---
+
+<section id="contact" aria-label="Contact" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+          Contact Us
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+          Let's Start a Conversation
+        </h2>
+        <p class="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
+          Have a project in mind? We'd love to hear from you. Send us a message and we'll respond as
+          soon as possible.
+        </p>
+        <ContactForm client:load />
+      </div>
+
+      <div class="grid content-start gap-4 sm:grid-cols-2">
+        <div class={cardClass}>
+          <Icon
+            paths={mapPinPaths}
+            circles={[{ cx: 12, cy: 10, r: 3 }]}
+            class="h-6 w-6 text-primary-500"
+          />
+          <h3 class={`mt-3 ${headingClass}`}>Visit Us</h3>
+          <p class={lineClass}>43 Raymouth Rd. Baltimore, London 3910</p>
+        </div>
+        <div class={cardClass}>
+          <Icon paths={phonePaths} class="h-6 w-6 text-primary-500" />
+          <h3 class={`mt-3 ${headingClass}`}>Call Us</h3>
+          <p class={lineClass}>+1 (123) 456-7890</p>
+          <p class={lineClassTight}>+1 (123) 456-7891</p>
+        </div>
+        <div class={cardClass}>
+          <Icon
+            paths={mailPaths}
+            rects={[{ x: 2, y: 4, width: 20, height: 16, rx: 2 }]}
+            class="h-6 w-6 text-primary-500"
+          />
+          <h3 class={`mt-3 ${headingClass}`}>Email Us</h3>
+          <p class={lineClass}>hello@embark.com</p>
+          <p class={lineClassTight}>support@embark.com</p>
+        </div>
+        <div class={cardClass}>
+          <h3 class={headingClass}>Follow Us</h3>
+          <div class="mt-4">
+            <SocialLinks inverted />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

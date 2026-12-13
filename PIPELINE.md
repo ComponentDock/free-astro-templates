@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 52 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 53 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -27,26 +27,103 @@
   iteration 45 = `apps/pitchly`; iteration 46 = `apps/veranda`;
   iteration 47 = `apps/makerly`; iteration 48 = `apps/nodely`;
   iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`;
-  iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`.
-- **Current template:** `apps/landing` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`; iteration 53 =
+  `apps/embark`.
+- **Current template:** `apps/embark` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 52 — `apps/landing`)
+## Last gates (measured 2026-12-13, iteration 53 — `apps/embark`)
 
-| Gate             | Command                                                     | Result                                                                                                                                          |
-| ---------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 53 passed, 0 failed (all previous specs + `template-landing`)                                                                                   |
-| Astro check      | `npm run check` (`astro check` per app; landing = 13 files) | 0 errors, 0 warnings, 0 hints — all 53 apps clean (53 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
-| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                             |
-| Tests + coverage | `npx vitest run`                                            | 176 test files, 956/956 passed; coverage statements 100% (1302/1302), branches 100% (510/510), functions 100% (689/689), lines 100% (1179/1179) |
-| Build            | `npm run build`                                             | exit 0; all 53 apps built (`Complete!` × 53); `apps/landing` 1 page → `dist/index.html`                                                         |
+| Gate             | Command                                                    | Result                                                                                                                                          |
+| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 54 passed, 0 failed (all previous specs + `template-embark`)                                                                                    |
+| Astro check      | `npm run check` (`astro check` per app; embark = 21 files) | 0 errors, 0 warnings, 0 hints — all 54 apps clean (54 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                             |
+| Tests + coverage | `npx vitest run`                                           | 180 test files, 979/979 passed; coverage statements 100% (1337/1337), branches 100% (538/538), functions 100% (712/712), lines 100% (1213/1213) |
+| Build            | `npm run build`                                            | exit 0; all 54 apps built (`Complete!` × 54); `apps/embark` 1 page → `dist/index.html`                                                          |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, full pass, `GATE_EXIT=0`);
-`npx openspec validate --specs` beforehand (53 passed). Provenance sweep:
-`grep -rniE 'colorlib|landing-page-wordpress' apps/landing` = **0 hits**
+this iteration as a background process on the final tree, full pass,
+`GATE_EXIT=0`);
+`npx openspec validate --specs` beforehand (54 passed). Provenance sweep:
+`grep -rniE 'colorlib|launch' apps/embark` = **0 hits**
 (the source name and source site are excluded from `apps/*`, live only in
-the spec/TEMPLATES.md/commits).
+the spec/TEMPLATES.md/commits). Prettier `--check` clean on app + spec.
+
+Iteration 53 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/embark`): sticky navbar island (brand
+  `Embark.` in `font-display text-primary-600`, six anchors Home /
+  Features / Pricing / Testimonials / About / Contact hidden below `lg`,
+  `Sign in` pill, Moon/Sun dark toggle), auth modal owned by the same
+  island (`Welcome Back` sign-in with Continue with Google / GitHub +
+  email/password, `Create Account` sign-up with name/email/password/
+  confirm, tab strip with `aria-pressed`, close button + backdrop,
+  submits prevented), hero (`#home`,
+  `bg-gradient-to-br from-primary-500 via-primary-600 to-blue-700`,
+  "Promote Your Products with Component Dock", Nunito blurb, "See
+  Features" → `#features` / "Pricing" → `#pricing`), pricing (`#pricing`,
+  eyebrow "Digital Services", "Simple, Transparent Pricing", Monthly /
+  Yearly toggle with the emerald "Save 20%" chip, Starter $0 / Pro $29
+  `Most Popular` / Enterprise $99 with `Save $72/year` / `Save
+$240/year`, 15 lucide Check rows, shared Button CTAs), features
+  (`#features`, `bg-paper`, "Advantage of using our products" + Grow Your
+  Business / Build Products / Success Every Day / Bring Ideas to Life with
+  lucide TrendingUp / Boxes / CalendarCheck (rect) / Lightbulb geometry),
+  testimonials (`#testimonials`, "Our Customers Feedback" + 3 quote cards
+  with Quote glyph and 5 filled amber Stars each = 15), about (`#about`,
+  `bg-paper`, seeded `embark-about/640/480` + "Our News" list with three
+  seeded `embark-news-0..2/120/90` thumbs and `Read more` ×3), contact
+  (`#contact`, "Let's Start a Conversation" + form island + Visit Us /
+  Call Us / Email Us / Follow Us cards with MapPin / Phone / Mail geometry
+  and inverted socials), footer (`bg-navy`, About Embark. + inverted
+  socials / Projects ×5 / Services ×4 / Contact with MapPin+Phone+Mail,
+  `Copyright © 2026 Embark. All rights reserved.` + `♥` line + Component
+  Dock credit).
+- **Exactly three React islands** (all `client:load`, asserted in the
+  build-output test): `Header` (navbar + auth modal — the modal's open
+  state lives with the `Sign in` button that opens it, and Astro islands
+  cannot share state, so the React App-shell pairing ships as one island),
+  `Pricing` (billing toggle drives the prices inline), `ContactForm`
+  (submit prevented). Everything else static `.astro`.
+- Tokens: blue primary 50–900 redeclared after shared `tokens.css`
+  (brand `500 #407bff`, `600 #1a60ff`, `700 #004af0`), `ink #212529`,
+  `paper #f8f9fa`, `navy #16213e`, Nunito 400–800 via Google Fonts,
+  `@theme static` (unused steps ship); build test asserts shared indigo
+  `#4f46e5` absent.
+- Static fidelity: the two hero CTAs are the shared `ButtonLink` class
+  sets resolved with the **real `tailwind-merge`** (bundle from the
+  reference repo, scratch script) rather than eyeballed — `h-10 text-sm`
+  survive, the base `rounded-lg px-4 bg-primary-600 hover:bg-primary-700`
+  conflicts drop; the resolved strings ship in twMerge order.
+- Gotchas found/fixed:
+  - React SSR splits `${yearly}` into adjacent text nodes, so the built
+    HTML carries `$<!-- -->29` / `$<!-- -->99` — the first build-output
+    cut asserted plain `$29` and failed against the real `dist/`.
+  - `MapPin` is path **+ circle**: the first explicit rewrite of the
+    contact/footer cards dropped `circles={[{ cx: 12, cy: 10, r: 3 }]}`
+    from the `Icon` calls and the build test caught the missing
+    `<circle cx="12" cy="10" r="3">`.
+  - The modal's tab buttons share their accessible names with the navbar
+    `Sign in` button — island tests scope every modal query with
+    `within(dialog)`.
+  - jsdom enforces `required` on submit, so the sign-in / sign-up /
+    contact tests fill every required field before clicking submit; each
+    also asserts `window.location.href` is unchanged (and the contact
+    test spies `console.error` for a "Not implemented" navigation).
+  - The backdrop-close test clicks `dialog.parentElement` (the overlay)
+    and a separate test clicks the dialog body to cover the
+    `stopPropagation` handler — clicking the dialog itself must NOT close
+    it.
+- Bookkeeping: spec `openspec/specs/template-embark/spec.md` (14
+  requirements incl. island budget + static-verification strategy, 18
+  scenarios, 14-item checklist `[x]`), TEMPLATES.md line 75 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 54 · wip 0 ·
+  todo 2874 (README regenerated), this file → iteration 53.
+- All new files Prettier-formatted (`npx prettier --write apps/embark
+openspec/specs/template-embark`, `--check` clean), then the full
+  `npm run gate` was run for real on the final tree (exit 0).
 
 Iteration 52 fidelity notes:
 
@@ -766,13 +843,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Launch** → `apps/embark` (react demo: componentdock-demo-embark.surge.sh) — category "App Landing Page"
-2. **Massive** → `apps/appmint` (react demo: componentdock-demo-appmint.surge.sh) — category "App Landing Page"
-3. **Mosh** → `apps/motif` (react demo: componentdock-demo-motif.surge.sh) — category "App Landing Page"
+1. **Massive** → `apps/appmint` (react demo: componentdock-demo-appmint.surge.sh) — category "App Landing Page"
+2. **Mosh** → `apps/motif` (react demo: componentdock-demo-motif.surge.sh) — category "App Landing Page"
+3. **Nexus** → `apps/synapse` (react demo: componentdock-demo-synapse.surge.sh) — category "App Landing Page"
 
-2,875 entries not started (README status: total 2928 · done 53 · wip 0 ·
-todo 2875 — measured from `node scripts/readme-status.mjs` after marking
-the Landing Page Wordpress Themes entry done). Duplicate source lines stay
+2,874 entries not started (README status: total 2928 · done 54 · wip 0 ·
+todo 2874 — measured from `node scripts/readme-status.mjs` after marking
+the Launch entry done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -867,6 +944,9 @@ already-built app, mark it `[x]` without re-doing the template.
   `apps/scarlet`), and repeated static sub-components as `.astro` files
   (`SectionHead.astro` in closeknit, `SocialLinks.astro` in
   cloud/flick/scarlet/pawcare/wagly/barkly/pawstay/knotly/tandem/strive).
+- Navbar + modal pairings ship as **one** island (see `apps/embark`
+  `Header.tsx`): the modal's open state lives with the button that opens
+  it, and separate Astro islands cannot share React state.
 - New app folders are cheap to copy: drift/orbit/tears/blaze/cloud/flick/
   scarlet/pawcare/wagly/barkly/groomly/pawly/pawstay/knotly/closeknit/
   takeoff/tandem/strive/bundle/craftora are the same skeleton

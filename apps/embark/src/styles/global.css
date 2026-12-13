@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so the declared-but-unused primary steps still ship in the built
+   stylesheet — the build test asserts them. */
+@theme static {
+  /* Embark brand colors — measured from the reference stylesheet in the
+     React pipeline run: primary blue #407BFF (buttons/accents, gradients
+     to #0d58ff), dark navy #16213e (footer), text #212529, light bg
+     #f8f9fa. The full primary scale is redeclared AFTER the shared
+     tokens.css import (later @theme wins), so the shared indigo never
+     leaks into this app — the build test asserts that. */
+  --color-primary-50: #f0f4ff;
+  --color-primary-100: #dbe6ff;
+  --color-primary-200: #b8ceff;
+  --color-primary-300: #85aaff;
+  --color-primary-400: #5287ff;
+  --color-primary-500: #407bff;
+  --color-primary-600: #1a60ff;
+  --color-primary-700: #004af0;
+  --color-primary-800: #003dc7;
+  --color-primary-900: #0032a3;
+
+  --color-ink: #212529;
+  --color-paper: #f8f9fa;
+  --color-navy: #16213e;
+
+  /* Nunito (Google Fonts <link> in index.astro) — the original's font.
+     The markup also carries `font-display` classes, but no
+     `--font-display` token is declared (same as the React reference) —
+     they are inert there and here, and headings inherit Nunito from
+     `--font-sans`. */
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
