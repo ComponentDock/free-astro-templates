@@ -29,30 +29,82 @@
   iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`;
   iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`; iteration 53 =
   `apps/embark`; iteration 54 = `apps/appmint`; iteration 55 =
-  `apps/motif`; iteration 56 = `apps/synapse`; iteration 57 = `apps/onepage`.
-- **Current template:** `apps/onepage` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/motif`; iteration 56 = `apps/synapse`; iteration 57 = `apps/onepage`;
+  iteration 58 = `apps/appdeck`.
+- **Current template:** `apps/appdeck` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 57 — `apps/onepage`)
+## Last gates (measured 2026-12-13, iteration 58 — `apps/appdeck`)
 
 | Gate             | Command                                                     | Result                                                                                                                                            |
 | ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 58 passed, 0 failed (all previous specs + `template-onepage`)                                                                                     |
-| Astro check      | `npm run check` (`astro check` per app; onepage = 13 files) | 0 errors, 0 warnings, 0 hints — all 58 apps clean (58 `Result` blocks)                                                                            |
+| Spec             | `npx openspec validate --specs`                             | 59 passed, 0 failed (all previous specs + `template-appdeck`)                                                                                     |
+| Astro check      | `npm run check` (`astro check` per app; appdeck = 13 files) | 0 errors, 0 warnings, 0 hints — all 59 apps clean (59 `Result` blocks)                                                                            |
 | Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                            | 189 test files, 1039/1039 passed; coverage statements 100% (1380/1380), branches 100% (554/554), functions 100% (738/738), lines 100% (1252/1252) |
-| Build            | `npm run build`                                             | exit 0; all 58 apps built (`Complete!` × 58); `apps/onepage` 1 page → `dist/index.html`                                                           |
+| Tests + coverage | `npx vitest run`                                            | 191 test files, 1049/1049 passed; coverage statements 100% (1390/1390), branches 100% (558/558), functions 100% (744/744), lines 100% (1261/1261) |
+| Build            | `npm run build`                                             | exit 0; all 59 apps built (`Complete!` × 59); `apps/appdeck` 1 page → `dist/index.html`                                                           |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, full pass, `GATE2_EXIT=0`, on the
+this iteration as a background process, full pass, `GATE_EXIT=0`, on the
 final Prettier-formatted tree; the only edits after it started were
 `TEMPLATES.md` / `README.md` / this file — no gate reads them);
-`npx openspec validate --specs` beforehand (58 passed). Provenance
-sweep: `grep -rniE 'colorlib|wordpress|one-page-wordpress' apps/onepage` = **0 hits** (the source
+`npx openspec validate --specs` beforehand (59 passed). Provenance
+sweep: `grep -rniE 'colorlib|prantokon|wordpress' apps/appdeck` = **0 hits** (the source
 name and source site are excluded from `apps/*`, live only in
 the spec/TEMPLATES.md/commits). Prettier `--check` clean on app + spec
 
 - TEMPLATES/README/PIPELINE.
+
+Iteration 58 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/appdeck`): sticky navbar island (brand
+  `Appdeck` in `font-display text-2xl font-bold text-primary-500
+dark:text-primary-400`, three anchors Home / Showcase / Contact hidden
+  below `lg`, Moon/Sun dark toggle), hero (`#home`, `bg-neutral-900`
+  with the `linear-gradient(rgba(53, 53, 53, 0.9), …)` overlay over
+  `picsum.photos/seed/appdeck-hero/1600/900` at `opacity-90`,
+  min-h-[80vh], uppercase `Appdeck` h1 + "Apps Landing Html Template"
+  subline, orange pill "Purchase Now" (cart) → `#contact` and outlined
+  orange pill "View Demo" (link) → `#showcase`), showcase (`#showcase`,
+  "3 Home Page | and other layout's" + blurb + five variant cards —
+  #1 Home (Image) / #2 Home (Slider) / #3 Home (Video) / #4 Blog /
+  #5 Blog Details — each a blue-bordered `h3` over a seeded
+  `appdeck-<n>/640/480` thumb), CTA band (`#contact`, "Make your
+  website with our apps awesome landing template" + `border-[3px]`
+  blue pill "Purchase Now!"), footer (`bg-neutral-900 text-gray-400`:
+  brand + blurb / 3 socials / `© <year> Appdeck. All rights reserved.`
+  - Component Dock credit).
+- **Exactly one React island** (asserted): `Navbar` (dark flip).
+  Everything else static `.astro`.
+- Tokens: blue ramp `50–900` (brand `#0f7cdd`) + orange accent
+  `#ff9800`/`#e08600` + ink `#1f2937` redeclared `@theme static` after
+  shared `tokens.css` → build test asserts shared `#6366f1` **absent**;
+  Poppins 400–800 via Google Fonts.
+- Static fidelity: all three ButtonLink class sets (hero purchase,
+  hero demo, CTA) plus the Card set resolved with the **real
+  `tailwind-merge`** (scratch script) — `h-10 text-sm` survive, base
+  `rounded-lg px-4` / `bg-primary-600 …` conflicts drop (the demo/CTA
+  sets keep `bg-primary-600` exactly as React's `cn()` does); sets
+  asserted verbatim in the built HTML.
+- `Icon.astro` (paths + rects + **circles**, circles added for the
+  lucide ShoppingCart wheels) renders the static lucide geometries;
+  Moon/Sun live inside the Navbar island; the three social brand SVG
+  paths are copied 1:1 from the React `SocialLinks` (3 `aria-label`s
+  asserted).
+- Gotchas: none new this iteration — the footer credit keeps the
+  `More templates at{' '}` fix learned in nodely/pitchly/onepage; the
+  showcase heading's apostrophe (`layout's`) ships as a raw text node.
+- Bookkeeping: spec `openspec/specs/template-appdeck/spec.md` (8
+  requirements incl. single-island budget + provenance, 10 scenarios,
+  10-item checklist `[x]`), TEMPLATES.md — the Prantokon source line
+  appears 4× and **all four duplicates** were marked `[x]` (duplicate
+  rule: they map to the same app), `node scripts/readme-status.mjs` →
+  2928 total · done 62 · wip 0 · todo 2866 (README regenerated), this
+  file → iteration 58.
+- All new files Prettier-formatted (`npx prettier --write apps/appdeck
+openspec/specs/template-appdeck`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 57 fidelity notes:
 
@@ -1122,13 +1174,15 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Prantokon** → `apps/appdeck` (react demo: componentdock-demo-appdeck.surge.sh) — category "App Landing Page"
-2. **Racks** → `apps/verve` (react demo: componentdock-demo-verve.surge.sh) — category "App Landing Page"
-3. **Raptor** → `apps/soar` (react demo: componentdock-demo-soar.surge.sh) — category "App Landing Page"
+1. **Racks** → `apps/verve` (react demo: componentdock-demo-verve.surge.sh) — category "App Landing Page"
+2. **Raptor** → `apps/soar` (react demo: componentdock-demo-soar.surge.sh) — category "App Landing Page"
+3. **Sasu** → `apps/driven` (react demo: componentdock-demo-driven.surge.sh)
 
-2,870 entries not started (README status: total 2928 · done 58 · wip 0 ·
-todo 2870 — measured from `node scripts/readme-status.mjs` after marking
-the One Page Wordpress Themes entry done). Duplicate source lines stay
+2,866 entries not started (README status: total 2928 · done 62 · wip 0 ·
+todo 2866 — measured from `node scripts/readme-status.mjs` after marking
+the Prantokon entry done; the source line appeared 4× in TEMPLATES.md and
+all four duplicates were marked `[x]` per the duplicate rule — they all
+map to the same app). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

@@ -1,0 +1,58 @@
+---
+/**
+ * Hero — static `#home` band: darkened photo wash (seeded picsum), the
+ * uppercase level-1 headline, the subline and the two orange pill CTAs
+ * (Purchase Now → #contact, View Demo → #showcase).
+ * Class sets resolved with the real `tailwind-merge` (h-10 text-sm survive,
+ * base rounded-lg px-4 / bg-primary-600 conflicts drop).
+ */
+import Icon from './Icon.astro'
+
+const purchaseClass =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-accent-500 px-9 py-3.5 text-white hover:bg-accent-600'
+
+const demoClass =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full border-2 border-accent-500 px-9 py-3.5 text-accent-500 hover:bg-accent-500 hover:text-white'
+
+// lucide ShoppingCart geometry (paths + wheels).
+const cartPaths = [
+  'm2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18',
+  'M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25',
+]
+const cartCircles = [
+  { cx: 18, cy: 20, r: 2 },
+  { cx: 8, cy: 20, r: 2 },
+]
+
+// lucide Link geometry.
+const linkPaths = [
+  'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71',
+  'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+]
+---
+
+<section id="home" class="relative overflow-hidden bg-neutral-900">
+  <div
+    class="absolute inset-0 opacity-90"
+    style="background-image: linear-gradient(rgba(53, 53, 53, 0.9), rgba(53, 53, 53, 0.9)), url(https://picsum.photos/seed/appdeck-hero/1600/900); background-size: cover; background-position: center;"
+    aria-hidden="true"
+  ></div>
+  <div class="relative mx-auto flex min-h-[80vh] max-w-4xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
+    <h1 class="font-display text-5xl font-extrabold uppercase leading-tight tracking-widest text-white sm:text-6xl">
+      Appdeck
+    </h1>
+    <p class="mt-4 text-xl uppercase tracking-wider text-gray-100 sm:text-2xl">
+      Apps Landing Html Template
+    </p>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+      <a href="#contact" class={purchaseClass}>
+        <Icon paths={cartPaths} circles={cartCircles} class="mr-2 h-4 w-4" />
+        Purchase Now
+      </a>
+      <a href="#showcase" class={demoClass}>
+        <Icon paths={linkPaths} class="mr-2 h-4 w-4" />
+        View Demo
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+---
+/**
+ * Showcase — static `#showcase` band: the layout-variants heading and five
+ * preview cards (seeded picsum thumbs + blue-bordered title links).
+ * The Card class set is hand-merged with `overflow-hidden p-0` (real
+ * `tailwind-merge` resolution — the shared base survives verbatim).
+ */
+const variants = [
+  { title: '#1 Home (Image)', seed: 'appdeck-1' },
+  { title: '#2 Home (Slider)', seed: 'appdeck-2' },
+  { title: '#3 Home (Video)', seed: 'appdeck-3' },
+  { title: '#4 Blog', seed: 'appdeck-4' },
+  { title: '#5 Blog Details', seed: 'appdeck-5' },
+] as const
+
+const cardClass =
+  'rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 overflow-hidden p-0'
+---
+
+<section id="showcase" aria-label="Showcase" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-primary-500 sm:text-3xl">
+        3 Home Page | and other layout's
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Every layout you need to launch a stunning app landing page — pick the home style that fits
+        your product and go live.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {variants.map((variant) => (
+        <div class={cardClass}>
+          <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+            <img
+              src={`https://picsum.photos/seed/${variant.seed}/640/480`}
+              alt={`${variant.title} layout preview`}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="inline-block border-2 border-primary-500 px-6 py-2 text-sm font-bold uppercase tracking-wide text-primary-500 transition-colors hover:bg-primary-500 hover:text-white">
+              {variant.title}
+            </h3>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
