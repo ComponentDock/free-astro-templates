@@ -1,0 +1,86 @@
+---
+/**
+ * Services — static `#services` band: eyebrow + heading and four tinted
+ * circular icon cards (lucide geometry inlined, no JS).
+ */
+import Icon from './Icon.astro'
+
+const infinityPaths = ['M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8']
+const layersPaths = [
+  'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z',
+  'M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12',
+  'M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+]
+const barChartPaths = ['M3 3v16a2 2 0 0 0 2 2h16', 'M18 17V9', 'M13 17V5', 'M8 17v-3']
+const usersPaths = [
+  'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+  'M16 3.128a4 4 0 0 1 0 7.744',
+  'M22 21v-2a4 4 0 0 0-3-3.87',
+]
+const usersCircles = [{ cx: 9, cy: 7, r: 4 }]
+
+const blurb =
+  'Even the all-powerful Pointing has no control about the blind texts — an almost unorthographic view of what is possible.'
+
+const services = [
+  {
+    title: 'Unlimited Features',
+    paths: infinityPaths,
+    rects: [],
+    circles: [],
+    iconClass: 'bg-primary-50 text-primary-300',
+  },
+  {
+    title: 'Multiple Functions',
+    paths: layersPaths,
+    rects: [],
+    circles: [],
+    iconClass: 'bg-[#ebfdf4] text-mint',
+  },
+  {
+    title: 'Advanced Visualizations',
+    paths: barChartPaths,
+    rects: [],
+    circles: [],
+    iconClass: 'bg-[#fce7f1] text-accent-500',
+  },
+  {
+    title: 'Community & Supports',
+    paths: usersPaths,
+    rects: [],
+    circles: usersCircles,
+    iconClass: 'bg-[#fdf2ea] text-peach',
+  },
+] as const
+---
+
+<section id="services" aria-label="Services" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-gray-400">Our Services</p>
+      <h2 class="mt-3 font-display text-2xl font-medium leading-snug text-gray-900 sm:text-3xl dark:text-gray-100">
+        Verve provides a fully featured text services platform!
+      </h2>
+    </div>
+    <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((service) => (
+        <div class="text-center">
+          <div
+            class={`mx-auto flex h-[90px] w-[90px] items-center justify-center rounded-full ${service.iconClass}`}
+          >
+            <Icon
+              paths={service.paths}
+              rects={service.rects}
+              circles={service.circles}
+              class="h-9 w-9"
+            />
+          </div>
+          <h3 class="mt-6 text-lg font-semibold text-gray-900 dark:text-gray-100">
+            {service.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-500 dark:text-gray-400">{blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

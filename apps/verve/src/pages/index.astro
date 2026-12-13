@@ -1,0 +1,51 @@
+---
+/**
+ * Page shell — title, Google Fonts (Work Sans) and the section composition.
+ * Two React islands ship: Navbar (dark-mode flip) and the footer's
+ * NewsletterForm (submit clears the input), both client:load. Every other
+ * band is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import CtaBand from '../components/CtaBand.astro'
+import Works from '../components/Works.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Counter from '../components/Counter.astro'
+import Blog from '../components/Blog.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Verve — App Landing Template'
+const description =
+  'Verve — a free app landing template with services, portfolio, testimonials, achievements and blog sections, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Services />
+      <CtaBand />
+      <Works />
+      <Testimonials />
+      <Counter />
+      <Blog />
+    </main>
+    <Footer />
+  </body>
+</html>

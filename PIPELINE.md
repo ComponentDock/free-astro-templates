@@ -30,30 +30,89 @@
   iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`; iteration 53 =
   `apps/embark`; iteration 54 = `apps/appmint`; iteration 55 =
   `apps/motif`; iteration 56 = `apps/synapse`; iteration 57 = `apps/onepage`;
-  iteration 58 = `apps/appdeck`.
-- **Current template:** `apps/appdeck` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 58 = `apps/appdeck`; iteration 59 = `apps/verve`.
+- **Current template:** `apps/verve` — DONE and marked `[x]` in TEMPLATES.md.
+  (Iterations 58 + 59 landed in the same run: `apps/appdeck`, then `apps/verve`.)
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 58 — `apps/appdeck`)
+## Last gates (measured 2026-12-13, iteration 59 — `apps/verve`)
 
-| Gate             | Command                                                     | Result                                                                                                                                            |
-| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 59 passed, 0 failed (all previous specs + `template-appdeck`)                                                                                     |
-| Astro check      | `npm run check` (`astro check` per app; appdeck = 13 files) | 0 errors, 0 warnings, 0 hints — all 59 apps clean (59 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                            | 191 test files, 1049/1049 passed; coverage statements 100% (1390/1390), branches 100% (558/558), functions 100% (744/744), lines 100% (1261/1261) |
-| Build            | `npm run build`                                             | exit 0; all 59 apps built (`Complete!` × 59); `apps/appdeck` 1 page → `dist/index.html`                                                           |
+| Gate             | Command                                                   | Result                                                                                                                                            |
+| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 60 passed, 0 failed (all previous specs + `template-verve`)                                                                                       |
+| Astro check      | `npm run check` (`astro check` per app; verve = 19 files) | 0 errors, 0 warnings, 0 hints — all 60 apps clean (60 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                          | 194 test files, 1065/1065 passed; coverage statements 100% (1405/1405), branches 100% (562/562), functions 100% (753/753), lines 100% (1275/1275) |
+| Build            | `npm run build`                                           | exit 0; all 60 apps built (`Complete!` × 60); `apps/verve` 1 page → `dist/index.html`                                                             |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process, full pass, `GATE_EXIT=0`, on the
 final Prettier-formatted tree; the only edits after it started were
 `TEMPLATES.md` / `README.md` / this file — no gate reads them);
-`npx openspec validate --specs` beforehand (59 passed). Provenance
-sweep: `grep -rniE 'colorlib|prantokon|wordpress' apps/appdeck` = **0 hits** (the source
-name and source site are excluded from `apps/*`, live only in
-the spec/TEMPLATES.md/commits). Prettier `--check` clean on app + spec
+`npx openspec validate --specs` beforehand (60 passed). Provenance
+sweeps: `grep -rniE 'colorlib|prantokon|wordpress' apps/appdeck` and
+`grep -rniE 'colorlib|racks|wordpress' apps/verve` = **0 hits** (the
+source names and source site are excluded from `apps/*`, live only in
+the spec/TEMPLATES.md/commits). Prettier `--check` clean on both apps +
+specs + TEMPLATES/README/PIPELINE.
 
-- TEMPLATES/README/PIPELINE.
+Iteration 59 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/verve`): sticky navbar island (brand
+  `Verve` in `font-display text-2xl font-bold text-primary-300`, five
+  anchors Home / Services / Portfolio / Blog / Contact hidden below
+  `lg`, Moon/Sun dark toggle), hero (`#home`, `bg-hero` #448ef6 wash —
+  `linear-gradient(rgba(68, 142, 246, 0.9), …)` over
+  `picsum.photos/seed/verve-hero/1600/900` at `opacity-90`,
+  min-h-[80vh], "I love to" h1 + Duden blurb + white "Watch Video" pill
+  with the **filled** lucide Play triangle → `#services`), services
+  (`#services`, "Verve provides a fully featured text services platform!"
+  - four 90px tinted circle cards — infinity / layers / bar-chart /
+    users lucide geometry on `bg-primary-50`, `#ebfdf4`, `#fce7f1`,
+    `#fdf2ea` tints), CTA band (`#cta`, cyan `bg-primary-300` with the
+    `verve-cta/1600/600` photo at `opacity-20`, "Turn every channel into a
+    revenue channel…" + dark pill "View more details" + arrow), works
+    (`#works`, three project cards), testimonials (`#testimonials`, three
+    Quote figures, Dennis Green ×3 roles), achievements
+    (`#achievements`, `bg-accent-500` pink band, 12,000+ / 60+ / 24/7),
+    blog (`#blog`, three posts with Calendar/User/MessageCircle meta rows),
+    footer (`#contact`, gray-900: brand+blurb+socials / Quick Links /
+    Contact Information (MapPin/Phone/Mail) / Newsletter + `© <year>
+Verve. All rights reserved.` + Component Dock credit).
+- **Exactly two React islands** (asserted in the build-output test):
+  `Navbar` (dark flip) and `NewsletterForm` (controlled input cleared on
+  submit — behaviour static markup cannot provide, same pattern as
+  `apps/harvest`). Everything else static `.astro`.
+- Tokens: cyan ramp `50–900` (brand `#78d5ef`) + `--color-hero
+#448ef6` + pink accent `#ee76ad` + mint/peach tints + ink `#404044`
+  redeclared `@theme static` after shared `tokens.css` → build test
+  asserts shared `#6366f1` **absent**; Work Sans 400–700 via Google
+  Fonts.
+- Static fidelity: the hero + CTA ButtonLink class sets and both Card
+  sets resolved with the **real `tailwind-merge`** (scratch script) —
+  `h-10 text-sm` survive, base `rounded-lg px-4` / `bg-primary-600` /
+  `font-medium` conflicts drop; sets asserted verbatim in the built HTML.
+- `Icon.astro` gained a `fill` prop (the Play triangle ships
+  `fill="currentColor"` = React's `fill-current`) and `readonly` array
+  props (strict `astro check` rejects `as const` empty arrays passed to
+  mutable props — the first `astro check` run failed with ts(2322)/ts(4104)
+  until the Props types were made readonly); Moon/Sun live inside the
+  Navbar island; three social brand SVG paths copied 1:1.
+- Gotchas found/fixed: (1) Astro escapes `&` in text — the services card
+  "Community & Supports" ships as `Community &amp; Supports`, so the
+  build test asserts the escaped form; (2) the CTA link's icon follows
+  the label directly (`View more details<svg`), so the assertion matches
+  that shape instead of `>…</a>`.
+- Bookkeeping: spec `openspec/specs/template-verve/spec.md` (13
+  requirements incl. island budget + provenance, 15 scenarios, 15-item
+  checklist `[x]`), TEMPLATES.md — the Racks source line appears 4× and
+  **all four duplicates** were marked `[x]` (duplicate rule), `node
+scripts/readme-status.mjs` → 2928 total · done 66 · wip 0 · todo 2862
+  (README regenerated), this file → iteration 59.
+- All new files Prettier-formatted (`npx prettier --write apps/verve
+openspec/specs/template-verve`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 58 fidelity notes:
 
@@ -1174,15 +1233,15 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Racks** → `apps/verve` (react demo: componentdock-demo-verve.surge.sh) — category "App Landing Page"
-2. **Raptor** → `apps/soar` (react demo: componentdock-demo-soar.surge.sh) — category "App Landing Page"
-3. **Sasu** → `apps/driven` (react demo: componentdock-demo-driven.surge.sh)
+1. **Raptor** → `apps/soar` (react demo: componentdock-demo-soar.surge.sh) — category "App Landing Page"
+2. **Sasu** → `apps/driven` (react demo: componentdock-demo-driven.surge.sh) — category "App Landing Page"
+3. **Selene** → `apps/blush` (react demo: componentdock-demo-blush.surge.sh) — category "App Landing Page"
 
-2,866 entries not started (README status: total 2928 · done 62 · wip 0 ·
-todo 2866 — measured from `node scripts/readme-status.mjs` after marking
-the Prantokon entry done; the source line appeared 4× in TEMPLATES.md and
-all four duplicates were marked `[x]` per the duplicate rule — they all
-map to the same app). Duplicate source lines stay
+2,862 entries not started (README status: total 2928 · done 66 · wip 0 ·
+todo 2862 — measured from `node scripts/readme-status.mjs` after marking
+the Prantokon and Racks entries done; both source lines appear 4× in
+TEMPLATES.md and all their duplicates were marked `[x]` per the duplicate
+rule — each set maps to a single app). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

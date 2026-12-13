@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   cyan ramp, hero blue, pink accent, tints and ink. The app's scale is
+   declared AFTER the shared tokens.css import, so later @theme wins and the
+   shared `#6366f1`/`#4f46e5` pair is replaced by the app's own ramp. */
+@theme static {
+  /* Verve brand colors — measured from the reference design: a services
+     platform theme with a cyan #78d5ef primary, a pink #ee76ad accent
+     (achievements band), a blue #448ef6 hero overlay, and tinted circular
+     service icons. */
+  --color-primary-50: #eaf8fd;
+  --color-primary-100: #d2f0fa;
+  --color-primary-200: #a8e3f5;
+  --color-primary-300: #78d5ef;
+  --color-primary-400: #56caeb;
+  --color-primary-500: #29bae4;
+  --color-primary-600: #1a9ecb;
+  --color-primary-700: #1580a8;
+  --color-primary-800: #136686;
+  --color-primary-900: #124f66;
+
+  /* Hero overlay blue. */
+  --color-hero: #448ef6;
+
+  /* Pink accent (achievements band). */
+  --color-accent-400: #f29bc4;
+  --color-accent-500: #ee76ad;
+  --color-accent-600: #e05599;
+
+  /* Service icon tinted pairs. */
+  --color-mint: #79efb4;
+  --color-peach: #efac78;
+
+  --color-ink: #404044;
+
+  /* Work Sans (display + body) via Google Fonts <link> in index.astro. */
+  --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+}
