@@ -1,0 +1,52 @@
+---
+/**
+ * Page shell — title, Google Fonts (Heebo display + Roboto body) and the
+ * section composition. Exactly one React island ships: Navbar (dark-mode
+ * flip), client:load. Every band is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import HowItWorks from '../components/HowItWorks.astro'
+import CtaSplit from '../components/CtaSplit.astro'
+import Screenshots from '../components/Screenshots.astro'
+import Pricing from '../components/Pricing.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Impress from '../components/Impress.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Synapse — SaaS Landing Template'
+const description =
+  'Synapse — a free SaaS landing template with a hero, how-it-works tiles, CTA splits, pricing, testimonials, and a footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <HowItWorks />
+      <CtaSplit />
+      <Screenshots />
+      <CtaSplit inverted />
+      <Pricing />
+      <Testimonials />
+      <CtaSplit />
+      <Impress />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,83 @@
+---
+/**
+ * HowItWorks — static `#about` band: eyebrow, heading and three feature
+ * tiles with lucide geometry (rocket paths, palette dots, sparkles).
+ */
+import Icon from './Icon.astro'
+
+const tiles = [
+  {
+    title: 'Easy to use',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.',
+    // lucide rocket — four paths
+    paths: [
+      'M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5',
+      'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09',
+      'M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z',
+      'M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05',
+    ],
+    circles: [],
+    dots: [],
+  },
+  {
+    title: 'Unlimited Colors',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.',
+    // lucide palette — one path + four filled dots
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    circles: [],
+    dots: [
+      { cx: 13.5, cy: 6.5, r: 0.5 },
+      { cx: 17.5, cy: 10.5, r: 0.5 },
+      { cx: 6.5, cy: 12.5, r: 0.5 },
+      { cx: 8.5, cy: 7.5, r: 0.5 },
+    ],
+  },
+  {
+    title: 'Unique Features',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.',
+    // lucide sparkles — two paths + one stroked circle
+    paths: [
+      'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
+      'M20 2v4',
+      'M22 4h-4',
+    ],
+    circles: [{ cx: 4, cy: 20, r: 2 }],
+    dots: [],
+  },
+]
+---
+
+<section id="about" aria-label="How it works" class="bg-paper py-16 sm:py-24 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary-500 dark:text-primary-300">
+        Stunning Visuals
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        How It work for you
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 sm:grid-cols-3">
+      {tiles.map((tile) => (
+        <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm dark:border-gray-800 dark:bg-gray-950">
+          <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-500/10 text-primary-500">
+            <Icon paths={tile.paths} circles={tile.circles} dots={tile.dots} />
+          </span>
+          <h3 class="mt-5 font-display text-lg font-bold text-ink dark:text-white">{tile.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {tile.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

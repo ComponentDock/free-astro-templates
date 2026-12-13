@@ -1,0 +1,52 @@
+---
+/**
+ * CtaSplit — the recurring split band (rendered three times: two blue,
+ * one inverted white with the image on the right). Static `.astro`;
+ * ButtonLink class sets hand-merged with the real `tailwind-merge`.
+ */
+interface Props {
+  inverted?: boolean
+}
+
+const { inverted = false } = Astro.props
+
+const ctaBase =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full px-9 py-3.5'
+const ctaClass = inverted
+  ? `${ctaBase} bg-primary-500 text-white hover:bg-primary-600`
+  : `${ctaBase} bg-white text-primary-600 hover:bg-primary-50`
+---
+
+<section
+  aria-label="Call to action"
+  class={`py-16 sm:py-24 ${inverted ? 'bg-white dark:bg-gray-950' : 'bg-primary-500'}`}
+>
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+    <div class={inverted ? 'lg:order-2' : undefined}>
+      <img
+        src="https://picsum.photos/seed/synapse-cta/640/480"
+        alt="Synapse product preview"
+        loading="lazy"
+        class="aspect-[4/3] w-full rounded-2xl object-cover shadow-lg"
+      />
+    </div>
+    <div>
+      <h2
+        class={`font-display text-3xl font-bold sm:text-4xl ${inverted ? 'text-ink dark:text-white' : 'text-white'}`}
+      >
+        We've made a life that will change you
+      </h2>
+      <p
+        class={`mt-4 max-w-xl leading-relaxed ${inverted ? 'text-gray-600 dark:text-gray-400' : 'text-primary-100'}`}
+      >
+        We are here to listen from you deliver exellence. Lorem ipsum dolor sit amet, consectetur
+        adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      </p>
+      <div class="mt-8">
+        <a href="#pricing" class={ctaClass}>
+          Get Started Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

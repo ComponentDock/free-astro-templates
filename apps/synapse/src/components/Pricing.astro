@@ -1,0 +1,63 @@
+---
+/**
+ * Pricing — static `#pricing` band: three plans (Real Standard is the
+ * featured card) with lucide Check rows and hand-merged ButtonLink
+ * class sets (primary variant for the featured card, outline otherwise).
+ */
+import Icon from './Icon.astro'
+
+const plans = [
+  { name: 'Real Basic', price: '$39', space: '2.5 GB Space', featured: false },
+  { name: 'Real Standard', price: '$69', space: '10 GB Space', featured: true },
+  { name: 'Real Premium', price: '$99', space: '20 GB Space', featured: false },
+]
+
+const features = ['Secure Online Transfer', 'Unlimited Styles', 'Customer Service']
+
+const ctaBase =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 h-10 text-sm mt-8 rounded-full px-8 py-3'
+const featuredCta = `${ctaBase} bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40`
+const outlineCta = `${ctaBase} border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800`
+---
+
+<section id="pricing" aria-label="Pricing" class="bg-paper py-16 sm:py-24 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        Choose Your Price Plan
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {plans.map((plan) => (
+        <div
+          class={`flex flex-col rounded-2xl border bg-white p-8 text-center dark:bg-gray-950 ${
+            plan.featured
+              ? 'border-primary-500 shadow-lg ring-2 ring-primary-500/30'
+              : 'border-gray-100 dark:border-gray-800'
+          }`}
+        >
+          <h3 class="font-display text-xl font-bold text-ink dark:text-white">{plan.name}</h3>
+          <p class="mt-4 font-display text-4xl font-extrabold text-primary-500">
+            {plan.price}
+            <span class="text-base font-medium text-gray-500 dark:text-gray-400"> Per Month</span>
+          </p>
+          <ul class="mt-6 flex-1 space-y-3 text-left">
+            {[plan.space, ...features].map((feature) => (
+              <li class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                <Icon paths={['M20 6 9 17l-5-5']} class="h-4 w-4 shrink-0 text-primary-500" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <a href="#contact" class={plan.featured ? featuredCta : outlineCta}>
+            Get Started
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

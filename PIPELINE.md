@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 55 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 56 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -29,29 +29,97 @@
   iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`;
   iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`; iteration 53 =
   `apps/embark`; iteration 54 = `apps/appmint`; iteration 55 =
-  `apps/motif`.
-- **Current template:** `apps/motif` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/motif`; iteration 56 = `apps/synapse`.
+- **Current template:** `apps/synapse` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 55 — `apps/motif`)
+## Last gates (measured 2026-12-13, iteration 56 — `apps/synapse`)
 
-| Gate             | Command                                                   | Result                                                                                                                                            |
-| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                           | 56 passed, 0 failed (all previous specs + `template-motif`)                                                                                       |
-| Astro check      | `npm run check` (`astro check` per app; motif = 18 files) | 0 errors, 0 warnings, 0 hints — all 56 apps clean (56 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                          | 185 test files, 1015/1015 passed; coverage statements 100% (1360/1360), branches 100% (546/546), functions 100% (726/726), lines 100% (1234/1234) |
-| Build            | `npm run build`                                           | exit 0; all 56 apps built (`Complete!` × 56); `apps/motif` 1 page → `dist/index.html`                                                             |
+| Gate             | Command                                                     | Result                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 57 passed, 0 failed (all previous specs + `template-synapse`)                                                                                     |
+| Astro check      | `npm run check` (`astro check` per app; synapse = 17 files) | 0 errors, 0 warnings, 0 hints — all 57 apps clean (57 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                            | 187 test files, 1029/1029 passed; coverage statements 100% (1370/1370), branches 100% (550/550), functions 100% (732/732), lines 100% (1243/1243) |
+| Build            | `npm run build`                                             | exit 0; all 57 apps built (`Complete!` × 57); `apps/synapse` 1 page → `dist/index.html`                                                           |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process on the final code tree, full pass,
 `GATE_EXIT=0`; the only edits after it started were `TEMPLATES.md` /
 `README.md` / this file — no gate reads them);
-`npx openspec validate --specs` beforehand (56 passed). Provenance
-sweep: `grep -rniE 'colorlib|mosh' apps/motif` = **0 hits** (the source
+`npx openspec validate --specs` beforehand (57 passed). Provenance
+sweep: `grep -rniE 'colorlib|nexus' apps/synapse` = **0 hits** (the source
 name and source site are excluded from `apps/*`, live only in
 the spec/TEMPLATES.md/commits). Prettier `--check` clean on app + spec
-(before the gate).
+
+- TEMPLATES/README/PIPELINE.
+
+Iteration 56 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/synapse`): sticky navbar island (brand
+  `Synapse` in `font-display text-2xl font-bold text-primary-500
+dark:text-primary-400`, five anchors Home / About / Services / Pricing /
+  Contact hidden below `lg`, shared ui `ButtonLink size="sm"` "Free Trial"
+  pill → `#pricing` (`hidden sm:inline-flex`), Moon/Sun dark toggle),
+  hero (`#home`, `bg-primary-500` with the `linear-gradient(135deg,
+#62ddff 0%, #3bacf0 45%, #4dabff 100%)` wash at `opacity-20`, "Mass
+  People Oriented Software", "Get Started" → `#pricing` / "Download" →
+  `#screenshots`), how-it-works (`#about`, eyebrow "Stunning Visuals" +
+  "How It work for you" + three tiles Easy to use / Unlimited Colors /
+  Unique Features with rocket / palette (4 filled `r=.5` dots) / sparkles
+  (2 paths + `r=2` circle) geometry), CTA splits (three renders of
+  "We've made a life that will change you" — blue, blue-inverted with
+  `lg:order-2` image, blue — each with the seeded `synapse-cta/640/480`
+  preview and "Get Started Now" → `#pricing`), screenshots
+  (`#screenshots`, four seeded `synapse-screen-1..4/480/320`), pricing
+  (`#pricing`, "Choose Your Price Plan" + Real Basic $39 / Real Standard
+  $69 (featured, ringed) / Real Premium $99, 12 lucide Check rows, `$39<span>
+Per Month</span>`), testimonials (`Feedback from Customers` + Mark Alviro
+  Wiens / Lina Watson / Andy Smith, Quote glyph ×2 paths + five filled
+  amber stars each behind `role="img"` `5 out of 5 stars`), impress
+  (`#contact`, seeded `synapse-impress/1600/700` at `opacity-15`, "Got
+  Impressed to our features?" / "Request Free Demo" → `#pricing`), footer
+  (brand blurb + default socials / Product ×4 / Company ×4 / Support ×4,
+  `© <year> Synapse. All rights reserved.` + Component Dock credit).
+- **Exactly one React island** (asserted in the build-output test):
+  `Navbar` (dark flip, shared ui `ButtonLink`). Everything else static
+  `.astro` — the design has a single behaviour.
+- Tokens: blue primary 50–900 redeclared in `@theme static` AFTER shared
+  `tokens.css` (brand `500 #3bacf0`, `300 #62ddff`, `400 #4dabff`,
+  `600 #2e92d4`), yellow `accent-500 #f8b600`, ink `#222222`, paper
+  `#f9f9ff`, Heebo (display) + Roboto (body) via Google Fonts — build
+  test asserts the ramp + accent/ink/paper, shared indigo `#4f46e5`
+  **absent**.
+- Static fidelity: the hero ×2 / CTA-split ×2 / pricing ×2 / impress
+  ButtonLink class sets were resolved with the **real `tailwind-merge`**
+  (scratch script against the repo dependency) rather than eyeballed —
+  `h-10 text-sm` survive, the base `rounded-lg px-4 bg-primary-600
+hover:bg-primary-700` conflicts drop; the resolved sets ship in twMerge
+  order and are asserted verbatim.
+- `Icon.astro` (paths/circles/dots, copied from motif) renders the five
+  static lucide geometries; Moon/Sun live inside the Navbar island; the
+  15 testimonial stars are inline `fill-current` SVGs (22
+  `fill="currentColor"` hits ship — asserted ≥15).
+- Gotchas found/fixed:
+  - lightningcss shortens `#222222` → `#222` in `dist/_astro/*.css` —
+    the token assertion matches the `#222` prefix (covers both forms).
+  - `>Get Started</a>` appears **four** times (hero + three pricing
+    cards); the pricing count assertion must include the hero's CTA.
+  - the React footer copyright has no "Copyright" word (`© <year>
+Synapse. …`) — the first cut asserted `Copyright © …` and failed
+    against the real `dist/`; the regex now matches what ships.
+  - the CTA heading apostrophe ships raw (`We've`, JSX entity decoded by
+    React; Astro passes text nodes through) — the first source draft
+    wrote `&apos;` and would have shipped the entity literally.
+- Bookkeeping: spec `openspec/specs/template-synapse/spec.md` (14
+  requirements incl. island budget + static-verification strategy, 16
+  scenarios, 14-item checklist `[x]`), TEMPLATES.md line 78 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 57 · wip 0 ·
+  todo 2871 (README regenerated + Prettier-formatted), this file → iteration 56.
+- All new files Prettier-formatted (`npx prettier --write apps/synapse
+openspec/specs/template-synapse`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 55 fidelity notes:
 
@@ -998,13 +1066,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Nexus** → `apps/synapse` (react demo: componentdock-demo-synapse.surge.sh) — category "App Landing Page"
-2. **One Page Wordpress Themes** → `apps/onepage` (react demo: componentdock-demo-onepage.surge.sh) — category "App Landing Page"
-3. **Prantokon** → `apps/appdeck` (react demo: componentdock-demo-appdeck.surge.sh) — category "App Landing Page"
+1. **One Page Wordpress Themes** → `apps/onepage` (react demo: componentdock-demo-onepage.surge.sh) — category "App Landing Page"
+2. **Prantokon** → `apps/appdeck` (react demo: componentdock-demo-appdeck.surge.sh) — category "App Landing Page"
+3. **Racks** → `apps/verve` (react demo: componentdock-demo-verve.surge.sh) — category "App Landing Page"
 
-2,872 entries not started (README status: total 2928 · done 56 · wip 0 ·
-todo 2872 — measured from `node scripts/readme-status.mjs` after marking
-the Mosh entry done). Duplicate source lines stay
+2,871 entries not started (README status: total 2928 · done 57 · wip 0 ·
+todo 2871 — measured from `node scripts/readme-status.mjs` after marking
+the Nexus entry done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

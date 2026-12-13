@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   full blue ramp plus accent/ink/paper. The app's primary scale is declared
+   AFTER the shared tokens.css import, so later @theme wins and the shared
+   indigo `#4f46e5` does NOT ship. */
+@theme static {
+  /* Synapse brand colors — sampled programmatically from the reference
+     stylesheet (css/style.css, 66KB): primary blue #3bacf0,
+     cyan #62ddff, deep blue #4dabff, yellow accent #f8b600, dark #222222,
+     light #f9f9ff. */
+  --color-primary-50: #eef8fd;
+  --color-primary-100: #d7f0fb;
+  --color-primary-200: #b0e2f8;
+  --color-primary-300: #62ddff;
+  --color-primary-400: #4dabff;
+  --color-primary-500: #3bacf0;
+  --color-primary-600: #2e92d4;
+  --color-primary-700: #2778b0;
+  --color-primary-800: #205f8c;
+  --color-primary-900: #1a4a6b;
+
+  --color-accent-500: #f8b600;
+
+  --color-ink: #222222;
+  --color-paper: #f9f9ff;
+
+  /* Heebo (display) + Roboto (body) via Google Fonts <link> in
+     index.astro — the source font pairing from the reference stylesheet. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Heebo', ui-sans-serif, system-ui, sans-serif;
+}
