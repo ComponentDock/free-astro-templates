@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so the declared-but-unused accent token (aqua) still ships in the
+   built stylesheet — the build test asserts it. */
+@theme static {
+  /* Upswing brand colors — from the reference stylesheet (style.css):
+     primary pink/rose #f84b67 (buttons, accents, headings), yellow #f8b600
+     accent, dark sections #1d1d1d/#2a2a2a, light sections #f9f9ff/#f0e9ff,
+     muted body #888888, cyan #4cd3e3 accent. The full primary scale is
+     redeclared AFTER the shared tokens.css import (later @theme wins), so
+     the shared indigo never leaks into this app — the build test asserts
+     that. */
+  --color-primary-50: #fef2f4;
+  --color-primary-100: #fde3e7;
+  --color-primary-200: #fbcbd2;
+  --color-primary-300: #f8a5b2;
+  --color-primary-400: #f4738a;
+  --color-primary-500: #f95f77;
+  --color-primary-600: #f84b67;
+  --color-primary-700: #d63a55;
+  --color-primary-800: #a82e44;
+  --color-primary-900: #7a2132;
+
+  --color-sun: #f8b600;
+  --color-aqua: #4cd3e3;
+  --color-ink: #1d1d1d;
+  --color-coal: #2a2a2a;
+  --color-paper: #f9f9ff;
+  --color-mist: #f0e9ff;
+  --color-body: #888888;
+
+  /* Original font: "Poppins" (Google Fonts <link> in index.astro). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,95 @@
+---
+/**
+ * About / features (`#features`) — static `.astro`: heading, blurb and six
+ * icon tiles (Cloud, Clock, MousePointerClick, Smartphone, FolderPlus,
+ * TrendingUp geometry through Icon.astro).
+ */
+import Icon from './Icon.astro'
+
+interface Tile {
+  title: string
+  paths: string[]
+  circles?: { cx: number; cy: number; r: number }[]
+  rects?: { width: number; height: number; x: number; y: number; rx?: number; ry?: number }[]
+}
+
+const tiles: Tile[] = [
+  {
+    title: 'Cloud Compatibility',
+    paths: ['M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'],
+    circles: [],
+    rects: [],
+  },
+  {
+    title: 'On Time Delivery',
+    paths: ['M12 6v6l4 2'],
+    circles: [{ cx: 12, cy: 12, r: 10 }],
+    rects: [],
+  },
+  {
+    title: 'Easy to Use',
+    paths: [
+      'M14 4.1 12 6',
+      'm5.1 8-2.9-.8',
+      'm6 12-1.9 2',
+      'M7.2 2.2 8 5.1',
+      'M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z',
+    ],
+    circles: [],
+    rects: [],
+  },
+  {
+    title: 'Mobile Application',
+    paths: ['M12 18h.01'],
+    circles: [],
+    rects: [{ width: 14, height: 20, x: 5, y: 2, rx: 2, ry: 2 }],
+  },
+  {
+    title: 'Add New Project',
+    paths: [
+      'M12 10v6',
+      'M9 13h6',
+      'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+    ],
+    circles: [],
+    rects: [],
+  },
+  {
+    title: 'Generating Leads',
+    paths: ['M16 7h6v6', 'm22 7-8.5 8.5-5-5L2 17'],
+    circles: [],
+    rects: [],
+  },
+]
+---
+
+<section id="features" aria-label="About" class="bg-mist py-16 sm:py-24 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+      Form Female From Cattle Evening.
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center leading-relaxed text-body dark:text-gray-400">
+      There earth face earth behold. She'd stars made void two given do and also. Our own grass
+      days. Greater male Shall There faced earth behold She star.
+    </p>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {tiles.map((tile) => (
+        <div class="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950">
+          <Icon
+            paths={tile.paths}
+            circles={tile.circles}
+            rects={tile.rects}
+            class="h-8 w-8 shrink-0 text-primary-600"
+          />
+          <div>
+            <h3 class="text-lg font-semibold text-ink dark:text-white">{tile.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-body dark:text-gray-400">
+              There earth face earth behold. She stars made void two given and also our own grass
+              days.
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

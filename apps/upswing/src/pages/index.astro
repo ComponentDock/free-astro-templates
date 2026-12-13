@@ -1,0 +1,53 @@
+---
+/**
+ * Page shell — title, Google Fonts (Poppins) and the section composition
+ * (navbar in header, sections in main, footer in contentinfo). All bands are
+ * static `.astro` markup except the two React islands: Navbar (dark flip)
+ * and the footer's NewsletterForm (controlled input).
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import About from '../components/About.astro'
+import FeatureBand from '../components/FeatureBand.astro'
+import Pricing from '../components/Pricing.astro'
+import Stats from '../components/Stats.astro'
+import Blog from '../components/Blog.astro'
+import Brands from '../components/Brands.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Upswing — App Landing Template'
+const description =
+  'Upswing — a free SaaS landing template with a hero, services, feature tiles, a feature band, pricing plans, a stats split, blog posts, client brands, and a footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Services />
+      <About />
+      <FeatureBand />
+      <Pricing />
+      <Stats />
+      <Blog />
+      <Brands />
+    </main>
+    <Footer />
+  </body>
+</html>

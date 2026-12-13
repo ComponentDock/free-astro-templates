@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 47 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 49 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -25,27 +25,83 @@
   `apps/takeoff`; iteration 41 = `apps/tandem`; iteration 42 = `apps/strive`;
   iteration 43 = `apps/bundle`; iteration 44 = `apps/craftora`;
   iteration 45 = `apps/pitchly`; iteration 46 = `apps/veranda`;
-  iteration 47 = `apps/makerly`; iteration 48 = `apps/nodely`.
-- **Current template:** `apps/nodely` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 47 = `apps/makerly`; iteration 48 = `apps/nodely`;
+  iteration 49 = `apps/upswing`.
+- **Current template:** `apps/upswing` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 48 — `apps/nodely`)
+## Last gates (measured 2026-12-13, iteration 49 — `apps/upswing`)
 
-| Gate             | Command                                                    | Result                                                                                                                                          |
-| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 49 passed, 0 failed (all previous specs + `template-nodely`)                                                                                    |
-| Astro check      | `npm run check` (`astro check` per app; nodely = 20 files) | 0 errors, 0 warnings, 0 hints — all 49 apps clean (49 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
-| Lint             | `npx eslint .`                                             | exit 0, no output (gate chain continued to build)                                                                                               |
-| Tests + coverage | `npx vitest run`                                           | 165 test files, 896/896 passed; coverage statements 100% (1250/1250), branches 100% (494/494), functions 100% (656/656), lines 100% (1131/1131) |
-| Build            | `npm run build`                                            | exit 0; all 49 apps built (`Complete!` × 49); `apps/nodely` 1 page → `dist/index.html`                                                          |
+| Gate             | Command                                                     | Result                                                                                                                                          |
+| ---------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 50 passed, 0 failed (all previous specs + `template-upswing`)                                                                                   |
+| Astro check      | `npm run check` (`astro check` per app; upswing = 20 files) | 0 errors, 0 warnings, 0 hints — all 50 apps clean (50 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
+| Lint             | `npx eslint .`                                              | exit 0, no output (gate chain continued to build)                                                                                               |
+| Tests + coverage | `npx vitest run`                                            | 168 test files, 913/913 passed; coverage statements 100% (1264/1264), branches 100% (498/498), functions 100% (665/665), lines 100% (1144/1144) |
+| Build            | `npm run build`                                             | exit 0; all 50 apps built (`Complete!` × 50); `apps/upswing` 1 page → `dist/index.html`                                                         |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process, full pass, `GATE_EXIT=0`);
-`npx openspec validate --specs` beforehand (49 passed). Provenance sweep:
-`grep -rni colorlib apps/nodely` = **0 hits** and
-`grep -rniE 'ecobit|preview\.colorlib' apps/nodely` = **0 hits** (the
+`npx openspec validate --specs` beforehand (50 passed). Provenance sweep:
+`grep -rniE 'colorlib|favison' apps/upswing` = **0 hits** (the
 source name and source site are excluded from `apps/*`, live only in the
 spec/TEMPLATES.md/commits).
+
+Iteration 49 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/upswing`): sticky navbar island (brand
+  `Upswing` in `text-primary-600`, four anchors Home / Features /
+  Pricing / Contact hidden below `lg`, Sign Up pill → `#contact` with the
+  shared ButtonLink classes hand-merged, Moon/Sun dark toggle), hero
+  (`#home`, `bg-paper`, "Build a better business `& faster`" pink span,
+  Poppins blurb, "Begin Free Trial" → `#pricing`, seeded
+  `upswing-hero/640/560`), services (three `bg-paper` cards Unique
+  Design / Business Solution / Customer Support with Lightbulb /
+  Briefcase (rect) / Headset geometry and "Read More" → `#features`),
+  features (`#features`, `bg-mist`, "Form Female From Cattle Evening."
+  - six tiles Cloud Compatibility / On Time Delivery / Easy to Use /
+    Mobile Application / Add New Project / Generating Leads with Cloud /
+    Clock / MousePointerClick / Smartphone / FolderPlus / TrendingUp
+    geometry), feature band (`bg-ink`, right-aligned "Easy to Use
+    `Mobile Application`" + two `text-sun` rows), pricing (`#pricing`, four
+    plans Standard $25 / Business $35 / Premium $45 / Ultimate $55, the
+    same six features, 24 lucide Check rows, hand-merged Button "Purchase
+    Now"), stats split (seeded `upswing-stats/640/560` + heading + three
+    `text-sun` rows Brush / SquareCheck (rect) / Ruler), blog (`bg-paper`,
+    "Read Our Latest News", three cards seeded `upswing-blog/640/360`),
+    brands (five names Hexlab / Vantage / Northwind / Pixelcraft /
+    Orbital), footer (`#contact`, `bg-ink`, About Us + inverted socials /
+    Contact Info MapPin+Phone+Mail / Important Link / Newsletter, bottom
+    bar `Copyright © 2026 Upswing.` + `♥` with the Component Dock credit).
+- **Exactly two React islands** (all `client:load`, asserted in the
+  build-output test): `Navbar` (dark flip) and `NewsletterForm`
+  (controlled email, submit prevented). Everything else static `.astro`.
+- Tokens: pink primary full 50–900 scale redeclared after shared
+  `tokens.css` (brand `600 #f84b67`, `400 #f4738a`), `sun #f8b600`,
+  `aqua #4cd3e3` (unused — ships via `@theme static`), `ink #1d1d1d`,
+  `coal #2a2a2a`, `paper #f9f9ff`, `mist #f0e9ff`, `body #888888`,
+  Poppins via Google Fonts. The build test asserts indigo `#4f46e5`
+  absent (shared tokens lost to the app's redeclaration).
+- `Icon.astro` grew a third geometry slot — `rects` (Briefcase,
+  Smartphone, Mail, SquareCheck) alongside `paths`/`circles`; every data
+  entry carries the keys explicitly (typed optional interface) so
+  `astro check` stays clean under strict TS.
+- Gotchas found/fixed:
+  - The exported HTML escapes apostrophes (`you&#39;re`) — the first
+    build-output cut asserted the raw `you're` and failed against the
+    real `dist/`; the assertion now matches what ships.
+  - lucide's `CheckSquare` resolves to the `square-check` module
+    (18×18 rect + path); the legacy `check-square.mjs` module is empty
+    (`{}`) — extract geometry from the modern file.
+- Bookkeeping: spec `openspec/specs/template-upswing/spec.md` (14
+  requirements incl. 2-island budget + verification strategy, 16
+  scenarios, 14-item checklist `[x]`), TEMPLATES.md line 71 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 50 · wip 0 ·
+  todo 2878 (README regenerated), this file → iteration 49.
+- All new files Prettier-formatted (`npx prettier --write apps/upswing
+openspec/specs/template-upswing`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 48 fidelity notes:
 
@@ -533,13 +589,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Favison** → `apps/upswing` (react demo: componentdock-demo-upswing.surge.sh) — category "App Landing Page"
-2. **Gaas** → `apps/upleap` (react demo: componentdock-demo-upleap.surge.sh) — category "App Landing Page"
-3. **Itkol** → `apps/vantix` (react demo: componentdock-demo-vantix.surge.sh)
+1. **Gaas** → `apps/upleap` (react demo: componentdock-demo-upleap.surge.sh) — category "App Landing Page"
+2. **Itkol** → `apps/vantix` (react demo: componentdock-demo-vantix.surge.sh)
+3. **Landing Page Wordpress Themes** → `apps/landing` (react demo: componentdock-demo-landing.surge.sh)
 
-2,879 entries not started (README status: total 2928 · done 49 · wip 0 ·
-todo 2879 — measured from `node scripts/readme-status.mjs` after marking
-Ecobit done). Duplicate source lines stay `[ ]` until reached — when the
+2,878 entries not started (README status: total 2928 · done 50 · wip 0 ·
+todo 2878 — measured from `node scripts/readme-status.mjs` after marking
+Favison done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 
