@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 56 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 57 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -29,30 +29,86 @@
   iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`;
   iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`; iteration 53 =
   `apps/embark`; iteration 54 = `apps/appmint`; iteration 55 =
-  `apps/motif`; iteration 56 = `apps/synapse`.
-- **Current template:** `apps/synapse` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/motif`; iteration 56 = `apps/synapse`; iteration 57 = `apps/onepage`.
+- **Current template:** `apps/onepage` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 56 — `apps/synapse`)
+## Last gates (measured 2026-12-13, iteration 57 — `apps/onepage`)
 
 | Gate             | Command                                                     | Result                                                                                                                                            |
 | ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 57 passed, 0 failed (all previous specs + `template-synapse`)                                                                                     |
-| Astro check      | `npm run check` (`astro check` per app; synapse = 17 files) | 0 errors, 0 warnings, 0 hints — all 57 apps clean (57 `Result` blocks)                                                                            |
+| Spec             | `npx openspec validate --specs`                             | 58 passed, 0 failed (all previous specs + `template-onepage`)                                                                                     |
+| Astro check      | `npm run check` (`astro check` per app; onepage = 13 files) | 0 errors, 0 warnings, 0 hints — all 58 apps clean (58 `Result` blocks)                                                                            |
 | Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                            | 187 test files, 1029/1029 passed; coverage statements 100% (1370/1370), branches 100% (550/550), functions 100% (732/732), lines 100% (1243/1243) |
-| Build            | `npm run build`                                             | exit 0; all 57 apps built (`Complete!` × 57); `apps/synapse` 1 page → `dist/index.html`                                                           |
+| Tests + coverage | `npx vitest run`                                            | 189 test files, 1039/1039 passed; coverage statements 100% (1380/1380), branches 100% (554/554), functions 100% (738/738), lines 100% (1252/1252) |
+| Build            | `npm run build`                                             | exit 0; all 58 apps built (`Complete!` × 58); `apps/onepage` 1 page → `dist/index.html`                                                           |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process on the final code tree, full pass,
-`GATE_EXIT=0`; the only edits after it started were `TEMPLATES.md` /
-`README.md` / this file — no gate reads them);
-`npx openspec validate --specs` beforehand (57 passed). Provenance
-sweep: `grep -rniE 'colorlib|nexus' apps/synapse` = **0 hits** (the source
+this iteration as a background process, full pass, `GATE2_EXIT=0`, on the
+final Prettier-formatted tree; the only edits after it started were
+`TEMPLATES.md` / `README.md` / this file — no gate reads them);
+`npx openspec validate --specs` beforehand (58 passed). Provenance
+sweep: `grep -rniE 'colorlib|wordpress|one-page-wordpress' apps/onepage` = **0 hits** (the source
 name and source site are excluded from `apps/*`, live only in
 the spec/TEMPLATES.md/commits). Prettier `--check` clean on app + spec
 
 - TEMPLATES/README/PIPELINE.
+
+Iteration 57 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/onepage`): sticky navbar island (brand
+  `OnePage` in `font-display text-2xl font-bold text-primary-500
+dark:text-primary-400`, four anchors Home / Features / About / Contact
+  hidden below `lg`, Moon/Sun dark toggle), hero (`#home`,
+  `bg-primary-600` with the `linear-gradient(135deg, #a5b4fc 0%, #4f46e5
+45%, #4338ca 100%)` wash at `opacity-20`, "One Page, Infinite
+  Possibilities", blurb, white pill "Get Started" → `#features`),
+  features (`#features`, eyebrow "Why OnePage" + "Everything You Need,
+  One Page" + three cards — Lightning Fast / Fully Responsive / Easy to
+  Customize — with lucide gauge (2 paths) / smartphone (rect + dot) /
+  sliders-horizontal (9 paths) geometry in `bg-primary-500/10` discs),
+  about (`#about`, "About OnePage" / "Designed to Convert" + lorem +
+  indigo pill "Learn More" → `#contact` + seeded
+  `onepage-1/640/480` preview), footer (brand blurb + social row /
+  Product ×4 / Company ×4 / Support ×4, `© <year> OnePage. All rights
+reserved.` + Component Dock credit).
+- **Exactly one React island** (asserted in the build-output test):
+  `Navbar` (dark flip). Everything else static `.astro` — the design has
+  a single behaviour.
+- Tokens: indigo primary 50–900 (brand `500 #4f46e5`, `600 #4338ca`,
+  `300 #a5b4fc`) + `ink #1f2937` redeclared `@theme static` AFTER the
+  shared `tokens.css` import (later `@theme` wins → build test asserts
+  shared `#6366f1` **absent**), Poppins (display + body) 400–800 via
+  Google Fonts.
+- Static fidelity: the hero + about ButtonLink class sets were resolved
+  with the **real `tailwind-merge`** (scratch script against the repo
+  dependency) rather than eyeballed — `h-10 text-sm` survive, the base
+  `rounded-lg px-4 bg-primary-600 hover:bg-primary-700` conflicts drop;
+  the resolved sets ship in twMerge order and are asserted verbatim.
+- `Icon.astro` (paths + rects, copied from the motif/synapse shape)
+  renders the three static lucide geometries; Moon/Sun live inside the
+  Navbar island; the three social brand SVG paths are copied 1:1 from
+  the React `SocialLinks` (footer, 3 `aria-label`s asserted).
+- Gotchas found/fixed:
+  - Astro trimmed the whitespace between the credit text and its link
+    (`More templates at<a …`) — first cut failed against the real
+    `dist/`; the footer now writes `More templates at{' '}` (same fix
+    as nodely/pitchly).
+  - heterogeneous `.astro` frontmatter arrays must declare every key the
+    template reads (`rects: []` on the gauge/sliders entries) or
+    `astro check` flags the missing property under strict TS.
+  - the React hero blurb's em dash (`—`) and the About/Features copy
+    ship raw as text nodes (no entity escaping needed).
+- Bookkeeping: spec `openspec/specs/template-onepage/spec.md` (8
+  requirements incl. single-island budget + screenshot-only design
+  provenance, 10 scenarios, 10-item checklist `[x]`), TEMPLATES.md line
+  79 `[~]`→`[x]`, `node scripts/readme-status.mjs` → 2928 total ·
+  done 58 · wip 0 · todo 2870 (README regenerated), this file →
+  iteration 57.
+- All new files Prettier-formatted (`npx prettier --write apps/onepage
+openspec/specs/template-onepage`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 56 fidelity notes:
 
@@ -1066,13 +1122,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **One Page Wordpress Themes** → `apps/onepage` (react demo: componentdock-demo-onepage.surge.sh) — category "App Landing Page"
-2. **Prantokon** → `apps/appdeck` (react demo: componentdock-demo-appdeck.surge.sh) — category "App Landing Page"
-3. **Racks** → `apps/verve` (react demo: componentdock-demo-verve.surge.sh) — category "App Landing Page"
+1. **Prantokon** → `apps/appdeck` (react demo: componentdock-demo-appdeck.surge.sh) — category "App Landing Page"
+2. **Racks** → `apps/verve` (react demo: componentdock-demo-verve.surge.sh) — category "App Landing Page"
+3. **Raptor** → `apps/soar` (react demo: componentdock-demo-soar.surge.sh) — category "App Landing Page"
 
-2,871 entries not started (README status: total 2928 · done 57 · wip 0 ·
-todo 2871 — measured from `node scripts/readme-status.mjs` after marking
-the Nexus entry done). Duplicate source lines stay
+2,870 entries not started (README status: total 2928 · done 58 · wip 0 ·
+todo 2870 — measured from `node scripts/readme-status.mjs` after marking
+the One Page Wordpress Themes entry done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

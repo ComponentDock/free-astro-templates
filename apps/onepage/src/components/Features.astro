@@ -1,0 +1,80 @@
+---
+/**
+ * Features — static `#features` band: eyebrow, heading, blurb and three
+ * cards (lucide gauge / smartphone / sliders-horizontal geometry), the
+ * shared Card's class set hand-merged with the per-card modifier.
+ */
+import Icon from './Icon.astro'
+
+const cardClass =
+  'rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 p-8 text-center'
+
+const features = [
+  {
+    title: 'Lightning Fast',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.',
+    // lucide gauge
+    paths: ['m12 14 4-4', 'M3.34 19a10 10 0 1 1 17.32 0'],
+    rects: [],
+  },
+  {
+    title: 'Fully Responsive',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.',
+    // lucide smartphone
+    paths: ['M12 18h.01'],
+    rects: [{ x: 5, y: 2, width: 14, height: 20, rx: 2, ry: 2 }],
+  },
+  {
+    title: 'Easy to Customize',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.',
+    // lucide sliders-horizontal
+    paths: [
+      'M10 5H3',
+      'M12 19H3',
+      'M14 3v4',
+      'M16 17v4',
+      'M21 12h-9',
+      'M21 19h-5',
+      'M21 5h-7',
+      'M8 10v4',
+      'M8 12H3',
+    ],
+    rects: [],
+  },
+] as const
+---
+
+<section id="features" aria-label="Features" class="bg-gray-50 py-16 sm:py-24 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary-500 dark:text-primary-300">
+        Why OnePage
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        Everything You Need, One Page
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 sm:grid-cols-3">
+      {features.map((feature) => (
+        <div class={cardClass}>
+          <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-500/10 text-primary-500">
+            <Icon paths={[...feature.paths]} rects={[...feature.rects]} />
+          </span>
+          <h3 class="mt-5 font-display text-lg font-bold text-ink dark:text-white">
+            {feature.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {feature.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

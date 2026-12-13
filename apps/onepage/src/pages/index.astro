@@ -1,0 +1,42 @@
+---
+/**
+ * Page shell — title, Google Fonts (Poppins) and the section composition.
+ * Exactly one React island ships: Navbar (dark-mode flip), client:load.
+ * Every band around it is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Features from '../components/Features.astro'
+import About from '../components/About.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'OnePage — App Landing Template'
+const description =
+  'OnePage — a free one-page app landing template with a hero, feature cards, an about split, and a footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Features />
+      <About />
+    </main>
+    <Footer />
+  </body>
+</html>

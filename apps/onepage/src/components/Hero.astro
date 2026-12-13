@@ -1,0 +1,32 @@
+---
+/**
+ * Hero — static `#home` band: indigo gradient wash, level-1 headline,
+ * blurb and the hand-merged ButtonLink CTA (Get Started → #features).
+ * Class set resolved with the real `tailwind-merge` (h-10 text-sm
+ * survive, base rounded-lg px-4 bg-primary-600 conflicts drop).
+ */
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-white px-9 py-3.5 text-primary-600 hover:bg-primary-50'
+---
+
+<section id="home" class="relative overflow-hidden bg-primary-600 py-24 sm:py-32">
+  <div
+    class="absolute inset-0 opacity-20"
+    style="background-image: linear-gradient(135deg, #a5b4fc 0%, #4f46e5 45%, #4338ca 100%)"
+    aria-hidden="true"
+  ></div>
+  <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
+    <h1 class="font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+      One Page, Infinite Possibilities
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl leading-relaxed text-primary-100">
+      Build a stunning single page website that tells your whole story — services, products, apps,
+      or SaaS. Fast, responsive, and effortless to customize.
+    </p>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+      <a href="#features" class={ctaClass}>
+        Get Started
+      </a>
+    </div>
+  </div>
+</section>
