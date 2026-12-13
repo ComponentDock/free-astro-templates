@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so the declared-but-unused accent tokens (blossom, sun, aqua)
+   still ship in the built stylesheet — the build test asserts them. */
+@theme static {
+  /* Upleap brand colors — from the reference stylesheet (style.css):
+     primary purple #8252fa (buttons, headings, accents), pink #eca2f1
+     accent, yellow #f8b600, dark sections #222222, light sections
+     #f9f9ff, muted body #777777, cyan #4cd3e3 accent. The full primary
+     scale is redeclared AFTER the shared tokens.css import (later @theme
+     wins), so the shared indigo never leaks into this app — the build test
+     asserts that. */
+  --color-primary-50: #f6f3ff;
+  --color-primary-100: #ece4ff;
+  --color-primary-200: #dccfff;
+  --color-primary-300: #c3aaff;
+  --color-primary-400: #a47dff;
+  --color-primary-500: #8f5cff;
+  --color-primary-600: #8252fa;
+  --color-primary-700: #6a35e0;
+  --color-primary-800: #562bb5;
+  --color-primary-900: #45278c;
+
+  --color-blossom: #eca2f1;
+  --color-sun: #f8b600;
+  --color-aqua: #4cd3e3;
+  --color-ink: #222222;
+  --color-paper: #f9f9ff;
+  --color-body: #777777;
+
+  /* Original fonts: "Rajdhani" (display/headings) + "Roboto" (body), both
+     via Google Fonts <link> in index.astro. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Rajdhani', 'Roboto', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,79 @@
+---
+/**
+ * FeatureTiles — three static cards with lucide geometry (Palette with its
+ * four filled dots, Code2 — the code-xml glyph — and Truck) via Icon.astro.
+ */
+import Icon from './Icon.astro'
+
+const tiles = [
+  {
+    title: 'Design Trends',
+    blurb:
+      'There earth face earth behold. She stars made void two given and also our own grass days.',
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    dots: [
+      { cx: 13.5, cy: 6.5, r: 0.5 },
+      { cx: 17.5, cy: 10.5, r: 0.5 },
+      { cx: 6.5, cy: 12.5, r: 0.5 },
+      { cx: 8.5, cy: 7.5, r: 0.5 },
+    ],
+    circles: [],
+    rects: [],
+  },
+  {
+    title: 'Development',
+    blurb:
+      'Greater male shall there faced earth behold she star, made for the long run with your team.',
+    paths: ['m18 16 4-4-4-4', 'm6 8-4 4 4 4', 'm14.5 4-5 16'],
+    dots: [],
+    circles: [],
+    rects: [{ x: 3, y: 3, width: 18, height: 18, rx: 2 }],
+  },
+  {
+    title: 'Delivery',
+    blurb: 'Sea forth fill have divide be dominion from life — we deliver on time, every time.',
+    paths: [
+      'M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2',
+      'M15 18H9',
+      'M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14',
+    ],
+    dots: [],
+    circles: [
+      { cx: 17, cy: 18, r: 2 },
+      { cx: 7, cy: 18, r: 2 },
+    ],
+    rects: [],
+  },
+]
+---
+
+<section aria-label="Feature tiles" class="bg-paper py-16 sm:py-24 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+      Stunning Visuals
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center leading-relaxed text-body dark:text-gray-400">
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut
+      labore et dolore magna aliqua.
+    </p>
+    <div class="mt-12 grid gap-8 sm:grid-cols-3">
+      {tiles.map((tile) => (
+        <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-950">
+          <Icon
+            paths={tile.paths}
+            dots={tile.dots}
+            circles={tile.circles}
+            rects={tile.rects}
+            class="mx-auto h-12 w-12 text-primary-600"
+          />
+          <h3 class="mt-5 font-display text-xl font-semibold text-ink dark:text-white">
+            {tile.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-body dark:text-gray-400">{tile.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

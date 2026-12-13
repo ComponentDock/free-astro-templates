@@ -26,26 +26,90 @@
   iteration 43 = `apps/bundle`; iteration 44 = `apps/craftora`;
   iteration 45 = `apps/pitchly`; iteration 46 = `apps/veranda`;
   iteration 47 = `apps/makerly`; iteration 48 = `apps/nodely`;
-  iteration 49 = `apps/upswing`.
-- **Current template:** `apps/upswing` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`.
+- **Current template:** `apps/upleap` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 49 — `apps/upswing`)
+## Last gates (measured 2026-12-13, iteration 50 — `apps/upleap`)
 
-| Gate             | Command                                                     | Result                                                                                                                                          |
-| ---------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 50 passed, 0 failed (all previous specs + `template-upswing`)                                                                                   |
-| Astro check      | `npm run check` (`astro check` per app; upswing = 20 files) | 0 errors, 0 warnings, 0 hints — all 50 apps clean (50 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
-| Lint             | `npx eslint .`                                              | exit 0, no output (gate chain continued to build)                                                                                               |
-| Tests + coverage | `npx vitest run`                                            | 168 test files, 913/913 passed; coverage statements 100% (1264/1264), branches 100% (498/498), functions 100% (665/665), lines 100% (1144/1144) |
-| Build            | `npm run build`                                             | exit 0; all 50 apps built (`Complete!` × 50); `apps/upswing` 1 page → `dist/index.html`                                                         |
+| Gate             | Command                                                    | Result                                                                                                                                          |
+| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 51 passed, 0 failed (all previous specs + `template-upleap`)                                                                                    |
+| Astro check      | `npm run check` (`astro check` per app; upleap = 20 files) | 0 errors, 0 warnings, 0 hints — all 51 apps clean (51 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
+| Lint             | `npx eslint .`                                             | exit 0, no output (gate chain continued to build)                                                                                               |
+| Tests + coverage | `npx vitest run`                                           | 171 test files, 930/930 passed; coverage statements 100% (1278/1278), branches 100% (502/502), functions 100% (674/674), lines 100% (1157/1157) |
+| Build            | `npm run build`                                            | exit 0; all 51 apps built (`Complete!` × 51); `apps/upleap` 1 page → `dist/index.html`                                                          |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process, full pass, `GATE_EXIT=0`);
-`npx openspec validate --specs` beforehand (50 passed). Provenance sweep:
-`grep -rniE 'colorlib|favison' apps/upswing` = **0 hits** (the
-source name and source site are excluded from `apps/*`, live only in the
+`npx openspec validate --specs` beforehand (51 passed). Provenance sweep:
+`grep -rniE 'colorlib|gaas' apps/upleap` = **0 hits** (the source name
+and source site are excluded from `apps/*`, live only in the
 spec/TEMPLATES.md/commits).
+
+Iteration 50 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/upleap`): sticky navbar island (brand
+  `Upleap` in `font-display text-primary-600`, four anchors Home /
+  Features / Pricing / Contact hidden below `lg`, `Free Trial` pill →
+  `#pricing` with the shared ButtonLink `sm` + `rounded-full px-6` class
+  set hand-merged — `rounded-lg`/`px-3` conflicts dropped — Moon/Sun dark
+  toggle), hero (`#home`, `bg-paper`, "Mass People Oriented Software",
+  Roboto blurb, "Get Started" → `#pricing`, "watch the
+  video" play disc → `#features`, seeded `upleap-hero/640/560`),
+  features intro (`Exclusive Stunning Features` / "A Complete Software
+  Based Website" + "Start Free Trial Now!" → `#pricing`), feature tiles
+  (`bg-paper`, "Stunning Visuals", Design Trends / Development /
+  Delivery with Palette (path + four filled `r=.5` dots) / Code2 / Truck
+  (two wheel circles) geometry), splits (three rows "Modern Daesign
+  Trends / We Believe that Inner beauty Lasts Long" + `Learn More`,
+  middle row `lg:[&>*:first-child]:order-2`), features specs
+  (`Features Specifications` / "Amazing Features That make it Awesome!"
+  — Pixel Perfect Design (Layers) / Secure by Default (ShieldCheck) /
+  Blazing Fast Load (Zap)), pricing (`#pricing`, "Our Pricing Plan",
+  Real Basic $19 / Real Standard $39 / Real Ultimate $59, four features
+  each, 12 lucide Check rows, hand-merged Button "Purchase Now"), brands
+  ("What Our Clients Say About Us" + five seeded `upleap-brand-N/140/48`
+  logos), impress band (`bg-primary-600`, "Got Impressed to our
+  features?" + white "Start Free Trial" → `#pricing`), footer
+  (`#contact`, `bg-ink`, About Us + inverted socials / Contact Info
+  MapPin+Phone+Mail / Important Link / Newsletter island, `Copyright ©
+2026 Upleap.` + `♥` by Upleap + Component Dock credit).
+- **Exactly two React islands** (both `client:load`, asserted in the
+  build-output test): `Navbar` (dark flip) and `NewsletterForm`
+  (controlled email, submit prevented). Everything else static `.astro`.
+- Tokens: purple primary 50–900 redeclared after shared `tokens.css`
+  (brand `600 #8252fa`, `400 #a47dff`, `500 #8f5cff`), `blossom
+#eca2f1`, `sun #f8b600`, `aqua #4cd3e3`, `ink #222222`, `paper
+#f9f9ff`, `body #777777`, Rajdhani + Roboto via Google Fonts — all
+  declared `@theme static` so the unused accents ship; the build test
+  asserts them and asserts shared indigo `#4f46e5` absent.
+- `Icon.astro` (paths/circles/dots/rects, copied from `apps/strive`)
+  renders every static lucide geometry — Play is inlined in `Hero.astro`;
+  Moon/Sun live inside the Navbar island.
+- Gotchas found/fixed:
+  - lucide `Code2` is a deprecated alias whose module re-exports
+    **`code-xml`** (`code-2.mjs` → `export { default } from
+'./code-xml.mjs'`), not `square-code` — the shipped React bundle
+    carries `m18 16 4-4-4-4` / `m6 8-4 4 4 4` / `m14.5 4-5 16`, so the
+    Astro port uses those three paths (verified against
+    `free-react-templates/apps/upleap/dist/assets/*.js`).
+  - The flip-class regex: ESLint's `no-useless-escape` rejects `\\>` in
+    `/lg:\\[&amp;\\>\\*:first-child\\]/`, but dropping the escape and
+    writing `&amp;>*` silently turns `*` into a quantifier (matches zero
+    or more `>`), so the assertion returned `null` — the fix is
+    `&amp;>\\*` (escape only the star).
+  - Astro escapes `&` in attribute values: the built HTML ships
+    `lg:[&amp;>*:first-child]:order-2` (asserted).
+- Bookkeeping: spec `openspec/specs/template-upleap/spec.md` (14
+  requirements incl. 2-island budget + verification strategy, 16
+  scenarios, 14-item checklist `[x]`), TEMPLATES.md line 72 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 51 · wip 0 ·
+  todo 2877 (README regenerated), this file → iteration 50.
+- All new files Prettier-formatted (`npx prettier --write apps/upleap
+openspec/specs/template-upleap`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 49 fidelity notes:
 
@@ -589,13 +653,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Gaas** → `apps/upleap` (react demo: componentdock-demo-upleap.surge.sh) — category "App Landing Page"
-2. **Itkol** → `apps/vantix` (react demo: componentdock-demo-vantix.surge.sh)
-3. **Landing Page Wordpress Themes** → `apps/landing` (react demo: componentdock-demo-landing.surge.sh)
+1. **Itkol** → `apps/vantix` (react demo: componentdock-demo-vantix.surge.sh) — category "App Landing Page"
+2. **Landing Page Wordpress Themes** → `apps/landing` (react demo: componentdock-demo-landing.surge.sh) — category "App Landing Page"
+3. **Launch** → `apps/embark` (react demo: componentdock-demo-embark.surge.sh) — category "App Landing Page"
 
-2,878 entries not started (README status: total 2928 · done 50 · wip 0 ·
-todo 2878 — measured from `node scripts/readme-status.mjs` after marking
-Favison done). Duplicate source lines stay `[ ]` until reached — when the
+2,877 entries not started (README status: total 2928 · done 51 · wip 0 ·
+todo 2877 — measured from `node scripts/readme-status.mjs` after marking
+Gaas done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 

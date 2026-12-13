@@ -1,0 +1,65 @@
+---
+/**
+ * Pricing — three static plan cards; each feature row carries lucide Check
+ * geometry. "Purchase Now" hand-merges the shared ui Button classes
+ * (React renders `<Button type="button" className="mt-8 w-full rounded-full">`).
+ */
+import Icon from './Icon.astro'
+
+const plans = [
+  {
+    name: 'Real Basic',
+    price: '$19',
+    features: ['2.5 GB Space', 'Secure Online Transfer', 'Unlimited Styles', 'Customer Service'],
+  },
+  {
+    name: 'Real Standard',
+    price: '$39',
+    features: ['10 GB Space', 'Secure Online Transfer', 'Unlimited Styles', 'Customer Service'],
+  },
+  {
+    name: 'Real Ultimate',
+    price: '$59',
+    features: ['Unlimited Space', 'Secure Online Transfer', 'Unlimited Styles', 'Customer Service'],
+  },
+]
+---
+
+<section id="pricing" aria-label="Pricing" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        Our Pricing Plan
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-body dark:text-gray-400">
+        Life firmament under them evening make after called dont saying likeness isn't wherein also
+        forth she'd air two without
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {plans.map((plan) => (
+        <div class="rounded-2xl border border-gray-200 bg-paper p-8 text-center transition-shadow hover:shadow-xl dark:border-gray-800 dark:bg-gray-900">
+          <h3 class="font-display text-2xl font-semibold text-ink dark:text-white">{plan.name}</h3>
+          <p class="mt-4 text-4xl font-bold text-primary-600">
+            {plan.price}
+            <span class="text-lg font-medium text-body dark:text-gray-400">/month</span>
+          </p>
+          <ul class="mt-6 space-y-3 text-left">
+            {plan.features.map((feature) => (
+              <li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
+                <Icon paths={['M20 6 9 17l-5-5']} class="h-4 w-4 shrink-0 text-primary-600" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            class="mt-8 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary-600 px-4 text-sm font-medium text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 focus-visible:ring-offset-2"
+          >
+            Purchase Now
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
