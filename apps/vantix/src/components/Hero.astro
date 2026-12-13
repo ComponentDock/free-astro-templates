@@ -1,0 +1,33 @@
+---
+/**
+ * Hero — static `.astro` band (no behaviour). Photo is a seeded picsum
+ * placeholder (no assets copied); the CTA hand-merges the shared ui
+ * ButtonLink classes (React: `<ButtonLink href="#contact" className="mt-9
+ * rounded-full px-10 py-3.5">`).
+ */
+---
+
+<section id="home" class="bg-violet py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h1 class="font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
+        We provide best IT solution
+      </h1>
+      <p class="mt-5 max-w-xl leading-relaxed text-gray-300">
+        Naxly brings the power of data science and artificial intelligence to every business — from
+        analytics and automation to secure, scalable infrastructure.
+      </p>
+      <a
+        href="#contact"
+        class="mt-9 inline-flex items-center justify-center gap-2 rounded-full bg-primary-600 px-10 py-3.5 font-medium text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40"
+      >
+        Get Free Quote
+      </a>
+    </div>
+    <img
+      src="https://picsum.photos/seed/vantix-hero/640/560"
+      alt="Vantix IT solution preview"
+      class="mx-auto w-full max-w-md rounded-xl shadow-xl"
+    />
+  </div>
+</section>

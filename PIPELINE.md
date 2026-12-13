@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 49 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 51 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -26,26 +26,92 @@
   iteration 43 = `apps/bundle`; iteration 44 = `apps/craftora`;
   iteration 45 = `apps/pitchly`; iteration 46 = `apps/veranda`;
   iteration 47 = `apps/makerly`; iteration 48 = `apps/nodely`;
-  iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`.
-- **Current template:** `apps/upleap` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`;
+  iteration 51 = `apps/vantix`.
+- **Current template:** `apps/vantix` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 50 — `apps/upleap`)
+## Last gates (measured 2026-12-13, iteration 51 — `apps/vantix`)
 
 | Gate             | Command                                                    | Result                                                                                                                                          |
 | ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 51 passed, 0 failed (all previous specs + `template-upleap`)                                                                                    |
-| Astro check      | `npm run check` (`astro check` per app; upleap = 20 files) | 0 errors, 0 warnings, 0 hints — all 51 apps clean (51 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
-| Lint             | `npx eslint .`                                             | exit 0, no output (gate chain continued to build)                                                                                               |
-| Tests + coverage | `npx vitest run`                                           | 171 test files, 930/930 passed; coverage statements 100% (1278/1278), branches 100% (502/502), functions 100% (674/674), lines 100% (1157/1157) |
-| Build            | `npm run build`                                            | exit 0; all 51 apps built (`Complete!` × 51); `apps/upleap` 1 page → `dist/index.html`                                                          |
+| Spec             | `npx openspec validate --specs`                            | 52 passed, 0 failed (all previous specs + `template-vantix`)                                                                                    |
+| Astro check      | `npm run check` (`astro check` per app; vantix = 19 files) | 0 errors, 0 warnings, 0 hints — all 52 apps clean (52 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
+| Lint             | `npx eslint .`                                             | exit 0, no output                                                                                                                               |
+| Tests + coverage | `npx vitest run`                                           | 174 test files, 946/946 passed; coverage statements 100% (1292/1292), branches 100% (506/506), functions 100% (683/683), lines 100% (1170/1170) |
+| Build            | `npm run build`                                            | exit 0; all 52 apps built (`Complete!` × 52); `apps/vantix` 1 page → `dist/index.html`                                                          |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process, full pass, `GATE_EXIT=0`);
-`npx openspec validate --specs` beforehand (51 passed). Provenance sweep:
-`grep -rniE 'colorlib|gaas' apps/upleap` = **0 hits** (the source name
+`npx openspec validate --specs` beforehand (52 passed). Provenance sweep:
+`grep -rniE 'colorlib|itkol' apps/vantix` = **0 hits** (the source name
 and source site are excluded from `apps/*`, live only in the
 spec/TEMPLATES.md/commits).
+
+Iteration 51 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/vantix`): sticky navbar island (brand
+  `Vantix` in `font-display text-primary-500`, four anchors Home /
+  Services / About / Contact hidden below `lg`, `Get Free Quote` pill →
+  `#contact` with the shared ButtonLink `sm` + `rounded-full px-6` classes
+  hand-merged, Moon/Sun dark toggle), hero (`#home`, `bg-violet`,
+  "We provide best IT solution", Naxly blurb, "Get Free Quote" →
+  `#contact` with `mt-9 rounded-full px-10 py-3.5`, seeded
+  `vantix-hero/640/560`), services (`#services`, "IT solutions for
+  startup and enterprises", three cards — Managed IT services /
+  Backup and recovery / Cyber security with ServerCog / DatabaseBackup /
+  ShieldCheck geometry), features ("New Features" eyebrow + "Grow your
+  business fast." + Engage Teammates / Level Up Productivity tiles with
+  Users / Rocket geometry and "Learn More" → `#about`), industries
+  ("IT services customized for your industry" + Industries &
+  Manufacturing / Education & Health / Retail & Ecommerce / Travel &
+  Hospitality with Factory / GraduationCap / ShoppingBag / Plane
+  geometry), CTA (`bg-primary-500`, "Innovative IT Solution for your
+  Business & Startup" + white pill "Get Started Now" → `#contact`), about
+  (`#about`, seeded `vantix-about/640/520`, "Vantix - Partner for Your
+  Business", "Request a Quote" → `#contact`, stats 2500+ / 350+ / 20+ in
+  a `dl`), case studies ("Some of Our Great Stuffs" + three "Inspire
+  Design Studio" cards with seeded `vantix-case-1..3/640/420`), footer
+  (`#contact`, `bg-violet`, About Us + inverted socials / Contact Info
+  MapPin+Phone+Mail / Important Link / Newsletter island, `Copyright ©
+2026 Vantix.` + `♥` line + Component Dock credit).
+- **Exactly two React islands** (both `client:load`, asserted in the
+  build-output test): `Navbar` (dark flip) and `NewsletterForm`
+  (controlled email, submit prevented). Everything else static `.astro`.
+- Tokens: pink primary 50–900 redeclared after shared `tokens.css`
+  (brand `500 #ff4495`, `600 #f01f7c`), `navy #232f55`, `violet
+#140c40`, `aqua #4cd3e3`, `paper #f9f9ff`, `mist #f0e9ff`, `body
+#999999`, Josefin Sans + Mulish via Google Fonts, all `@theme static`
+  (aqua/mist are declared-but-unused and still ship); build test asserts
+  indigo `#4f46e5` absent.
+- `Icon.astro` (paths/circles/dots/rects/lines, from upleap) gained an
+  **`ellipses`** slot — lucide `DatabaseBackup` starts with an
+  `<ellipse cx="12" cy="5" rx="9" ry="3">`; every data entry declares
+  `circles`/`ellipses`/`rects` explicitly so `astro check` stays clean
+  under strict TS.
+- Static fidelity: shared ButtonLink class sets hand-merged into plain
+  markup the way `cn()`/twMerge resolves them (navbar pill = base + `h-8
+px-6 rounded-full`, hero/about CTA = base + `mt-* rounded-full px-10
+py-3.5`, CTA band keeps `bg-white text-primary-500 hover:bg-gray-100`
+  overriding the primary variant); `&` in markup text is written as the
+  literal entity `&amp;` (CTA heading, about blurb) while `&` inside
+  frontmatter strings ships escaped through expression output (the four
+  industry card titles) — both match the React reference's HTML.
+- Gotchas found/fixed:
+  - the React wrapper's `text-ink` class is inert there (no `ink` token
+    in the React app's `@theme`) — the Astro port ships `text-gray-900`
+    on the page wrapper instead of carrying a dead utility.
+  - lightningcss shortens `#999999` → `#999` in `dist/_astro/*.css`;
+    the build test matches both forms.
+- Bookkeeping: spec `openspec/specs/template-vantix/spec.md` (13
+  requirements incl. 2-island budget + verification strategy, 16
+  scenarios, 13-item checklist `[x]`), TEMPLATES.md line 73 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 52 · wip 0 ·
+  todo 2876 (README regenerated), this file → iteration 51.
+- All new files Prettier-formatted (`npx prettier --write apps/vantix
+openspec/specs/template-vantix`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 50 fidelity notes:
 
@@ -653,13 +719,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Itkol** → `apps/vantix` (react demo: componentdock-demo-vantix.surge.sh) — category "App Landing Page"
-2. **Landing Page Wordpress Themes** → `apps/landing` (react demo: componentdock-demo-landing.surge.sh) — category "App Landing Page"
-3. **Launch** → `apps/embark` (react demo: componentdock-demo-embark.surge.sh) — category "App Landing Page"
+1. **Landing Page Wordpress Themes** → `apps/landing` (react demo: componentdock-demo-landing.surge.sh) — category "App Landing Page"
+2. **Launch** → `apps/embark` (react demo: componentdock-demo-embark.surge.sh) — category "App Landing Page"
+3. **Massive** → `apps/appmint` (react demo: componentdock-demo-appmint.surge.sh) — category "App Landing Page"
 
-2,877 entries not started (README status: total 2928 · done 51 · wip 0 ·
-todo 2877 — measured from `node scripts/readme-status.mjs` after marking
-Gaas done). Duplicate source lines stay `[ ]` until reached — when the
+2,876 entries not started (README status: total 2928 · done 52 · wip 0 ·
+todo 2876 — measured from `node scripts/readme-status.mjs` after marking
+Itkol done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 

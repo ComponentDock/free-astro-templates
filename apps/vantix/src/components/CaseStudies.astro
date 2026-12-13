@@ -1,0 +1,55 @@
+---
+/**
+ * CaseStudies — static `.astro` band: heading + three cards, all titled
+ * "Inspire Design Studio" with distinct blurbs and seeded photos.
+ */
+const cases = [
+  {
+    title: 'Inspire Design Studio',
+    blurb: 'A complete digital experience for a leading creative studio.',
+    image: 'https://picsum.photos/seed/vantix-case-1/640/420',
+  },
+  {
+    title: 'Inspire Design Studio',
+    blurb: 'Scalable platform architecture for a fast-growing agency.',
+    image: 'https://picsum.photos/seed/vantix-case-2/640/420',
+  },
+  {
+    title: 'Inspire Design Studio',
+    blurb: 'Cloud migration and security hardening for enterprise teams.',
+    image: 'https://picsum.photos/seed/vantix-case-3/640/420',
+  },
+]
+---
+
+<section aria-label="Case studies" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-bold text-navy sm:text-4xl dark:text-white">
+        Some of Our Great Stuffs
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-body dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {cases.map((item, index) => (
+        <article class="overflow-hidden rounded-2xl border border-gray-100 bg-paper transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+          <img
+            src={item.image}
+            alt={`Case study ${index + 1} preview`}
+            class="h-48 w-full object-cover"
+            loading="lazy"
+          />
+          <div class="p-6">
+            <h3 class="font-display text-lg font-semibold text-navy dark:text-white">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-body dark:text-gray-400">{item.blurb}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

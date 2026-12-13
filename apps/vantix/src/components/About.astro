@@ -1,0 +1,46 @@
+---
+/**
+ * About — static `.astro` band: seeded photo + heading + blurb + "Request
+ * a Quote" pill (hand-merged ButtonLink classes) + the three-stat `dl`.
+ */
+const stats = [
+  { value: '2500+', label: 'Projects Completed' },
+  { value: '350+', label: 'Happy Clients' },
+  { value: '20+', label: 'Years of Experience' },
+]
+---
+
+<section id="about" aria-label="About" class="bg-paper py-16 sm:py-24 dark:bg-gray-900">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <img
+      src="https://picsum.photos/seed/vantix-about/640/520"
+      alt="Vantix team at work"
+      class="w-full rounded-xl shadow-lg"
+      loading="lazy"
+    />
+    <div>
+      <h2 class="font-display text-3xl font-bold text-navy sm:text-4xl dark:text-white">
+        Vantix - Partner for Your Business
+      </h2>
+      <p class="mt-5 leading-relaxed text-body dark:text-gray-400">
+        We understand the complexities of modern markets and translate them into real business
+        solutions for automotive, financial, insurance, software &amp; learning institutions.
+      </p>
+      <a
+        href="#contact"
+        class="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-primary-600 px-10 py-3.5 font-medium text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40"
+      >
+        Request a Quote
+      </a>
+      <dl class="mt-12 grid grid-cols-3 gap-6">
+        {stats.map((stat) => (
+          <div>
+            <dt class="sr-only">{stat.label}</dt>
+            <dd class="font-display text-3xl font-bold text-primary-500">{stat.value}</dd>
+            <dd class="mt-1 text-sm text-body dark:text-gray-400">{stat.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so the declared-but-unused accent tokens (aqua, mist) still ship
+   in the built stylesheet — the build test asserts them. */
+@theme static {
+  /* Vantix brand colors — from the reference stylesheet (style.css):
+     primary pink #ff4495 (buttons, accents, headings), navy #232f55 +
+     dark violet #140c40 (dark hero sections), light sections
+     #f9f9ff/#f0e9ff, muted body #999999, cyan #4cd3e3 accent. The full
+     primary scale is redeclared AFTER the shared tokens.css import (later
+     @theme wins), so the shared indigo never leaks into this app — the
+     build test asserts that. */
+  --color-primary-50: #fff0f7;
+  --color-primary-100: #ffe0ef;
+  --color-primary-200: #ffc2de;
+  --color-primary-300: #ff94c5;
+  --color-primary-400: #ff55a7;
+  --color-primary-500: #ff4495;
+  --color-primary-600: #f01f7c;
+  --color-primary-700: #d11264;
+  --color-primary-800: #a1124f;
+  --color-primary-900: #861344;
+
+  --color-navy: #232f55;
+  --color-violet: #140c40;
+  --color-aqua: #4cd3e3;
+  --color-paper: #f9f9ff;
+  --color-mist: #f0e9ff;
+  --color-body: #999999;
+
+  /* Original fonts: "Josefin Sans" (display/headings) + "Mulish" (body),
+     both via Google Fonts <link> in index.astro. */
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Josefin Sans', 'Mulish', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
