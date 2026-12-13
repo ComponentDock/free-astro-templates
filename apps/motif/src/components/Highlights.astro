@@ -1,0 +1,80 @@
+---
+/**
+ * Highlights — static band: six numbered cards (01.–06.) with lucide
+ * geometry rendered by Icon.astro. No behaviour → no island.
+ */
+import Icon from './Icon.astro'
+
+const highlights = [
+  {
+    title: 'No1 in Sales!',
+    paths: [
+      'M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z',
+      'm16 9-5.5 5.5L8 12',
+    ],
+    dots: [],
+  },
+  {
+    title: 'Online Marketing',
+    paths: ['M16 7h6v6', 'm22 7-8.5 8.5-5-5L2 17'],
+    dots: [],
+  },
+  {
+    title: 'Modern Design',
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    dots: [
+      { cx: 13.5, cy: 6.5, r: 0.5 },
+      { cx: 17.5, cy: 10.5, r: 0.5 },
+      { cx: 6.5, cy: 12.5, r: 0.5 },
+      { cx: 8.5, cy: 7.5, r: 0.5 },
+    ],
+  },
+  {
+    title: 'Easy Customize',
+    paths: [
+      'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z',
+    ],
+  },
+  {
+    title: 'Fast Performance',
+    paths: ['M3 3v16a2 2 0 0 0 2 2h16', 'm19 9-5 5-4-4-3 3'],
+  },
+  {
+    title: 'Great Support',
+    paths: [
+      'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5',
+      'M9 18h6',
+      'M10 22h4',
+    ],
+  },
+]
+const blurb =
+  'Etiam nec odio vestibulum est mattis effic iturut magna. Pellentesque sit am et tellus blandit.'
+---
+
+<section aria-label="Highlights" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {highlights.map((highlight, index) => (
+        <div class="rounded-2xl border border-gray-100 bg-white p-8 transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-950">
+          <div class="flex items-center gap-4">
+            <span class="font-display text-3xl font-black text-primary-200 dark:text-primary-800">
+              {String(index + 1).padStart(2, '0')}.
+            </span>
+            <Icon
+              paths={highlight.paths}
+              dots={highlight.dots ?? []}
+              class="h-8 w-8 text-primary-500"
+            />
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold text-ink dark:text-white">
+            {highlight.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

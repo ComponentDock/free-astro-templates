@@ -1,0 +1,52 @@
+---
+/**
+ * Page shell — title, Google Fonts (Roboto 400–900) and the section
+ * composition. Exactly one React island ships: Navbar (dark-mode flip),
+ * client:load. Every band is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Highlights from '../components/Highlights.astro'
+import Clients from '../components/Clients.astro'
+import Services from '../components/Services.astro'
+import FeatureCards from '../components/FeatureCards.astro'
+import Portfolio from '../components/Portfolio.astro'
+import Workflow from '../components/Workflow.astro'
+import CallToAction from '../components/CallToAction.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Motif — App Landing Template'
+const description =
+  'Motif — a free creative business landing template with services, features, portfolio, workflow, and a call-to-action, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Highlights />
+      <Clients />
+      <Services />
+      <FeatureCards />
+      <Portfolio />
+      <Workflow />
+      <CallToAction />
+    </main>
+    <Footer />
+  </body>
+</html>

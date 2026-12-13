@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 54 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 55 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -28,29 +28,104 @@
   iteration 47 = `apps/makerly`; iteration 48 = `apps/nodely`;
   iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`;
   iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`; iteration 53 =
-  `apps/embark`; iteration 54 = `apps/appmint`.
-- **Current template:** `apps/appmint` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/embark`; iteration 54 = `apps/appmint`; iteration 55 =
+  `apps/motif`.
+- **Current template:** `apps/motif` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 54 — `apps/appmint`)
+## Last gates (measured 2026-12-13, iteration 55 — `apps/motif`)
 
-| Gate             | Command                                                     | Result                                                                                                                                            |
-| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 55 passed, 0 failed (all previous specs + `template-appmint`)                                                                                     |
-| Astro check      | `npm run check` (`astro check` per app; appmint = 24 files) | 0 errors, 0 warnings, 0 hints — all 55 apps clean (55 `Result` blocks) + `ui` `tsc --noEmit` clean                                                |
-| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                            | 183 test files, 1000/1000 passed; coverage statements 100% (1350/1350), branches 100% (542/542), functions 100% (720/720), lines 100% (1225/1225) |
-| Build            | `npm run build`                                             | exit 0; all 55 apps built (`Complete!` × 55); `apps/appmint` 1 page → `dist/index.html`                                                           |
+| Gate             | Command                                                   | Result                                                                                                                                            |
+| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 56 passed, 0 failed (all previous specs + `template-motif`)                                                                                       |
+| Astro check      | `npm run check` (`astro check` per app; motif = 18 files) | 0 errors, 0 warnings, 0 hints — all 56 apps clean (56 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                          | 185 test files, 1015/1015 passed; coverage statements 100% (1360/1360), branches 100% (546/546), functions 100% (726/726), lines 100% (1234/1234) |
+| Build            | `npm run build`                                           | exit 0; all 56 apps built (`Complete!` × 56); `apps/motif` 1 page → `dist/index.html`                                                             |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process on the final code tree, full pass,
 `GATE_EXIT=0`; the only edits after it started were `TEMPLATES.md` /
 `README.md` / this file — no gate reads them);
-`npx openspec validate --specs` beforehand (55 passed). Provenance
-sweep: `grep -rniE 'colorlib|massive' apps/appmint` = **0 hits** (the
-source name and source site are excluded from `apps/*`, live only in
+`npx openspec validate --specs` beforehand (56 passed). Provenance
+sweep: `grep -rniE 'colorlib|mosh' apps/motif` = **0 hits** (the source
+name and source site are excluded from `apps/*`, live only in
 the spec/TEMPLATES.md/commits). Prettier `--check` clean on app + spec
 (before the gate).
+
+Iteration 55 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/motif`): sticky navbar island (brand
+  `Motif` in `font-display font-black text-primary-500
+dark:text-primary-300`, five anchors Home / About Us / Services /
+  Portfolio / Contact hidden below `lg`, `Login` pill → `#contact`,
+  Moon/Sun dark toggle), hero (`#home`, `bg-primary-500`, seeded
+  `motif-hero/1600/900` at `opacity-15`, "A Clean and Modern Template",
+  "Get your freebie template now!" → `#services`), highlights
+  (`aria-label="Highlights"`, six numbered cards 01.–06. — No1 in
+  Sales! / Online Marketing / Modern Design / Easy Customize / Fast
+  Performance / Great Support — with BadgeCheck / TrendingUp / Palette
+  (4 filled dots) / Wrench / chart-line / Lightbulb geometry), clients
+  (`#about`, "All our clients love our work" + six seeded
+  `motif-client-1..6/240/120` grayscale logos), services (`#services`,
+  "What you get if you start your business with us" + Development /
+  Design / SEO with code-xml / pen-tool / Search geometry in
+  `bg-primary-100` discs), feature cards (four tiles — No1 in Sales! /
+  Documentation inside / Modern Design / Marketing Strategist — with
+  Rocket / FileText / Palette / Target geometry), portfolio
+  (`#portfolio`, "See our Online Portfolio", six seeded
+  `motif-work-1..6/600/480` figures with gradient captions), workflow
+  ("This is how we work on Projects" + four `1.`–`4.` step badges),
+  call-to-action (`#contact`, seeded `motif-cta/1600/700` wash,
+  "Give us a shout" / "Are you Ready to have a Talk?" / "Contact Us" →
+  `#home`), footer (`bg-ink`, About Motif + inverted socials / Fast
+  links ×6 / Blog ×3 / Contact Info with MapPin+Phone+Mail geometry,
+  `Copyright © <year> Motif. All rights reserved.` + `♥` line + Component
+  Dock credit).
+- **Exactly one React island** (asserted in the build-output test):
+  `Navbar` (dark flip). Everything else static `.astro` — the design has
+  a single behaviour.
+- Tokens: the full blue `--color-primary-50…900` ramp (brand
+  `500 #4a7aec`, light `200 #b9caf8`, `800 #273f8f`) redeclared in
+  `@theme static` AFTER the shared `tokens.css` import (later `@theme`
+  wins → build test asserts shared indigo `#4f46e5` **absent**), ink
+  `#211b31`, muted `#404551`, paper `#f1f2f3`, Roboto 400–900 via Google
+  Fonts. `static` keeps declared-but-unused tokens (muted, the unused
+  blue steps) shipping for the assertions.
+- Static fidelity: the hero + CTA ButtonLink class sets were resolved
+  with the **real `tailwind-merge`** (scratch script against the repo
+  dependency) rather than eyeballed — `h-10 text-sm` survive, the base
+  `rounded-lg px-4 bg-primary-600 hover:bg-primary-700` conflicts drop,
+  `focus-visible:ring-primary-500/40` stays; the resolved set ships in
+  twMerge order (asserted verbatim).
+- `Icon.astro` (paths/circles/dots/rects) renders the 15 static lucide
+  geometries; Moon/Sun live inside the Navbar island; social brand SVG
+  paths copied 1:1 from the React `SocialLinks` (3 `aria-label`s in the
+  footer, asserted).
+- Gotchas found/fixed:
+  - `LineChart` is a deprecated lucide alias re-exporting
+    **`chart-line`** — geometry taken from the canonical module
+    (`M3 3v16a2 2 0 0 0 2 2h16` + `m19 9-5 5-4-4-3 3`); `Code2` →
+    `code-xml` (same as upleap).
+  - heterogeneous `.astro` frontmatter arrays must declare every key
+    the template reads (`dots`, `circles`, `rects` explicitly on the
+    entries that lack them) or `astro check` flags the missing property
+    (same trap as appmint/pitchly).
+  - Astro trims the step-badge whitespace: the built HTML ships
+    `>1.</span>` (not `> 1. </span>`); the two-digit highlights numerals
+    (`>01.</span>`) keep the assertion unambiguous.
+  - footer blurb is recreation copy: the React reference says "built
+    with React", this port says "built with Astro" (the stack it
+    actually ships) — documented in the spec.
+- Bookkeeping: spec `openspec/specs/template-motif/spec.md` (15
+  requirements incl. island budget + static-verification strategy, 16
+  scenarios, 15-item checklist `[x]`), TEMPLATES.md line 77 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 56 · wip 0 ·
+  todo 2872 (README regenerated), this file → iteration 55.
+- All new files Prettier-formatted (`npx prettier --write apps/motif
+openspec/specs/template-motif`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 54 fidelity notes:
 
@@ -923,13 +998,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Mosh** → `apps/motif` (react demo: componentdock-demo-motif.surge.sh) — category "App Landing Page"
-2. **Nexus** → `apps/synapse` (react demo: componentdock-demo-synapse.surge.sh) — category "App Landing Page"
-3. **One Page Wordpress Themes** → `apps/onepage` (react demo: componentdock-demo-onepage.surge.sh) — category "App Landing Page"
+1. **Nexus** → `apps/synapse` (react demo: componentdock-demo-synapse.surge.sh) — category "App Landing Page"
+2. **One Page Wordpress Themes** → `apps/onepage` (react demo: componentdock-demo-onepage.surge.sh) — category "App Landing Page"
+3. **Prantokon** → `apps/appdeck` (react demo: componentdock-demo-appdeck.surge.sh) — category "App Landing Page"
 
-2,873 entries not started (README status: total 2928 · done 55 · wip 0 ·
-todo 2873 — measured from `node scripts/readme-status.mjs` after marking
-the Massive entry done). Duplicate source lines stay
+2,872 entries not started (README status: total 2928 · done 56 · wip 0 ·
+todo 2872 — measured from `node scripts/readme-status.mjs` after marking
+the Mosh entry done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

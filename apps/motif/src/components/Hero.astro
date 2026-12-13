@@ -1,0 +1,31 @@
+---
+/**
+ * Hero — static band: seeded full-bleed photo wash (opacity-15) under the
+ * blue gradient-free `bg-primary-500` surface, headline, blurb and the
+ * hand-merged ButtonLink CTA (real tailwind-merge resolution keeps
+ * `h-10 text-sm`, drops the base `rounded-lg px-4 bg-primary-600`).
+ */
+const blurb =
+  'Etiam nec odio vestibulum est mattis effic iturut magna. Pellentesque sit am et tellus blandit. Etiam nec odio vestibul.'
+const ctaClasses =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-white px-10 py-3.5 text-primary-500 hover:bg-primary-50'
+---
+
+<section id="home" class="relative overflow-hidden bg-primary-500 py-24 sm:py-32">
+  <div
+    class="absolute inset-0 opacity-15"
+    style="background-image: url('https://picsum.photos/seed/motif-hero/1600/900'); background-size: cover; background-position: center;"
+    aria-hidden="true"
+  ></div>
+  <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
+    <h1 class="font-display text-4xl font-black leading-tight text-white sm:text-5xl">
+      A Clean and Modern Template
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl leading-relaxed text-primary-100">{blurb}</p>
+    <div class="mt-9">
+      <a href="#services" class={ctaClasses}>
+        Get your freebie template now!
+      </a>
+    </div>
+  </div>
+</section>
