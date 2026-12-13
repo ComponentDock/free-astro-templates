@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   teal ramp, green accent, skyblue, limegreen and ink. The app's scale is
+   declared AFTER the shared tokens.css import, so later @theme wins and the
+   shared `#6366f1`/`#4f46e5` pair is replaced by the app's own ramp. */
+@theme static {
+  /* Soar brand colors — measured from the reference stylesheet:
+     a domain & hosting theme with a teal #2ebdc4 primary, a green
+     #68e5b2 accent (hero diagonal gradient), light-blue #78d5ef
+     buttons, and green #22d47b accents. */
+  --color-primary-50: #e6fbfc;
+  --color-primary-100: #c4f4f6;
+  --color-primary-200: #92e9ee;
+  --color-primary-300: #5fd9e1;
+  --color-primary-400: #2ebdc4;
+  --color-primary-500: #27a7ad;
+  --color-primary-600: #1f878c;
+  --color-primary-700: #1b6d71;
+  --color-primary-800: #17575a;
+  --color-primary-900: #13474a;
+
+  /* Green accent (hero gradient end + accents). */
+  --color-accent-300: #a3f0d0;
+  --color-accent-400: #85eac2;
+  --color-accent-500: #68e5b2;
+  --color-accent-600: #3fd698;
+
+  /* Light-blue button color (.btn-primary). */
+  --color-skyblue: #78d5ef;
+
+  /* Green CTA accent (domain search). */
+  --color-limegreen: #22d47b;
+
+  --color-ink: #3a4348;
+
+  /* Poppins (body) + Work Sans (display) via Google Fonts <link> in
+     index.astro — matching the reference font pairing. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+}

@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 57 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 60 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -30,31 +30,114 @@
   iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`; iteration 53 =
   `apps/embark`; iteration 54 = `apps/appmint`; iteration 55 =
   `apps/motif`; iteration 56 = `apps/synapse`; iteration 57 = `apps/onepage`;
-  iteration 58 = `apps/appdeck`; iteration 59 = `apps/verve`.
-- **Current template:** `apps/verve` — DONE and marked `[x]` in TEMPLATES.md.
-  (Iterations 58 + 59 landed in the same run: `apps/appdeck`, then `apps/verve`.)
+  iteration 58 = `apps/appdeck`; iteration 59 = `apps/verve`; iteration 60 =
+  `apps/soar`.
+- **Current template:** `apps/soar` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 59 — `apps/verve`)
+## Last gates (measured 2026-12-13, iteration 60 — `apps/soar`)
 
-| Gate             | Command                                                   | Result                                                                                                                                            |
-| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                           | 60 passed, 0 failed (all previous specs + `template-verve`)                                                                                       |
-| Astro check      | `npm run check` (`astro check` per app; verve = 19 files) | 0 errors, 0 warnings, 0 hints — all 60 apps clean (60 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                          | 194 test files, 1065/1065 passed; coverage statements 100% (1405/1405), branches 100% (562/562), functions 100% (753/753), lines 100% (1275/1275) |
-| Build            | `npm run build`                                           | exit 0; all 60 apps built (`Complete!` × 60); `apps/verve` 1 page → `dist/index.html`                                                             |
+| Gate             | Command                                                  | Result                                                                                                                                            |
+| ---------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 61 passed, 0 failed (all previous specs + `template-soar`)                                                                                        |
+| Astro check      | `npm run check` (`astro check` per app; soar = 25 files) | 0 errors, 0 warnings, 0 hints — all 61 apps clean (61 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                         | 199 test files, 1087/1087 passed; coverage statements 100% (1434/1434), branches 100% (568/568), functions 100% (771/771), lines 100% (1303/1303) |
+| Build            | `npm run build`                                          | exit 0; all 61 apps built (`Complete!` × 61); `apps/soar` 1 page → `dist/index.html`                                                              |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process, full pass, `GATE_EXIT=0`, on the
 final Prettier-formatted tree; the only edits after it started were
-`TEMPLATES.md` / `README.md` / this file — no gate reads them);
-`npx openspec validate --specs` beforehand (60 passed). Provenance
-sweeps: `grep -rniE 'colorlib|prantokon|wordpress' apps/appdeck` and
-`grep -rniE 'colorlib|racks|wordpress' apps/verve` = **0 hits** (the
-source names and source site are excluded from `apps/*`, live only in
-the spec/TEMPLATES.md/commits). Prettier `--check` clean on both apps +
-specs + TEMPLATES/README/PIPELINE.
+`TEMPLATES.md` / `README.md` / this file — no gate reads them). The
+first gate run failed on coverage only — `HowItWorksTabs`' defensive
+`{Icon ? <Icon /> : null}` left one branch uncovered (99.82%); the tab
+icons moved into the tab data (`icon: <ServerIcon />`) so no dead
+branch exists, and the second full gate passed clean. `npx openspec
+validate --specs` beforehand (61 passed). Provenance sweep:
+`grep -rniE 'colorlib|raptor|wordpress' apps/soar` (excluding
+dist/node_modules/.astro) = **0 hits** (the source name and source site
+are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
+Prettier `--check` clean on apps/soar + spec + TEMPLATES/README/PIPELINE.
+
+Iteration 60 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/soar`): sticky navbar island (brand `Soar`
+  in `font-display text-2xl font-bold tracking-wide text-primary-400
+dark:text-primary-300`, four anchors Home / Domain / Pricing / Contact
+  hidden below `lg`, shared ui `ButtonLink` "Get started" pill →
+  `#pricing`, Moon/Sun dark flip), hero (`#home`,
+  `bg-gradient-to-br from-primary-400 to-accent-500` teal→green,
+  "Design. Development. Hosting." + blurb, white pill "Get started" →
+  `#pricing` and outlined "Get domain" → `#domain` with the lucide
+  Search glyph `mr-2 h-4 w-4`), domain search (`#domain`, "Domains" /
+  "Get A Domain Name" / "With FREE Email, DNS, Theft Protection…" +
+  form island + TLD list `.com $9.75 / .net $9.90 / .biz $8.95 /
+.me $7.95`), services (`#services`, "Why choose us" + three 90px
+  tinted circle cards — 100% Uptime Guarantee (Globe,
+  `bg-primary-50 text-primary-400`) / Safe and Secured (ShieldCheck,
+  `bg-[#e1faee] text-accent-600`) / Our Dedicated Support (Headphones,
+  `bg-[#e8f8fb] text-skyblue`)), pricing (`#pricing`, "Our Best
+  Pricing" — Free $0 / Startup $19 / Premium $49 (featured, ringed) /
+  Pro $99, 16 lucide Check rows, "Enjoy All The Features" ×4), fun
+  facts (`#fun-facts`, teal→green gradient band — 10,000+ CMS
+  Installation / 200+ Awards Won / 75,000+ Registered Domains /
+  100,000+ Satisfied Customers in a `dl` with order-1/order-2),
+  testimonials (`#testimonials`, Quote glyph ×2 paths, Dennis Green /
+  Marketing Manager), how-it-works (`#how-it-works`, heading static +
+  tab island: Next gen VPS / Performance / Effectiveness pill tablist +
+  panel copy), newsletter (`#newsletter`, heading/blurb static + form
+  island), blog (`#blog`, three seeded `soar-blog-1..3/640/480` cards
+  with Calendar / User / MessageCircle meta — "August 12, 2018 ·
+  Admin · 3"), footer (`#contact`, gray-900: brand+blurb+socials /
+  Quick Links / Useful Links / Contact Information (MapPin/Phone/Mail),
+  `© <year> Soar. All rights reserved.` + Component Dock credit).
+- **Exactly four React islands** (asserted in the build-output test):
+  `Navbar` (dark flip), `DomainSearchForm` (controlled query cleared on
+  submit), `HowItWorksTabs` (tablist + tabpanel swap), `NewsletterForm`
+  (controlled email cleared on submit). Everything else static
+  `.astro` — the forms' sections split into static shell + island so no
+  static content ships inside an island.
+- Tokens: teal `primary` ramp 50–900 (brand `400 #2ebdc4`) + green
+  `accent` 300–600 (hero gradient end `500 #68e5b2`) + `skyblue
+#78d5ef` + `limegreen #22d47b` + ink `#3a4348` redeclared
+  `@theme static` after shared `tokens.css` → build test asserts shared
+  `#6366f1` **absent**; Poppins (sans) + Work Sans (display) via one
+  Google Fonts link.
+- Static fidelity: the two hero CTAs plus both pricing CTA variants and
+  all three Card/CardContent sets were resolved with the **real
+  `tailwind-merge`** (scratch script) — `h-10 mt-6` survive, base
+  `rounded-lg px-4 font-medium p-4 pt-2` / `bg-primary-600` /
+  `border-gray-200` conflicts drop exactly as React's `cn()` does; sets
+  asserted verbatim in the built HTML. The Navbar island imports the
+  shared `ButtonLink` so its pill merges at runtime like the reference.
+- `Icon.astro` gained a `lines` slot (lucide Server/Gauge dots) alongside
+  paths/rects/circles; Moon/Sun, Search, Server/Gauge/Zap and Send live
+  inside the islands as inlined SVG; the three social brand SVG paths
+  copied 1:1 (3 `aria-label`s asserted).
+- Gotchas found/fixed:
+  - Astro ships the fonts `<link>` href with a **raw** `&family=…`
+    (this build did not escape it) — the assertion matches what ships;
+    the `<title>` expression **does** ship `Soar — Domain &amp;
+Hosting Template`.
+  - `toHaveAccessibleName('howitworks-tab-0')` resolves aria-labelledby
+    to the referenced tab's text ("Next gen VPS"), not the id — assert
+    `toHaveAttribute('aria-labelledby', …)` instead.
+  - jsdom's default `location.href` here is `http://localhost:3000/`,
+    not `about:blank` — the no-navigation test captures the href before
+    submit and compares after.
+  - The first blog-title assertion was a substring not anchored at the
+    text start (`>Pointing…` vs `Even the all-powerful Pointing…`);
+    the build test now asserts the full title as it ships.
+- Bookkeeping: spec `openspec/specs/template-soar/spec.md` (14
+  requirements incl. island budget + provenance, 18 scenarios, 19-item
+  checklist `[x]`), TEMPLATES.md — the Raptor source line appears 4×
+  and **all four duplicates** marked `[x]` (duplicate rule), `node
+scripts/readme-status.mjs` → 2928 total · done 70 · wip 0 · todo
+  2858 (README regenerated), this file → iteration 60.
+- All new files Prettier-formatted (`npx prettier --write apps/soar
+openspec/specs/template-soar`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 59 fidelity notes:
 
@@ -1233,14 +1316,14 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Raptor** → `apps/soar` (react demo: componentdock-demo-soar.surge.sh) — category "App Landing Page"
-2. **Sasu** → `apps/driven` (react demo: componentdock-demo-driven.surge.sh) — category "App Landing Page"
-3. **Selene** → `apps/blush` (react demo: componentdock-demo-blush.surge.sh) — category "App Landing Page"
+1. **Sasu** → `apps/driven` (react demo: componentdock-demo-driven.surge.sh) — category "App Landing Page"
+2. **Selene** → `apps/blush` (react demo: componentdock-demo-blush.surge.sh) — category "App Landing Page"
+3. **Sierra** → `apps/violet` (react demo: componentdock-demo-violet.surge.sh) — category "App Landing Page"
 
-2,862 entries not started (README status: total 2928 · done 66 · wip 0 ·
-todo 2862 — measured from `node scripts/readme-status.mjs` after marking
-the Prantokon and Racks entries done; both source lines appear 4× in
-TEMPLATES.md and all their duplicates were marked `[x]` per the duplicate
+2,858 entries not started (README status: total 2928 · done 70 · wip 0 ·
+todo 2858 — measured from `node scripts/readme-status.mjs` after marking
+the four Raptor entries done; the Raptor source line appears 4× in
+TEMPLATES.md and all its duplicates were marked `[x]` per the duplicate
 rule — each set maps to a single app). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.

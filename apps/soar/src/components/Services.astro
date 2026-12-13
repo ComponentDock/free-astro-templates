@@ -1,0 +1,80 @@
+---
+/**
+ * Services — static `#services` band: "Why choose us" + three tinted
+ * 90px icon circle cards (Globe / ShieldCheck / Headphones lucide
+ * geometry). No JS.
+ */
+import Icon from './Icon.astro'
+
+const services = [
+  {
+    title: '100% Uptime Guarantee',
+    blurb:
+      'Even the all-powerful Pointing has no control about the blind texts — an almost unorthographic view of what is possible.',
+    iconClass: 'bg-primary-50 text-primary-400',
+    paths: ['M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20', 'M2 12h20'],
+    circles: [{ cx: 12, cy: 12, r: 10 }],
+    rects: [] as { width: number; height: number }[],
+    lines: [] as { x1: number; x2: number; y1: number; y2: number }[],
+  },
+  {
+    title: 'Safe and Secured',
+    blurb:
+      'Even the all-powerful Pointing has no control about the blind texts — an almost unorthographic view of what is possible.',
+    iconClass: 'bg-[#e1faee] text-accent-600',
+    paths: [
+      'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+      'm9 12 2 2 4-4',
+    ],
+    circles: [] as { cx: number; cy: number; r: number }[],
+    rects: [] as { width: number; height: number }[],
+    lines: [] as { x1: number; x2: number; y1: number; y2: number }[],
+  },
+  {
+    title: 'Our Dedicated Support',
+    blurb:
+      'Even the all-powerful Pointing has no control about the blind texts — an almost unorthographic view of what is possible.',
+    iconClass: 'bg-[#e8f8fb] text-skyblue',
+    paths: [
+      'M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3',
+    ],
+    circles: [] as { cx: number; cy: number; r: number }[],
+    rects: [] as { width: number; height: number }[],
+    lines: [] as { x1: number; x2: number; y1: number; y2: number }[],
+  },
+] as const
+---
+
+<section id="services" aria-label="Services" class="bg-gray-50 py-16 sm:py-24 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-gray-400">Services</p>
+      <h2 class="mt-3 font-display text-2xl font-medium leading-snug text-gray-900 sm:text-3xl dark:text-gray-100">
+        Why choose us
+      </h2>
+    </div>
+    <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <div class="text-center">
+          <div
+            class={`mx-auto flex h-[90px] w-[90px] items-center justify-center rounded-full ${service.iconClass}`}
+          >
+            <Icon
+              paths={service.paths}
+              circles={service.circles}
+              rects={service.rects}
+              lines={service.lines}
+              class="h-9 w-9"
+            />
+          </div>
+          <h3 class="mt-6 text-lg font-semibold text-gray-900 dark:text-gray-100">
+            {service.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+            {service.blurb}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

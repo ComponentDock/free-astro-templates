@@ -1,0 +1,94 @@
+---
+/**
+ * Pricing — static `#pricing` band: four plan cards. Card / CardContent /
+ * ButtonLink class sets resolved with the real `tailwind-merge`
+ * (h-10 mt-6 survive; base rounded-lg / px-4 / font-medium / p-4 pt-2
+ * conflicts drop; the featured card's border-primary-400 replaces
+ * border-gray-200 exactly as the reference's cn() does).
+ */
+import Icon from './Icon.astro'
+
+const plans = [
+  {
+    name: 'Free',
+    price: '$0',
+    tagline: '100% free. Forever',
+    features: ['150 GB Bandwidth', '100 GB Storage', '$1.00 / GB Overages', 'All features'],
+    featured: false,
+  },
+  {
+    name: 'Startup',
+    price: '$19',
+    tagline: 'All features are included',
+    features: ['450 GB Bandwidth', '400 GB Storage', '$2.00 / GB Overages', 'All features'],
+    featured: false,
+  },
+  {
+    name: 'Premium',
+    price: '$49',
+    tagline: 'All features are included',
+    features: ['250 GB Bandwidth', '200 GB Storage', '$5.00 / GB Overages', 'All features'],
+    featured: true,
+  },
+  {
+    name: 'Pro',
+    price: '$99',
+    tagline: 'All features are included',
+    features: ['450 GB Bandwidth', '400 GB Storage', '$20.00 / GB Overages', 'All features'],
+    featured: false,
+  },
+] as const
+
+const cardClass =
+  'rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 p-0'
+const cardFeaturedClass =
+  'rounded-xl border bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 p-0 border-primary-400 ring-2 ring-primary-400/30'
+const contentClass = 'flex h-full flex-col p-8 text-center'
+const ctaBaseClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-6 rounded-full px-6 py-2.5 text-sm font-semibold transition-colors'
+const ctaFeaturedClass = `${ctaBaseClass} bg-primary-400 text-white hover:bg-primary-500`
+const ctaDefaultClass = `${ctaBaseClass} bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700`
+
+// lucide Check geometry.
+const checkPaths = ['M20 6 9 17l-5-5']
+---
+
+<section id="pricing" aria-label="Pricing" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-gray-400">Pricing Plans</p>
+      <h2 class="mt-3 font-display text-2xl font-medium leading-snug text-gray-900 sm:text-3xl dark:text-gray-100">
+        Our Best Pricing
+      </h2>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {plans.map((plan) => (
+        <div class={plan.featured ? cardFeaturedClass : cardClass}>
+          <div class={contentClass}>
+            <h3 class="font-display text-xl font-semibold text-gray-900 dark:text-gray-100">
+              {plan.name}
+            </h3>
+            <div class="mt-4 flex items-baseline justify-center gap-1">
+              <span class="font-display text-5xl font-bold text-primary-400">{plan.price}</span>
+            </div>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{plan.tagline}</p>
+            <a href="#contact" class={plan.featured ? ctaFeaturedClass : ctaDefaultClass}>
+              Get Started
+            </a>
+            <p class="mt-8 text-xs font-semibold uppercase tracking-wider text-gray-400">
+              Enjoy All The Features
+            </p>
+            <ul class="mt-4 space-y-3 text-left text-sm text-gray-600 dark:text-gray-300">
+              {plan.features.map((feature) => (
+                <li class="flex items-center gap-2">
+                  <Icon paths={checkPaths} class="h-4 w-4 shrink-0 text-accent-600" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
