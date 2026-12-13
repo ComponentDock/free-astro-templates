@@ -1,0 +1,33 @@
+---
+/**
+ * Icon — renders a lucide geometry (paths + optional circles) as an inline
+ * SVG. Static `.astro` markup; no JS. Geometries are extracted from the
+ * reference repo's lucide-react icon modules.
+ */
+interface Props {
+  paths?: string[]
+  circles?: { cx: number; cy: number; r: number }[]
+  class?: string
+}
+
+const { paths = [], circles = [], class: className = 'h-12 w-12' } = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d}></path>
+  ))}
+  {circles.map((circle) => (
+    <circle cx={circle.cx} cy={circle.cy} r={circle.r}></circle>
+  ))}
+</svg>

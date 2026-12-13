@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so the declared-but-unused accent tokens (aqua, skyblue, violet,
+   sun) still ship in the built stylesheet — the build test asserts them. */
+@theme static {
+  /* Nodely brand colors — from the reference stylesheet (style.css):
+     primary orange #ff4800 (buttons, accents, h1 span), light section
+     backgrounds #f9f9ff and #f0e9ff, footer strip #f7f7f7, dark heading
+     text #182028, muted body text #888888, secondary accents cyan
+     #4cd3e3, blue #38a4ff, purple #7c32ff, yellow #f4e700. The full
+     primary scale is redeclared AFTER the shared tokens.css import
+     (later @theme wins), so the shared indigo never leaks into this
+     app — the build test asserts that. */
+  --color-primary-50: #fff4f0;
+  --color-primary-100: #ffe6dc;
+  --color-primary-200: #ffcbb8;
+  --color-primary-300: #ffa585;
+  --color-primary-400: #ff7a52;
+  --color-primary-500: #ff5c2b;
+  --color-primary-600: #ff4800;
+  --color-primary-700: #d63c00;
+  --color-primary-800: #a82f00;
+  --color-primary-900: #7a2200;
+
+  --color-paper: #f9f9ff;
+  --color-mist: #f0e9ff;
+  --color-fog: #f7f7f7;
+  --color-ink: #182028;
+  --color-body: #888888;
+  --color-aqua: #4cd3e3;
+  --color-skyblue: #38a4ff;
+  --color-violet: #7c32ff;
+  --color-sun: #f4e700;
+
+  /* Original fonts: "Barlow Semi Condensed" (body + headings) and
+     "Rajdhani" (blurbs, section subtext, buttons), loaded via Google
+     Fonts <link> in index.astro. */
+  --font-sans: 'Barlow Semi Condensed', ui-sans-serif, system-ui, sans-serif;
+  --font-accent: 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -25,27 +25,84 @@
   `apps/takeoff`; iteration 41 = `apps/tandem`; iteration 42 = `apps/strive`;
   iteration 43 = `apps/bundle`; iteration 44 = `apps/craftora`;
   iteration 45 = `apps/pitchly`; iteration 46 = `apps/veranda`;
-  iteration 47 = `apps/makerly`.
-- **Current template:** `apps/makerly` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 47 = `apps/makerly`; iteration 48 = `apps/nodely`.
+- **Current template:** `apps/nodely` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 47 — `apps/makerly`)
+## Last gates (measured 2026-12-13, iteration 48 — `apps/nodely`)
 
-| Gate             | Command                                                     | Result                                                                                                                                     |
-| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Spec             | `npx openspec validate --specs`                             | 48 passed, 0 failed (all previous specs + `template-makerly`)                                                                              |
-| Astro check      | `npm run check` (`astro check` per app; makerly = 22 files) | 0 errors, 0 warnings, 0 hints — all 48 apps clean (48 `Result` blocks) + `ui` `tsc --noEmit` clean                                          |
-| Lint             | `npx eslint .`                                              | exit 0, no output (gate chain continued to build)                                                                                          |
-| Tests + coverage | `npx vitest run`                                            | 161 test files, 876/876 passed; coverage statements 100% (1225/1225), branches 100% (484/484), functions 100% (639/639), lines 100% (1109/1109) |
-| Build            | `npm run build`                                             | exit 0; all 48 apps built (`Complete!` × 48); `apps/makerly` 1 page → `dist/index.html`                                                    |
+| Gate             | Command                                                    | Result                                                                                                                                          |
+| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 49 passed, 0 failed (all previous specs + `template-nodely`)                                                                                    |
+| Astro check      | `npm run check` (`astro check` per app; nodely = 20 files) | 0 errors, 0 warnings, 0 hints — all 49 apps clean (49 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
+| Lint             | `npx eslint .`                                             | exit 0, no output (gate chain continued to build)                                                                                               |
+| Tests + coverage | `npx vitest run`                                           | 165 test files, 896/896 passed; coverage statements 100% (1250/1250), branches 100% (494/494), functions 100% (656/656), lines 100% (1131/1131) |
+| Build            | `npm run build`                                            | exit 0; all 49 apps built (`Complete!` × 49); `apps/nodely` 1 page → `dist/index.html`                                                          |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, full pass, ~13 min);
-`npx openspec validate --specs` beforehand (48 passed). Provenance sweep:
-`grep -rni colorlib apps/makerly` = **0 hits** and
-`grep -rniE 'crafted|preview\.colorlib' apps/makerly` = **0 hits** (the
+this iteration as a background process, full pass, `GATE_EXIT=0`);
+`npx openspec validate --specs` beforehand (49 passed). Provenance sweep:
+`grep -rni colorlib apps/nodely` = **0 hits** and
+`grep -rniE 'ecobit|preview\.colorlib' apps/nodely` = **0 hits** (the
 source name and source site are excluded from `apps/*`, live only in the
 spec/TEMPLATES.md/commits).
+
+Iteration 48 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/nodely`): sticky navbar island (brand
+  `Nodely` in `text-primary-600`, four anchors Home / Features / Pricing /
+  Contact hidden below `lg`, pill `Sign up` → `#contact` with the shared
+  ButtonLink classes hand-merged, Moon/Sun dark toggle), hero (`#home`,
+  `bg-paper`, "Building Networks `For People`" with the orange span,
+  Rajdhani blurb, pill "Try for free" → `#features`, seeded
+  `nodely-hero/640/720`), features (`#features`, three `bg-paper` tiles
+  Fully Secured / Unique Design / A Volunteer with ShieldCheck /
+  PenTool (circle `r=2`) / HeartHandshake geometry via `Icon.astro`),
+  about (`#about`, `bg-mist`, photo left + "Easy To Access Social Media"
+  - outline "Learn More"), opportunity (`#opportunity`, copy
+    `lg:order-2` / photo `lg:order-1`, "With efficiency to unlock more
+    opportunities" + "Learn More" → `#pricing`), pricing (`#pricing`,
+    `bg-paper`, four plans Standard $50.00 / Business $50.00 / Premium
+    $60.00 / Ultimate $80.00 each with the same six features and a
+    hand-merged Button "Purchase Now", 24 lucide Check rows), reviews
+    (`#reviews`, 3-quote carousel island), subscribe (`#subscribe`,
+    `bg-mist`, controlled form island), clients (five names Hexlab /
+    Vantage / Northwind / Pixelcraft / Orbital), footer (`#contact`,
+    `bg-fog`, About Nodely + inverted socials / Quick Links / My Account,
+    legal bar `Copyright © 2026 Nodely.` + `♥` line, Component Dock credit).
+- **Exactly three React islands** (all `client:load`, asserted in the
+  build-output test): `Navbar` (dark flip), `Reviews` (3-quote carousel),
+  `Subscribe` (controlled email, submit prevented). Everything else static
+  `.astro`.
+- Tokens: orange `primary` full 50–900 scale redeclared after shared
+  `tokens.css` (brand `600 #ff4800`, `300 #ffa585`, `400 #ff7a52`),
+  `paper #f9f9ff`, `mist #f0e9ff`, `fog #f7f7f7`, `ink #182028`,
+  `body #888888`, accents `aqua #4cd3e3` / `skyblue #38a4ff` /
+  `violet #7c32ff` / `sun #f4e700`, Barlow Semi Condensed + Rajdhani.
+  The `@theme` block is `static` so the declared-but-unused accents ship
+  (build test asserts them and asserts indigo `#4f46e5` absent).
+- Static fidelity: the shared `Button`/`ButtonLink` class sets are
+  hand-merged into plain markup the same way `cn()`/twMerge would resolve
+  them (e.g. Navbar `Sign up` = base + `rounded-full px-6`, pricing
+  `Purchase Now` = base + `mt-8 w-full rounded-full font-accent uppercase
+tracking-wide`, rounded-lg/px-4 conflicts dropped); the footer credit
+  uses `More templates at{' '}` so the space survives Astro whitespace
+  trimming.
+- Gotchas found/fixed:
+  - lucide `pen-tool`'s first path starts with a **capital** `M`
+    (`M15.707 21.293…`) — the first test cut asserted lowercase `m15.707`
+    and failed against the real build; assert the geometry as it ships.
+  - Astro ships `<path …></path>` (never self-closing) in exported HTML —
+    substring assertions must not assume XML self-closing form.
+- Bookkeeping: spec `openspec/specs/template-nodely/spec.md` (13
+  requirements incl. 3-island budget + verification strategy, 14
+  scenarios, 13-item checklist `[x]`), TEMPLATES.md line 70 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 49 · wip 0 ·
+  todo 2879 (README regenerated), this file → iteration 48.
+- All new files Prettier-formatted (`npx prettier --write apps/nodely
+openspec/specs/template-nodely`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 47 fidelity notes:
 
@@ -71,11 +128,11 @@ Iteration 47 fidelity notes:
   testimonials (`#testimonials`, `bg-ink`, Quote glyph, 2-quote
   carousel with square chevrons + 2 dots), CTA band
   (`from-primary-500 to-primary-300`, "Get to Know Project Estimate?"
-  + dark square "Get Estimate for Free" → `#contact`), blog (`#blog`,
-  three cards meta `25 June, 2018 | By Mark Wiens`, `Read more →`),
-  footer (`#contact`, `bg-ink` — About blurb + inverted socials /
-  Navigation Links / Newsletter island, legal bar with the `♥` line,
-  Component Dock credit).
+  - dark square "Get Estimate for Free" → `#contact`), blog (`#blog`,
+    three cards meta `25 June, 2018 | By Mark Wiens`, `Read more →`),
+    footer (`#contact`, `bg-ink` — About blurb + inverted socials /
+    Navigation Links / Newsletter island, legal bar with the `♥` line,
+    Component Dock credit).
 - **Exactly three React islands** (all `client:load`, asserted in the
   build-output test): `Navbar` (dark-mode flip), `Testimonials`
   (2-quote carousel), `NewsletterForm` (controlled email, submit
@@ -99,7 +156,7 @@ Iteration 47 fidelity notes:
   the built HTML (asserted — the first cut wrongly said 8).
 - Gotchas found/fixed:
   - `Services.astro`'s frontmatter data array must stay mutable: `as
-    const` turns `paths`/`circles`/`dots` into readonly tuples that
+const` turns `paths`/`circles`/`dots` into readonly tuples that
     `astro check` rejects against `Icon.astro`'s array props.
   - the newsletter input carries `required`, so the island test types a
     valid address before clicking `Subscribe` (jsdom constraint
@@ -112,7 +169,7 @@ Iteration 47 fidelity notes:
   `node scripts/readme-status.mjs` → 2928 total · done 48 · wip 0 ·
   todo 2880 (README regenerated), this file → iteration 47.
 - All new files Prettier-formatted (`npx prettier --write apps/makerly
-  openspec/specs/template-makerly`, `--check` clean), then the full
+openspec/specs/template-makerly`, `--check` clean), then the full
   `npm run gate` was run for real (exit 0, ~13 min).
 
 Iteration 46 fidelity notes:
@@ -183,7 +240,7 @@ Iteration 46 fidelity notes:
   `700 #be123c`) in its `@theme`, plus `shadow-soft` and the component
   layer (`.btn`/`.btn-primary`/`.btn-secondary`/`.nav-active`/
   `.text-gradient`/float/phrase-swap/slide-up keyframes). The build test
-  asserts indigo `#4f46e5` **present** (this design *is* the indigo one —
+  asserts indigo `#4f46e5` **present** (this design _is_ the indigo one —
   the inverse of the usual assertion), rose `#f43f5e` present, Outfit
   loaded, and pitchly's paper `#f2fefe` absent. Outfit 300–800 via Google
   Fonts `<link>`; light-only (the React port already dropped the source's
@@ -219,7 +276,7 @@ Iteration 46 fidelity notes:
   → 2928 total · done 47 · wip 0 · todo 2881 (README regenerated), this
   file → iteration 46.
 - All new files Prettier-formatted (`npx prettier --write apps/veranda
-  openspec/specs/template-veranda`, `--check` clean), then the full
+openspec/specs/template-veranda`, `--check` clean), then the full
   `npm run gate` was run for real (exit 0).
 
 Iteration 45 fidelity notes:
@@ -476,13 +533,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Ecobit** → `apps/nodely` (react demo: componentdock-demo-nodely.surge.sh) — category "App Landing Page"
-2. **Favison** → `apps/upswing` (react demo: componentdock-demo-upswing.surge.sh) — category "App Landing Page"
-3. **Gaas** → `apps/upleap` (react demo: componentdock-demo-upleap.surge.sh) — category "App Landing Page"
+1. **Favison** → `apps/upswing` (react demo: componentdock-demo-upswing.surge.sh) — category "App Landing Page"
+2. **Gaas** → `apps/upleap` (react demo: componentdock-demo-upleap.surge.sh) — category "App Landing Page"
+3. **Itkol** → `apps/vantix` (react demo: componentdock-demo-vantix.surge.sh)
 
-2,880 entries not started (README status: total 2928 · done 48 · wip 0 ·
-todo 2880 — measured from `node scripts/readme-status.mjs` after marking
-Crafted done). Duplicate source lines stay `[ ]` until reached — when the
+2,879 entries not started (README status: total 2928 · done 49 · wip 0 ·
+todo 2879 — measured from `node scripts/readme-status.mjs` after marking
+Ecobit done). Duplicate source lines stay `[ ]` until reached — when the
 pipeline meets a duplicate of an already-built app, mark it `[x]`
 without re-doing the template.
 
