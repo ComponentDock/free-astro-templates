@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so the declared-but-unused accents (mint, accent) and font
+   tokens still ship in the built stylesheet — the build test asserts
+   them. The shared primary scale is NOT redeclared here: this design
+   keys on its own teal/cyan palette; the shared indigo only appears
+   where the shared Button's primary variant references it. */
+@theme static {
+  /* Appmint brand colors — inherited from the React reference's token
+     block: teal/cyan gradient #00e2d9 → #1193d4 with accents #81ee8e,
+     #2deab6, #00d7f2, #00c9fd; accent red #ef494d; dark navy #1a264a;
+     ink #292929. */
+  --color-aqua: #81ee8e;
+  --color-mint: #2deab6;
+  --color-teal: #00e2d9;
+  --color-cyan: #00d7f2;
+  --color-sky: #00c9fd;
+  --color-ocean: #1193d4;
+  --color-accent: #ef494d;
+  --color-navy: #1a264a;
+  --color-ink: #292929;
+
+  /* Open Sans (body) + Libre Baskerville (display serif) — Google Fonts
+     <link> in index.astro, matching the reference's font pairing. */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Libre Baskerville', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

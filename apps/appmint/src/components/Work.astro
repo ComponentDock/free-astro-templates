@@ -1,0 +1,96 @@
+---
+/**
+ * Work — static four-step process with lucide geometry discs and Step
+ * badges.
+ */
+import Icon from './Icon.astro'
+
+const steps = [
+  {
+    icon: 'pen-tool',
+    title: 'Unique Design',
+    blurb:
+      'Completely synthesize end-to-end models and emerging niches. Continually visualize long-term high-impact niches.',
+    paths: [
+      'M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z',
+      'm18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18',
+      'm2.3 2.3 7.286 7.286',
+    ],
+    circles: [{ cx: 11, cy: 11, r: 2 }],
+    rects: [],
+    lines: [],
+  },
+  {
+    icon: 'bar-chart-3',
+    title: 'Data Analysis',
+    blurb:
+      'Objectively innovate empowered manufactured products whereas parallel platforms. Holisticly predominate extensible testing procedures.',
+    paths: ['M3 3v16a2 2 0 0 0 2 2h16', 'M18 17V9', 'M13 17V5', 'M8 17v-3'],
+    circles: [],
+    rects: [],
+    lines: [],
+  },
+  {
+    icon: 'droplets',
+    title: 'Temparature Test',
+    blurb:
+      'Credibly streamline mission-critical value with multifunctional functionalities. Usefulful content for the app store experience.',
+    paths: [
+      'M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z',
+      'M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97',
+    ],
+    circles: [],
+    rects: [],
+    lines: [],
+  },
+  {
+    icon: 'gauge',
+    title: 'Show Progress',
+    blurb:
+      'Rapidiously monetize market-driven web services. Completely synthesize end-to-end models and emerging niches.',
+    paths: ['m12 14 4-4', 'M3.34 19a10 10 0 1 1 17.32 0'],
+    circles: [],
+    rects: [],
+    lines: [],
+  },
+]
+---
+
+<section aria-label="How it works" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-teal dark:text-cyan">
+        Process
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        How it work
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Rapidiously monetize market-driven web services. Completely synthesize end-to-end models and
+        emerging niches.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step, index) => (
+        <div class="relative text-center">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-teal text-teal dark:border-cyan dark:text-cyan">
+            <Icon
+              paths={step.paths}
+              circles={step.circles}
+              rects={step.rects}
+              lines={step.lines}
+              class="h-7 w-7"
+            />
+          </span>
+          <span class="mt-4 inline-block rounded-full bg-teal/10 px-3 py-1 text-xs font-bold text-teal dark:text-cyan">
+            Step {index + 1}
+          </span>
+          <h3 class="mt-3 font-display text-lg font-semibold text-ink dark:text-white">
+            {step.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{step.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

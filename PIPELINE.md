@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 53 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 54 (2026-12-13). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -28,27 +28,107 @@
   iteration 47 = `apps/makerly`; iteration 48 = `apps/nodely`;
   iteration 49 = `apps/upswing`; iteration 50 = `apps/upleap`;
   iteration 51 = `apps/vantix`; iteration 52 = `apps/landing`; iteration 53 =
-  `apps/embark`.
-- **Current template:** `apps/embark` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/embark`; iteration 54 = `apps/appmint`.
+- **Current template:** `apps/appmint` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 53 — `apps/embark`)
+## Last gates (measured 2026-12-13, iteration 54 — `apps/appmint`)
 
-| Gate             | Command                                                    | Result                                                                                                                                          |
-| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 54 passed, 0 failed (all previous specs + `template-embark`)                                                                                    |
-| Astro check      | `npm run check` (`astro check` per app; embark = 21 files) | 0 errors, 0 warnings, 0 hints — all 54 apps clean (54 `Result` blocks) + `ui` `tsc --noEmit` clean                                              |
-| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                             |
-| Tests + coverage | `npx vitest run`                                           | 180 test files, 979/979 passed; coverage statements 100% (1337/1337), branches 100% (538/538), functions 100% (712/712), lines 100% (1213/1213) |
-| Build            | `npm run build`                                            | exit 0; all 54 apps built (`Complete!` × 54); `apps/embark` 1 page → `dist/index.html`                                                          |
+| Gate             | Command                                                     | Result                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 55 passed, 0 failed (all previous specs + `template-appmint`)                                                                                     |
+| Astro check      | `npm run check` (`astro check` per app; appmint = 24 files) | 0 errors, 0 warnings, 0 hints — all 55 apps clean (55 `Result` blocks) + `ui` `tsc --noEmit` clean                                                |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                            | 183 test files, 1000/1000 passed; coverage statements 100% (1350/1350), branches 100% (542/542), functions 100% (720/720), lines 100% (1225/1225) |
+| Build            | `npm run build`                                             | exit 0; all 55 apps built (`Complete!` × 55); `apps/appmint` 1 page → `dist/index.html`                                                           |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process on the final tree, full pass,
-`GATE_EXIT=0`);
-`npx openspec validate --specs` beforehand (54 passed). Provenance sweep:
-`grep -rniE 'colorlib|launch' apps/embark` = **0 hits**
-(the source name and source site are excluded from `apps/*`, live only in
-the spec/TEMPLATES.md/commits). Prettier `--check` clean on app + spec.
+this iteration as a background process on the final code tree, full pass,
+`GATE_EXIT=0`; the only edits after it started were `TEMPLATES.md` /
+`README.md` / this file — no gate reads them);
+`npx openspec validate --specs` beforehand (55 passed). Provenance
+sweep: `grep -rniE 'colorlib|massive' apps/appmint` = **0 hits** (the
+source name and source site are excluded from `apps/*`, live only in
+the spec/TEMPLATES.md/commits). Prettier `--check` clean on app + spec
+(before the gate).
+
+Iteration 54 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/appmint`): sticky navbar island (brand
+  `Appmint` in `font-display text-teal dark:text-cyan`, eight anchors
+  Home / Features / App / Video / Screenshot / Team / Pricing / Contact
+  hidden below `lg`, Moon/Sun dark toggle), hero (`#home`,
+  `bg-gradient-to-br from-teal via-ocean to-navy`, "Welcome To Appmint
+  App Store.", "Get App Now" → `#download` / "Discover More" →
+  `#features`), features (`#features`, eyebrow "Welcome to app
+  features", "App Features", four tiles Premium Quality / Chat with
+  love / 3d Display / Rapidiously Monetize with Gem / HeartHandshake /
+  MonitorSmartphone / BadgeCheck geometry, gradient "Learn More" →
+  `#app`), app split (`#app`, "What's inside" + "All you want from
+  app", Awesome Beauty Camera / Live Chat Support / Retina Ready with
+  Camera / Headphones / Monitor geometry + seeded `appmint-app/480/640`),
+  video (`#video`, `bg-navy`, seeded `appmint-video/1600/700` wash,
+  "Description With Video", gradient Play disc with `fill-current`),
+  work (four steps Unique Design / Data Analysis / Temparature Test /
+  Show Progress with PenTool / BarChart3(→chart-column) / Droplets /
+  Gauge geometry + `Step 1..4` badges), screenshots (`#screenshot`,
+  four seeded `appmint-shot-1..4/420/760`), testimonials (two quotes —
+  Sofiya Rahman / Jason Doe — with the two-path Quote glyph),
+  download (`#download`, "Get Download Appmint app !", gradient Google
+  Play + outline App Store buttons with Play / Apple geometry), team
+  (`#team`, four seeded `appmint-team-1..4/320/320` cards), pricing
+  (`#pricing`, Basic $9 / Premium $19 `Most Popular` / Standard $14 /
+  Business $49, 16 lucide Check rows, hand-merged Button CTAs), blog
+  (no id, `aria-label="Blog"`, three cards with seeded
+  `appmint-blog-1..3/640/400` + "Read More" ×3), contact (`#contact`, "Get In Touch" + form island +
+  Visit / Call / Email / Follow cards with MapPin / Phone / Mail
+  geometry + inverted socials), footer (`bg-navy`, About Appmint +
+  inverted socials / Explore ×7 / Resources ×4 / Contact with
+  MapPin+Phone+Mail, `Copyright © <year> Appmint. All rights reserved.`
+  - `♥` line + Component Dock credit).
+- **Exactly two React islands** (both `client:load`, asserted in the
+  build-output test): `Navbar` (dark flip) and `ContactForm` (submit
+  prevented). Everything else static `.astro`.
+- Tokens: the design's own teal/cyan palette redeclared after shared
+  `tokens.css` (`teal #00e2d9`, `ocean #1193d4`, `aqua #81ee8e`,
+  `mint #2deab6`, `cyan #00d7f2`, `sky #00c9fd`, `accent #ef494d`,
+  `navy #1a264a`, `ink #292929`), Open Sans + Libre Baskerville via
+  Google Fonts, `@theme static` (mint/accent are declared-but-unused and
+  still ship — asserted). The shared indigo `#4f46e5` **does** ship
+  (inverse of the usual assertion): the shared `Button`'s primary
+  variant (`bg-primary-600`, the pricing "Choose Premium" CTA and the
+  `focus-visible:ring-primary-500/40` on every hand-merged CTA) keeps
+  `--color-primary-*` alive — the build test asserts the app palette,
+  not indigo's absence.
+- Static fidelity: the hero ×2 / Learn More / pricing Button and
+  ButtonLink class sets were resolved with the **real `tailwind-merge`**
+  (scratch script against the repo dependency) — `h-10 text-sm`
+  survive, the base `rounded-lg px-4 bg-primary-600 hover:bg-primary-700`
+  conflicts drop; the resolved sets ship in twMerge order.
+- Gotchas found/fixed:
+  - `bar-chart-3` is a deprecated lucide alias re-exporting
+    **`chart-column`** — geometry taken from the canonical module
+    (`M3 3v16a2 2 0 0 0 2 2h16` etc.).
+  - heterogeneous `.astro` frontmatter arrays must declare every key
+    the template reads — the Features entries without `rects` needed an
+    explicit `rects: []` or `astro check` flags the missing property
+    (same trap as `pitchly`).
+  - the footer blurb is recreation copy: the React reference says "built
+    with React", this port says "built with Astro" (the stack it
+    actually ships) — documented in the spec; the rest of the footer
+    copy is 1:1.
+  - `&` in frontmatter strings (pricing "SLA & security") ships
+    escaped through the expression output, matching the React
+    reference's HTML; apostrophes in markup text ship raw.
+- Bookkeeping: spec `openspec/specs/template-appmint/spec.md` (19
+  requirements incl. island budget + static-verification strategy, 21
+  scenarios, 18-item checklist `[x]`), TEMPLATES.md line 76 `[~]`→`[x]`,
+  `node scripts/readme-status.mjs` → 2928 total · done 55 · wip 0 ·
+  todo 2873 (README regenerated), this file → iteration 54.
+- All new files Prettier-formatted (`npx prettier --write apps/appmint
+openspec/specs/template-appmint`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 53 fidelity notes:
 
@@ -843,13 +923,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Massive** → `apps/appmint` (react demo: componentdock-demo-appmint.surge.sh) — category "App Landing Page"
-2. **Mosh** → `apps/motif` (react demo: componentdock-demo-motif.surge.sh) — category "App Landing Page"
-3. **Nexus** → `apps/synapse` (react demo: componentdock-demo-synapse.surge.sh) — category "App Landing Page"
+1. **Mosh** → `apps/motif` (react demo: componentdock-demo-motif.surge.sh) — category "App Landing Page"
+2. **Nexus** → `apps/synapse` (react demo: componentdock-demo-synapse.surge.sh) — category "App Landing Page"
+3. **One Page Wordpress Themes** → `apps/onepage` (react demo: componentdock-demo-onepage.surge.sh) — category "App Landing Page"
 
-2,874 entries not started (README status: total 2928 · done 54 · wip 0 ·
-todo 2874 — measured from `node scripts/readme-status.mjs` after marking
-the Launch entry done). Duplicate source lines stay
+2,873 entries not started (README status: total 2928 · done 55 · wip 0 ·
+todo 2873 — measured from `node scripts/readme-status.mjs` after marking
+the Massive entry done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

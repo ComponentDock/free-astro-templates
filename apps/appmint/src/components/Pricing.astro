@@ -1,0 +1,115 @@
+---
+/**
+ * Pricing — static four-plan table. The plan CTAs are the shared Button
+ * class set resolved with the real tailwind-merge (primary for the
+ * popular plan, outline for the rest); they carry no handler in the
+ * reference either.
+ */
+import Icon from './Icon.astro'
+
+interface Plan {
+  name: string
+  price: number
+  tagline: string
+  popular?: boolean
+  features: string[]
+  cta: string
+}
+
+const plans: Plan[] = [
+  {
+    name: 'Basic',
+    price: 9,
+    tagline: 'For individuals getting started',
+    features: ['1 app project', 'Community support', 'Basic analytics', 'Free updates'],
+    cta: 'Choose Basic',
+  },
+  {
+    name: 'Premium',
+    price: 19,
+    tagline: 'For growing app teams',
+    popular: true,
+    features: ['Unlimited projects', 'Priority support', 'Advanced analytics', 'Custom domains'],
+    cta: 'Choose Premium',
+  },
+  {
+    name: 'Standard',
+    price: 14,
+    tagline: 'For small studios',
+    features: ['5 app projects', 'Email support', 'Team analytics', 'Free updates'],
+    cta: 'Choose Standard',
+  },
+  {
+    name: 'Business',
+    price: 49,
+    tagline: 'For large organizations',
+    features: [
+      'Unlimited everything',
+      'Dedicated manager',
+      'SLA & security',
+      'Custom integrations',
+    ],
+    cta: 'Choose Business',
+  },
+]
+
+const baseButton =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 h-10 px-4 text-sm mt-8 w-full rounded-full'
+const primaryButton =
+  baseButton + ' bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+const outlineButton =
+  baseButton +
+  ' border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800'
+---
+
+<section id="pricing" aria-label="Pricing" class="bg-gray-50 py-16 sm:py-24 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-teal dark:text-cyan">Plans</p>
+      <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        Pricing Table
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Rapidiously monetize market-driven web services. Completely synthesize end-to-end models and
+        emerging niches.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {plans.map((plan) => (
+        <div
+          class:list={[
+            'relative flex flex-col rounded-2xl border bg-white p-8',
+            plan.popular
+              ? 'border-teal shadow-xl ring-2 ring-teal/30'
+              : 'border-gray-100 dark:border-gray-800 dark:bg-gray-950',
+          ]}
+        >
+          {plan.popular && (
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-aqua via-teal to-sky px-3 py-1 text-xs font-semibold text-white">
+              Most Popular
+            </span>
+          )}
+          <h3 class="font-display text-xl font-semibold text-ink dark:text-white">{plan.name}</h3>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{plan.tagline}</p>
+          <div class="mt-6 flex items-baseline gap-1">
+            <span class="font-display text-5xl font-bold text-ink dark:text-white">
+              ${plan.price}
+            </span>
+            <span class="text-sm text-gray-500">/mo</span>
+          </div>
+          <ul class="mt-6 flex-1 space-y-2.5 text-sm">
+            {plan.features.map((feature) => (
+              <li class="flex items-start gap-2 text-gray-600 dark:text-gray-400">
+                <Icon paths={['M20 6 9 17l-5-5']} class="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <button type="button" class={plan.popular ? primaryButton : outlineButton}>
+            {plan.cta}
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

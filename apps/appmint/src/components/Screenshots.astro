@@ -1,0 +1,54 @@
+---
+/**
+ * Screenshots — static gallery of four seeded phone shots.
+ */
+const screenshots = [
+  {
+    src: 'https://picsum.photos/seed/appmint-shot-1/420/760',
+    alt: 'Appmint app home screen',
+  },
+  {
+    src: 'https://picsum.photos/seed/appmint-shot-2/420/760',
+    alt: 'Appmint app analytics screen',
+  },
+  {
+    src: 'https://picsum.photos/seed/appmint-shot-3/420/760',
+    alt: 'Appmint app chat screen',
+  },
+  {
+    src: 'https://picsum.photos/seed/appmint-shot-4/420/760',
+    alt: 'Appmint app settings screen',
+  },
+]
+---
+
+<section
+  id="screenshot"
+  aria-label="Screenshots"
+  class="bg-gray-50 py-16 sm:py-24 dark:bg-gray-900"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-teal dark:text-cyan">
+        Gallery
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        Awesome Screenshot
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Rapidiously monetize market-driven web services. Completely synthesize end-to-end models and
+        emerging niches.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {screenshots.map((shot) => (
+        <img
+          src={shot.src}
+          alt={shot.alt}
+          loading="lazy"
+          class="w-full rounded-2xl border border-gray-100 object-cover shadow-md dark:border-gray-800"
+        />
+      ))}
+    </div>
+  </div>
+</section>

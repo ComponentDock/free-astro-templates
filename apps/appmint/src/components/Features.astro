@@ -1,0 +1,94 @@
+---
+/**
+ * Features — static section: four tiles with lucide geometry rendered by
+ * Icon.astro, plus the gradient "Learn More" CTA (ButtonLink class set
+ * merged with the real tailwind-merge).
+ */
+import Icon from './Icon.astro'
+
+const features = [
+  {
+    icon: 'gem',
+    title: 'Premium Quality',
+    blurb:
+      'Completely synthesize end-to-end models and emerging niches. Continually visualize long-term high-impact niches.',
+    paths: [
+      'M10.5 3 8 9l4 13 4-13-2.5-6',
+      'M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z',
+      'M2 9h20',
+    ],
+    rects: [],
+  },
+  {
+    icon: 'heart-handshake',
+    title: 'Chat with love',
+    blurb:
+      'Objectively innovate empowered manufactured products whereas parallel platforms. Holisticly predominate extensible testing procedures.',
+    paths: [
+      'M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762',
+    ],
+    rects: [],
+  },
+  {
+    icon: 'monitor-smartphone',
+    title: '3d Display',
+    blurb:
+      'Credibly streamline mission-critical value with multifunctional functionalities. Usefulful content for the app store experience.',
+    paths: [
+      'M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8',
+      'M10 19v-3.96 3.15',
+      'M7 19h5',
+    ],
+    rects: [{ x: 16, y: 12, width: 6, height: 10, rx: 2 }],
+  },
+  {
+    icon: 'badge-check',
+    title: 'Rapidiously Monetize',
+    blurb:
+      'Rapidiously monetize market-driven web services. Completely synthesize end-to-end models and emerging niches.',
+    paths: [
+      'M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z',
+      'm16 9-5.5 5.5L8 12',
+    ],
+    rects: [],
+  },
+]
+---
+
+<section id="features" aria-label="Features" class="bg-white py-16 sm:py-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-teal dark:text-cyan">
+        Welcome to app features
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        App Features
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Rapidiously monetize market-driven web services. Completely synthesize end-to-end models and
+        emerging niches.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map((feature) => (
+        <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-950">
+          <Icon paths={feature.paths} rects={feature.rects} class="mx-auto h-10 w-10 text-teal" />
+          <h3 class="mt-5 font-display text-lg font-semibold text-ink dark:text-white">
+            {feature.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {feature.blurb}
+          </p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-10 text-center">
+      <a
+        href="#app"
+        class="inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-gradient-to-r from-aqua via-teal to-sky px-8 py-3 text-white hover:opacity-90"
+      >
+        Learn More
+      </a>
+    </div>
+  </div>
+</section>

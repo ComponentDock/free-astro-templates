@@ -1,0 +1,61 @@
+---
+/**
+ * Page shell — title, Google Fonts (Open Sans + Libre Baskerville) and the
+ * section composition (navbar island in banner, sections in main, footer in
+ * contentinfo). Two islands ship, both client:load: Navbar (dark-mode flip)
+ * and ContactForm (submit prevented). Everything else is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Features from '../components/Features.astro'
+import AppSplit from '../components/AppSplit.astro'
+import Video from '../components/Video.astro'
+import Work from '../components/Work.astro'
+import Screenshots from '../components/Screenshots.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Download from '../components/Download.astro'
+import Team from '../components/Team.astro'
+import Pricing from '../components/Pricing.astro'
+import Blog from '../components/Blog.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Appmint — App Landing Template'
+const description =
+  'Appmint — a free app landing template with features, app preview, video, screenshots, testimonials, pricing, team, and a contact form, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Features />
+      <AppSplit />
+      <Video />
+      <Work />
+      <Screenshots />
+      <Testimonials />
+      <Download />
+      <Team />
+      <Pricing />
+      <Blog />
+      <Contact />
+    </main>
+    <Footer />
+  </body>
+</html>

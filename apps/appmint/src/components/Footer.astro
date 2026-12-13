@@ -1,0 +1,105 @@
+---
+/**
+ * Footer — static navy footer: About / Explore / Resources / Contact
+ * columns, inverted socials, legal bar, and the Component Dock credit.
+ * The blurb names this pipeline's stack (the React reference's footer
+ * names its own — recreation copy, not source content).
+ */
+import Icon from './Icon.astro'
+import SocialLinks from './SocialLinks.astro'
+
+const links = ['Home', 'Features', 'App', 'Video', 'Screenshot', 'Team', 'Pricing'] as const
+const resources = ['Documentation', 'Support Center', 'Changelog', 'Status'] as const
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-navy py-16 text-gray-300">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h3 class="font-display text-xl font-bold text-white">About Appmint</h3>
+        <p class="mt-4 text-sm leading-relaxed text-gray-400">
+          A free app landing template built with Astro, Tailwind CSS, and TypeScript.
+        </p>
+        <div class="mt-6">
+          <SocialLinks inverted />
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl font-bold text-white">Explore</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          {links.map((link) => (
+            <li>
+              <a
+                href={`#${link.toLowerCase()}`}
+                class="text-gray-400 transition-colors hover:text-white"
+              >
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl font-bold text-white">Resources</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          {resources.map((item) => (
+            <li>
+              <a href="#home" class="text-gray-400 transition-colors hover:text-white">
+                {item}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl font-bold text-white">Contact</h3>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={[
+                'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+              ]}
+              circles={[{ cx: 12, cy: 10, r: 3 }]}
+              class="mt-0.5 h-4 w-4 shrink-0 text-teal"
+            />
+            <span class="text-gray-400">43 Raymouth Rd. Baltemoer, London 3910</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={[
+                'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+              ]}
+              class="mt-0.5 h-4 w-4 shrink-0 text-teal"
+            />
+            <span class="text-gray-400">+1 (123) 456-7890</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']}
+              rects={[{ x: 2, y: 4, width: 20, height: 16, rx: 2 }]}
+              class="mt-0.5 h-4 w-4 shrink-0 text-teal"
+            />
+            <span class="text-gray-400">info@appmint.app</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col items-center gap-4 border-t border-white/10 pt-8 text-sm text-gray-400 sm:flex-row sm:justify-between">
+      <p>Copyright © {year} Appmint. All rights reserved.</p>
+      <p>
+        Made with <span aria-hidden="true">♥</span> by Appmint
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 py-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

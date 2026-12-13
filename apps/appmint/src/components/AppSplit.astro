@@ -1,0 +1,94 @@
+---
+/**
+ * AppSplit — static split section (icon list left, seeded preview right).
+ */
+import Icon from './Icon.astro'
+
+const items = [
+  {
+    icon: 'camera',
+    title: 'Awesome Beauty Camera',
+    blurb:
+      'Completely synthesize end-to-end models and emerging niches. Continually visualize long-term high-impact niches.',
+    paths: [
+      'M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z',
+    ],
+    circles: [{ cx: 12, cy: 13, r: 3 }],
+    rects: [],
+    lines: [],
+  },
+  {
+    icon: 'headphones',
+    title: 'Live Chat Support',
+    blurb:
+      'Objectively innovate empowered manufactured products whereas parallel platforms. Holisticly predominate extensible testing procedures.',
+    paths: [
+      'M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3',
+    ],
+    circles: [],
+    rects: [],
+    lines: [],
+  },
+  {
+    icon: 'monitor',
+    title: 'Retina Ready',
+    blurb:
+      'Credibly streamline mission-critical value with multifunctional functionalities. Usefulful content for the app store experience.',
+    paths: [],
+    circles: [],
+    rects: [{ x: 2, y: 3, width: 20, height: 14, rx: 2 }],
+    lines: [
+      { x1: 8, y1: 21, x2: 16, y2: 21 },
+      { x1: 12, y1: 17, x2: 12, y2: 21 },
+    ],
+  },
+]
+---
+
+<section id="app" aria-label="App" class="bg-gray-50 py-16 sm:py-24 dark:bg-gray-900">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-widest text-teal dark:text-cyan">
+        What's inside
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl dark:text-white">
+        All you want from app
+      </h2>
+      <p class="mt-4 max-w-xl leading-relaxed text-gray-600 dark:text-gray-400">
+        Rapidiously monetize market-driven web services. Completely synthesize end-to-end models and
+        emerging niches. Continually visualize long-term high-impact niches.
+      </p>
+      <ul class="mt-8 space-y-6">
+        {items.map((item) => (
+          <li class="flex items-start gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-aqua to-sky text-white">
+              <Icon
+                paths={item.paths}
+                circles={item.circles}
+                rects={item.rects}
+                lines={item.lines}
+                class="h-6 w-6"
+              />
+            </span>
+            <div>
+              <h3 class="font-display text-lg font-semibold text-ink dark:text-white">
+                {item.title}
+              </h3>
+              <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                {item.blurb}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="flex justify-center">
+      <img
+        src="https://picsum.photos/seed/appmint-app/480/640"
+        alt="Appmint app preview"
+        class="max-h-[32rem] w-full max-w-sm rounded-3xl object-cover shadow-2xl"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
