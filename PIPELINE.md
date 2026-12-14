@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 60 (2026-12-13). Iteration 0 = bootstrap (reference port
+- **Iteration:** 63 (2026-12-14). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -31,35 +31,71 @@
   `apps/embark`; iteration 54 = `apps/appmint`; iteration 55 =
   `apps/motif`; iteration 56 = `apps/synapse`; iteration 57 = `apps/onepage`;
   iteration 58 = `apps/appdeck`; iteration 59 = `apps/verve`; iteration 60 =
-  `apps/soar`; iteration 61 = `apps/driven`; iteration 62 = `apps/blush`.
-- **Current template:** `apps/blush` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/soar`; iteration 61 = `apps/driven`; iteration 62 = `apps/blush`;
+  iteration 63 = `apps/violet`.
+- **Current template:** `apps/violet` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 62 — `apps/blush`)
+## Last gates (measured 2026-12-14, iteration 63 — `apps/violet`)
 
-| Gate             | Command                                                   | Result                                                                                                                                            |
-| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                           | 63 passed, 0 failed (all previous specs + `template-blush`)                                                                                       |
-| Astro check      | `npm run check` (`astro check` per app; blush = 18 files) | 0 errors, 0 warnings, 0 hints — all 63 apps clean (63 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                          | 205 test files, 1119/1119 passed; coverage statements 100% (1465/1465), branches 100% (582/582), functions 100% (789/789), lines 100% (1332/1332) |
-| Build            | `npm run build`                                           | exit 0; all 63 apps built (`Complete!` × 63); `apps/blush` 1 page → `dist/index.html`                                                             |
+| Gate             | Command                                                    | Result                                                                                                                                            |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 64 passed, 0 failed (all previous specs + `template-violet`)                                                                                      |
+| Astro check      | `npm run check` (`astro check` per app; violet = 15 files) | 0 errors, 0 warnings, 0 hints — all 64 apps clean (64 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                           | 207 test files, 1131/1131 passed; coverage statements 100% (1475/1475), branches 100% (586/586), functions 100% (795/795), lines 100% (1341/1341) |
+| Build            | `npm run build`                                            | exit 0; all 64 apps built (`Complete!` × 64); `apps/violet` 1 page → `dist/index.html`                                                            |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, full pass, `GATE_EXIT=0`, on the
-final Prettier-formatted tree; the only edits after it started were
-`TEMPLATES.md` / `README.md` / the spec checklist / this file — no gate
-reads them). The first full test run failed on exactly one assertion:
-the footer credit was written as `More templates at` + newline + `<a>`
-in `Footer.astro`, and Astro trimmed the newline to
-`More templates at<a` while the assertion (and the React reference)
-expect a space; the source now keeps the credit on one line and the
-second full gate passed clean. `npx openspec validate --specs` after
-the checklist flip (63 passed). Provenance sweep:
-`grep -rniE 'colorlib|sasu|selene|wordpress' apps/blush` (excluding
+this iteration as a background process, full pass, `GATE_EXIT=0`, first
+try — no assertion failures and no re-runs; the only edits after it
+started were `TEMPLATES.md` / `README.md` / the spec checklist / this
+file — no gate reads them). `npx openspec validate --specs` run
+separately (64 passed). Provenance sweep:
+`grep -rniE 'colorlib|sierra|wordpress' apps/violet` (excluding
 dist/node_modules/.astro) = **0 hits** (the source name and source site
 are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
-Prettier `--check` clean on apps/blush + spec + TEMPLATES/README/PIPELINE.
+Prettier `--check` clean on apps/violet + spec + TEMPLATES/README/PIPELINE.
+The lockfile registers the new workspace
+(`grep -c "free-astro-templates/violet" package-lock.json` = 2).
+
+Iteration 63 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/violet`): sticky navbar island (brand
+  `Violet` in `font-display text-2xl font-bold tracking-wide
+text-primary-400`, five anchors Home / Features / Testimonials / Team
+  / Contact hidden below `lg`, Moon/Sun dark flip — the React navbar
+  carries no pill, so none was added), hero (`#home`, the blue→purple
+  `bg-gradient-to-br from-accent-400 via-primary-400 to-primary-600`
+  band, "Choose a powerful design for your Start-up" + "Get your
+  freebie template now!" + white **Discover** pill with lucide Rocket
+  geometry), features (`#features` — "Discover the features" / "We are
+  young but bold" + 3 cards Brand Identity / Online Marketing / Social
+  Media with Palette (4 filled dots) / Megaphone / Share2 (3 circles +
+  2 crossing lines) gradient-circle icons, blurb, **Read More** →
+  `#contact` + ArrowRight), testimonials (`#testimonials` — "They are
+  the best", white quote card with the two lucide Quote marks, Chriss
+  Turner / CEO Enterprise), team (`#team` — "We build a strong team of
+  great people" + Maya Chen / Jonas Weber / Ava Patel cards with seeded
+  `violet-team-1..3/400/300` avatars), contact (`#contact` — "Get in
+  touch, send us an e-mail or call us" + `mailto:hello@violet.app` /
+  `tel:+155****2026` rows with Mail/Phone geometry + the **Used
+  worldwide** card: dotted `radial-gradient(circle, #9b8aff 1.5px,
+transparent 1.5px)` background and four MapPin markers New York /
+  London / Dubai / Singapore), footer (brand + blurb + SocialLinks +
+  Product / Company / Support widget columns + `© <year> Violet.` +
+  Component Dock credit). **Exactly 1 island** (asserted): `Navbar` —
+  every other band is static `.astro` with zero client JS. Tokens:
+  purple ramp 50–600 (brand `#9b8aff`) + blue accent `#6ebdfe` + `smoke
+#7c8d93` + `ink #0b1033`, `@theme static` after shared tokens (build
+  test asserts `#6366f1` absent), Open Sans + Roboto. Copy paraphrase
+  (documented in the spec): the footer blurb now says "crafted with
+  Astro and Tailwind CSS". Spec `openspec/specs/template-violet` (11
+  requirements / 12 scenarios / 15-item checklist `[x]`); TEMPLATES.md —
+  Sierra appears 1×, marked `[x]`; `node scripts/readme-status.mjs` →
+  2928 total · done 74 · wip 0 · todo 2854 (README regenerated);
+  PIPELINE.md → iteration 63.
 
 Iteration 62 fidelity notes:
 
@@ -1428,13 +1464,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Sierra** → `apps/violet` (react demo: componentdock-demo-violet.surge.sh) — category "App Landing Page"
-2. **Standout** → `apps/postie` (react demo: componentdock-demo-postie.surge.sh) — category "App Landing Page"
-3. **Susan** → `apps/showkit` (react demo: componentdock-demo-showkit.surge.sh) — category "App Landing Page"
+1. **Standout** → `apps/postie` (react demo: componentdock-demo-postie.surge.sh) — category "App Landing Page"
+2. **Susan** → `apps/showkit` (react demo: componentdock-demo-showkit.surge.sh) — category "App Landing Page"
+3. **Transcend** → `apps/chroma` (react demo: componentdock-demo-chroma.surge.sh) — category "App Landing Page"
 
-2,855 entries not started (README status: total 2928 · done 73 · wip 0 ·
-todo 2855 — measured from `node scripts/readme-status.mjs` after marking
-the Selene entry done; the Selene source line appears 1× in
+2,854 entries not started (README status: total 2928 · done 74 · wip 0 ·
+todo 2854 — measured from `node scripts/readme-status.mjs` after marking
+the Sierra entry done; the Sierra source line appears 1× in
 TEMPLATES.md). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
