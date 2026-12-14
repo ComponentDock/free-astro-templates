@@ -1,0 +1,42 @@
+---
+/**
+ * AppSplit — static `#about` band on the paper background: the seeded
+ * showcase image, the "Built for every device" copy and the "Get
+ * started" CTA. The reference grid carries the showcase image twice
+ * (image | text, then image) — ported 1:1 from the React pipeline.
+ */
+---
+
+<section id="about" class="bg-paper py-20 dark:bg-gray-900">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
+      <div class="absolute -inset-4 rounded-2xl bg-brand/10" aria-hidden="true"></div>
+      <img
+        src="https://picsum.photos/seed/wordpressapp-split/1200/900"
+        alt="WordpressApp on a laptop and phone"
+        class="relative w-full rounded-xl object-cover shadow-xl"
+      />
+    </div>
+    <div>
+      <h2 class="text-3xl font-bold text-ink dark:text-white">Built for every device</h2>
+      <p class="mt-6 max-w-lg text-base leading-relaxed text-mist dark:text-gray-400">
+        One seamless experience across your phone, tablet, and desktop. Sync your data everywhere
+        and pick up right where you left off.
+      </p>
+      <a
+        href="#contact"
+        class="mt-8 inline-block rounded bg-brand px-7 py-3 text-sm font-semibold text-white transition-colors hover:brightness-95"
+      >
+        Get started
+      </a>
+    </div>
+    <div class="relative">
+      <div class="absolute -inset-4 rounded-2xl bg-brand/10" aria-hidden="true"></div>
+      <img
+        src="https://picsum.photos/seed/wordpressapp-split/1200/900"
+        alt="WordpressApp on a laptop and phone"
+        class="relative w-full rounded-xl object-cover shadow-xl"
+      />
+    </div>
+  </div>
+</section>

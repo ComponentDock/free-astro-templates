@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 68 (2026-12-14). Iteration 0 = bootstrap (reference port
+- **Iteration:** 69 (2026-12-14). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -34,11 +34,94 @@
   `apps/soar`; iteration 61 = `apps/driven`; iteration 62 = `apps/blush`;
   iteration 63 = `apps/violet`; iteration 64 = `apps/postie`;
   iteration 65 = `apps/showkit`; iteration 66 = `apps/chroma`;
-  iteration 67 = `apps/blueprint`; iteration 68 = `apps/boost`.
-- **Current template:** `apps/boost` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 67 = `apps/blueprint`; iteration 68 = `apps/boost`;
+  iteration 69 = `apps/wordpressapp`.
+- **Current template:** `apps/wordpressapp` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 68 — `apps/boost`)
+## Last gates (measured 2026-12-14, iteration 69 — `apps/wordpressapp`)
+
+| Gate             | Command                                                          | Result                                                                                                                                            |
+| ---------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                                  | 70 passed, 0 failed (all previous specs + `template-wordpressapp`)                                                                                |
+| Astro check      | `npm run check` (`astro check` per app; wordpressapp = 15 files) | 0 errors, 0 warnings, 0 hints — all 70 apps clean (70 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                                   | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                                 | 223 test files, 1216/1216 passed; coverage statements 100% (1549/1549), branches 100% (608/608), functions 100% (840/840), lines 100% (1409/1409) |
+| Build            | `npm run build`                                                  | exit 0; all 70 apps built (`Complete!` × 70); `apps/wordpressapp` 1 page → `dist/index.html` (23,208 B)                                           |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree (first attempt `GATE_EXIT=0`; after Prettier
+`--write` reformatted 5 new files the full gate was re-run on the
+final tree — `GATE_EXIT=0` again). One assertion failed mid-iteration
+(`More templates at <a href=...` — Astro collapsed the source
+line break, so the credit ran into the anchor); fixed with the
+reference's `{' '}` separator, rebuild re-verified the exact string.
+`npx openspec validate --specs` run separately (70 passed). Provenance
+sweep: `grep -rniE 'colorlib|unapp|webapp|zeedapp' apps/wordpressapp`
+(excluding dist/node_modules/.astro) = **0 hits**. Prettier `--check`
+clean on apps/wordpressapp + spec. The lockfile registers the new
+workspace (`grep -c "free-astro-templates/wordpressapp"` package-lock.json = 2).
+
+Iteration 69 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/wordpressapp`: Navbar / Hero / Features /
+  AppSplit / Footer / SocialLinks): navbar island (brand
+  `WordpressApp<span class="text-brand">.</span>` in
+  `text-xl font-bold tracking-tight text-ink`, **four** anchors Home /
+  Features / About / Contact hidden below `sm` in an
+  `aria-label="Primary"` nav, shared ui `Button variant="ghost"
+size="sm"` "Dark mode" ↔ "Light mode" toggle — text-only, no Moon/Sun),
+  hero (`#home`, `bg-gradient-to-br from-brand to-grape` + radial
+  overlay, h1 "Eye catching design &amp; sleek aesthetics" + blurb +
+  "Buy now" → `#features` (bg-punch) + "More info" → `#about`
+  (white-border outline), the phone mockup — Good Morning! +
+  `wordpressapp-avatar/64/64`, FEBRUARY calendar weekday row S M T W
+  T F S + days 1–14 with day 14 in `bg-punch`, three event rows with
+  brand dots — and the white wave `M0,48 C240,96 …` transition),
+  features (`#features`, "The Features" + six tiles Powerful Apps /
+  Strategic Partners / Business in Mind / Innovative Technologies /
+  Many Features / Easy to use with Rocket / Handshake / Briefcase /
+  Cpu / Layers / Smile geometry in `bg-brand/10` discs — same copy as
+  the React reference), app split (`#about`, `bg-paper`, the seeded
+  `wordpressapp-split/1200/900` showcase image rendered **twice**
+  (image | text, then image — ported 1:1, asserted ×2), "Built for
+  every device" + blurb + "Get started" → `#contact`), footer
+  (`#contact`, About Us / Quick Links ×5 Terms · Policy · About Us ·
+  Services · Contact Us / Follow Us (GitHub · X · LinkedIn inline-SVG
+  brand marks) / Subscribe Newsletter column with the newsletter
+  island, `© 2026 WordpressApp. All rights reserved.` + Component
+  Dock credit).
+- **Exactly 2 islands** (asserted): `Navbar` (dark flip) and
+  `NewsletterForm` (submit prevented + `form.reset()`). Every other
+  band is static `.astro`, zero client JS; the React `document.title`
+  effect → static `<title>`. Tokens: purple `brand #6a1b9a` + hot-pink
+  `punch #ec2d8e` (CTA + calendar highlight) + gradient end
+  `grape #4a148c` + `paper #f8f9fa` + `line #dee2e6` + `ink #212529` +
+  `mist #6c757d`, `@theme static` after shared tokens, Open Sans
+  300–700 via Google Fonts.
+- Shared-indigo gotcha carried over from iteration 68 (documented in
+  the build test): no primary ramp redeclared, so the shared
+  `#6366f1`/`#4f46e5`/`#4338ca` **do** ship via `@source packages/ui`
+  scanning the shared Button's literal class strings; `#eef2ff` and
+  Inter are pruned (both asserted absent).
+- `Icon.astro` (paths + rects + circles, copied from boost) renders
+  the static lucide geometries; the Send glyph lives inside the
+  NewsletterForm island as inlined SVG; the three social brand SVG
+  paths copied 1:1 (3 `aria-label`s asserted, once each).
+- Gotcha found/fixed: the footer credit line `More templates at` +
+  newline + `<a>` collapsed to `More templates at<a` in the built
+  HTML (Astro drops the inter-tag whitespace), failing one build
+  assertion; fixed with `{' '}` exactly as the boost footer uses —
+  rebuild verified the exact `More templates at <a href=...` string.
+- Bookkeeping: spec `openspec/specs/template-wordpressapp` (10
+  requirements / 13 scenarios / 12-item checklist `[x]`); TEMPLATES.md
+  — "Wordpress App Themes" appears 6× across categories, **all 6**
+  marked `[x]` (duplicate rule, matching the React repo); README
+  regenerated → 2928 total · done 95 · wip 0 · todo 2833; PIPELINE.md
+  → iteration 69.
+
+## Previous gates (measured 2026-12-14, iteration 68 — `apps/boost`)
 
 | Gate             | Command                                                   | Result                                                                                                                                            |
 | ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
