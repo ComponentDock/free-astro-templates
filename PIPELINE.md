@@ -35,11 +35,112 @@
   iteration 63 = `apps/violet`; iteration 64 = `apps/postie`;
   iteration 65 = `apps/showkit`; iteration 66 = `apps/chroma`;
   iteration 67 = `apps/blueprint`; iteration 68 = `apps/boost`;
-  iteration 69 = `apps/wordpressapp`; iteration 70 = `apps/zest`.
-- **Current template:** `apps/zest` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 69 = `apps/wordpressapp`; iteration 70 = `apps/zest`;
+  iteration 71 = `apps/archon`.
+- **Current template:** `apps/archon` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 70 — `apps/zest`)
+## Last gates (measured 2026-12-14, iteration 71 — `apps/archon`)
+
+| Gate             | Command                                                    | Result                                                                                                                                            |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 72 passed, 0 failed (all previous specs + `template-archon`)                                                                                      |
+| Astro check      | `npm run check` (`astro check` per app; archon = 18 files) | 0 errors, 0 warnings, 0 hints — all 72 apps clean (72 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                           | 229 test files, 1244/1244 passed; coverage statements 100% (1599/1599), branches 100% (622/622), functions 100% (869/869), lines 100% (1454/1454) |
+| Build            | `npm run build`                                            | exit 0; all 72 apps built (`Complete!` × 72); `apps/archon` 1 page → `dist/index.html` (33,236 B)                                                 |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`). The four
+archon test files were also run standalone first
+(`npx vitest run apps/archon --coverage.enabled=false` → 18/18) and
+again after Prettier reformatted 3 files (rebuild re-verified, 18/18).
+`npx openspec validate --specs` run separately (72 passed). Provenance
+sweeps: `grep -rniE 'colorlib|unapp|alpha-free' apps/archon` and
+`grep -rniE '\balpha\b' apps/archon` (excluding
+dist/node_modules/.astro) = **0 hits**. Prettier `--check` clean on
+apps/archon + spec. The lockfile registers the new workspace
+(`grep -c "free-astro-templates/archon"` package-lock.json = 2).
+
+Iteration 71 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/archon`: Navbar / Hero / Mission /
+  Services / News / Testimonials / Footer): navbar island (brand
+  `Archon<span class="text-brand">.</span>`, three links Home / Inner
+  Page / Contact us below `lg`, the "Dropdown" disclosure → Menu One
+  `#services` / Menu Two `#news` / Menu Three `#testimonials`, the
+  black pill "Get a quote" → `#footer`, "Dark mode" ↔ "Light mode"
+  toggle, full-screen mobile menu with the dropdown items indented
+  `pl-8`), hero (`#home`: seeded `archon-hero/1200/500` photo with the
+  overlapping blockquote at `-top-10 left-[8%]` — giant “ glyph, h1
+  "Awesome free HTML template for **modern websites**." with the
+  brand-coloured strong, `archon-adam/48/48` + cite "Adam Aderson" —
+  the bordered "Get Quote" box at `-top-10 right-[8%]` with its
+  bottom-right black button, "Share me please!" row with Facebook /
+  Twitter circles), mission (`#mission`, `bg-paper`: two alternating
+  blocks + the three counters 30,210 Share / 9,102 Likes / 40,244 Love
+  with lucide Share2 / ThumbsUp / Heart geometry), services
+  (`#services`: intro + "Contact Us" pill beside the 2×2 cards Square
+  / Technology / Brilliant Ideas / Blueprint with lucide Square / Cpu
+  / Lightbulb / DraftingCompass geometry), news (`#news`: `bg-paper`
+  band with "Ideas &amp; Publications" / "Keep up to date", four
+  `April 28, 2020` cards pulled up `-mt-28`, "Read more →" ×4, the
+  "Our Blog Posts" pill), testimonials island (`#testimonials`:
+  "What They Say" + one testimonial at a time with Prev/Next pills
+  that wrap), footer (`bg-coal`: About Us + "Learn more" pill, two
+  Navigation columns of 6 links, five social circles, the Subscribe
+  column, Recent Posts ×4 `May 3, 2020`, `© 2026 Archon. All rights
+reserved.` + Component Dock credit).
+- **Exactly 3 islands** (asserted): `Navbar` (dark flip + dropdown +
+  mobile menu), `Testimonials` (Prev/Next carousel),
+  `SubscribeForm` (EMAIL_RE validation → error `role="alert"` /
+  success `role="status"`, input cleared). Every other band is static
+  `.astro`, zero client JS; the React `document.title` effect →
+  static `<title>`. Static bands hand-merge the shared `ButtonLink`
+  classes into plain `<a>` markup (React components are not forced
+  into static pages).
+- Tokens: coral `brand #ff926b` + `brand-dark #ffa585` + full coral
+  `--color-primary-50…900` ramp (so shared Button/ButtonLink primary
+  resolves to the design coral) redeclared AFTER the shared
+  `tokens.css` import — later `@theme` wins, so the shared indigo
+  `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff` are **absent** from the
+  built stylesheet (asserted), plus `ink #000000` + `paper #f5f5f5` +
+  `mist #878787` + `coal #191919` + **`line #e6e6e6` (this app DOES
+  declare `--color-line` — unlike zest)**, `@theme static`, Montserrat
+  400–800 via Google Fonts `<link>` (asserted present; shared Inter
+  pruned).
+- `Icon.astro` (paths + rects + circles + lines) renders the static
+  lucide geometries; `BrandIcon.astro` carries the five brand SVG
+  paths 1:1 from the React `BrandIcon.tsx` (2 share circles in the
+  hero + 5 footer circles, all `aria-label`ed); island glyphs
+  (ChevronDown / Menu / X / ArrowRight) are inlined SVG paths in the
+  TSX.
+- **Documented deviation (dangling-anchor fix):** the React reference
+  links `#footer` from seven places but never sets `id="footer"` —
+  the Astro port adds the id so those anchors resolve (asserted
+  `id="footer"` and exactly 7 `href="#footer"` in the built HTML);
+  layout/copy unchanged.
+- Gotchas found/fixed:
+  - Regex literals with a bare `</a>`/`</h3>` inside terminate the
+    regex (ts 1161) — escape as `<\\/a>`; and Astro preserves source
+    line breaks inside text nodes, so `>Text</tag>` counts must run
+    against the whitespace-normalised `flat` copy (`count()` helper).
+  - `picsum.photos` occurs **6**× raw — the island's JS payload
+    carries the bare template-literal URL — so the photo count asserts
+    `src="https://picsum.photos/` (5) instead.
+  - `>Contact Us</a>` ships **2×** (services pill + the footer
+    navigation link), not 1.
+  - Prettier rewrote the hero's inline space as `{' '}` — the build
+    test still matched after rebuild.
+  - `FormEvent` is deprecated (astro check hint bar) → typed the
+    submit handler `SubmitEvent<HTMLFormElement>` per repo convention.
+- Bookkeeping: spec `openspec/specs/template-archon` (11 requirements
+  / 15 scenarios / 13-item checklist `[x]`); TEMPLATES.md — "Alpha"
+  appears 1× in the Architects category, marked `[x]`; README → 2928
+  total · done 100 · wip 0 · todo 2828; PIPELINE.md → iteration 71.
+
+## Previous gates (measured 2026-12-14, iteration 70 — `apps/zest`)
 
 | Gate             | Command                                                  | Result                                                                                                                                            |
 | ---------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1939,15 +2040,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Susan** → `apps/showkit` (react demo: componentdock-demo-showkit.surge.sh) — category "App Landing Page"
-2. **Transcend** → `apps/chroma` (react demo: componentdock-demo-chroma.surge.sh) — category "App Landing Page"
-3. **Unapp** → `apps/blueprint` (react demo: componentdock-demo-blueprint.surge.sh) — category "App Landing Page"
+1. **Ararat** → `apps/atrium` (react demo: componentdock-demo-atrium.surge.sh) — category "Architects"
+2. **Arcade** → `apps/trestle` (react demo: componentdock-demo-trestle.surge.sh) — category "Architects"
+3. **Archi** → `apps/keystone` (react demo: componentdock-demo-keystone.surge.sh) — category "Architects"
 
-2,852 entries not started (README status: total 2928 · done 76 · wip 0 ·
-todo 2852 — measured from `node scripts/readme-status.mjs` after marking
-both Standout entries done; the Standout source line appears 2× in
-TEMPLATES.md and both were marked `[x]` — the duplicate built once
-rule). Duplicate source lines stay
+2,828 entries not started (README status: total 2928 · done 100 · wip 0 ·
+todo 2828 — measured from `node scripts/readme-status.mjs` after marking
+Alpha done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

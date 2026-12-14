@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand, brand-dark, ink, paper, mist, coal, line and coral primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's coral ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Archon brand coral — the original's primary button colour. */
+  --color-brand: #ff926b;
+
+  /* Lighter coral for hover states. */
+  --color-brand-dark: #ffa585;
+
+  /* Near-black ink: headings, hero box border, CTA pills. */
+  --color-ink: #000000;
+
+  /* Light section band (mission / news / testimonials backgrounds). */
+  --color-paper: #f5f5f5;
+
+  /* Muted secondary text. */
+  --color-mist: #878787;
+
+  /* Footer charcoal. */
+  --color-coal: #191919;
+
+  /* Borders / dividers (the navbar bottom border, testimonial pills). */
+  --color-line: #e6e6e6;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand coral. */
+  --color-primary-50: #fff5f1;
+  --color-primary-100: #ffe9e1;
+  --color-primary-200: #ffd3c2;
+  --color-primary-300: #ffb99d;
+  --color-primary-400: #ffa585;
+  --color-primary-500: #ff926b;
+  --color-primary-600: #f07f56;
+  --color-primary-700: #d96843;
+  --color-primary-800: #b54f30;
+  --color-primary-900: #8f3a21;
+
+  /* Original font: "Montserrat" (Google Fonts, linked in index.astro). */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
