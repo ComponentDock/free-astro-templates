@@ -35,11 +35,86 @@
   iteration 63 = `apps/violet`; iteration 64 = `apps/postie`;
   iteration 65 = `apps/showkit`; iteration 66 = `apps/chroma`;
   iteration 67 = `apps/blueprint`; iteration 68 = `apps/boost`;
-  iteration 69 = `apps/wordpressapp`.
-- **Current template:** `apps/wordpressapp` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 69 = `apps/wordpressapp`; iteration 70 = `apps/zest`.
+- **Current template:** `apps/zest` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 69 — `apps/wordpressapp`)
+## Last gates (measured 2026-12-14, iteration 70 — `apps/zest`)
+
+| Gate             | Command                                                  | Result                                                                                                                                            |
+| ---------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 71 passed, 0 failed (all previous specs + `template-zest`)                                                                                        |
+| Astro check      | `npm run check` (`astro check` per app; zest = 11 files) | 0 errors, 0 warnings, 0 hints — all 71 apps clean (71 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                         | 225 test files, 1226/1226 passed; coverage statements 100% (1557/1557), branches 100% (610/610), functions 100% (845/845), lines 100% (1416/1416) |
+| Build            | `npm run build`                                          | exit 0; all 71 apps built (`Complete!` × 71); `apps/zest` 1 page → `dist/index.html` (20,133 B)                                                   |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`). The two
+zest test files were also run standalone against a Prettier-reformatted
+rebuild first (10/10). `npx openspec validate --specs` run separately
+(71 passed). Provenance sweep:
+`grep -rniE 'colorlib|unapp|zeedapp' apps/zest` (excluding
+dist/node_modules/.astro) = **0 hits**. Prettier `--check` clean on
+apps/zest + spec. The lockfile registers the new workspace
+(`grep -c "free-astro-templates/zest"` package-lock.json = 2).
+
+Iteration 70 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/zest`: Navbar / Hero / Demos / Cta /
+  Footer): navbar island (brand `Zest<span class="text-brand">.</span>`
+  in `text-xl font-bold tracking-tight text-ink`, **no section links** —
+  the reference navbar is brand + toggle only — shared ui `Button
+variant="ghost" size="sm"` "Dark mode" ↔ "Light mode" toggle), hero
+  (`#home`, `bg-ink` with the radial pink/violet overlay, eyebrow "SaaS
+  &amp; App Landing Template", h1 "Zest is a SaaS &amp; App Landing
+  Startups Template", blurb, white "Purchase Now" → `#demos`, the `dl`
+  counters 10 total pages / 6 home pages / 4 blog pages in
+  `rounded-[3px] … shadow-[0_0_19px_rgba(0,0,0,0.25)]` cards), demos
+  (`#demos`, `bg-paper`, "Demo Showcase" / "Choose your favorite demo"
+  - blurb — six home variant cards in `lg:grid-cols-3` then four blog
+    cards in `lg:grid-cols-4`, each a gradient-swatch tile (the original's
+    thumbnail placeholders) with a round ArrowUpRight disc over a
+    `bg-fog` bar carrying the uppercase monospace punch title, each linked
+    `#home` with `aria-label="View demo: <title>"` — 10 total), CTA
+    (`aria-label="Call to action"`, "CREATE YOUR OWN WEBSITE TODAY !" +
+    blurb + white "Purchase Now" → `#home`), footer (`border-t
+border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
+    `More templates at{' '}` Component Dock credit).
+- **Exactly 1 island** (asserted): `Navbar` (dark flip). Every other
+  band is static `.astro`, zero client JS; the React `document.title`
+  effect → static `<title>`. Tokens: brand `#f26367` + punch `#f16266`
+  - ink `#372940` + ink-strong `#444` + mist `#555` + paper `#f9f9f9`
+  - fog `#f3f3f3`, `@theme static` after shared tokens, **system sans
+    stack + mono** — no Google Fonts ships (build test asserts no
+    `fonts.googleapis.com` and no `<img>` anywhere).
+- **Documented surprise (not "fixed"):** the reference's
+  `border-line` class is **inert** — the React port declares no
+  `--color-line` token, so its navbar/footer borders fall back to
+  `currentColor`. The port ships the same class with no token and the
+  build test asserts `--color-line` and `.border-line` are absent from
+  the built stylesheet, keeping the rendering 1:1 with the reference.
+- One documented copy paraphrase: the hero blurb says "a ready-to-use
+  **Astro** app landing template … each rebuilt with **Astro**, Tailwind
+  CSS, and TypeScript" (the React reference names its own stack).
+- Static fidelity: React builds the gradient class strings with
+  template interpolation (`bg-gradient-to-br ${gradient}`); the port
+  writes them as literal strings in the `.astro` frontmatter arrays so
+  Tailwind scans every stop (`from-brand via-punch to-ink`, the
+  `fuchsia-500` / `rose-400` / `amber-300` / gray pairs), asserted
+  verbatim in the built HTML. ArrowUpRight lucide geometry
+  (`M7 7h10v10` / `M7 17 17 7`) renders inline ×10.
+- Gotchas: none new — all 10 build-output assertions matched the real
+  `dist/` on the first run, and still matched after Prettier reformatted
+  the four `.astro` files (rebuild re-verified).
+- Bookkeeping: spec `openspec/specs/template-zest` (9 requirements /
+  12 scenarios / 10-item checklist `[x]`); TEMPLATES.md — "Zeedapp"
+  appears 4×, **all 4** `[x]` (duplicate rule, matches the React repo);
+  README → 2928 total · done 99 · wip 0 · todo 2829; PIPELINE.md →
+  iteration 70.
+
+## Previous gates (measured 2026-12-14, iteration 69 — `apps/wordpressapp`)
 
 | Gate             | Command                                                          | Result                                                                                                                                            |
 | ---------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -1,0 +1,21 @@
+---
+/**
+ * Footer — static contentinfo: the copyright line and the Component
+ * Dock credit. Zero client JS (the reference footer has no form).
+ */
+const year = new Date().getFullYear()
+---
+
+<footer class="border-t border-line bg-paper py-10 dark:border-gray-800 dark:bg-gray-950">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+    <p class="text-sm font-light text-mist dark:text-gray-400">
+      Copyright © {year} Zest. All rights reserved.
+    </p>
+    <p class="text-sm font-light text-mist dark:text-gray-400">
+      More templates at{' '}
+      <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+        Component Dock
+      </a>
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,121 @@
+---
+/**
+ * Demos — static band (`#demos`): the demo showcase with six home
+ * variants and four blog layouts. Each card is a gradient swatch
+ * (placeholder for the original's thumbnail) with an ArrowUpRight
+ * disc over a monospace punch-coloured title bar. Zero client JS.
+ */
+type DemoVariant = {
+  title: string
+  gradient: string
+}
+
+const homeVariants: DemoVariant[] = [
+  {
+    title: 'Home One / background Slider',
+    gradient: 'from-brand via-punch to-ink',
+  },
+  {
+    title: 'Home Two / Paralax Slider',
+    gradient: 'from-ink via-punch to-brand',
+  },
+  {
+    title: 'Home Three / Gradiant Paralax',
+    gradient: 'from-punch via-brand to-ink',
+  },
+  {
+    title: 'Home Four / Gradiant Color',
+    gradient: 'from-brand via-fuchsia-500 to-ink',
+  },
+  {
+    title: 'Home Five / Gradiant Warm Canvas',
+    gradient: 'from-rose-400 via-brand to-amber-300',
+  },
+  {
+    title: 'Home Six / background video',
+    gradient: 'from-gray-800 via-ink to-black',
+  },
+]
+
+const blogVariants: DemoVariant[] = [
+  { title: 'blog standard', gradient: 'from-gray-200 via-gray-300 to-gray-400' },
+  { title: 'blog with sidebar', gradient: 'from-gray-100 via-gray-200 to-gray-400' },
+  { title: 'blog left sidebar', gradient: 'from-gray-200 via-gray-100 to-gray-400' },
+  { title: 'blog details', gradient: 'from-gray-300 via-gray-200 to-gray-100' },
+]
+
+function cardClasses(gradient: string) {
+  return `flex h-44 items-center justify-center bg-gradient-to-br ${gradient}`
+}
+---
+
+<section id="demos" class="bg-paper py-20 dark:bg-gray-950" aria-label="Demos">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-[0.25em] text-brand">Demo Showcase</p>
+      <h2 class="mt-4 text-3xl font-bold text-ink dark:text-white">Choose your favorite demo</h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-mist dark:text-gray-400">
+        Ten distinct layouts, faithfully rebuilt — six home page variants with slider, parallax,
+        gradient, and video backgrounds, plus four classic blog layouts.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {homeVariants.map((variant) => (
+        <article class="overflow-hidden rounded bg-white shadow-[0_0_13px_rgba(0,0,0,0.2)] transition-shadow hover:shadow-[0_0_20px_rgba(0,0,0,0.3)] dark:bg-gray-900">
+          <a href="#home" aria-label={`View demo: ${variant.title}`} class="group block">
+            <div class={cardClasses(variant.gradient)}>
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-ink transition-transform group-hover:scale-110">
+                <svg
+                  aria-hidden="true"
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
+          <div class="flex min-h-20 items-center justify-center bg-fog px-4 py-5 text-center dark:bg-gray-800">
+            <h3 class="font-mono text-sm uppercase tracking-wide text-punch">{variant.title}</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {blogVariants.map((variant) => (
+        <article class="overflow-hidden rounded bg-white shadow-[0_0_13px_rgba(0,0,0,0.2)] transition-shadow hover:shadow-[0_0_20px_rgba(0,0,0,0.3)] dark:bg-gray-900">
+          <a href="#home" aria-label={`View demo: ${variant.title}`} class="group block">
+            <div class={cardClasses(variant.gradient)}>
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-ink transition-transform group-hover:scale-110">
+                <svg
+                  aria-hidden="true"
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
+          <div class="flex min-h-20 items-center justify-center bg-fog px-4 py-5 text-center dark:bg-gray-800">
+            <h3 class="font-mono text-sm uppercase tracking-wide text-punch">{variant.title}</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

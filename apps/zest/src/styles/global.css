@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand, punch, ink, ink-strong, mist, paper and fog tokens. The app's scale
+   is declared AFTER the shared tokens.css import, so later @theme wins and
+   the shared `#6366f1`/`#4f46e5` pair is replaced by the app's own tokens.
+
+   Deliberately NO `--color-line`: the reference declares none either, so its
+   `border-line` class is inert and the border falls back to `currentColor`
+   (asserted absent from the built stylesheet). */
+@theme static {
+  /* Zest brand pink/red — the original's copy-right colour. */
+  --color-brand: #f26367;
+
+  /* Demo-title accent (the original's demo-title colour). */
+  --color-punch: #f16266;
+
+  /* Hero band background / overlay ink. */
+  --color-ink: #372940;
+
+  /* Counter numerals. */
+  --color-ink-strong: #444;
+
+  /* Counter labels and secondary body text. */
+  --color-mist: #555;
+
+  /* Light section backgrounds (demos + CTA). */
+  --color-paper: #f9f9f9;
+  --color-fog: #f3f3f3;
+
+  /* Original font: system sans stack (monospace reserved for demo titles) —
+     no webfont ships, exactly like the reference. */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
