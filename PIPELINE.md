@@ -32,32 +32,82 @@
   `apps/motif`; iteration 56 = `apps/synapse`; iteration 57 = `apps/onepage`;
   iteration 58 = `apps/appdeck`; iteration 59 = `apps/verve`; iteration 60 =
   `apps/soar`; iteration 61 = `apps/driven`; iteration 62 = `apps/blush`;
-  iteration 63 = `apps/violet`.
-- **Current template:** `apps/violet` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 63 = `apps/violet`; iteration 64 = `apps/postie`.
+- **Current template:** `apps/postie` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 63 — `apps/violet`)
+## Last gates (measured 2026-12-14, iteration 64 — `apps/postie`)
 
 | Gate             | Command                                                    | Result                                                                                                                                            |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 64 passed, 0 failed (all previous specs + `template-violet`)                                                                                      |
-| Astro check      | `npm run check` (`astro check` per app; violet = 15 files) | 0 errors, 0 warnings, 0 hints — all 64 apps clean (64 `Result` blocks)                                                                            |
+| Spec             | `npx openspec validate --specs`                            | 65 passed, 0 failed (all previous specs + `template-postie`)                                                                                      |
+| Astro check      | `npm run check` (`astro check` per app; postie = 16 files) | 0 errors, 0 warnings, 0 hints — all 65 apps clean (65 `Result` blocks)                                                                            |
 | Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                           | 207 test files, 1131/1131 passed; coverage statements 100% (1475/1475), branches 100% (586/586), functions 100% (795/795), lines 100% (1341/1341) |
-| Build            | `npm run build`                                            | exit 0; all 64 apps built (`Complete!` × 64); `apps/violet` 1 page → `dist/index.html`                                                            |
+| Tests + coverage | `npx vitest run`                                           | 209 test files, 1144/1144 passed; coverage statements 100% (1485/1485), branches 100% (590/590), functions 100% (801/801), lines 100% (1350/1350) |
+| Build            | `npm run build`                                            | exit 0; all 65 apps built (`Complete!` × 65); `apps/postie` 1 page → `dist/index.html` (34,878 B)                                                 |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, full pass, `GATE_EXIT=0`, first
-try — no assertion failures and no re-runs; the only edits after it
-started were `TEMPLATES.md` / `README.md` / the spec checklist / this
-file — no gate reads them). `npx openspec validate --specs` run
-separately (64 passed). Provenance sweep:
-`grep -rniE 'colorlib|sierra|wordpress' apps/violet` (excluding
+this iteration as a background process, `GATE_EXIT=0` on the final
+tree — Prettier ran BEFORE the gate, so no gate reads were edited after
+it started; `TEMPLATES.md` / `README.md` bookkeeping landed during the
+gate and none of the four gates read them). `npx openspec validate
+--specs` run separately (65 passed). Provenance sweep:
+`grep -rniE 'colorlib|standout|wordpress' apps/postie` (excluding
 dist/node_modules/.astro) = **0 hits** (the source name and source site
 are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
-Prettier `--check` clean on apps/violet + spec + TEMPLATES/README/PIPELINE.
-The lockfile registers the new workspace
-(`grep -c "free-astro-templates/violet" package-lock.json` = 2).
+Prettier `--check` clean on apps/postie + spec. The lockfile registers
+the new workspace (`grep -c "free-astro-templates/postie"
+package-lock.json` = 2).
+
+Iteration 64 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/postie`): sticky navbar island (brand
+  `Postie` in `font-display text-2xl font-bold tracking-wide
+text-primary-400 dark:text-primary-300`, four anchors Intro / About /
+  Features / Pricing hidden below `lg`, Moon/Sun dark flip — the React
+  navbar carries no pill, so none was added), hero (`#home`, the green
+  `bg-gradient-to-br from-primary-400 via-primary-500 to-primary-600`
+  band, "An Amazing App That Does It All." + blurb + white **Get The
+  App** pill with lucide Mail → `#pricing` + **Scroll Down** with
+  ChevronDown → `#about` + seeded `postie-hero/560/640` phone image
+  hidden below `lg`), about (`#about` — "The Most Popular And Number 1
+  Mail App." + blurb + 4 point cards Smart. / User-Friendly. /
+  Powerful. / Secure. with Zap / UserCheck (path + circle) / Shield /
+  Smartphone (rect) geometry in `bg-primary-100/60` discs), how-it-works
+  (`#process` — "How The App Works?" + 4 step cards Sign Up / Create /
+  Compose / Send with UserPlus (path + 2 lines) / MailPlus / FilePen /
+  Send geometry on `bg-primary-400` discs), features (`#features` —
+  "Loaded With Features You Would Surely Love." + 5 cards Cloud Based /
+  Voice & Video / Always Secure / Play Games / Group Chat with Cloud /
+  Video (path + rect) / Lock (rect + path) / Gamepad2 (path + 4 lines)
+  / MessagesSquare (2 paths) geometry), testimonials ("1 Million+ Users
+  Can't Be Wrong." + 3 quote cards Jordan Lee / Sam Rivera / Taylor Kim
+  with `&ldquo;` marks), pricing (`#pricing` — "Simple, transparent
+  pricing" + 3 plans Basic Free / Pro Plan $10 / Ultimate Plan $20 with
+  `border-t-[5px] border-primary-400`, 12 lucide Check rows, **Get
+  Started** ×3), footer (`bg-ink`: brand + blurb + SocialLinks +
+  Product / Company / Support widget columns + `© <year> Postie. All
+rights reserved.` + Component Dock credit). **Exactly 1 island**
+  (asserted): `Navbar` — every other band is static `.astro`, zero
+  client JS; the React `App`'s `document.title` effect is replaced by
+  the static `<title>`. Tokens: green ramp 50–600 (brand `#00a650`,
+  dark `#006933`) + ink `#121619` + smoke `#6b747b`, `@theme static`
+  after shared tokens (build test asserts `#6366f1` absent), IBM Plex
+  Sans + IBM Plex Serif. One documented copy paraphrase: footer blurb
+  now says "crafted with Astro and Tailwind CSS". Spec
+  `openspec/specs/template-postie` (12 requirements / 13 scenarios /
+  16-item checklist `[x]`); TEMPLATES.md — the Standout source line
+  appears 2× and **both duplicates** marked `[x]` (duplicate rule);
+  `node scripts/readme-status.mjs` → 2928 total · done 76 · wip 0 ·
+  todo 2852 (README regenerated); PIPELINE.md → iteration 64.
+- Gotcha found/fixed: the hero image assertion first used
+  `href="https://picsum.photos/…"` — an `<img>` ships `src=`, so the
+  first build-output run failed on that one substring; the assertion now
+  matches what ships. Everything else (including `Voice &amp; Video`
+  escaping, `&ldquo;` entities, the raw `Can't` apostrophe, `>Get
+Started</a>` ×3 and the Check ×12 count) matched the real `dist/` on
+  the first pass.
 
 Iteration 63 fidelity notes:
 
@@ -1464,14 +1514,15 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Standout** → `apps/postie` (react demo: componentdock-demo-postie.surge.sh) — category "App Landing Page"
-2. **Susan** → `apps/showkit` (react demo: componentdock-demo-showkit.surge.sh) — category "App Landing Page"
-3. **Transcend** → `apps/chroma` (react demo: componentdock-demo-chroma.surge.sh) — category "App Landing Page"
+1. **Susan** → `apps/showkit` (react demo: componentdock-demo-showkit.surge.sh) — category "App Landing Page"
+2. **Transcend** → `apps/chroma` (react demo: componentdock-demo-chroma.surge.sh) — category "App Landing Page"
+3. **Unapp** → `apps/blueprint` (react demo: componentdock-demo-blueprint.surge.sh) — category "App Landing Page"
 
-2,854 entries not started (README status: total 2928 · done 74 · wip 0 ·
-todo 2854 — measured from `node scripts/readme-status.mjs` after marking
-the Sierra entry done; the Sierra source line appears 1× in
-TEMPLATES.md). Duplicate source lines stay
+2,852 entries not started (README status: total 2928 · done 76 · wip 0 ·
+todo 2852 — measured from `node scripts/readme-status.mjs` after marking
+both Standout entries done; the Standout source line appears 2× in
+TEMPLATES.md and both were marked `[x]` — the duplicate built once
+rule). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

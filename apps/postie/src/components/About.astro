@@ -1,0 +1,67 @@
+---
+/**
+ * About — static band: heading, blurb and the 2×2 grid of point cards
+ * (Smart. / User-Friendly. / Powerful. / Secure.) with lucide icons.
+ * Every data entry declares all three geometry keys explicitly so the
+ * heterogeneous array stays type-safe under strict `astro check`.
+ */
+import Icon from './Icon.astro'
+
+const points = [
+  {
+    label: 'Smart.',
+    paths: [
+      'M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z',
+    ],
+    rects: [],
+    circles: [],
+  },
+  {
+    label: 'User-Friendly.',
+    paths: ['m16 11 2 2 4-4', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'],
+    rects: [],
+    circles: [{ cx: 9, cy: 7, r: 4 }],
+  },
+  {
+    label: 'Powerful.',
+    paths: [
+      'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+    ],
+    rects: [],
+    circles: [],
+  },
+  {
+    label: 'Secure.',
+    paths: ['M12 18h.01'],
+    rects: [{ x: 5, y: 2, width: 14, height: 20, rx: 2, ry: 2 }],
+    circles: [],
+  },
+] as const
+---
+
+<section id="about" aria-label="About" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="font-display text-3xl font-bold leading-tight text-ink dark:text-gray-100">
+        The Most Popular And Number 1 Mail App.
+      </h2>
+      <p class="mt-5 leading-relaxed text-smoke dark:text-gray-400">
+        Etiam nec odio vestibulum est mattis efficitur ut magna. Pellentesque ultricies tellus a
+        felis tincidunt, ac interdum arcu rutrum. Proin tempus lacus porta, imperdiet odio in,
+        gravida risus.
+      </p>
+    </div>
+    <ul class="grid grid-cols-2 gap-6">
+      {points.map((point) => (
+        <li class="rounded-2xl border border-primary-100 bg-gray-50 p-6 text-center dark:border-gray-800 dark:bg-gray-900">
+          <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-100/60 text-primary-400">
+            <Icon paths={point.paths} rects={point.rects} circles={point.circles} class="h-6 w-6" />
+          </span>
+          <span class="mt-4 block font-display text-lg font-semibold text-ink dark:text-gray-100">
+            {point.label}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

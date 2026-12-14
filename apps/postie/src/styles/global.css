@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   green ramp, smoke and ink. The app's scale is declared AFTER the shared
+   tokens.css import, so later @theme wins and the shared
+   `#6366f1`/`#4f46e5` pair is replaced by the app's own ramp. */
+@theme static {
+  /* Postie brand colors — from the reference stylesheet: a mail-app theme
+     with a green #00a650 primary, dark green #006933, near-black #121619,
+     on a white background. */
+  --color-primary-50: #e9f9f0;
+  --color-primary-100: #c9efda;
+  --color-primary-200: #93dfb5;
+  --color-primary-300: #4fcb89;
+  --color-primary-400: #00a650;
+  --color-primary-500: #00934a;
+  --color-primary-600: #006933;
+
+  /* Near-black ink (#121619). */
+  --color-ink: #121619;
+
+  /* Muted copy. */
+  --color-smoke: #6b747b;
+
+  /* IBM Plex Sans (body) + IBM Plex Serif (headings) via Google Fonts
+     <link> in index.astro — matching the reference font pairing. */
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'IBM Plex Serif', ui-serif, Georgia, serif;
+}

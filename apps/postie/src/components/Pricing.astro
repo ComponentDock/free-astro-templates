@@ -1,0 +1,66 @@
+---
+/**
+ * Pricing — static band: heading, blurb and the three plan cards
+ * (Basic / Pro Plan / Ultimate Plan) with lucide Check rows and a
+ * "Get Started" pill per plan.
+ */
+import Icon from './Icon.astro'
+
+const plans = [
+  {
+    name: 'Basic',
+    price: 'Free',
+    features: ['5GB Storage', '10GB Bandwidth', '1 Database', '1 E-mail Account'],
+  },
+  {
+    name: 'Pro Plan',
+    price: '$10',
+    features: ['500GB Storage', 'Unlimited Bandwidth', '10 Databases', 'Unlimited E-mail Accounts'],
+  },
+  {
+    name: 'Ultimate Plan',
+    price: '$20',
+    features: ['1TB Storage', 'Unlimited Bandwidth', '100 Databases', 'Unlimited E-mail Accounts'],
+  },
+] as const
+---
+
+<section id="pricing" aria-label="Pricing" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-gray-100">
+        Simple, transparent pricing
+      </h2>
+      <p class="mt-4 text-smoke dark:text-gray-400">
+        Start free and upgrade when you are ready. No hidden fees.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {plans.map((plan) => (
+        <div class="rounded-2xl border-t-[5px] border-primary-400 bg-gray-50 p-8 text-center shadow-lg dark:bg-gray-900">
+          <h3 class="font-display text-xl font-semibold text-ink dark:text-gray-100">
+            {plan.name}
+          </h3>
+          <div class="mt-4 flex items-baseline justify-center gap-1">
+            <span class="font-display text-5xl font-bold text-primary-400">{plan.price}</span>
+            <span class="text-sm text-smoke dark:text-gray-400">/ Per Month</span>
+          </div>
+          <ul class="mt-8 space-y-3 text-left text-sm text-smoke dark:text-gray-300">
+            {plan.features.map((feature) => (
+              <li class="flex items-center gap-2">
+                <Icon paths={['M20 6 9 17l-5-5']} class="h-4 w-4 shrink-0 text-primary-400" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#pricing"
+            class="mt-9 inline-block w-full rounded-full bg-primary-400 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-600"
+          >
+            Get Started
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
