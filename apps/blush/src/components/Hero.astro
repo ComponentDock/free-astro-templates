@@ -1,0 +1,60 @@
+---
+/**
+ * Hero — static `#home` band: "Blush The App" headline, blurb, the two
+ * store pills (Play / Apple lucide geometry) and the seeded device
+ * image on the right.
+ */
+import Icon from './Icon.astro'
+
+// lucide Play (solid pill) and Apple geometry.
+const playPaths = [
+  'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+]
+const applePaths = [
+  'M12 6.528V3a1 1 0 0 1 1-1',
+  'M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21',
+]
+---
+
+<section
+  id="home"
+  aria-label="Hero"
+  class="overflow-hidden bg-gradient-to-br from-primary-100/40 via-white to-accent-300/30 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900"
+>
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
+    <div>
+      <h1 class="font-display text-4xl font-bold leading-tight text-ink sm:text-5xl dark:text-gray-100">
+        Blush <span class="block text-primary-400">The App</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-smoke dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam ac nibh sed mi ullamcorper
+        rhoncus. Curabitur pulvinar vel augue sit amet vestibulum.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a
+          href="#pricing"
+          class="inline-flex items-center gap-2 rounded-full border-2 border-primary-400 bg-primary-400 px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-500"
+        >
+          <Icon paths={playPaths} fill="currentColor" class="h-4 w-4" />
+          available on Google Store
+        </a>
+        <a
+          href="#pricing"
+          class="inline-flex items-center gap-2 rounded-full border-2 border-primary-400 bg-transparent px-6 py-3 font-semibold text-primary-400 transition-colors hover:bg-primary-400 hover:text-white"
+        >
+          <Icon paths={applePaths} class="h-4 w-4" />
+          available on Apple Store
+        </a>
+      </div>
+    </div>
+
+    <div class="hidden justify-end lg:flex">
+      <img
+        src="https://picsum.photos/seed/blush-hero/560/640"
+        alt="Blush app on a phone screen"
+        class="h-auto w-full max-w-md rounded-3xl shadow-2xl"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>

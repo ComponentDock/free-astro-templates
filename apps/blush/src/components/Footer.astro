@@ -1,0 +1,54 @@
+---
+/**
+ * Footer — static `#contact` band: brand, the two store pills (Play /
+ * Apple lucide geometry), the SocialLinks list, the copyright line and
+ * the Component Dock credit.
+ */
+import Icon from './Icon.astro'
+import SocialLinks from './SocialLinks.astro'
+
+const year = new Date().getFullYear()
+
+// lucide Play (solid pill) and Apple geometry.
+const playPaths = [
+  'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+]
+const applePaths = [
+  'M12 6.528V3a1 1 0 0 1 1-1',
+  'M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21',
+]
+---
+
+<footer id="contact" class="bg-ink text-gray-400">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-14 text-center sm:px-6">
+    <a href="#home" class="font-display text-2xl font-bold tracking-wide text-primary-400">
+      Blush
+    </a>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a
+        href="#pricing"
+        class="inline-flex items-center gap-2 rounded-full border-2 border-primary-400 bg-primary-400 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-500"
+      >
+        <Icon paths={playPaths} fill="currentColor" class="h-4 w-4" />
+        available on Google Store
+      </a>
+      <a
+        href="#pricing"
+        class="inline-flex items-center gap-2 rounded-full border-2 border-primary-400 px-6 py-3 text-sm font-semibold text-primary-400 transition-colors hover:bg-primary-400 hover:text-white"
+      >
+        <Icon paths={applePaths} class="h-4 w-4" />
+        available on Apple Store
+      </a>
+    </div>
+    <SocialLinks />
+  </div>
+  <div class="border-t border-gray-800 py-6 text-center text-sm">
+    © {year} Blush. All rights reserved.
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

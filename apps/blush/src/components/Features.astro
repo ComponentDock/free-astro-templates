@@ -1,0 +1,121 @@
+---
+/**
+ * Features — static `#features` band: heading, blurb and the six
+ * feature cards with lucide geometry (Award / MousePointerClick /
+ * Palette / FileText / Zap / PenTool).
+ */
+import Icon from './Icon.astro'
+
+// lucide geometries.
+const awardPaths = [
+  'm15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526',
+]
+const mousePointerPaths = [
+  'M14 4.1 12 6',
+  'm5.1 8-2.9-.8',
+  'm6 12-1.9 2',
+  'M7.2 2.2 8 5.1',
+  'M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z',
+]
+const palettePaths = [
+  'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+]
+const paletteCircles = [
+  { cx: 13.5, cy: 6.5, r: 0.5, fill: 'currentColor' },
+  { cx: 17.5, cy: 10.5, r: 0.5, fill: 'currentColor' },
+  { cx: 6.5, cy: 12.5, r: 0.5, fill: 'currentColor' },
+  { cx: 8.5, cy: 7.5, r: 0.5, fill: 'currentColor' },
+]
+const fileTextPaths = [
+  'M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z',
+  'M14 2v5a1 1 0 0 0 1 1h5',
+  'M10 9H8',
+  'M16 13H8',
+  'M16 17H8',
+]
+const zapPaths = [
+  'M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z',
+]
+const penToolPaths = [
+  'm18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18',
+  'M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z',
+  'm3 3 6.586 6.586',
+]
+
+const features = [
+  {
+    title: 'No1 in Sales!',
+    blurb: 'Etiam nec odio vestibulum est mattis efficitur ut magna.',
+    paths: awardPaths,
+    circles: [{ cx: 12, cy: 8, r: 6 }],
+    rects: [],
+  },
+  {
+    title: 'Online Marketing',
+    blurb: 'Etiam nec odio vestibulum est mattis efficitur ut magna.',
+    paths: mousePointerPaths,
+    circles: [],
+    rects: [],
+  },
+  {
+    title: 'Modern Design',
+    blurb: 'Etiam nec odio vestibulum est mattis efficitur ut magna.',
+    paths: palettePaths,
+    circles: paletteCircles,
+    rects: [],
+  },
+  {
+    title: 'Documented',
+    blurb: 'Etiam nec odio vestibulum est mattis efficitur ut magna.',
+    paths: fileTextPaths,
+    circles: [],
+    rects: [],
+  },
+  {
+    title: 'Easy to use',
+    blurb: 'Etiam nec odio vestibulum est mattis efficitur ut magna.',
+    paths: zapPaths,
+    circles: [],
+    rects: [],
+  },
+  {
+    title: 'Google Font',
+    blurb: 'Etiam nec odio vestibulum est mattis efficitur ut magna.',
+    paths: penToolPaths,
+    circles: [{ cx: 11, cy: 11, r: 2 }],
+    rects: [],
+  },
+] as const
+---
+
+<section id="features" aria-label="Features" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-semibold text-ink dark:text-gray-100">
+        All the best features
+      </h2>
+      <p class="mt-5 leading-relaxed text-smoke dark:text-gray-400">
+        Etiam nec odio vestibulum est mattis efficitur ut magna. Pellentesque ultricies tellus a
+        felis tincidunt, ac interdum arcu rutrum.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <div class="rounded-2xl border border-primary-100 bg-white p-7 transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100/40 text-primary-400">
+            <Icon
+              paths={feature.paths}
+              circles={feature.circles}
+              rects={feature.rects}
+              class="h-6 w-6"
+            />
+          </span>
+          <h3 class="mt-5 font-display text-lg font-semibold text-ink dark:text-gray-100">
+            {feature.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-smoke dark:text-gray-400">{feature.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

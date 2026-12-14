@@ -1,0 +1,97 @@
+---
+/**
+ * Pricing — static `#pricing` band: three plan cards (Free / Pro /
+ * Business) with tags, Check rows and the Buy Now CTA. The Buy Now
+ * class set is the shared `ButtonLink` classes resolved with the real
+ * `tailwind-merge` (h-10 mt-9 w-full survive); lucide Check geometry
+ * inlined.
+ */
+import Icon from './Icon.astro'
+
+const plans = [
+  {
+    name: 'Free',
+    tag: 'Beginner',
+    price: 'Free',
+    features: ['2 Email Addresses', '25 GB Space', '24h Live Support', 'Documentation inside'],
+    featured: false,
+  },
+  {
+    name: 'Pro',
+    tag: 'Recommended',
+    price: '$29',
+    features: [
+      '2 Email Addresses',
+      '25 GB Space',
+      '24h Live Support',
+      'Documentation inside',
+      'SEO Plan',
+    ],
+    featured: true,
+  },
+  {
+    name: 'Business',
+    tag: 'Always',
+    price: '$59',
+    features: [
+      '2 Email Addresses',
+      '25 GB Space',
+      '24h Live Support',
+      'Documentation inside',
+      'SEO Plan',
+    ],
+    featured: false,
+  },
+] as const
+
+// ButtonLink (primary / md) + className, resolved with the real
+// tailwind-merge — exactly what the React `cn()` produces at runtime.
+const buyNowClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-9 w-full rounded-full bg-primary-400 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-500'
+
+// lucide Check geometry.
+const checkPaths = ['M20 6 9 17l-5-5']
+---
+
+<section id="pricing" aria-label="Pricing" class="bg-primary-50/40 py-20 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-semibold text-ink dark:text-gray-100">Purchase App</h2>
+      <p class="mt-5 leading-relaxed text-smoke dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam ac nibh sed mi ullamcorper
+        rhoncus.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {plans.map((plan) => (
+        <div
+          class={`rounded-2xl border-t-[5px] bg-white p-10 text-center shadow-lg dark:bg-gray-950 ${
+            plan.featured ? 'border-primary-400' : 'border-primary-200'
+          }`}
+        >
+          <span class="inline-block rounded-full bg-accent-400/50 px-4 py-1 text-xs font-bold uppercase tracking-wide text-ink">
+            {plan.tag}
+          </span>
+          <h3 class="mt-4 font-display text-xl font-semibold text-ink dark:text-gray-100">
+            {plan.name}
+          </h3>
+          <div class="mt-4 flex items-baseline justify-center gap-1">
+            <span class="font-display text-5xl font-bold text-primary-400">{plan.price}</span>
+            <span class="text-sm text-smoke dark:text-gray-400">/ Per Month</span>
+          </div>
+          <ul class="mt-8 space-y-3 text-left text-sm text-smoke dark:text-gray-300">
+            {plan.features.map((feature) => (
+              <li class="flex items-center gap-2">
+                <Icon paths={checkPaths} class="h-4 w-4 shrink-0 text-primary-400" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="#contact" class={buyNowClass}>
+            Buy Now
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

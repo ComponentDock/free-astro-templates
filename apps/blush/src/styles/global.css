@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   pink ramp, lime accent, smoke and ink. The app's scale is declared AFTER
+   the shared tokens.css import, so later @theme wins and the shared
+   `#6366f1`/`#4f46e5` pair is replaced by the app's own ramp. */
+@theme static {
+  /* Blush brand colors — from the reference stylesheet: an app landing
+     theme with a pink #ff4c8b primary, darker pink #fb397d, light pink
+     #fa91b9, a lime #ccfa87 accent, dark ink #292d4f, and muted text
+     #9597a6. */
+  --color-primary-50: #fff0f6;
+  --color-primary-100: #fa91b9;
+  --color-primary-200: #ff7aa8;
+  --color-primary-300: #ff6398;
+  --color-primary-400: #ff4c8b;
+  --color-primary-500: #fb397d;
+  --color-primary-600: #e02a6b;
+
+  /* Lime accent (.welcome-bg-shape / highlights #ccfa87). */
+  --color-accent-300: #e0fdc2;
+  --color-accent-400: #ccfa87;
+
+  /* Muted copy (#9597a6). */
+  --color-smoke: #9597a6;
+
+  --color-ink: #292d4f;
+
+  /* Poppins (headings) + Open Sans (body) via Google Fonts <link> in
+     index.astro — matching the reference font pairing. */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
