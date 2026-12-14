@@ -1,0 +1,46 @@
+---
+/**
+ * Hero — `#home` ink band: headline with the studio name in the magenta
+ * accent, blurb, three outlined quick links, the social row and the
+ * Scroll Down link with the lucide ChevronDown. Static `.astro`.
+ */
+import Icon from './Icon.astro'
+import SocialLinks from './SocialLinks.astro'
+
+const quickLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Contact', href: '#contact' },
+]
+---
+
+<section id="home" aria-label="Hero" class="overflow-hidden bg-ink">
+  <div class="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6 lg:py-32">
+    <h1 class="mx-auto max-w-3xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
+      Hello folks, we are <span class="text-primary-400">Chroma Studio.</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-gray-300">
+      A creative studio crafting beautiful digital experiences for brands that want to stand out.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      {quickLinks.map((link) => (
+        <a
+          href={link.href}
+          class="rounded-full border-2 border-primary-400 px-7 py-2.5 font-semibold text-primary-400 transition-colors hover:bg-primary-400 hover:text-white"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+    <div class="mt-10 flex items-center justify-center gap-6">
+      <SocialLinks />
+    </div>
+    <a
+      href="#about"
+      class="mt-12 inline-flex items-center gap-2 font-semibold text-gray-400 transition-colors hover:text-primary-400"
+    >
+      Scroll Down
+      <Icon paths={['m6 9 6 6 6-6']} class="h-4 w-4" />
+    </a>
+  </div>
+</section>

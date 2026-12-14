@@ -1,0 +1,23 @@
+---
+/**
+ * Stats — ink band with the four counters (129 / 1507 / 108 / 103).
+ * Static `.astro` — the values are plain text, no count-up behaviour.
+ */
+const stats = [
+  { value: '129', label: 'Awards Received' },
+  { value: '1507', label: 'Cups of Coffee' },
+  { value: '108', label: 'Projects Completed' },
+  { value: '103', label: 'Happy Clients' },
+]
+---
+
+<section aria-label="Stats" class="bg-ink py-16 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-4 text-center sm:px-6 md:grid-cols-4">
+    {stats.map((stat) => (
+      <div>
+        <div class="font-display text-4xl font-bold text-primary-400">{stat.value}</div>
+        <div class="mt-2 text-sm text-gray-300">{stat.label}</div>
+      </div>
+    ))}
+  </div>
+</section>

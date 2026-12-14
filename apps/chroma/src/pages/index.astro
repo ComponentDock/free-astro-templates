@@ -1,0 +1,48 @@
+---
+/**
+ * Page shell — title, Google Fonts (Domine + Poppins) and the section
+ * composition. Exactly one React island ships: Navbar (dark-mode flip),
+ * client:load. Every band around it is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import WhoWeAre from '../components/WhoWeAre.astro'
+import WhatWeDo from '../components/WhatWeDo.astro'
+import Works from '../components/Works.astro'
+import Stats from '../components/Stats.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Chroma — Studio Landing Template'
+const description =
+  'Chroma — a free creative studio landing template with a hero, who-we-are process, services grid, featured works, stats, and contact, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <WhoWeAre />
+      <WhatWeDo />
+      <Works />
+      <Stats />
+      <Contact />
+    </main>
+    <Footer />
+  </body>
+</html>

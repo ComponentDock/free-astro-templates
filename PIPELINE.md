@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 65 (2026-12-14). Iteration 0 = bootstrap (reference port
+- **Iteration:** 66 (2026-12-14). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -33,32 +33,93 @@
   iteration 58 = `apps/appdeck`; iteration 59 = `apps/verve`; iteration 60 =
   `apps/soar`; iteration 61 = `apps/driven`; iteration 62 = `apps/blush`;
   iteration 63 = `apps/violet`; iteration 64 = `apps/postie`;
-  iteration 65 = `apps/showkit`.
-- **Current template:** `apps/showkit` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 65 = `apps/showkit`; iteration 66 = `apps/chroma`.
+- **Current template:** `apps/chroma` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 65 — `apps/showkit`)
+## Last gates (measured 2026-12-14, iteration 66 — `apps/chroma`)
 
-| Gate             | Command                                                     | Result                                                                                                                                            |
-| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 66 passed, 0 failed (all previous specs + `template-showkit`)                                                                                     |
-| Astro check      | `npm run check` (`astro check` per app; showkit = 12 files) | 0 errors, 0 warnings, 0 hints — all 66 apps clean (66 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                            | 211 test files, 1154/1154 passed; coverage statements 100% (1493/1493), branches 100% (594/594), functions 100% (806/806), lines 100% (1357/1357) |
-| Build            | `npm run build`                                             | exit 0; all 66 apps built (`Complete!` × 66); `apps/showkit` 1 page → `dist/index.html` (14,166 B)                                                |
+| Gate             | Command                                                    | Result                                                                                                                                            |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 67 passed, 0 failed (all previous specs + `template-chroma`)                                                                                      |
+| Astro check      | `npm run check` (`astro check` per app; chroma = 16 files) | 0 errors, 0 warnings, 0 hints — all 67 apps clean (67 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                           | 213 test files, 1168/1168 passed; coverage statements 100% (1503/1503), branches 100% (598/598), functions 100% (812/812), lines 100% (1366/1366) |
+| Build            | `npm run build`                                            | exit 0; all 67 apps built (`Complete!` × 67); `apps/chroma` 1 page → `dist/index.html` (32,512 B)                                                 |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process, `GATE_EXIT=0` on the final
-tree — Prettier ran BEFORE the gate, so no gate reads were edited after
-it started; `TEMPLATES.md` / `README.md` bookkeeping landed during the
-gate and none of the four gates read them). `npx openspec validate
---specs` run separately (66 passed). Provenance sweep:
-`grep -rniE 'colorlib|susan|wordpress' apps/showkit` (excluding
+this iteration as a background process on the final tree,
+`GATE_EXIT=0` — Prettier ran BEFORE the gate, so no gate reads were
+edited after it started; `TEMPLATES.md` / `README.md` bookkeeping and
+the PIPELINE.md structural edits landed during the gate and none of
+the four gates read them). `npx openspec validate --specs` run
+separately (67 passed). Provenance sweep:
+`grep -rniE 'colorlib|transcend|wordpress' apps/chroma` (excluding
 dist/node_modules/.astro) = **0 hits** (the source name and source site
 are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
-Prettier `--check` clean on apps/showkit + spec. The lockfile registers
-the new workspace (`grep -c "free-astro-templates/showkit"
+Prettier `--check` clean on apps/chroma + spec. The lockfile registers
+the new workspace (`grep -c "free-astro-templates/chroma"
 package-lock.json` = 2).
+
+Iteration 66 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/chroma`: Navbar / Hero / WhoWeAre /
+  WhatWeDo / Works / Stats / Contact / Footer / SocialLinks): sticky
+  navbar island (brand `Chroma Studio` in `font-display text-2xl
+font-bold tracking-wide text-primary-400 dark:text-primary-300`,
+  **five** anchors Home / About / Services / Works / Contact hidden
+  below `lg` with `aria-label="Main navigation"`, Moon/Sun dark flip),
+  hero (`#home`, `bg-ink`, h1 "Hello folks, we are <span
+  text-primary-400>Chroma Studio.</span>" + blurb + three outlined
+  `border-2 border-primary-400` quick links About / Services /
+  Contact + social row + "Scroll Down" → `#about` with the lucide
+  ChevronDown), who-we-are (`#about`, heading + blurb + four numbered
+  steps 01 Define / 02 Design / 03 Build / 04 Launch), what-we-do
+  (`#services`, `bg-primary-50/50`, heading + blurb + six service
+  cards Brand Identity / Illustration / Web Design / Product Strategy
+  / UI/UX Design / Mobile Development with lucide geometry in
+  `bg-primary-400` discs), works (`#works`, three cards Lamp / Web
+  Design, Salad / Illustration, Orbit / Product Strategy with seeded
+  `chroma-work-1..3/600/400` photos and a round ArrowUpRight "Project
+  Link: …" action → `#contact`), stats (ink band, 129 / 1507 / 108 /
+  103 counters), contact (`#contact`, heading + blurb + mail/phone/
+  address rows with Mail / Phone / MapPin geometry in magenta discs +
+  "Follow Us" socials + seeded `chroma-studio/640/480` on an ink
+  card), footer (`bg-ink`: brand + stack blurb + socials + `© <year>
+Chroma Studio. All rights reserved.` + Component Dock credit).
+  **Exactly 1 island** (asserted): `Navbar`; React's `document.title`
+  effect → static `<title>`. Tokens: magenta ramp 50–600 (brand
+  `#cc147f`) + teal accent 300–400 (`#26bfb5`) + smoke `#626262` +
+  ink `#0a0a0a`, `@theme static` after shared tokens (build test
+  asserts `#6366f1` absent), Domine + Poppins. One documented
+  paraphrase: footer says "crafted with Astro and Tailwind CSS".
+  Spec `openspec/specs/template-chroma` (13 requirements / 14
+  scenarios / 17-item checklist `[x]`); TEMPLATES.md — Transcend
+  appears 5×, **all five** marked `[x]` (duplicate rule); README
+  regenerated → 2928 total · done 83 · wip 0 · todo 2845; PIPELINE.md
+  → iteration 66.
+- Static fidelity: the hero quick links, works action discs and
+  contact rows are plain markup — the design has no other behaviour,
+  so nothing else was hydrated. The three `SocialLinks` renders
+  (hero / contact / footer) ship 9 `aria-label` brand links (3 ×
+  GitHub/X/LinkedIn, asserted).
+- `Icon.astro` (paths + rects + circles + **dots**) renders the
+  static lucide geometries — Palette's four `r=.5` filled dots ship as
+  `<circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"
+stroke="none">` (4 counted), the panels-top-left / smartphone /
+  mail rects carry `x y width height rx [ry]`, MapPin keeps its
+  `<circle cx="12" cy="10" r="3">`; Moon/Sun live inside the Navbar
+  island; the three social brand SVG paths copied 1:1 (9 `aria-label`s
+  asserted). Heterogeneous `.astro` frontmatter arrays declare every
+  key the template reads (`rects`/`circles`/`dots` on each service
+  and contact row) — no `astro check` misses.
+- Gotcha found/fixed: the first `astro check` run reported 13 errors —
+  `index.astro` was written without its opening `---` frontmatter
+  fence, so the whole file failed to parse; adding the fence took it
+  to 0 errors. All build-output assertions matched the real `dist/`
+  on the first test run (14/14), so no assertion had to be corrected
+  against shipped HTML this iteration.
 
 Iteration 65 fidelity notes:
 

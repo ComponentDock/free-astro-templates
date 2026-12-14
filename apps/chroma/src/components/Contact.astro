@@ -1,0 +1,109 @@
+---
+/**
+ * Contact — `#contact` band: heading + blurb + the mail/phone/address
+ * rows (lucide geometry in magenta discs) + "Follow Us" socials, with the
+ * seeded studio photo on an ink card. Static `.astro`.
+ */
+import Icon from './Icon.astro'
+import SocialLinks from './SocialLinks.astro'
+
+const rows = [
+  {
+    kind: 'link' as const,
+    href: 'mailto:hello@chroma.studio',
+    label: 'hello@chroma.studio',
+    paths: ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'],
+    rects: [{ x: 2, y: 4, width: 20, height: 16, rx: 2 }],
+    circles: [],
+  },
+  {
+    kind: 'link' as const,
+    href: 'tel:+191****3456',
+    label: '+1 (917) 123 456',
+    paths: [
+      'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+    ],
+    rects: [],
+    circles: [],
+  },
+  {
+    kind: 'text' as const,
+    href: '',
+    label: '1600 Amphitheatre Parkway, Mountain View, CA',
+    paths: [
+      'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+    ],
+    rects: [],
+    circles: [{ cx: 12, cy: 10, r: 3 }],
+  },
+]
+---
+
+<section id="contact" aria-label="Contact" class="bg-primary-50/50 py-20 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink dark:text-gray-100">Contact Us</h2>
+        <p class="mt-5 leading-relaxed text-smoke dark:text-gray-400">
+          Have a project in mind? We would love to hear about it. Send us an e-mail or give us a
+          call.
+        </p>
+        <ul class="mt-8 space-y-4">
+          {rows.map((row) => (
+            <li
+              class={
+                row.kind === 'link'
+                  ? undefined
+                  : 'inline-flex items-center gap-3 font-medium text-ink dark:text-gray-200'
+              }
+            >
+              {row.kind === 'link' ? (
+                <a
+                  href={row.href}
+                  class="inline-flex items-center gap-3 font-medium text-ink transition-colors hover:text-primary-400 dark:text-gray-200"
+                >
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-primary-400 text-white">
+                    <Icon
+                      paths={row.paths}
+                      rects={row.rects}
+                      circles={row.circles}
+                      class="h-5 w-5"
+                    />
+                  </span>
+                  {row.label}
+                </a>
+              ) : (
+                <>
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-primary-400 text-white">
+                    <Icon
+                      paths={row.paths}
+                      rects={row.rects}
+                      circles={row.circles}
+                      class="h-5 w-5"
+                    />
+                  </span>
+                  {row.label}
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-8">
+          <div class="text-sm font-semibold uppercase tracking-wider text-smoke">Follow Us</div>
+          <div class="mt-3">
+            <SocialLinks />
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-ink p-10">
+        <img
+          src="https://picsum.photos/seed/chroma-studio/640/480"
+          alt="The Chroma Studio team at work"
+          class="h-auto w-full rounded-2xl object-cover"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>

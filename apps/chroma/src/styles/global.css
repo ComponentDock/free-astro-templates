@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   full magenta ramp, the teal accent, smoke and ink. The app's scale is
+   declared AFTER the shared tokens.css import, so later @theme wins and the
+   shared `#6366f1`/`#4f46e5` pair is replaced by the app's own ramp. */
+@theme static {
+  /* Chroma brand palette — measured from the reference design (React port
+     index.css @theme, from the design stylesheet): magenta accent #cc147f,
+     teal secondary accent #26bfb5, muted copy #626262, near-black ink
+     #0a0a0a. */
+  --color-primary-50: #fceef7;
+  --color-primary-100: #f8d5ea;
+  --color-primary-200: #f0a8d3;
+  --color-primary-300: #e56fb4;
+  --color-primary-400: #cc147f;
+  --color-primary-500: #b31270;
+  --color-primary-600: #8f0e59;
+
+  /* Teal accent (#26bfb5). */
+  --color-accent-300: #7fdcd6;
+  --color-accent-400: #26bfb5;
+
+  /* Muted copy (#626262) + near-black ink (#0a0a0a). */
+  --color-smoke: #626262;
+  --color-ink: #0a0a0a;
+
+  /* Domine (serif display) + Poppins (sans body) — matching the reference
+     font pairing (Google Fonts via the <link> in index.astro). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Domine', ui-serif, Georgia, serif;
+}

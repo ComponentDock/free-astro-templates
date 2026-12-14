@@ -1,0 +1,54 @@
+---
+/**
+ * Works — `#works` band: "Featured Works" + three project cards (seeded
+ * photo, title, category, round ArrowUpRight action to `#contact`).
+ * Static `.astro`.
+ */
+import Icon from './Icon.astro'
+
+const projects = [
+  { title: 'Lamp', category: 'Web Design', seed: 'chroma-work-1' },
+  { title: 'Salad', category: 'Illustration', seed: 'chroma-work-2' },
+  { title: 'Orbit', category: 'Product Strategy', seed: 'chroma-work-3' },
+]
+---
+
+<section id="works" aria-label="Featured works" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-gray-100">Featured Works</h2>
+      <p class="mt-4 text-smoke dark:text-gray-400">
+        A selection of recent projects we are proud of.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <div class="group overflow-hidden rounded-2xl border border-primary-100 bg-gray-50 transition-shadow hover:shadow-xl dark:border-gray-800 dark:bg-gray-900">
+          <div class="relative overflow-hidden">
+            <img
+              src={`https://picsum.photos/seed/${project.seed}/600/400`}
+              alt={`${project.title} project`}
+              class="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+          </div>
+          <div class="flex items-center justify-between p-6">
+            <div>
+              <h3 class="font-display text-lg font-semibold text-ink dark:text-gray-100">
+                {project.title}
+              </h3>
+              <div class="mt-1 text-sm text-primary-400">{project.category}</div>
+            </div>
+            <a
+              href="#contact"
+              aria-label={`Project Link: ${project.title}`}
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-400 text-white transition-colors hover:bg-primary-600"
+            >
+              <Icon paths={['M7 7h10v10', 'M7 17 17 7']} class="h-5 w-5" />
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

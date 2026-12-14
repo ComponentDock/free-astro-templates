@@ -1,0 +1,32 @@
+---
+/**
+ * Footer — ink band: brand + stack mention (paraphrased to "Astro",
+ * documented in the spec) + socials + copyright with the build year +
+ * the Component Dock credit line. The credit line keeps `{' '}` so the
+ * space before the link survives Astro's whitespace trimming.
+ */
+import SocialLinks from './SocialLinks.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-ink text-gray-400">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-12 text-center sm:px-6">
+    <a href="#home" class="font-display text-2xl font-bold tracking-wide text-primary-400">
+      Chroma Studio
+    </a>
+    <p class="max-w-md text-sm leading-relaxed">
+      A free creative studio landing template crafted with Astro and Tailwind CSS.
+    </p>
+    <SocialLinks />
+  </div>
+  <div class="border-t border-gray-800 py-6 text-center text-sm">
+    © {year} Chroma Studio. All rights reserved.
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

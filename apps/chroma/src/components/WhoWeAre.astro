@@ -1,0 +1,51 @@
+---
+/**
+ * Who We Are — `#about` band: heading + blurb + the four numbered
+ * process steps (Define / Design / Build / Launch). Static `.astro`.
+ */
+const steps = [
+  {
+    number: '01',
+    title: 'Define',
+    blurb: 'We dig into your goals, audience, and market to frame the problem.',
+  },
+  {
+    number: '02',
+    title: 'Design',
+    blurb: 'We sketch, prototype, and refine beautiful interfaces around your brand.',
+  },
+  {
+    number: '03',
+    title: 'Build',
+    blurb: 'We engineer fast, accessible products with clean, maintainable code.',
+  },
+  {
+    number: '04',
+    title: 'Launch',
+    blurb: 'We ship, measure, and iterate to keep your product moving forward.',
+  },
+]
+---
+
+<section id="about" aria-label="Who we are" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-gray-100">Who We Are</h2>
+      <p class="mt-4 leading-relaxed text-smoke dark:text-gray-400">
+        We are a group of design driven individuals passionate about creating beautiful, functional
+        digital products.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step) => (
+        <div class="rounded-2xl border border-primary-100 bg-gray-50 p-7 transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+          <div class="font-display text-3xl font-bold text-primary-400">{step.number}</div>
+          <h3 class="mt-4 font-display text-lg font-semibold text-ink dark:text-gray-100">
+            {step.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-smoke dark:text-gray-400">{step.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
