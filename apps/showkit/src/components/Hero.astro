@@ -1,0 +1,41 @@
+---
+/**
+ * Hero — seeded photo under the 150° purple→pink gradient overlay at 70%
+ * opacity, headline/tagline/blurb and the two design-mock pill buttons.
+ * The buttons carry the shared ui `Button` class set resolved with the real
+ * `tailwind-merge` (base + primary variant + md size + the per-button
+ * override): `rounded-lg`→`rounded-full`, `bg-primary-600`→`bg-white`,
+ * `text-white`→`text-ink`, `hover:bg-primary-700`→`hover:bg-white` drop,
+ * `h-10 px-4 text-sm w-56` survive — no behaviour, so static markup.
+ */
+const buttonClasses =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-10 px-4 text-sm w-56 rounded-full bg-white text-ink hover:bg-white hover:text-primary-500'
+---
+
+<section id="home" class="relative overflow-hidden bg-grape-600">
+  <img
+    src="https://picsum.photos/seed/showkit-hero/1600/900"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-gradient-to-br from-grape-500 to-primary-500 opacity-70"
+  ></div>
+  <div class="relative mx-auto flex min-h-[640px] max-w-4xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
+    <h1 class="text-5xl font-bold uppercase tracking-wide text-white sm:text-6xl">Showkit</h1>
+    <p class="mt-6 font-display text-xl font-bold uppercase text-white sm:text-2xl">
+      Showkit App Landing Page Template
+    </p>
+    <p class="mt-2 text-lg text-white/95">A Complete Landing Page and Multipurpose Package</p>
+    <div class="mt-12 flex flex-col items-center gap-4 sm:flex-row">
+      <button type="button" class={buttonClasses}>
+        View Demos
+      </button>
+      <button type="button" class={buttonClasses}>
+        Buy Showkit
+      </button>
+    </div>
+  </div>
+</section>

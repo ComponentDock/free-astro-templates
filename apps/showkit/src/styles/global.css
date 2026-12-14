@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   full pink ramp, the grape gradient partner, ink and caption. The app's
+   scale is declared AFTER the shared tokens.css import, so later @theme wins
+   and the shared `#6366f1`/`#4f46e5` pair is replaced by the app's own
+   ramp. */
+@theme static {
+  /* Showkit brand palette — measured from the reference design
+     (live DOM + css/style.css): pink accent #f8395d, purple gradient
+     partner #a640d0, dark ink #191919, muted caption #4f4f4f, light
+     section #f7f7f7, footer #161716. */
+  --color-primary-50: #fef2f4;
+  --color-primary-100: #fde3e8;
+  --color-primary-200: #fbcbd5;
+  --color-primary-300: #f8a3b5;
+  --color-primary-400: #f56482;
+  --color-primary-500: #f8395d;
+  --color-primary-600: #e0214a;
+  --color-primary-700: #bd1a3e;
+  --color-primary-800: #9c1a37;
+  --color-primary-900: #841a33;
+
+  /* Purple gradient partner (#a640d0). */
+  --color-grape-400: #b95ee0;
+  --color-grape-500: #a640d0;
+  --color-grape-600: #8b2fb3;
+  --color-grape-700: #732795;
+
+  /* Dark ink (#191919) + muted caption (#4f4f4f). */
+  --color-ink: #191919;
+  --color-caption: #4f4f4f;
+
+  /* Montserrat (body, hero headline, buttons) + Open Sans (tagline,
+     section titles) — matching the reference font pairing (Google Fonts
+     via the <link> in index.astro). */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+}

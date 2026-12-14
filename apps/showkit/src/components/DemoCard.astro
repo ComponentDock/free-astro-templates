@@ -1,0 +1,31 @@
+---
+/**
+ * DemoCard — the shared demo tile (image + caption), used by both demo
+ * sections exactly as the React reference's `DemoCard` component: caption
+ * hover flips to the pink brand background with white text.
+ */
+interface Props {
+  title: string
+  image: string
+  href: string
+}
+
+const { title, image, href } = Astro.props
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group block overflow-hidden rounded-t-md border border-gray-200 transition-all duration-500 hover:rounded-md hover:shadow-md dark:border-gray-700"
+>
+  <img
+    src={image}
+    alt={`${title} demo preview`}
+    loading="lazy"
+    class="aspect-[10/7] w-full object-cover"
+  />
+  <p class="bg-white px-4 py-6 text-center text-[15px] text-caption transition-colors duration-500 group-hover:bg-primary-500 group-hover:text-white dark:bg-gray-950 dark:text-gray-300 dark:group-hover:bg-primary-500 dark:group-hover:text-white">
+    {title}
+  </p>
+</a>

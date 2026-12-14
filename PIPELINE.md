@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 63 (2026-12-14). Iteration 0 = bootstrap (reference port
+- **Iteration:** 65 (2026-12-14). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -32,32 +32,83 @@
   `apps/motif`; iteration 56 = `apps/synapse`; iteration 57 = `apps/onepage`;
   iteration 58 = `apps/appdeck`; iteration 59 = `apps/verve`; iteration 60 =
   `apps/soar`; iteration 61 = `apps/driven`; iteration 62 = `apps/blush`;
-  iteration 63 = `apps/violet`; iteration 64 = `apps/postie`.
-- **Current template:** `apps/postie` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 63 = `apps/violet`; iteration 64 = `apps/postie`;
+  iteration 65 = `apps/showkit`.
+- **Current template:** `apps/showkit` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 64 — `apps/postie`)
+## Last gates (measured 2026-12-14, iteration 65 — `apps/showkit`)
 
-| Gate             | Command                                                    | Result                                                                                                                                            |
-| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 65 passed, 0 failed (all previous specs + `template-postie`)                                                                                      |
-| Astro check      | `npm run check` (`astro check` per app; postie = 16 files) | 0 errors, 0 warnings, 0 hints — all 65 apps clean (65 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                           | 209 test files, 1144/1144 passed; coverage statements 100% (1485/1485), branches 100% (590/590), functions 100% (801/801), lines 100% (1350/1350) |
-| Build            | `npm run build`                                            | exit 0; all 65 apps built (`Complete!` × 65); `apps/postie` 1 page → `dist/index.html` (34,878 B)                                                 |
+| Gate             | Command                                                     | Result                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 66 passed, 0 failed (all previous specs + `template-showkit`)                                                                                     |
+| Astro check      | `npm run check` (`astro check` per app; showkit = 12 files) | 0 errors, 0 warnings, 0 hints — all 66 apps clean (66 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                            | 211 test files, 1154/1154 passed; coverage statements 100% (1493/1493), branches 100% (594/594), functions 100% (806/806), lines 100% (1357/1357) |
+| Build            | `npm run build`                                             | exit 0; all 66 apps built (`Complete!` × 66); `apps/showkit` 1 page → `dist/index.html` (14,166 B)                                                |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process, `GATE_EXIT=0` on the final
 tree — Prettier ran BEFORE the gate, so no gate reads were edited after
 it started; `TEMPLATES.md` / `README.md` bookkeeping landed during the
 gate and none of the four gates read them). `npx openspec validate
---specs` run separately (65 passed). Provenance sweep:
-`grep -rniE 'colorlib|standout|wordpress' apps/postie` (excluding
+--specs` run separately (66 passed). Provenance sweep:
+`grep -rniE 'colorlib|susan|wordpress' apps/showkit` (excluding
 dist/node_modules/.astro) = **0 hits** (the source name and source site
 are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
-Prettier `--check` clean on apps/postie + spec. The lockfile registers
-the new workspace (`grep -c "free-astro-templates/postie"
+Prettier `--check` clean on apps/showkit + spec. The lockfile registers
+the new workspace (`grep -c "free-astro-templates/showkit"
 package-lock.json` = 2).
+
+Iteration 65 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/showkit`: Navbar / Hero / HomeDemos /
+  DemoCard / BlogDemos / Footer): sticky navbar island (brand `Showkit`
+  in `text-xl font-bold uppercase tracking-widest text-primary-500
+dark:text-primary-400`, `href="#home"`, **no section anchors** — the
+  reference navbar is brand + toggle only — Moon/Sun dark flip),
+  hero (`#home`, seeded `showkit-hero/1600/900` photo under the
+  `bg-gradient-to-br from-grape-500 to-primary-500 opacity-70` purple→pink
+  wash on `bg-grape-600`, `min-h-[640px]`, h1 "Showkit" + tagline
+  "Showkit App Landing Page Template" + blurb "A Complete Landing Page
+  and Multipurpose Package" + two white pill buttons **View Demos** /
+  **Buy Showkit** — design-mock buttons with no behaviour, shipped as
+  static `<button type="button">`), home demos (`#demos`, h2 "Home
+  onepage Demos" + 2 cards OnePage - 01/02 with seeded
+  `showkit-demo-1/2/600/420`), blog demos (h2 "Showkit Blog Page
+  Demos" + 4 cards Blog List - 01/02 / Blog Details - 01/02 with seeded
+  `showkit-blog-1..4/480/340`), both sections rendering the shared
+  `DemoCard.astro` (image + caption; caption hover flips to
+  `group-hover:bg-primary-500 group-hover:text-white`), footer
+  (`bg-[#161716]`: "Copyright © 2026 All rights reserved | This
+  template is made with ♥ in Astro" with the lucide Heart geometry
+  `fill-red-500` + "More templates at Component Dock" credit).
+  **Exactly 1 island** (asserted): `Navbar`; the React `document.title`
+  effect became the static `<title>`. Tokens: pink ramp 50–900 (brand
+  `#f8395d`) + grape 400–700 (gradient partner `#a640d0`) + ink
+  `#191919` + caption `#4f4f4f`, `@theme static` after shared tokens
+  (build test asserts `#6366f1` absent), Montserrat + Open Sans. One
+  documented paraphrase: footer says "in Astro" (the React reference
+  says "in React"). Spec `openspec/specs/template-showkit` (10
+  requirements / 11 scenarios / 14-item checklist `[x]`); TEMPLATES.md —
+  Susan appears 2×, **both** marked `[x]`; README regenerated → 2928
+  total · done 78 · wip 0 · todo 2850; PIPELINE.md → iteration 65.
+- Static fidelity: the two hero buttons carry the shared ui `Button`
+  class set resolved with the **real `tailwind-merge`** (scratch script
+  against the repo dependency) — `h-10 px-4 text-sm w-56` survive,
+  `rounded-lg`→`rounded-full`, `bg-primary-600`→`bg-white`,
+  `text-white`→`text-ink`, `hover:bg-primary-700`→`hover:bg-white` drop,
+  exactly as React's `cn()` resolves them; the resolved string is
+  asserted verbatim in the built HTML.
+- Gotcha found/fixed: the caption class assertion initially omitted the
+  middle `dark:bg-gray-950 dark:text-gray-300` pair — first run failed
+  against the real `dist/`; the assertion now matches the shipped class
+  set. Everything else (title, landmarks, `>View Demos</button>` ×1,
+  6 lazy demo images + 1 hero = 7 picsum hits, `© 2026` footer, Heart
+  path, `More templates at <a href="https://www.componentdock.com/"`,
+  exactly 1 `<astro-island>` + 1 `client="load"`, pink/grape/ink/
+  caption tokens, `#6366f1` absent) matched the first build.
 
 Iteration 64 fidelity notes:
 
