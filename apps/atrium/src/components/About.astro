@@ -1,0 +1,58 @@
+---
+/**
+ * About — static band (`#about`): the seeded photo with the centred
+ * "25 / Years of Experience" badge, kicker, heading, rule, serif
+ * blurb, two green-dot bullets and the services CTA (shared
+ * ButtonLink classes hand-merged into plain markup). Zero client JS.
+ */
+const points = [
+  'Residential and commercial architecture',
+  'Interior planning, detailing, and finishes',
+] as const
+---
+
+<section id="about" class="bg-white py-24 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/atrium-about/800/900"
+        alt="Architectural model of a building"
+        class="h-full w-full object-cover"
+      />
+      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-10 py-8 text-center shadow-lg">
+        <span class="block text-7xl font-bold text-ink">25</span>
+        <span class="mt-1 block text-xs font-normal uppercase tracking-[0.2em] text-mist">
+          Years of Experience
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <span class="text-xs font-medium uppercase tracking-[0.3em] text-line dark:text-white/50">
+        About Us
+      </span>
+      <h2 class="mt-4 text-4xl font-medium leading-tight text-ink sm:text-5xl dark:text-white">
+        Architectural Plan Design and Build
+      </h2>
+      <div class="mt-8 h-0.5 w-[90px] bg-ink dark:bg-white" aria-hidden="true"></div>
+      <p class="mt-8 max-w-lg font-serif text-base leading-relaxed text-mist dark:text-white/70">
+        From concept to completion, we design buildings that balance beauty, function, and longevity
+        — always in tune with the place they call home.
+      </p>
+      <ul class="mt-8 space-y-3">
+        {points.map((point) => (
+          <li class="flex items-center gap-4 text-base font-normal text-mist dark:text-white/70">
+            <span class="h-3.5 w-3.5 shrink-0 rounded-full bg-[#02c856]" aria-hidden="true" />
+            {point}
+          </li>
+        ))}
+      </ul>
+      <a
+        href="#services"
+        class="inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 mt-10 h-auto rounded-none border border-ink bg-white px-11 py-[18px] text-sm font-normal uppercase tracking-[0.2em] text-ink hover:bg-ink hover:text-white dark:border-white/60 dark:bg-transparent dark:text-white dark:hover:bg-white dark:hover:text-ink"
+      >
+        About Us
+      </a>
+    </div>
+  </div>
+</section>

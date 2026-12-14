@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 69 (2026-12-14). Iteration 0 = bootstrap (reference port
+- **Iteration:** 72 (2026-12-15). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -36,11 +36,119 @@
   iteration 65 = `apps/showkit`; iteration 66 = `apps/chroma`;
   iteration 67 = `apps/blueprint`; iteration 68 = `apps/boost`;
   iteration 69 = `apps/wordpressapp`; iteration 70 = `apps/zest`;
-  iteration 71 = `apps/archon`.
-- **Current template:** `apps/archon` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 71 = `apps/archon`; iteration 72 = `apps/atrium`.
+- **Current template:** `apps/atrium` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 71 — `apps/archon`)
+## Last gates (measured 2026-12-15, iteration 72 — `apps/atrium`)
+
+| Gate             | Command                                                  | Result                                                                                                                                             |
+| ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 73 passed, 0 failed (all previous specs + `template-atrium`)                                                                                        |
+| Astro check      | `npm run check` (`astro check` per app; atrium = 17 files) | 0 errors, 0 warnings, 0 hints — all 73 apps clean (73 `Result` blocks)                                                                             |
+| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate)                                                                                                                |
+| Tests + coverage | `npx vitest run`                                         | 232 test files, 1261/1261 passed; coverage statements 100% (1621/1621), branches 100% (634/634), functions 100% (882/882), lines 100% (1475/1475)   |
+| Build            | `npm run build`                                          | exit 0; all 73 apps built (`Complete!` × 73); `apps/atrium` 1 page → `dist/index.html` (29,652 B)                                                   |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (no `GATE_EXIT=` failure line
+in the log — the chain completed). The three atrium test files were
+also run standalone first (17/17) and again after Prettier `--write`
+reformatted 7 files (dist rebuilt from scratch, 17/17).
+`npx openspec validate --specs` run separately (73 passed). Provenance
+sweeps: `grep -rniE 'colorlib|unapp|ararat' apps/atrium/src
+apps/atrium/astro.config.mjs apps/atrium/package.json
+apps/atrium/tsconfig.json` = **0 hits**, and
+`find apps/atrium -name '*ararat*' -o -name '*colorlib*'` (excluding
+node_modules) = **0 files**. Prettier `--check` clean on apps/atrium +
+spec. The lockfile registers the new workspace
+(`grep -c "free-astro-templates/atrium"` package-lock.json = 2).
+
+Iteration 72 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/atrium`: Navbar / Hero / About /
+  Services / Projects / Testimonials / Contact / Footer /
+  SocialLinks): navbar island (fixed `inset-x-0 top-0 z-50
+  border-b border-ink/10`, two-line wordmark "Atrium" over
+  "Architecture", five links Home / About / Services / Projects /
+  Contact hidden below `lg` with Home `aria-current="page"` in the
+  brand colour, the bordered "Get in touch" pill → `#contact` hidden
+  below `sm`, "Dark mode" ↔ "Light mode" toggle, full-screen mobile
+  menu with the links + pill closing on click), hero (`#home`,
+  `min-h-[85vh]` `bg-ink`, seeded `atrium-hero/1600/900` under
+  `bg-black/40`, h1 "We Design Your Space", serif blurb, outlined
+  "See Our Projects" → `#projects`), about (`#about`, seeded
+  `atrium-about/800/900` with the centred white 25 / Years of
+  Experience badge, kicker "About Us", h2 "Architectural Plan Design
+  and Build", 90px rule, serif blurb, two `bg-[#02c856]`-dot bullets,
+  outlined "About Us" → `#services`), services (`#services`, kicker +
+  h2 "Make Your Dream with Us" + three cards Interior / Exterior /
+  Bridge with seeded `atrium-service-1..3/600/400`), projects
+  (`#projects`, kicker "Project view" + h2 "Our Latest Projects",
+  four alternating rows — Abahoni Building / MR Kholifa Tower /
+  Galoni Plan & Design / Hiclick Mirror Design — rows 2/4 flipped
+  with `lg:order-2` / `lg:order-1`, each with an outlined "View More"
+  → `#contact`), testimonials (no id — the reference section has
+  none: seeded `atrium-testimonial/1600/700` under `bg-black/70`,
+  three static `figure` blockquotes with curly quotes + round
+  `atrium-avatar-1..3/100/100` photos — Mithila Rahman / Jonas
+  Keller / Priya Nair), contact (`#contact`, seeded
+  `atrium-contact/800/700` + kicker + h2 "Send Your Message" as the
+  static shell around the form island), footer (`bg-ink`: CTA row
+  "Do You Have Any Project or Query?" + outlined "Contact Us" →
+  `#contact`, brand block with blurb + four social circles,
+  "Footer navigation" ×5, "Footer services" ×3, `© 2026 Atrium. All
+  rights reserved | More templates at` + Component Dock credit).
+- **Exactly 2 islands** (asserted): `Navbar` (dark flip + mobile
+  menu) and `ContactForm` (submit → `role="status"` confirmation that
+  replaces the form; email/subject/message with sr-only labels and
+  `placeholder:text-line`). Every other band is static `.astro`, zero
+  client JS; the React `document.title` effect → static `<title>`.
+  Tokens: orange `brand #ff5e13` + `brand-dark #e04e0a` + full orange
+  `--color-primary-50…900` ramp (so shared Button/ButtonLink primary
+  resolves to the design orange) redeclared AFTER the shared
+  `tokens.css` import — later `@theme` wins, so the shared indigo
+  `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff` are **absent** from the
+  built stylesheet (asserted), plus `ink #131313` + `paper #f9f9ff` +
+  `mist #808080` (lightningcss minifies it to `gray` — the build test
+  accepts either form) + `fog #9e9e9e` (declared-but-unused, ships
+  via `@theme static`) + `line #c9c9c9`, `@theme static`, Roboto
+  (sans) + Playfair Display (serif) via one Google Fonts `<link>`
+  (asserted; shared Inter pruned).
+- Static fidelity: all four static ButtonLink class sets (hero /
+  about / projects ×4 / footer CTA) were resolved with the **real
+  `tailwind-merge`** (scratch script against the repo dependency) —
+  `h-auto`, `rounded-none`, `px-12`/`px-11`/`px-8`, `font-normal`,
+  `border-white`/`border-ink`, `bg-transparent`/`bg-white`,
+  `hover:bg-white`/`hover:bg-ink` all win over the shared primary-md
+  base exactly as React's `cn()` resolves them; sets asserted verbatim
+  in the built HTML.
+- `SocialLinks.astro` carries the four brand SVG paths (Twitter /
+  Instagram / Facebook / LinkedIn) 1:1 from the React
+  `SocialLinks.tsx` (4 `aria-label`s asserted, once each); the Menu/X
+  glyphs are inlined SVG paths in the Navbar island.
+- Gotchas found/fixed:
+  - The footer credit line `More templates at` + `{' '}` + `<a>`
+    ships with the exact single space (asserted
+    `More templates at <a href="https://www.componentdock.com/"`).
+  - `alt=""` ships **5×** (hero, testimonial bg, three avatars) while
+    the 14 `src="https://picsum.photos/` photos include all island-free
+    bands — the island budget test asserts both counts.
+  - `>Architecture` appears **3×** (navbar wordmark, footer wordmark,
+    footer blurb opener) — not 2; `About Us` appears **3×** (two
+    kickers + the about CTA, which is the only `>About Us</a>`).
+  - `Galoni Plan & Design` ships escaped as `Galoni Plan &amp; Design`
+    in both the `alt` attribute and the heading (asserted ×2).
+  - The contact form is idle in the static HTML: `role="status"` and
+    the confirmation copy must be **absent** from `dist/`.
+- Bookkeeping: spec `openspec/specs/template-atrium` (12 requirements
+  / 15 scenarios / 13-item checklist `[x]`); TEMPLATES.md — "Ararat"
+  appears **2×** across categories, **both** marked `[x]` (duplicate
+  rule, matching the React repo); README → 2928 total · done 102 ·
+  wip 0 · todo 2826; PIPELINE.md → iteration 72.
+
+## Previous gates (measured 2026-12-14, iteration 71 — `apps/archon`)
 
 | Gate             | Command                                                    | Result                                                                                                                                            |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

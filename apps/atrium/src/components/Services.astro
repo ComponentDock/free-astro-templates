@@ -1,0 +1,55 @@
+---
+/**
+ * Services — static band (`#services`): centred kicker + heading +
+ * rule, then the three service cards (Interior / Exterior / Bridge)
+ * with seeded photos. Zero client JS.
+ */
+const services = [
+  {
+    title: 'Interior',
+    blurb:
+      'Warm, layered interiors planned around natural light, material, and the daily rhythms of the people inside.',
+    image: 'https://picsum.photos/seed/atrium-service-1/600/400',
+  },
+  {
+    title: 'Exterior',
+    blurb:
+      'Facades and envelopes that give buildings a clear identity and stand up to sun, rain, and time.',
+    image: 'https://picsum.photos/seed/atrium-service-2/600/400',
+  },
+  {
+    title: 'Bridge',
+    blurb:
+      'Connecting structures and landscapes — seamless transitions between inside, outside, and everything between.',
+    image: 'https://picsum.photos/seed/atrium-service-3/600/400',
+  },
+] as const
+---
+
+<section id="services" class="bg-white py-24 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-medium uppercase tracking-[0.3em] text-line dark:text-white/50">
+        About Us
+      </span>
+      <h2 class="mt-4 text-4xl font-medium leading-tight text-ink sm:text-5xl dark:text-white">
+        Make Your Dream with Us
+      </h2>
+      <div class="mx-auto mt-8 h-0.5 w-[90px] bg-ink dark:bg-white" aria-hidden="true"></div>
+    </div>
+
+    <div class="mt-16 grid gap-12 md:grid-cols-3">
+      {services.map((service) => (
+        <article>
+          <img
+            src={service.image}
+            alt={`${service.title} service`}
+            class="h-56 w-full object-cover"
+          />
+          <h3 class="mt-8 text-2xl font-medium text-ink dark:text-white">{service.title}</h3>
+          <p class="mt-4 leading-relaxed text-mist dark:text-white/70">{service.blurb}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

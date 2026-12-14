@@ -1,0 +1,37 @@
+---
+/**
+ * Hero — static band (`#home`): the seeded photo under the 40% black
+ * overlay, the level-1 headline, serif blurb and the outlined projects
+ * CTA (shared ButtonLink classes hand-merged into plain markup —
+ * resolved with the real tailwind-merge). Zero client JS.
+ */
+---
+
+<section
+  id="home"
+  class="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-ink"
+>
+  <img
+    src="https://picsum.photos/seed/atrium-hero/1600/900"
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-3xl px-4 pb-24 pt-32 text-center sm:px-6">
+    <h1 class="text-4xl font-bold uppercase tracking-[0.18em] text-white sm:text-6xl">
+      We Design Your Space
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl font-serif text-lg leading-relaxed text-white/80">
+      From the first sketch to the final finish, we craft thoughtful buildings and interiors for the
+      way you live.
+    </p>
+    <div class="mt-12">
+      <a
+        href="#projects"
+        class="inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-auto rounded-none border border-white bg-transparent px-12 py-[18px] text-sm font-normal uppercase tracking-[0.2em] text-white hover:bg-white hover:text-ink"
+      >
+        See Our Projects
+      </a>
+    </div>
+  </div>
+</section>

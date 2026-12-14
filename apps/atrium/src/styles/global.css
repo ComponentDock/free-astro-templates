@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand, brand-dark, ink, paper, mist, fog, line and orange primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's orange ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Atrium brand orange — accents, link hovers, focus. */
+  --color-brand: #ff5e13;
+
+  /* Deeper orange for hover states. */
+  --color-brand-dark: #e04e0a;
+
+  /* Dark ink: headings, borders, button outlines, hero/footer bands. */
+  --color-ink: #131313;
+
+  /* Light neutral tint (the contact sent-message surface). */
+  --color-paper: #f9f9ff;
+
+  /* Secondary body text gray. */
+  --color-mist: #808080;
+
+  /* Muted gray (declared in the reference stylesheet). */
+  --color-fog: #9e9e9e;
+
+  /* Kickers, input borders, placeholder gray. */
+  --color-line: #c9c9c9;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand orange. */
+  --color-primary-50: #fff4ee;
+  --color-primary-100: #ffe6d7;
+  --color-primary-200: #ffcbae;
+  --color-primary-300: #ffa87a;
+  --color-primary-400: #ff8b4d;
+  --color-primary-500: #ff6b1f;
+  --color-primary-600: #ff5e13;
+  --color-primary-700: #e04e0a;
+  --color-primary-800: #b83f08;
+  --color-primary-900: #933306;
+
+  /* Original fonts: "Roboto" (nav, buttons, body) + "Playfair Display"
+     (serif wordmark, serif copy, quotes), via Google Fonts. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
