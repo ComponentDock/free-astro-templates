@@ -1,0 +1,48 @@
+---
+/**
+ * Hero — static `#home` band: blue gradient, headline, blurb, the two
+ * CTAs and the seeded banner image. ButtonLink class sets resolved with
+ * the real `tailwind-merge` (h-10 text-sm survive; base rounded-lg /
+ * px-4 / font-medium conflicts drop — exactly what the reference's
+ * cn() produces).
+ */
+const heroWhiteClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-md bg-white px-9 py-3.5 font-semibold text-primary-400 shadow-lg transition-colors hover:bg-gray-100'
+const heroOutlineClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-md border border-white bg-transparent px-9 py-3.5 font-semibold text-white transition-colors hover:bg-white/10'
+---
+
+<section
+  id="home"
+  aria-label="Hero"
+  class="overflow-hidden bg-gradient-to-r from-primary-500 to-accent-400"
+>
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
+    <div>
+      <h1 class="font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
+        Drive More Customers <span class="block">Through Digital</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/90">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#pricing" class={heroWhiteClass}>
+          Get Started
+        </a>
+        <a href="#features" class={heroOutlineClass}>
+          Sign up for free
+        </a>
+      </div>
+    </div>
+
+    <div class="hidden justify-end lg:flex">
+      <img
+        src="https://picsum.photos/seed/driven-hero/560/640"
+        alt="App dashboard preview"
+        class="h-auto w-full max-w-md rounded-lg shadow-2xl"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>

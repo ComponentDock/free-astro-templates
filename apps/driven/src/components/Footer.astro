@@ -1,0 +1,112 @@
+---
+/**
+ * Footer — static `contentinfo` band (`#contact`): brand block with the
+ * social row, Contact Info (MapPin / Phone / Mail lucide geometry),
+ * Important Link, and the Newsletter column whose form is the page's
+ * second React island (`NewsletterForm`), then the copyright bar and the
+ * Component Dock credit (chrome, not source content — README binding
+ * rule 5).
+ */
+import Icon from './Icon.astro'
+import SocialLinks from './SocialLinks.astro'
+import NewsletterForm from './NewsletterForm'
+
+const importantLinks = [
+  { label: 'Search Domain', href: '#home' },
+  { label: 'My Account', href: '#pricing' },
+  { label: 'Shopping Cart', href: '#pricing' },
+  { label: 'Our Shop', href: '#features' },
+  { label: 'Support', href: '#contact' },
+] as const
+
+// lucide MapPin geometry.
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: 12, cy: 10, r: 3 }]
+// lucide Phone geometry.
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+// lucide Mail geometry.
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const mailRects = [{ x: 2, y: 4, width: 20, height: 16, rx: 2 }]
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-gray-900 text-gray-400">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+    <div>
+      <a href="#home" class="font-display text-2xl font-bold tracking-wide text-primary-400">
+        Driven
+      </a>
+      <h2 class="mt-5 text-sm font-semibold uppercase tracking-wider text-white">About Us</h2>
+      <p class="mt-4 text-sm leading-relaxed">
+        Heaven fruitful doesn't over lesser days appear creeping seasons so behold bearing days
+        open.
+      </p>
+      <div class="mt-6">
+        <SocialLinks />
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Contact Info</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li class="flex items-start gap-2">
+          <Icon
+            paths={mapPinPaths}
+            circles={mapPinCircles}
+            class="mt-0.5 h-4 w-4 shrink-0 text-primary-400"
+          />
+          <span>Your address goes here, your demo address. Bangladesh.</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-primary-400" />
+          <a href="tel:+888****8899" class="transition-colors hover:text-primary-400">
+            +8880 44338899
+          </a>
+        </li>
+        <li class="flex items-center gap-2">
+          <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-primary-400" />
+          <a href="mailto:info@driven.dev" class="transition-colors hover:text-primary-400">
+            info@driven.dev
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Important Link</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {importantLinks.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-primary-400">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Newsletter</h2>
+      <p class="mt-4 text-sm leading-relaxed">
+        Heaven fruitful doesn't over lesser in days. Appear creeping seasons deve behold bearing
+        days open.
+      </p>
+      <NewsletterForm client:load />
+    </div>
+  </div>
+
+  <div class="border-t border-gray-800 py-6 text-center text-sm">
+    © {year} Driven. All rights reserved.
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

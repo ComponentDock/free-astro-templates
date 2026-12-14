@@ -31,33 +31,107 @@
   `apps/embark`; iteration 54 = `apps/appmint`; iteration 55 =
   `apps/motif`; iteration 56 = `apps/synapse`; iteration 57 = `apps/onepage`;
   iteration 58 = `apps/appdeck`; iteration 59 = `apps/verve`; iteration 60 =
-  `apps/soar`.
-- **Current template:** `apps/soar` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/soar`; iteration 61 = `apps/driven`.
+- **Current template:** `apps/driven` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-13, iteration 60 — `apps/soar`)
+## Last gates (measured 2026-12-14, iteration 61 — `apps/driven`)
 
-| Gate             | Command                                                  | Result                                                                                                                                            |
-| ---------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                          | 61 passed, 0 failed (all previous specs + `template-soar`)                                                                                        |
-| Astro check      | `npm run check` (`astro check` per app; soar = 25 files) | 0 errors, 0 warnings, 0 hints — all 61 apps clean (61 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                         | 199 test files, 1087/1087 passed; coverage statements 100% (1434/1434), branches 100% (568/568), functions 100% (771/771), lines 100% (1303/1303) |
-| Build            | `npm run build`                                          | exit 0; all 61 apps built (`Complete!` × 61); `apps/soar` 1 page → `dist/index.html`                                                              |
+| Gate             | Command                                                    | Result                                                                                                                                            |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 62 passed, 0 failed (all previous specs + `template-driven`)                                                                                      |
+| Astro check      | `npm run check` (`astro check` per app; driven = 19 files) | 0 errors, 0 warnings, 0 hints — all 62 apps clean (62 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                           | 202 test files, 1103/1103 passed; coverage statements 100% (1449/1449), branches 100% (572/572), functions 100% (780/780), lines 100% (1317/1317) |
+| Build            | `npm run build`                                            | exit 0; all 62 apps built (`Complete!` × 62); `apps/driven` 1 page → `dist/index.html`                                                            |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process, full pass, `GATE_EXIT=0`, on the
 final Prettier-formatted tree; the only edits after it started were
 `TEMPLATES.md` / `README.md` / this file — no gate reads them). The
-first gate run failed on coverage only — `HowItWorksTabs`' defensive
-`{Icon ? <Icon /> : null}` left one branch uncovered (99.82%); the tab
-icons moved into the tab data (`icon: <ServerIcon />`) so no dead
-branch exists, and the second full gate passed clean. `npx openspec
-validate --specs` beforehand (61 passed). Provenance sweep:
-`grep -rniE 'colorlib|raptor|wordpress' apps/soar` (excluding
+first gate run failed on exactly one assertion — the Briefcase `<rect>`
+was asserted in lucide's key order (`width height x y rx`) but
+`Icon.astro` emits `x y width height rx`; the assertion now matches
+what ships, and the second full gate passed clean. `npx openspec
+validate --specs` beforehand (62 passed). Provenance sweep:
+`grep -rniE 'colorlib|sasu|wordpress' apps/driven` (excluding
 dist/node_modules/.astro) = **0 hits** (the source name and source site
 are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
-Prettier `--check` clean on apps/soar + spec + TEMPLATES/README/PIPELINE.
+Prettier `--check` clean on apps/driven + spec + TEMPLATES/README/PIPELINE.
+
+Iteration 61 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/driven`): sticky navbar island (brand
+  `Driven` in `font-display text-2xl font-bold tracking-wide
+text-primary-400 dark:text-primary-300`, four anchors Home / Features /
+  Pricing / Contact hidden below `lg`, shared ui `ButtonLink` "Get
+  started" pill → `#pricing`, Moon/Sun dark flip), hero (`#home`,
+  `bg-gradient-to-r from-primary-500 to-accent-400` blue wash, "Drive
+  More Customers Through Digital" + blurb, white "Get Started" →
+  `#pricing` / outlined "Sign up for free" → `#features` + seeded
+  `driven-hero/560/640`), feature tiles (`#features`, `bg-mist` — three
+  "A Volunteer" HeartHandshake cards + "Featured" split with **50k Total
+  Volunteers / 100k Successful Missions** + gradient "Learn More" with
+  the ArrowRight glyph), about split ("Right people at the Right time." +
+  gradient/outline CTAs + `driven-about/560/420`), who-can-use
+  (`bg-mist`, "Who can use Driven?" + three cards with Users / Briefcase
+  / GraduationCap geometry), mobile split (phone image `order-2 lg:order-1`
+  - "Easy to Use Mobile Application"), pricing (`#pricing`, `bg-mist`,
+    "Simple Pricing" — three **Business** plans $50.00 / $60.00 / $80.00
+    with the same six features, 18 lucide Check rows, "Choose Plan" ×3),
+    CTA (`bg-lavender`, "Very Useful &amp; Friendly" + two CTAs), footer
+    (`#contact`, gray-900: brand+blurb+socials / Contact Info
+    (MapPin/Phone/Mail, `info@driven.dev`, `tel:+888****8899`) /
+    Important Link ×5 / Newsletter column + `© <year> Driven. All rights
+reserved.` + Component Dock credit).
+- **Exactly two React islands** (asserted in the build-output test):
+  `Navbar` (dark flip) and `NewsletterForm` (controlled email cleared on
+  submit, no navigation — href captured before/after in the test).
+  Everything else static `.astro` — the newsletter column is a static
+  shell with the island mounted inside it.
+- Tokens: blue `primary` ramp 50–900 (brand `400 #0ab6ff`) + `accent`
+  300–600 (gradient end `400 #57ddff`) + `mist #f9f9ff` + `lavender
+#f0e9ff` + `smoke #7f7f7f` + `ink #1a1a1a` redeclared `@theme static`
+  after shared `tokens.css` → build test asserts shared `#6366f1`
+  **absent**; Poppins (display) + Roboto (sans) via one Google Fonts
+  link.
+- Static fidelity: all seven static ButtonLink class sets (hero ×2,
+  Learn More, about/mobile/CTA gradient + outline, pricing) were resolved
+  with the **real `tailwind-merge`** (scratch script against the repo
+  dependency) — `h-10 text-sm` / `h-10 mt-9 w-full` survive, base
+  `rounded-lg px-4 font-medium` / `bg-primary-600` conflicts drop, the
+  gradient/outline sets keep `hover:bg-primary-700` exactly as React's
+  `cn()` does; sets asserted verbatim in the built HTML. The Navbar
+  island imports the shared `ButtonLink` so its pill merges at runtime
+  like the reference.
+- `Icon.astro` (paths/rects/circles) renders the static lucide
+  geometries (HeartHandshake ×3, ArrowRight, Users, Briefcase,
+  GraduationCap, Check ×18, MapPin, Phone, Mail); Moon/Sun and Send live
+  inside the islands as inlined SVG; the three social brand SVG paths
+  copied 1:1 (3 `aria-label`s asserted).
+- Gotchas found/fixed:
+  - The Briefcase `<rect>` assertion used lucide's object key order
+    (`width height x y rx`) but `Icon.astro` emits attribute order
+    `x y width height rx` — first gate failed on that one substring; the
+    assertion now matches what ships (the Mail rect was already written
+    in Icon order, which is why only Briefcase failed).
+  - Heterogeneous `.astro` frontmatter arrays must declare every key the
+    template reads — the `audiences` entries needed explicit `rects: []`
+    / `circles: []` (same trap as motif/appmint/pitchly).
+  - Astro trims whitespace at element boundaries: the built HTML ships
+    `>Business</h3>` / `>Get Started</a>` (assertions hold), while
+    `Learn More` + the icon ship adjacent (`Learn More<svg`) — assert
+    `>Learn More` rather than `>Learn More <svg`.
+- Bookkeeping: spec `openspec/specs/template-driven/spec.md` (13
+  requirements incl. island budget + provenance, 16 scenarios, 15-item
+  checklist `[x]`), TEMPLATES.md — the Sasu source line appears 2× and
+  **both duplicates** marked `[x]` (duplicate rule), `node
+scripts/readme-status.mjs` → 2928 total · done 72 · wip 0 · todo
+  2856 (README regenerated), this file → iteration 61.
+- All new files Prettier-formatted (`npx prettier --write apps/driven
+openspec/specs/template-driven`, `--check` clean), then the full
+  `npm run gate` was run for real (exit 0).
 
 Iteration 60 fidelity notes:
 
@@ -1316,13 +1390,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Sasu** → `apps/driven` (react demo: componentdock-demo-driven.surge.sh) — category "App Landing Page"
-2. **Selene** → `apps/blush` (react demo: componentdock-demo-blush.surge.sh) — category "App Landing Page"
-3. **Sierra** → `apps/violet` (react demo: componentdock-demo-violet.surge.sh) — category "App Landing Page"
+1. **Selene** → `apps/blush` (react demo: componentdock-demo-blush.surge.sh) — category "App Landing Page"
+2. **Sierra** → `apps/violet` (react demo: componentdock-demo-violet.surge.sh) — category "App Landing Page"
+3. **Standout** → `apps/postie` (react demo: componentdock-demo-postie.surge.sh) — category "App Landing Page"
 
-2,858 entries not started (README status: total 2928 · done 70 · wip 0 ·
-todo 2858 — measured from `node scripts/readme-status.mjs` after marking
-the four Raptor entries done; the Raptor source line appears 4× in
+2,856 entries not started (README status: total 2928 · done 72 · wip 0 ·
+todo 2856 — measured from `node scripts/readme-status.mjs` after marking
+the two Sasu entries done; the Sasu source line appears 2× in
 TEMPLATES.md and all its duplicates were marked `[x]` per the duplicate
 rule — each set maps to a single app). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an

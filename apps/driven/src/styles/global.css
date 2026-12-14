@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   blue ramp, accent, mist, lavender, smoke and ink. The app's scale is
+   declared AFTER the shared tokens.css import, so later @theme wins and the
+   shared `#6366f1`/`#4f46e5` pair is replaced by the app's own ramp. */
+@theme static {
+  /* Driven brand colors — from the reference stylesheet: a
+     digital-marketing app landing theme with a blue #0ab6ff primary, a
+     blue button gradient (#00b4ff -> #57ddff), light section backgrounds
+     #f9f9ff / #f0e9ff, and muted text #999999 / #7f7f7f. */
+  --color-primary-50: #e8f9ff;
+  --color-primary-100: #c9f0ff;
+  --color-primary-200: #9ce5ff;
+  --color-primary-300: #5ed5ff;
+  --color-primary-400: #0ab6ff;
+  --color-primary-500: #00a3f0;
+  --color-primary-600: #0081c4;
+  --color-primary-700: #02689c;
+  --color-primary-800: #0a577d;
+  --color-primary-900: #0e4968;
+
+  /* Button gradient end (.btn_1 gradient #00b4ff -> #57ddff). */
+  --color-accent-300: #7fe0ff;
+  --color-accent-400: #57ddff;
+  --color-accent-500: #38c9f2;
+
+  /* Light section backgrounds (.feature_part / .cta_part). */
+  --color-mist: #f9f9ff;
+  --color-lavender: #f0e9ff;
+
+  /* Muted copy (#999999 / #7f7f7f). */
+  --color-smoke: #7f7f7f;
+
+  --color-ink: #1a1a1a;
+
+  /* Poppins (headings) + Roboto (body) via Google Fonts <link> in
+     index.astro — matching the reference font pairing. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
