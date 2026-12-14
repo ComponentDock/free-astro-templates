@@ -1,0 +1,52 @@
+---
+/**
+ * Page shell — title, Google Fonts (Open Sans) and the section
+ * composition. Exactly three React islands ship: Navbar (dark-mode
+ * flip), ContactForm (submit prevented + reset) and NewsletterForm
+ * (submit prevented + reset), all client:load. Every band around them
+ * is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Features from '../components/Features.astro'
+import MoreFeatures from '../components/MoreFeatures.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Pricing from '../components/Pricing.astro'
+import Blog from '../components/Blog.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Boost — App Landing Template'
+const description =
+  'Boost — a free app landing template with a hero, features, testimonials, pricing, blog, and contact form, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Features />
+      <MoreFeatures />
+      <Testimonials />
+      <Pricing />
+      <Blog />
+      <Contact />
+    </main>
+    <Footer />
+  </body>
+</html>

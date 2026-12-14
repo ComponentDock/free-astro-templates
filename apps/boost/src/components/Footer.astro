@@ -1,0 +1,72 @@
+---
+/**
+ * Footer — static contentinfo: About Us blurb / Quick Links / Follow
+ * Us (SocialLinks) / Subscribe Newsletter (the NewsletterForm island
+ * hydrates inside the static column) + copyright + Component Dock
+ * credit.
+ */
+import SocialLinks from './SocialLinks.astro'
+import NewsletterForm from './NewsletterForm'
+
+const quickLinks = [
+  { label: 'Terms', href: '#home' },
+  { label: 'Policy', href: '#home' },
+  { label: 'About Us', href: '#features' },
+  { label: 'Services', href: '#features' },
+  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Contact Us', href: '#contact' },
+]
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-paper py-16 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <h3 class="text-lg font-semibold text-ink dark:text-white">About Us</h3>
+      <p class="mt-5 text-sm font-light leading-relaxed text-mist dark:text-gray-400">
+        Boost is the all-in-one productivity suite for modern teams. Plan, collaborate, and ship
+        faster — everything in one place.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-ink dark:text-white">Quick Links</h3>
+      <ul class="mt-5 space-y-3 text-sm">
+        {quickLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="font-light text-mist transition-colors hover:text-brand dark:text-gray-400 dark:hover:text-brand"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-ink dark:text-white">Follow Us</h3>
+      <div class="mt-5">
+        <SocialLinks />
+      </div>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-ink dark:text-white">Subscribe Newsletter</h3>
+      <p class="mt-5 text-sm font-light text-mist dark:text-gray-400">
+        Get product news and tips in your inbox.
+      </p>
+      <NewsletterForm client:load />
+    </div>
+  </div>
+  <div class="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-6 border-t border-line px-4 pt-8 sm:flex-row sm:px-6">
+    <p class="text-sm font-light text-mist dark:text-gray-400">
+      Copyright © {year} Boost. All rights reserved.
+    </p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

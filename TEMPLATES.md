@@ -87,7 +87,7 @@
 - [x] **Susan** — [colorlib](https://colorlib.com/wp/template/susan/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/susan-free-app-showcase-website-template.jpg) · [react demo](https://componentdock-demo-showkit.surge.sh)
 - [x] **Transcend** — [colorlib](https://colorlib.com/wp/template/transcend/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/transcend-free-template-1.jpg) · [react demo](https://componentdock-demo-chroma.surge.sh)
 - [x] **Unapp** — [colorlib](https://colorlib.com/wp/template/unapp/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/unapp-free-template.jpg) · [react demo](https://componentdock-demo-blueprint.surge.sh)
-- [~] **Webapp** — [colorlib](https://colorlib.com/wp/template/webapp/) · [react demo](https://componentdock-demo-boost.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/webapp-free-template.jpg)
+- [x] **Webapp** — [colorlib](https://colorlib.com/wp/template/webapp/) · [react demo](https://componentdock-demo-boost.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/webapp-free-template.jpg)
 - [ ] **Wordpress App Themes** — [colorlib](https://colorlib.com/wp/template/wordpress-app-themes/) · [react demo](https://componentdock-demo-wordpressapp.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/app-wordpress-themes.jpg)
 - [ ] **Zeedapp** — [colorlib](https://colorlib.com/wp/template/zeedapp/) · [react demo](https://componentdock-demo-zest.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/zeedapp-free-template.jpg)
 
@@ -2450,7 +2450,7 @@
 - [ ] **Ultim8** — [colorlib](https://colorlib.com/wp/template/ultim8/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/ultim8-free-template.jpg) · [react demo](https://componentdock-demo-prime.surge.sh)
 - [x] **Unapp** — [colorlib](https://colorlib.com/wp/template/unapp/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/unapp-free-template.jpg) · [react demo](https://componentdock-demo-blueprint.surge.sh)
 - [ ] **Unearth** — [colorlib](https://colorlib.com/wp/template/unearth/) · [react demo](https://componentdock-demo-digger.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/unearth-free-template.jpg)
-- [ ] **Webapp** — [colorlib](https://colorlib.com/wp/template/webapp/) · [react demo](https://componentdock-demo-boost.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/webapp-free-template.jpg)
+- [x] **Webapp** — [colorlib](https://colorlib.com/wp/template/webapp/) · [react demo](https://componentdock-demo-boost.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/webapp-free-template.jpg)
 - [ ] **Wordpress App Themes** — [colorlib](https://colorlib.com/wp/template/wordpress-app-themes/) · [react demo](https://componentdock-demo-wordpressapp.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/app-wordpress-themes.jpg)
 - [ ] **Workout** — [colorlib](https://colorlib.com/wp/template/workout/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/workout-free-template.jpg) · [react demo](https://componentdock-demo-sweatly.surge.sh)
 - [ ] **Zeedapp** — [colorlib](https://colorlib.com/wp/template/zeedapp/) · [react demo](https://componentdock-demo-zest.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/zeedapp-free-template.jpg)

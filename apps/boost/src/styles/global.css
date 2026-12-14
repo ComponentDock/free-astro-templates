@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   orange brand, paper, line, ink and mist. The app's scale is declared AFTER
+   the shared tokens.css import, so later @theme wins and the shared
+   `#6366f1`/`#4f46e5` pair is replaced by the app's own tokens. */
+@theme static {
+  /* Boost brand orange — from the reference design (the primary button
+     background #fd7e14). */
+  --color-brand: #fd7e14;
+
+  /* Light section background (bg-light #f8f9fa) and borders (#dee2e6). */
+  --color-paper: #f8f9fa;
+  --color-line: #dee2e6;
+
+  /* Near-black headings/text (#212529). */
+  --color-ink: #212529;
+
+  /* Secondary body text (#6c757d). */
+  --color-mist: #6c757d;
+
+  /* Original font: "Open Sans" (weights 300–700) via Google Fonts
+     (loaded in index.astro). */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+}

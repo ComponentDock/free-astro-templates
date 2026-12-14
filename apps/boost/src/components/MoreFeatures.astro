@@ -1,0 +1,41 @@
+---
+/**
+ * MoreFeatures — static `#more` band: two image cards with seeded
+ * photos (ported 1:1 from the React reference).
+ */
+
+const cards = [
+  {
+    title: 'Strategic Partners',
+    blurb:
+      'Connect your favorite tools and services so your team stays in flow without switching tabs.',
+    image: 'https://picsum.photos/seed/boost-more-1/800/600',
+  },
+  {
+    title: 'Business in Mind',
+    blurb:
+      'Reporting, permissions, and billing built for companies of every size, from startup to enterprise.',
+    image: 'https://picsum.photos/seed/boost-more-2/800/600',
+  },
+]
+---
+
+<section id="more" class="bg-paper py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-bold text-ink dark:text-white">More Features</h2>
+    <p class="mx-auto mt-4 max-w-xl text-center text-mist dark:text-gray-400">
+      Deep integrations and enterprise-ready controls, out of the box.
+    </p>
+    <div class="mt-14 grid gap-8 md:grid-cols-2">
+      {cards.map((card) => (
+        <article class="overflow-hidden rounded-xl bg-white shadow-md dark:bg-gray-900">
+          <img src={card.image} alt="" class="h-56 w-full object-cover" />
+          <div class="p-7">
+            <h3 class="text-xl font-semibold text-ink dark:text-white">{card.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-mist dark:text-gray-400">{card.blurb}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

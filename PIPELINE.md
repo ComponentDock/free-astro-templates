@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 66 (2026-12-14). Iteration 0 = bootstrap (reference port
+- **Iteration:** 68 (2026-12-14). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -34,33 +34,106 @@
   `apps/soar`; iteration 61 = `apps/driven`; iteration 62 = `apps/blush`;
   iteration 63 = `apps/violet`; iteration 64 = `apps/postie`;
   iteration 65 = `apps/showkit`; iteration 66 = `apps/chroma`;
-  iteration 67 = `apps/blueprint`.
-- **Current template:** `apps/blueprint` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 67 = `apps/blueprint`; iteration 68 = `apps/boost`.
+- **Current template:** `apps/boost` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 67 — `apps/blueprint`)
+## Last gates (measured 2026-12-14, iteration 68 — `apps/boost`)
 
-| Gate             | Command                                                       | Result                                                                                                                                            |
-| ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                               | 68 passed, 0 failed (all previous specs + `template-blueprint`)                                                                                   |
-| Astro check      | `npm run check` (`astro check` per app; blueprint = 20 files) | 0 errors, 0 warnings, 0 hints — all 68 apps clean (68 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                                | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                              | 216 test files, 1186/1186 passed; coverage statements 100% (1518/1518), branches 100% (602/602), functions 100% (821/821), lines 100% (1380/1380) |
-| Build            | `npm run build`                                               | exit 0; all 68 apps built (`Complete!` × 68); `apps/blueprint` 1 page → `dist/index.html` (39,141 B)                                              |
+| Gate             | Command                                                   | Result                                                                                                                                            |
+| ---------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 69 passed, 0 failed (all previous specs + `template-boost`)                                                                                       |
+| Astro check      | `npm run check` (`astro check` per app; boost = 20 files) | 0 errors, 0 warnings, 0 hints — all 69 apps clean (69 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                          | 220 test files, 1204/1204 passed; coverage statements 100% (1536/1536), branches 100% (606/606), functions 100% (832/832), lines 100% (1397/1397) |
+| Build            | `npm run build`                                           | exit 0; all 69 apps built (`Complete!` × 69); `apps/boost` 1 page → `dist/index.html` (41,736 B)                                                  |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
-this iteration as a background process on the final tree,
-`GATE_EXIT=0` — Prettier ran BEFORE the gate, so no gate reads were
-edited after it started; `TEMPLATES.md` / `README.md` bookkeeping and
-the PIPELINE.md edits landed during/after the gate and none of the
-four gates read them). `npx openspec validate --specs` run separately
-(68 passed). Provenance sweep:
-`grep -rniE 'colorlib|unapp' apps/blueprint` (excluding
+this iteration as a background process on the final tree — the first
+attempt hit `GATE_EXIT=1` on ONE assertion (`html.match(/loading="lazy"/g)`
+returns `null` when there are zero matches, so `toHaveLength(0)` threw);
+the assertion was fixed to `?? []`, the file re-run 12/12, and the full
+gate re-run finished `GATE_EXIT=0`; Prettier `--check` clean before the
+second gate). `npx openspec validate --specs` run separately
+(69 passed). Provenance sweep:
+`grep -rniE 'colorlib|unapp|webapp' apps/boost` (excluding
 dist/node_modules/.astro) = **0 hits** (the source name and source site
 are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
-Prettier `--check` clean on apps/blueprint + spec. The lockfile registers
-the new workspace (`grep -c "free-astro-templates/blueprint"`
+Prettier `--check` clean on apps/boost + spec. The lockfile registers
+the new workspace (`grep -c "free-astro-templates/boost"`
 package-lock.json = 2).
+
+Iteration 68 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/boost`: Navbar / Hero / Features /
+  MoreFeatures / Testimonials / Pricing / Blog / Contact / Footer /
+  SocialLinks): navbar island (brand `Boost<span class="text-brand">.</span>`
+  in `text-xl font-bold tracking-tight text-ink`, **five** anchors Home /
+  Features / Pricing / Blog / Contact hidden below `sm` in a
+  `aria-label="Primary"` nav, shared ui `Button variant="ghost"
+size="sm"` "Dark mode" ↔ "Light mode" toggle — Moon/Sun free, the
+  reference's toggle is text-only), hero (`#home`, `bg-paper`, h1
+  "Boost Productivity with Boost" + blurb + "Try it for free" →
+  `#pricing` + seeded `boost-hero/1200/900` behind the
+  `absolute -inset-4 rounded-2xl bg-brand/10` halo), features
+  (`#features`, "The Features" + six tiles Powerful Apps / Strategic
+  Partners / Business in Mind / Innovative Technologies / Many Features
+  / Easy to use with Rocket / Handshake / Briefcase / Cpu / Layers /
+  Smile geometry in `bg-brand/10` discs), more features (`#more`, two
+  cards with seeded `boost-more-1..2/800/600`), testimonials
+  (`#testimonials`, "What People Says" + User Collaboration / Mobile
+  Integration / Smart Analytics with Users / Smartphone /
+  chart-column discs and the curly-quote blockquotes — Olivia Bennett /
+  Liam Carter / Sophia Reed), pricing (`#pricing`, "Pricing for All" —
+  Starter $30 / Professional $72 highlighted `border-2 border-brand` /
+  Enterprise $130, 15 lucide Check rows, "Buy Now" ×3 → `#contact`),
+  blog (`#blog`, "News &amp; Updates" + three cards all titled "Best
+  For Web Startups and Web Apps" with `·` meta separators (6) +
+  seeded `boost-blog-1..3/800/500` + "Continue Reading..." ×3),
+  contact (`#contact`, orange CTA band "Join over 1,700 companies that
+  trust us." + white "Try it for free" → `#pricing`, "Get In Touch" +
+  MapPin/Phone/Mail info rows (`info@yourdomain.com` mailto) static,
+  the form island), footer (About Us / Quick Links ×6 / Follow Us /
+  Subscribe Newsletter column with the newsletter island, `© 2026
+Boost. All rights reserved.` + Component Dock credit).
+- **Exactly 3 islands** (asserted): `Navbar` (dark flip),
+  `ContactForm` (submit prevented + `form.reset()`), `NewsletterForm`
+  (submit prevented + `form.reset()`). Every other band is static
+  `.astro`, zero client JS; the React `document.title` effect → static
+  `<title>`. Tokens: orange `brand #fd7e14` + `paper #f8f9fa` +
+  `line #dee2e6` + `ink #212529` + `mist #6c757d`, `@theme static`
+  after shared tokens, Open Sans 300–700 via Google Fonts.
+- **Shared-indigo gotcha (documented in the build test):** boost does
+  NOT redeclare a primary ramp (the design has none), so unlike every
+  other app the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` **do**
+  ship — `@source packages/ui` scans the shared Button's literal
+  `bg-primary-600` / `hover:bg-primary-700` /
+  `focus-visible:ring-primary-500/40` class strings and Tailwind
+  generates from source content, not final render. The unused shared
+  steps (`#eef2ff` …) and the shared Inter font are pruned (both
+  asserted absent) — same source-based mechanism, opposite outcome.
+- Static fidelity: no shared Button/ButtonLink class merging needed —
+  every CTA in this design is hand-written markup in the React
+  reference, so the ports are literal class copies (verified against
+  the built HTML: `border-2 border-brand bg-white p-8 shadow-lg`, the
+  two `>Try it for free</a>`, three `>Buy Now</a>`).
+- `Icon.astro` (paths + rects + circles, copied from blueprint) renders
+  the static lucide geometries — Briefcase/Cpu/Smartphone/Mail rects,
+  Users/Smile/MapPin circles, chart-column's `M18 17V9`; the Send
+  glyph lives inside the NewsletterForm island as inlined SVG
+  (`strokeWidth` camelCase in TSX); the four social brand SVG paths
+  copied 1:1 (4 `aria-label`s asserted, once each).
+- Gotcha found/fixed: the first full-gate run failed ONE assertion —
+  `expect(html.match(/loading="lazy"/g)).toHaveLength(0)` throws
+  "Target cannot be null or undefined" when the regex has no matches
+  (jsdom/vitest `match` returns `null`, not `[]`); `?? []` fixed it
+  and the targeted file then passed 12/12 before the clean full gate.
+- Bookkeeping: spec `openspec/specs/template-boost` (14 requirements /
+  17 scenarios / 18-item checklist `[x]`); TEMPLATES.md — Webapp
+  appears 2×, **both** marked `[x]` (duplicate rule); README
+  regenerated → 2928 total · done 89 · wip 0 · todo 2839; PIPELINE.md
+  → iteration 68.
 
 Iteration 67 fidelity notes:
 
