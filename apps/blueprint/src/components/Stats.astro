@@ -1,0 +1,58 @@
+---
+/**
+ * Stats — static gradient band: three metrics with lucide geometry
+ * (Award, Layers, Timer) in white/15 discs. No behaviour.
+ */
+import Icon from './Icon.astro'
+
+interface Stat {
+  value: string
+  label: string
+  paths?: string[]
+  circles?: { cx: number; cy: number; r: number }[]
+  lines?: { x1: number; y1: number; x2: number; y2: number }[]
+}
+
+const stats: Stat[] = [
+  {
+    value: '1500',
+    label: 'Of customers are satisfied with our professional support',
+    paths: [
+      'm15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526',
+    ],
+    circles: [{ cx: 12, cy: 8, r: 6 }],
+  },
+  {
+    value: '500',
+    label: 'Amazing preset options to be mixed and combined',
+    paths: [
+      'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z',
+      'M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12',
+      'M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+    ],
+  },
+  {
+    value: '1200',
+    label: 'Average response time on live chat support channel',
+    lines: [
+      { x1: 10, y1: 2, x2: 14, y2: 2 },
+      { x1: 12, y1: 14, x2: 15, y2: 11 },
+    ],
+    circles: [{ cx: 12, cy: 14, r: 8 }],
+  },
+]
+---
+
+<section aria-label="Stats" class="bg-gradient-to-br from-primary-400 to-accent-400">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 text-center sm:px-6 md:grid-cols-3">
+    {stats.map((stat) => (
+      <div>
+        <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/15 text-white">
+          <Icon paths={stat.paths} circles={stat.circles} lines={stat.lines} class="h-8 w-8" />
+        </span>
+        <p class="mt-6 font-display text-5xl font-bold text-white">{stat.value}</p>
+        <p class="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-white/90">{stat.label}</p>
+      </div>
+    ))}
+  </div>
+</section>

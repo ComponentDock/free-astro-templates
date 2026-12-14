@@ -1,0 +1,53 @@
+---
+/**
+ * Page shell — title, Google Fonts (Nunito + Poppins) and the section
+ * composition. Exactly two React islands ship: Navbar (dark-mode flip +
+ * merged ButtonLink pill) and TrustForm (controlled subscribe input),
+ * both client:load. Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Features from '../components/Features.astro'
+import Collaborate from '../components/Collaborate.astro'
+import Steps from '../components/Steps.astro'
+import Stats from '../components/Stats.astro'
+import Blog from '../components/Blog.astro'
+import Trust from '../components/Trust.astro'
+import Pricing from '../components/Pricing.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Blueprint — App Landing Template'
+const description =
+  'Blueprint — a free app & template-builder landing template with a gradient hero, feature tiles, a collaborate band, numbered steps, stats, blog posts, a subscribe band, and pricing plans, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Features />
+      <Collaborate />
+      <Steps />
+      <Stats />
+      <Blog />
+      <Trust />
+      <Pricing />
+    </main>
+    <Footer />
+  </body>
+</html>

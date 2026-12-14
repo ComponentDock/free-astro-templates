@@ -33,33 +33,115 @@
   iteration 58 = `apps/appdeck`; iteration 59 = `apps/verve`; iteration 60 =
   `apps/soar`; iteration 61 = `apps/driven`; iteration 62 = `apps/blush`;
   iteration 63 = `apps/violet`; iteration 64 = `apps/postie`;
-  iteration 65 = `apps/showkit`; iteration 66 = `apps/chroma`.
-- **Current template:** `apps/chroma` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 65 = `apps/showkit`; iteration 66 = `apps/chroma`;
+  iteration 67 = `apps/blueprint`.
+- **Current template:** `apps/blueprint` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-14, iteration 66 — `apps/chroma`)
+## Last gates (measured 2026-12-14, iteration 67 — `apps/blueprint`)
 
-| Gate             | Command                                                    | Result                                                                                                                                            |
-| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 67 passed, 0 failed (all previous specs + `template-chroma`)                                                                                      |
-| Astro check      | `npm run check` (`astro check` per app; chroma = 16 files) | 0 errors, 0 warnings, 0 hints — all 67 apps clean (67 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                           | 213 test files, 1168/1168 passed; coverage statements 100% (1503/1503), branches 100% (598/598), functions 100% (812/812), lines 100% (1366/1366) |
-| Build            | `npm run build`                                            | exit 0; all 67 apps built (`Complete!` × 67); `apps/chroma` 1 page → `dist/index.html` (32,512 B)                                                 |
+| Gate             | Command                                                       | Result                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                               | 68 passed, 0 failed (all previous specs + `template-blueprint`)                                                                                   |
+| Astro check      | `npm run check` (`astro check` per app; blueprint = 20 files) | 0 errors, 0 warnings, 0 hints — all 68 apps clean (68 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                                | exit 0, no output (inside the gate)                                                                                                               |
+| Tests + coverage | `npx vitest run`                                              | 216 test files, 1186/1186 passed; coverage statements 100% (1518/1518), branches 100% (602/602), functions 100% (821/821), lines 100% (1380/1380) |
+| Build            | `npm run build`                                               | exit 0; all 68 apps built (`Complete!` × 68); `apps/blueprint` 1 page → `dist/index.html` (39,141 B)                                              |
 
 Gate order: `npm run gate` = check → lint → build → test (run for real
 this iteration as a background process on the final tree,
 `GATE_EXIT=0` — Prettier ran BEFORE the gate, so no gate reads were
 edited after it started; `TEMPLATES.md` / `README.md` bookkeeping and
-the PIPELINE.md structural edits landed during the gate and none of
-the four gates read them). `npx openspec validate --specs` run
-separately (67 passed). Provenance sweep:
-`grep -rniE 'colorlib|transcend|wordpress' apps/chroma` (excluding
+the PIPELINE.md edits landed during/after the gate and none of the
+four gates read them). `npx openspec validate --specs` run separately
+(68 passed). Provenance sweep:
+`grep -rniE 'colorlib|unapp' apps/blueprint` (excluding
 dist/node_modules/.astro) = **0 hits** (the source name and source site
 are excluded from `apps/*`, live only in the spec/TEMPLATES.md/commits).
-Prettier `--check` clean on apps/chroma + spec. The lockfile registers
-the new workspace (`grep -c "free-astro-templates/chroma"
-package-lock.json` = 2).
+Prettier `--check` clean on apps/blueprint + spec. The lockfile registers
+the new workspace (`grep -c "free-astro-templates/blueprint"`
+package-lock.json = 2).
+
+Iteration 67 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/blueprint`: Navbar / Hero / Features /
+  Collaborate / Steps / Stats / Blog / Trust / Pricing / Footer /
+  SocialLinks): sticky navbar island (brand `Blueprint` in
+  `font-display text-2xl font-bold tracking-wide text-primary-400`,
+  **six** anchors Home / Works / Services / Blog / Pricing / Contact
+  hidden below `lg` with `aria-label="Main navigation"`, shared ui
+  `ButtonLink` "Get premium" pill → `#pricing` — twMerge at SSR keeps
+  `h-10 … bg-mint-400 px-5 py-2 … sm:inline-flex`, Moon/Sun dark flip),
+  hero (`#home`, `bg-gradient-to-br from-primary-400 to-accent-400`,
+  h1 "Take on your biggest projects and goals" + "with Blueprint's high
+  quality features" + green "Get premium" pill → `#pricing` + eager
+  `blueprint-hero/880/560` dashboard photo), feature tiles (`#works`,
+  3 cards Automatic Backup Data / Page Builder / Create your own
+  template with DatabaseBackup (ellipse + 5 paths) / LayoutTemplate (3
+  rects) / FileCode2 (file-code-corner paths) in `bg-primary-50`
+  discs), collaborate band (`#works-band`, heading + blurb + round
+  Play disc `fill-current` → vimeo staffpicks `93951774` with
+  `aria-label="Play demo video"`), steps (`#services`, two alternating
+  rows Real template creation / Finish template creation — row 2
+  `lg:[&>*:first-child]:order-2` — each with a seeded
+  `blueprint-mobile-1..2/420/560` photo, three Lightbulb / Compass /
+  FlaskConical feature rows and an outline "Start collaborating" CTA →
+  `#works-band`), stats (gradient band, 1500 / 500 / 1200 with Award /
+  Layers / Timer geometry), blog (`#blog`, "News from our Blog" + 3
+  identical cards with seeded `blueprint-blog-1..3/640/400` and "by
+  Dave Miller"), trust (gradient band: heading + blurb static, the
+  controlled subscribe form as an island), pricing (`#pricing`, Starter
+  $9 / Basic $27 / Pro $74 / Unlimited $140 with `text-mint-400`
+  prices and "Select Plan" ×4 → `#contact`), footer (`#contact`,
+  `bg-gray-900`: About Blueprint + `SocialLinks` / Information ×5 /
+  Recent Blog ×3 / Contact Info with MapPin + Phone + Mail geometry,
+  `tel:+888****8899`, `mailto:info@blueprint.dev`, `© 2026 Blueprint.
+All rights reserved.` + Component Dock credit).
+- **Exactly 2 islands** (asserted): `Navbar` (dark flip + the
+  runtime-merged ButtonLink pill) and `TrustForm` (controlled email
+  cleared on submit — the Trust band's heading/blurb stay static
+  around it). Every other band is static `.astro`, zero client JS; the
+  React `App`'s `document.title` effect → static `<title>`. Tokens:
+  blue ramp 50–900 (brand `#499bea`) + indigo accent 300–500 (`#798eea`,
+  the hero/stats/trust gradient end) + mint accent 300–500 (`#4aca85`,
+  hover `#5ed092`) + smoke `#7f7f7f` + ink `#303133`, `@theme static`
+  after shared tokens (build test asserts `#6366f1` and `#4f46e5`
+  absent), Nunito + Poppins. No stack paraphrase needed: the reference
+  footer ships only the credit line (no "made with" copy).
+- Static fidelity: the hero / steps / pricing ButtonLink class sets
+  were resolved with the **real `tailwind-merge`** (scratch script
+  against the repo dependency) — `h-10 text-sm` / `h-10 mt-8 w-full`
+  survive, the base `rounded-lg px-4 bg-primary-600 hover:bg-primary-700`
+  conflicts drop (the steps CTA keeps `bg-primary-600` + gains
+  `border-primary-400`/`text-primary-400` exactly as React's `cn()`
+  resolves it); sets asserted verbatim in the built HTML. The Navbar
+  island imports the shared `ButtonLink` so its pill merges at runtime
+  like the reference.
+- `Icon.astro` (paths + rects + circles + **ellipses** + **lines**) —
+  the ellipses slot carries DatabaseBackup's database ellipse, the
+  lines slot carries Timer's two `x1 y1 x2 y2` strokes; heterogeneous
+  `.astro` frontmatter arrays are typed interfaces with optional keys,
+  so no `astro check` misses. Moon/Sun / Play / ArrowRight are inlined
+  SVG (Play keeps the reference's `fill-current` class → the utility,
+  not an attribute, paints it).
+- Gotcha found/fixed: `astro check` first reported **2 hints** —
+  `FormEvent` is deprecated in the React 19 types (ts 6385) in
+  `TrustForm.tsx`; switching to an inline `onSubmit` handler (the
+  pattern every other form island in the pipeline uses) took it to
+  0 errors / 0 warnings / 0 hints. Everything else matched the real
+  `dist/` on the first test run (18/18 — including the
+  `More templates at <a href=…` credit line and the
+  `lg:[&amp;>*:first-child]:order-2` escaped flip class).
+- Bookkeeping: spec `openspec/specs/template-blueprint` (15
+  requirements / 17 scenarios / 19-item checklist `[x]`); TEMPLATES.md —
+  Unapp appears 4×, **all four** marked `[x]` (duplicate rule); README
+  regenerated → 2928 total · done 87 · wip 0 · todo 2841; PIPELINE.md
+  → iteration 67.
+- All new files Prettier-formatted (`npx prettier --write apps/blueprint
+openspec/specs/template-blueprint`, `--check` clean), then the full
+  `npm run gate` was run for real as a background process on the final
+  tree (`GATE_EXIT=0`).
 
 Iteration 66 fidelity notes:
 

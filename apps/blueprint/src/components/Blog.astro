@@ -1,0 +1,54 @@
+---
+/**
+ * Blog — static band (`#blog`): heading, blurb and three seeded post
+ * cards (same title/date as the reference) with the "by Dave Miller"
+ * author link. No behaviour.
+ */
+const blurb =
+  'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name.'
+
+const posts = [1, 2, 3].map((n) => ({
+  title: 'Building the Mention Sales Application on Blueprint',
+  date: 'May 12, 2018',
+  image: `https://picsum.photos/seed/blueprint-blog-${n}/640/400`,
+  blurb,
+}))
+---
+
+<section id="blog" aria-label="Blog" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-semibold text-ink dark:text-gray-100">
+        News from our Blog
+      </h2>
+      <p class="mt-5 leading-relaxed text-smoke dark:text-gray-400">{blurb}</p>
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {posts.map((post) => (
+        <article class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
+          <img
+            src={post.image}
+            alt="Blueprint blog post illustration"
+            class="h-48 w-full object-cover"
+            loading="lazy"
+          />
+          <div class="p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-primary-400">
+              {post.date}
+            </span>
+            <h3 class="mt-2 font-display text-lg font-semibold leading-snug text-ink dark:text-gray-100">
+              {post.title}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-smoke dark:text-gray-400">{post.blurb}</p>
+            <a
+              href="#blog"
+              class="mt-4 inline-block text-sm font-semibold text-primary-400 transition-colors hover:text-primary-500"
+            >
+              by Dave Miller
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
