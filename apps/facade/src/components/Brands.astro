@@ -1,0 +1,19 @@
+---
+/**
+ * Brands — bordered white strip: five seeded grayscale logo
+ * placeholders. Static `.astro`; no JS.
+ */
+const brands = ['Vertex Build', 'Structura', 'Apex Design', 'BluePlan', 'Nexus Arch']
+---
+
+<section class="border-y border-gray-100 bg-white py-12 dark:border-gray-800 dark:bg-gray-950">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-10 px-4 sm:px-6">
+    {brands.map((brand, i) => (
+      <img
+        src={`https://picsum.photos/seed/facade-brand-${i + 1}/180/60`}
+        alt={`${brand} logo`}
+        class="h-10 w-auto opacity-50 grayscale transition-opacity hover:opacity-100"
+      />
+    ))}
+  </div>
+</section>

@@ -38,11 +38,116 @@
   iteration 69 = `apps/wordpressapp`; iteration 70 = `apps/zest`;
   iteration 71 = `apps/archon`; iteration 72 = `apps/atrium`; iteration 73 =
   `apps/trestle`; iteration 74 = `apps/keystone`; iteration 75 =
-  `apps/foundry`; iteration 76 = `apps/beamline`.
-- **Current template:** `apps/beamline` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/foundry`; iteration 76 = `apps/beamline`; iteration 77 =
+  `apps/facade`.
+- **Current template:** `apps/facade` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 76 — `apps/beamline`)
+## Last gates (measured 2026-12-15, iteration 77 — `apps/facade`)
+
+| Gate             | Command                                                    | Result                                                                                                                                        |
+| ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 78 passed, 0 failed (all previous specs + `template-facade`)                                                                                  |
+| Astro check      | `npm run check` (`astro check` per app; facade = 20 files) | 0 errors, 0 warnings, 0 hints — all 78 apps clean (78 `Result` blocks)                                                                        |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                           |
+| Tests + coverage | `npx vitest run`                                           | 249 test files, 1373/1373 passed; coverage statements 100% (1776/1776), branches 100% (678/678), functions 100% (968/968), lines 100% (1617/1617) |
+| Build            | `npm run build`                                            | exit 0; all 78 apps built (`Complete!` × 78); `apps/facade` 1 page → `dist/index.html` (34,900 B)                                               |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log,
+~19 min — the re-optimization after the new workspace's lockfile entry
+re-ran Vite's dep pre-bundling per app). Facade's four test files
+(24 tests) were run standalone first (24/24), then again inside the
+gate after Prettier `--write` reformatted the app + spec.
+`npx openspec validate --specs` run separately before the gate (78
+passed). Provenance sweeps: `grep -ri colorlib apps/facade` = **0
+hits**, `grep -ri arclabs apps/facade` = **0 hits** (the source
+template's name stays out of the app too), and `find apps/facade`
+(excluding node_modules/dist/.astro) for `*colorlib*`/`*arclabs*` =
+**0 files**. Prettier `--check` clean on apps/facade + spec. The
+lockfile registers the new workspace
+(`grep -c 'free-astro-templates/facade'` package-lock.json = 2).
+
+Iteration 77 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/facade`: Navbar / Hero / Features /
+  About / Projects / CallToAction / Testimonials / Brands / Footer /
+  BrandIcon): navbar island (sticky `bg-white/95 backdrop-blur` bar —
+  wordmark "Facade**.**" (`font-display`, brand dot) → `#home`, six
+  links Home / About / Services / Projects / Blog / Contact hidden
+  below `lg`, the bordered "Dark mode" ↔ "Light mode" toggle, a
+  hamburger opening a full-screen white mobile menu whose six links
+  close it on click), hero (`#home`, `bg-coal`, `min-h-[640px]`:
+  `facade-hero/1600/900` at `opacity-70` under `bg-[#050a34]/60`,
+  kicker "Building for Society", h1 "Future Architechure" (the
+  reference's spelling, kept verbatim), white ghost "View project" →
+  `#projects`, Facebook / X / Instagram circles), features
+  (`#services`, white: four bordered paper tiles Creative Design /
+  Experienced Style / Product Research / Affordable Price, each with a
+  lucide glyph PenTool / Award / Search / BadgeDollarSign in a
+  `bg-brand/10` circle), about (`#about`, `bg-paper`:
+  `facade-about/640/480` with the `-bottom-4 -right-4 h-28 w-28
+  bg-brand` offset square, kicker "About Us" + rule, h2 "We are world
+  number one Company", blurb, outlined "Read More" → `#projects`),
+  projects island (`#projects`: kicker "Recent Work" + h2 "View Our
+  Project", five filter buttons All / Popular / Latest / Following /
+  Upcoming — active = `border-brand bg-brand text-white`, inactive =
+  `border-gray-300 bg-transparent text-ink` — and four cards Dell
+  Villa New York ×2 / Eedn Park Singapore / Sky Build Paris with
+  `facade-project-1..4/600/400` and the "Architecture, Modern
+  Design" badge; filtering is client-side), video CTA (no id — the
+  reference section has none, `bg-coal`: `facade-callto/1600/500` at
+  `opacity-30` under `bg-[#050a34]/70`, outlined circular Play button
+  (`aria-label="Play video"`, filled lucide geometry), h2 "View Our
+  Project", "05:35"), testimonials (`#testimonial`, `bg-paper`: kicker
+  "Testimonials" → h2 "Happy Clients", three bordered cards Danyel
+  Yarde / Manel djuice / Mark Alviro Wiens with the two-path lucide
+  Quote glyph and the "CEO &amp; Founder" line), brands (bordered
+  strip: five `facade-brand-1..5/180/60` grayscale logos — Vertex
+  Build / Structura / Apex Design / BluePlan / Nexus Arch), footer
+  (`#contact`, `bg-coal`: wordmark + blurb, Top Products / Quick
+  Links / Features / Resources columns, the SubscribeForm island,
+  Facebook / X / LinkedIn circles via `BrandIcon.astro`,
+  `© 2026 Facade. All rights reserved.` + Component Dock credit).
+  **Exactly 3 islands** (asserted): `Navbar`, `Projects`,
+  `SubscribeForm` (controlled input, submit prevented + cleared — no
+  error/success copy, matching the React port), all `client:load`.
+  Tokens: tan `brand #cea06c` / `brand-dark #b98a55` + full tan
+  primary ramp `#faf3ea`→`#46311f` redeclared after shared
+  `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff`
+  asserted **absent**), ink `#263a4e` / mist `#87898f` / paper
+  `#f9f9ff` / coal `#0e1424`, `@theme static`, Roboto 300–700 +
+  Roboto Condensed 400–700 via one Google Fonts `<link>` (shared
+  Inter pruned), `@custom-variant dark` flipped by the navbar island.
+  `Icon.astro` renders the stroke geometries (PenTool / Award /
+  Search / BadgeDollarSign / Quote) extracted from the reference
+  repo's lucide-react esm modules; Menu/X and the filled Play glyph
+  are inlined in the markup; the four brand SVG paths (facebook / x /
+  instagram / linkedin) are copied 1:1 into `BrandIcon.astro`.
+- Gotchas found/fixed:
+  - The footer credit `More templates at` + newline + `<a>` collapsed
+    to `More templates at<a` in the built HTML (Astro drops inter-tag
+    whitespace) — authored on one source line instead (the `{' '}`
+    trick other apps use); rebuild re-verified the exact string.
+  - Hero social `aria-label`s are **not** 1× each: Facebook and X
+    also ship in the footer (2× each, Instagram 1×, LinkedIn 1× —
+    asserted in the footer test), so the hero test asserts the three
+    `border border-white/40` circles instead.
+  - The "Recent Work" kicker is a `<p>`, not a heading (as in React) —
+    the island test uses `getByText`, the build test asserts
+    `>Recent Work</p>`.
+  - The active/inactive filter class strings are asserted as
+    `border-brand bg-brand text-white` (×1) and `border-gray-300
+    bg-transparent text-ink` (×4) substrings — `tailwind-merge`
+    reorders the shared `Button` base around them, so a whole-class
+    equality assert would be brittle.
+- Bookkeeping: spec `openspec/specs/template-facade` (13
+  requirements / 17 scenarios / 13-item checklist `[x]`); TEMPLATES.md
+  — Arclabs `[x]`; README → 2928 total · done 110 · wip 0 · todo
+  2818; PIPELINE.md → iteration 77.
+
+## Previous gates (measured 2026-12-15, iteration 76 — `apps/beamline`)
 
 | Gate             | Command                                                   | Result                                                                                                                                          |
 | ---------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -673,97 +778,15 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
   README → 2928 total · done 99 · wip 0 · todo 2829; PIPELINE.md →
   iteration 70.
 
-## Previous gates (measured 2026-12-14, iteration 69 — `apps/wordpressapp`)
-
-| Gate             | Command                                                          | Result                                                                                                                                            |
-| ---------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                                  | 70 passed, 0 failed (all previous specs + `template-wordpressapp`)                                                                                |
-| Astro check      | `npm run check` (`astro check` per app; wordpressapp = 15 files) | 0 errors, 0 warnings, 0 hints — all 70 apps clean (70 `Result` blocks)                                                                            |
-| Lint             | `npx eslint .`                                                   | exit 0, no output (inside the gate)                                                                                                               |
-| Tests + coverage | `npx vitest run`                                                 | 223 test files, 1216/1216 passed; coverage statements 100% (1549/1549), branches 100% (608/608), functions 100% (840/840), lines 100% (1409/1409) |
-| Build            | `npm run build`                                                  | exit 0; all 70 apps built (`Complete!` × 70); `apps/wordpressapp` 1 page → `dist/index.html` (23,208 B)                                           |
-
-Gate order: `npm run gate` = check → lint → build → test, run for real
-on the final tree (first attempt `GATE_EXIT=0`; after Prettier
-`--write` reformatted 5 new files the full gate was re-run on the
-final tree — `GATE_EXIT=0` again). One assertion failed mid-iteration
-(`More templates at <a href=...` — Astro collapsed the source
-line break, so the credit ran into the anchor); fixed with the
-reference's `{' '}` separator, rebuild re-verified the exact string.
-`npx openspec validate --specs` run separately (70 passed). Provenance
-sweep: `grep -rniE 'colorlib|unapp|webapp|zeedapp' apps/wordpressapp`
-(excluding dist/node_modules/.astro) = **0 hits**. Prettier `--check`
-clean on apps/wordpressapp + spec. The lockfile registers the new
-workspace (`grep -c "free-astro-templates/wordpressapp"` package-lock.json = 2).
-
-Iteration 69 fidelity notes:
-
-- Ported section-for-section from the React reference
-  (`free-react-templates/apps/wordpressapp`: Navbar / Hero / Features /
-  AppSplit / Footer / SocialLinks): navbar island (brand
-  `WordpressApp<span class="text-brand">.</span>` in
-  `text-xl font-bold tracking-tight text-ink`, **four** anchors Home /
-  Features / About / Contact hidden below `sm` in an
-  `aria-label="Primary"` nav, shared ui `Button variant="ghost"
-size="sm"` "Dark mode" ↔ "Light mode" toggle — text-only, no Moon/Sun),
-  hero (`#home`, `bg-gradient-to-br from-brand to-grape` + radial
-  overlay, h1 "Eye catching design &amp; sleek aesthetics" + blurb +
-  "Buy now" → `#features` (bg-punch) + "More info" → `#about`
-  (white-border outline), the phone mockup — Good Morning! +
-  `wordpressapp-avatar/64/64`, FEBRUARY calendar weekday row S M T W
-  T F S + days 1–14 with day 14 in `bg-punch`, three event rows with
-  brand dots — and the white wave `M0,48 C240,96 …` transition),
-  features (`#features`, "The Features" + six tiles Powerful Apps /
-  Strategic Partners / Business in Mind / Innovative Technologies /
-  Many Features / Easy to use with Rocket / Handshake / Briefcase /
-  Cpu / Layers / Smile geometry in `bg-brand/10` discs — same copy as
-  the React reference), app split (`#about`, `bg-paper`, the seeded
-  `wordpressapp-split/1200/900` showcase image rendered **twice**
-  (image | text, then image — ported 1:1, asserted ×2), "Built for
-  every device" + blurb + "Get started" → `#contact`), footer
-  (`#contact`, About Us / Quick Links ×5 Terms · Policy · About Us ·
-  Services · Contact Us / Follow Us (GitHub · X · LinkedIn inline-SVG
-  brand marks) / Subscribe Newsletter column with the newsletter
-  island, `© 2026 WordpressApp. All rights reserved.` + Component
-  Dock credit).
-- **Exactly 2 islands** (asserted): `Navbar` (dark flip) and
-  `NewsletterForm` (submit prevented + `form.reset()`). Every other
-  band is static `.astro`, zero client JS; the React `document.title`
-  effect → static `<title>`. Tokens: purple `brand #6a1b9a` + hot-pink
-  `punch #ec2d8e` (CTA + calendar highlight) + gradient end
-  `grape #4a148c` + `paper #f8f9fa` + `line #dee2e6` + `ink #212529` +
-  `mist #6c757d`, `@theme static` after shared tokens, Open Sans
-  300–700 via Google Fonts.
-- Shared-indigo gotcha carried over from iteration 68 (documented in
-  the build test): no primary ramp redeclared, so the shared
-  `#6366f1`/`#4f46e5`/`#4338ca` **do** ship via `@source packages/ui`
-  scanning the shared Button's literal class strings; `#eef2ff` and
-  Inter are pruned (both asserted absent).
-- `Icon.astro` (paths + rects + circles, copied from boost) renders
-  the static lucide geometries; the Send glyph lives inside the
-  NewsletterForm island as inlined SVG; the three social brand SVG
-  paths copied 1:1 (3 `aria-label`s asserted, once each).
-- Gotcha found/fixed: the footer credit line `More templates at` +
-  newline + `<a>` collapsed to `More templates at<a` in the built
-  HTML (Astro drops the inter-tag whitespace), failing one build
-  assertion; fixed with `{' '}` exactly as the boost footer uses —
-  rebuild verified the exact `More templates at <a href=...` string.
-- Bookkeeping: spec `openspec/specs/template-wordpressapp` (10
-  requirements / 13 scenarios / 12-item checklist `[x]`); TEMPLATES.md
-  — "Wordpress App Themes" appears 6× across categories, **all 6**
-  marked `[x]` (duplicate rule, matching the React repo); README
-  regenerated → 2928 total · done 95 · wip 0 · todo 2833; PIPELINE.md
-  → iteration 69.
-
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Arclabs** → `apps/facade` (react demo: componentdock-demo-facade.surge.sh) — category "Architects"
-2. **Astral** → `apps/masonry` (react demo: componentdock-demo-masonry.surge.sh) — category "Architects"
-3. **Belara** → `apps/abode` (react demo: componentdock-demo-abode.surge.sh) — category "Architects"
+1. **Astral** → `apps/masonry` (react demo: componentdock-demo-masonry.surge.sh) — category "Architects"
+2. **Belara** → `apps/abode` (react demo: componentdock-demo-abode.surge.sh) — category "Architects"
+3. **Buildarch** → `apps/elevation` (react demo: componentdock-demo-elevation.surge.sh) — category "Architects"
 
-2,819 entries not started (README status: total 2928 · done 109 · wip 0 ·
-todo 2819 — measured from `node scripts/readme-status.mjs` after marking
-Archlab done). Duplicate source lines stay
+2,818 entries not started (README status: total 2928 · done 110 · wip 0 ·
+todo 2818 — measured from `node scripts/readme-status.mjs` after marking
+Arclabs done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

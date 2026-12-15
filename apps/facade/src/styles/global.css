@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand, brand-dark, ink, mist, paper, coal and tan primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's tan ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Facade brand tan — buttons, accents, section-title rules, hover fills. */
+  --color-brand: #cea06c;
+
+  /* Deeper tan for hover states. */
+  --color-brand-dark: #b98a55;
+
+  /* Ink — headings and dark text (navy from the original). */
+  --color-ink: #263a4e;
+
+  /* Mist — muted body text. */
+  --color-mist: #87898f;
+
+  /* Paper — light section backgrounds. */
+  --color-paper: #f9f9ff;
+
+  /* Coal — hero/video/footer background. */
+  --color-coal: #0e1424;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand tan. */
+  --color-primary-50: #faf3ea;
+  --color-primary-100: #f3e3d0;
+  --color-primary-200: #e8cba4;
+  --color-primary-300: #dcb17a;
+  --color-primary-400: #cea06c;
+  --color-primary-500: #b98a55;
+  --color-primary-600: #a07346;
+  --color-primary-700: #7f5a38;
+  --color-primary-800: #61452c;
+  --color-primary-900: #46311f;
+
+  /* Original fonts: "Roboto Condensed" (headings) + "Roboto" (body). */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Roboto Condensed', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

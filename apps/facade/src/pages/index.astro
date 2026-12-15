@@ -1,0 +1,53 @@
+---
+/**
+ * Page shell — Roboto + Roboto Condensed via Google Fonts (the
+ * reference's typefaces), the static document title and the section
+ * composition. Exactly three React islands ship: Navbar (dark flip +
+ * mobile menu), Projects (filter bar) and SubscribeForm (controlled
+ * newsletter input), all client:load. Every band around them is
+ * static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Projects from '../components/Projects'
+import Hero from '../components/Hero.astro'
+import Features from '../components/Features.astro'
+import About from '../components/About.astro'
+import CallToAction from '../components/CallToAction.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Brands from '../components/Brands.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Facade — Architecture Template'
+const description =
+  'Facade — a free architecture template with a hero, feature tiles, about, filterable project grid, video call-to-action, testimonials, brand logos, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Features />
+      <About />
+      <Projects client:load />
+      <CallToAction />
+      <Testimonials />
+      <Brands />
+    </main>
+    <Footer />
+  </body>
+</html>

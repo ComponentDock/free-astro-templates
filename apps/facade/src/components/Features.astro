@@ -1,0 +1,71 @@
+---
+/**
+ * Features — `#services` white band: four bordered paper tiles, each
+ * with a lucide glyph (PenTool / Award / Search / BadgeDollarSign)
+ * in a brand-tinted circle. Static `.astro`; no JS.
+ */
+import Icon from './Icon.astro'
+
+const features = [
+  {
+    title: 'Creative Design',
+    blurb:
+      'Hac facilisi ac vitae consec tetu commodo vel magna suspendisse on senectus pharetra magnfauc.',
+    paths: [
+      'M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z',
+      'm18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18',
+      'm2.3 2.3 7.286 7.286',
+    ],
+    circles: [{ cx: 11, cy: 11, r: 2 }],
+  },
+  {
+    title: 'Experienced Style',
+    blurb:
+      'Hac facilisi ac vitae consec tetu commodo vel magna suspendisse on senectus pharetra magnfauc.',
+    paths: [
+      'm15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526',
+    ],
+    circles: [{ cx: 12, cy: 8, r: 6 }],
+  },
+  {
+    title: 'Product Research',
+    blurb:
+      'Hac facilisi ac vitae consec tetu commodo vel magna suspendisse on senectus pharetra magnfauc.',
+    paths: ['m21 21-4.34-4.34'],
+    circles: [{ cx: 11, cy: 11, r: 8 }],
+  },
+  {
+    title: 'Affordable Price',
+    blurb:
+      'Hac facilisi ac vitae consec tetu commodo vel magna suspendisse on senectus pharetra magnfauc.',
+    paths: [
+      'M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z',
+      'M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8',
+      'M12 18V6',
+    ],
+    circles: [],
+  },
+]
+---
+
+<section id="services" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map((feature) => (
+        <div class="rounded-none border border-gray-100 bg-paper text-center shadow-sm transition-colors hover:border-brand dark:border-gray-800 dark:bg-gray-900">
+          <div class="flex justify-center pt-8">
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
+              <Icon paths={feature.paths} circles={feature.circles} class="h-7 w-7" />
+            </span>
+          </div>
+          <h2 class="mt-6 font-display text-xl font-bold uppercase tracking-wide text-ink dark:text-white">
+            {feature.title}
+          </h2>
+          <p class="mt-3 px-6 pb-8 text-sm leading-relaxed text-mist dark:text-gray-400">
+            {feature.blurb}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
