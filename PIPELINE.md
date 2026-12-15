@@ -37,33 +37,110 @@
   iteration 67 = `apps/blueprint`; iteration 68 = `apps/boost`;
   iteration 69 = `apps/wordpressapp`; iteration 70 = `apps/zest`;
   iteration 71 = `apps/archon`; iteration 72 = `apps/atrium`; iteration 73 =
-  `apps/trestle`.
-- **Current template:** `apps/trestle` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/trestle`; iteration 74 = `apps/keystone`.
+- **Current template:** `apps/keystone` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 73 — `apps/trestle`)
+## Last gates (measured 2026-12-15, iteration 74 — `apps/keystone`)
 
-| Gate             | Command                                                  | Result                                                                                                                                          |
-| ---------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                          | 74 passed, 0 failed (all previous specs + `template-trestle`)                                                                                   |
-| Astro check      | `npm run check` (`astro check` per app; trestle = 20 files) | 0 errors, 0 warnings, 0 hints — all 74 apps clean (74 `Result` blocks)                                                                        |
-| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate)                                                                                                             |
-| Tests + coverage | `npx vitest run`                                         | 236 test files, 1283/1283 passed; coverage statements 100% (1655/1655), branches 100% (650/650), functions 100% (899/899), lines 100% (1508/1508) |
-| Build            | `npm run build`                                          | exit 0; all 74 apps built (`Complete!` × 74); `apps/trestle` 1 page → `dist/index.html` (37,221 B)                                              |
+| Gate             | Command                                                   | Result                                                                                                                                          |
+| ---------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 75 passed, 0 failed (all previous specs + `template-keystone`)                                                                                  |
+| Astro check      | `npm run check` (`astro check` per app; keystone = 16 files) | 0 errors, 0 warnings, 0 hints — all 75 apps clean (75 `Result` blocks)                                                                        |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                             |
+| Tests + coverage | `npx vitest run`                                          | 238 test files, 1299/1299 passed; coverage statements 100% (1670/1670), branches 100% (654/654), functions 100% (909/909), lines 100% (1522/1522) |
+| Build            | `npm run build`                                           | exit 0; all 75 apps built (`Complete!` × 75); `apps/keystone` 1 page → `dist/index.html` (26,312 B)                                             |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
-on the final tree as a background process (no `GATE_EXIT=` failure line
-in the log — the chain completed, `GATE_EXIT=0`). The four trestle test
-files were also run standalone first (22/22) and again after Prettier
-`--write` reformatted 7 files (dist rebuilt from scratch, 22/22).
-`npx openspec validate --specs` run separately (74 passed). Provenance
-sweeps: `grep -rniE 'colorlib|unapp|arcade' apps/trestle/src
-apps/trestle/astro.config.mjs apps/trestle/package.json
-apps/trestle/tsconfig.json` = **0 hits**, and
-`find apps/trestle -name '*arcade*' -o -name '*colorlib*'` (excluding
-node_modules/dist) = **0 files**. Prettier `--check` clean on
-apps/trestle + spec. The lockfile registers the new workspace
-(`grep -c "free-astro-templates/trestle"` package-lock.json = 2).
+on the final tree as a background process (`GATE_EXIT=0` in the log).
+The two keystone test files (16 tests) were also run standalone
+before the gate (16/16); the gate reran them after Prettier
+`--write` reformatted 9 files (astro check, lint and the build all
+rerun on that final tree). `npx openspec validate --specs` run
+separately (75 passed). Provenance sweeps: `grep -rniE
+'colorlib|unapp|arcade' apps/keystone/src
+apps/keystone/astro.config.mjs apps/keystone/package.json
+apps/keystone/tsconfig.json` = **0 hits**, and `find apps/keystone
+-name '*arcade*' -o -name '*colorlib*'` (excluding node_modules/dist)
+= **0 files**. Prettier `--check` clean on apps/keystone + spec. The
+lockfile registers the new workspace (`grep -c
+"free-astro-templates/keystone"` package-lock.json = 2).
+
+Iteration 74 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/keystone`: Navbar / Hero / About /
+  Services / Work / Experience / Team / Blog / Footer / BrandIcon):
+  navbar island (sticky bar — wordmark "Keystone**.**"
+  (`font-display`, brand dot) → `#home`, seven links Home / About /
+  Services / Work / Team / Blog / Contact hidden below `lg`, the
+  "Dark mode" ↔ "Light mode" toggle, hamburger opening a full-screen
+  mobile menu whose links close it on click), hero (`#home`,
+  `bg-navy` `min-h-[560px]`: seeded `keystone-hero/1600/900` at
+  `opacity-60` under the `from-navy/90 via-navy/70 to-navy/40`
+  gradient, kicker "#1 Architecture Studio in United State" + red
+  rule, h1 "Focus on Design Quality", blurb, red "Contact Us" →
+  `#contact`, the `01` slide marker at `bottom-8 right-8`), about
+  (`#about`, `bg-white`: kicker "About Us", h2 "52 Years
+  of Experience in This Area", blurb, red "About Us" → `#contact`,
+  two-photo collage with the `mt-10` offset), services
+  (`#services`, `bg-lilac`: kicker "Our Services" → h2 "We Provide
+  the Best Interior Solution for You", three white cards —
+  Architecture / Interior Design / Urban Design — each with a
+  brand-tiled lucide glyph DraftingCompass / Sofa / Map), popular
+  work (`#work`, `bg-white`: kicker "Popular Work" → h2 "Our Best
+  Recent Popular Work", four-photo grid `keystone-work-1..4/400/500`
+  + three bordered cards Downside Low House / Top Commercial
+  Building / Big Building Concept, each "Melbourne, Australia"),
+  experience band (`#experience`, `bg-navy`,
+  `aria-labelledby="experience-heading"`: h2 "Built on Half a Century
+  of Craft" + blurb + red "About Us" → `#about`), team (`#team`,
+  `bg-paper`: kicker "Our Team" → h2 "The Best Team We Have Ever
+  Had", three cards — Jhon Sunsa · Designer / Smith J White ·
+  Architect / Jayson Brouni · Engineer with
+  `keystone-team-1..3/400/420` portraits), blog (`#blog`,
+  `bg-white`: kicker "From the Blog" → h2 "All Recent Articles From
+  Us", two bordered cards with `keystone-blog-1..2/600/380`
+  (`alt=""`), meta Design | Insights / Materials | Process, and the
+  "Read More" link carrying the lucide ArrowRight glyph), footer
+  (`#contact`, `bg-coal`: brand block + blurb + four social circles
+  Facebook / Twitter / LinkedIn / YouTube → `https://<name>.com`,
+  Quick Links / New Products / Support columns, `© 2026 Keystone.
+  All rights reserved.` + the `More templates at` Component Dock
+  credit outside the container). **Exactly 1 island** (asserted):
+  `Navbar`. Tokens: red `brand #ff1f1f`/`brand-dark #d91818` + full
+  red primary ramp `--color-primary-50…900` redeclared after shared
+  `tokens.css` (shared indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff`
+  asserted **absent**), navy `#1f2b7b` + ink `#1d2434` + paper
+  `#f9f9ff` + lilac `#f0e9ff` + mist `#888888` + coal `#292c37`,
+  `@theme static`, Rajdhani (display) + Poppins (body) via one Google
+  Fonts `<link>` (shared Inter pruned). The four social brand SVG
+  paths are copied 1:1 into `BrandIcon.astro`; the Menu/X/
+  DraftingCompass/Sofa/Map/ArrowRight geometries are inlined.
+  Spec `openspec/specs/template-keystone` (14 requirements / 17
+  scenarios / 13-item checklist `[x]`); TEMPLATES.md — Archi appears
+  2×, **both** `[x]`; README → 2928 total · done 107 · wip 0 · todo
+  2821; PIPELINE.md → iteration 74.
+- **Fidelity note (`border-line` has no token):** the reference
+  stylesheet declares no `--color-line`, so `border-line` classes
+  (navbar, work cards, blog cards) render on Tailwind's default
+  border colour in the React build — the port keeps the classes
+  verbatim and the build test asserts the built stylesheet contains
+  **no** `.border-line` rule (same rendering as the reference).
+- **Gotchas found/fixed:**
+  - The build test needed a two-step normalisation: `.astro` bands
+    author text on its own source line, so `flat` (whitespace
+    collapsed) alone can't match `>text</tag>`; `tight` strips the
+    space after `>` and before `</` without touching prose spaces
+    (the `More templates at <a …` credit depends on them).
+  - "Contact Us" ships **1×** (hero only) — the about and experience
+    CTAs are labelled "About Us" (asserted **2×**); `>Read More` is
+    counted as prose (**2×**) because the arrow glyph sits inside the
+    link, so `>Read More</a>` never occurs in the DOM.
+  - `alt=""` ships **2×** (both blog photos) while the 12
+    `src="https://picsum.photos/` photos all live in static bands —
+    the island-budget test asserts both counts and exactly one
+    `<astro-island client="load">`.
 
 Iteration 73 fidelity notes:
 
@@ -2225,13 +2302,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Ararat** → `apps/atrium` (react demo: componentdock-demo-atrium.surge.sh) — category "Architects"
-2. **Arcade** → `apps/trestle` (react demo: componentdock-demo-trestle.surge.sh) — category "Architects"
-3. **Archi** → `apps/keystone` (react demo: componentdock-demo-keystone.surge.sh) — category "Architects"
+1. **Architect** → `apps/foundry` (react demo: componentdock-demo-foundry.surge.sh) — category "Architects"
+2. **Archlab** → `apps/beamline` (react demo: componentdock-demo-beamline.surge.sh) — category "Architects"
+3. **Arclabs** → `apps/facade` (react demo: componentdock-demo-facade.surge.sh) — category "Architects"
 
-2,828 entries not started (README status: total 2928 · done 100 · wip 0 ·
-todo 2828 — measured from `node scripts/readme-status.mjs` after marking
-Alpha done). Duplicate source lines stay
+2,821 entries not started (README status: total 2928 · done 107 · wip 0 ·
+todo 2821 — measured from `node scripts/readme-status.mjs` after marking
+Archi done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

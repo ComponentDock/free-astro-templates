@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand, brand-dark, navy, ink, paper, lilac, mist, coal and red primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's red ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css.
+
+   Note: the reference stylesheet declares no `--color-line` token — the
+   `border-line` classes ride Tailwind's default border colour there and here
+   alike (fidelity: same classes, same rendering). */
+@theme static {
+  /* Keystone brand red — accents, kickers, icon tiles, role labels. */
+  --color-brand: #ff1f1f;
+
+  /* Deeper red for hover states. */
+  --color-brand-dark: #d91818;
+
+  /* Navy — headlines and dark accents. */
+  --color-navy: #1f2b7b;
+
+  /* Ink — section title color. */
+  --color-ink: #1d2434;
+
+  /* Light section backgrounds (about/work/blog white, team paper,
+     services lilac). */
+  --color-paper: #f9f9ff;
+  --color-lilac: #f0e9ff;
+
+  /* Muted secondary text. */
+  --color-mist: #888888;
+
+  /* Footer charcoal. */
+  --color-coal: #292c37;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand red. */
+  --color-primary-50: #fff1f1;
+  --color-primary-100: #ffdfdf;
+  --color-primary-200: #ffbfbf;
+  --color-primary-300: #ff9494;
+  --color-primary-400: #ff5c5c;
+  --color-primary-500: #ff1f1f;
+  --color-primary-600: #e81a1a;
+  --color-primary-700: #c21515;
+  --color-primary-800: #9c1212;
+  --color-primary-900: #7d1010;
+
+  /* Original fonts: "Rajdhani" (display) + "Poppins" (body), Google Fonts. */
+  --font-display: 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
