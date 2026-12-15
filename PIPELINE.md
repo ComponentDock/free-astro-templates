@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 83 (2026-12-15). Iteration 0 = bootstrap (reference port
+- **Iteration:** 84 (2026-12-15). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -42,11 +42,128 @@
   `apps/facade`; iteration 78 = `apps/masonry`; iteration 79 =
   `apps/abode`; iteration 80 = `apps/elevation`; iteration 81 =
   `apps/girder`; iteration 82 = `apps/edifice`; iteration 83 =
-  `apps/manorly`.
-- **Current template:** `apps/manorly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/manorly`; iteration 84 = `apps/terracotta`.
+- **Current template:** `apps/terracotta` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 83 — `apps/manorly`)
+## Last gates (measured 2026-12-15, iteration 84 — `apps/terracotta`)
+
+| Gate             | Command                                                        | Result                                                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                                | 85 passed, 0 failed (all previous specs + `template-terracotta`)                                                                                                                       |
+| Astro check      | `npm run check` (`astro check` per app; terracotta = 18 files) | 0 errors, 0 warnings, 0 hints — all 85 apps clean (85 `Result` blocks)                                                                                                                 |
+| Lint             | `npx eslint .`                                                 | exit 0, no output (inside the gate; standalone `npx eslint apps/terracotta` also exit 0)                                                                                               |
+| Tests + coverage | `npx vitest run`                                               | 275 test files, 1521/1521 passed; coverage statements 100% (1988/1988), branches 100% (732/732), functions 100% (1090/1090), lines 100% (1811/1811) — "No files with missing coverage" |
+| Build            | `npm run build`                                                | exit 0; all 85 apps built (`Complete!` × 85); `apps/terracotta` 1 page → `dist/index.html` (39,468 B)                                                                                  |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log,
+~28 min — the lockfile change re-triggered Vite's dependency
+re-optimization per app). Terracotta's three test files (19 tests) were
+run standalone first (19/19 via `npx vitest run apps/terracotta
+--coverage.enabled=false`), then again inside the gate after Prettier
+`--write` reformatted six app files + the spec (rebuilt `npx astro
+build` first — the build-output test reuses an existing `dist/`).
+`npx openspec validate --specs` run separately (85 passed). Provenance
+sweeps: `grep -ri colorlib apps/terracotta` = **0 hits** (exit 1);
+`grep -ri heaven apps/terracotta` matches only the footer lorem filler
+line ("Heaven fruitful …" in `Footer.astro` + `dist/index.html` —
+content kept for fidelity, documented as an exception in the spec);
+filename sweep (`-iname '*colorlib*' -o -iname '*heaven*'`, excluding
+node_modules/dist/.astro) = **0 files**. Prettier `--check` clean on
+apps/terracotta + spec. The lockfile registers the new workspace
+(`grep -c 'free-astro-templates/terracotta'` package-lock.json = 2).
+
+Iteration 84 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/terracotta`: Navbar / Hero / Innovative /
+  About / Services / Projects / Blog / Contact / Footer / BrandIcon):
+  navbar island (sticky `bg-white/95 backdrop-blur` bar — the
+  "Terracotta." wordmark → `#home`, six links Home / About / Service /
+  Project / Blog / Contact hidden below `lg`, the bordered orange
+  "Dark mode" ↔ "Light mode" toggle flipping `.dark` on `<html>`, a
+  hamburger opening the full-screen mobile menu (`id="mobile-menu"`,
+  six links closing on link click, lucide Menu/X inlined as SVG paths)),
+  hero (`#home`, `bg-coal`: `terracotta-hero/1600/900` at `opacity-70`
+  under the `bg-gradient-to-r from-black/80 via-black/50 to-transparent`
+  wash, "Architecture + Design" eyebrow, h1 "Terracotta Latest Project",
+  blurb, "Learn More" → `#project`), innovative strip (no id — the
+  reference section has none: Innovative Design / Smart Planning /
+  Creative Build with the shared blurb and lucide Lightbulb / PenTool /
+  Layers glyphs), about (`#about`, `bg-paper`: "About Us" h2, blurb,
+  "Learn More" → `#project`), services (`#service`: the giant faint
+  "Our Service" watermark (`aria-hidden`, `text-black/5
+sm:text-9xl`) behind the centred h2, six `bg-paper` cards — Home
+  Decor / Landscape Design / Interior Styling / Furniture Layout /
+  Lighting Setup / Space Remodel — with lucide Home / Ruler / Palette /
+  Sofa / Lamp / Armchair geometry via `Icon.astro`), projects
+  (`#project`, `bg-paper`: h2 "Our Project", six cards — City Villa /
+  Lake House / Skyline Tower / Garden Court / Loft Studio / Urban
+  Terrace — with `terracotta-project-1..6/700/520`, "John Doe" author,
+  the ArrowRight "Learn More" link, then "View All Projects" → `#blog`),
+  blog (`#blog`, white: h2 "Blog Post", six `terracotta-blog-1..6/700/420`
+  cards — "John Deo" / "May 02 2019" / level-4 title / excerpt (first
+  differs: "…in 2004."), then "Next" → `#blog`), contact (`#contact`,
+  `bg-brand` no dark variants: MapPin "Melbourne" + email/phone join,
+  Phone "Call Directly" `(23 131 65465 54)`, "Brand Office" address,
+  Clock "Working Hours" `Monday – Friday / 9.00 AM – 5.00 PM`), footer
+  (`bg-coal`: About Us blurb, Projects list WHMCS-bridge / Search
+  Domain / My Account / Shopping Cart / Our Shop → `#project`, Contact
+  us list, Newsletter column with the **NewsletterForm island**, four
+  social circles via `BrandIcon.astro` (Facebook / X / LinkedIn /
+  Instagram paths 1:1), `© 2026 Terracotta. All rights reserved.` +
+  `More templates at` Component Dock credit). **Exactly 2 islands**
+  (asserted): `Navbar` (dark flip + mobile menu) and `NewsletterForm`
+  (controlled input, submit prevented + cleared), both `client:load`;
+  everything else static `.astro`. Tokens: orange `brand #ff7e00` +
+  `brand-dark #e56f00` + full orange `--color-primary-50…900` ramp
+  (`#fff7ed`→`#7c3a12`) redeclared AFTER the shared `tokens.css`
+  (shared indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted
+  **absent**), ink `#2c2c2c` + mist `#999999` + paper `#f9f9ff` +
+  coal `#242429`, `@theme static` + `@custom-variant dark`, Poppins
+  300–800 via one Google Fonts `<link>` (asserted; shared Inter
+  pruned). All 4 static ButtonLink class sets (hero `mt-10` / about
+  `mt-8` / projects + blog plain) and the island Subscribe Button set
+  were resolved with the **real `tailwind-merge`** and asserted
+  verbatim; the build test also asserts `.hover\:bg-brand:hover`,
+  `.hover\:text-brand:hover` and `.dark\:bg-gray-950` ship. Spec
+  `openspec/specs/template-terracotta` (14 requirements / 16 scenarios
+  / 13-item checklist `[x]`); TEMPLATES.md — Heaven (line 109) → `[x]`
+  (duplicate lines 412 / 1107 / 2051 stay `[ ]` per rule); README →
+  2928 total · done 119 · wip 0 · todo 2809; PIPELINE.md → iteration 84.
+- Gotchas found/fixed:
+  - Astro escapes `&` in text and expression nodes: the title ships
+    `<title>Terracotta — Architecture &amp; Design Template</title>`
+    and the six excerpts ship `Frost &amp; Sullivan` — assert the
+    escaped form; the apostrophe in "They're cattle creepeth …" ships
+    raw (no `&#x27;`).
+  - Astro renders `<br />` as bare `<br>` with **no** surrounding
+    whitespace — the contact email/phone join asserts
+    `Email: info@terracotta.example<br>Phone no: 23 113 6456 888`, and
+    that email string therefore appears **2×** overall (contact band +
+    footer `Email:` line).
+  - The blog card's "Learn More" text runs straight into the icon SVG
+    (`>Learn More<svg` ×6 — Astro strips the newline whitespace), while
+    the two ButtonLink CTAs ship `>Learn More</a>` (×2).
+  - The hero blurb sentence is byte-identical to the six service-card
+    blurbs → `flat` count **7**, not 1.
+  - `grep -ri heaven` is NOT clean for this app: the reference's lorem
+    footer line begins "Heaven fruitful …". Kept verbatim for fidelity
+    (the React port ships the same sentence) and documented as a
+    content-not-provenance exception in the spec's no-reference
+    requirement and deviations.
+  - lucide extraction gotchas: `require('lucide-react')` exposes no
+    `iconNode`/`__iconData` on the CJS wrapper (prints `null`), and the
+    ESM modules export `__iconData` as a **named** export (the default
+    is the created component); `icons/home.mjs` is a deprecated alias —
+    `export { default } from './house.mjs'` — so resolve aliases by
+    reading the re-export target (`home` → `house`).
+  - The NewsletterForm island server-renders `required=""` and
+    `value=""` on the input; `role="alert"`/`role="status"` stay absent
+    from the static HTML (idle form).
+
+## Previous gates (measured 2026-12-15, iteration 83 — `apps/manorly`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                 |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1350,13 +1467,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Heaven** → `apps/terracotta` (react demo: componentdock-demo-terracotta.surge.sh) — category "Architects"
-2. **Industrie** → `apps/anvil` (react demo: componentdock-demo-anvil.surge.sh) — category "Architects"
-3. **Interior** → `apps/foyer` (react demo: componentdock-demo-foyer.surge.sh) — category "Architects"
+1. **Industrie** → `apps/anvil` (react demo: componentdock-demo-anvil.surge.sh) — category "Architects"
+2. **Interior** → `apps/foyer` (react demo: componentdock-demo-foyer.surge.sh) — category "Architects"
+3. **Interior Design** → `apps/mint` (react demo: componentdock-demo-mint.surge.sh) — category "Architects"
 
-2,810 entries not started (README status: total 2928 · done 118 · wip 0 ·
-todo 2810 — measured from `node scripts/readme-status.mjs` after marking
-Dreamrs done). Duplicate source lines stay
+2,809 entries not started (README status: total 2928 · done 119 · wip 0 ·
+todo 2809 — measured from `node scripts/readme-status.mjs` after marking
+Heaven done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -1457,8 +1574,9 @@ already-built app, mark it `[x]` without re-doing the template.
   3-quote prev/next slider with counter, SubscribeForm — clear on
   submit); manorly ships four (Header — Blog/Pages disclosures +
   mobile menu, Projects — category filter, Gallery — per-card like
-  toggle, NewsletterForm — empty → alert / filled → status).
-  Everything else
+  toggle, NewsletterForm — empty → alert / filled → status); terracotta
+  ships two (Navbar — dark flip + mobile menu, NewsletterForm —
+  controlled input, submit prevented + cleared). Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
   full-bleed photo backgrounds via inline `style` + seeded picsum (see
