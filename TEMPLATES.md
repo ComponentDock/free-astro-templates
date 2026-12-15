@@ -95,7 +95,7 @@
 
 - [x] **Alpha** — [colorlib](https://colorlib.com/wp/template/alpha/) · [react demo](https://componentdock-demo-archon.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/alpha-free-template.jpg)
 - [x] **Ararat** — [colorlib](https://colorlib.com/wp/template/ararat/) · [react demo](https://componentdock-demo-atrium.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/ararat-free-template.jpg)
-- [ ] **Arcade** — [colorlib](https://colorlib.com/wp/template/arcade/) · [react demo](https://componentdock-demo-trestle.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/arcade-free-template.jpg)
+- [~] **Arcade** — [colorlib](https://colorlib.com/wp/template/arcade/) · [react demo](https://componentdock-demo-trestle.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/arcade-free-template.jpg)
 - [ ] **Archi** — [colorlib](https://colorlib.com/wp/template/archi/) · [react demo](https://componentdock-demo-keystone.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/archi-free-template.jpg)
 - [ ] **Architect** — [colorlib](https://colorlib.com/wp/template/architect/) · [react demo](https://componentdock-demo-foundry.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/architect-free-template.jpg)
 - [ ] **Archlab** — [colorlib](https://colorlib.com/wp/template/archlab/) · [react demo](https://componentdock-demo-beamline.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/archlab-free-template.jpg)
