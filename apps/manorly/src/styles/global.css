@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand red, brand-deep, mist, panel, ink and muted values.
+
+   The app's tokens are declared AFTER the shared tokens.css import, so later
+   @theme wins for `--font-sans` (Poppins replaces the shared Inter stack).
+   Unlike ramp-redeclaring apps, manorly keeps the shared indigo
+   `--color-primary-*` scale — the reference keys the design on its app-local
+   brand token, exactly like the React port's index.css (the indigo
+   `bg-primary-600` base survives into the built CSS because packages/ui
+   references it; asserted present, not absent). */
+@theme static {
+  /* Manorly brand red — buttons, accents, hover states. */
+  --color-brand: #ff3334;
+
+  /* Brand deep — the hero gradient's start colour. */
+  --color-brand-deep: #f73347;
+
+  /* Mist — the portfolio band's lavender-white ground. */
+  --color-mist: #f9f9ff;
+
+  /* Panel — the service cards' grey ground. */
+  --color-panel: #f4f4f4;
+
+  /* Ink — headings and the near-black footer ground. */
+  --color-ink: #030305;
+
+  /* Muted — paragraph copy. */
+  --color-muted: #999999;
+
+  /* Poppins — the reference's only typeface (Google Fonts 300–700). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

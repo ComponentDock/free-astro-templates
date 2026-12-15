@@ -1,0 +1,65 @@
+---
+/**
+ * About — static band (`#about`): framed photograph left, the "about us"
+ * label, heading with the brand-red emphasised word, blurb, the Learn
+ * More call to action (shared ButtonLink classes resolved with the real
+ * tailwind-merge, exactly as React's cn() renders them) and the three
+ * counters. Zero client JS.
+ */
+const aboutImage = 'https://picsum.photos/seed/manorly-about/900/1100'
+
+const counters = [
+  { value: '100', label: 'project' },
+  { value: '300', label: 'clients' },
+  { value: '150', label: 'member' },
+]
+
+// Shared ButtonLink (primary + md) merged with the reference's overrides —
+// resolved with the real tailwind-merge, identical to the React build.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 rounded-md bg-panel px-10 py-4 text-base font-bold uppercase text-ink hover:bg-brand hover:text-white'
+---
+
+<section id="about" class="bg-white py-20 lg:py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
+      <div
+        class="absolute -left-4 -top-4 h-full w-full border-2 border-brand"
+        aria-hidden="true"
+      ></div>
+      <img
+        src={aboutImage}
+        alt="Estate agent handing over the keys of a city apartment"
+        class="relative h-[420px] w-full object-cover"
+        loading="lazy"
+      />
+    </div>
+
+    <div>
+      <p class="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-brand">
+        <span>about</span>
+        <span class="h-px w-12 bg-ink/30" aria-hidden="true"></span>
+        <span>us</span>
+      </p>
+      <h2 class="mt-6 text-3xl font-semibold leading-snug text-ink sm:text-4xl">
+        Hello City We are leader in <span class="text-brand">properties.</span>
+      </h2>
+      <p class="mt-6 text-base leading-relaxed text-muted">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed ips eiusmod tempor incididunt
+        ut labore et dolore magna aliqua isuspendisse ultrices gravida. Risus.
+      </p>
+      <a href="#projects" class={ctaClass}>
+        Learn More
+      </a>
+
+      <div class="mt-12 grid grid-cols-3 gap-6 border-t border-panel pt-8">
+        {counters.map((counter) => (
+          <div>
+            <p class="text-4xl font-semibold text-ink">{counter.value}</p>
+            <p class="mt-1 text-sm uppercase tracking-wide text-muted">{counter.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

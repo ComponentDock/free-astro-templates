@@ -1,0 +1,101 @@
+---
+/**
+ * Footer — static contentinfo (`#contact`, `bg-ink`): the About Us /
+ * Contact Info / Important Link columns, the Newsletter column with the
+ * NewsletterForm island (hydrates in place), the Manorly mark in the
+ * copyright bar and the Component Dock credit. Zero client JS outside
+ * the island.
+ */
+import NewsletterForm from './NewsletterForm'
+
+const siteLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Services', href: '#services' },
+  { label: 'Apartments', href: '#gallery' },
+  { label: 'Contact Us', href: '#contact' },
+]
+---
+
+<footer id="contact" class="bg-ink py-20 text-white/70 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h3 class="text-base font-semibold uppercase tracking-wide text-white">About Us</h3>
+        <p class="mt-5 text-sm leading-relaxed">
+          Heaven fruitful doesn&apos;t over lesser days appear creeping seasons so behold bearing
+          days open.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-base font-semibold uppercase tracking-wide text-white">Contact Info</h3>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li>Address : 2963 Sunrise Avenue, Austin, TX 78701.</li>
+          <li>
+            Phone :{' '}
+            <a href="tel:+188****3388" class="transition-colors hover:text-brand">
+              +1 888 044 3388
+            </a>
+          </li>
+          <li>
+            Email :{' '}
+            <a href="mailto:hello@manorly.com" class="transition-colors hover:text-brand">
+              hello@manorly.com
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-base font-semibold uppercase tracking-wide text-white">Important Link</h3>
+        <ul class="mt-5 space-y-3 text-sm">
+          {siteLinks.map((link) => (
+            <li>
+              <a href={link.href} class="transition-colors hover:text-brand">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-base font-semibold uppercase tracking-wide text-white">Newsletter</h3>
+        <p class="mt-5 text-sm leading-relaxed">
+          Heaven fruitful doesn&apos;t over lesser in days. Appear creeping seasons deve behold
+          bearing days open.
+        </p>
+
+        <NewsletterForm client:load />
+      </div>
+    </div>
+
+    <div class="mt-16 border-t border-white/10 pt-6">
+      <span class="flex items-center gap-2 [&_span]:text-white">
+        <svg viewBox="0 0 32 32" class="h-8 w-8 text-brand" aria-hidden="true" focusable="false">
+          <path
+            d="M16 1 30 8.5v15L16 31 2 23.5v-15L16 1Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+          ></path>
+          <path d="M16 9 23 14.5V21h-4.4v-4.6h-5.2V21H9v-6.5L16 9Z" fill="currentColor"></path>
+        </svg>
+        <span class="text-xl font-semibold tracking-wide text-ink">Manorly</span>
+      </span>
+      <p class="mt-4 text-xs text-white/50">
+        Copyright © All rights reserved. Made with{' '}
+        <a
+          href="https://www.componentdock.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-brand hover:text-white"
+        >
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
