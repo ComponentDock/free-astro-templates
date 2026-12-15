@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 78 (2026-12-15). Iteration 0 = bootstrap (reference port
+- **Iteration:** 79 (2026-12-15). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -39,11 +39,120 @@
   iteration 71 = `apps/archon`; iteration 72 = `apps/atrium`; iteration 73 =
   `apps/trestle`; iteration 74 = `apps/keystone`; iteration 75 =
   `apps/foundry`; iteration 76 = `apps/beamline`; iteration 77 =
-  `apps/facade`; iteration 78 = `apps/masonry`.
-- **Current template:** `apps/masonry` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/facade`; iteration 78 = `apps/masonry`; iteration 79 =
+  `apps/abode`.
+- **Current template:** `apps/abode` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 78 — `apps/masonry`)
+## Last gates (measured 2026-12-15, iteration 79 — `apps/abode`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                       |
+| ---------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 80 passed, 0 failed (all previous specs + `template-abode`)                                                                                                                   |
+| Astro check      | `npm run check` (`astro check` per app; abode = 17 files) | 0 errors, 0 warnings, 0 hints — all 80 apps clean (80 `Result` blocks)                                                                                                        |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate; standalone `npx eslint .` also exit 0)                                                                                                    |
+| Tests + coverage | `npx vitest run`                                          | 257 test files, 1418/1418 passed; coverage statements 100% (1846/1846), branches 100% (690/690), functions 100% (1005/1005), lines 100% (1681/1681) — "No files with missing coverage" |
+| Build            | `npm run build`                                           | exit 0; all 80 apps built (`Complete!` × 80); `apps/abode` 1 page → `dist/index.html` (24,442 B)                                                         |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log;
+~25 min — the new workspace's lockfile entry re-triggered Vite's
+dependency re-optimization on every app; build finished 13:30:31,
+tests started 13:30:33). Abode's three test files (18 tests) were run
+standalone first (18/18 via `npx vitest run apps/abode
+--coverage.enabled=false`), then again inside the gate after Prettier
+`--write` reformatted the app + spec (rebuild re-verified, 18/18).
+`npx openspec validate --specs` run separately (80 passed).
+Provenance sweeps: `grep -ri colorlib apps/abode` = **0 hits**,
+`grep -ri belara apps/abode` = **0 hits** (the picsum seeds carry
+`abode-<n>`, not the source slug), and `find apps/abode` (excluding
+node_modules/dist/.astro) for `*colorlib*`/`*belara*` = **0 files**.
+Prettier `--check` clean on apps/abode + spec. The lockfile registers
+the new workspace (`grep -c 'free-astro-templates/abode'`
+package-lock.json = 2).
+
+Iteration 79 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/abode`: Navbar / Hero / About / Services
+  / Projects / WhyUs / Footer / BrandIcon): navbar island (sticky
+  `bg-white/95 shadow-md backdrop-blur` bar — wordmark "Abode**.**"
+  (`font-display`, gold dot) → `#home`, six links Home / About /
+  Services / Projects / Why Us / Contact hidden below `lg`, the
+  bordered gold "Dark mode" ↔ "Light mode" toggle, a hamburger opening
+  a full-screen white mobile menu whose six links close it on click,
+  `id="mobile-menu"` kept), hero (`#home`, `bg-coal`: `abode-hero`
+  photo at `opacity-70` under `bg-[#10142a]/60`, kicker "Salt Lake
+  City, United States", h1 "Homeownership never looked so affordable",
+  the square gold "Play Reel" button with the filled lucide Play
+  glyph), about (`#about`, `bg-paper`: `abode-about` photo with the
+  `-bottom-4 -right-4 h-28 w-28 bg-brand` offset square, kicker "Who
+  We Are" + rule, h2 "About Us", blurb, outlined gold "Learn More" →
+  ArrowRight), services (`#services`, `bg-lavender`: kicker "Our
+  Expertise" → "What We Do?", three white cards Commercial
+  Architecture Design / Residential Architecture Design / Architecture
+  Design with lucide Building2 / Home / Ruler geometry in `bg-brand/10`
+  circles), projects (`#projects`, white: kicker "Featured Work" →
+  h2 "Projects", `abode-project-1` photo + "Casa la perla nera
+  residential interior design" + blurb + the second outlined "Learn
+  More"), why-us (`#why-us`, `bg-cream`: kicker "Why Abode" → h2
+  "Curating a workplace that inspires all of us" + blurb, three rows
+  People first / Timely delivery / Sustainable materials with lucide
+  Award / Clock / Leaf geometry in `bg-royal` circles), footer
+  (`#contact`, `bg-coal`: wordmark + blurb, Quick Links / Services
+  columns, **SubscribeForm island**, Facebook / X / LinkedIn circles
+  via `BrandIcon.astro`, `© 2026 Abode. All rights reserved.` +
+  Component Dock credit). **Exactly 2 islands** (asserted): `Navbar`
+  (dark flip + mobile menu) and `SubscribeForm` (controlled input,
+  submit prevented + cleared), both `client:load`; everything else
+  static `.astro`. Tokens: gold `brand #d6a04c`/`brand-dark #b98a3c` +
+  royal `#415094` + full gold primary ramp `#fdf8ef`→`#5a3d20` after
+  shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff`
+  asserted **absent**), ink `#222222`/mist `#999999`/paper `#f9f9ff`/
+  lavender `#f0e9ff`/cream `#e9e3d9`/coal `#10142a`, `@theme static`,
+  Questrial + Cabin via one Google Fonts link, `@custom-variant dark`.
+  Spec `openspec/specs/template-abode` (11 requirements / 14 scenarios
+  / 11-item checklist `[x]`); TEMPLATES.md — Belara appears **3×**,
+  **all 3** `[x]` (duplicate rule); README → 2928 total · done 114 ·
+  wip 0 · todo 2814; PIPELINE.md → iteration 79.
+- Static fidelity: the three shared-`Button` class sets (hero "Play
+  Reel", about + projects "Learn More") and the shared `Card` set were
+  resolved with the **real `tailwind-merge`** (scratch script against
+  the repo dependency) — `rounded-none`, `px-10`, `font-display`,
+  `border-brand`/`bg-transparent`, `hover:bg-brand` all win over the
+  shared primary-md/lg base exactly as React's `cn()` resolves them;
+  sets asserted verbatim in the built HTML
+  (`rounded-none bg-brand px-10 font-display text-sm` ×1,
+  `h-12 mt-8 rounded-none border border-brand` ×2).
+- `Icon.astro` gained a `fill` prop (default `none`) so the hero's
+  Play glyph ships `fill="currentColor"` like the React lucide svg;
+  all other geometries (ArrowRight, Building2, Home, Ruler, Award,
+  Clock, Leaf) render stroked, extracted from the reference repo's
+  lucide-react esm modules (`building-2` → `building-complex.mjs`,
+  `home` → `house.mjs`). The Menu/X glyphs are inlined in the Navbar
+  island; the four brand SVG paths are copied 1:1 into
+  `BrandIcon.astro` (three ship, `aria-label`ed once each).
+- Gotchas found/fixed:
+  - The build test's provenance assertions contained the source slug
+    as string literals, which would have broken the repo-wide
+    `grep -ri colorlib apps/abode` / `grep -ri belara apps/abode`
+    sweeps (= 0 is the gate) — the assertions were dropped; the sweeps
+    plus the spec requirement carry that rule instead.
+  - The footer credit line is authored with the `{' '}` marker
+    (Prettier reflows it to its own source line; the built HTML keeps
+    `More templates at <a href="https://www.componentdock.com/"`,
+    asserted against the whitespace-normalised copy).
+  - The newsletter label ships as `<label for="newsletter-email">`, not
+    an `aria-label` — asserted as written.
+  - `>Projects</a>` ships **1×** even though the footer also links
+    "Our Projects" (the `>` anchor makes the substring unique), and
+    `>About Us</a>` ships **1×** (navbar says "About").
+- Bookkeeping: spec `openspec/specs/template-abode` (11 requirements
+  / 14 scenarios / 11-item checklist `[x]`); TEMPLATES.md — Belara
+  `[x]` ×3; README → 2928 total · done 114 · wip 0 · todo 2814;
+  PIPELINE.md → iteration 79.
+
+## Previous gates (measured 2026-12-15, iteration 78 — `apps/masonry`)
 
 | Gate             | Command                                                    | Result                                                                                                                                        |
 | ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -866,13 +975,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Belara** → `apps/abode` (react demo: componentdock-demo-abode.surge.sh) — category "Architects"
-2. **Buildarch** → `apps/elevation` (react demo: componentdock-demo-elevation.surge.sh) — category "Architects"
-3. **Constructed** → `apps/girder` (react demo: componentdock-demo-girder.surge.sh) — category "Architects"
+1. **Buildarch** → `apps/elevation` (react demo: componentdock-demo-elevation.surge.sh) — category "Architects"
+2. **Constructed** → `apps/girder` (react demo: componentdock-demo-girder.surge.sh) — category "Architects"
+3. **Construction** → `apps/edifice` (react demo: componentdock-demo-edifice.surge.sh) — category "Architects"
 
-2,817 entries not started (README status: total 2928 · done 111 · wip 0 ·
-todo 2817 — measured from `node scripts/readme-status.mjs` after marking
-Astral done). Duplicate source lines stay
+2,814 entries not started (README status: total 2928 · done 114 · wip 0 ·
+todo 2814 — measured from `node scripts/readme-status.mjs` after marking
+Belara done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -963,7 +1072,8 @@ already-built app, mark it `[x]` without re-doing the template.
   masonry ships four (`Navbar` — dark flip + mobile menu,
   `Testimonials` — 3-quote prev/next slider with counter,
   `ContactForm` — email validation + reset, `SubscribeForm` —
-  clear on submit).
+  clear on submit); abode ships two (`Navbar` — dark flip + mobile
+  menu, `SubscribeForm` — clear on submit).
   Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
