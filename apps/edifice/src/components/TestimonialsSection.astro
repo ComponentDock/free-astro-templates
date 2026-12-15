@@ -1,0 +1,20 @@
+---
+/**
+ * Testimonials — `#` paper band (the reference section carries no id):
+ * the yellow eyebrow, the level-2 heading and the quote-slider island
+ * (prev/next + counter — React island, hydrates in place). The band
+ * itself is static `.astro`.
+ */
+import TestimonialsSlider from './Testimonials'
+---
+
+<section class="bg-paper py-20 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <p class="text-sm font-bold uppercase tracking-[2.4px] text-brand">Testimonials</p>
+    <h2 class="mt-2 font-display text-4xl font-extrabold uppercase text-ink dark:text-white">
+      Why we are the best
+    </h2>
+
+    <TestimonialsSlider client:load />
+  </div>
+</section>

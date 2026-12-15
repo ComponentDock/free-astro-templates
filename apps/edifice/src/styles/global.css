@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand yellow, brand-dark, ink, mist, paper, coal and the yellow primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's yellow ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Edifice brand yellow — buttons, eyebrows, overline labels. */
+  --color-brand: #fab700;
+
+  /* Deeper amber for hover states. */
+  --color-brand-dark: #e6a500;
+
+  /* Ink — headings and dark text. */
+  --color-ink: #222222;
+
+  /* Mist — muted body text. */
+  --color-mist: #777777;
+
+  /* Paper — light section backgrounds. */
+  --color-paper: #f9f9ff;
+
+  /* Coal — dark facts band background. */
+  --color-coal: #1a1a1a;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand yellow. */
+  --color-primary-50: #fefce8;
+  --color-primary-100: #fef9c3;
+  --color-primary-200: #fef08a;
+  --color-primary-300: #fde047;
+  --color-primary-400: #facc15;
+  --color-primary-500: #fab700;
+  --color-primary-600: #d99a00;
+  --color-primary-700: #b57e00;
+  --color-primary-800: #926600;
+  --color-primary-900: #755100;
+
+  /* Original font: "Poppins" (Google Fonts) — body and display. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

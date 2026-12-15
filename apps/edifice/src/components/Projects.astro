@@ -1,0 +1,41 @@
+---
+/**
+ * Projects — `#project` paper band: the yellow eyebrow, the level-2
+ * heading and the six-image gallery with gradient captions (static
+ * `.astro`; no JS).
+ */
+const projects = [
+  { alt: 'Low-rise office block under construction', caption: 'Alex Complex for residence' },
+  { alt: 'Concrete frame of a mid-rise tower', caption: 'Alex Complex for residence' },
+  { alt: 'Steel skeleton of a commercial hall', caption: 'Alex Complex for residence' },
+  { alt: 'Crane lifting beams over a building site', caption: 'Alex Complex for residence' },
+  { alt: 'Glass curtain wall going up', caption: 'Alex Complex for residence' },
+  { alt: 'Night shot of an unfinished high-rise', caption: 'Alex Complex for residence' },
+] as const
+---
+
+<section id="project" class="bg-paper py-20 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-bold uppercase tracking-[2.4px] text-brand">Projects</p>
+      <h2 class="mt-2 font-display text-4xl font-extrabold uppercase text-ink dark:text-white">
+        Alex Complex for residence
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project, index) => (
+        <figure class="group relative overflow-hidden">
+          <img
+            src={`https://picsum.photos/seed/edifice-project-${index + 1}/700/500`}
+            alt={project.alt}
+            class="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-10 text-sm font-semibold text-white">
+            {project.caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

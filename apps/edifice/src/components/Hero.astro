@@ -1,0 +1,38 @@
+---
+/**
+ * Hero — `#home` banner band: the seeded photo at opacity-40 behind
+ * the content, the yellow eyebrow, the level-1 headline, the blurb and
+ * the "Discover Now" button (static markup — the reference button is an
+ * anchor). Static `.astro`; no JS.
+ */
+// Shared ui ButtonLink (primary + md) merged with the reference's
+// overrides — resolved with the real tailwind-merge, exactly as
+// React's cn() renders it.
+const primaryClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 rounded-[5px] bg-brand px-10 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+---
+
+<section id="home" class="relative overflow-hidden bg-gray-900">
+  <img
+    src="https://picsum.photos/seed/edifice-hero/1600/900"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover opacity-40"
+  />
+  <div class="relative mx-auto max-w-6xl px-4 py-28 sm:px-6 lg:py-36">
+    <p class="text-sm font-bold uppercase tracking-[2.4px] text-brand">
+      Discover the Colorful World
+    </p>
+    <h1 class="mt-3 max-w-2xl font-display text-4xl font-extrabold uppercase leading-tight text-white sm:text-6xl">
+      Build Your Dream
+    </h1>
+    <p class="mt-5 max-w-xl leading-relaxed text-white/80">
+      Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there
+      live the blind texts. Separated they live in Bookmarksgrove right at the coast of the
+      Semantics.
+    </p>
+    <a href="#feature" class={primaryClass}>
+      Discover Now
+    </a>
+  </div>
+</section>
