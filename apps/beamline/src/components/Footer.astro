@@ -1,0 +1,130 @@
+---
+/**
+ * Footer — `#contact` coal band: brand block (wordmark, blurb, three
+ * social circles), the Community / About Us / Company columns, the
+ * contact row, the copyright line and the Component Dock credit.
+ * Static `.astro`; no JS.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+
+const columns: { heading: string; links: { label: string; href: string }[] }[] = [
+  {
+    heading: 'Community',
+    links: [
+      { label: 'Projects', href: '#projects' },
+      { label: 'Team', href: '#team' },
+      { label: 'Reviews', href: '#team' },
+      { label: 'FAQs', href: '#quote' },
+    ],
+  },
+  {
+    heading: 'About Us',
+    links: [
+      { label: 'Our Story', href: '#about' },
+      { label: 'Meet the team', href: '#team' },
+      { label: 'Careers', href: '#contact' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { label: 'About Us', href: '#about' },
+      { label: 'Press', href: '#blog' },
+      { label: 'Contact', href: '#contact' },
+      { label: 'Careers', href: '#contact' },
+    ],
+  },
+]
+
+const socials: { name: 'facebook' | 'twitter' | 'linkedin'; label: string }[] = [
+  { name: 'facebook', label: 'Facebook' },
+  { name: 'twitter', label: 'X' },
+  { name: 'linkedin', label: 'LinkedIn' },
+]
+
+// lucide MapPin / Phone / Mail geometries (extracted from the reference
+// repo's lucide-react icon modules).
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: 12, cy: 10, r: 3 }]
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const mailRects = [{ x: 2, y: 4, width: 20, height: 16, rx: 2 }]
+---
+
+<footer id="contact" class="bg-coal text-white">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <a href="#home" class="text-xl font-bold tracking-wide">
+          Beamline<span class="text-brand">.</span>
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts.
+        </p>
+        <ul class="mt-6 flex gap-3">
+          {socials.map((social) => (
+            <li>
+              <a
+                href={`https://${social.name}.com`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.label}
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand"
+              >
+                <BrandIcon name={social.name} class="h-4 w-4" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white/70">{column.heading}</h3>
+          <ul class="mt-4 space-y-2">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-white/60 transition-colors hover:text-brand"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 grid gap-4 border-t border-white/10 pt-8 md:grid-cols-3">
+      <p class="flex items-center gap-3 text-sm text-white/60">
+        <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-4 w-4 text-brand" />
+        203 Fake St. Mountain View, San Francisco, California, USA
+      </p>
+      <p class="flex items-center gap-3 text-sm text-white/60">
+        <Icon paths={phonePaths} class="h-4 w-4 text-brand" />
+        +2 392 3929 210
+      </p>
+      <p class="flex items-center gap-3 text-sm text-white/60">
+        <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 text-brand" />
+        info@yourdomain.com
+      </p>
+    </div>
+
+    <div class="mt-8 border-t border-white/10 pt-6 text-center">
+      <p class="text-sm text-white/50">
+        © 2026 Beamline. All rights reserved. More templates at{' '}
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

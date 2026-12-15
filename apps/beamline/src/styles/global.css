@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand, brand-dark, ink, mist, paper, coal and green primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's green ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Beamline brand green — buttons, accents, process band, quote overlay. */
+  --color-brand: #96bb7c;
+
+  /* Deeper green for hover states. */
+  --color-brand-dark: #7da363;
+
+  /* Ink — headings and dark text (#212529). */
+  --color-ink: #212529;
+
+  /* Mist — muted body text (#6c757d). */
+  --color-mist: #6c757d;
+
+  /* Paper — light section backgrounds (#f8f9fa). */
+  --color-paper: #f8f9fa;
+
+  /* Coal — navbar and footer background (#0f101c). */
+  --color-coal: #0f101c;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand green. */
+  --color-primary-50: #f2f7ee;
+  --color-primary-100: #e3efdb;
+  --color-primary-200: #c8dfba;
+  --color-primary-300: #a8cb94;
+  --color-primary-400: #96bb7c;
+  --color-primary-500: #7da363;
+  --color-primary-600: #6b8f53;
+  --color-primary-700: #567244;
+  --color-primary-800: #445a37;
+  --color-primary-900: #35472c;
+
+  /* Original font: "Nunito Sans" (Google Fonts). */
+  --font-sans: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
