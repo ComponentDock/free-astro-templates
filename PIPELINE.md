@@ -40,11 +40,89 @@
   `apps/trestle`; iteration 74 = `apps/keystone`; iteration 75 =
   `apps/foundry`; iteration 76 = `apps/beamline`; iteration 77 =
   `apps/facade`; iteration 78 = `apps/masonry`; iteration 79 =
-  `apps/abode`.
-- **Current template:** `apps/abode` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/abode`; iteration 80 = `apps/elevation`.
+- **Current template:** `apps/elevation` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 79 — `apps/abode`)
+## Last gates (measured 2026-12-15, iteration 80 — `apps/elevation`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 81 passed, 0 failed (all previous specs + `template-elevation`)                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; elevation = 19 files) | 0 errors, 0 warnings, 0 hints — all 81 apps clean (81 `Result` blocks)                                                                                                   |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/elevation` also exit 0)                                                                                     |
+| Tests + coverage | `npx vitest run`                                            | 260 test files, 1438/1438 passed; coverage statements 100% (1866/1866), branches 100% (694/694), functions 100% (1018/1018), lines 100% (1700/1700) — "No files with missing coverage" |
+| Build            | `npm run build`                                             | exit 0; all 81 apps built (`Complete!` × 81); `apps/elevation` 1 page → `dist/index.html` (27,381 B)                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log;
+~35 min — the new workspace's lockfile entry re-triggered Vite's
+dependency re-optimization on every app). Elevation's three test files
+(20 tests) were run standalone first (20/20 via `npx vitest run
+apps/elevation --coverage.enabled=false`), then again inside the gate
+after Prettier `--write` reformatted the app + spec (rebuild
+re-verified — `npx rimraf apps/elevation/dist` first, since the
+build-output test reuses an existing `dist/`).
+`npx openspec validate --specs` run separately (81 passed).
+Provenance sweeps: `grep -ri colorlib apps/elevation` = **0 hits**,
+`grep -ri buildarch apps/elevation` = **0 hits** (the picsum seeds
+carry `elevation-<n>`, not the source slug), and `find apps/elevation`
+(excluding node_modules/dist/.astro) for `*colorlib*`/`*buildarch*` =
+**0 files**. Prettier `--check` clean on apps/elevation + spec. The
+lockfile registers the new workspace
+(`grep -c 'free-astro-templates/elevation'` package-lock.json = 2).
+
+Iteration 80 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/elevation`: Navbar / Hero / Concept /
+  Features / FunFacts / Testimonials / Projects / ClientsLogo /
+  Footer / BrandIcon): navbar island (absolute transparent-over-hero
+  bar — wordmark "Elevation**.**" (`font-display`, lime dot) →
+  `#home`, five links Home / About Us / Services / Projects /
+  Contact hidden below `lg`, the bordered lime "Dark mode" ↔
+  "Light mode" toggle, a hamburger opening a full-screen `bg-coal`
+  mobile menu whose five links close it on click, `id="mobile-menu"`
+  kept), hero (`#home`, `bg-coal`: `elevation-hero` skyline photo
+  behind a centered `bg-white px-8 py-14 text-center shadow-xl` box
+  with the offset `-bottom-5 -right-5 border-4 border-white` frame,
+  h1 "Precise Concept", blurb, lime "Get Started"), concept
+  (`#about`: `elevation-concept` photo left, `bg-ink` panel right
+  with h2 "Precise Concept Design for Stylish Living" + blurb + lime
+  "More About Us"), features (`#services`: three "Architecture"
+  items with the lucide Building2 geometry at stroke 1.5 in
+  `text-brand` beside the `elevation-feature` photo), fun facts
+  (`bg-paper`: "CAREER OVERVIEW" → "Quick Facts" + 596 / 552 / 1009
+  / 435 counters), testimonials (`bg-coal`, `elevation-testimonial`
+  photo at `opacity-40`: white card with the `elevation-avatar`
+  photo, the Fanny Spencer quote, and the 4.5 rating = four filled
+  Stars + one StarHalf in `text-sun`), projects (`#projects`:
+  "CAREER OVERVIEW" → "Recent Projects", four `elevation-project-<n>`
+  images with the `bg-black/40` hover overlay + Maximize2 links),
+  clients strip (Vertex & Co / Arcform Studio / Skyline Works /
+  Granite Group), footer (`#contact`, `bg-coal`: centered
+  "Newsletter" heading + blurb, **SubscribeForm island**, Facebook /
+  X / LinkedIn / Instagram circles via `BrandIcon.astro`, `© 2026
+  Elevation. All rights reserved.` + Component Dock credit).
+  **Exactly 2 islands** (asserted): `Navbar` (dark flip + mobile
+  menu) and `SubscribeForm` (controlled input, submit prevented +
+  cleared), both `client:load`; everything else static `.astro`.
+  Tokens: lime `brand #a7cb00` / `brand-dark #8fae00` + `sun
+  #f8b600` + full lime primary ramp `#fbfee6`→`#48570c` after shared
+  `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff`
+  asserted **absent**), ink `#000000` / mist `#777777` / paper
+  `#f9f9ff` / coal `#000410`, `@theme static`, Roboto + Heebo via
+  one Google Fonts link, `@custom-variant dark`. Static ButtonLink /
+  Button class sets resolved with the real `tailwind-merge`
+  (`h-10 mt-8 rounded-[5px] bg-brand px-10 font-sans …`) and
+  asserted verbatim in the build test; `Icon.astro` gained a
+  `strokeWidth` prop so the Building2 glyphs ship at stroke 1.5 like
+  React. Spec `openspec/specs/template-elevation` (13 requirements /
+  16 scenarios / 13-item checklist `[x]`); TEMPLATES.md — Buildarch
+  appears **1×**, now `[x]`; README → 2928 total · done 115 · wip 0
+  · todo 2813; PIPELINE.md → iteration 80.
+
+## Previous gates (measured 2026-12-15, iteration 79 — `apps/abode`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                       |
 | ---------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -975,13 +1053,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Buildarch** → `apps/elevation` (react demo: componentdock-demo-elevation.surge.sh) — category "Architects"
-2. **Constructed** → `apps/girder` (react demo: componentdock-demo-girder.surge.sh) — category "Architects"
-3. **Construction** → `apps/edifice` (react demo: componentdock-demo-edifice.surge.sh) — category "Architects"
+1. **Constructed** → `apps/girder` (react demo: componentdock-demo-girder.surge.sh) — category "Architects"
+2. **Construction** → `apps/edifice` (react demo: componentdock-demo-edifice.surge.sh) — category "Architects"
+3. **Dreamrs** → `apps/manorly` (react demo: componentdock-demo-manorly.surge.sh) — category "Architects"
 
-2,814 entries not started (README status: total 2928 · done 114 · wip 0 ·
-todo 2814 — measured from `node scripts/readme-status.mjs` after marking
-Belara done). Duplicate source lines stay
+2,813 entries not started (README status: total 2928 · done 115 · wip 0 ·
+todo 2813 — measured from `node scripts/readme-status.mjs` after marking
+Buildarch done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -1073,7 +1151,9 @@ already-built app, mark it `[x]` without re-doing the template.
   `Testimonials` — 3-quote prev/next slider with counter,
   `ContactForm` — email validation + reset, `SubscribeForm` —
   clear on submit); abode ships two (`Navbar` — dark flip + mobile
-  menu, `SubscribeForm` — clear on submit).
+  menu, `SubscribeForm` — clear on submit); elevation ships the same
+  two (Navbar — dark flip + mobile menu over the transparent
+  absolute hero bar, SubscribeForm — clear on submit).
   Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
