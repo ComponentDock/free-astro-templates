@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 82 (2026-12-15). Iteration 0 = bootstrap (reference port
+- **Iteration:** 83 (2026-12-15). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -41,19 +41,130 @@
   `apps/foundry`; iteration 76 = `apps/beamline`; iteration 77 =
   `apps/facade`; iteration 78 = `apps/masonry`; iteration 79 =
   `apps/abode`; iteration 80 = `apps/elevation`; iteration 81 =
-  `apps/girder`; iteration 82 = `apps/edifice`.
-- **Current template:** `apps/edifice` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/girder`; iteration 82 = `apps/edifice`; iteration 83 =
+  `apps/manorly`.
+- **Current template:** `apps/manorly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 82 — `apps/edifice`)
+## Last gates (measured 2026-12-15, iteration 83 — `apps/manorly`)
 
-| Gate             | Command                                                     | Result                                                                                                                                                                     |
-| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 83 passed, 0 failed (all previous specs + `template-edifice`)                                                                                                               |
-| Astro check      | `npm run check` (`astro check` per app; edifice = 21 files) | 0 errors, 0 warnings, 0 hints — all 83 apps clean (83 `Result` blocks)                                                                                                      |
-| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/edifice` also exit 0)                                                                                       |
+| Gate             | Command                                                     | Result                                                                                                                                                                                 |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 84 passed, 0 failed (all previous specs + `template-manorly`)                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; manorly = 20 files) | 0 errors, 0 warnings, 0 hints — all 84 apps clean (84 `Result` blocks)                                                                                                                 |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/manorly` also exit 0 after one fix)                                                                                    |
+| Tests + coverage | `npx vitest run`                                            | 272 test files, 1502/1502 passed; coverage statements 100% (1967/1967), branches 100% (728/728), functions 100% (1077/1077), lines 100% (1791/1791) — "No files with missing coverage" |
+| Build            | `npm run build`                                             | exit 0; all 84 apps built (`Complete!` × 84); `apps/manorly` 1 page → `dist/index.html` (37,739 B)                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log,
+~22 min). Manorly's five test files (23 tests) were run standalone
+first (23/23 via `npx vitest run apps/manorly --coverage.enabled=false`),
+then again inside the gate after Prettier `--write` reformatted the app
+
+- spec (rimraf dist + rebuild first — the build-output test reuses an
+  existing `dist/`). `npx openspec validate --specs` run separately (84
+  passed). Provenance sweeps: `grep -ri colorlib apps/manorly` = **0 hits**
+  (exit 1), `grep -ri dreamrs apps/manorly` = **0 hits** (exit 1 — the
+  picsum seeds carry `manorly-<n>`, not the source slug), and
+  `find apps/manorly` (excluding node_modules/dist/.astro) for
+  `*colorlib*`/`*dreamrs*` = **0 files**. Prettier `--check` clean on
+  apps/manorly + spec. The lockfile registers the new workspace
+  (`grep -c 'free-astro-templates/manorly'` package-lock.json = 2).
+
+Iteration 83 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/manorly`: Header / Hero / About /
+  Projects / Services / ServicesBanner / Gallery / Blog / Footer):
+  header island (absolute `bg-white/90 backdrop-blur` bar over the hero
+  — hexagon-and-house mark + "Manorly" wordmark → `#home` via
+  `aria-label="Manorly home"`, the primary nav Home / About / Services
+  hidden below `lg`, the `Blog` disclosure (Blog, Single Blog) and
+  `Pages` disclosure (Project, Apartment, Elements) buttons with the
+  lucide ChevronDown glyph and `aria-expanded` state closing on item
+  click, the "Contact Us" link, a hamburger opening the mobile nav
+  landmark named "Mobile" with nine links closing on link click — no
+  dark-mode toggle, the reference has none), hero (`#home`: seeded
+  `manorly-hero/1920/1200` under the reference's
+  `bg-[linear-gradient(5deg,#f73347_0%,rgba(18,1,248,0.2)_100%)]`
+  wash, "Dream" eyebrow, h1 "Properties Now In City", blurb — no CTA),
+  about (`#about`, white: `manorly-about/900/1100` with the offset
+  `-left-4 -top-4 border-2 border-brand` frame, "about us" label, h2
+  "Hello City We are leader in <span text-brand>properties.</span>",
+  blurb, the "Learn More" CTA → `#projects`, counters 100 project /
+  300 clients / 150 member), projects island (`#projects`, `bg-mist`:
+  "our project" label → h2 "Hello City We are leader in Projects.",
+  the four filters Architecture / Interior / Exterior / Drafting
+  Landing — active = `text-brand`, inactive = `text-muted hover:text-ink`
+  — the `aria-live` "n projects in <category>" count and the ten cards
+  (4 in the default Architecture view: Harbour Terraces / Ridge House /
+  Court Arcade / Lantern Block) with `Exclusive Project` / `New Project`
+  badges and the caption "Etiam tortor aliquet habitant"; filtering is
+  client-side), services (`#services`, white: "our services" label +
+  four `bg-panel` cards House Planning / House Build / Design & Build /
+  Design & Build — the reference's duplicate kept — with the lucide
+  House / Hammer / PencilRuler / Building2 geometry in
+  `text-brand h-10 w-10` via `Icon.astro`), services call-out (no id —
+  the reference section has none, `bg-brand`: h2 "Hello City We are
+  leader in Services." + blurb + the white "Learn more" CTA →
+  `#services`), gallery island (`#gallery`, white: "Luxuries" /
+  "Apartment" label, four cards Riverside Duplex / Old Town Loft /
+  Garden Terrace Flat / Skyline Penthouse with `manorly-gallery-1..4/720/540`,
+  the heart toggle Like ↔ Liked (`aria-pressed`, `fill-brand` when
+  liked), "Home Apartment · Detached House For Sale" and the
+  04 beds / 03 baths / 2400 sqft stat rows with BedDouble / Bath /
+  Maximize glyphs), blog (`#blog`, white: "our blog" label + three
+  `manorly-blog-1..3/720/480` teasers — Apartment category, March 20,
+  2019 / Mar 12 dates, MessageCircle / ThumbsUp count rows), footer
+  (`#contact`, `bg-ink #030305`: About Us / Contact Info (tel
+  `+188****3388`, mail `hello@manorly.com`) / Important Link columns,
+  Newsletter column with the **NewsletterForm island**, the Manorly mark
+  in the copyright bar (`Copyright © All rights reserved. Made with`
+  - Component Dock credit). **Exactly 4 islands** (asserted): `Header`
+    (disclosures + mobile menu), `Projects` (category filter), `Gallery`
+    (per-card like) and `NewsletterForm` (empty → `role="alert"`, filled →
+    `role="status"` naming the address), all `client:load`; everything
+    else static `.astro`. Tokens: red `brand #ff3334` + `brand-deep
+#f73347` (hero wash) + mist `#f9f9ff` + panel `#f4f4f4` + ink
+    `#030305` + muted `#999999` (lightningcss ships `#999`), `@theme
+static`, Poppins 300–700 via one Google Fonts link (shared Inter
+    pruned). Unlike ramp-redeclaring apps, manorly does **not** redeclare
+    `--color-primary-*` — the shared indigo scale ships (the reference
+    keys the design on app-local brand tokens); the build test asserts
+    `#4f46e5` **present** instead of absent. Static ButtonLink class
+    sets (about "Learn More", call-out "Learn more") resolved with the
+    real `tailwind-merge` and asserted verbatim (`h-10 mt-8 rounded-md
+bg-panel px-10 py-4 …` and `h-10 shrink-0 rounded-md bg-white px-10
+py-4 …`). Spec `openspec/specs/template-manorly` (13 requirements /
+    15 scenarios / 13-item checklist `[x]`); TEMPLATES.md — Dreamrs
+    (line 108) → `[x]` (duplicate lines 2048 / 2670 stay `[ ]` per
+    rule); README → 2928 total · done 118 · wip 0 · todo 2810;
+    PIPELINE.md → iteration 83.
+- Gotchas found/fixed:
+  - React SSR emits `<!-- -->` around the joined text nodes: the
+    projects counter ships `>4<!-- --> projects in <!-- -->Architecture`
+    and the gallery stats `>04<!-- --> <!-- -->beds` — asserted on
+    `flat`, because `tight` also eats the space _after_ a comment's `>`.
+  - `>Apartment</span>` ships **4×** (gallery label + three blog
+    category spans), not 1 — the gallery test asserts 4 and the blog
+    test asserts the full prose join on `flat`.
+  - Blog count rows (`>2 comment</span>`, `>0 like</span>`) need `tight`
+    (`.astro` authors the text on its own line), while the category
+    join `</span> / March 20, 2019` needs `flat` (tight eats the space
+    after `</span>`).
+  - ESLint `no-useless-escape`: the `toMatch(/--font-sans:\s*['\"]…/)`
+    regex quotes must be `['"]` — `\"` inside a regex literal errors.
+
+## Previous gates (measured 2026-12-15, iteration 82 — `apps/edifice`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                 |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 83 passed, 0 failed (all previous specs + `template-edifice`)                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; edifice = 21 files) | 0 errors, 0 warnings, 0 hints — all 83 apps clean (83 `Result` blocks)                                                                                                                 |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/edifice` also exit 0)                                                                                                  |
 | Tests + coverage | `npx vitest run`                                            | 267 test files, 1479/1479 passed; coverage statements 100% (1918/1918), branches 100% (702/702), functions 100% (1049/1049), lines 100% (1746/1746) — "No files with missing coverage" |
-| Build            | `npm run build`                                             | exit 0; all 83 apps built (`Complete!` × 83); `apps/edifice` 1 page → `dist/index.html` (33,380 B)                                                                          |
+| Build            | `npm run build`                                             | exit 0; all 83 apps built (`Complete!` × 83); `apps/edifice` 1 page → `dist/index.html` (33,380 B)                                                                                     |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0` in the log,
@@ -114,7 +225,7 @@ Iteration 82 fidelity notes:
   Service / Blog) and Resources (Press / Careers / Contact / Support /
   Privacy) columns, "Connect with us" Facebook / X / LinkedIn /
   Instagram circles via `BrandIcon.astro`, `© 2026 Edifice. All rights
-  reserved.` + Component Dock credit). **Exactly 3 islands**
+reserved.` + Component Dock credit). **Exactly 3 islands**
   (asserted): `Navbar` (dark flip + mobile menu), `Testimonials`
   (prev/next quote slider) and `SubscribeForm` (controlled input,
   submit prevented + cleared), all `client:load`; everything else
@@ -150,13 +261,13 @@ Iteration 82 fidelity notes:
 
 ## Previous gates (measured 2026-12-15, iteration 81 — `apps/girder`)
 
-| Gate             | Command                                                     | Result                                                                                                                                                                     |
-| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 82 passed, 0 failed (all previous specs + `template-girder`)                                                                                                                |
-| Astro check      | `npm run check` (`astro check` per app; girder = 17 files)  | 0 errors, 0 warnings, 0 hints — all 82 apps clean (82 `Result` blocks)                                                                                                     |
-| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/girder` also exit 0)                                                                                        |
-| Tests + coverage | `npx vitest run`                                            | 263 test files, 1456/1456 passed; coverage statements 100% (1887/1887), branches 100% (698/698), functions 100% (1031/1031), lines 100% (1720/1720) — "No files with missing coverage" |
-| Build            | `npm run build`                                             | exit 0; all 82 apps built (`Complete!` × 82); `apps/girder` 1 page → `dist/index.html` (34,051 B)                                                                          |
+| Gate             | Command                                                    | Result                                                                                                                                                                                 |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 82 passed, 0 failed (all previous specs + `template-girder`)                                                                                                                           |
+| Astro check      | `npm run check` (`astro check` per app; girder = 17 files) | 0 errors, 0 warnings, 0 hints — all 82 apps clean (82 `Result` blocks)                                                                                                                 |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate; standalone `npx eslint apps/girder` also exit 0)                                                                                                   |
+| Tests + coverage | `npx vitest run`                                           | 263 test files, 1456/1456 passed; coverage statements 100% (1887/1887), branches 100% (698/698), functions 100% (1031/1031), lines 100% (1720/1720) — "No files with missing coverage" |
+| Build            | `npm run build`                                            | exit 0; all 82 apps built (`Complete!` × 82); `apps/girder` 1 page → `dist/index.html` (34,051 B)                                                                                      |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0` in the log;
@@ -210,7 +321,7 @@ Iteration 81 fidelity notes:
   Process / About Us) and Resources (Press / Blog / Contact / Support /
   Privacy) columns, "Connect with us" Facebook / X / LinkedIn /
   Instagram circles via `BrandIcon.astro`, `© 2026 Girder. All rights
-  reserved.` + Component Dock credit). **Exactly 2 islands**
+reserved.` + Component Dock credit). **Exactly 2 islands**
   (asserted): `Navbar` (dark flip + mobile menu) and `SubscribeForm`
   (controlled input, submit prevented + cleared), both `client:load`;
   everything else static `.astro`. Tokens: red `brand #eb1c24` /
@@ -227,18 +338,17 @@ Iteration 81 fidelity notes:
   `openspec/specs/template-girder` (11 requirements / 14 scenarios /
   11-item checklist `[x]`); TEMPLATES.md — Constructed (line 106) →
   `[x]`, the duplicate line 567 stays `[ ]` until reached; README →
-  2928 total · done 116 · wip 0 · todo 2812; PIPELINE.md → iteration
-  81.
+  2928 total · done 116 · wip 0 · todo 2812; PIPELINE.md → iteration 81.
 
 ## Previous gates (measured 2026-12-15, iteration 80 — `apps/elevation`)
 
-| Gate             | Command                                                     | Result                                                                                                                                                                     |
-| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                             | 81 passed, 0 failed (all previous specs + `template-elevation`)                                                                                                            |
-| Astro check      | `npm run check` (`astro check` per app; elevation = 19 files) | 0 errors, 0 warnings, 0 hints — all 81 apps clean (81 `Result` blocks)                                                                                                   |
-| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/elevation` also exit 0)                                                                                     |
-| Tests + coverage | `npx vitest run`                                            | 260 test files, 1438/1438 passed; coverage statements 100% (1866/1866), branches 100% (694/694), functions 100% (1018/1018), lines 100% (1700/1700) — "No files with missing coverage" |
-| Build            | `npm run build`                                             | exit 0; all 81 apps built (`Complete!` × 81); `apps/elevation` 1 page → `dist/index.html` (27,381 B)                                                                       |
+| Gate             | Command                                                       | Result                                                                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                               | 81 passed, 0 failed (all previous specs + `template-elevation`)                                                                                                                        |
+| Astro check      | `npm run check` (`astro check` per app; elevation = 19 files) | 0 errors, 0 warnings, 0 hints — all 81 apps clean (81 `Result` blocks)                                                                                                                 |
+| Lint             | `npx eslint .`                                                | exit 0, no output (inside the gate; standalone `npx eslint apps/elevation` also exit 0)                                                                                                |
+| Tests + coverage | `npx vitest run`                                              | 260 test files, 1438/1438 passed; coverage statements 100% (1866/1866), branches 100% (694/694), functions 100% (1018/1018), lines 100% (1700/1700) — "No files with missing coverage" |
+| Build            | `npm run build`                                               | exit 0; all 81 apps built (`Complete!` × 81); `apps/elevation` 1 page → `dist/index.html` (27,381 B)                                                                                   |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0` in the log;
@@ -289,12 +399,12 @@ Iteration 80 fidelity notes:
   Granite Group), footer (`#contact`, `bg-coal`: centered
   "Newsletter" heading + blurb, **SubscribeForm island**, Facebook /
   X / LinkedIn / Instagram circles via `BrandIcon.astro`, `© 2026
-  Elevation. All rights reserved.` + Component Dock credit).
+Elevation. All rights reserved.` + Component Dock credit).
   **Exactly 2 islands** (asserted): `Navbar` (dark flip + mobile
   menu) and `SubscribeForm` (controlled input, submit prevented +
   cleared), both `client:load`; everything else static `.astro`.
   Tokens: lime `brand #a7cb00` / `brand-dark #8fae00` + `sun
-  #f8b600` + full lime primary ramp `#fbfee6`→`#48570c` after shared
+#f8b600` + full lime primary ramp `#fbfee6`→`#48570c` after shared
   `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff`
   asserted **absent**), ink `#000000` / mist `#777777` / paper
   `#f9f9ff` / coal `#000410`, `@theme static`, Roboto + Heebo via
@@ -310,13 +420,13 @@ Iteration 80 fidelity notes:
 
 ## Previous gates (measured 2026-12-15, iteration 79 — `apps/abode`)
 
-| Gate             | Command                                                   | Result                                                                                                                                                                       |
-| ---------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                           | 80 passed, 0 failed (all previous specs + `template-abode`)                                                                                                                   |
-| Astro check      | `npm run check` (`astro check` per app; abode = 17 files) | 0 errors, 0 warnings, 0 hints — all 80 apps clean (80 `Result` blocks)                                                                                                        |
-| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate; standalone `npx eslint .` also exit 0)                                                                                                    |
+| Gate             | Command                                                   | Result                                                                                                                                                                                 |
+| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 80 passed, 0 failed (all previous specs + `template-abode`)                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; abode = 17 files) | 0 errors, 0 warnings, 0 hints — all 80 apps clean (80 `Result` blocks)                                                                                                                 |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate; standalone `npx eslint .` also exit 0)                                                                                                             |
 | Tests + coverage | `npx vitest run`                                          | 257 test files, 1418/1418 passed; coverage statements 100% (1846/1846), branches 100% (690/690), functions 100% (1005/1005), lines 100% (1681/1681) — "No files with missing coverage" |
-| Build            | `npm run build`                                           | exit 0; all 80 apps built (`Complete!` × 80); `apps/abode` 1 page → `dist/index.html` (24,442 B)                                                         |
+| Build            | `npm run build`                                           | exit 0; all 80 apps built (`Complete!` × 80); `apps/abode` 1 page → `dist/index.html` (24,442 B)                                                                                       |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0` in the log;
@@ -418,13 +528,13 @@ Iteration 79 fidelity notes:
 
 ## Previous gates (measured 2026-12-15, iteration 78 — `apps/masonry`)
 
-| Gate             | Command                                                    | Result                                                                                                                                        |
-| ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 79 passed, 0 failed (all previous specs + `template-masonry`)                                                                                  |
-| Astro check      | `npm run check` (`astro check` per app; masonry = 21 files) | 0 errors, 0 warnings, 0 hints — all 79 apps clean (79 `Result` blocks)                                                                        |
-| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                           |
-| Tests + coverage | `npx vitest run`                                           | 254 test files, 1400/1400 passed; coverage statements 100% (1826/1826), branches 100% (686/686), functions 100% (992/992), lines 100% (1662/1662) — "No files with missing coverage" |
-| Build            | `npm run build`                                            | exit 0; all 79 apps built (`Complete!` × 79); `apps/masonry` 1 page → `dist/index.html` (33,946 B)                                               |
+| Gate             | Command                                                     | Result                                                                                                                                                                               |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec             | `npx openspec validate --specs`                             | 79 passed, 0 failed (all previous specs + `template-masonry`)                                                                                                                        |
+| Astro check      | `npm run check` (`astro check` per app; masonry = 21 files) | 0 errors, 0 warnings, 0 hints — all 79 apps clean (79 `Result` blocks)                                                                                                               |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                                                                  |
+| Tests + coverage | `npx vitest run`                                            | 254 test files, 1400/1400 passed; coverage statements 100% (1826/1826), branches 100% (686/686), functions 100% (992/992), lines 100% (1662/1662) — "No files with missing coverage" |
+| Build            | `npm run build`                                             | exit 0; all 79 apps built (`Complete!` × 79); `apps/masonry` 1 page → `dist/index.html` (33,946 B)                                                                                   |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0` in the log,
@@ -478,39 +588,39 @@ Iteration 78 fidelity notes:
   and the live `aria-live` "n / 3" counter; wraps both directions),
   contact (`#contact`, white: kicker "Get In Touch" → h2 "Send Us
   Messages", the static info column — address / `+1 (555)
-  1990-2026` / `info@masonry.templates` with MapPin / Phone / Mail
+1990-2026` / `info@masonry.templates` with MapPin / Phone / Mail
   glyphs in `bg-brand/10` circles + "View Contact Info" — and the
   **ContactForm island**: controlled name/email/message, `noValidate`
-  + `emailPattern` check, `role="alert"` error, fields cleared on a
-  valid submit), footer (`bg-coal`: wordmark + blurb, Recent Blog
-  Posts (Concrete in the City / Timber Frames Revisited /
-  Daylight-First Design), Company / Support / Legal columns, the
-  **SubscribeForm island**, Facebook / X / LinkedIn circles via
-  `BrandIcon.astro`, `© 2026 Masonry. All rights reserved.` +
-  Component Dock credit). **Exactly 4 islands** (asserted):
-  `Navbar`, `Testimonials`, `ContactForm`, `SubscribeForm`, all
-  `client:load` — everything else is static `.astro`. Tokens: yellow
-  `brand #f9cc41` / `brand-dark #f8b600` + full yellow primary ramp
-  `#fef9e8`→`#663714` redeclared after shared `tokens.css` (indigo
-  `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted **absent**), ink
-  `#222222` / mist `#777777` / paper `#f9f9ff` / coal `#000410`,
-  sparing accents aqua `#4cd3e3` + sky-blue `#38a4ff`, `@theme
-  static`, Oswald 400–700 + Roboto 300–700 via one Google Fonts
-  link (shared Inter pruned), class-based dark mode
-  (`@custom-variant dark`). Spec `openspec/specs/template-masonry`
-  (12 requirements / 17 scenarios / 11-item checklist `[x]`);
-  TEMPLATES.md — Astral `[x]`; README → 2928 total · done 111 ·
-  wip 0 · todo 2817; PIPELINE.md → iteration 78.
+  - `emailPattern` check, `role="alert"` error, fields cleared on a
+    valid submit), footer (`bg-coal`: wordmark + blurb, Recent Blog
+    Posts (Concrete in the City / Timber Frames Revisited /
+    Daylight-First Design), Company / Support / Legal columns, the
+    **SubscribeForm island**, Facebook / X / LinkedIn circles via
+    `BrandIcon.astro`, `© 2026 Masonry. All rights reserved.` +
+    Component Dock credit). **Exactly 4 islands** (asserted):
+    `Navbar`, `Testimonials`, `ContactForm`, `SubscribeForm`, all
+    `client:load` — everything else is static `.astro`. Tokens: yellow
+    `brand #f9cc41` / `brand-dark #f8b600` + full yellow primary ramp
+    `#fef9e8`→`#663714` redeclared after shared `tokens.css` (indigo
+    `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted **absent**), ink
+    `#222222` / mist `#777777` / paper `#f9f9ff` / coal `#000410`,
+    sparing accents aqua `#4cd3e3` + sky-blue `#38a4ff`, `@theme
+static`, Oswald 400–700 + Roboto 300–700 via one Google Fonts
+    link (shared Inter pruned), class-based dark mode
+    (`@custom-variant dark`). Spec `openspec/specs/template-masonry`
+    (12 requirements / 17 scenarios / 11-item checklist `[x]`);
+    TEMPLATES.md — Astral `[x]`; README → 2928 total · done 111 ·
+    wip 0 · todo 2817; PIPELINE.md → iteration 78.
 
 ## Previous gates (measured 2026-12-15, iteration 77 — `apps/facade`)
 
-| Gate             | Command                                                    | Result                                                                                                                                        |
-| ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 78 passed, 0 failed (all previous specs + `template-facade`)                                                                                  |
-| Astro check      | `npm run check` (`astro check` per app; facade = 20 files) | 0 errors, 0 warnings, 0 hints — all 78 apps clean (78 `Result` blocks)                                                                        |
-| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                           |
+| Gate             | Command                                                    | Result                                                                                                                                            |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 78 passed, 0 failed (all previous specs + `template-facade`)                                                                                      |
+| Astro check      | `npm run check` (`astro check` per app; facade = 20 files) | 0 errors, 0 warnings, 0 hints — all 78 apps clean (78 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                               |
 | Tests + coverage | `npx vitest run`                                           | 249 test files, 1373/1373 passed; coverage statements 100% (1776/1776), branches 100% (678/678), functions 100% (968/968), lines 100% (1617/1617) |
-| Build            | `npm run build`                                            | exit 0; all 78 apps built (`Complete!` × 78); `apps/facade` 1 page → `dist/index.html` (34,900 B)                                               |
+| Build            | `npm run build`                                            | exit 0; all 78 apps built (`Complete!` × 78); `apps/facade` 1 page → `dist/index.html` (34,900 B)                                                 |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0` in the log,
@@ -547,7 +657,7 @@ Iteration 77 fidelity notes:
   lucide glyph PenTool / Award / Search / BadgeDollarSign in a
   `bg-brand/10` circle), about (`#about`, `bg-paper`:
   `facade-about/640/480` with the `-bottom-4 -right-4 h-28 w-28
-  bg-brand` offset square, kicker "About Us" + rule, h2 "We are world
+bg-brand` offset square, kicker "About Us" + rule, h2 "We are world
   number one Company", blurb, outlined "Read More" → `#projects`),
   projects island (`#projects`: kicker "Recent Work" + h2 "View Our
   Project", five filter buttons All / Popular / Latest / Following /
@@ -598,7 +708,7 @@ Iteration 77 fidelity notes:
     `>Recent Work</p>`.
   - The active/inactive filter class strings are asserted as
     `border-brand bg-brand text-white` (×1) and `border-gray-300
-    bg-transparent text-ink` (×4) substrings — `tailwind-merge`
+bg-transparent text-ink` (×4) substrings — `tailwind-merge`
     reorders the shared `Button` base around them, so a whole-class
     equality assert would be brittle.
 - Bookkeeping: spec `openspec/specs/template-facade` (13
@@ -608,13 +718,13 @@ Iteration 77 fidelity notes:
 
 ## Previous gates (measured 2026-12-15, iteration 76 — `apps/beamline`)
 
-| Gate             | Command                                                   | Result                                                                                                                                          |
-| ---------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                           | 77 passed, 0 failed (all previous specs + `template-beamline`)                                                                                 |
-| Astro check      | `npm run check` (`astro check` per app; beamline = 19 files) | 0 errors, 0 warnings, 0 hints — all 77 apps clean (77 `Result` blocks)                                                                       |
-| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate; standalone `npx eslint .` also exit 0)                                                                      |
-| Tests + coverage | `npx vitest run`                                          | 245 test files, 1349/1349 passed; coverage statements 100% (1747/1747), branches 100% (670/670), functions 100% (950/950), lines 100% (1590/1590) |
-| Build            | `npm run build`                                           | exit 0; all 77 apps built (`Complete!` × 77); `apps/beamline` 1 page → `dist/index.html` (40,677 B)                                            |
+| Gate             | Command                                                      | Result                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 77 passed, 0 failed (all previous specs + `template-beamline`)                                                                                    |
+| Astro check      | `npm run check` (`astro check` per app; beamline = 19 files) | 0 errors, 0 warnings, 0 hints — all 77 apps clean (77 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                               | exit 0, no output (inside the gate; standalone `npx eslint .` also exit 0)                                                                        |
+| Tests + coverage | `npx vitest run`                                             | 245 test files, 1349/1349 passed; coverage statements 100% (1747/1747), branches 100% (670/670), functions 100% (950/950), lines 100% (1590/1590) |
+| Build            | `npm run build`                                              | exit 0; all 77 apps built (`Complete!` × 77); `apps/beamline` 1 page → `dist/index.html` (40,677 B)                                               |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0` in the log;
@@ -629,8 +739,9 @@ apps/beamline/astro.config.mjs apps/beamline/package.json
 apps/beamline/tsconfig.json` = **0 hits** (exit 1), and `find
 apps/beamline` (excluding node_modules/dist/.astro) for `*colorlib*`/
 `*architect*` = **0 files**. Prettier `--check` clean on apps/beamline
-+ spec. The lockfile registers the new workspace
-(`grep -c 'free-astro-templates/beamline'` package-lock.json = 2).
+
+- spec. The lockfile registers the new workspace
+  (`grep -c 'free-astro-templates/beamline'` package-lock.json = 2).
 
 Iteration 76 fidelity notes:
 
@@ -670,25 +781,25 @@ Iteration 76 fidelity notes:
   & Plans", $78 / $88 (featured `bg-brand`) / $98 + "Get Started"),
   blog (`#blog`: h2 "Recent Blog", four `beamline-blog-1..4/500/350`
   (`alt=""`) cards, "June 01, 2020 · Admin · N Comments", "Read More"
-  + ArrowRight), footer (`#contact`, `bg-coal`: wordmark + blurb,
-  Facebook / X / LinkedIn circles → `https://<name>.com` via
-  `BrandIcon.astro`, Community / About Us / Company columns, MapPin /
-  Phone / Mail contact rows, `© 2026 Beamline. All rights reserved.` +
-  Component Dock credit). Tokens: green `brand #96bb7c` /
-  `brand-dark #7da363` + full green primary ramp `#f2f7ee`→`#35472c`
-  redeclared after shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/
-  `#4338ca`/`#eef2ff` asserted **absent**), ink `#212529` / mist
-  `#6c757d` / paper `#f8f9fa` / coal `#0f101c`, `@theme static`,
-  Nunito Sans 300–800 via Google Fonts (shared Inter pruned).
-  Icon.astro renders the stroke lucide geometries (DraftingCompass /
-  ShieldCheck / Calculator / House / ArrowRight / MapPin / Phone /
-  Mail) extracted from the reference repo's lucide-react esm modules;
-  Play and Quote ship as inline filled SVGs like the React port.
-  Two test-environment fixes were needed for the 0-error bar: an
-  in-app `src/test/setup.ts` re-importing `@testing-library/jest-dom/vitest`
-  (the jest-dom `expect` matchers are otherwise invisible to
-  `astro check`'s program) and `SubmitEvent<HTMLFormElement>` instead
-  of the deprecated `FormEvent` (React 19 types).
+  - ArrowRight), footer (`#contact`, `bg-coal`: wordmark + blurb,
+    Facebook / X / LinkedIn circles → `https://<name>.com` via
+    `BrandIcon.astro`, Community / About Us / Company columns, MapPin /
+    Phone / Mail contact rows, `© 2026 Beamline. All rights reserved.` +
+    Component Dock credit). Tokens: green `brand #96bb7c` /
+    `brand-dark #7da363` + full green primary ramp `#f2f7ee`→`#35472c`
+    redeclared after shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/
+    `#4338ca`/`#eef2ff` asserted **absent**), ink `#212529` / mist
+    `#6c757d` / paper `#f8f9fa` / coal `#0f101c`, `@theme static`,
+    Nunito Sans 300–800 via Google Fonts (shared Inter pruned).
+    Icon.astro renders the stroke lucide geometries (DraftingCompass /
+    ShieldCheck / Calculator / House / ArrowRight / MapPin / Phone /
+    Mail) extracted from the reference repo's lucide-react esm modules;
+    Play and Quote ship as inline filled SVGs like the React port.
+    Two test-environment fixes were needed for the 0-error bar: an
+    in-app `src/test/setup.ts` re-importing `@testing-library/jest-dom/vitest`
+    (the jest-dom `expect` matchers are otherwise invisible to
+    `astro check`'s program) and `SubmitEvent<HTMLFormElement>` instead
+    of the deprecated `FormEvent` (React 19 types).
 - Bookkeeping: spec `openspec/specs/template-beamline` (14
   requirements / 17 scenarios / 20-item checklist `[x]`); TEMPLATES.md
   — Archlab `[x]` (the duplicate line at 1411 stays `[ ]` until the
@@ -697,13 +808,13 @@ Iteration 76 fidelity notes:
 
 ## Previous gates (measured 2026-12-15, iteration 75 — `apps/foundry`)
 
-| Gate             | Command                                                    | Result                                                                                                                                          |
-| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 76 passed, 0 failed (all previous specs + `template-foundry`)                                                                                  |
-| Astro check      | `npm run check` (`astro check` per app; foundry = 21 files) | 0 errors, 0 warnings, 0 hints — all 76 apps clean (76 `Result` blocks)                                                                        |
-| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate; standalone `npx eslint .` also exit 0)                                                                     |
-| Tests + coverage | `npx vitest run`                                           | 242 test files, 1326/1326 passed; coverage statements 100% (1718/1718), branches 100% (666/666), functions 100% (932/932), lines 100% (1562/1562) |
-| Build            | `npm run build`                                            | exit 0; all 76 apps built (`Complete!` × 76); `apps/foundry` 1 page → `dist/index.html` (35,952 B)                                             |
+| Gate             | Command                                                     | Result                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 76 passed, 0 failed (all previous specs + `template-foundry`)                                                                                     |
+| Astro check      | `npm run check` (`astro check` per app; foundry = 21 files) | 0 errors, 0 warnings, 0 hints — all 76 apps clean (76 `Result` blocks)                                                                            |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint .` also exit 0)                                                                        |
+| Tests + coverage | `npx vitest run`                                            | 242 test files, 1326/1326 passed; coverage statements 100% (1718/1718), branches 100% (666/666), functions 100% (932/932), lines 100% (1562/1562) |
+| Build            | `npm run build`                                             | exit 0; all 76 apps built (`Complete!` × 76); `apps/foundry` 1 page → `dist/index.html` (35,952 B)                                                |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0` in the log).
@@ -818,7 +929,7 @@ Iteration 75 fidelity notes:
     `src="https://picsum.photos/` photos cover every band including
     the island-SSR'd hero and newsletter; the island-budget test
     asserts both counts and exactly three `<astro-island
-    client="load">`.
+client="load">`.
   - The newsletter handler types as `SubmitEvent<HTMLFormElement>`
     (`React.FormEvent` is deprecated in React 19 types and would
     break the 0-hint `astro check` bar).
@@ -850,37 +961,37 @@ Iteration 74 fidelity notes:
   brand-tiled lucide glyph DraftingCompass / Sofa / Map), popular
   work (`#work`, `bg-white`: kicker "Popular Work" → h2 "Our Best
   Recent Popular Work", four-photo grid `keystone-work-1..4/400/500`
-  + three bordered cards Downside Low House / Top Commercial
-  Building / Big Building Concept, each "Melbourne, Australia"),
-  experience band (`#experience`, `bg-navy`,
-  `aria-labelledby="experience-heading"`: h2 "Built on Half a Century
-  of Craft" + blurb + red "About Us" → `#about`), team (`#team`,
-  `bg-paper`: kicker "Our Team" → h2 "The Best Team We Have Ever
-  Had", three cards — Jhon Sunsa · Designer / Smith J White ·
-  Architect / Jayson Brouni · Engineer with
-  `keystone-team-1..3/400/420` portraits), blog (`#blog`,
-  `bg-white`: kicker "From the Blog" → h2 "All Recent Articles From
-  Us", two bordered cards with `keystone-blog-1..2/600/380`
-  (`alt=""`), meta Design | Insights / Materials | Process, and the
-  "Read More" link carrying the lucide ArrowRight glyph), footer
-  (`#contact`, `bg-coal`: brand block + blurb + four social circles
-  Facebook / Twitter / LinkedIn / YouTube → `https://<name>.com`,
-  Quick Links / New Products / Support columns, `© 2026 Keystone.
-  All rights reserved.` + the `More templates at` Component Dock
-  credit outside the container). **Exactly 1 island** (asserted):
-  `Navbar`. Tokens: red `brand #ff1f1f`/`brand-dark #d91818` + full
-  red primary ramp `--color-primary-50…900` redeclared after shared
-  `tokens.css` (shared indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff`
-  asserted **absent**), navy `#1f2b7b` + ink `#1d2434` + paper
-  `#f9f9ff` + lilac `#f0e9ff` + mist `#888888` + coal `#292c37`,
-  `@theme static`, Rajdhani (display) + Poppins (body) via one Google
-  Fonts `<link>` (shared Inter pruned). The four social brand SVG
-  paths are copied 1:1 into `BrandIcon.astro`; the Menu/X/
-  DraftingCompass/Sofa/Map/ArrowRight geometries are inlined.
-  Spec `openspec/specs/template-keystone` (14 requirements / 17
-  scenarios / 13-item checklist `[x]`); TEMPLATES.md — Archi appears
-  2×, **both** `[x]`; README → 2928 total · done 107 · wip 0 · todo
-  2821; PIPELINE.md → iteration 74.
+  - three bordered cards Downside Low House / Top Commercial
+    Building / Big Building Concept, each "Melbourne, Australia"),
+    experience band (`#experience`, `bg-navy`,
+    `aria-labelledby="experience-heading"`: h2 "Built on Half a Century
+    of Craft" + blurb + red "About Us" → `#about`), team (`#team`,
+    `bg-paper`: kicker "Our Team" → h2 "The Best Team We Have Ever
+    Had", three cards — Jhon Sunsa · Designer / Smith J White ·
+    Architect / Jayson Brouni · Engineer with
+    `keystone-team-1..3/400/420` portraits), blog (`#blog`,
+    `bg-white`: kicker "From the Blog" → h2 "All Recent Articles From
+    Us", two bordered cards with `keystone-blog-1..2/600/380`
+    (`alt=""`), meta Design | Insights / Materials | Process, and the
+    "Read More" link carrying the lucide ArrowRight glyph), footer
+    (`#contact`, `bg-coal`: brand block + blurb + four social circles
+    Facebook / Twitter / LinkedIn / YouTube → `https://<name>.com`,
+    Quick Links / New Products / Support columns, `© 2026 Keystone.
+All rights reserved.` + the `More templates at` Component Dock
+    credit outside the container). **Exactly 1 island** (asserted):
+    `Navbar`. Tokens: red `brand #ff1f1f`/`brand-dark #d91818` + full
+    red primary ramp `--color-primary-50…900` redeclared after shared
+    `tokens.css` (shared indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff`
+    asserted **absent**), navy `#1f2b7b` + ink `#1d2434` + paper
+    `#f9f9ff` + lilac `#f0e9ff` + mist `#888888` + coal `#292c37`,
+    `@theme static`, Rajdhani (display) + Poppins (body) via one Google
+    Fonts `<link>` (shared Inter pruned). The four social brand SVG
+    paths are copied 1:1 into `BrandIcon.astro`; the Menu/X/
+    DraftingCompass/Sofa/Map/ArrowRight geometries are inlined.
+    Spec `openspec/specs/template-keystone` (14 requirements / 17
+    scenarios / 13-item checklist `[x]`); TEMPLATES.md — Archi appears
+    2×, **both** `[x]`; README → 2928 total · done 107 · wip 0 · todo
+    2821; PIPELINE.md → iteration 74.
 - **Fidelity note (`border-line` has no token):** the reference
   stylesheet declares no `--color-line`, so `border-line` classes
   (navbar, work cards, blog cards) render on Tailwind's default
@@ -937,7 +1048,7 @@ Iteration 73 fidelity notes:
   / STL / NOVA / VERT / KOMO), footer (`bg-coal`: brand block with
   blurb + phone row + five social circles, Company / Support / Site
   Map columns, Newsletter column with the island, `© 2026 Trestle.
-  All rights reserved | More templates at` + Component Dock credit
+All rights reserved | More templates at` + Component Dock credit
   outside the container). **Exactly 3 islands** (asserted):
   `Navbar`, `Projects`, `NewsletterForm`. Tokens: lime
   `brand #baff00`/`brand-dark #a8e600` + full lime primary ramp
@@ -984,7 +1095,7 @@ Iteration 72 fidelity notes:
   (`free-react-templates/apps/atrium`: Navbar / Hero / About /
   Services / Projects / Testimonials / Contact / Footer /
   SocialLinks): navbar island (fixed `inset-x-0 top-0 z-50
-  border-b border-ink/10`, two-line wordmark "Atrium" over
+border-b border-ink/10`, two-line wordmark "Atrium" over
   "Architecture", five links Home / About / Services / Projects /
   Contact hidden below `lg` with Home `aria-current="page"` in the
   brand colour, the bordered "Get in touch" pill → `#contact` hidden
@@ -1013,7 +1124,7 @@ Iteration 72 fidelity notes:
   "Do You Have Any Project or Query?" + outlined "Contact Us" →
   `#contact`, brand block with blurb + four social circles,
   "Footer navigation" ×5, "Footer services" ×3, `© 2026 Atrium. All
-  rights reserved | More templates at` + Component Dock credit).
+rights reserved | More templates at` + Component Dock credit).
 - **Exactly 2 islands** (asserted): `Navbar` (dark flip + mobile
   menu) and `ContactForm` (submit → `role="status"` confirmation that
   replaces the form; email/subject/message with sr-only labels and
@@ -1239,13 +1350,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Dreamrs** → `apps/manorly` (react demo: componentdock-demo-manorly.surge.sh) — category "Architects"
-2. **Heaven** → `apps/terracotta` (react demo: componentdock-demo-terracotta.surge.sh) — category "Architects"
-3. **Industrie** → `apps/anvil` (react demo: componentdock-demo-anvil.surge.sh) — category "Architects"
+1. **Heaven** → `apps/terracotta` (react demo: componentdock-demo-terracotta.surge.sh) — category "Architects"
+2. **Industrie** → `apps/anvil` (react demo: componentdock-demo-anvil.surge.sh) — category "Architects"
+3. **Interior** → `apps/foyer` (react demo: componentdock-demo-foyer.surge.sh) — category "Architects"
 
-2,811 entries not started (README status: total 2928 · done 117 · wip 0 ·
-todo 2811 — measured from `node scripts/readme-status.mjs` after marking
-Construction done). Duplicate source lines stay
+2,810 entries not started (README status: total 2928 · done 118 · wip 0 ·
+todo 2810 — measured from `node scripts/readme-status.mjs` after marking
+Dreamrs done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -1344,7 +1455,9 @@ already-built app, mark it `[x]` without re-doing the template.
   bar with the phone link, SubscribeForm — clear on submit); edifice
   ships three (Navbar — dark flip + mobile menu, Testimonials —
   3-quote prev/next slider with counter, SubscribeForm — clear on
-  submit).
+  submit); manorly ships four (Header — Blog/Pages disclosures +
+  mobile menu, Projects — category filter, Gallery — per-card like
+  toggle, NewsletterForm — empty → alert / filled → status).
   Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
