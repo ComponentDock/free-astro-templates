@@ -1,0 +1,98 @@
+---
+/**
+ * Blog — static band (`#blog`, white): the centred "Blog Post" heading,
+ * six post cards (seeded photo, author, date, level-4 title, excerpt) and
+ * the "Next" call to action. Zero client JS.
+ */
+const posts = [
+  {
+    title:
+      'The estimated size of the North American used test and measurement equipment market was $446.4 million.',
+    author: 'John Deo',
+    date: 'May 02 2019',
+    excerpt:
+      'According to the research firm Frost & Sullivan, the estimated size of the North American used test and measurement equipment market was $446.4 million in 2004.',
+    alt: 'Modern interior with warm lighting',
+  },
+  {
+    title: 'Rooftop gardens change the way cities breathe, one terrace at a time.',
+    author: 'John Deo',
+    date: 'May 02 2019',
+    excerpt:
+      'According to the research firm Frost & Sullivan, all the estimated size of the North American used test and measurement equipment market was $446.4 million.',
+    alt: 'Rooftop garden overlooking the city',
+  },
+  {
+    title: 'The quiet craft of timber joinery returns to contemporary facades.',
+    author: 'John Deo',
+    date: 'May 02 2019',
+    excerpt:
+      'According to the research firm Frost & Sullivan, all the estimated size of the North American used test and measurement equipment market was $446.4 million.',
+    alt: 'Timber facade detail',
+  },
+  {
+    title: 'Small courtyards, big light: how density shapes natural daylight.',
+    author: 'John Deo',
+    date: 'May 02 2019',
+    excerpt:
+      'According to the research firm Frost & Sullivan, all the estimated size of the North American used test and measurement equipment market was $446.4 million.',
+    alt: 'Sunlit interior courtyard',
+  },
+  {
+    title: 'From sketch to steel: the lifecycle of a landmark tower.',
+    author: 'John Deo',
+    date: 'May 02 2019',
+    excerpt:
+      'According to the research firm Frost & Sullivan, all the estimated size of the North American used test and measurement equipment market was $446.4 million.',
+    alt: 'Architectural sketch with steel structure',
+  },
+  {
+    title: 'Why material honesty defines timeless interior design.',
+    author: 'John Deo',
+    date: 'May 02 2019',
+    excerpt:
+      'According to the research firm Frost & Sullivan, all the estimated size of the North American used test and measurement equipment market was $446.4 million.',
+    alt: 'Raw concrete and wood interior',
+  },
+] as const
+
+// Shared ButtonLink (primary + md) merged with the reference's CTA
+// overrides — resolved with the real tailwind-merge, exactly as React's
+// cn() renders it.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-10 rounded-[5px] bg-brand px-8 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+---
+
+<section id="blog" class="bg-white py-20 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-display text-4xl font-extrabold uppercase text-ink dark:text-white">
+      Blog Post
+    </h2>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post, index) => (
+        <article class="overflow-hidden rounded-[5px] border border-black/5 bg-paper dark:border-white/10 dark:bg-gray-900">
+          <img
+            src={`https://picsum.photos/seed/terracotta-blog-${index + 1}/700/420`}
+            alt={post.alt}
+            class="w-full object-cover"
+          />
+          <div class="p-6">
+            <h3 class="font-display text-base font-bold uppercase text-brand">{post.author}</h3>
+            <p class="mt-1 text-xs text-mist dark:text-gray-400">{post.date}</p>
+            <h4 class="mt-3 font-display text-base font-bold leading-snug text-ink dark:text-white">
+              {post.title}
+            </h4>
+            <p class="mt-3 text-sm leading-relaxed text-mist dark:text-gray-400">{post.excerpt}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a href="#blog" class={ctaClass}>
+        Next
+      </a>
+    </div>
+  </div>
+</section>

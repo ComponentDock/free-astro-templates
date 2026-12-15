@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the reference uses
+   a class toggle too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand orange, brand-dark, ink, mist, paper, coal and the orange primary
+   ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's orange ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Terracotta brand orange — buttons, eyebrows, accents, the contact band. */
+  --color-brand: #ff7e00;
+
+  /* Deeper orange for hover states. */
+  --color-brand-dark: #e56f00;
+
+  /* Ink — headings and dark text. */
+  --color-ink: #2c2c2c;
+
+  /* Mist — muted body text. */
+  --color-mist: #999999;
+
+  /* Paper — light section backgrounds. */
+  --color-paper: #f9f9ff;
+
+  /* Coal — the hero and footer ground. */
+  --color-coal: #242429;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants resolve
+     to the brand orange. */
+  --color-primary-50: #fff7ed;
+  --color-primary-100: #ffedd5;
+  --color-primary-200: #fed7aa;
+  --color-primary-300: #fdba74;
+  --color-primary-400: #fb923c;
+  --color-primary-500: #ff7e00;
+  --color-primary-600: #ea6a00;
+  --color-primary-700: #c2570a;
+  --color-primary-800: #9a4610;
+  --color-primary-900: #7c3a12;
+
+  /* Original font: "Poppins" (body + display), via Google Fonts. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

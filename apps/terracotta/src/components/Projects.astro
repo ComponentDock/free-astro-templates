@@ -1,0 +1,65 @@
+---
+/**
+ * Projects — static band (`#project`, `bg-paper`): the centred "Our
+ * Project" heading, six project cards (seeded photo, author, title, a
+ * "Learn More" link with the lucide ArrowRight glyph) and the "View All
+ * Projects" call to action. Zero client JS.
+ */
+import Icon from './Icon.astro'
+
+const projects = [
+  { title: 'City Villa', author: 'John Doe', alt: 'Contemporary villa with glass walls' },
+  { title: 'Lake House', author: 'John Doe', alt: 'Timber lakeside house at dusk' },
+  { title: 'Skyline Tower', author: 'John Doe', alt: 'High-rise tower against the sky' },
+  { title: 'Garden Court', author: 'John Doe', alt: 'Courtyard surrounded by greenery' },
+  { title: 'Loft Studio', author: 'John Doe', alt: 'Open-plan studio with exposed brick' },
+  { title: 'Urban Terrace', author: 'John Doe', alt: 'Rooftop terrace with city view' },
+] as const
+
+// Shared ButtonLink (primary + md) merged with the reference's CTA
+// overrides — resolved with the real tailwind-merge, exactly as React's
+// cn() renders it.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-10 rounded-[5px] bg-brand px-8 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+---
+
+<section id="project" class="bg-paper py-20 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-display text-4xl font-extrabold uppercase text-ink dark:text-white">
+      Our Project
+    </h2>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project, index) => (
+        <article class="group overflow-hidden rounded-[5px] border border-black/5 bg-white dark:border-white/10 dark:bg-gray-900">
+          <div class="relative overflow-hidden">
+            <img
+              src={`https://picsum.photos/seed/terracotta-project-${index + 1}/700/520`}
+              alt={project.alt}
+              class="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-6">
+            <p class="text-xs font-semibold uppercase tracking-wide text-brand">{project.author}</p>
+            <h3 class="mt-2 font-display text-lg font-bold uppercase text-ink dark:text-white">
+              {project.title}
+            </h3>
+            <a
+              href="#project"
+              class="mt-4 inline-flex items-center gap-1 text-sm font-bold uppercase text-brand transition-colors hover:text-brand-dark"
+            >
+              Learn More
+              <Icon paths={['M5 12h14', 'm12 5 7 7-7 7']} class="h-4 w-4" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a href="#blog" class={ctaClass}>
+        View All Projects
+      </a>
+    </div>
+  </div>
+</section>

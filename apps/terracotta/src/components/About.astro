@@ -1,0 +1,28 @@
+---
+/**
+ * About — static band (`#about`, `bg-paper`): the "About Us" heading,
+ * the reference's blurb and a "Learn More" call to action pointing at the
+ * projects. Zero client JS.
+ */
+// Shared ButtonLink (primary + md) merged with the reference's about
+// overrides — resolved with the real tailwind-merge, exactly as React's
+// cn() renders it.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-10 mt-8 rounded-[5px] bg-brand px-8 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+---
+
+<section id="about" class="bg-paper py-20 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="max-w-2xl font-display text-4xl font-extrabold uppercase leading-tight text-ink dark:text-white">
+      About Us
+    </h2>
+    <p class="mt-6 max-w-2xl leading-relaxed text-mist dark:text-gray-400">
+      Living. Over. The god, living a creature that appear place creeping upon. It you said seas
+      every creeping and a life shall unto, years hath seed be called light him cattle. They're
+      cattle creepeth void given rule evening stars midst saying light greater.
+    </p>
+    <a href="#project" class={ctaClass}>
+      Learn More
+    </a>
+  </div>
+</section>

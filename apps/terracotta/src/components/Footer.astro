@@ -1,0 +1,92 @@
+---
+/**
+ * Footer — static contentinfo (`bg-coal`): the About Us blurb, the
+ * Projects link list, the Contact us details, the Newsletter column with
+ * the NewsletterForm island (hydrates in place), the social circles
+ * (BrandIcon), the copyright line and the Component Dock credit.
+ * Zero client JS outside the island.
+ */
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from './NewsletterForm'
+
+const socials = [
+  { label: 'Facebook', name: 'facebook' as const },
+  { label: 'X', name: 'x' as const },
+  { label: 'LinkedIn', name: 'linkedin' as const },
+  { label: 'Instagram', name: 'instagram' as const },
+]
+
+const projectLinks = [
+  'WHMCS-bridge',
+  'Search Domain',
+  'My Account',
+  'Shopping Cart',
+  'Our Shop',
+] as const
+---
+
+<footer class="bg-coal py-16 text-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-4">
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">About Us</h3>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">
+          Heaven fruitful doesn't over for these the heaven fruitful doe over days appear creeping
+          seasons sad behold bearing of it fly signs bearing be one blessed after.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-brand hover:text-brand"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">Projects</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/60">
+          {projectLinks.map((label) => (
+            <li>
+              <a href="#project" class="transition-colors hover:text-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">Contact us</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/60">
+          <li>Address: Hath of it fly signs bear be one blessed after</li>
+          <li>Phone: +2 36 265 (8060)</li>
+          <li>Email: info@terracotta.example</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">Newsletter</h3>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">
+          Sign up for our newsletter to get the latest project updates.
+        </p>
+
+        <NewsletterForm client:load />
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-8 text-center text-xs text-white/50 sm:flex-row sm:text-left">
+      <p>© 2026 Terracotta. All rights reserved.</p>
+      <p>
+        More templates at{' '}
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
