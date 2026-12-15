@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 79 (2026-12-15). Iteration 0 = bootstrap (reference port
+- **Iteration:** 81 (2026-12-15). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -40,11 +40,94 @@
   `apps/trestle`; iteration 74 = `apps/keystone`; iteration 75 =
   `apps/foundry`; iteration 76 = `apps/beamline`; iteration 77 =
   `apps/facade`; iteration 78 = `apps/masonry`; iteration 79 =
-  `apps/abode`; iteration 80 = `apps/elevation`.
-- **Current template:** `apps/elevation` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/abode`; iteration 80 = `apps/elevation`; iteration 81 =
+  `apps/girder`.
+- **Current template:** `apps/girder` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 80 — `apps/elevation`)
+## Last gates (measured 2026-12-15, iteration 81 — `apps/girder`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 82 passed, 0 failed (all previous specs + `template-girder`)                                                                                                                |
+| Astro check      | `npm run check` (`astro check` per app; girder = 17 files)  | 0 errors, 0 warnings, 0 hints — all 82 apps clean (82 `Result` blocks)                                                                                                     |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/girder` also exit 0)                                                                                        |
+| Tests + coverage | `npx vitest run`                                            | 263 test files, 1456/1456 passed; coverage statements 100% (1887/1887), branches 100% (698/698), functions 100% (1031/1031), lines 100% (1720/1720) — "No files with missing coverage" |
+| Build            | `npm run build`                                             | exit 0; all 82 apps built (`Complete!` × 82); `apps/girder` 1 page → `dist/index.html` (34,051 B)                                                                          |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log;
+~21 min — Vite re-optimized dependencies per app after the new
+workspace's lockfile entry). Girder's three test files (18 tests) were
+run standalone first (18/18 via `npx vitest run apps/girder
+--coverage.enabled=false`), then again inside the gate after Prettier
+`--write` reformatted the app + spec (rimraf dist + rebuild first — the
+build-output test reuses an existing `dist/`). `npx openspec validate
+--specs` run separately (82 passed). Provenance sweeps:
+`grep -ri colorlib apps/girder` = **0 hits** (exit 1),
+`grep -ri constructed apps/girder` = **0 hits** (exit 1 — the picsum
+seeds carry `girder-<n>`, not the source slug), and `find apps/girder`
+(excluding node_modules/dist/.astro) for `*colorlib*`/`*constructed*`
+= **0 files**. Prettier `--check` clean on apps/girder + spec. The
+lockfile registers the new workspace
+(`grep -c 'free-astro-templates/girder'` package-lock.json = 2).
+
+Iteration 81 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/girder`: Navbar / Hero / Services /
+  Projects / Testimonials / CallToAction / Footer / BrandIcon):
+  navbar island (sticky `bg-white/95 backdrop-blur` bar — wordmark
+  "Girder**.**" (`font-display`, red dot) → `#home`, five links Home /
+  Projects / Services / About / Contact hidden below `lg`, the phone
+  link "+ 2 292 4392 327" with the lucide Phone glyph hidden below
+  `lg`, the bordered red "Dark mode" ↔ "Light mode" toggle, a
+  hamburger opening a full-screen white mobile menu whose five links
+  close it on click, `id="mobile-menu"` kept), hero (`#home`,
+  `bg-paper` split grid: `girder-hero/1200/900` photo left, white
+  panel right with the red "Welcome" eyebrow, h1 "We Are Girder",
+  blurb, red "See our projects" + outlined "Watch our video" with the
+  lucide Play glyph), services (`#services`, white: "Services" eyebrow
+  → "Our Services", six cards Pre-Construction Services / General
+  Construction / Expert Engineer / Design Build / Modeling /
+  Industrial with the lucide Compass / Building2 / HardHat /
+  DraftingCompass / Ruler / Factory geometry in `text-brand`
+  `h-12 w-12` + "Learn more" with ArrowRight), projects (`#projects`,
+  `bg-paper`: "Projects" eyebrow → "Recent Projects", six
+  `girder-project-1..6/700/500` figures with gradient captions (3×
+  "Project One — Construction" / 3× "Project Two — Construction"),
+  red "See all portfolio" + ArrowRight), testimonials (`#about`,
+  white: "Testimonials" eyebrow → "People Says", four cards Alan
+  Crew / Jean Doe / Jessica Smith / Ben Miller with the two-path
+  lucide Quote glyph), CTA banner (`bg-coal`, no id — the reference
+  section has none: h2 "The road of success is always under
+  construction" + blurb + red "Get a free quote" → `#contact`), footer
+  (`#contact`, `bg-gray-900`: About column with blurb +
+  **SubscribeForm island**, Navigations (Home / Services / Work /
+  Process / About Us) and Resources (Press / Blog / Contact / Support /
+  Privacy) columns, "Connect with us" Facebook / X / LinkedIn /
+  Instagram circles via `BrandIcon.astro`, `© 2026 Girder. All rights
+  reserved.` + Component Dock credit). **Exactly 2 islands**
+  (asserted): `Navbar` (dark flip + mobile menu) and `SubscribeForm`
+  (controlled input, submit prevented + cleared), both `client:load`;
+  everything else static `.astro`. Tokens: red `brand #eb1c24` /
+  `brand-dark #ee3e45` + full red primary ramp `#fef2f2`→`#7a151a`
+  after shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/
+  `#eef2ff` asserted **absent**), ink `#212529` / mist `#6c757d` /
+  paper `#f8f9fa` / coal `#252837`, `@theme static`, Roboto 300–700 +
+  Montserrat 400/600/700/800 via one Google Fonts link (shared Inter
+  pruned), `@custom-variant dark`. Static ButtonLink/Button class
+  sets resolved with the real `tailwind-merge` and asserted verbatim
+  (`h-10 rounded-[5px] bg-brand px-8 …` ×2, the outline hero CTA,
+  `mt-8 … px-10 …` for the CTA banner, the `shrink-0 … px-5 …`
+  Subscribe button inside the island). Spec
+  `openspec/specs/template-girder` (11 requirements / 14 scenarios /
+  11-item checklist `[x]`); TEMPLATES.md — Constructed (line 106) →
+  `[x]`, the duplicate line 567 stays `[ ]` until reached; README →
+  2928 total · done 116 · wip 0 · todo 2812; PIPELINE.md → iteration
+  81.
+
+## Previous gates (measured 2026-12-15, iteration 80 — `apps/elevation`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                     |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1053,13 +1136,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Constructed** → `apps/girder` (react demo: componentdock-demo-girder.surge.sh) — category "Architects"
-2. **Construction** → `apps/edifice` (react demo: componentdock-demo-edifice.surge.sh) — category "Architects"
-3. **Dreamrs** → `apps/manorly` (react demo: componentdock-demo-manorly.surge.sh) — category "Architects"
+1. **Construction** → `apps/edifice` (react demo: componentdock-demo-edifice.surge.sh) — category "Architects"
+2. **Dreamrs** → `apps/manorly` (react demo: componentdock-demo-manorly.surge.sh) — category "Architects"
+3. **Heaven** → `apps/terracotta` (react demo: componentdock-demo-terracotta.surge.sh) — category "Architects"
 
-2,813 entries not started (README status: total 2928 · done 115 · wip 0 ·
-todo 2813 — measured from `node scripts/readme-status.mjs` after marking
-Buildarch done). Duplicate source lines stay
+2,812 entries not started (README status: total 2928 · done 116 · wip 0 ·
+todo 2812 — measured from `node scripts/readme-status.mjs` after marking
+Constructed done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -1153,7 +1236,9 @@ already-built app, mark it `[x]` without re-doing the template.
   clear on submit); abode ships two (`Navbar` — dark flip + mobile
   menu, `SubscribeForm` — clear on submit); elevation ships the same
   two (Navbar — dark flip + mobile menu over the transparent
-  absolute hero bar, SubscribeForm — clear on submit).
+  absolute hero bar, SubscribeForm — clear on submit); girder ships
+  the same two (Navbar — dark flip + mobile menu on the sticky white
+  bar with the phone link, SubscribeForm — clear on submit).
   Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
