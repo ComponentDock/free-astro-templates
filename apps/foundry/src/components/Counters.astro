@@ -1,0 +1,32 @@
+---
+/**
+ * Counters — the coal band over the seeded counters photo with the four
+ * stats (120 / 80 / 35 / 200). Static `.astro`; no JS (the React
+ * reference is static too — no count-up animation).
+ */
+const stats = [
+  { value: '120', label: 'Projects' },
+  { value: '80', label: 'Employees' },
+  { value: '35', label: 'Constructor' },
+  { value: '200', label: 'Partners' },
+]
+---
+
+<section class="relative bg-coal py-20">
+  <img
+    src="https://picsum.photos/seed/foundry-counters/1600/600"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover opacity-30"
+  />
+  <div class="absolute inset-0 bg-coal/60"></div>
+
+  <div class="relative mx-auto grid max-w-6xl grid-cols-2 gap-10 px-4 text-center sm:px-6 lg:grid-cols-4">
+    {stats.map((stat) => (
+      <div>
+        <p class="font-display text-5xl font-bold text-brand">{stat.value}</p>
+        <p class="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-white">{stat.label}</p>
+      </div>
+    ))}
+  </div>
+</section>

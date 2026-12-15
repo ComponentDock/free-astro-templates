@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 73 (2026-12-15). Iteration 0 = bootstrap (reference port
+- **Iteration:** 75 (2026-12-15). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -37,34 +37,141 @@
   iteration 67 = `apps/blueprint`; iteration 68 = `apps/boost`;
   iteration 69 = `apps/wordpressapp`; iteration 70 = `apps/zest`;
   iteration 71 = `apps/archon`; iteration 72 = `apps/atrium`; iteration 73 =
-  `apps/trestle`; iteration 74 = `apps/keystone`.
-- **Current template:** `apps/keystone` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/trestle`; iteration 74 = `apps/keystone`; iteration 75 =
+  `apps/foundry`.
+- **Current template:** `apps/foundry` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 74 — `apps/keystone`)
+## Last gates (measured 2026-12-15, iteration 75 — `apps/foundry`)
 
-| Gate             | Command                                                   | Result                                                                                                                                          |
-| ---------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                           | 75 passed, 0 failed (all previous specs + `template-keystone`)                                                                                  |
-| Astro check      | `npm run check` (`astro check` per app; keystone = 16 files) | 0 errors, 0 warnings, 0 hints — all 75 apps clean (75 `Result` blocks)                                                                        |
-| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                             |
-| Tests + coverage | `npx vitest run`                                          | 238 test files, 1299/1299 passed; coverage statements 100% (1670/1670), branches 100% (654/654), functions 100% (909/909), lines 100% (1522/1522) |
-| Build            | `npm run build`                                           | exit 0; all 75 apps built (`Complete!` × 75); `apps/keystone` 1 page → `dist/index.html` (26,312 B)                                             |
+| Gate             | Command                                                    | Result                                                                                                                                          |
+| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 76 passed, 0 failed (all previous specs + `template-foundry`)                                                                                  |
+| Astro check      | `npm run check` (`astro check` per app; foundry = 21 files) | 0 errors, 0 warnings, 0 hints — all 76 apps clean (76 `Result` blocks)                                                                        |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate; standalone `npx eslint .` also exit 0)                                                                     |
+| Tests + coverage | `npx vitest run`                                           | 242 test files, 1326/1326 passed; coverage statements 100% (1718/1718), branches 100% (666/666), functions 100% (932/932), lines 100% (1562/1562) |
+| Build            | `npm run build`                                            | exit 0; all 76 apps built (`Complete!` × 76); `apps/foundry` 1 page → `dist/index.html` (35,952 B)                                             |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0` in the log).
-The two keystone test files (16 tests) were also run standalone
-before the gate (16/16); the gate reran them after Prettier
-`--write` reformatted 9 files (astro check, lint and the build all
-rerun on that final tree). `npx openspec validate --specs` run
-separately (75 passed). Provenance sweeps: `grep -rniE
-'colorlib|unapp|arcade' apps/keystone/src
-apps/keystone/astro.config.mjs apps/keystone/package.json
-apps/keystone/tsconfig.json` = **0 hits**, and `find apps/keystone
--name '*arcade*' -o -name '*colorlib*'` (excluding node_modules/dist)
-= **0 files**. Prettier `--check` clean on apps/keystone + spec. The
-lockfile registers the new workspace (`grep -c
-"free-astro-templates/keystone"` package-lock.json = 2).
+Foundry's four test files (27 tests) were also run standalone before
+the gate (27/27, `--coverage.enabled=false`); the gate reran them
+after Prettier `--write` reformatted the app + spec (astro check,
+lint and the build all rerun on that final tree). `npx openspec
+validate --specs` run separately after the formatting pass (76
+passed). Provenance sweeps: `grep -rniE 'colorlib|unapp|arcade'
+apps/foundry/src apps/foundry/astro.config.mjs
+apps/foundry/package.json apps/foundry/tsconfig.json` = **0 hits**
+(exit 1), and `find apps/foundry` for `*colorlib*`/`*architect*`
+(excluding node_modules/dist) = **0 files**. Prettier `--check` clean
+on apps/foundry + spec. The lockfile registers the new workspace
+(`grep -c 'free-astro-templates/foundry'` package-lock.json = 2).
+
+Iteration 75 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/foundry`: Navbar / Hero / Welcome /
+  Work / Counters / Services / Blog / Engineers / Testimonials /
+  Newsletter / Footer / BrandIcon): navbar island (sticky bar —
+  wordmark "Foundry**.**" (`font-display`, brand dot) → `#home`, six
+  links Home / Projects / Services / Blog / About / Contact hidden
+  below `lg`, the "Dark mode" ↔ "Light mode" toggle, hamburger
+  opening a full-screen mobile menu whose six links close it on
+  click), hero island (`#home`, `bg-coal`, `min-h-[560px]`: seeded
+  `foundry-hero-1/1600/900` at `opacity-60` under the
+  `from-coal/90 via-coal/70 to-coal/40` gradient, h1 kicker
+  "Providing all Kinds of Construction Services", the rotating
+  tagline (`aria-live="polite"`): Constructing Spaces For You /
+  Building Your Solid / High Class Building — 6 s auto-advance,
+  chevron prev/next + three dots, `bg-brand` when active), the
+  "View Projects" ButtonLink → `#work`), welcome (`#about`,
+  `bg-white`: yellow `min-h-[280px] bg-brand` box with "25 Years
+  Experience", kicker "Welcome!", h2 "Secrets of Success of Our
+  Projects" + blurb), works (`#work`, `bg-paper`: kicker "Works" +
+  yellow rule → h2 "Our Done Projects", three cards California Mega
+  Mall / Commercial Building / Miami Private Apartment numbered
+  01–03 with `foundry-work-1..3/600/400`, centred "View All
+  Projects"), counters band (`bg-coal`, no id in the reference:
+  `foundry-counters/1600/600` at `opacity-30` under `bg-coal/60`,
+  120 Projects / 80 Employees / 35 Constructor / 200 Partners),
+  services (`#services`, `bg-white`: kicker "What We Do" → h2 "We
+  Offer Services", six cards — General Constructing / Building
+  Modeling / Design Build / Construction Services /
+  Pre-Construction Design / Construction Management — each with a
+  brand lucide glyph rendered by `Icon.astro`), blog (`#blog`,
+  `bg-paper`: kicker "News" → h2 "Read Our Blog", three cards with
+  `foundry-blog-1..3/600/400` (`alt=""`) and the "— 20 Jan, 2017"
+  meta, centred "View All Blog Post"), engineers (`#engineers`,
+  `bg-white`: kicker "Team" → h2 "Our Engineers", John Miller ·
+  Chief Structural Engineer / Brian Smith · Lead Project Engineer
+  with round `foundry-engineer-1..2/400/400` portraits),
+  testimonials (`#testimonials`, `bg-paper`, `max-w-4xl` centred:
+  kicker "Clients" → h2 "What Our Client Says", three figure cards
+  with the lucide Quote glyph — Andrew Field / Mark Bubble / Adam
+  Smith), newsletter island (`#newsletter`, `bg-coal`:
+  `foundry-newsletter/1600/500` at `opacity-25` under `bg-coal/70`,
+  h2 "Sign up for a Newsletter" + blurb + controlled email form,
+  `role="alert"` / `role="status"` messages absent while idle),
+  footer (`#contact`, `bg-coal`: brand block + blurb + three social
+  circles GitHub / X / LinkedIn → `https://<name>.com` via
+  `BrandIcon.astro`, Contact Info rows with the MapPin/Phone lucide
+  geometry, About Company / Recent Blog / Information columns,
+  `© 2026 Foundry. All rights reserved.` + Component Dock credit
+  outside the container). **Exactly 3 islands** (asserted):
+  `Navbar`, `Hero`, `Newsletter` — all `client:load`. Tokens: yellow
+  `brand #ffcd00`/`brand-dark #f7af1d` + full yellow primary ramp
+  `--color-primary-50…900` redeclared after shared `tokens.css`
+  (indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted
+  **absent**), ink `#252525` + paper `#fafafa` + mist `#999999` +
+  coal `#1e2022`, `@theme static`, Montserrat 400–800 (display +
+  body) via one Google Fonts `<link>` (shared Inter pruned),
+  `@custom-variant dark` flipped by the navbar island. The three
+  social brand SVG paths are copied 1:1 into `BrandIcon.astro`;
+  the Menu/X and ChevronLeft/ChevronRight geometries are inlined in
+  the islands. Spec `openspec/specs/template-foundry` (15
+  requirements / 19 scenarios / 21-item checklist `[x]`);
+  TEMPLATES.md — Architect 1× `[x]`; README → 2928 total · done
+  108 · wip 0 · todo 2820; PIPELINE.md → iteration 75.
+- **Static-button fidelity:** the hero "View Projects" and the
+  works/blog CTAs carry the shared `ButtonLink` `primary` class set
+  merged with the real `tailwind-merge` (scratch script against the
+  repo dependency): `font-medium`/`rounded-lg`/`bg-primary-600`/
+  `text-white`/`hover:bg-primary-700`/`px-4` all resolved away by
+  `font-semibold`/`rounded-none`/`bg-brand`/`text-ink`/
+  `hover:bg-brand-dark`/`px-10`; the merged string is asserted
+  verbatim in `build-output.test.ts`. The newsletter island keeps the
+  shared `Button` component (it ships inside the island).
+- **Fidelity note (`border-line` has no token):** the React
+  reference's stylesheet declares no `--color-line` (its `index.css`
+  imports only Tailwind), so `border-line` classes (navbar, work /
+  services / blog / testimonial cards) render on Tailwind's default
+  border colour in the React build — the port keeps the classes
+  verbatim and the build test asserts the built stylesheet contains
+  **no** `.border-line` rule (same rendering as the reference).
+- **Gotchas found/fixed:**
+  - JSX trims the newline between the stat "25" and its `<span>`, so
+    React ships `25<span …>` with no whitespace; the `.astro` band
+    authors `25<span …>` on one source line to match, and the test
+    asserts the exact `>25<span class="mt-2 block …">` substring.
+  - Blog titles pass through Astro expression escaping, so the
+    double quotes ship as `&quot;` and the apostrophe as `&#39;`
+    (React escapes the same way) — asserted in the escaped forms.
+  - The six primary links ship **1×** each in the built HTML (the
+    footer columns use different labels — unlike keystone, where the
+    footer duplicated them); the wordmark ships **2×** (navbar +
+    footer).
+  - `alt=""` ships **5×** (counters + three blog photos + newsletter
+    band — the last inside the SSR'd island) while the 11
+    `src="https://picsum.photos/` photos cover every band including
+    the island-SSR'd hero and newsletter; the island-budget test
+    asserts both counts and exactly three `<astro-island
+    client="load">`.
+  - The newsletter handler types as `SubmitEvent<HTMLFormElement>`
+    (`React.FormEvent` is deprecated in React 19 types and would
+    break the 0-hint `astro check` bar).
+  - Footer Contact Info rows author the icon and its text adjacent
+    (`<Icon …/>291 South …`) because JSX trims the newline the React
+    reference has between them — same DOM as the reference.
 
 Iteration 74 fidelity notes:
 
@@ -2302,13 +2409,13 @@ openspec/specs/template-strive`, `--check` clean), then the full
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Architect** → `apps/foundry` (react demo: componentdock-demo-foundry.surge.sh) — category "Architects"
-2. **Archlab** → `apps/beamline` (react demo: componentdock-demo-beamline.surge.sh) — category "Architects"
-3. **Arclabs** → `apps/facade` (react demo: componentdock-demo-facade.surge.sh) — category "Architects"
+1. **Archlab** → `apps/beamline` (react demo: componentdock-demo-beamline.surge.sh) — category "Architects"
+2. **Arclabs** → `apps/facade` (react demo: componentdock-demo-facade.surge.sh) — category "Architects"
+3. **Astral** → `apps/masonry` (react demo: componentdock-demo-masonry.surge.sh) — category "Architects"
 
-2,821 entries not started (README status: total 2928 · done 107 · wip 0 ·
-todo 2821 — measured from `node scripts/readme-status.mjs` after marking
-Archi done). Duplicate source lines stay
+2,820 entries not started (README status: total 2928 · done 108 · wip 0 ·
+todo 2820 — measured from `node scripts/readme-status.mjs` after marking
+Architect done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

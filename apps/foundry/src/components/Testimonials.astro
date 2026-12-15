@@ -1,0 +1,55 @@
+---
+/**
+ * Testimonials — `#testimonials` paper band, `max-w-4xl` centred: the
+ * "Clients" kicker + yellow rule, the heading and three figure cards
+ * with the lucide Quote glyph. Static `.astro`; no JS.
+ */
+import Icon from './Icon.astro'
+
+const quotePaths = [
+  'M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+  'M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+]
+
+const testimonials = [
+  {
+    name: 'Andrew Field',
+    quote:
+      'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Foundry delivered our headquarters on time and on budget.',
+  },
+  {
+    name: 'Mark Bubble',
+    quote:
+      'Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. The engineering team was precise and a pleasure to work with.',
+  },
+  {
+    name: 'Adam Smith',
+    quote:
+      'Far from the countries Vokalia and Consonantia, there live the blind texts. Our private apartment was finished ahead of schedule with flawless quality.',
+  },
+]
+---
+
+<section id="testimonials" class="bg-paper py-20 dark:bg-gray-900">
+  <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-brand">Clients</p>
+    <span aria-hidden="true" class="mx-auto mt-3 block h-1 w-14 bg-brand"></span>
+    <h2 class="mt-6 font-display text-4xl font-bold uppercase leading-tight text-ink dark:text-white">
+      What Our Client Says
+    </h2>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {testimonials.map((testimonial) => (
+        <figure class="border border-line bg-white p-8 dark:border-gray-800 dark:bg-gray-950">
+          <Icon paths={quotePaths} class="mx-auto h-8 w-8 text-brand" />
+          <blockquote class="mt-4 text-sm leading-relaxed text-mist dark:text-gray-400">
+            {testimonial.quote}
+          </blockquote>
+          <figcaption class="mt-6 font-display text-lg font-bold uppercase text-ink dark:text-white">
+            {testimonial.name}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

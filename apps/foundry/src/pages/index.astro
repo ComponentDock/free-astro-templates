@@ -1,0 +1,57 @@
+---
+/**
+ * Page shell — Montserrat via Google Fonts (the reference's typeface),
+ * the static document title (the React port sets it with a
+ * `document.title` effect) and the section composition. Exactly three
+ * React islands ship: Navbar (dark flip + mobile menu), Hero
+ * (rotating taglines + controls) and Newsletter (email validation),
+ * all client:load. Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import Newsletter from '../components/Newsletter'
+import Welcome from '../components/Welcome.astro'
+import Work from '../components/Work.astro'
+import Counters from '../components/Counters.astro'
+import Services from '../components/Services.astro'
+import Blog from '../components/Blog.astro'
+import Engineers from '../components/Engineers.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Foundry — Construction Template'
+const description =
+  'Foundry — a free construction services template with a hero slider, works, services, blog, engineers, testimonials, newsletter, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero client:load />
+      <Welcome />
+      <Work />
+      <Counters />
+      <Services />
+      <Blog />
+      <Engineers />
+      <Testimonials />
+      <Newsletter client:load />
+    </main>
+    <Footer />
+  </body>
+</html>

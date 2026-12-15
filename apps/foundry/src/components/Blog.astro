@@ -1,0 +1,61 @@
+---
+/**
+ * Blog — `#blog` paper band: the "News" kicker + yellow rule, the
+ * heading, three post cards with the date meta and the centred CTA.
+ * Static `.astro`; no JS.
+ */
+const posts = [
+  {
+    title: 'Construction was awarded with "The Best Construction Company" prize',
+    date: '20 Jan, 2017',
+  },
+  {
+    title: 'New Doublered Residence Facility Occupied and Second to Begin this Month',
+    date: '20 Jan, 2017',
+  },
+  {
+    title: "New Saint Michael's College Residence Hall Buzzing with Student Activity",
+    date: '20 Jan, 2017',
+  },
+]
+---
+
+<section id="blog" class="bg-paper py-20 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-brand">News</p>
+    <span aria-hidden="true" class="mt-3 block h-1 w-14 bg-brand"></span>
+    <h2 class="mt-6 font-display text-4xl font-bold uppercase leading-tight text-ink dark:text-white">
+      Read Our Blog
+    </h2>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {posts.map((post, i) => (
+        <article class="overflow-hidden border border-line bg-white transition-colors hover:border-brand dark:border-gray-800 dark:bg-gray-950">
+          <img
+            src={`https://picsum.photos/seed/foundry-blog-${i + 1}/600/400`}
+            alt=""
+            aria-hidden="true"
+            class="h-48 w-full object-cover"
+          />
+          <div class="p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-mist dark:text-gray-400">
+              — {post.date}
+            </span>
+            <h3 class="mt-3 font-display text-lg font-bold uppercase leading-snug text-ink dark:text-white">
+              {post.title}
+            </h3>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a
+        href="#blog"
+        class="inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-10 rounded-none bg-brand px-10 py-4 font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink hover:bg-brand-dark hover:text-ink"
+      >
+        View All Blog Post
+      </a>
+    </div>
+  </div>
+</section>

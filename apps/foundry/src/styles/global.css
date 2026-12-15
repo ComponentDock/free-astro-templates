@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand, brand-dark, ink, paper, mist, coal and yellow primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's yellow ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css.
+
+   Note: the reference stylesheet declares no `--color-line` token — the
+   `border-line` classes ride Tailwind's default border colour there and here
+   alike (fidelity: same classes, same rendering). */
+@theme static {
+  /* Foundry brand yellow — buttons, accents, kickers, icons, active dot. */
+  --color-brand: #ffcd00;
+
+  /* Deeper yellow for hover states. */
+  --color-brand-dark: #f7af1d;
+
+  /* Ink — headings and dark text. */
+  --color-ink: #252525;
+
+  /* Light section backgrounds (works/blog/testimonials bands). */
+  --color-paper: #fafafa;
+
+  /* Muted secondary text. */
+  --color-mist: #999999;
+
+  /* Dark bands and footer. */
+  --color-coal: #1e2022;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand yellow. */
+  --color-primary-50: #fffbe6;
+  --color-primary-100: #fff5c2;
+  --color-primary-200: #ffec8a;
+  --color-primary-300: #ffe04d;
+  --color-primary-400: #ffd21a;
+  --color-primary-500: #ffcd00;
+  --color-primary-600: #d9a800;
+  --color-primary-700: #b38900;
+  --color-primary-800: #8f6d00;
+  --color-primary-900: #755a00;
+
+  /* Original font: "Montserrat" (display + body), Google Fonts. */
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
