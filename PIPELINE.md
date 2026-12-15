@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 76 (2026-12-15). Iteration 0 = bootstrap (reference port
+- **Iteration:** 78 (2026-12-15). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -39,11 +39,97 @@
   iteration 71 = `apps/archon`; iteration 72 = `apps/atrium`; iteration 73 =
   `apps/trestle`; iteration 74 = `apps/keystone`; iteration 75 =
   `apps/foundry`; iteration 76 = `apps/beamline`; iteration 77 =
-  `apps/facade`.
-- **Current template:** `apps/facade` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/facade`; iteration 78 = `apps/masonry`.
+- **Current template:** `apps/masonry` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 77 — `apps/facade`)
+## Last gates (measured 2026-12-15, iteration 78 — `apps/masonry`)
+
+| Gate             | Command                                                    | Result                                                                                                                                        |
+| ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 79 passed, 0 failed (all previous specs + `template-masonry`)                                                                                  |
+| Astro check      | `npm run check` (`astro check` per app; masonry = 21 files) | 0 errors, 0 warnings, 0 hints — all 79 apps clean (79 `Result` blocks)                                                                        |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                           |
+| Tests + coverage | `npx vitest run`                                           | 254 test files, 1400/1400 passed; coverage statements 100% (1826/1826), branches 100% (686/686), functions 100% (992/992), lines 100% (1662/1662) — "No files with missing coverage" |
+| Build            | `npm run build`                                            | exit 0; all 79 apps built (`Complete!` × 79); `apps/masonry` 1 page → `dist/index.html` (33,946 B)                                               |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log,
+~21 min). Masonry's five test files (27 tests) were run standalone
+first (27/27 via `npx vitest run apps/masonry --coverage.enabled=false`),
+then again inside the gate after Prettier `--write` reformatted the
+app + spec. `npx openspec validate --specs` run separately (79
+passed). Provenance sweeps: `grep -ri colorlib apps/masonry` = **0
+hits**, `grep -ri astral apps/masonry` = **0 hits** (the picsum seeds
+carry `masonry-<n>`, not the source slug — the facade precedent), and
+`find apps/masonry` (excluding node_modules/dist/.astro) for
+`*colorlib*`/`*astral*` = **0 files**. Prettier `--check` clean on
+apps/masonry + spec. The lockfile registers the new workspace
+(`grep -c 'free-astro-templates/masonry'` package-lock.json = 2).
+
+Two fixes en route: the footer credit `More templates at` + newline
+collapsed to `at<a` (the `{' '}` marker was missing, same fix as
+facade), and React's SSR emits `<!-- -->` between the counter's text
+children (`1</span> <!-- -->/ <!-- -->3</span>`) — the build test now
+asserts what actually ships.
+
+Iteration 78 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/masonry`: Navbar / Hero / About /
+  Services / Portfolio / Testimonials / Contact / Footer /
+  BrandIcon): navbar island (sticky `bg-white/95 backdrop-blur` bar —
+  wordmark "Masonry**.**" (`font-display`, brand dot) → `#home`, five
+  links Home / About / Services / Portfolio / Contact hidden below
+  `lg`, the bordered "Dark mode" ↔ "Light mode" toggle, a hamburger
+  opening a full-screen white mobile menu whose five links close it
+  on click, `id="mobile-menu"` kept), hero (`#home`, `bg-paper`:
+  kicker "Building for Society" + yellow rule, h1 "Precise Created
+  Only For You", blurb, square yellow "Get Started" → lucide
+  ArrowRight, `masonry-hero-1..2/420/520` in a 2-col grid), about
+  (`#about`, white: four `1990 / Projects done` `bg-paper` fact
+  tiles, kicker "About Us", h2 "We Are Creating Since 1990", blurb,
+  outlined "View More" that fills yellow on hover), services
+  (`#services`, `bg-paper`: kicker "What We Do" → "Our Service
+  Offerings", three white cards Total Architecture / Interior
+  Solution / Construction Guideline with lucide Building2 / Home /
+  HardHat geometry in `bg-brand/10` circles + "View All Services"),
+  portfolio (`#portfolio`, white: kicker "Recent Work" → "Our
+  Portfolio Museum" + blurb, "Featured Projects", six cards Skyline
+  House / Harbor Office / Atrium Museum / Riverside Loft / Pavilion
+  Pavilion / Courtyard Villa with `masonry-project-1..6/600/400` and
+  tag lines, "View All Projects"), testimonials island
+  (`#testimonials`, `bg-paper`: kicker "Client Love" → h2
+  "Testimonials", the single-quote figure — two-path lucide Quote
+  glyph, "Falcon Astle" / "Google Android" — plus prev/next circles
+  and the live `aria-live` "n / 3" counter; wraps both directions),
+  contact (`#contact`, white: kicker "Get In Touch" → h2 "Send Us
+  Messages", the static info column — address / `+1 (555)
+  1990-2026` / `info@masonry.templates` with MapPin / Phone / Mail
+  glyphs in `bg-brand/10` circles + "View Contact Info" — and the
+  **ContactForm island**: controlled name/email/message, `noValidate`
+  + `emailPattern` check, `role="alert"` error, fields cleared on a
+  valid submit), footer (`bg-coal`: wordmark + blurb, Recent Blog
+  Posts (Concrete in the City / Timber Frames Revisited /
+  Daylight-First Design), Company / Support / Legal columns, the
+  **SubscribeForm island**, Facebook / X / LinkedIn circles via
+  `BrandIcon.astro`, `© 2026 Masonry. All rights reserved.` +
+  Component Dock credit). **Exactly 4 islands** (asserted):
+  `Navbar`, `Testimonials`, `ContactForm`, `SubscribeForm`, all
+  `client:load` — everything else is static `.astro`. Tokens: yellow
+  `brand #f9cc41` / `brand-dark #f8b600` + full yellow primary ramp
+  `#fef9e8`→`#663714` redeclared after shared `tokens.css` (indigo
+  `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted **absent**), ink
+  `#222222` / mist `#777777` / paper `#f9f9ff` / coal `#000410`,
+  sparing accents aqua `#4cd3e3` + sky-blue `#38a4ff`, `@theme
+  static`, Oswald 400–700 + Roboto 300–700 via one Google Fonts
+  link (shared Inter pruned), class-based dark mode
+  (`@custom-variant dark`). Spec `openspec/specs/template-masonry`
+  (12 requirements / 17 scenarios / 11-item checklist `[x]`);
+  TEMPLATES.md — Astral `[x]`; README → 2928 total · done 111 ·
+  wip 0 · todo 2817; PIPELINE.md → iteration 78.
+
+## Previous gates (measured 2026-12-15, iteration 77 — `apps/facade`)
 
 | Gate             | Command                                                    | Result                                                                                                                                        |
 | ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -780,13 +866,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Astral** → `apps/masonry` (react demo: componentdock-demo-masonry.surge.sh) — category "Architects"
-2. **Belara** → `apps/abode` (react demo: componentdock-demo-abode.surge.sh) — category "Architects"
-3. **Buildarch** → `apps/elevation` (react demo: componentdock-demo-elevation.surge.sh) — category "Architects"
+1. **Belara** → `apps/abode` (react demo: componentdock-demo-abode.surge.sh) — category "Architects"
+2. **Buildarch** → `apps/elevation` (react demo: componentdock-demo-elevation.surge.sh) — category "Architects"
+3. **Constructed** → `apps/girder` (react demo: componentdock-demo-girder.surge.sh) — category "Architects"
 
-2,818 entries not started (README status: total 2928 · done 110 · wip 0 ·
-todo 2818 — measured from `node scripts/readme-status.mjs` after marking
-Arclabs done). Duplicate source lines stay
+2,817 entries not started (README status: total 2928 · done 111 · wip 0 ·
+todo 2817 — measured from `node scripts/readme-status.mjs` after marking
+Astral done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -873,7 +959,11 @@ already-built app, mark it `[x]` without re-doing the template.
   `NewsletterForm` — submit prevented); pitchly ships six — the record
   (`Navbar` — dark flip, `HeroScreens` — 5-screen phone preview,
   `Showcase` — 2-slide carousel, `Testimonials` — 3-quote carousel,
-  `Faq` — single-open accordion, `ContactForm` — submit prevented).
+  `Faq` — single-open accordion, `ContactForm` — submit prevented);
+  masonry ships four (`Navbar` — dark flip + mobile menu,
+  `Testimonials` — 3-quote prev/next slider with counter,
+  `ContactForm` — email validation + reset, `SubscribeForm` —
+  clear on submit).
   Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
@@ -896,4 +986,4 @@ already-built app, mark it `[x]` without re-doing the template.
 - `rm -rf` is blocked in this environment (cron, no approver) — clean build
   output with `npx rimraf <path>` or leave `dist/` for the build to overwrite.
 - The full `npm run gate` exceeds the 420 s foreground terminal limit — run
-  it as a background process and poll the log (this iteration: ~8 min).
+  it as a background process and poll the log (this iteration: ~21 min).

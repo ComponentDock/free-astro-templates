@@ -1,0 +1,113 @@
+---
+/**
+ * Footer — static contentinfo (`bg-coal`): the "Masonry." wordmark +
+ * blurb, the Recent Blog Posts list, the three link columns
+ * (Company / Support / Legal), the SubscribeForm island (hydrates
+ * inside the row), the three social circles (BrandIcon), the
+ * copyright line and the Component Dock credit. Zero client JS
+ * outside the island.
+ */
+import BrandIcon from './BrandIcon.astro'
+import SubscribeForm from './SubscribeForm'
+
+const posts = [
+  { title: 'Concrete in the City', date: 'Jan 12, 2026' },
+  { title: 'Timber Frames Revisited', date: 'Jan 05, 2026' },
+  { title: 'Daylight-First Design', date: 'Dec 28, 2025' },
+]
+
+const columns = [
+  {
+    title: 'Company',
+    links: ['About Us', 'Our Team', 'Careers', 'Press'],
+  },
+  {
+    title: 'Support',
+    links: ['Help Center', 'Contact', 'FAQ', 'Status'],
+  },
+  {
+    title: 'Legal',
+    links: ['Privacy Policy', 'Terms of Service', 'Cookies'],
+  },
+]
+
+const socials = [
+  { label: 'Facebook', name: 'facebook' as const },
+  { label: 'X', name: 'x' as const },
+  { label: 'LinkedIn', name: 'linkedin' as const },
+]
+---
+
+<footer class="bg-coal py-16 text-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <a href="#home" class="font-display text-xl font-bold uppercase tracking-wider">
+          Masonry<span class="text-brand">.</span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
+          A free architecture landing template, built with Astro, Tailwind CSS, and TypeScript.
+        </p>
+        <h3 class="mt-8 font-display text-sm font-bold uppercase tracking-wider text-brand">
+          Recent Blog Posts
+        </h3>
+        <ul class="mt-4 space-y-3">
+          {posts.map((post) => (
+            <li>
+              <a
+                href="#home"
+                class="block text-sm text-white/70 transition-colors hover:text-brand"
+              >
+                {post.title}
+                <span class="block text-xs text-white/40">{post.date}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-brand">
+            {column.title}
+          </h3>
+          <ul class="mt-4 space-y-2">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="text-sm text-white/60 transition-colors hover:text-brand">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 lg:flex-row">
+      <SubscribeForm client:load />
+
+      <div class="flex items-center gap-3">
+        {socials.map((social) => (
+          <a
+            href="#home"
+            aria-label={social.label}
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-brand hover:text-brand"
+          >
+            <BrandIcon name={social.name} class="h-4 w-4" />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-2 text-center text-xs text-white/50 sm:flex-row sm:text-left">
+      <p>© 2026 Masonry. All rights reserved.</p>
+      <p>
+        More templates at{' '}
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

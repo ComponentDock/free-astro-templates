@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand yellow, brand-dark, ink, mist, paper, coal and the yellow primary
+   ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's yellow ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Masonry brand yellow — primary buttons, accents, hover fills. */
+  --color-brand: #f9cc41;
+
+  /* Deeper yellow for hover states. */
+  --color-brand-dark: #f8b600;
+
+  /* Ink — headings and dark text. */
+  --color-ink: #222222;
+
+  /* Mist — muted body text. */
+  --color-mist: #777777;
+
+  /* Paper — light section backgrounds. */
+  --color-paper: #f9f9ff;
+
+  /* Coal — footer background. */
+  --color-coal: #000410;
+
+  /* Accents used sparingly in the original. */
+  --color-aqua: #4cd3e3;
+  --color-sky-blue: #38a4ff;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand yellow. */
+  --color-primary-50: #fef9e8;
+  --color-primary-100: #fdf0c2;
+  --color-primary-200: #fbdf85;
+  --color-primary-300: #f9cc41;
+  --color-primary-400: #f2b51d;
+  --color-primary-500: #d99410;
+  --color-primary-600: #b3720c;
+  --color-primary-700: #8f530e;
+  --color-primary-800: #774212;
+  --color-primary-900: #663714;
+
+  /* Original fonts: "Oswald" (display) + "Roboto" (body). */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Oswald', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

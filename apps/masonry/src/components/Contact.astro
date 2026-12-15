@@ -1,0 +1,83 @@
+---
+/**
+ * Contact — `#contact` white band: the centered kicker and heading,
+ * the static contact-info column (address / phone / mail with lucide
+ * glyphs in brand-tinted circles + the "View Contact Info" button)
+ * and the ContactForm island (controlled inputs + email validation).
+ * Static `.astro` around the island; no JS in this file.
+ */
+import Icon from './Icon.astro'
+import ContactForm from './ContactForm'
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+
+interface Detail {
+  text: string
+  paths: string[]
+  circles?: { cx: number; cy: number; r: number }[]
+  rects?: { x: number; y: number; width: number; height: number; rx?: number }[]
+}
+
+const details: Detail[] = [
+  {
+    text: '56 Construction Ave, New York, NY 10001',
+    paths: [
+      'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+    ],
+    circles: [{ cx: 12, cy: 10, r: 3 }],
+  },
+  {
+    text: '+1 (555) 1990-2026',
+    paths: [
+      'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+    ],
+  },
+  {
+    text: 'info@masonry.templates',
+    paths: ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'],
+    rects: [{ x: 2, y: 4, width: 20, height: 16, rx: 2 }],
+  },
+]
+---
+
+<section id="contact" class="bg-white py-20 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-[0.3em] text-brand">Get In Touch</p>
+      <span aria-hidden="true" class="mx-auto mt-3 block h-1 w-14 bg-brand"></span>
+      <h2 class="mt-6 font-display text-4xl font-bold uppercase leading-tight text-ink dark:text-white">
+        Send Us Messages
+      </h2>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-brand">Contact Info</p>
+        <ul class="mt-6 space-y-5">
+          {details.map((detail) => (
+            <li class="flex items-start gap-4">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                <Icon
+                  paths={detail.paths}
+                  circles={detail.circles}
+                  rects={detail.rects}
+                  class="h-5 w-5"
+                />
+              </span>
+              <p class="text-sm leading-relaxed text-mist dark:text-gray-400">{detail.text}</p>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          class="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-none bg-brand px-10 font-display text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark"
+        >
+          View Contact Info
+          <Icon paths={arrowRight} class="h-4 w-4" />
+        </button>
+      </div>
+
+      <ContactForm client:load />
+    </div>
+  </div>
+</section>

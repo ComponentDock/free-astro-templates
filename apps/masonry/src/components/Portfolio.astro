@@ -1,0 +1,72 @@
+---
+/**
+ * Portfolio — `#portfolio` white band: the centered kicker, heading
+ * and blurb, the "Featured Projects" subheading, six project cards
+ * (seeded photos + title + tag) and the "View All Projects" button.
+ * Static `.astro`; no JS.
+ */
+import Icon from './Icon.astro'
+
+const projects = [
+  { title: 'Skyline House', tag: 'Residential' },
+  { title: 'Harbor Office', tag: 'Commercial' },
+  { title: 'Atrium Museum', tag: 'Cultural' },
+  { title: 'Riverside Loft', tag: 'Interior' },
+  { title: 'Pavilion Pavilion', tag: 'Public' },
+  { title: 'Courtyard Villa', tag: 'Residential' },
+]
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+---
+
+<section id="portfolio" class="bg-white py-20 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-[0.3em] text-brand">Recent Work</p>
+      <span aria-hidden="true" class="mx-auto mt-3 block h-1 w-14 bg-brand"></span>
+      <h2 class="mt-6 font-display text-4xl font-bold uppercase leading-tight text-ink dark:text-white">
+        Our Portfolio Museum
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-mist dark:text-gray-400">
+        A curated selection of featured projects — every building tells the story of its place,
+        program, and people.
+      </p>
+    </div>
+
+    <div class="mt-12 text-center">
+      <h3 class="font-display text-xl font-bold uppercase tracking-wider text-ink dark:text-white">
+        Featured Projects
+      </h3>
+    </div>
+
+    <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project, i) => (
+        <li class="group overflow-hidden border border-gray-100 bg-paper transition-colors hover:border-brand dark:border-gray-800 dark:bg-gray-950">
+          <img
+            src={`https://picsum.photos/seed/masonry-project-${i + 1}/600/400`}
+            alt={`${project.title} — ${project.tag}`}
+            class="h-52 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <div class="p-6">
+            <h4 class="font-display text-lg font-bold uppercase tracking-wide text-ink dark:text-white">
+              {project.title}
+            </h4>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+              {project.tag}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 text-center">
+      <button
+        type="button"
+        class="inline-flex h-12 items-center justify-center gap-2 rounded-none bg-brand px-10 font-display text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark"
+      >
+        View All Projects
+        <Icon paths={arrowRight} class="h-4 w-4" />
+      </button>
+    </div>
+  </div>
+</section>
