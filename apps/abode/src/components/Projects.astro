@@ -1,0 +1,48 @@
+---
+/**
+ * Projects — `#projects` white band: centered kicker + rule, the
+ * "Projects" heading, the seeded featured photo and the outlined
+ * "Learn More" button (static markup). Static `.astro`; no JS.
+ */
+import Icon from './Icon.astro'
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+
+// Shared ui Button (primary + lg) merged with the reference's outline
+// overrides — resolved with the real tailwind-merge, as React's cn().
+const learnMoreClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-12 mt-8 rounded-none border border-brand bg-transparent px-10 font-display text-sm font-semibold uppercase tracking-[0.2em] text-brand hover:bg-brand hover:text-white'
+---
+
+<section id="projects" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-[0.3em] text-brand">Featured Work</p>
+      <span aria-hidden="true" class="mx-auto mt-3 block h-1 w-14 bg-brand"></span>
+      <h2 class="mt-6 font-display text-4xl font-bold uppercase leading-tight text-ink dark:text-white">
+        Projects
+      </h2>
+    </div>
+
+    <div class="mt-12 grid items-center gap-10 lg:grid-cols-2">
+      <img
+        src="https://picsum.photos/seed/abode-project-1/720/520"
+        alt="Casa la perla nera — residential interior"
+        class="h-full w-full object-cover"
+      />
+      <div>
+        <h3 class="font-display text-3xl font-bold uppercase leading-tight text-ink dark:text-white">
+          Casa la perla nera residential interior design
+        </h3>
+        <p class="mt-6 leading-relaxed text-mist dark:text-gray-400">
+          A residential interior project where dark tones meet warm light — curated materials,
+          custom joinery, and rooms that flow into the garden.
+        </p>
+        <button type="button" class={learnMoreClass}>
+          Learn More
+          <Icon paths={arrowRight} class="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

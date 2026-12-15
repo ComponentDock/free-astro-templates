@@ -1,0 +1,48 @@
+---
+/**
+ * Page shell — Questrial + Cabin via Google Fonts (the reference's
+ * typefaces), the static document title and the section composition.
+ * Two React islands ship: Navbar (dark flip + mobile menu) and
+ * SubscribeForm (controlled newsletter input in the footer), both
+ * client:load. Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Services from '../components/Services.astro'
+import Projects from '../components/Projects.astro'
+import WhyUs from '../components/WhyUs.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Abode — Architecture Template'
+const description =
+  'Abode — a free architecture landing template with a hero, an about band, service cards, a featured project, and a why-us list, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Questrial&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <About />
+      <Services />
+      <Projects />
+      <WhyUs />
+    </main>
+    <Footer />
+  </body>
+</html>

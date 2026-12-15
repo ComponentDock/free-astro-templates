@@ -1,0 +1,92 @@
+---
+/**
+ * Footer — static contentinfo (`bg-coal`): the "Abode." wordmark +
+ * blurb, the Quick Links / Services columns, the SubscribeForm island
+ * (hydrates in place), the three social circles (BrandIcon), the
+ * copyright line and the Component Dock credit. Zero client JS
+ * outside the island.
+ */
+import BrandIcon from './BrandIcon.astro'
+import SubscribeForm from './SubscribeForm'
+
+const columns = [
+  {
+    title: 'Quick Links',
+    links: ['About Us', 'Our Projects', 'Careers', 'Press'],
+  },
+  {
+    title: 'Services',
+    links: ['Commercial Design', 'Residential Design', 'Interior Design', 'Consulting'],
+  },
+]
+
+const socials = [
+  { label: 'Facebook', name: 'facebook' as const },
+  { label: 'X', name: 'x' as const },
+  { label: 'LinkedIn', name: 'linkedin' as const },
+]
+---
+
+<footer id="contact" class="bg-coal py-16 text-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="#home" class="font-display text-xl font-bold uppercase tracking-wider">
+          Abode<span class="text-brand">.</span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
+          A free architecture landing template, built with Astro, Tailwind CSS, and TypeScript.
+        </p>
+      </div>
+
+      {columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-brand">
+            {column.title}
+          </h3>
+          <ul class="mt-4 space-y-2">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="text-sm text-white/60 transition-colors hover:text-brand">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+
+      <nav aria-label="Newsletter">
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-brand">
+          Newsletter
+        </h3>
+        <SubscribeForm client:load />
+      </nav>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 lg:flex-row">
+      <div class="flex items-center gap-3">
+        {socials.map((social) => (
+          <a
+            href="#home"
+            aria-label={social.label}
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-brand hover:text-brand"
+          >
+            <BrandIcon name={social.name} class="h-4 w-4" />
+          </a>
+        ))}
+      </div>
+
+      <div class="flex flex-col items-center gap-2 text-center text-xs text-white/50 sm:flex-row sm:text-left">
+        <p>© 2026 Abode. All rights reserved.</p>
+        <span aria-hidden="true">·</span>
+        <p>
+          More templates at{' '}
+          <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+            Component Dock
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

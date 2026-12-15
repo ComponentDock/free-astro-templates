@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand gold, brand-dark, royal, ink, mist, paper, lavender, cream, coal and
+   the gold primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's gold ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Abode brand gold — primary buttons, accents, hover fills. */
+  --color-brand: #d6a04c;
+
+  /* Deeper gold for hover states. */
+  --color-brand-dark: #b98a3c;
+
+  /* Royal — deep purple-blue secondary. */
+  --color-royal: #415094;
+
+  /* Ink — headings and dark text. */
+  --color-ink: #222222;
+
+  /* Mist — muted body text. */
+  --color-mist: #999999;
+
+  /* Paper — light section background. */
+  --color-paper: #f9f9ff;
+
+  /* Lavender — alternate light background. */
+  --color-lavender: #f0e9ff;
+
+  /* Cream — section background. */
+  --color-cream: #e9e3d9;
+
+  /* Coal — footer / hero base. */
+  --color-coal: #10142a;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand gold. */
+  --color-primary-50: #fdf8ef;
+  --color-primary-100: #f9edcf;
+  --color-primary-200: #f2d896;
+  --color-primary-300: #e8bf5f;
+  --color-primary-400: #d6a04c;
+  --color-primary-500: #c08a38;
+  --color-primary-600: #a06f2c;
+  --color-primary-700: #825726;
+  --color-primary-800: #6b4723;
+  --color-primary-900: #5a3d20;
+
+  /* Original fonts: "Questrial" (display) + "Cabin" (body). */
+  --font-sans: 'Cabin', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Questrial', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
