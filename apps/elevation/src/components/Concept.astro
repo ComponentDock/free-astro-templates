@@ -1,0 +1,39 @@
+---
+/**
+ * Concept — `#about` split band: the seeded photo on the left, the
+ * black (`bg-ink`) text panel on the right with the heading, blurb
+ * and lime "More About Us" button. Static `.astro`; no JS.
+ */
+
+// Shared ui ButtonLink (primary + md) merged with the reference's
+// overrides — resolved with the real tailwind-merge, exactly as
+// React's cn() renders it.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 rounded-[5px] bg-brand px-10 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+---
+
+<section id="about" class="py-20 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto grid max-w-6xl items-stretch gap-0 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="overflow-hidden">
+      <img
+        src="https://picsum.photos/seed/elevation-concept/800/600"
+        alt="Elevation concept — modern architecture model"
+        class="h-full w-full object-cover"
+      />
+    </div>
+    <div class="flex items-center bg-ink px-8 py-12 text-white sm:px-14">
+      <div>
+        <h2 class="font-display text-3xl font-bold uppercase leading-tight sm:text-4xl">
+          Precise Concept Design for Stylish Living
+        </h2>
+        <p class="mt-6 leading-relaxed text-white/70">
+          If you are looking at blank cassettes on the web, you may be very confused at the
+          difference in price. You may see some for as low as $.17 each.
+        </p>
+        <a href="#services" class={ctaClass}>
+          More About Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

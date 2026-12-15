@@ -1,0 +1,18 @@
+---
+/**
+ * ClientsLogo — the four-name client strip under the gallery.
+ * Static `.astro`; no JS.
+ */
+
+const clients = ['Vertex & Co', 'Arcform Studio', 'Skyline Works', 'Granite Group']
+---
+
+<section class="border-t border-gray-100 py-14 dark:border-gray-800 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 text-center sm:px-6 lg:grid-cols-4">
+    {clients.map((client) => (
+      <p class="font-display text-lg font-bold uppercase tracking-widest text-gray-400 transition-colors hover:text-brand">
+        {client}
+      </p>
+    ))}
+  </div>
+</section>

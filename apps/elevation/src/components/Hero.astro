@@ -1,0 +1,43 @@
+---
+/**
+ * Hero — `#home` full-bleed photo band: the skyline photo behind a
+ * centered white content box with the offset white frame, the
+ * level-1 headline and the lime "Get Started" button (static
+ * markup — the reference button is an anchor). Static `.astro`; no JS.
+ */
+
+// Shared ui ButtonLink (primary + md) merged with the reference's
+// overrides — resolved with the real tailwind-merge, exactly as
+// React's cn() renders it.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 rounded-[5px] bg-brand px-10 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+---
+
+<section id="home" class="relative flex min-h-[640px] items-center bg-coal">
+  <img
+    src="https://picsum.photos/seed/elevation-hero/1600/900"
+    alt="City skyline rising above the fog"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+
+  <div class="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+    <div class="relative mx-auto max-w-3xl">
+      <span
+        aria-hidden="true"
+        class="absolute -bottom-5 -right-5 hidden h-full w-full border-4 border-white sm:block"
+      ></span>
+      <div class="relative bg-white px-8 py-14 text-center shadow-xl sm:px-16">
+        <h1 class="font-display text-4xl font-bold uppercase leading-tight text-ink sm:text-5xl">
+          Precise Concept
+        </h1>
+        <p class="mx-auto mt-4 max-w-md text-mist">
+          If you are looking at blank cassettes on the web, you may be very confused at the
+          difference in price.
+        </p>
+        <a href="#about" class={ctaClass}>
+          Get Started
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

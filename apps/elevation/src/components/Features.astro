@@ -1,0 +1,59 @@
+---
+/**
+ * Features — `#services` band: three "Architecture" items with the
+ * lucide Building2 glyph (stroke 1.5) beside the seeded detail
+ * photo. Static `.astro`; no JS.
+ */
+import Icon from './Icon.astro'
+
+const building2Paths = [
+  'M10 12h4',
+  'M10 8h4',
+  'M14 21v-3a2 2 0 0 0-4 0v3',
+  'M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2',
+  'M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16',
+]
+
+const features = [
+  {
+    title: 'Architecture',
+    blurb:
+      'If you are looking at blank cassettes on the web, you may be very confused at the difference in price.',
+  },
+  {
+    title: 'Architecture',
+    blurb:
+      'If you are looking at blank cassettes on the web, you may be very confused at the difference in price.',
+  },
+  {
+    title: 'Architecture',
+    blurb:
+      'If you are looking at blank cassettes on the web, you may be very confused at the difference in price.',
+  },
+]
+---
+
+<section id="services" class="py-20 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="space-y-8">
+      {features.map((feature) => (
+        <div class="flex gap-4">
+          <Icon paths={building2Paths} strokeWidth={1.5} class="mt-1 h-8 w-8 shrink-0 text-brand" />
+          <div>
+            <h3 class="font-display text-xl font-bold uppercase text-ink dark:text-white">
+              {feature.title}
+            </h3>
+            <p class="mt-2 leading-relaxed text-mist dark:text-gray-400">{feature.blurb}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="overflow-hidden">
+      <img
+        src="https://picsum.photos/seed/elevation-feature/640/800"
+        alt="Elevation feature — architectural detail"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+</section>
