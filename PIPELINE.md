@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 81 (2026-12-15). Iteration 0 = bootstrap (reference port
+- **Iteration:** 82 (2026-12-15). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -41,11 +41,114 @@
   `apps/foundry`; iteration 76 = `apps/beamline`; iteration 77 =
   `apps/facade`; iteration 78 = `apps/masonry`; iteration 79 =
   `apps/abode`; iteration 80 = `apps/elevation`; iteration 81 =
-  `apps/girder`.
-- **Current template:** `apps/girder` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/girder`; iteration 82 = `apps/edifice`.
+- **Current template:** `apps/edifice` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 81 — `apps/girder`)
+## Last gates (measured 2026-12-15, iteration 82 — `apps/edifice`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 83 passed, 0 failed (all previous specs + `template-edifice`)                                                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; edifice = 21 files) | 0 errors, 0 warnings, 0 hints — all 83 apps clean (83 `Result` blocks)                                                                                                      |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/edifice` also exit 0)                                                                                       |
+| Tests + coverage | `npx vitest run`                                            | 267 test files, 1479/1479 passed; coverage statements 100% (1918/1918), branches 100% (702/702), functions 100% (1049/1049), lines 100% (1746/1746) — "No files with missing coverage" |
+| Build            | `npm run build`                                             | exit 0; all 83 apps built (`Complete!` × 83); `apps/edifice` 1 page → `dist/index.html` (33,380 B)                                                                          |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log,
+~27 min — the lockfile change re-triggered Vite's dependency
+re-optimization per app). Edifice's four test files (23 tests) were
+run standalone first (23/23 via `npx vitest run apps/edifice
+--coverage.enabled=false`), then again inside the gate after Prettier
+`--write` reformatted the app + spec (rimraf dist + rebuild first —
+the build-output test reuses an existing `dist/`). `npx openspec
+validate --specs` run separately (83 passed). Provenance sweeps:
+`grep -ri colorlib apps/edifice` = **0 hits** (exit 1), filename sweep
+(`-iname '*colorlib*' -o -iname '*construction*'`) = **0 files** — note
+the word "construction" IS legitimate design copy in this app (title,
+blog tags, alt text), matching the React reference, so the source-slug
+sweep is limited to `colorlib` + filenames. Prettier `--check` clean on
+apps/edifice + spec. The lockfile registers the new workspace
+(`grep -c 'free-astro-templates/edifice'` package-lock.json = 2).
+
+Iteration 82 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/edifice`: Navbar / Hero / Features /
+  Projects / Facts / Services / Testimonials / Blog / Footer /
+  BrandIcon): navbar island (sticky `bg-white/95 backdrop-blur` bar —
+  wordmark "Edifice**.**" (`font-display`, yellow dot) → `#home`, six
+  links Home / Feature / Project / Service / Blog / Contact hidden
+  below `lg`, the phone link "+1 234 567 8910" with the lucide Phone
+  glyph hidden below `lg`, the bordered yellow "Dark mode" ↔ "Light
+  mode" toggle, a hamburger opening a full-screen white mobile menu
+  whose six links close it on click, `id="mobile-menu"` kept), hero
+  (`#home`, `bg-gray-900`: `edifice-hero/1600/900` photo at
+  `opacity-40`, yellow "Discover the Colorful World" eyebrow, h1 "Build
+  Your Dream", blurb, yellow "Discover Now" → `#feature`), features
+  (`#feature`, white: three "Building Drawings" cards with the lucide
+  DraftingCompass (incl. apex circle r=2) / PencilRuler / Ruler
+  geometry in `text-brand` `h-12 w-12`), projects (`#project`,
+  `bg-paper`: "Projects" eyebrow → h2 "Alex Complex for residence",
+  six `edifice-project-1..6/700/500` figures with gradient captions —
+  all six captions read "Alex Complex for residence" as in React),
+  facts band (no id — the reference section has none, `bg-coal`:
+  2536 Projects Completed / 6784 Happy Clients / 1059 Expert Workers /
+  2239 Awards Won), services (`#service`, white: "Services" eyebrow →
+  h2 "Some Features that Made us Unique" + subline "Who are in
+  extremely love with eco friendly system." + three cards Basic &
+  Common Repairs / Brake Repairs & Services / Preventive Maintenance
+  with lucide Wrench / CarFront / ShieldCheck geometry), testimonials
+  island (no id — the reference section has none, `bg-paper`:
+  "Testimonials" eyebrow → h2 "Why we are the best", the single-quote
+  figure — two-path lucide Quote glyph, Alan Crew / Jean Doe / Jessica
+  Smith — plus prev/next circles and the live "n / 3" counter; wraps
+  both directions), blog (`#blog`, white: "Blog" eyebrow → h2 "Latest
+  From Blog", three `edifice-blog-1..3/700/420` cards Smart City
+  Construction / Green Building Materials / Safe Site Operations with
+  tags Construction / Materials / Safety and the lucide CalendarDays
+  date rows Jan 12, 2026 / Jan 08, 2026 / Dec 30, 2025), footer
+  (`#contact`, `bg-gray-900`: About column with blurb +
+  **SubscribeForm island**, Navigations (Home / Feature / Project /
+  Service / Blog) and Resources (Press / Careers / Contact / Support /
+  Privacy) columns, "Connect with us" Facebook / X / LinkedIn /
+  Instagram circles via `BrandIcon.astro`, `© 2026 Edifice. All rights
+  reserved.` + Component Dock credit). **Exactly 3 islands**
+  (asserted): `Navbar` (dark flip + mobile menu), `Testimonials`
+  (prev/next quote slider) and `SubscribeForm` (controlled input,
+  submit prevented + cleared), all `client:load`; everything else
+  static `.astro` (the testimonial heading lives in
+  `TestimonialsSection.astro` around the island). Tokens: yellow
+  `brand #fab700` / `brand-dark #e6a500` + full yellow primary ramp
+  `#fefce8`→`#755100` after shared `tokens.css` (indigo
+  `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted **absent**), ink
+  `#222222` / mist `#777777` / paper `#f9f9ff` / coal `#1a1a1a`,
+  `@theme static`, Poppins 300–800 via one Google Fonts link (shared
+  Inter pruned), `@custom-variant dark`. All 1 static ButtonLink class
+  set (hero "Discover Now") resolved with the real `tailwind-merge`
+  (`h-10 mt-8 … px-10 …`) and asserted verbatim; the island's
+  Subscribe Button set resolved too (`… h-10 shrink-0 … px-5 …`).
+  Spec `openspec/specs/template-edifice` (13 requirements / 16
+  scenarios / 13-item checklist `[x]`); TEMPLATES.md — Construction
+  (line 107) → `[x]` (duplicate line 1422 stays `[ ]` per rule);
+  README → 2928 total · done 117 · wip 0 · todo 2811; PIPELINE.md →
+  iteration 82.
+- Gotchas found/fixed:
+  - The counter ships React SSR's `<!-- -->` separators
+    (`>1<!-- --> / <!-- -->3</span>`) — asserted on `flat`, because the
+    `tight` normaliser eats the `"> "` that lives inside the comment.
+  - The CalendarDays rect assertion is **3×** (one per blog card), not
+    1 — the CarFront rect is distinct (18×8 at y 10 vs 18×18 at y 3).
+  - `+1 234 567 8910` ships **2×** (tel href + text node).
+  - Primary links ship **2×** each (navbar + footer Navigations
+    column); Press / Careers / Support / Privacy **1×** (footer only).
+  - `alt=""` ships **1×** (the decorative hero photo) while the 10
+    `src="https://picsum.photos/` photos cover hero + six projects +
+    three blog cards; the island-budget test asserts both counts and
+    exactly three `<astro-island client="load">`.
+
+## Previous gates (measured 2026-12-15, iteration 81 — `apps/girder`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                     |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1136,13 +1239,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Construction** → `apps/edifice` (react demo: componentdock-demo-edifice.surge.sh) — category "Architects"
-2. **Dreamrs** → `apps/manorly` (react demo: componentdock-demo-manorly.surge.sh) — category "Architects"
-3. **Heaven** → `apps/terracotta` (react demo: componentdock-demo-terracotta.surge.sh) — category "Architects"
+1. **Dreamrs** → `apps/manorly` (react demo: componentdock-demo-manorly.surge.sh) — category "Architects"
+2. **Heaven** → `apps/terracotta` (react demo: componentdock-demo-terracotta.surge.sh) — category "Architects"
+3. **Industrie** → `apps/anvil` (react demo: componentdock-demo-anvil.surge.sh) — category "Architects"
 
-2,812 entries not started (README status: total 2928 · done 116 · wip 0 ·
-todo 2812 — measured from `node scripts/readme-status.mjs` after marking
-Constructed done). Duplicate source lines stay
+2,811 entries not started (README status: total 2928 · done 117 · wip 0 ·
+todo 2811 — measured from `node scripts/readme-status.mjs` after marking
+Construction done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -1238,7 +1341,10 @@ already-built app, mark it `[x]` without re-doing the template.
   two (Navbar — dark flip + mobile menu over the transparent
   absolute hero bar, SubscribeForm — clear on submit); girder ships
   the same two (Navbar — dark flip + mobile menu on the sticky white
-  bar with the phone link, SubscribeForm — clear on submit).
+  bar with the phone link, SubscribeForm — clear on submit); edifice
+  ships three (Navbar — dark flip + mobile menu, Testimonials —
+  3-quote prev/next slider with counter, SubscribeForm — clear on
+  submit).
   Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
