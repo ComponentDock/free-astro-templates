@@ -1,0 +1,51 @@
+---
+/**
+ * Testimonials — `#about` white band: the "Testimonials" eyebrow, the
+ * "People Says" heading and the four quote cards with the lucide
+ * Quote glyph. Static `.astro`; no JS.
+ */
+import Icon from './Icon.astro'
+
+// lucide Quote — two paths, once per card.
+const quotePaths = [
+  'M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+  'M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+]
+
+const quotes = [
+  { name: 'Alan Crew', role: 'Partner at XYZ Co.' },
+  { name: 'Jean Doe', role: 'Partner at XYZ Co.' },
+  { name: 'Jessica Smith', role: 'Founder at Smith & Sons' },
+  { name: 'Ben Miller', role: 'CEO at Miller Group' },
+] as const
+---
+
+<section id="about" class="bg-white py-20 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-bold uppercase tracking-[2.4px] text-brand">Testimonials</p>
+      <h2 class="mt-2 font-display text-4xl font-extrabold uppercase text-ink dark:text-white">
+        People Says
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2">
+      {quotes.map(({ name, role }) => (
+        <figure class="rounded-[5px] border border-black/5 bg-paper p-8 dark:border-white/10 dark:bg-gray-900">
+          <Icon paths={quotePaths} class="h-8 w-8 text-brand" />
+          <blockquote class="mt-4 leading-relaxed text-mist dark:text-gray-400">
+            “Far far away, behind the word mountains, far from the countries Vokalia and
+            Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at
+            the coast of the Semantics, a large language ocean.”
+          </blockquote>
+          <figcaption class="mt-6">
+            <h3 class="font-display text-base font-bold uppercase text-ink dark:text-white">
+              {name}
+            </h3>
+            <p class="mt-1 text-sm text-mist dark:text-gray-400">{role}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

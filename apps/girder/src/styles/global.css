@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand red, brand-dark, ink, mist, paper, coal and the red primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's red ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Girder brand red — buttons, eyebrows, "Learn more" links. */
+  --color-brand: #eb1c24;
+
+  /* Deeper red for hover states. */
+  --color-brand-dark: #ee3e45;
+
+  /* Ink — headings and dark text. */
+  --color-ink: #212529;
+
+  /* Mist — muted body text. */
+  --color-mist: #6c757d;
+
+  /* Paper — light section backgrounds. */
+  --color-paper: #f8f9fa;
+
+  /* Coal — dark CTA banner background. */
+  --color-coal: #252837;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand red. */
+  --color-primary-50: #fef2f2;
+  --color-primary-100: #fde3e3;
+  --color-primary-200: #fbcccc;
+  --color-primary-300: #f7a6a6;
+  --color-primary-400: #f07272;
+  --color-primary-500: #eb1c24;
+  --color-primary-600: #d6141c;
+  --color-primary-700: #b31218;
+  --color-primary-800: #941318;
+  --color-primary-900: #7a151a;
+
+  /* Original fonts: "Roboto" (body) + "Montserrat" (display headings). */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

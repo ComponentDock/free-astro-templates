@@ -1,0 +1,57 @@
+---
+/**
+ * Projects — `#projects` band: the "Projects" eyebrow, the
+ * "Recent Projects" heading, the six-image gallery with gradient
+ * captions and the red "See all portfolio" CTA. Static `.astro`; no JS.
+ */
+import Icon from './Icon.astro'
+
+// Shared ui ButtonLink (primary + md) merged with the reference's
+// overrides — resolved with the real tailwind-merge.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-[5px] bg-brand px-8 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+
+const arrowRightPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+
+const projects = [
+  { alt: 'Low-rise office block under construction', caption: 'Project One — Construction' },
+  { alt: 'Concrete frame of a mid-rise tower', caption: 'Project Two — Construction' },
+  { alt: 'Steel skeleton of a commercial hall', caption: 'Project One — Construction' },
+  { alt: 'Crane lifting beams over a building site', caption: 'Project Two — Construction' },
+  { alt: 'Glass curtain wall going up', caption: 'Project One — Construction' },
+  { alt: 'Night shot of an unfinished high-rise', caption: 'Project Two — Construction' },
+] as const
+---
+
+<section id="projects" class="bg-paper py-20 dark:bg-gray-950 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-bold uppercase tracking-[2.4px] text-brand">Projects</p>
+      <h2 class="mt-2 font-display text-4xl font-extrabold uppercase text-ink dark:text-white">
+        Recent Projects
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project, index) => (
+        <figure class="group relative overflow-hidden">
+          <img
+            src={`https://picsum.photos/seed/girder-project-${index + 1}/700/500`}
+            alt={project.alt}
+            class="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-10 text-sm font-semibold text-white">
+            {project.caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a href="#projects" class={ctaClass}>
+        See all portfolio
+        <Icon paths={arrowRightPaths} class="ml-2 h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+/**
+ * CallToAction — the `bg-coal` banner between testimonials and footer:
+ * the headline, the blurb and the red "Get a free quote" button
+ * (static markup — the reference button is an anchor).
+ * Static `.astro`; no JS.
+ */
+
+// Shared ui ButtonLink (primary + md) merged with the reference's
+// overrides — resolved with the real tailwind-merge.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 rounded-[5px] bg-brand px-10 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+---
+
+<section class="bg-coal py-20 text-center sm:py-24">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <h2 class="font-display text-3xl font-extrabold uppercase leading-tight text-white sm:text-4xl">
+      The road of success is always under construction
+    </h2>
+    <p class="mx-auto mt-5 max-w-xl leading-relaxed text-white/70">
+      A small river named Duden flows by their place and supplies it with the necessary regelialia.
+      It is a paradisematic country, in which roasted parts of sentences fly into your mouth.
+    </p>
+    <a href="#contact" class={ctaClass}>
+      Get a free quote
+    </a>
+  </div>
+</section>
