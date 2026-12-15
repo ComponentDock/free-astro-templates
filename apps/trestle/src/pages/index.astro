@@ -1,0 +1,53 @@
+---
+/**
+ * Page shell — Roboto via Google Fonts (the reference's typeface), the
+ * static document title (the React port sets it with a `document.title`
+ * effect) and the section composition. Exactly three React islands
+ * ship: Navbar (dark flip + mobile menu), Projects (category filter)
+ * and NewsletterForm (validation states), all client:load. Every band
+ * around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Studio from '../components/Studio.astro'
+import Services from '../components/Services.astro'
+import Cta from '../components/Cta.astro'
+import Milestones from '../components/Milestones.astro'
+import Projects from '../components/Projects'
+import Clients from '../components/Clients.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Trestle — Architecture Template'
+const description =
+  'Trestle — a free architecture & studio template with a hero, studio intro, services, CTA, milestones, projects, clients, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Studio />
+      <Services />
+      <Cta />
+      <Milestones />
+      <Projects client:load />
+      <Clients />
+    </main>
+    <Footer />
+  </body>
+</html>

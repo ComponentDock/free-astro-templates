@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>), instead of Tailwind v4's
+   default prefers-color-scheme media query — the Navbar island owns the
+   flip, matching the React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand, brand-dark, ink, coal, paper, mist, line and lime primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca` pair is
+   replaced by the design's lime ramp (asserted absent from the built
+   stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Trestle brand lime — accents, kickers, badges, active filters. */
+  --color-brand: #baff00;
+
+  /* Slightly deeper lime for hover states. */
+  --color-brand-dark: #a8e600;
+
+  /* Near-black ink: top bar, CTA band, borders. */
+  --color-ink: #222222;
+
+  /* Deep charcoal for the footer band. */
+  --color-coal: #121212;
+
+  /* Light section band (hero / services background). */
+  --color-paper: #ededed;
+
+  /* Muted secondary text. */
+  --color-mist: #727272;
+
+  /* Borders / dividers. */
+  --color-line: #e6e6e6;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand lime. */
+  --color-primary-50: #fcffe9;
+  --color-primary-100: #f6ffc7;
+  --color-primary-200: #eeff94;
+  --color-primary-300: #e4ff55;
+  --color-primary-400: #d9ff26;
+  --color-primary-500: #baff00;
+  --color-primary-600: #93cc00;
+  --color-primary-700: #709b02;
+  --color-primary-800: #587a08;
+  --color-primary-900: #4b670c;
+
+  /* Original font: "Roboto" (Google Fonts). */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

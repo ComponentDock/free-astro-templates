@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 72 (2026-12-15). Iteration 0 = bootstrap (reference port
+- **Iteration:** 73 (2026-12-15). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -36,33 +36,110 @@
   iteration 65 = `apps/showkit`; iteration 66 = `apps/chroma`;
   iteration 67 = `apps/blueprint`; iteration 68 = `apps/boost`;
   iteration 69 = `apps/wordpressapp`; iteration 70 = `apps/zest`;
-  iteration 71 = `apps/archon`; iteration 72 = `apps/atrium`.
-- **Current template:** `apps/atrium` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 71 = `apps/archon`; iteration 72 = `apps/atrium`; iteration 73 =
+  `apps/trestle`.
+- **Current template:** `apps/trestle` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 72 — `apps/atrium`)
+## Last gates (measured 2026-12-15, iteration 73 — `apps/trestle`)
 
-| Gate             | Command                                                  | Result                                                                                                                                             |
-| ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                          | 73 passed, 0 failed (all previous specs + `template-atrium`)                                                                                        |
-| Astro check      | `npm run check` (`astro check` per app; atrium = 17 files) | 0 errors, 0 warnings, 0 hints — all 73 apps clean (73 `Result` blocks)                                                                             |
-| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate)                                                                                                                |
-| Tests + coverage | `npx vitest run`                                         | 232 test files, 1261/1261 passed; coverage statements 100% (1621/1621), branches 100% (634/634), functions 100% (882/882), lines 100% (1475/1475)   |
-| Build            | `npm run build`                                          | exit 0; all 73 apps built (`Complete!` × 73); `apps/atrium` 1 page → `dist/index.html` (29,652 B)                                                   |
+| Gate             | Command                                                  | Result                                                                                                                                          |
+| ---------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 74 passed, 0 failed (all previous specs + `template-trestle`)                                                                                   |
+| Astro check      | `npm run check` (`astro check` per app; trestle = 20 files) | 0 errors, 0 warnings, 0 hints — all 74 apps clean (74 `Result` blocks)                                                                        |
+| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate)                                                                                                             |
+| Tests + coverage | `npx vitest run`                                         | 236 test files, 1283/1283 passed; coverage statements 100% (1655/1655), branches 100% (650/650), functions 100% (899/899), lines 100% (1508/1508) |
+| Build            | `npm run build`                                          | exit 0; all 74 apps built (`Complete!` × 74); `apps/trestle` 1 page → `dist/index.html` (37,221 B)                                              |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (no `GATE_EXIT=` failure line
-in the log — the chain completed). The three atrium test files were
-also run standalone first (17/17) and again after Prettier `--write`
-reformatted 7 files (dist rebuilt from scratch, 17/17).
-`npx openspec validate --specs` run separately (73 passed). Provenance
-sweeps: `grep -rniE 'colorlib|unapp|ararat' apps/atrium/src
-apps/atrium/astro.config.mjs apps/atrium/package.json
-apps/atrium/tsconfig.json` = **0 hits**, and
-`find apps/atrium -name '*ararat*' -o -name '*colorlib*'` (excluding
-node_modules) = **0 files**. Prettier `--check` clean on apps/atrium +
-spec. The lockfile registers the new workspace
-(`grep -c "free-astro-templates/atrium"` package-lock.json = 2).
+in the log — the chain completed, `GATE_EXIT=0`). The four trestle test
+files were also run standalone first (22/22) and again after Prettier
+`--write` reformatted 7 files (dist rebuilt from scratch, 22/22).
+`npx openspec validate --specs` run separately (74 passed). Provenance
+sweeps: `grep -rniE 'colorlib|unapp|arcade' apps/trestle/src
+apps/trestle/astro.config.mjs apps/trestle/package.json
+apps/trestle/tsconfig.json` = **0 hits**, and
+`find apps/trestle -name '*arcade*' -o -name '*colorlib*'` (excluding
+node_modules/dist) = **0 files**. Prettier `--check` clean on
+apps/trestle + spec. The lockfile registers the new workspace
+(`grep -c "free-astro-templates/trestle"` package-lock.json = 2).
+
+Iteration 73 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/trestle`: Navbar / Hero / Studio /
+  Services / Cta / Milestones / Projects / Clients / Footer /
+  BrandIcon): navbar island (ink top bar with the lucide Phone glyph
+  in brand lime + "+675 334 567 223" + "Architecture & Interior
+  Studio" hidden below `sm`, over the sticky bar — wordmark
+  "Trestle**.**" `font-black` → `#home`, five links Home / About us /
+  Services / Portfolio / Contact hidden below `lg`, "Dark mode" ↔
+  "Light mode" toggle, full-screen mobile menu closing on link
+  click), hero (`#home`, `bg-paper`: lime kicker "Architecture
+  Studio", h1 "Minimalistic Architecture **and more**", blurb, lime
+  "See Project" → `#projects`, seeded `trestle-hero/640/720` with the
+  `-bottom-6 -left-6` lime "15+ / Years of craft" badge), studio
+  (`#studio`: kicker "Who we are", h2 "We are a creative Architecture
+  Studio", two blurbs, outlined "See Project" → `#projects`, seeded
+  `trestle-studio/640/520`), services (`#services`, `bg-paper`:
+  kicker "What we do" → h2 "Services" + six cards Plans and Projects
+  / Conceptual Architecture / Apartment Buildings / Skyscrapers
+  Buildings / Documentation / Restauration Projects, each a
+  lime-tiled lucide glyph, blurb and "Read More" → `#projects`),
+  cta (no id — the reference section has none, `bg-ink`: "Dare to
+  dream of a **modern home**" + blurb), milestones (no id,
+  `border-y`: 14 / 237 / 11k / 12 in `grid-cols-2 lg:grid-cols-4`),
+  projects (island, `#projects`: kicker "Our work" + h2 "Projects"
+  beside the four `aria-pressed` filters All / Restaurations /
+  Buildings / Apartments, six cards Biggest Restaurations · Office
+  Building · Lakeside Apartments · Heritage Hotel Restauration · Metro
+  Tower · Garden Court Apartments, each seeded
+  `trestle-proj-<n>/640/480` under the ink gradient with "Jan 19,
+  2018" and "See Project"), clients (no id, `border-y bg-paper`: ARQ
+  / STL / NOVA / VERT / KOMO), footer (`bg-coal`: brand block with
+  blurb + phone row + five social circles, Company / Support / Site
+  Map columns, Newsletter column with the island, `© 2026 Trestle.
+  All rights reserved | More templates at` + Component Dock credit
+  outside the container). **Exactly 3 islands** (asserted):
+  `Navbar`, `Projects`, `NewsletterForm`. Tokens: lime
+  `brand #baff00`/`brand-dark #a8e600` + full lime primary ramp
+  `--color-primary-50…900` redeclared after shared `tokens.css`
+  (shared indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted
+  **absent**), ink `#222222` + coal `#121212` + paper `#ededed` +
+  mist `#727272` + line `#e6e6e6`, `@theme static`, Roboto 400–900
+  via Google Fonts. The 2 static ButtonLink class sets (hero /
+  studio) were resolved with the **real `tailwind-merge`** and
+  asserted verbatim; `BrandIcon.astro` carries the 5 brand SVG paths
+  1:1 (5 `aria-label`s asserted, once each). Spec
+  `openspec/specs/template-trestle` (13 requirements / 17 scenarios /
+  14-item checklist `[x]`); TEMPLATES.md — Arcade appears 3×,
+  **all 3** `[x]`; README → 2928 total · done 105 · wip 0 · todo
+  2823; PIPELINE.md → iteration 73.
+
+- **Documented deviation (dangling-anchor fix):** the React reference
+  links `#footer` from twelve places but never sets `id="footer"` —
+  the Astro port adds the id so those anchors resolve (asserted
+  `id="footer"` and exactly 12 `href="#footer"` in the built HTML).
+- Gotchas found/fixed:
+  - One test file shipped a mangled string literal (`'See Project }` —
+    missing quote) — `astro check` caught it (11 errors); fixed before
+    the first green run (0/0/0 after).
+  - The newsletter island wraps its form + status messages in a
+    fragment so `role="alert"` / `role="status"` sit as siblings of
+    the form (matching the React reference's DOM, where they live in
+    the footer column, not inside `<form>`); the idle static HTML
+    asserts both roles **absent**.
+  - `See Project` links ship **8×** (hero + studio + six project
+    cards, the projects island server-renders into `dist/`), not 2;
+    the count assertion covers all eight. `+675 334 567 223` ships
+    **2×** (top bar + footer phone row); `>Home</a>` / `>Services</a>`
+    / `>Portfolio</a>` each ship **2×** (navbar + footer Company
+    column).
+  - `alt=""` ships **0×** — every photo carries alt text (asserted
+    `(html.match(/alt=""/g) ?? [])` length 0, the boost `null`-match
+    trap avoided up front); the 8 `src="https://picsum.photos/`
+    photos include all island-SSR'd bands.
 
 Iteration 72 fidelity notes:
 

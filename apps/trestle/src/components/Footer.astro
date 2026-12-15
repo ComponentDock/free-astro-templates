@@ -1,0 +1,140 @@
+---
+/**
+ * Footer — static `contentinfo` band (`bg-coal`): brand block (wordmark,
+ * blurb, phone row, five social circles via BrandIcon), the Company /
+ * Support / Site Map link columns, and the Newsletter column whose form
+ * is the page's third React island (`NewsletterForm`), then the
+ * copyright bar and the Component Dock credit (chrome, not source
+ * content — README binding rule 5).
+ *
+ * Documented deviation from the React reference: it links `#footer`
+ * from twelve places but never sets the id — the port adds
+ * `id="footer"` so those anchors resolve (layout/copy unchanged).
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import NewsletterForm from './NewsletterForm'
+
+// lucide Phone geometry.
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+
+const columns: ReadonlyArray<{
+  heading: string
+  links: ReadonlyArray<{ label: string; href: string }>
+}> = [
+  {
+    heading: 'Company',
+    links: [
+      { label: 'Home', href: '#home' },
+      { label: 'About us', href: '#studio' },
+      { label: 'Services', href: '#services' },
+      { label: 'Portfolio', href: '#projects' },
+      { label: 'Contact', href: '#footer' },
+    ],
+  },
+  {
+    heading: 'Support',
+    links: [
+      { label: 'Help Desk', href: '#footer' },
+      { label: 'FAQ', href: '#footer' },
+      { label: 'Job Applications', href: '#footer' },
+      { label: 'Site Map', href: '#footer' },
+      { label: 'Privacy', href: '#footer' },
+    ],
+  },
+  {
+    heading: 'Site Map',
+    links: [
+      { label: 'Blog', href: '#footer' },
+      { label: 'Terms & Conditions', href: '#footer' },
+      { label: 'Clients', href: '#footer' },
+      { label: 'Testimonials', href: '#footer' },
+      { label: 'Contact us', href: '#footer' },
+    ],
+  },
+]
+
+const socials: ReadonlyArray<{
+  name: 'pinterest' | 'linkedin' | 'instagram' | 'facebook' | 'twitter'
+  label: string
+}> = [
+  { name: 'pinterest', label: 'Pinterest' },
+  { name: 'linkedin', label: 'LinkedIn' },
+  { name: 'instagram', label: 'Instagram' },
+  { name: 'facebook', label: 'Facebook' },
+  { name: 'twitter', label: 'Twitter' },
+]
+---
+
+<footer id="footer" class="bg-coal text-white dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="#home" class="text-2xl font-black tracking-tight">
+          Trestle<span class="text-brand">.</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">
+          A creative architecture studio crafting minimal, functional spaces — from concept sketches
+          to landmark towers.
+        </p>
+        <p class="mt-5 inline-flex items-center gap-2 text-sm text-white/60">
+          <Icon paths={phonePaths} class="h-4 w-4 text-brand" />
+          +675 334 567 223
+        </p>
+        <div class="mt-6 flex gap-3">
+          {socials.map((social) => (
+            <a
+              href={`https://${social.name}.com`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand hover:text-ink"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h3 class="text-sm font-black uppercase tracking-wider text-white/70">
+            {column.heading}
+          </h3>
+          <ul class="mt-4 space-y-2">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-white/60 transition-colors hover:text-brand"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div>
+        <h3 class="text-sm font-black uppercase tracking-wider text-white/70">Newsletter</h3>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">
+          Subscribe to get the latest studio news and project updates.
+        </p>
+        <NewsletterForm client:load />
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-white/10 pt-6 text-center">
+      <p class="text-sm text-white/50">© 2026 Trestle. All rights reserved.</p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

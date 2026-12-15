@@ -1,0 +1,131 @@
+---
+/**
+ * Services — static `#services` band (`bg-paper`): centred lime kicker +
+ * heading, then six cards each with a lime-tiled lucide glyph (PenTool /
+ * Shapes / Building2 / Building / FileText / Hammer geometry), a level-3
+ * title, a blurb and a "Read More" link → `#projects`. Zero client JS.
+ */
+import Icon from './Icon.astro'
+
+const services: ReadonlyArray<{
+  title: string
+  blurb: string
+  paths: string[]
+  rects?: { x: number; y: number; width: number; height: number; rx?: number }[]
+  circles?: { cx: number; cy: number; r: number }[]
+}> = [
+  {
+    title: 'Plans and Projects',
+    blurb:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sed dui eget lorem tincidunt.',
+    paths: [
+      'M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z',
+      'm18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18',
+      'm2.3 2.3 7.286 7.286',
+    ],
+    rects: [],
+    circles: [{ cx: 11, cy: 11, r: 2 }],
+  },
+  {
+    title: 'Conceptual Architecture',
+    blurb:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sed dui eget lorem tincidunt.',
+    paths: [
+      'M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1.Z',
+    ],
+    rects: [{ x: 3, y: 14, width: 7, height: 7, rx: 1 }],
+    circles: [{ cx: 17.5, cy: 17.5, r: 3.5 }],
+  },
+  {
+    title: 'Apartment Buildings',
+    blurb:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sed dui eget lorem tincidunt.',
+    paths: [
+      'M10 12h4',
+      'M10 8h4',
+      'M14 21v-3a2 2 0 0 0-4 0v3',
+      'M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2',
+      'M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16',
+    ],
+    rects: [],
+    circles: [],
+  },
+  {
+    title: 'Skyscrapers Buildings',
+    blurb:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sed dui eget lorem tincidunt.',
+    paths: [
+      'M12 10h.01',
+      'M12 14h.01',
+      'M12 6h.01',
+      'M16 10h.01',
+      'M16 14h.01',
+      'M16 6h.01',
+      'M8 10h.01',
+      'M8 14h.01',
+      'M8 6h.01',
+      'M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3',
+    ],
+    rects: [{ x: 4, y: 2, width: 16, height: 20, rx: 2 }],
+    circles: [],
+  },
+  {
+    title: 'Documentation',
+    blurb:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sed dui eget lorem tincidunt.',
+    paths: [
+      'M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z',
+      'M14 2v5a1 1 0 0 0 1 1h5',
+      'M10 9H8',
+      'M16 13H8',
+      'M16 17H8',
+    ],
+    rects: [],
+    circles: [],
+  },
+  {
+    title: 'Restauration Projects',
+    blurb:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sed dui eget lorem tincidunt.',
+    paths: [
+      'm15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9',
+      'm18 15 4-4',
+      'm21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5',
+    ],
+    rects: [],
+    circles: [],
+  },
+]
+---
+
+<section id="services" class="bg-paper py-20 dark:bg-gray-900 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="inline-block bg-brand px-3 py-1 text-xs font-black uppercase tracking-widest text-ink">
+        What we do
+      </span>
+      <h2 class="mt-5 text-3xl font-black text-ink sm:text-4xl dark:text-white">Services</h2>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <article class="border border-line bg-white p-8 transition-colors hover:border-brand dark:border-gray-800 dark:bg-gray-950">
+          <Icon
+            paths={service.paths}
+            rects={service.rects}
+            circles={service.circles}
+            class="h-12 w-12 rounded-sm bg-brand p-2.5 text-ink"
+          />
+          <h3 class="mt-5 text-lg font-black text-ink dark:text-white">{service.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist dark:text-gray-300">{service.blurb}</p>
+          <a
+            href="#projects"
+            class="mt-5 inline-block text-sm font-black uppercase tracking-wide text-ink underline-offset-4 hover:text-brand hover:underline dark:text-white"
+          >
+            Read More
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

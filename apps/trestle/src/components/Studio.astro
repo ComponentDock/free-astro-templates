@@ -1,0 +1,45 @@
+---
+/**
+ * Studio — static `#studio` band: lime kicker, level-2 heading, two
+ * blurbs, the outlined "See Project" button (shared ButtonLink classes
+ * hand-merged with the real tailwind-merge) and the seeded photo.
+ * Zero client JS.
+ */
+---
+
+<section id="studio" class="py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <span class="inline-block bg-brand px-3 py-1 text-xs font-black uppercase tracking-widest text-ink">
+        Who we are
+      </span>
+      <h2 class="mt-5 text-3xl font-black leading-tight text-ink sm:text-4xl dark:text-white">
+        We are a creative Architecture Studio
+      </h2>
+      <p class="mt-5 text-base leading-relaxed text-mist dark:text-gray-300">
+        Pellentesque lorem dolor, malesuada eget tortor vitae, tristique lacinia lectus.
+        Pellentesque sed accumsan risus, id aliquam nulla. Integer lorem risus, feugiat at mauris
+        malesuada, accumsan pellentesque ipsum. Nunc dapibus, libero ut pulvinar accumsan, tortor
+        nisl iaculis ligula.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-mist dark:text-gray-300">
+        Curabitur finibus dolor vel lectus pretium interdum a eget ante. Morbi rhoncus feugiat
+        imperdiet. Curabitur non maximus leo.
+      </p>
+      <div class="mt-8">
+        <a
+          href="#projects"
+          class="inline-flex items-center justify-center gap-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 border-4 border-ink bg-transparent px-10 py-4 text-sm font-black uppercase tracking-wide text-ink hover:bg-brand dark:border-white dark:text-white dark:hover:border-brand"
+        >
+          See Project
+        </a>
+      </div>
+    </div>
+
+    <img
+      src="https://picsum.photos/seed/trestle-studio/640/520"
+      alt="Studio team reviewing architectural models"
+      class="h-[420px] w-full object-cover"
+    />
+  </div>
+</section>

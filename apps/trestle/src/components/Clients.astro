@@ -1,0 +1,19 @@
+---
+/**
+ * Clients — static bordered strip (no id): five text placeholders.
+ * Zero client JS.
+ */
+const clients = ['ARQ', 'STL', 'NOVA', 'VERT', 'KOMO']
+---
+
+<section class="border-y border-line bg-paper py-14 dark:border-gray-800 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <ul class="flex flex-wrap items-center justify-center gap-10 sm:gap-16">
+      {clients.map((client) => (
+        <li class="text-2xl font-black tracking-widest text-mist/60 transition-colors hover:text-ink dark:text-gray-500 dark:hover:text-white">
+          {client}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
