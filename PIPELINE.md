@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 92 (2026-12-16). Iteration 0 = bootstrap (reference port
+- **Iteration:** 93 (2026-12-16). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -46,11 +46,139 @@
   `apps/anvil`; iteration 86 = `apps/foyer`; iteration 87 = `apps/mint`;
   iteration 88 = `apps/gable`; iteration 89 = `apps/truss`; iteration 90 =
   `apps/villa`; iteration 91 = `apps/maison`; iteration 92 =
-  `apps/lintel`.
-- **Current template:** `apps/lintel` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/lintel`; iteration 93 = `apps/cantilever`.
+- **Current template:** `apps/cantilever` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 92 — `apps/lintel`)
+## Last gates (measured 2026-12-16, iteration 93 — `apps/cantilever`)
+
+| Gate             | Command                                                        | Result                                                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                                | 94 passed, 0 failed (all previous specs + `template-cantilever`)                                                                                                                       |
+| Astro check      | `npm run check` (`astro check` per app; cantilever = 19 files) | 0 errors, 0 warnings, 0 hints — all 94 apps clean (94 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
+| Lint             | `npx eslint .`                                                 | exit 0, no output (inside the gate; standalone `npx eslint apps/cantilever` also exit 0)                                                                                               |
+| Tests + coverage | `npx vitest run`                                               | 305 test files, 1693/1693 passed; coverage statements 100% (2220/2220), branches 100% (790/790), functions 100% (1236/1236), lines 100% (2034/2034) — "No files with missing coverage" |
+| Build            | `npm run build`                                                | exit 0; all 94 apps built (`Complete!` × 94); `apps/cantilever` 1 page → `dist/index.html` (34,469 B)                                                                                  |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+15:36→16:08 ≈ 33 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Cantilever's four test files
+(20 tests) were run standalone first — 8/8 for the three island test
+files on the first run (after the `FormEvent` → `SubmitEvent` fix),
+then 20/20 including the build-output test — and again after Prettier
+`--write` reformatted nine files (rebuilt with `npx rimraf
+apps/cantilever/dist` + `npx astro build` first — the build-output
+test reuses an existing `dist/`; 20/20 re-verified on the
+Prettier-formatted tree), then once more inside the gate. `npx
+openspec validate --specs` run separately (94 passed). Provenance
+sweeps: `grep -ri colorlib apps/cantilever` (excl.
+node_modules/dist/.astro) = **0 hits** (exit 1), `grep -ri
+maxitechture apps/cantilever` = **0 hits** (exit 1 — the picsum seeds
+carry `cantilever-<n>`, not the source slug), and filename sweep
+(`-iname '*colorlib*' -o -iname '*maxitechture*'`, excluding
+node_modules/dist/.astro) = **0 files**. Prettier `--check` clean on
+apps/cantilever + spec (after `--write`). The lockfile registers the
+new workspace (`grep -c 'free-astro-templates/cantilever'`
+package-lock.json = 2).
+
+Iteration 93 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/cantilever`: Navbar / Hero / About /
+  Services / Projects / Testimonials / Clients / Blog / Footer /
+  BrandIcon): navbar island (sticky `bg-white/95 backdrop-blur` bar —
+  split left nav Home / About / Work → the "Cantilever**.**" wordmark
+  (lime dot) → `#home` → right nav Services / Blog / Contact at `lg`,
+  the bordered lime "Dark mode" ↔ "Light mode" toggle flipping `.dark`
+  on `<html>`, hamburger → full-screen mobile menu `id="mobile-menu"`
+  with all six links closing on link click, lucide Menu/X inlined,
+  mobile links merged with the real `cn()`/tailwind-merge from
+  `packages/ui`), hero (`#home` `bg-charcoal`: `cantilever-hero-1/1600/900`
+  photo alt "Modern architecture concept design" under `opacity-60`,
+  h1 "Precise Concept Design for Stylish Living" + blurb + **static**
+  "Get Started" ButtonLink → `#contact` — no island since the
+  reference hero has no slider), about (`#about` `bg-paper`: the
+  `cantilever-about-1/800/600` studio photo beside the "Welcome to
+  Cantilever" eyebrow, the h2 "Precise Concept Design for Unique
+  Stylish Living Alone", two paragraphs + the **static** "More About
+  Us" ButtonLink → `#services`), services (`#services` white: "What
+  We Offer to Our Clients" + 3 cards Architecture / Interior Design /
+  Concept Design with Building2 / Sofa / Compass geometry via
+  `Icon.astro` (Compass = 1 `circle r=10` + needle path), each blurb
+  and a "View Details" → `#services`), projects (`#projects` white:
+  "Our Recent Completed Projects" + subtext, 6 cards
+  `cantilever-proj-1…6/640/480` alt = card name all `aspect-[4/3]` —
+  Riverside Villa / Glass Courtyard House / Urban Loft Renovation /
+  Hillside Retreat / Minimalist Townhouse / Civic Library — h3 name +
+  "View Details" → `#projects`), testimonials island
+  (`#testimonials` `bg-paper`: "What Customer Say About Us" + white
+  card with a five lucide-Star `fill-yellow-400` rating and the
+  3-quote carousel — all "Mark Alviro Wiens" with roles Homeowner,
+  Hillside Retreat / Director, Northline Group / Client, Civic Library
+  — prev/next chevrons + dots with wrap-around), clients
+  (`aria-label="Trusted by"` `border-y` strip: Vantage / Northline /
+  Arclight / Forma / Kestrel wordmarks), blog (`#blog` white: "Recent
+  From Our Blog" + subtext, 3 cards `cantilever-blog-1…3/640/400` alt
+  = post title all `aspect-[8/5]` — lime tag chip Architecture /
+  Interior / Design + h3 title → `#blog` + excerpt + "January 31,
+  2018"), footer (`#contact` `bg-charcoal`: About Me blurb / Newsletter
+  blurb + **NewsletterForm island** (controlled `required` input
+  placeholder "Enter email address", submit prevented + cleared, shared
+  ui `Button` + inlined lucide Send) / Follow Me blurb + 4 social
+  circles via `BrandIcon.astro`, `© 2026 Cantilever. All rights
+reserved.` + Component Dock credit via `{' '}`). **Exactly 3
+  islands** asserted (Navbar, Testimonials, NewsletterForm — all
+  `client:load`); everything else static `.astro`. Tokens: lime
+  `#a7cb00` + `brand-dark #8fae00` + lime primary ramp
+  `#f8fceb`→`#495800` redeclared after shared `tokens.css` (indigo
+  `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted absent), ink
+  `#222222`/mist `#777777`/paper `#f9f9ff`/charcoal `#1f1f1f`,
+  `@theme static` + `@custom-variant dark`, **Roboto 400–700
+  (`--font-sans`) + Heebo 400–700 (`--font-display`) in one Google
+  Fonts link** — this design's own typefaces replace the shared Inter
+  stack on both axes. Both static ButtonLink class sets (hero + about —
+  byte-identical, asserted 2×) resolved with the **real
+  `tailwind-merge`** via `cn()` in the `.astro` frontmatter, and the
+  island's Submit Button set asserted verbatim. Build output asserts
+  1 h1 / 5 h2 / 15 h3 / 0 h4 / 1 h6 / 7 sections, 3 islands, 11
+  seeded photos (10 lazy), 0 empty alts. Spec
+  `openspec/specs/template-cantilever` (14 requirements / 18 scenarios
+  / 13-item checklist `[x]`); TEMPLATES.md — Maxitechture (line 118) →
+  `[x]`; README → 2928 total · done 128 · wip 0 · todo 2800;
+  PIPELINE.md → iteration 93.
+- Gotchas found/fixed:
+  - React 19 types deprecate `FormEvent` — `astro check` reported 2
+    hints (`ts(6385)`) until the handler was typed
+    `SubmitEvent<HTMLFormElement>` (the repo's documented rule); the
+    first `astro check` after the port showed exactly those 2 hints and
+    0 after the fix.
+  - `lucide-react`'s `Building2` is a deprecated alias — its module
+    re-exports `building-complex.mjs`; the five geometry paths were
+    extracted from the canonical file.
+  - Heading/section census measured before writing assertions: h1 = 1,
+    h2 = 5 (about / services / projects / testimonials / blog), h3 = 15
+    (3 services + 6 projects + 3 blog + 3 footer columns), h6 = 1 (the
+    about eyebrow), sections = 7 (clients is a labelled `<section>`,
+    the footer is a `<footer>`).
+  - Anchor census: `#projects` = 13 (nav + 6 image links + 6 title
+    links), `#blog` = 7, `#services` = 5 (nav + about CTA + 3 cards),
+    `#home` = 6 (wordmark + nav + 4 socials), `#contact` = 2 (nav +
+    hero CTA), `#about` = 1 (nav only).
+  - `View Details` ships **9×** (3 services + 6 projects);
+    `>Architecture<` appears as both the services h3 and the blog tag
+    chip, so tag chips assert on `>…</span>` and titles on `>…</h3>`.
+  - The hero and about CTAs share one byte-identical merged ButtonLink
+    class string (asserted 2×); the island's Button keeps `rounded-lg
+font-medium text-sm` alongside `rounded-l-none rounded-r` —
+    tailwind-merge does not dedupe those subgroups, and the SSR output
+    is asserted exactly as shipped.
+  - Chevrons ship **1×** each (only the testimonial carousel), lucide
+    Star **5×**, Send **1×**, `aria-current="true"` **1×** /
+    `"false"` **2×** (one dot carousel), `loading="lazy"` **10×**
+    (all photos but the eager hero).
+
+## Previous gates (measured 2026-12-16, iteration 92 — `apps/lintel`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                 |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2314,13 +2442,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Marga** → `apps/lintel` (react demo: componentdock-demo-lintel.surge.sh) — category "Architects"
-2. **Maxitechture** → `apps/cantilever` (react demo: componentdock-demo-cantilever.surge.sh) — category "Architects"
-3. **Monarch** → `apps/trellis` (react demo: componentdock-demo-trellis.surge.sh) — category "Architects"
+1. **Monarch** → `apps/trellis` (react demo: componentdock-demo-trellis.surge.sh) — category "Architects"
+2. **Mosaic** → `apps/tessera` (react demo: componentdock-demo-tessera.surge.sh) — category "Architects"
+3. **Reshape** → `apps/chisel` (react demo: componentdock-demo-chisel.surge.sh) — category "Architects"
 
-2,802 entries not started (README status: total 2928 · done 126 · wip 0 ·
-todo 2802 — measured from `node scripts/readme-status.mjs` after marking
-Loaft done). Duplicate source lines stay
+2,800 entries not started (README status: total 2928 · done 128 · wip 0 ·
+todo 2800 — measured from `node scripts/readme-status.mjs` after marking
+Maxitechture done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
