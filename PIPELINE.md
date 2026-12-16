@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 88 (2026-12-16). Iteration 0 = bootstrap (reference port
+- **Iteration:** 89 (2026-12-16). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -44,11 +44,119 @@
   `apps/girder`; iteration 82 = `apps/edifice`; iteration 83 =
   `apps/manorly`; iteration 84 = `apps/terracotta`; iteration 85 =
   `apps/anvil`; iteration 86 = `apps/foyer`; iteration 87 = `apps/mint`;
-  iteration 88 = `apps/gable`.
-- **Current template:** `apps/gable` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 88 = `apps/gable`; iteration 89 = `apps/truss`.
+- **Current template:** `apps/truss` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 88 — `apps/gable`)
+## Last gates (measured 2026-12-16, iteration 89 — `apps/truss`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                 |
+| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 90 passed, 0 failed (all previous specs + `template-truss`)                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; truss = 15 files) | 0 errors, 0 warnings, 0 hints — all 90 apps clean (90 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate; standalone `npx eslint apps/truss` also exit 0)                                                                                                    |
+| Tests + coverage | `npx vitest run`                                          | 289 test files, 1606/1606 passed; coverage statements 100% (2088/2088), branches 100% (756/756), functions 100% (1155/1155), lines 100% (1906/1906) — "No files with missing coverage" |
+| Build            | `npm run build`                                           | exit 0; all 90 apps built (`Complete!` × 90); `apps/truss` 1 page → `dist/index.html` (29,665 B)                                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (exit 0, 07:58→08:21 ≈ 24 min
+— the lockfile change re-triggered Vite's dependency re-optimization
+per app). Truss's three test files (18 tests) were run standalone first
+(18/18 via `npx vitest run apps/truss --coverage.enabled=false`, after
+three assertion fixes), then again inside the gate on the
+Prettier-formatted tree (the gate rebuilds `dist/` before the test
+phase). `npx openspec validate --specs` run separately (90 passed).
+Provenance sweeps: `grep -ri colorlib apps/truss` (excl.
+node_modules/dist/.astro) = **0 hits** (exit 1),
+`grep -ri kraft apps/truss` = **0 hits** (exit 1 — the picsum seeds
+carry `truss-<n>`, not the source slug), and `find apps/truss`
+(excluding node_modules/dist/.astro) for `*colorlib*`/`*kraft*` =
+**0 files**. The words "Interior Design" / "Landscape Design" /
+"Architecture" ARE legitimate design copy in this app (service card
+titles, footer column, hero h1 "Creates Smart Architecture.", document
+title — matching the React reference), documented as a
+content-not-provenance exception in the spec; the identifier sweep is
+limited to `colorlib` + `kraft` + filenames. Prettier `--check` clean
+on apps/truss + spec + TEMPLATES + README + PIPELINE. The lockfile
+registers the new workspace (`grep -c 'free-astro-templates/truss'`
+package-lock.json = 2).
+
+Iteration 89 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/truss`: Navbar / Hero / Services /
+  Testimonials / Projects / Footer / BrandIcon): navbar island (sticky
+  `bg-white/95 backdrop-blur` bar — the "Truss**.**" wordmark
+  (`font-extrabold`, orange dot) → `#home`, five links Home / Services /
+  Projects / About / Contact Us hidden below `lg` with the first link
+  `text-brand` via the real `cn()` index ternary, the bordered orange
+  "Dark mode" ↔ "Light mode" toggle flipping `.dark` on `<html>`,
+  hamburger → full-screen mobile menu `id="mobile-menu"` closing on
+  link click, lucide Menu/X inlined, mobile links merged with the real
+  `cn()`/tailwind-merge from `packages/ui`), hero (`#home` `bg-white`:
+  the h1 "Creates Smart Architecture." left, the right column with the
+  "Intro" eyebrow, the "Far far away…" paragraph and the 60×60
+  `bg-brand` square ArrowRight link (`aria-label="Read more"`) →
+  `#about`, then the three stat counters 25 Years experience / 159
+  Projects build / 298 Number people), about (**nested `div id="about"`
+  inside the hero section**, as in React — not its own section:
+  `truss-1/900/650` + the `sm:block` offset `truss-2/500/700`, both
+  with descriptive alts, "Mission" eyebrow, h2 "Architectures for
+  Complex Projects", second lorem paragraph, "Read more" → `#services`
+  with ArrowRight), services (`#services` white: "Services" / "Our
+  Services" + 4 cards Architect / Interior Design / Landscape Design /
+  Consultancy — `truss-3…6/600/450` decorative `alt=""`, byte-identical
+  blurb, "Read more" → `#contact` — odd cards `lg:mt-28`), testimonials
+  island (`bg-[#fff9f6]` `dark:bg-gray-900`: avatar
+  `truss-7…10/200/200` `alt=""`, the curly-quoted lorem, Carl Anderson
+  · CEO, Co-Founder / Maria Gomez · Design Director / David Lee ·
+  Project Manager / Emma Wilson · Lead Architect, the
+  `role="tablist"` four-dot `aria-selected` tabs and prev/next circles
+  that wrap both directions), projects (`#projects` white: "Projects" /
+  "Our Projects" + 5 cards `truss-11…15/600/450` whose white overlay
+  (place + title) fades in on hover — La Lega Stadium · Madrid, Spain /
+  France Building · Paris, France / 22 New Homes · Berlin, Germany /
+  Manage Center · London, UK / Sports Hall · Milan, Italy — all →
+  `#contact`), footer (`#contact` `bg-paper`: "About Truss." + blurb,
+  "Connect" + **6** social circles Instagram / X / Facebook / LinkedIn /
+  Pinterest / Dribbble via `BrandIcon.astro`, Projects (5 titles →
+  `#projects`) / Services (4 titles → `#services`) columns, Contact
+  column (address, two `tel:+112****7890` links showing
+  `+1(123)-456-7890`, `info@mydomain.com`), `© 2026 Truss. All rights
+reserved.` + Component Dock credit via `{' '}`). **Exactly 2 islands**
+  asserted (`Navbar` + `Testimonials`, both `client:load`); everything
+  else static `.astro`. Tokens: brand orange `#ff5200` +
+  `brand-hover #ff6014` + orange primary ramp `#fff6f2`→`#8f2d00`
+  redeclared after shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/
+  `#4338ca`/`#eef2ff` asserted absent), ink `#000000` / mist `#888888`
+  / faint `#bfbfbf` / paper `#efefef` / coal `#000000`, `@theme static`
+  - `@custom-variant dark`, **Inter 400–800 in one Google Fonts link —
+    this design IS the shared Inter stack, so `--font-sans` and
+    `--font-display` both stay `'Inter'` (nothing pruned; both axes
+    asserted)**. No shared Button/ButtonLink class sets to resolve — the
+    reference uses plain `<a>` elements throughout. Spec
+    `openspec/specs/template-truss` (12 requirements / 15 scenarios /
+    11-item checklist `[x]`); TEMPLATES.md — Kraft (line 114) → `[x]`;
+    README → 2928 total · done 124 · wip 0 · todo 2804; PIPELINE.md →
+    iteration 89.
+- Gotchas found/fixed:
+  - `#about` is a **nested `div` inside the hero `<section>`** in the
+    React reference — the first build test asserted 5 sections and the
+    built HTML measured 4; the spec's Page composition scenario and
+    checklist were corrected to four sections with the nested-div note.
+  - React SSR emits `<!-- -->` between the quote characters and the
+    text node: the blockquote ships `“<!-- -->Far far away…ocean.
+    <!-- -->”` — asserted with the markers, not on bare `flat`.
+  - The testimonial avatar ships `alt=""` (presentational), so
+    `getByRole('img')` fails in the island test — query it with
+    `container.querySelector('img')` and assert the seeded `src`.
+  - The ArrowRight geometry ships **6×** (hero CTA + mission link + 4
+    service cards), not 1× — the hero test asserts the total.
+  - Footer phone/email links author their text on its own source line
+    (Prettier-safe) so `>+1(123)-456-7890</a>` counts hold after the
+    whitespace normalisers.
+
+## Previous gates (measured 2026-12-16, iteration 88 — `apps/gable`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                 |
 | ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
