@@ -1,0 +1,42 @@
+---
+/**
+ * Hero — `#home` static band: the 9:8 feature photo, the eyebrow, the
+ * level-1 headline and the reference's "Get Started" button (which
+ * carries no handler in the React port, so no island is paid for it).
+ * Static `.astro`; no JS.
+ */
+import Icon from './Icon.astro'
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+
+// Shared ui Button (primary + lg) merged with the reference's overrides —
+// resolved with the real tailwind-merge, exactly as React's cn() renders it.
+const getStartedClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-12 mt-8 rounded-full bg-brand px-8 text-sm font-bold uppercase text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="home" class="bg-white py-24 dark:bg-gray-950 sm:py-32">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <img
+      src="https://picsum.photos/seed/villa-1/720/640"
+      alt="Villa featured design"
+      class="aspect-[9/8] w-full rounded-3xl object-cover shadow-xl"
+      loading="eager"
+    />
+    <div>
+      <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-brand-dark">
+        Villa Interior Studio
+      </p>
+      <h1 class="font-display text-4xl font-extrabold leading-tight text-ink dark:text-white sm:text-6xl">
+        Design with <span class="text-brand">love</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-mist dark:text-white/60">
+        Inappropriate behavior is often laughed off as “boys will be boys,” women face higher
+        conduct standards – especially in the workplace.
+      </p>
+      <button type="button" class={getStartedClass}>
+        Get Started <Icon paths={arrowRight} class="h-4 w-4" />
+      </button>
+    </div>
+  </div>
+</section>

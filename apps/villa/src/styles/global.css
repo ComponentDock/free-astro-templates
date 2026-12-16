@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the reference uses
+   a class toggle too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand sky blue, brand-dark, ink, mist, paper, coal and the sky-blue primary
+   ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's sky-blue ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Villa brand palette — measured from the reference stylesheet
+     (css/main.css): sky blue #77d5f7 accents + indigo #3c50ca gradient
+     partner for buttons. */
+  --color-brand: #77d5f7;
+  --color-brand-dark: #3c50ca;
+
+  /* Ink — headings (#222222 from the original). */
+  --color-ink: #222222;
+
+  /* Mist — muted body text (#777777 from the original). */
+  --color-mist: #777777;
+
+  /* Paper — light section backgrounds (#f9f9ff from the original). */
+  --color-paper: #f9f9ff;
+
+  /* Coal — dark feature band (#000000 from the original). */
+  --color-coal: #000000;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand sky blue. */
+  --color-primary-50: #f0faff;
+  --color-primary-100: #dcf3fd;
+  --color-primary-200: #bceafc;
+  --color-primary-300: #8ddcf8;
+  --color-primary-400: #77d5f7;
+  --color-primary-500: #38b9ec;
+  --color-primary-600: #1b9fd9;
+  --color-primary-700: #1780b0;
+  --color-primary-800: #19698f;
+  --color-primary-900: #1a5776;
+
+  /* Original font: "Poppins" (Google Fonts via index.html). This design's
+     own typeface replaces the shared Inter stack on both axes. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
