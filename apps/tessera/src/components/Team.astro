@@ -1,0 +1,55 @@
+---
+/**
+ * Team — static `.astro`: the "Expert Team" eyebrow, the heading, the
+ * shared blurb and the three members with round seeded avatars.
+ */
+const members = [
+  {
+    name: 'John Wilson',
+    role: 'Co-Founder / CEO',
+    bio: 'I am an ambitious workaholic, but apart from that, pretty simple person.',
+  },
+  {
+    name: 'David Smith',
+    role: 'Architect',
+    bio: 'I am an ambitious workaholic, but apart from that, pretty simple person.',
+  },
+  {
+    name: 'David Smith',
+    role: 'Architect',
+    bio: 'I am an ambitious workaholic, but apart from that, pretty simple person.',
+  },
+] as const
+---
+
+<section id="team" aria-label="Architect team" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-[2px] text-brand">Expert Team</p>
+      <h2 class="mt-3 font-display text-3xl font-bold text-ink dark:text-white lg:text-4xl">
+        Our Architect Team
+      </h2>
+      <p class="mt-4 leading-relaxed text-mist dark:text-white/60">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts. Separated they live in.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 sm:grid-cols-3">
+      {members.map((member, i) => (
+        <article class="text-center">
+          <img
+            src={`https://picsum.photos/seed/tessera-team-${i + 1}/400/400`}
+            alt={member.name}
+            class="mx-auto h-48 w-48 rounded-full object-cover"
+            loading="lazy"
+          />
+          <h3 class="mt-6 font-display text-xl font-bold text-ink dark:text-white">
+            {member.name}
+          </h3>
+          <p class="mt-1 text-sm font-medium uppercase tracking-wide text-brand">{member.role}</p>
+          <p class="mt-3 text-sm leading-relaxed text-mist dark:text-white/60">{member.bio}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

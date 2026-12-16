@@ -1,0 +1,46 @@
+---
+/**
+ * Navbar — static `.astro` bar (sticky white, the "Tessera." wordmark
+ * and the seven desktop section anchors) mounting the NavControls
+ * island for the interactive subtree: dark-mode flip, hamburger,
+ * mobile menu.
+ */
+import NavControls from './NavControls'
+
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Project', href: '#projects' },
+  { label: 'Services', href: '#services' },
+  { label: 'Team', href: '#team' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Contact', href: '#contact' },
+] as const
+---
+
+<header
+  id="home"
+  class="sticky top-0 z-50 border-b border-black/5 bg-white dark:border-white/10 dark:bg-gray-950"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <a
+      href="#home"
+      class="font-display text-2xl font-bold uppercase tracking-tight text-ink dark:text-white"
+    >
+      Tessera<span class="text-brand">.</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="px-3 py-2 text-sm font-medium uppercase tracking-wide text-mist transition-colors hover:text-brand dark:text-white/70 dark:hover:text-brand"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <NavControls client:load />
+  </div>
+</header>

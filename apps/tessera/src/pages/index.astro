@@ -1,0 +1,59 @@
+---
+/**
+ * Page shell — Poppins (the reference's typeface, via one Google Fonts
+ * link), the static document title and the section composition. Five
+ * React islands ship: NavControls (dark flip + mobile menu), Hero
+ * (6 s autoplay slider), Projects (filter tabs), Testimonials
+ * (carousel) and NewsletterForm (footer email field). Every band
+ * around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero'
+import About from '../components/About.astro'
+import Stats from '../components/Stats.astro'
+import Workflow from '../components/Workflow.astro'
+import Services from '../components/Services.astro'
+import Projects from '../components/Projects'
+import Testimonials from '../components/Testimonials'
+import Team from '../components/Team.astro'
+import Blog from '../components/Blog.astro'
+import Clients from '../components/Clients.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Tessera — Architecture Template'
+const description =
+  'Tessera — a free architecture firm template with a hero slider, about, stats, services, featured projects, testimonials, team, blog, clients, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero client:load />
+      <About />
+      <Stats />
+      <Workflow />
+      <Services />
+      <Projects client:load />
+      <Testimonials client:load />
+      <Team />
+      <Blog />
+      <Clients />
+    </main>
+    <Footer />
+  </body>
+</html>

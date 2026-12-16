@@ -1,0 +1,105 @@
+---
+/**
+ * Footer — static `.astro`: the wordmark + blurb + three social
+ * circles (BrandIcon.astro), the "Links" and "Services" columns, the
+ * "Newsletter" column with the NewsletterForm island, then the
+ * copyright bar with the Component Dock credit.
+ */
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from './NewsletterForm'
+
+const links: ReadonlyArray<{ label: string; href: string }> = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+]
+
+const services: ReadonlyArray<{ label: string; href: string }> = [
+  { label: 'Architectural Design', href: '#services' },
+  { label: 'Interior Design', href: '#services' },
+  { label: 'Exterior Design', href: '#services' },
+  { label: 'Lighting Design', href: '#services' },
+  { label: 'AutoCAD Service', href: '#services' },
+]
+
+const socials: ReadonlyArray<{ name: 'facebook' | 'x' | 'instagram'; label: string }> = [
+  { name: 'facebook', label: 'Facebook' },
+  { name: 'x', label: 'X' },
+  { name: 'instagram', label: 'Instagram' },
+]
+---
+
+<footer id="contact" class="bg-charcoal text-white">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[4fr_2fr_2fr_3fr]">
+    <div>
+      <a href="#home" class="font-display text-2xl font-bold uppercase tracking-tight">
+        Tessera<span class="text-brand">.</span>
+      </a>
+      <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts.
+      </p>
+      <ul class="mt-6 flex gap-3">
+        {socials.map((social) => (
+          <li>
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <nav aria-label="Links">
+      <h3 class="text-sm font-bold uppercase tracking-wider text-white/70">Links</h3>
+      <ul class="mt-5 space-y-2.5">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} class="text-sm text-white/60 transition-colors hover:text-brand">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Services">
+      <h3 class="text-sm font-bold uppercase tracking-wider text-white/70">Services</h3>
+      <ul class="mt-5 space-y-2.5">
+        {services.map((service) => (
+          <li>
+            <a href={service.href} class="text-sm text-white/60 transition-colors hover:text-brand">
+              {service.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h3 class="text-sm font-bold uppercase tracking-wider text-white/70">Newsletter</h3>
+      <p class="mt-5 text-sm leading-relaxed text-white/60">
+        Far far away, behind the word mountains, far from the countries.
+      </p>
+      <NewsletterForm client:load />
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 py-5">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-white/50 sm:flex-row sm:px-6 sm:text-left">
+      <p>© 2026 Tessera. All rights reserved.</p>
+      <p>
+        More templates at{' '}
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

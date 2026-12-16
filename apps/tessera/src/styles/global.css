@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the NavControls island), instead
+   of Tailwind v4's default prefers-color-scheme media query — the reference
+   uses a class toggle too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand blue, brand-dark, ink, mist, paper, charcoal and the primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's blue ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Tessera brand palette — measured from the reference stylesheet
+     (css/style.css): brand blue #0033c7 (service icon circles,
+     26 color refs), Bootstrap action blue #007bff (buttons, hover
+     #0069d9). */
+  --color-brand: #0033c7;
+  --color-brand-dark: #00299e;
+
+  /* Ink — headings (#212529 from the original). */
+  --color-ink: #212529;
+
+  /* Mist — muted body text (#6c757d from the original). */
+  --color-mist: #6c757d;
+
+  /* Paper — light section backgrounds (#f8f9fa from the original). */
+  --color-paper: #f8f9fa;
+
+  /* Charcoal — footer background (#141313 from the original). */
+  --color-charcoal: #141313;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the design's action blue (#007bff, hover #0069d9). */
+  --color-primary-50: #e8f1ff;
+  --color-primary-100: #cfe2ff;
+  --color-primary-200: #9dc2ff;
+  --color-primary-300: #66a0ff;
+  --color-primary-400: #3380ff;
+  --color-primary-500: #0f63f2;
+  --color-primary-600: #007bff;
+  --color-primary-700: #0069d9;
+  --color-primary-800: #0052a3;
+  --color-primary-900: #00337a;
+
+  /* Original font: Poppins (Google Fonts link in the page head) — this
+     design's own typeface replaces the shared Inter stack on both axes. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
