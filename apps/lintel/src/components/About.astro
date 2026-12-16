@@ -1,0 +1,34 @@
+---
+/**
+ * About band — static `.astro`: the white text card ("Welcome To /
+ * Our Company", two paragraphs, the Bruce Smith signature). The photo
+ * carousel beside it is the AboutGallery React island.
+ */
+import AboutGallery from './AboutGallery'
+---
+
+<section id="about" class="bg-paper py-20 dark:bg-gray-950 sm:py-24">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-3">
+    <div class="h-full bg-white p-8 shadow-lg sm:p-10 dark:bg-gray-900">
+      <h2 class="text-2xl font-bold uppercase text-ink dark:text-white">
+        Welcome To <br /> Our Company
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-mist dark:text-white/60">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quo mollitia id ea ab in! Nam
+        eligendi distinctio, vitae.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-mist dark:text-white/60">
+        Alias odit ipsam quas unde obcaecati molestiae consequatur numquam cupiditate perferendis
+        facere, nulla nemo id, accusantium corrupti tempora.
+      </p>
+      <p class="mt-8">
+        <span class="block font-bold text-ink dark:text-white">Bruce Smith</span>
+        <span class="block text-sm font-bold text-mist dark:text-white/60">Founder, CEO</span>
+      </p>
+    </div>
+
+    <div class="relative lg:col-span-2">
+      <AboutGallery client:load />
+    </div>
+  </div>
+</section>

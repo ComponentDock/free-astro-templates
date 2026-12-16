@@ -1,0 +1,46 @@
+---
+/**
+ * Blog band — static `.astro`: the "Blog and Updates" heading, the
+ * subtext and four date/title cards with "Read More" ArrowRight links.
+ * No behaviour → no island.
+ */
+import Icon from './Icon.astro'
+
+const arrowPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+
+const posts = [
+  { meta: 'September 30, 2019', title: 'Iusto quos veniam magni totam' },
+  { meta: 'September 30, 2019', title: 'Iusto quos veniam magni totam' },
+  { meta: 'September 30, 2019', title: 'Iusto quos veniam magni totam' },
+  { meta: 'September 30, 2019', title: 'Iusto quos veniam magni totam' },
+]
+---
+
+<section id="blog" class="bg-white py-20 dark:bg-gray-950 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-2xl font-bold uppercase text-ink dark:text-white">Blog and Updates</h2>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-mist dark:text-white/60">
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Iusto quos veniam magni totam,
+      architecto earum dolor id obcaecati!
+    </p>
+
+    <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {posts.map((post) => (
+        <article class="border-t-2 border-slate/10 pt-5">
+          <span class="text-xs font-bold uppercase text-mist dark:text-white/60">{post.meta}</span>
+          <h3 class="mt-3 text-base font-bold leading-snug text-ink dark:text-white">
+            <a href="#blog" class="transition-colors hover:text-brand">
+              {post.title}
+            </a>
+          </h3>
+          <a
+            href="#blog"
+            class="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase text-ink transition-colors hover:text-brand dark:text-white"
+          >
+            Read More <Icon paths={arrowPaths} class="h-3 w-3" />
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

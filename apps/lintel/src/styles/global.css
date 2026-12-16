@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the reference uses
+   a class toggle too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand teal, brand-dark, ink, mist, paper, coal, slate and the teal primary
+   ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's teal ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Lintel brand palette — measured from the reference stylesheet
+     (css/style.css): teal #43ab92 accents. Hover shade #36907b
+     approximates Bootstrap's 7.5% darken of the primary. */
+  --color-brand: #43ab92;
+  --color-brand-dark: #36907b;
+
+  /* Ink — headings (#212529 from the original). */
+  --color-ink: #212529;
+
+  /* Mist — muted body text (#666666 from the original). */
+  --color-mist: #666666;
+
+  /* Paper — light section backgrounds (#f8f9fa from the original). */
+  --color-paper: #f8f9fa;
+
+  /* Coal — footer band (#c9ccd4 from the original). */
+  --color-coal: #c9ccd4;
+
+  /* Slate — dark accent (#364d59 from the original). */
+  --color-slate: #364d59;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand teal. */
+  --color-primary-50: #effaf7;
+  --color-primary-100: #d7f2ea;
+  --color-primary-200: #b3e4d6;
+  --color-primary-300: #85d1bd;
+  --color-primary-400: #5cbda5;
+  --color-primary-500: #43ab92;
+  --color-primary-600: #36907b;
+  --color-primary-700: #2d7464;
+  --color-primary-800: #285d52;
+  --color-primary-900: #234d45;
+
+  /* Original font: "DM Sans" (Google Fonts, linked in the page head) —
+     this design's own typeface replaces the shared Inter stack on both
+     axes. */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

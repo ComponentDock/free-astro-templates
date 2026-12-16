@@ -1,0 +1,51 @@
+---
+/**
+ * Page shell — DM Sans (300–700) via Google Fonts (the reference's
+ * typeface), the static document title and the section composition. Five
+ * React islands ship: Navbar (dark flip + mobile menu), Hero (3-slide
+ * carousel), AboutGallery (3-photo carousel), Testimonials (3-quote
+ * carousel) and SubscribeForm (footer newsletter input). Every band
+ * around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import About from '../components/About.astro'
+import Services from '../components/Services.astro'
+import Projects from '../components/Projects.astro'
+import Testimonials from '../components/Testimonials'
+import Blog from '../components/Blog.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Lintel — Architecture Template'
+const description =
+  'Lintel — a free architecture and interior design template with a hero carousel, about, services grid, projects gallery, testimonials, blog, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero client:load />
+      <About />
+      <Services />
+      <Projects />
+      <Testimonials client:load />
+      <Blog />
+    </main>
+    <Footer />
+  </body>
+</html>
