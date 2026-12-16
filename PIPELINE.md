@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 89 (2026-12-16). Iteration 0 = bootstrap (reference port
+- **Iteration:** 90 (2026-12-16). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -44,11 +44,131 @@
   `apps/girder`; iteration 82 = `apps/edifice`; iteration 83 =
   `apps/manorly`; iteration 84 = `apps/terracotta`; iteration 85 =
   `apps/anvil`; iteration 86 = `apps/foyer`; iteration 87 = `apps/mint`;
-  iteration 88 = `apps/gable`; iteration 89 = `apps/truss`.
-- **Current template:** `apps/truss` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 88 = `apps/gable`; iteration 89 = `apps/truss`; iteration 90 =
+  `apps/villa`.
+- **Current template:** `apps/villa` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 89 — `apps/truss`)
+## Last gates (measured 2026-12-16, iteration 90 — `apps/villa`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 91 passed, 0 failed (all previous specs + `template-villa`)                                                                                                                                                     |
+| Astro check      | `npm run check` (`astro check` per app; villa = 16 files) | 0 errors, 0 warnings, 0 hints — all 91 apps clean (91 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                     |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                                                                                             |
+| Tests + coverage | `npx vitest run`                                          | 292 test files, 1624/1624 passed; coverage statements 100% (2117/2117), branches 100% (766/766), functions 100% (1168/1168), lines 100% (1934/1934) — "No files with missing coverage", 204 files fully covered |
+| Build            | `npm run build`                                           | exit 0; all 91 apps built (`Complete!` × 91); `apps/villa` 1 page → `dist/index.html` (23,540 B)                                                                                                                |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`, 09:55→10:21
+≈ 26 min — the lockfile change re-triggered Vite's dependency
+re-optimization per app). Villa's three test files (18 tests) were run
+standalone first (18/18 via `npx vitest run apps/villa
+--coverage.enabled=false`, after one assertion fix — the services `h2`
+join had to move from `tight` to `flat`, see gotchas), then again
+inside the gate on the Prettier-formatted tree (the gate rebuilds
+`dist/` before the test phase). `npx openspec validate --specs` run
+separately (91 passed). Provenance sweeps: `grep -ri colorlib
+apps/villa` (excl. node_modules/dist/.astro) = **0 hits** (exit 1),
+`grep -ri layal apps/villa` = **0 hits** (exit 1 — the picsum seeds
+carry `villa-<n>`, not the source slug), and filename sweep
+(`-iname '*colorlib*' -o -iname '*layal*'`, excluding
+node_modules/dist/.astro) = **0 files**. The words "Interior Design"
+/ "Villa" ARE legitimate design copy in this app (document title
+"Villa — Interior Design Template", description, hero eyebrow "Villa
+Interior Studio", wordmark, hero alt — matching the React reference),
+documented as a content-not-provenance exception in the spec. Prettier
+`--check` clean on apps/villa + spec + TEMPLATES + README + PIPELINE.
+The lockfile registers the new workspace
+(`grep -c 'free-astro-templates/villa'` package-lock.json = 2).
+
+Iteration 90 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/villa`: Navbar / Hero / Features /
+  Services / Projects / Newsletter / Footer / BrandIcon): navbar island
+  (sticky `bg-white/95 backdrop-blur` bar — the uppercase "Villa."
+  wordmark (`font-extrabold`, sky-blue dot) → `#home`, five links Home
+  / About / Services / Projects / Contact hidden below `lg`, the
+  bordered `brand-dark` "Dark mode" ↔ "Light mode" toggle flipping
+  `.dark` on `<html>`, hamburger → full-screen mobile menu
+  `id="mobile-menu"` closing on link click, lucide Menu/X inlined,
+  mobile links merged with the real `cn()`/tailwind-merge from
+  `packages/ui`), hero (`#home` `bg-white`: `villa-1/720/640`
+  rounded-3xl photo (alt "Villa featured design", eager), the "Villa
+  Interior Studio" eyebrow, h1 "Design with <span text-brand>love</span>",
+  the "Inappropriate behavior is often laughed off…" paragraph and the
+  **static** "Get Started" `<button>` with the ArrowRight glyph — the
+  shared Button class set resolved with the real `tailwind-merge`, no
+  island because the reference button has no handler), features
+  (`#about` `bg-coal`: three numbered articles 01/02/03 — all "Becoming
+  A Dvd Repair Expert Online" — with the shared lorem paragraph, and
+  the `from-brand/40 to-pink-500/40` rounded panel holding the
+  Lightbulb glyph at `h-28 w-28`), services (`#services` `bg-paper`:
+  h2 "Our **Offred** Services" + two `bg-white p-8` cards each with the
+  h3 "Reasons To **Choose Notebook**", distinct bodies (first ends
+  "…ut labore et dolore magna aliqua.", second "…Dolor sit amet,
+  consectetur.") and a ButtonLink "Learn More" → `#contact` with the
+  shared class set), projects (`#projects` `bg-coal`: the
+  `villa-bg/1600/900` CSS backdrop at `opacity-40` under `bg-black/80`,
+  h2 "Our latest **Projects**", three `bg-black/40 backdrop-blur` cards
+  `villa-2…4/480/320` — alt "<title> preview" ×3 — with the "LCD
+  screens are uniquely modern…" blurb ×3), newsletter island
+  (`#contact` `bg-white`: h2 "Subscribe **Us**", the "We won't send any
+  kind of spam" line, `sr-only` label + `placeholder` "Email address",
+  the "Get Started" submit Button with ArrowRight — invalid or empty
+  input → `role="alert"` "Please enter a valid email address.",
+  a valid address → `role="status"` "Thanks for subscribing — see you
+  in your inbox!" replacing the form), footer (`bg-paper`: Top
+  Products / Company / Support columns (11 links, all → `#home`) +
+  Quick Contact (blurb, `+00 012 6325 98 6542`,
+  `hello@componentdock.com`) with **4** social circles Facebook / X /
+  LinkedIn / Instagram via `BrandIcon.astro`, `© 2026 Villa. All rights
+reserved.` + Component Dock credit via `{' '}`). **Exactly 2
+  islands** asserted (`Navbar` + `Newsletter`, both `client:load`);
+  everything else static `.astro`. Tokens: sky-blue brand `#77d5f7` +
+  `brand-dark #3c50ca` + sky-blue primary ramp `#f0faff`→`#1a5776`
+  redeclared after shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/
+  `#4338ca`/`#eef2ff` asserted absent), ink `#222222` / mist
+  `#777777` / paper `#f9f9ff` / coal `#000000`, `@theme static` +
+  `@custom-variant dark`, **Poppins 300–700 via one Google Fonts link
+  — this design's own typeface replaces the shared Inter stack, both
+  `--font-sans`/`--font-display` stay `'Poppins'`**. All three static
+  Button/ButtonLink class sets (hero `h-12 mt-8 …`, services
+  `h-10 mt-6 … px-6 …`, island submit `h-10 … px-8 …`) resolved with
+  the **real `tailwind-merge`** via the repo's `cn()` (scratch script)
+  and asserted verbatim. Build output asserts 1 h1 / 6 h2 / 9 h3 / 0
+  h4, 5 sections, 2 islands, 4 seeded `src=` photos + the CSS
+  backdrop URL, **0 empty alts**. Spec `openspec/specs/template-villa`
+  (12 requirements / 16 scenarios / 11-item checklist `[x]`);
+  TEMPLATES.md — Layal (line 115) → `[x]` (duplicate line 1554 stays
+  `[ ]` per rule); README → 2928 total · done 125 · wip 0 · todo 2803;
+  PIPELINE.md → iteration 90.
+- Gotchas found/fixed:
+  - The `tight` normaliser (`> +` → `>`) eats the space **after** a
+    closing tag (`</span> Services` → `</span>Services`), so the
+    services h2 join "Our <span…>Offred</span> Services</h2>" had to be
+    asserted on `flat` — first test run failed 17/18 on exactly this.
+  - React SSR escapes the island's apostrophe: the blurb ships
+    `We won&#x27;t send any kind of spam` (not a raw `'`, not
+    `&apos;`) — assert the numeric entity.
+  - The "Get Started" text ships **2×** with different joins: the
+    static hero button is `>Get Started <svg`, the island's submit is
+    `Get Started<!-- --> <svg` (React's text-node separator) — each
+    asserted on its raw form, the flat count is 2.
+  - `FormEvent` is deprecated in the repo's React 19 types and makes
+    `astro check` report hints (breaking the 0-hint bar) — typed as
+    `SubmitEvent<HTMLFormElement>` like every other form island (this
+    was the only fix needed for a clean check; 2 hints → 0).
+  - `>Home</a>` ships **2×** (navbar + footer Company column); every
+    other nav label is navbar-only. Heading census: h3 = 9 (2 service
+    cards + 3 project cards + 4 footer columns) — the spec initially
+    said 6 and was corrected to the measured 9 before the gate.
+  - `href="#home"` counts 17 (wordmark + nav + 11 column links +
+    4 socials); `#contact` = 3 (nav + 2 "Learn More"), `#about` /
+    `#services` / `#projects` = 1 each (nav only).
+
+## Previous gates (measured 2026-12-16, iteration 89 — `apps/truss`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                 |
 | ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1953,13 +2073,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Interior** → `apps/foyer` (react demo: componentdock-demo-foyer.surge.sh) — category "Architects"
-2. **Interior Design** → `apps/mint` (react demo: componentdock-demo-mint.surge.sh) — category "Architects"
-3. **Kd** → `apps/gable` (react demo: componentdock-demo-gable.surge.sh) — category "Architects"
+1. **Loaft** → `apps/maison` (react demo: componentdock-demo-maison.surge.sh) — category "Architects"
+2. **Marga** → `apps/lintel` (react demo: componentdock-demo-lintel.surge.sh) — category "Architects"
+3. **Maxitechture** → `apps/cantilever` (react demo: componentdock-demo-cantilever.surge.sh) — category "Architects"
 
-2,808 entries not started (README status: total 2928 · done 120 · wip 0 ·
-todo 2808 — measured from `node scripts/readme-status.mjs` after marking
-Industrie done). Duplicate source lines stay
+2,803 entries not started (README status: total 2928 · done 125 · wip 0 ·
+todo 2803 — measured from `node scripts/readme-status.mjs` after marking
+Layal done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
