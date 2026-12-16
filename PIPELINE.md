@@ -46,11 +46,84 @@
   `apps/anvil`; iteration 86 = `apps/foyer`; iteration 87 = `apps/mint`;
   iteration 88 = `apps/gable`; iteration 89 = `apps/truss`; iteration 90 =
   `apps/villa`; iteration 91 = `apps/maison`; iteration 92 =
-  `apps/lintel`; iteration 93 = `apps/cantilever`.
-- **Current template:** `apps/cantilever` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/lintel`; iteration 93 = `apps/cantilever`; iteration 94 =
+  `apps/trellis`.
+- **Current template:** `apps/trellis` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 93 — `apps/cantilever`)
+## Last gates (measured 2026-12-16, iteration 94 — `apps/trellis`)
+
+| Gate             | Command                                                        | Result                                                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                                | 95 passed, 0 failed (all previous specs + `template-trellis`)                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; trellis = 12 files)   | 0 errors, 0 warnings, 0 hints — all 95 apps clean (95 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
+| Lint             | `npx eslint .`                                                 | exit 0, no output (inside the gate; standalone `npx eslint apps/trellis` also exit 0)                                                                                                  |
+| Tests + coverage | `npx vitest run`                                               | 307 test files, 1704/1704 passed; coverage statements 100% (2234/2234), branches 100% (794/794), functions 100% (1245/1245), lines 100% (2047/2047) — "No files with missing coverage" |
+| Build            | `npm run build`                                                | exit 0; all 95 apps built (`Complete!` × 95); `apps/trellis` 1 page → `dist/index.html` (24,580 B)                                                                                    |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process. First attempt
+(`GATE_EXIT=1`) failed on `astro check` in `apps/trellis`: two
+errors — `.astro` templates need HTML-style `stroke-width` /
+`stroke-linecap` / `stroke-linejoin` (React-style camelCase only
+type-checks in `.tsx`; fixed in `BrandHeader.astro` +
+`Portfolio.astro`), trellis re-checked clean (0/0/0), rebuilt, its
+tests re-run 11/11, then the full gate re-run green (`GATE_EXIT=0`,
+17:51→18:25 ≈ 34 min). Trellis's two test files (11 tests) were run
+standalone first — island 4/4, build-output 7/7 after three count
+fixes (the search circle ships once per card = 12, not 1;
+`hover:bg-brand-dark` is generated only if a class references it —
+this app never does, so the CSS assertion is
+`.hover:text-brand:hover`; and the credit line needed the space
+before `<a>` in `Footer.astro`) — then again after the stroke-*
+fix + rebuild, then inside the gate. `npx openspec validate --specs`
+run separately (95 passed). Provenance sweeps: `grep -ri -e colorlib
+-e monarch apps/trellis` (excl. node_modules/dist/.astro) = **0
+hits**, filename sweep (`-iname '*colorlib*' -o -iname '*monarch*'`)
+= **0 files**. Prettier `--check` clean on apps/trellis + spec. The
+lockfile registers the new workspace
+(`grep -c 'free-astro-templates/trellis'` package-lock.json = 2).
+
+Iteration 94 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/trellis`: Navbar / Portfolio / Footer /
+  BrandIcon): **brand header** static `.astro` (`BrandHeader.astro` —
+  bordered sage Compass circle + the "Trellis" wordmark with the
+  "Architecture Agency" tagline on `header#home`), **navbar** static
+  `.astro` (`Navbar.astro` — sticky `bg-charcoal` bar with the six
+  desktop links Home / About / Services / Portfolio / Blog / Contact,
+  `hidden lg:flex`) mounting the run's **only React island**
+  `NavControls.tsx` (`client:load`) for the interactive subtree —
+  the bordered "Dark mode" ↔ "Light mode" toggle flipping `.dark` on
+  `<html>`, the hamburger (`aria-label="Open menu"` + lucide Menu) and
+  the full-screen mobile menu (`id="mobile-menu"`, six links, closing
+  on the close control or a link click, mobile link classes merged
+  with the real `cn()`/tailwind-merge), **portfolio** static
+  `.astro` (`#portfolio`, sr-only h2 "Portfolio"): twelve cards
+  `trellis-1…12/640/480` (alt "Project 1…12", `h-[220px]`,
+  `loading="lazy"`) each dimming on hover behind an
+  `absolute inset-0` anchor (`aria-label="View Project N"`) with the
+  50px `bg-paper` search circle (lucide Search), **footer** static
+  `.astro` (`#contact`: brand blurb "Far far away…" + "Connect with
+  us" + three 50px social chips X / Facebook / Instagram via
+  `BrandIcon.astro`, "Navigation" column + heading-less Press /
+  Legal columns, then the `bg-charcoal` copyright bar `© 2026 Trellis
+  …` + "More templates at Component Dock" → `https://www.componentdock.com/`).
+  Tokens: sage `#8db1ab` + `brand-dark #7b9c96` + sage
+  `--color-primary-50…900` ramp (`#f4f8f7`→`#3b4f4a`) redeclared
+  after shared `tokens.css` (indigo asserted absent), ink
+  `#212529`, mist `#6c757d`, paper `#f8f9fa`, charcoal `#141b25`,
+  `@theme static` + `@custom-variant dark`, **Bootstrap system sans
+  stack on both axes — no Google Fonts link** (the original's own
+  stack; `fonts.googleapis.com` asserted absent). Exactly one island
+  asserted (`astro-island` = 1, `client="load"` = 1); everything
+  else static `.astro`. Spec `openspec/specs/template-trellis` (9
+  requirements / 11 scenarios / 8-item checklist `[x]`); TEMPLATES.md
+  — Monarch line 119 → `[x]`; README → 2928 total · done 129 · wip 0
+  · todo 2799; PIPELINE.md → iteration 94.
+
+## Previous gates (measured 2026-12-16, iteration 93 — `apps/cantilever`)
 
 | Gate             | Command                                                        | Result                                                                                                                                                                                 |
 | ---------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2442,13 +2515,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Monarch** → `apps/trellis` (react demo: componentdock-demo-trellis.surge.sh) — category "Architects"
-2. **Mosaic** → `apps/tessera` (react demo: componentdock-demo-tessera.surge.sh) — category "Architects"
-3. **Reshape** → `apps/chisel` (react demo: componentdock-demo-chisel.surge.sh) — category "Architects"
+1. **Mosaic** → `apps/tessera` (react demo: componentdock-demo-tessera.surge.sh) — category "Architects"
+2. **Reshape** → `apps/chisel` (react demo: componentdock-demo-chisel.surge.sh) — category "Architects"
+3. **Sparsh** → `apps/pinnacle` (react demo: componentdock-demo-pinnacle.surge.sh) — category "Architects"
 
-2,800 entries not started (README status: total 2928 · done 128 · wip 0 ·
-todo 2800 — measured from `node scripts/readme-status.mjs` after marking
-Maxitechture done). Duplicate source lines stay
+2,799 entries not started (README status: total 2928 · done 129 · wip 0 ·
+todo 2799 — measured from `node scripts/readme-status.mjs` after marking
+Monarch done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
