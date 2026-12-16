@@ -45,11 +45,125 @@
   `apps/manorly`; iteration 84 = `apps/terracotta`; iteration 85 =
   `apps/anvil`; iteration 86 = `apps/foyer`; iteration 87 = `apps/mint`;
   iteration 88 = `apps/gable`; iteration 89 = `apps/truss`; iteration 90 =
-  `apps/villa`.
-- **Current template:** `apps/villa` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/villa`; iteration 91 = `apps/maison`.
+- **Current template:** `apps/maison` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 90 — `apps/villa`)
+## Last gates (measured 2026-12-16, iteration 91 — `apps/maison`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                 |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 92 passed, 0 failed (all previous specs + `template-maison`)                                                                                                                           |
+| Astro check      | `npm run check` (`astro check` per app; maison = 20 files) | 0 errors, 0 warnings, 0 hints — all 92 apps clean (92 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate)                                                                                                                                                    |
+| Tests + coverage | `npx vitest run`                                           | 295 test files, 1643/1643 passed; coverage statements 100% (2138/2138), branches 100% (770/770), functions 100% (1181/1181), lines 100% (1954/1954) — "No files with missing coverage" |
+| Build            | `npm run build`                                            | exit 0; all 92 apps built (`Complete!` × 92); `apps/maison` 1 page → `dist/index.html` (35,350 B)                                                                                      |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+11:42:27→12:09:11 ≈ 27 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Maison's three test files (19
+tests) were run standalone first (19/19 via `npx vitest run apps/maison
+--coverage.enabled=false`, **first run — zero assertion fixes**), then
+again inside the gate after Prettier `--write` reformatted ten files
+(rebuilt with `npx rimraf apps/maison/dist` + `astro build` first — the
+build-output test reuses an existing `dist/`; 19/19 re-verified on the
+Prettier-formatted tree). `npx openspec validate --specs` run
+separately (92 passed). Provenance sweeps: `grep -ri colorlib
+apps/maison` (excl. node_modules/dist/.astro) = **0 hits** (exit 1),
+`grep -ri loaft apps/maison` = **0 hits** (exit 1 — the React
+reference's `Divider.tsx` carries a source-slug comment that was
+reworded), and filename sweep (`-iname '*colorlib*' -o -iname
+'*loaft*'`, excluding node_modules/dist/.astro) = **0 files**.
+Prettier `--check` clean on apps/maison + spec (after `--write`). The
+lockfile registers the new workspace (`grep -c
+'free-astro-templates/maison'` package-lock.json = 2).
+
+Iteration 91 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/maison`: Navbar / Hero / Divider /
+  Projects / Services / Testimonials / Counters / Blog / Cta / Footer /
+  BrandIcon): navbar island (sticky `bg-white/95 backdrop-blur` bar —
+  uppercase "Maison**.**" wordmark (`font-bold`, gold dot) → `#home`,
+  Home / Projects / Services / Blog / Contact hidden below `lg`, the
+  bordered gold "Dark mode" ↔ "Light mode" toggle flipping `.dark` on
+  `<html>`, hamburger → full-screen mobile menu `id="mobile-menu"`
+  closing on link click, lucide Menu/X inlined, mobile links merged
+  with the real `cn()`/tailwind-merge from `packages/ui`), hero
+  (`#home` `bg-white`: `maison-hero/720/640` photo alt "Maison
+  featured design" eager, "Precise Concept design" eyebrow, h1
+  "Precise Concept design for <span text-brand>Posh living</span>",
+  "If you are looking at blank cassettes…" paragraph, **static**
+  "Learn More About Precise Design" ButtonLink → `#projects` with the
+  ArrowRight glyph — merged class set resolved with the real
+  `tailwind-merge`, no island since the reference link has no
+  handler), divider (`aria-hidden` `h-3 w-full bg-brand` band), projects
+  (`#projects` `bg-white`: "We are Maison" eyebrow (×4 across the
+  page), "Here are some of Our Latest Works", 3 cards
+  `maison-proj-1…3/640/480` alt = card title + own blurb + "View
+  Details" → `#projects`), services (`#services` `bg-paper`: "Top
+  Services That We Offers", 3 cards Smart Kitchen Setup / Space
+  Planning / Lighting Design with UtensilsCrossed / Ruler / Lightbulb
+  geometry in `text-brand-dark` + "View Details" → `#services`),
+  testimonials (`#testimonials`: "What Our Priority Client's Say" +
+  the centred `bg-paper` figure — curly-quoted "Maison translated our
+  brief…" + "Olivia Carter — Homeowner"), counters
+  (`aria-label="Project counters"`: three `h-44 w-40` bordered tiles
+  1990 / Projects done · 50+ / Expert Members · 25+ / Achievements),
+  blog (`#blog`: "A Glimpse from Our Latest Blog", 3 cards
+  `maison-blog-1…3/640/400` alt = post title, meta rows CalendarDays
+  "Maison Studio on 29th Oct, 2018" ×3 / Heart "121 Likes" ×3 /
+  MessageCircle "05 Comments" ×3), cta (`#contact` `bg-brand`: "Join us
+  today without any hesitation" + dark "Learn More" ButtonLink →
+  `#home` with ArrowRight), footer (`bg-coal`: About Me blurb + **4**
+  social circles (aria-labelled) via `BrandIcon.astro`, Newsletter
+  blurb + **SubscribeForm island** (controlled `required` input,
+  submit prevented + cleared), Follow Me blurb + 2×2 icon-and-label
+  grid, `© 2026 Maison. All rights reserved.` + Component Dock credit
+  via `{' '}`). **Exactly 2 islands** asserted (`Navbar` +
+  `SubscribeForm`, both `client:load`); everything else static
+  `.astro`. Tokens: gold brand `#f5ca56` + `brand-dark #f8b600` +
+  gold primary ramp `#fdf8e8`→`#684118` redeclared after shared
+  `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff`
+  asserted absent), ink `#222222`/mist `#777777`/paper `#f9f9ff`/
+  coal `#000410`, `@theme static` + `@custom-variant dark`, **Roboto
+  300–700 (`--font-sans`) + Rajdhani 500–700 (`--font-display`) in one
+  Google Fonts link** — this design's own typefaces replace the shared
+  Inter stack on both axes. All five static ButtonLink class sets
+  (hero / services / projects / cta) and the island's Subscribe Button
+  set were resolved with the **real `tailwind-merge`** via the repo's
+  `cn()` (scratch script) and asserted verbatim. Spec
+  `openspec/specs/template-maison` (15 requirements / 19 scenarios /
+  14-item checklist `[x]`); TEMPLATES.md — Loaft (line 116) → `[x]`;
+  README → 2928 total · done 126 · wip 0 · todo 2802; PIPELINE.md →
+  iteration 91.
+- Gotchas found/fixed:
+  - The React reference's `Divider.tsx` opens with a comment naming the
+    source slug — reworded to "Solid gold divider band" so the
+    `grep -ri loaft` sweep stays 0 (the slug may never appear in app
+    files, comments included).
+  - Heading/section census measured before writing assertions: h1 = 1,
+    h2 = 5 (projects / services / testimonials / blog / cta), h3 = 12
+    (3 services + 3 projects + 3 blog + 3 footer columns), sections =
+    7 (the divider is a `<div>`, the counter band is a labelled
+    `<section>`); `>…</a>` nav labels all ship 1× (the footer's links
+    are social labels, not nav labels).
+  - The ArrowRight geometry ships **8×** (hero + 3 services + 3
+    projects + cta) and the four brand paths **2×** each (circle +
+    Follow Me grid); `href="#home"` = 11 (wordmark + nav + cta + 4
+    circles + 4 grid links), `#projects` = 5, `#services` = 4,
+    `#blog` / `#contact` = 1 each (nav only).
+  - Astro keeps authored newlines inside elements: prose joins assert
+    on `flat`, `>text</tag>` joins on `tight`, and the four CTA anchors
+    author text + icon on one source line so `>Learn More <svg`-style
+    joins survive Prettier's reflow (all re-verified after
+    `prettier --write` + rebuild).
+  - The shared blurb "If you are looking at blank cassettes on the
+    web…" ships **3×** (hero + projects intro + first service card)
+    and "View Details" **6×** (3 services + 3 projects).
+
+## Previous gates (measured 2026-12-16, iteration 90 — `apps/villa`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                          |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2073,13 +2187,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Loaft** → `apps/maison` (react demo: componentdock-demo-maison.surge.sh) — category "Architects"
-2. **Marga** → `apps/lintel` (react demo: componentdock-demo-lintel.surge.sh) — category "Architects"
-3. **Maxitechture** → `apps/cantilever` (react demo: componentdock-demo-cantilever.surge.sh) — category "Architects"
+1. **Marga** → `apps/lintel` (react demo: componentdock-demo-lintel.surge.sh) — category "Architects"
+2. **Maxitechture** → `apps/cantilever` (react demo: componentdock-demo-cantilever.surge.sh) — category "Architects"
+3. **Monarch** → `apps/trellis` (react demo: componentdock-demo-trellis.surge.sh) — category "Architects"
 
-2,803 entries not started (README status: total 2928 · done 125 · wip 0 ·
-todo 2803 — measured from `node scripts/readme-status.mjs` after marking
-Layal done). Duplicate source lines stay
+2,802 entries not started (README status: total 2928 · done 126 · wip 0 ·
+todo 2802 — measured from `node scripts/readme-status.mjs` after marking
+Loaft done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
