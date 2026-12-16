@@ -1,0 +1,37 @@
+---
+/**
+ * Hero — static band (`#home`): the seeded interior photograph under the
+ * reference's flat black overlay, the "Foyer / Interior Design" eyebrow,
+ * the single level-1 headline, one supporting sentence and the "Get
+ * Started" call to action. Zero client JS.
+ */
+const heroImage = 'https://picsum.photos/seed/foyer-hero/1600/900'
+
+// Shared ButtonLink (primary + md) merged with the reference's hero
+// overrides — resolved with the real tailwind-merge (repo `cn()`), exactly
+// as React's cn() renders it.
+const primaryClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-10 rounded-[5px] bg-brand px-8 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+---
+
+<section id="home" class="relative overflow-hidden bg-coal">
+  <img
+    src={heroImage}
+    alt="Elegant living room with designer furniture"
+    class="absolute inset-0 h-full w-full object-cover opacity-60"
+  />
+  <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 sm:py-40">
+    <p class="text-sm font-medium uppercase tracking-[3px] text-brand">Foyer / Interior Design</p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-6xl">
+      Precise concept design for stylish living
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl leading-relaxed text-white/70">
+      If you are looking at blank cassettes on the web, you may be very confused at the difference
+      in price. You may see some for as low as $.17 each.
+    </p>
+    <a href="#services" class={primaryClass}>
+      Get Started
+    </a>
+  </div>
+</section>

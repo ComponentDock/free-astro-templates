@@ -1,0 +1,67 @@
+---
+/**
+ * Testimonials — static band: the "Reviews" eyebrow, the "Testimonial
+ * from our Clients" heading and two figures — Quote glyph, quote text,
+ * seeded avatar, name and role. Zero client JS.
+ */
+import Icon from './Icon.astro'
+
+const quotePaths = [
+  'M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+  'M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+]
+
+const testimonials = [
+  {
+    quote:
+      'Hypnosis quit smoking methods maintain caused quite world over the last two decades. There is a lot of argument pertaining to',
+    name: 'Mark Alviro Wiens',
+    role: 'CEO, Interior Co.',
+    seed: 'foyer-mark-alviro-wiens',
+  },
+  {
+    quote:
+      'Accessories Here you can find the best computer accessory for your laptop, monitor, printer, scanner, speaker, projector, hardware.',
+    name: 'Lina Harrington',
+    role: 'Client, Dream Home',
+    seed: 'foyer-lina-harrington',
+  },
+]
+---
+
+<section class="bg-white py-16 dark:bg-gray-950 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-medium uppercase tracking-[3px] text-brand">Reviews</p>
+      <h2 class="mt-2 font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+        Testimonial from our Clients
+      </h2>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      {testimonials.map((testimonial) => (
+        <figure class="rounded-lg bg-paper p-8 dark:bg-gray-900">
+          <Icon paths={quotePaths} class="h-8 w-8 text-brand" />
+          <blockquote class="mt-4 text-sm leading-relaxed text-ink/70 dark:text-white/70">
+            {testimonial.quote}
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-4">
+            <img
+              src={`https://picsum.photos/seed/${testimonial.seed}/64/64`}
+              alt={`Portrait of ${testimonial.name}`}
+              class="h-12 w-12 rounded-full object-cover"
+            />
+            <div>
+              <p class="font-display text-sm font-bold text-ink dark:text-white">
+                {testimonial.name}
+              </p>
+              <p class="text-xs font-medium uppercase tracking-wide text-brand">
+                {testimonial.role}
+              </p>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

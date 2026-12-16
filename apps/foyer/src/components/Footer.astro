@@ -1,0 +1,75 @@
+---
+/**
+ * Footer — static band (`#contact`): the About Us column, the
+ * Newsletter column hosting the SubscribeForm island (controlled input),
+ * the Follow Us column with four social circles via `BrandIcon.astro`
+ * and the quick-link list, then the copyright line and the Component
+ * Dock credit. Only the form itself ships client JS.
+ */
+import BrandIcon from './BrandIcon.astro'
+import SubscribeForm from './SubscribeForm'
+
+const socials: { label: string; name: 'facebook' | 'x' | 'linkedin' | 'instagram' }[] = [
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+  { label: 'Instagram', name: 'instagram' },
+]
+
+const quickLinks = ['Home', 'About', 'Services', 'Projects', 'Blog', 'Contact']
+---
+
+<footer id="contact" class="bg-coal py-16 text-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-3">
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">About Us</h3>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">
+          If you own an Iphone, you’ve probably already worked out how much fun it is to use it to
+          watch movies-it has that.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">Newsletter</h3>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">Stay update with our latest</p>
+        <SubscribeForm client:load />
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">Follow Us</h3>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">Let us be social</p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-brand hover:text-brand"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+        <ul class="mt-6 space-y-2 text-sm text-white/60">
+          {quickLinks.map((label) => (
+            <li>
+              <a href={`#${label.toLowerCase()}`} class="transition-colors hover:text-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-8 text-center text-xs text-white/50 sm:flex-row sm:text-left">
+      <p>Copyright © 2026 Foyer. All rights reserved.</p>
+      <p>
+        More templates at{' '}
+        <a href="https://www.componentdock.com/" class="transition-colors hover:text-white">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

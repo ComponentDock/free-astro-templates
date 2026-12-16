@@ -1,0 +1,30 @@
+---
+/**
+ * Cta — static band: the dark "Looking for a quality and affordable
+ * interior design?" call to action with the "Request quote now" link
+ * targeting `#contact` (the footer). Zero client JS.
+ */
+
+// Shared ButtonLink (primary + md) merged with the reference's CTA
+// overrides — resolved with the real tailwind-merge (repo `cn()`), exactly
+// as React's cn() renders it.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 shrink-0 rounded-[5px] bg-brand px-8 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+---
+
+<section class="bg-coal py-16">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 text-center sm:px-6 lg:flex-row lg:text-left">
+    <div>
+      <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+        Looking for a quality and affordable interior design?
+      </h2>
+      <p class="mt-3 max-w-2xl leading-relaxed text-white/60">
+        Inappropriate behavior is often laughed off as “boys will be boys,” women face higher
+        conduct standards especially in the workplace.
+      </p>
+    </div>
+    <a href="#contact" class={ctaClass}>
+      Request quote now
+    </a>
+  </div>
+</section>
