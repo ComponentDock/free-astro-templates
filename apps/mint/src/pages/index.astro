@@ -1,0 +1,50 @@
+---
+/**
+ * Page shell — Nunito Sans via Google Fonts (the reference's typeface),
+ * the static document title and the section composition. Two React islands
+ * ship: Navbar (dark flip + mobile menu) and SubscribeForm (the footer's
+ * controlled newsletter input), both client:load. Every band around them
+ * is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import WhyUs from '../components/WhyUs.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Works from '../components/Works.astro'
+import Blog from '../components/Blog.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Mint — Architecture & Interior Design Template'
+const description =
+  'Mint — a free interior design and decorating template with a hero, service cards, why-us FAQ, testimonials, works gallery, blog posts, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Services />
+      <WhyUs />
+      <Testimonials />
+      <Works />
+      <Blog />
+    </main>
+    <Footer />
+  </body>
+</html>

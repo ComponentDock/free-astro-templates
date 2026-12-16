@@ -1,0 +1,37 @@
+---
+/**
+ * Works — static band (`#works`): the "Portfolio" eyebrow, the "Our
+ * Works" heading and four seeded project cards with a gradient caption
+ * overlay. Zero client JS.
+ */
+const works = [
+  { title: 'Pool Decor', alt: 'Indoor pool with teal mosaic tiles' },
+  { title: 'Seat Decor', alt: 'Lounge seating with soft fabrics' },
+  { title: 'Intuitive Idea', alt: 'Bright open-plan interior concept' },
+  { title: 'Decorations', alt: 'Stylish decorative accents in a living room' },
+] as const
+---
+
+<section id="works" class="bg-paper py-20 dark:bg-gray-900 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-center text-sm font-bold uppercase tracking-[3px] text-brand-dark">Portfolio</p>
+    <h2 class="mt-3 text-center font-display text-4xl font-black uppercase text-ink dark:text-white">
+      Our Works
+    </h2>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2">
+      {works.map((work, index) => (
+        <article class="group relative overflow-hidden rounded-2xl bg-coal">
+          <img
+            src={`https://picsum.photos/seed/mint-work-${index + 1}/800/560`}
+            alt={work.alt}
+            class="h-80 w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-70"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+            <h3 class="font-display text-lg font-bold uppercase text-white">{work.title}</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

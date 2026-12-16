@@ -1,0 +1,48 @@
+---
+/**
+ * WhyUs — static band (`#why-us`): the "Why choose us" eyebrow, the
+ * "Why Us" heading and four numbered FAQ cards, each with the
+ * CheckCircle2 glyph rendered by `Icon.astro`. Zero client JS.
+ */
+import Icon from './Icon.astro'
+
+const answer =
+  'Magnam iure fugit recusandae nobis a amet, officiis laboriosam repudiandae? Quis nostrum numquam ducimus quo ab laboriosam qui expedita.'
+
+const faqs = [
+  { question: '1. What Should I Do If My Interior Broken?', answer },
+  { question: '2. What Is Your Location?', answer },
+  { question: '3. Robus Building', answer },
+  { question: '4. What Is Your Main Services?', answer },
+] as const
+
+// lucide CheckCircle2 (circle-check-big) geometry.
+const checkPaths = ['M21.801 10A10 10 0 1 1 17 3.335', 'm9 11 3 3L22 4']
+---
+
+<section id="why-us" class="bg-paper py-20 dark:bg-gray-900 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-center text-sm font-bold uppercase tracking-[3px] text-brand-dark">
+      Why choose us
+    </p>
+    <h2 class="mt-3 text-center font-display text-4xl font-black uppercase text-ink dark:text-white">
+      Why Us
+    </h2>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2">
+      {faqs.map((faq) => (
+        <div class="rounded-2xl border border-black/5 bg-white p-8 dark:border-white/10 dark:bg-gray-950">
+          <div class="flex items-start gap-4">
+            <Icon paths={checkPaths} class="mt-1 h-6 w-6 shrink-0 text-brand-dark" />
+            <div>
+              <h3 class="font-display text-base font-bold uppercase leading-snug text-ink dark:text-white">
+                {faq.question}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-mist dark:text-gray-400">{faq.answer}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

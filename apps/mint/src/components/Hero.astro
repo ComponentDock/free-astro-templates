@@ -1,0 +1,37 @@
+---
+/**
+ * Hero — static band (`#home`): the seeded interior photograph under the
+ * reference's flat teal wash, the "Interior Design Studio" eyebrow, the
+ * single level-1 headline, one supporting sentence and the "Get
+ * Started" call to action. Zero client JS.
+ */
+const heroImage = 'https://picsum.photos/seed/mint-hero/1600/900'
+
+// Shared ButtonLink (primary + md) merged with the reference's hero
+// overrides — resolved with the real tailwind-merge (repo `cn()`), exactly
+// as React's cn() renders it.
+const heroCtaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-10 rounded-full bg-brand px-10 py-4 font-sans text-sm font-bold uppercase tracking-wide text-ink hover:bg-brand-dark hover:text-white'
+---
+
+<section id="home" class="relative overflow-hidden bg-coal">
+  <img
+    src={heroImage}
+    alt="Bright living room with teal accents"
+    class="absolute inset-0 h-full w-full object-cover opacity-80"
+  />
+  <div class="absolute inset-0 bg-brand/30 mix-blend-multiply" aria-hidden="true"></div>
+  <div class="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-32 text-center sm:px-6 sm:py-44">
+    <p class="text-sm font-bold uppercase tracking-[4px] text-white/80">Interior Design Studio</p>
+    <h1 class="mt-5 max-w-3xl font-display text-4xl font-black uppercase leading-tight text-white sm:text-6xl">
+      Experience Interior Design
+    </h1>
+    <p class="mt-6 max-w-xl leading-relaxed text-white/80">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+      labore et dolore magna aliqua.
+    </p>
+    <a href="#service" class={heroCtaClass}>
+      Get Started
+    </a>
+  </div>
+</section>
