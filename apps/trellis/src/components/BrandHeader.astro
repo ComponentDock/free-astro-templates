@@ -1,0 +1,38 @@
+---
+/**
+ * Brand header — static `.astro`: the centered compass-icon circle,
+ * the "Trellis" wordmark and the "Architecture Agency" tagline. No
+ * behaviour, so no island.
+ */
+---
+
+<header id="home" class="bg-white dark:bg-gray-950">
+  <div class="mx-auto flex max-w-6xl items-center justify-center gap-3 px-4 py-6 sm:px-6">
+    <span class="flex h-12 w-12 items-center justify-center rounded-full border border-brand text-brand">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="h-6 w-6"
+        aria-hidden="true"
+      >
+        {/* lucide Compass */}
+        <circle cx="12" cy="12" r="10"></circle>
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+      </svg>
+    </span>
+    <a
+      href="#home"
+      class="font-display text-2xl font-bold uppercase tracking-tight text-ink dark:text-white"
+    >
+      Trellis
+      <small class="block text-center text-xs font-medium normal-case tracking-wide text-mist dark:text-white/60">
+        Architecture Agency
+      </small>
+    </a>
+  </div>
+</header>

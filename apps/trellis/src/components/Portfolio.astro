@@ -1,0 +1,53 @@
+---
+/**
+ * Portfolio — static `.astro`: twelve seeded project cards, each
+ * dimming on hover behind an overlay anchor that reveals the 50px
+ * search circle. No state, so no island.
+ */
+const projects = Array.from({ length: 12 }, (_, index) => ({
+  id: index + 1,
+  seed: `trellis-${index + 1}`,
+  title: `Project ${index + 1}`,
+}))
+---
+
+<section id="portfolio" class="bg-white py-5 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <h2 class="sr-only">Portfolio</h2>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {projects.map((project) => (
+        <article class="group relative h-[220px] overflow-hidden bg-charcoal">
+          <img
+            src={`https://picsum.photos/seed/${project.seed}/640/480`}
+            alt={project.title}
+            loading="lazy"
+            class="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-30"
+          />
+          <a
+            href="#portfolio"
+            aria-label={`View ${project.title}`}
+            class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          >
+            <span class="flex h-[50px] w-[50px] items-center justify-center rounded-full bg-paper text-ink">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-5 w-5"
+                aria-hidden="true"
+              >
+                {/* lucide Search */}
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

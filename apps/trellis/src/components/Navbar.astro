@@ -1,0 +1,37 @@
+---
+/**
+ * Navbar — static `.astro` bar (charcoal, sticky, the six desktop
+ * section anchors) mounting the NavControls island for the
+ * interactive subtree: dark-mode flip, hamburger, mobile menu.
+ */
+import NavControls from './NavControls'
+
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#home' },
+  { label: 'Services', href: '#home' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Blog', href: '#home' },
+  { label: 'Contact', href: '#contact' },
+] as const
+---
+
+<nav
+  aria-label="Primary"
+  class="sticky top-0 z-50 border-t border-black/5 bg-charcoal dark:border-white/10 dark:bg-gray-900"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <div class="hidden items-center gap-1 lg:flex">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="px-4 py-2 text-sm font-medium uppercase tracking-wide text-white/70 transition-colors hover:text-brand"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <NavControls client:load />
+  </div>
+</nav>

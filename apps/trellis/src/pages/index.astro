@@ -1,0 +1,36 @@
+---
+/**
+ * Page shell — the Bootstrap system sans stack (the reference's own
+ * typeface, no Google Fonts link), the static document title and the
+ * section composition. Exactly one React island ships: NavControls
+ * (dark-mode flip + hamburger + mobile menu). Everything else is
+ * static `.astro` markup.
+ */
+import '../styles/global.css'
+import BrandHeader from '../components/BrandHeader.astro'
+import Navbar from '../components/Navbar.astro'
+import Portfolio from '../components/Portfolio.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Trellis — Architecture Template'
+const description =
+  'Trellis — a free architecture portfolio template with a brand header, dark navigation bar, a twelve-image portfolio grid, and a footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <BrandHeader />
+    <Navbar />
+    <main class="flex-1">
+      <Portfolio />
+    </main>
+    <Footer />
+  </body>
+</html>
