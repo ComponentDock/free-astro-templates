@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the reference uses
+   a class toggle too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand gold, brand-dark, ink, mist, paper, coal and the gold primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's gold ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Maison brand palette — measured from the reference stylesheet
+     (css/style.css): gold #f5ca56 accents + hover #f8b600. */
+  --color-brand: #f5ca56;
+  --color-brand-dark: #f8b600;
+
+  /* Ink — headings (#222222 from the original). */
+  --color-ink: #222222;
+
+  /* Mist — muted body text (#777777 from the original). */
+  --color-mist: #777777;
+
+  /* Paper — light section backgrounds (#f9f9ff from the original). */
+  --color-paper: #f9f9ff;
+
+  /* Coal — dark footer band (#000410 from the original). */
+  --color-coal: #000410;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand gold. */
+  --color-primary-50: #fdf8e8;
+  --color-primary-100: #fbf0c9;
+  --color-primary-200: #f8e19a;
+  --color-primary-300: #f5ca56;
+  --color-primary-400: #f0b22b;
+  --color-primary-500: #d99a17;
+  --color-primary-600: #b87d12;
+  --color-primary-700: #946113;
+  --color-primary-800: #7a4e16;
+  --color-primary-900: #684118;
+
+  /* Original fonts: "Roboto" (body) + "Rajdhani" (display) via Google
+     Fonts in the page head — this design's own typefaces replace the
+     shared Inter stack on both axes. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

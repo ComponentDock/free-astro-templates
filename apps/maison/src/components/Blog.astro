@@ -1,0 +1,86 @@
+---
+/**
+ * Blog — `#blog` white band: eyebrow, heading and three cards (seeded
+ * photo with the post title as alt, meta row with CalendarDays / Heart /
+ * MessageCircle glyphs, h3 title, blurb).
+ */
+import Icon from './Icon.astro'
+
+const calendar = [
+  'M8 2v3',
+  'M16 2v3',
+  'M3 9h18',
+  'M8 13h.01',
+  'M12 13h.01',
+  'M16 13h.01',
+  'M8 17h.01',
+  'M12 17h.01',
+  'M16 17h.01',
+]
+const calendarRects = [{ x: 3, y: 3, width: 18, height: 18, rx: 2 }]
+const heart = [
+  'M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5',
+]
+const messageCircle = [
+  'M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719',
+]
+
+const posts = [
+  {
+    title: 'Kitchen of the Future',
+    blurb:
+      'Smart appliances and warm materials are redefining how the busiest room in the house works.',
+    seed: 'maison-blog-1',
+  },
+  {
+    title: 'Lighting a Loft, Room by Room',
+    blurb: 'A practical guide to layering ambient, task, and accent light across open-plan spaces.',
+    seed: 'maison-blog-2',
+  },
+  {
+    title: 'Materials That Age Beautifully',
+    blurb: 'Why natural stone, timber, and brass earn their keep in homes designed for decades.',
+    seed: 'maison-blog-3',
+  },
+]
+---
+
+<section id="blog" class="bg-white py-20 dark:bg-gray-950 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-brand-dark">We are Maison</p>
+    <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-5xl">
+      A Glimpse from Our Latest Blog
+    </h2>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <article class="border border-black/10 bg-white dark:border-white/10 dark:bg-gray-900">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/640/400`}
+            alt={post.title}
+            class="aspect-[8/5] w-full object-cover"
+            loading="lazy"
+          />
+          <div class="p-6">
+            <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mist dark:text-white/60">
+              <span class="inline-flex items-center gap-1">
+                <Icon paths={calendar} rects={calendarRects} class="h-3 w-3" /> Maison Studio on
+                29th Oct, 2018
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <Icon paths={heart} class="h-3 w-3" /> 121 Likes
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <Icon paths={messageCircle} class="h-3 w-3" /> 05 Comments
+              </span>
+            </p>
+            <h3 class="mt-4 font-display text-xl font-bold text-ink dark:text-white">
+              {post.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-mist dark:text-white/60">{post.blurb}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

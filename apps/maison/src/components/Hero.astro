@@ -1,0 +1,40 @@
+---
+/**
+ * Hero — `#home` white band: the seeded 9:8 photo, the "Precise Concept
+ * design" eyebrow, the level-1 heading with the brand-coloured "Posh
+ * living", the blurb and the static "Learn More About Precise Design"
+ * link (the reference gives it no handler — no island). Class set
+ * resolved by the real tailwind-merge (shared ButtonLink primary + md).
+ */
+import Icon from './Icon.astro'
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 rounded-none bg-brand px-8 py-4 text-sm font-bold uppercase text-ink transition-colors hover:bg-brand-dark'
+---
+
+<section id="home" class="bg-white dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 sm:py-32 lg:grid-cols-2">
+    <img
+      src="https://picsum.photos/seed/maison-hero/720/640"
+      alt="Maison featured design"
+      class="aspect-[9/8] w-full object-cover"
+      loading="eager"
+    />
+    <div>
+      <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-brand-dark">
+        Precise Concept design
+      </p>
+      <h1 class="font-display text-4xl font-bold leading-tight text-ink dark:text-white sm:text-6xl">
+        Precise Concept design for <span class="text-brand">Posh living</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-mist dark:text-white/60">
+        If you are looking at blank cassettes on the web, you may be very confused at the difference
+        in price. You may see some for as low as $17 each.
+      </p>
+      <a href="#projects" class={ctaClass}>
+        Learn More About Precise Design <Icon paths={arrowRight} class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</section>

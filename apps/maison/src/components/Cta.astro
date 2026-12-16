@@ -1,0 +1,24 @@
+---
+/**
+ * Cta — `#contact` gold band: the headline and the dark "Learn More"
+ * link → `#home` with the ArrowRight glyph (static — the reference's
+ * button has no handler). Class set resolved by the real tailwind-merge
+ * (shared ButtonLink primary + md).
+ */
+import Icon from './Icon.astro'
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-none bg-ink px-8 py-4 text-sm font-bold uppercase text-white transition-colors hover:bg-black'
+---
+
+<section id="contact" class="bg-brand py-16 sm:py-20">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 text-center sm:px-6 lg:flex-row lg:text-left">
+    <h2 class="font-display text-3xl font-bold text-ink sm:text-4xl">
+      Join us today without any hesitation
+    </h2>
+    <a href="#home" class={ctaClass}>
+      Learn More <Icon paths={arrowRight} class="h-4 w-4" />
+    </a>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+---
+/**
+ * Projects — `#projects` white band: eyebrow, heading, blurb and three
+ * cards (seeded photo with the title as alt, h3 title, blurb, static
+ * "View Details" link → `#projects`). Class set resolved by the real
+ * tailwind-merge (shared ButtonLink primary + md).
+ */
+import Icon from './Icon.astro'
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+const linkClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-4 rounded-none bg-brand px-6 py-3 text-xs font-bold uppercase text-ink transition-colors hover:bg-brand-dark'
+
+const projects = [
+  {
+    title: 'Smart Kitchen Setup with Vintage Style',
+    blurb: 'A modern kitchen reimagined with vintage materials and warm lighting.',
+    seed: 'maison-proj-1',
+  },
+  {
+    title: 'Minimal Living Room Concept',
+    blurb: 'Clean lines, soft neutrals, and furniture designed around daily rituals.',
+    seed: 'maison-proj-2',
+  },
+  {
+    title: 'Loft Renovation for Posh Living',
+    blurb: 'An open-plan loft balancing raw structure with refined finishes.',
+    seed: 'maison-proj-3',
+  },
+]
+---
+
+<section id="projects" class="bg-white py-20 dark:bg-gray-950 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-brand-dark">We are Maison</p>
+    <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-5xl">
+      Here are some of Our Latest Works
+    </h2>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-mist dark:text-white/60">
+      If you are looking at blank cassettes on the web, you may be very confused at the difference
+      in price.
+    </p>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <article class="group">
+          <img
+            src={`https://picsum.photos/seed/${project.seed}/640/480`}
+            alt={project.title}
+            class="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+          />
+          <h3 class="mt-5 font-display text-xl font-bold text-ink dark:text-white">
+            {project.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-mist dark:text-white/60">{project.blurb}</p>
+          <a href="#projects" class={linkClass}>
+            View Details <Icon paths={arrowRight} class="h-3 w-3" />
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
