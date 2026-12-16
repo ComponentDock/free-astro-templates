@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 90 (2026-12-16). Iteration 0 = bootstrap (reference port
+- **Iteration:** 92 (2026-12-16). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -45,11 +45,138 @@
   `apps/manorly`; iteration 84 = `apps/terracotta`; iteration 85 =
   `apps/anvil`; iteration 86 = `apps/foyer`; iteration 87 = `apps/mint`;
   iteration 88 = `apps/gable`; iteration 89 = `apps/truss`; iteration 90 =
-  `apps/villa`; iteration 91 = `apps/maison`.
-- **Current template:** `apps/maison` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/villa`; iteration 91 = `apps/maison`; iteration 92 =
+  `apps/lintel`.
+- **Current template:** `apps/lintel` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 91 — `apps/maison`)
+## Last gates (measured 2026-12-16, iteration 92 — `apps/lintel`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                 |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 93 passed, 0 failed (all previous specs + `template-lintel`)                                                                                                                           |
+| Astro check      | `npm run check` (`astro check` per app; lintel = 22 files) | 0 errors, 0 warnings, 0 hints — all 93 apps clean (93 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate; standalone `npx eslint apps/lintel` also exit 0 after one fix)                                                                                     |
+| Tests + coverage | `npx vitest run`                                           | 301 test files, 1673/1673 passed; coverage statements 100% (2188/2188), branches 100% (784/784), functions 100% (1215/1215), lines 100% (2003/2003) — "No files with missing coverage" |
+| Build            | `npm run build`                                            | exit 0; all 93 apps built (`Complete!` × 93); `apps/lintel` 1 page → `dist/index.html` (36,931 B)                                                                                      |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+13:37→14:09 ≈ 32 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Lintel's six test files (30 tests)
+were run standalone first — first run 28/30 with two failures, fixed
+(see gotchas), then 30/30 — and again after Prettier `--write`
+reformatted six app files (rebuilt with `npx rimraf apps/lintel/dist` +
+`astro build` first — the build-output test reuses an existing `dist/`):
+30/30 re-verified on the Prettier-formatted tree, then once more inside
+the gate (test phase 265.72s). `npx openspec validate --specs` run
+separately (93 passed). Provenance sweeps: `grep -ri colorlib
+apps/lintel` (excl. node_modules/dist/.astro) = **0 hits** (exit 1),
+`grep -ri marga apps/lintel` = **0 hits** (exit 1 — the picsum seeds
+carry `lintel-<n>`, not the source slug), and filename sweep
+(`-iname '*colorlib*' -o -iname '*marga*'`, excluding
+node_modules/dist/.astro) = **0 files**. Prettier `--check` clean on
+apps/lintel + spec (after `--write`). The lockfile registers the new
+workspace (`grep -c 'free-astro-templates/lintel'` package-lock.json =
+2).
+
+Iteration 92 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/lintel`: Navbar / Hero / About /
+  Services / Projects / Testimonials / Blog / Footer / BrandIcon):
+  navbar island (sticky `bg-white/95 backdrop-blur` bar with the
+  reference's `lg:grid lg:grid-cols-[1fr_auto_1fr]` — left nav Home /
+  Projects / Services, the centred uppercase "Lintel**.**" wordmark
+  (teal dot) → `#home`, right nav About / Blog / Contact; the bordered
+  teal "Dark mode" ↔ "Light mode" toggle flipping `.dark` on `<html>`,
+  hamburger → full-screen mobile menu `id="mobile-menu"` with all six
+  links closing on link click, lucide Menu/X inlined, mobile links
+  merged with the real `cn()`/tailwind-merge from `packages/ui`),
+  hero island (`#home` `bg-slate` `min-h-[560px]`: a 3-slide carousel
+  `lintel-hero-1…3/1600/900` whose alt = the slide headline, inactive
+  slides `opacity-0` + `aria-hidden`; the white `shadow-xl` card with
+  the active h1 ("We Are Specialist In The Field of Architect" /
+  "Design That Makes You Feel At Home" / "Ready To Start Your Home"),
+  its subtext and the "Contact Us" ButtonLink → `#contact`; prev/next
+  chevron circles + three slide dots with wrap-around), about (`#about`
+  `bg-paper`: the **static** text card — "Welcome To <br /> Our
+  Company", two lorem paragraphs, "Bruce Smith / Founder, CEO" — beside
+  the **AboutGallery island** `lintel-about-1…3/960/600` alt
+  "Architectural interior view one/two/three" with prev/next chevrons
+  - dots), services (`#services` white: "What We Do" + 6 cards Creative
+    Stairs / Kitchen Design / Lamp Decoration / Interior Blueprint /
+    Dinning Table / Modern Design with Layers / ChefHat / Lamp /
+    PencilRuler / UtensilsCrossed / Palette geometry via `Icon.astro`
+    (Palette = 1 path + 4 filled `currentColor` circles), the shared
+    blurb ×6, h3 title links → `#services`), projects (`#projects`
+    white: "Our Projects" + the "View All Projects" ArrowRight link, 4
+    cards `lintel-proj-1…4/640/480` alt "Downside Up House project
+    photo" ×4 — cards 1/4 `aspect-[4/5]`, cards 2/3 `aspect-[4/3]` — h3
+    "Downside Up House" + "Melbourne, Australia"), testimonials island
+    (`#testimonials` `bg-paper`: the `bg-brand` circle with the lucide
+    Quote geometry, then the 3-quote blockquote carousel — Mike Dorney /
+    James Smith / Mike Dorney, all "CEO and Co-Founder" — prev/next
+    chevrons + dots), blog (`#blog` white: "Blog and Updates" + the
+    subtext, 4 `border-t-2 border-slate/10` cards all "September 30,
+    2019" / "Iusto quos veniam magni totam" + "Read More" ArrowRight →
+    `#blog`), footer (`#contact` `bg-coal`: About Us blurb / Features 5
+    links → `#home` / Subscribe to Newsletter blurb + **SubscribeForm
+    island** (controlled `required` input placeholder "Enter Email",
+    submit prevented + cleared) / Follow Us blurb + 4 social circles via
+    `BrandIcon.astro`, `© 2026 Lintel. All rights reserved.` + Component
+    Dock credit via `{' '}`). **Exactly 5 islands** asserted (`Navbar`,
+    `Hero`, `AboutGallery`, `Testimonials`, `SubscribeForm`, all
+    `client:load`); everything else static `.astro`. Tokens: teal
+    `#43ab92` + `brand-dark #36907b` + teal primary ramp
+    `#effaf7`→`#234d45` redeclared after shared `tokens.css` (indigo
+    `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted absent), ink
+    `#212529`/mist `#666666`/paper `#f8f9fa`/coal `#c9ccd4`/slate
+    `#364d59`, `@theme static` + `@custom-variant dark`, **DM Sans
+    300–700 on both `--font-sans` and `--font-display` in one Google
+    Fonts link** (this design's own typeface replaces the shared Inter
+    stack on both axes). Both shared-component class sets — the hero
+    ButtonLink (`… focus-visible:ring-primary-500/40 h-10 mt-8
+rounded-none bg-brand px-8 …`) and the island's Subscribe Button
+    (`… disabled:opacity-50 … h-10 rounded-none bg-brand px-5 …`) —
+    resolved with the **real `tailwind-merge`** via the repo's `cn()`
+    (scratch script) and asserted verbatim. Build output asserts 1 h1 /
+    4 h2 / 18 h3 / 0 h4, 6 sections, 5 islands, 10 seeded photos, 0
+    empty alts. Spec `openspec/specs/template-lintel` (13 requirements /
+    19 scenarios / 12-item checklist `[x]`); TEMPLATES.md — Marga (line
+  117. → `[x]` (duplicates 447 / 1160 stay `[ ]` per rule); README →
+       2928 total · done 127 · wip 0 · todo 2801; PIPELINE.md → iteration
+  92)
+- Gotchas found/fixed:
+  - `getAllByRole('img')` returns only the **active** carousel image —
+    the inactive slides/photos carry `aria-hidden="true"` and leave the
+    accessibility tree; both the Hero and AboutGallery "active image"
+    tests failed (28/30) until they switched to
+    `container.querySelectorAll('img')` (30/30, zero other fixes).
+  - `posts.map((post, i) =>` in Blog.astro broke **both** `astro
+check` (ts6133 unused `i`) and ESLint (`no-unused-vars`) — dropped
+    the index (static Astro maps need no key).
+  - `Contact Us` ships **2×** (hero CTA + the footer Features item) —
+    asserted on `flat` as 2, not 1.
+  - `fill="currentColor"` ships **8×** (4 Palette circles + the 4
+    BrandIcon `<svg>` roots); `aria-hidden="false"` ships **2×** (one
+    active image per carousel).
+  - ChevronLeft / ChevronRight geometry ships **3×** each (one per
+    carousel: hero, about, testimonials); ArrowRight **5×** (View All
+    Projects + 4 Read More).
+  - Heading/section census measured before writing assertions: h1 = 1,
+    h2 = 4 (about / services / projects / blog), h3 = 18 (6 services +
+    4 projects + 4 blog + 4 footer columns), sections = 6 (the footer
+    is a `<footer>`).
+  - Anchor census: `#home` = 11 (wordmark + nav + 5 features + 4
+    socials), `#projects` = 10 (nav + view-all + 4 image links + 4
+    titles), `#blog` = 9, `#services` = 7, `#contact` = 2 (nav + hero
+    CTA), `#about` = 1 (nav only).
+  - Astro keeps authored newlines inside elements: prose joins assert
+    on `flat`, `>text</tag>` joins on `tight` (the About h2's `<br />`
+    ships as authored "Welcome To" / "Our Company" text nodes).
+
+## Previous gates (measured 2026-12-16, iteration 91 — `apps/maison`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                 |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
