@@ -1,0 +1,64 @@
+---
+/**
+ * Footer band — static `.astro`: the three columns (About Me, Newsletter,
+ * Follow Me), the social circles and the copyright + Component Dock
+ * credit. The newsletter form inside the second column is the
+ * NewsletterForm React island.
+ */
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from './NewsletterForm'
+
+const socials: {
+  label: 'Facebook' | 'X' | 'Instagram' | 'LinkedIn'
+  name: 'facebook' | 'x' | 'instagram' | 'linkedin'
+}[] = [
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'X', name: 'x' },
+  { label: 'Instagram', name: 'instagram' },
+  { label: 'LinkedIn', name: 'linkedin' },
+]
+---
+
+<footer id="contact" class="bg-charcoal py-16 text-white dark:bg-gray-900">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+    <div>
+      <h3 class="font-display text-lg font-bold uppercase">About Me</h3>
+      <p class="mt-4 text-sm leading-relaxed text-white/60">
+        Cantilever is an architecture and interior design studio crafting precise, stylish living
+        spaces — from first concept to final detail.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold uppercase">Newsletter</h3>
+      <p class="mt-4 text-sm leading-relaxed text-white/60">Stay updated with our latest trends.</p>
+      <NewsletterForm client:load />
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold uppercase">Follow Me</h3>
+      <p class="mt-4 text-sm leading-relaxed text-white/60">Let us be social.</p>
+      <div class="mt-5 flex items-center gap-3">
+        {socials.map((social) => (
+          <a
+            href="#home"
+            aria-label={social.label}
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:bg-brand hover:text-white"
+          >
+            <BrandIcon name={social.name} class="h-4 w-4" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/10 px-4 pt-8 text-center text-xs text-white/50 sm:flex-row sm:px-6 sm:text-left">
+    <p>© 2026 Cantilever. All rights reserved.</p>
+    <p>
+      More templates at{' '}
+      <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+        Component Dock
+      </a>
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the reference uses
+   a class toggle too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand lime, brand-dark, ink, mist, paper, charcoal and the lime primary
+   ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's lime ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Cantilever brand palette — measured from the reference stylesheet
+     (css/style.css): lime #a7cb00 accents (45 references). Hover shade
+     #8fae00 approximates Bootstrap's 7.5% darken of the primary. */
+  --color-brand: #a7cb00;
+  --color-brand-dark: #8fae00;
+
+  /* Ink — headings (#222222 from the original). */
+  --color-ink: #222222;
+
+  /* Mist — muted body text (#777777 from the original). */
+  --color-mist: #777777;
+
+  /* Paper — light section backgrounds (#f9f9ff from the original). */
+  --color-paper: #f9f9ff;
+
+  /* Charcoal — dark hero overlay and footer band. */
+  --color-charcoal: #1f1f1f;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand lime. */
+  --color-primary-50: #f8fceb;
+  --color-primary-100: #eef8cd;
+  --color-primary-200: #ddef9c;
+  --color-primary-300: #c8e45f;
+  --color-primary-400: #b2d92f;
+  --color-primary-500: #a7cb00;
+  --color-primary-600: #8fae00;
+  --color-primary-700: #778f00;
+  --color-primary-800: #5c7000;
+  --color-primary-900: #495800;
+
+  /* Original fonts: "Heebo" (display) + "Roboto" (body) — this design's
+     own typefaces replace the shared Inter stack on both axes, linked via
+     Google Fonts in the page head. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Heebo', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

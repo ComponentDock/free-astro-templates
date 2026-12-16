@@ -1,0 +1,38 @@
+---
+/**
+ * Hero — static band (`#home`): the seeded photo under the 60% charcoal
+ * overlay, the uppercase h1, blurb and the "Get Started" ButtonLink →
+ * `#contact` (shared ButtonLink classes resolved with the real
+ * tailwind-merge via `cn()`). Zero client JS — the reference hero has no
+ * carousel.
+ */
+import { cn } from '@free-astro-templates/ui'
+
+const ctaClass = cn(
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium',
+  'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+  'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40',
+  'h-10 px-4 text-sm',
+  'mt-8 rounded bg-brand px-8 py-4 text-xs font-bold uppercase text-white transition-colors hover:bg-brand-dark',
+)
+---
+
+<section id="home" class="relative overflow-hidden bg-charcoal">
+  <img
+    src="https://picsum.photos/seed/cantilever-hero-1/1600/900"
+    alt="Modern architecture concept design"
+    class="absolute inset-0 h-full w-full object-cover opacity-60"
+  />
+  <div class="relative z-10 mx-auto flex min-h-[560px] max-w-6xl flex-col items-start justify-center px-4 py-24 sm:px-6">
+    <h1 class="max-w-2xl font-display text-3xl font-bold uppercase leading-tight text-white sm:text-5xl">
+      Precise Concept Design for Stylish Living
+    </h1>
+    <p class="mt-5 max-w-xl text-base leading-relaxed text-white/80">
+      We craft precise, elegant architecture and interiors — balancing form, light, and material for
+      spaces that feel unmistakably alive.
+    </p>
+    <a href="#contact" class={ctaClass}>
+      Get Started
+    </a>
+  </div>
+</section>

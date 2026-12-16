@@ -1,0 +1,20 @@
+---
+/**
+ * Clients — static strip: five uppercase client wordmarks between the
+ * borders. Zero client JS.
+ */
+const clients = ['Vantage', 'Northline', 'Arclight', 'Forma', 'Kestrel']
+---
+
+<section
+  aria-label="Trusted by"
+  class="border-y border-black/5 bg-white py-12 dark:border-white/10 dark:bg-gray-950"
+>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-12 gap-y-6 px-4 sm:px-6">
+    {clients.map((client) => (
+      <span class="font-display text-xl font-bold uppercase tracking-widest text-slate/40 transition-colors hover:text-brand dark:text-white/30">
+        {client}
+      </span>
+    ))}
+  </div>
+</section>

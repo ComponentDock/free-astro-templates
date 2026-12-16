@@ -1,0 +1,49 @@
+---
+/**
+ * About — static band (`#about`): the seeded studio photo beside the
+ * eyebrow, headline, two paragraphs and the "More About Us" ButtonLink →
+ * `#services` (shared ButtonLink classes resolved with the real
+ * tailwind-merge via `cn()`). Zero client JS.
+ */
+import { cn } from '@free-astro-templates/ui'
+
+const ctaClass = cn(
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium',
+  'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+  'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40',
+  'h-10 px-4 text-sm',
+  'mt-8 rounded bg-brand px-8 py-4 text-xs font-bold uppercase text-white transition-colors hover:bg-brand-dark',
+)
+---
+
+<section id="about" class="bg-paper py-20 dark:bg-gray-950 sm:py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="overflow-hidden bg-charcoal">
+      <img
+        src="https://picsum.photos/seed/cantilever-about-1/800/600"
+        alt="Inside the Cantilever studio"
+        class="h-full w-full object-cover"
+        loading="lazy"
+      />
+    </div>
+    <div>
+      <h6 class="text-xs font-bold uppercase tracking-widest text-brand">Welcome to Cantilever</h6>
+      <h2 class="mt-4 font-display text-2xl font-bold uppercase leading-tight text-ink sm:text-3xl dark:text-white">
+        Precise Concept Design for Unique Stylish Living Alone
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-mist dark:text-white/60">
+        From first sketch to final build, our studio pairs structural precision with a refined sense
+        of proportion. Every project starts with a concept — a clear idea about how a space should
+        feel, flow, and endure.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-mist dark:text-white/60">
+        We believe good architecture is quiet: it frames daily life without shouting. Our designs
+        favour honest materials, generous natural light, and details that reward attention over
+        time.
+      </p>
+      <a href="#services" class={ctaClass}>
+        More About Us
+      </a>
+    </div>
+  </div>
+</section>
