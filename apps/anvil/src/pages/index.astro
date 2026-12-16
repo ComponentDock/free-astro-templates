@@ -1,0 +1,50 @@
+---
+/**
+ * Page shell — Nunito Sans + Roboto Mono via Google Fonts (the reference's
+ * typefaces), the static document title and the section composition. One
+ * React island ships: Navbar (contact top strip, dark flip + mobile menu),
+ * client:load. Every band around it is static `.astro` — the footer has no
+ * form, so nothing else needs client JS.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Stats from '../components/Stats.astro'
+import Services from '../components/Services.astro'
+import Grow from '../components/Grow.astro'
+import Projects from '../components/Projects.astro'
+import Promo from '../components/Promo.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Anvil — Industrial & Technical Solutions Template'
+const description =
+  'Anvil — a free industrial and technical solutions landing template with a hero, stats, services, projects and a quotation band, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Stats />
+      <Services />
+      <Grow />
+      <Projects />
+      <Promo />
+    </main>
+    <Footer />
+  </body>
+</html>

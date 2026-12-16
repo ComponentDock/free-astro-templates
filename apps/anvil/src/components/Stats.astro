@@ -1,0 +1,33 @@
+---
+/**
+ * Stats — static band (`#about`): the "Let the number speaks for us."
+ * eyebrow heading and the three counters on the light paper ground.
+ * Zero client JS (the reference animates nothing).
+ */
+const stats = [
+  { value: '7000+', label: 'Highly Especialized Employees' },
+  { value: '90+', label: 'Countries World Wide' },
+  { value: '2900+', label: 'Finished Projects' },
+]
+---
+
+<section
+  id="about"
+  class="border-b border-black/5 bg-paper py-16 dark:border-white/10 dark:bg-gray-900"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-mono text-sm font-medium uppercase tracking-[3px] text-ink/60 dark:text-white/60">
+      Let the number speaks for us.
+    </h2>
+    <div class="mt-10 grid gap-8 sm:grid-cols-3">
+      {stats.map((stat) => (
+        <div class="text-center">
+          <p class="font-display text-5xl font-extrabold text-brand">{stat.value}</p>
+          <p class="mt-2 text-sm font-semibold uppercase tracking-wide text-ink/70 dark:text-white/70">
+            {stat.label}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

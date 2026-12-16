@@ -1,0 +1,117 @@
+---
+/**
+ * Footer — static band (`bg-coal`): wordmark + blurb, four social
+ * circles via `BrandIcon.astro`, the Company / Navigations / Quick
+ * Menu link lists, the Europe + USA office lists, and the bottom bar
+ * with the copyright line and the Component Dock credit. Zero client JS
+ * — the reference's footer has no form.
+ */
+import BrandIcon from './BrandIcon.astro'
+
+const socials: { label: string; name: 'facebook' | 'x' | 'linkedin' | 'instagram' }[] = [
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+  { label: 'Instagram', name: 'instagram' },
+]
+
+const companyLinks = ['About', 'Approach', 'Sustainability', 'Careers']
+const navLinks = ['Home', 'About', 'Services', 'Projects', 'News', 'Contact']
+const quickLinks = ['Manufacturing', 'Engineering', 'Energy', 'Construction']
+---
+
+<footer class="bg-coal py-16 text-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-1">
+        <a href="#home" class="font-display text-2xl font-extrabold uppercase">
+          Anvil<span class="text-brand">.</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum iusto eaque qui illo cumque
+          officia nobis assumenda.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-brand hover:text-brand"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">Company</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/60">
+          {companyLinks.map((label) => (
+            <li>
+              <a href="#about" class="transition-colors hover:text-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">Navigations</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/60">
+          {navLinks.map((label) => (
+            <li>
+              <a href={'#' + label.toLowerCase()} class="transition-colors hover:text-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase">Quick Menu</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/60">
+          {quickLinks.map((label) => (
+            <li>
+              <a href="#services" class="transition-colors hover:text-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:col-span-1 lg:grid-cols-1">
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase">Europe</h3>
+          <ul class="mt-4 space-y-2 text-sm text-white/60">
+            <li>London - 2398</li>
+            <li>10 Japson Street</li>
+            <li>Tel. + (123) 3240-345-9348</li>
+            <li>Mail. europe@youdomain.com</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold uppercase">USA</h3>
+          <ul class="mt-4 space-y-2 text-sm text-white/60">
+            <li>New York - 2398</li>
+            <li>10 Hadson Carl Street</li>
+            <li>Mail. usa@youdomain.com</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-8 text-center text-xs text-white/50 sm:flex-row sm:text-left">
+      <p>Copyright © 2026 Anvil. All Rights Reserved.</p>
+      <p>
+        More templates at{' '}
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

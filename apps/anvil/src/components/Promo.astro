@@ -1,0 +1,24 @@
+---
+/**
+ * Promo — static quotation band: the brand-red strip with the
+ * "Contact us for quotations" heading and the outlined "Get In Touch"
+ * call to action. The band carries `id="contact"` — the target every
+ * `#contact` link in the page points at (deliberate deviation from the
+ * React port, where those anchors had no target; see the spec).
+ */
+// Shared ButtonLink (primary + md) merged with the reference's promo
+// overrides — resolved with the real tailwind-merge (repo `cn()`).
+const promoClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 shrink-0 rounded-[5px] border-2 border-white bg-transparent px-8 font-sans text-sm font-semibold uppercase text-white transition-colors hover:bg-white hover:text-brand'
+---
+
+<section id="contact" class="bg-brand py-12">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row">
+    <h2 class="text-center font-display text-2xl font-extrabold uppercase text-white sm:text-3xl lg:text-left">
+      Contact us for quotations
+    </h2>
+    <a href="#contact" class={promoClass}>
+      Get In Touch
+    </a>
+  </div>
+</section>

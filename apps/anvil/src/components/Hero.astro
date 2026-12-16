@@ -1,0 +1,49 @@
+---
+/**
+ * Hero — static band (`#home`): the seeded industrial photograph under the
+ * reference's left-to-right black gradient, the "Anvil / Industrial
+ * Solutions" eyebrow, the single level-1 headline, one supporting
+ * sentence and two calls to action. Zero client JS.
+ */
+const heroImage = 'https://picsum.photos/seed/anvil-hero/1600/900'
+
+// Shared ButtonLink (primary + md) merged with the reference's hero
+// overrides — resolved with the real tailwind-merge (repo `cn()`), exactly
+// as React's cn() renders it.
+const primaryClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-[5px] bg-brand px-8 font-sans text-sm font-semibold uppercase text-white hover:bg-brand-dark'
+const outlineClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 rounded-[5px] border-white/40 bg-transparent px-8 font-sans text-sm font-semibold uppercase text-white hover:border-white hover:bg-white hover:text-coal'
+---
+
+<section id="home" class="relative overflow-hidden bg-coal">
+  <img
+    src={heroImage}
+    alt="Industrial site with steel structures"
+    class="absolute inset-0 h-full w-full object-cover opacity-60"
+  />
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30"
+    aria-hidden="true"
+  ></div>
+  <div class="relative mx-auto max-w-6xl px-4 py-28 sm:px-6 sm:py-40">
+    <p class="font-mono text-sm font-medium uppercase tracking-[3px] text-brand">
+      Anvil / Industrial Solutions
+    </p>
+    <h1 class="mt-4 max-w-2xl font-display text-4xl font-extrabold uppercase leading-tight text-white sm:text-6xl">
+      Specialized Technical Solutions
+    </h1>
+    <p class="mt-6 max-w-xl leading-relaxed text-white/70">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+      labore et dolore magna aliqua.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href="#contact" class={primaryClass}>
+        Get In Touch
+      </a>
+      <a href="#projects" class={outlineClass}>
+        Download
+      </a>
+    </div>
+  </div>
+</section>
