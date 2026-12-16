@@ -1,0 +1,105 @@
+---
+/**
+ * About — static band (`#about`): the photo-backed heading panel (a
+ * seeded backdrop under `bg-black/70`), the `bg-paper` counter strip
+ * and the three feature cards with brand lucide glyphs via Icon.astro.
+ * No JS — matching the React port section-for-section.
+ */
+import Icon from './Icon.astro'
+
+const counters = [
+  { number: '18', label: 'Years of Experienced' },
+  { number: '351', label: 'Happy Clients' },
+  { number: '564', label: 'Finished Projects' },
+  { number: '300', label: 'Working Days' },
+] as const
+
+const features = [
+  {
+    title: 'Perfectly Design',
+    blurb:
+      'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.',
+    icon: {
+      paths: [
+        'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5',
+        'M9 18h6',
+        'M10 22h4',
+      ],
+    },
+  },
+  {
+    title: 'Carefully Planned',
+    blurb:
+      'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.',
+    icon: {
+      circles: [{ cx: 12, cy: 12, r: 10 }],
+      paths: [
+        'm16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z',
+      ],
+    },
+  },
+  {
+    title: 'Smartly Execute',
+    blurb:
+      'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.',
+    icon: {
+      paths: [
+        'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z',
+        'M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12',
+        'M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+      ],
+    },
+  },
+]
+---
+
+<section id="about" class="bg-white dark:bg-gray-950">
+  <div
+    class="bg-cover bg-center"
+    style="background-image: url(https://picsum.photos/seed/gable-1/1600/700)"
+  >
+    <div class="bg-black/70 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+        <p class="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-brand">Who we are</p>
+        <h2 class="font-display text-3xl font-extrabold text-white sm:text-5xl">
+          About Gable Architecture
+        </h2>
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/70">
+          We design buildings that balance craft, light, and structure — turning spaces into places
+          people love to live and work in.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-b border-black/5 bg-paper dark:border-white/10 dark:bg-gray-900">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-4">
+      {counters.map((counter) => (
+        <div class="text-center">
+          <strong class="font-display text-4xl font-extrabold text-brand-dark dark:text-brand">
+            {counter.number}
+          </strong>
+          <span class="mt-2 block text-sm font-semibold uppercase tracking-wide text-mist dark:text-white/60">
+            {counter.label}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <article class="group rounded-2xl border border-black/5 bg-paper p-8 transition-colors hover:border-brand dark:border-white/10 dark:bg-gray-900">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-brand/15 text-brand-dark transition-colors group-hover:bg-brand group-hover:text-ink">
+            <Icon {...feature.icon} class="h-7 w-7" />
+          </div>
+          <h3 class="mt-6 font-display text-xl font-bold text-ink dark:text-white">
+            {feature.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist dark:text-white/60">{feature.blurb}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the reference uses
+   a class toggle too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand gold, brand-dark, ink, mist, paper, coal and the gold primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's gold ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Gable brand gold — the reference's accents on dark sections. */
+  --color-brand: #ccb78f;
+
+  /* Deeper gold for hover states. */
+  --color-brand-dark: #b59a68;
+
+  /* Ink — headings and dark text (#212529 from the original). */
+  --color-ink: #212529;
+
+  /* Mist — muted body text (#6c757d from the original). */
+  --color-mist: #6c757d;
+
+  /* Paper — light section backgrounds (#f8f9fa from the original). */
+  --color-paper: #f8f9fa;
+
+  /* Coal — dark footer background (#000000 from the original). */
+  --color-coal: #000000;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand gold. */
+  --color-primary-50: #faf6ef;
+  --color-primary-100: #f3ead9;
+  --color-primary-200: #e6d4b1;
+  --color-primary-300: #ccb78f;
+  --color-primary-400: #c0a474;
+  --color-primary-500: #b28f58;
+  --color-primary-600: #a17b49;
+  --color-primary-700: #86633e;
+  --color-primary-800: #6e5037;
+  --color-primary-900: #5a432f;
+
+  /* Original fonts: "Work Sans" (display) + "Poppins" (body). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

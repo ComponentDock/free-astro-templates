@@ -1,0 +1,90 @@
+---
+/**
+ * Footer — static band (`#contact`): the About column with blurb and
+ * four social circles, the Navigation and Archives link columns, the
+ * "Have a Questions?" column wrapping the SubscribeForm island, then
+ * the copyright bar with the Component Dock credit. Only the
+ * newsletter input ships client JS.
+ */
+import BrandIcon from './BrandIcon.astro'
+import SubscribeForm from './SubscribeForm'
+
+const socials = [
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+  { label: 'Instagram', name: 'instagram' },
+] as const
+
+const navLinks = ['Home', 'About', 'Services', 'Projects', 'Blog', 'Contact'] as const
+const archiveLinks = ['January 2026', 'December 2025', 'November 2025'] as const
+---
+
+<footer id="contact" class="bg-coal py-16 text-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase text-brand">About</h3>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">
+          Gable is an architecture studio crafting measured, light-filled spaces — from home
+          interiors to complete buildings.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-brand hover:text-brand"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase text-brand">Navigation</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/60">
+          {navLinks.map((label) => (
+            <li>
+              <a href="#home" class="transition-colors hover:text-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase text-brand">Archives</h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/60">
+          {archiveLinks.map((label) => (
+            <li>
+              <a href="#projects" class="transition-colors hover:text-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase text-brand">Have a Questions?</h3>
+        <p class="mt-4 text-sm leading-relaxed text-white/60">
+          Sign up for our newsletter to get the latest project updates.
+        </p>
+        <SubscribeForm client:load />
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-8 text-center text-xs text-white/50 sm:flex-row sm:text-left">
+      <p>© 2026 Gable. All rights reserved.</p>
+      <p>
+        More templates at{' '}
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
