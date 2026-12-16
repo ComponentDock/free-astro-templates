@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the NavControls island), instead
+   of Tailwind v4's default prefers-color-scheme media query — the reference
+   uses a class toggle too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand blue, brand-dark, ink, mist, paper, charcoal and the primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's blue ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Chisel brand palette — measured from the reference stylesheet
+     (css/style.css): primary blue #0779e4 (25 refs), hover
+     #0883f7; secondary black buttons #000000 (hover #0a0a0a). */
+  --color-brand: #0779e4;
+  --color-brand-dark: #0883f7;
+
+  /* Ink — headings (#000000 from the original). */
+  --color-ink: #000000;
+
+  /* Mist — muted body text (#6c757d bootstrap muted from the original). */
+  --color-mist: #6c757d;
+
+  /* Paper — light chip backgrounds (#f8f9fa from the original). */
+  --color-paper: #f8f9fa;
+
+  /* Charcoal — dark footer (#222 from the original). */
+  --color-charcoal: #222222;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand blue. */
+  --color-primary-50: #eef6fe;
+  --color-primary-100: #d8ebfd;
+  --color-primary-200: #b3d6fb;
+  --color-primary-300: #85bdf8;
+  --color-primary-400: #4d9ef3;
+  --color-primary-500: #0779e4;
+  --color-primary-600: #066ecf;
+  --color-primary-700: #055fb2;
+  --color-primary-800: #044f93;
+  --color-primary-900: #033d72;
+
+  /* Original font: Mulish (Google Fonts link in the page head) — this
+     design's own typeface replaces the shared Inter stack on both axes. */
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

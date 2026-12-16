@@ -1,0 +1,38 @@
+---
+/**
+ * Navbar — static `.astro` bar (absolute over the hero, the "Chisel."
+ * wordmark and the five desktop section anchors) mounting the
+ * NavControls island for the interactive subtree: dark-mode flip,
+ * hamburger, mobile menu.
+ */
+import NavControls from './NavControls'
+
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'About us', href: '#about' },
+  { label: 'Our services', href: '#services' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Contact us', href: '#contact' },
+] as const
+---
+
+<header class="absolute inset-x-0 top-0 z-50">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+    <a href="#home" class="font-display text-2xl font-bold text-ink dark:text-white">
+      Chisel<span class="text-brand">.</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-7 lg:flex">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-ink/80 transition-colors hover:text-brand dark:text-white/80 dark:hover:text-brand"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <NavControls client:load />
+  </div>
+</header>

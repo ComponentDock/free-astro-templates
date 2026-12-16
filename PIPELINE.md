@@ -47,11 +47,121 @@
   iteration 88 = `apps/gable`; iteration 89 = `apps/truss`; iteration 90 =
   `apps/villa`; iteration 91 = `apps/maison`; iteration 92 =
   `apps/lintel`; iteration 93 = `apps/cantilever`; iteration 94 =
-  `apps/trellis`; iteration 95 = `apps/tessera`.
-- **Current template:** `apps/tessera` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/trellis`; iteration 95 = `apps/tessera`; iteration 96 =
+  `apps/chisel`.
+- **Current template:** `apps/chisel` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 95 — `apps/tessera`)
+## Last gates (measured 2026-12-16, iteration 96 — `apps/chisel`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                 |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 97 passed, 0 failed (all previous specs + `template-chisel`)                                                                                                                           |
+| Astro check      | `npm run check` (`astro check` per app; chisel = 18 files) | 0 errors, 0 warnings, 0 hints — all 97 apps clean (97 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate; standalone `npx eslint apps/chisel` also exit 0)                                                                                                   |
+| Tests + coverage | `npx vitest run`                                           | 316 test files, 1749/1749 passed; coverage statements 100% (2315/2315), branches 100% (814/814), functions 100% (1292/1292), lines 100% (2117/2117) — "No files with missing coverage" |
+| Build            | `npm run build`                                            | exit 0; all 97 apps built (`Complete!` × 97); `apps/chisel` 1 page → `dist/index.html` (30,573 B)                                                                                      |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+21:48:40→22:11:44 ≈ 1404 s ≈ 23 min — the lockfile change
+re-triggered Vite's dependency re-optimization per app). Chisel's
+three test files (18 tests) were run standalone first — the two
+island files passed 9/9 on the **first run**, then the build-output
+test needed six assertion fixes against the real `dist/` (see the
+gotcha list below), and everything passed again after Prettier
+`--write` (which changed nothing — `--check` clean) and a rebuild
+(`npx astro build` in the app, since the build-output test reuses an
+existing `dist/`), then once more inside the gate. `npx openspec
+validate --specs` run separately (97 passed). Provenance sweeps:
+`grep -ri colorlib apps/chisel` (excl. node_modules/dist/.astro) =
+**0 hits** (exit 1), filename sweep (`-iname '*colorlib*' -o -iname
+'*reshape*'`, excluding node_modules/dist/.astro) = **0 files**.
+Prettier `--check` clean on apps/chisel + spec + TEMPLATES + README.
+The lockfile registers the new workspace (`grep -c
+'free-astro-templates/chisel'` package-lock.json = 2).
+
+Iteration 96 build-output gotchas (assertions vs the real `dist/`):
+
+- `font-display text-2xl font-bold text-ink` matched twice (navbar
+  wordmark + the portfolio island's slide h3) — scoped the wordmark
+  assertion to `text-ink dark:text-white">Chisel<span`.
+- `>About us</a>` appears 4× (navbar, hero CTA, about link, footer)
+  and `>Our services</a>` 2× (navbar, hero) — scoped to the unique
+  class contexts (`h-10 px-4 text-sm">About us`,
+  `hover:bg-ink/80">Our services`, `underline-offset-4
+hover:underline">About us`).
+- Three service titles (House Renovation, Interior Design,
+  Installation Works) repeat in the footer's Services column, and
+  `>Architect</a>` = 5 (four blog metas + the footer's Practice
+  Area link) — counts raised to `≥1`/5 with comments.
+- The mailto href repeats `info@mydomain.com`, so the address
+  assertion is scoped to `>info@mydomain.com</a>`.
+- lucide `d=` needles must not end with `"` — the paths continue
+  past the fragment (`…L2.7 5.3a2.41…`, `…l-2.6 2.6a2.4…`); three
+  geometry needles were truncated mid-path.
+- The built CSS has no bare `.hover\:bg-brand:hover` (this design's
+  hovers resolve to `brand-dark` and `text-brand`) — the token test
+  asserts `.group-hover\:bg-brand-dark` instead.
+
+Iteration 96 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/chisel`: Navbar / Hero / Stats / About
+  / Services / Portfolio / Testimonials / Blog / Footer /
+  BrandIcon): navbar static `.astro` (`Navbar.astro` — `absolute
+inset-x-0 top-0 z-50` bar over the hero with the "Chisel**.**"
+  wordmark → `#home` and the five desktop links Home / About us / Our
+  services / Portfolio / Contact us in `hidden lg:flex`) mounting
+  the **NavControls island** (`client:load`: bordered "Dark mode" ↔
+  "Light mode" toggle flipping `.dark` on `<html>`, hamburger
+  `aria-label="Open menu"` + lucide Menu, full-screen mobile menu
+  `id="mobile-menu"` with the wordmark and all five links closing on
+  the close control or a link click, mobile links merged with the
+  real `cn()`/tailwind-merge), **hero** static (`section#home`
+  `min-h-screen` split: eyebrow copy + h1 "We are Chisel, and we
+  shape buildings." + the blue "About us" button rendered as plain
+  markup with the shared ButtonLink's primary class string (static
+  pages do not ship React components) + the black "Our services"
+  button, right column `chisel-hero/800/1000` alt "Modern
+  architecture building"), **stats** static
+  (`aria-label="Company stats"` on `bg-charcoal`: 1087 / 57 / 670 /
+  900 with their four labels), **about** static (`#about`:
+  `chisel-about/800/600`, "About us" eyebrow, h2 "Chisel shapes
+  buildings from concept to completion.", two Vokalia paragraphs,
+  underlined "About us" link), **services** static (`#services` on
+  `bg-paper`: "Our services" eyebrow + "Far far away…" intro, six
+  cards Construction Consultation / House Renovation / Planning /
+  Interior Design / Architecture / Installation Works, each a 64px
+  `bg-brand` circle with HardHat / Wrench / DraftingCompass /
+  PencilRuler / Building2 / Ruler lucide geometry via `Icon.astro`
+  - title + blurb + "Learn more"), **portfolio island**
+    (`Portfolio.tsx`, `client:load`: "Portfolio" eyebrow, active slide
+    `chisel-project-1…4/800/600` + "Project Title One…Four" + the Duden
+    river paragraph + "See Case Study" + prev/next round controls with
+    wrap-around — the copy swap needs state), **testimonials** static
+    (`chisel-client/96/96` avatar alt "James Anderson" + the
+    curly-quoted blockquote + caption — no carousel in this design),
+    **blog** static (`#blog`: "Blog Posts" + blurb + four
+    `chisel-blog-1…4/600/400` cards, "Separated they live in" titles,
+    "Aug 4, 2020 by Admin in Architect" metas), **footer** static
+    (`#contact` on `bg-charcoal`: Home / Practice Area / Services link
+    columns + Contact block (address, phone, email) + "Connect" row of
+    four 36px brand circles Facebook / X / Instagram / LinkedIn via
+    `BrandIcon.astro`, then the `bg-black` `© 2026 Chisel. All rights
+reserved.` bar + "More templates at Component Dock" →
+    `https://www.componentdock.com/`). Tokens: brand blue `#0779e4` +
+    `brand-dark #0883f7` + blue `#eef6fe`→`#033d72` primary ramp
+    redeclared after shared `tokens.css` (indigo asserted absent),
+    ink `#000000`, mist `#6c757d`, paper `#f8f9fa`, charcoal `#222222`,
+    `@theme static` + `@custom-variant dark`, **Mulish 300–900 Google
+    Fonts link on both axes**. Spec `openspec/specs/template-chisel`
+    (14 requirements / 17 scenarios / 19-item checklist `[x]`);
+    TEMPLATES.md — Reshape line 121 → `[x]` (duplicate line 2063
+    stays `[ ]`); README → 2928 total · done 131 · wip 0 · todo 2797;
+    PIPELINE.md → iteration 96.
+
+## Previous gates (measured 2026-12-16, iteration 95 — `apps/tessera`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                 |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2661,13 +2771,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Mosaic** → `apps/tessera` (react demo: componentdock-demo-tessera.surge.sh) — category "Architects"
-2. **Reshape** → `apps/chisel` (react demo: componentdock-demo-chisel.surge.sh) — category "Architects"
-3. **Sparsh** → `apps/pinnacle` (react demo: componentdock-demo-pinnacle.surge.sh) — category "Architects"
+1. **Sparsh** → `apps/pinnacle` (react demo: componentdock-demo-pinnacle.surge.sh) — category "Architects"
+2. **Square** → `apps/facet` (react demo: componentdock-demo-facet.surge.sh) — category "Architects"
+3. **Tough** → `apps/bastion` (react demo: componentdock-demo-bastion.surge.sh) — category "Architects"
 
-2,799 entries not started (README status: total 2928 · done 129 · wip 0 ·
-todo 2799 — measured from `node scripts/readme-status.mjs` after marking
-Monarch done). Duplicate source lines stay
+2,797 entries not started (README status: total 2928 · done 131 · wip 0 ·
+todo 2797 — measured from `node scripts/readme-status.mjs` after marking
+Reshape done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
