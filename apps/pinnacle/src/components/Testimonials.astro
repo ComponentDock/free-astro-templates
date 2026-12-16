@@ -1,0 +1,45 @@
+---
+/**
+ * Testimonials — static `.astro`: the eyebrow, the heading and the two
+ * bordered quote cards (no carousel in this design).
+ */
+const testimonials = [
+  {
+    quote:
+      'If you are looking at blank cassettes on the web, lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt amet.',
+    name: 'Falcon Astle',
+    role: 'Google Android',
+  },
+  {
+    quote:
+      'If you are looking at blank cassettes on the web, lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt amet.',
+    name: 'Falcon Astle',
+    role: 'Google Android',
+  },
+] as const
+---
+
+<section aria-label="Testimonials" class="bg-night py-20 dark:bg-gray-900 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-xs font-bold uppercase tracking-[3px] text-brand">OUR TESTIMONIAL</p>
+      <h2 class="mt-3 font-display text-3xl font-extrabold uppercase text-white lg:text-4xl">
+        What People Say About Us
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-2">
+      {testimonials.map((item) => (
+        <figure class="border-l-4 border-brand bg-white/5 px-8 py-8">
+          <blockquote class="text-base italic leading-relaxed text-white/80">
+            &ldquo;{item.quote}&rdquo;
+          </blockquote>
+          <figcaption class="mt-6">
+            <p class="font-display text-lg font-medium text-white">{item.name}</p>
+            <p class="mt-1 text-xs uppercase tracking-[2px] text-brand">{item.role}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

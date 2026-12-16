@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 95 (2026-12-16). Iteration 0 = bootstrap (reference port
+- **Iteration:** 97 (2026-12-16). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -48,11 +48,117 @@
   `apps/villa`; iteration 91 = `apps/maison`; iteration 92 =
   `apps/lintel`; iteration 93 = `apps/cantilever`; iteration 94 =
   `apps/trellis`; iteration 95 = `apps/tessera`; iteration 96 =
-  `apps/chisel`.
-- **Current template:** `apps/chisel` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/chisel`; iteration 97 = `apps/pinnacle`.
+- **Current template:** `apps/pinnacle` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 96 — `apps/chisel`)
+## Last gates (measured 2026-12-16, iteration 97 — `apps/pinnacle`)
+
+| Gate             | Command                                                      | Result                                                                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 98 passed, 0 failed (all previous specs + `template-pinnacle`)                                                                                                                         |
+| Astro check      | `npm run check` (`astro check` per app; pinnacle = 21 files) | 0 errors, 0 warnings, 0 hints — all 98 apps clean (98 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
+| Lint             | `npx eslint .`                                               | exit 0, no output (inside the gate; standalone `npx eslint apps/pinnacle` also exit 0)                                                                                                 |
+| Tests + coverage | `npx vitest run`                                             | 321 test files, 1772/1772 passed; coverage statements 100% (2354/2354), branches 100% (834/834), functions 100% (1315/1315), lines 100% (2153/2153) — "No files with missing coverage" |
+| Build            | `npm run build`                                              | exit 0; all 98 apps built (`Complete!` × 98); `apps/pinnacle` 1 page → `dist/index.html` (29,938 B)                                                                                    |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+23:34:46→23:58:45 ≈ 1439 s ≈ 24 min — the lockfile change re-triggered
+Vite's dependency re-optimization per app). Pinnacle's five test files
+(23 tests) were run standalone first — the four island files passed
+13/13 on the **first run (zero assertion fixes)**, then the
+build-output test needed two assertion fixes against the real `dist/`
+(see the gotcha list below) and passed, and everything passed again
+after Prettier (`--write` reformatted `index.astro` + the spec;
+`--check` clean afterwards) with a rebuild inside the gate. `npx
+openspec validate --specs` run separately (98 passed, 0 failed — the
+"requirement text is very long" ⚠ warnings are pre-existing across
+older specs). Provenance sweeps: `grep -ri -e colorlib -e sparsh
+apps/pinnacle` (excl. node_modules/dist/.astro) = **0 hits** (exit 1),
+filename sweep (`-iname '*colorlib*' -o -iname '*sparsh*'`, excluding
+node_modules/dist/.astro) = **0 files**. Prettier `--check` clean on
+apps/pinnacle + spec + TEMPLATES + README (PIPELINE run through
+`prettier --write` with this entry). The lockfile registers the new
+workspace (`grep -c 'free-astro-templates/pinnacle' package-lock.json`
+= 2).
+
+Iteration 97 build-output gotchas (assertions vs the real `dist/`):
+
+- `hover:bg-brand hover:text-ink` occurs 10× (4 overview cards + 2
+  hero chevrons + 4 footer socials) — the overview assertion is scoped
+  to the full card markup (`flex items-center gap-5 bg-white/10 px-6
+py-5 … hover:bg-brand hover:text-ink`).
+- `https://picsum.photos/` occurs 11× while `<img>` is 8: Astro emits
+  three `<link rel="preload" as="image">` for the hero island's
+  server-rendered slides — the URL count asserts 11, the img count 8.
+- The about badge renders as `>26<span …>` (Astro trims the source
+  newline between the number and the span), not `>26 <span`.
+
+Iteration 97 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/pinnacle`: Navbar / Hero / About /
+  Overview / Portfolio / Estimate / Testimonials / Footer /
+  BrandIcon): navbar static `.astro` (`Navbar.astro` — `absolute
+inset-x-0 top-0 z-50` bar over the hero with the "Pinnacle**.**"
+  wordmark → `#home` and the five desktop links Home / About /
+  Projects / Service / Contact in `hidden lg:flex`) mounting the
+  **NavControls island** (`client:load`: bordered "Light mode" ↔
+  "Dark mode" toggle flipping `.dark` on `<html>` — this design
+  **ships dark** (`<html lang="en" class="dark">` + island
+  `useState(true)`, matching the React port) — hamburger
+  `aria-label="Open menu"` + lucide Menu, full-screen `#mobile-menu`
+  with the wordmark and all five links closing on the close control
+  or a link click), **hero island** (`section#home`: 90vh carousel
+  over `pinnacle-hero-1…3/1600/900` under `bg-night/60`, the caption
+  card with `border-b-4 border-brand` — h1 "Dream Heaven City" +
+  intro + border-y "Details" → `#about`, prev/next chevron circles
+  with wrap-around, three dots with `aria-current`; the three hero
+  photos ship eager and Astro preloads them), **about** static
+  (`#about`: `pinnacle-about/800/600` with the yellow "26 / Years of
+  Creativity" badge overlaid at `bottom-[11%] left-[13%]`, "About our
+  Company" eyebrow, h2 "We've been creating Awesome Since 1992", two
+  lorem paragraphs, border-y "Read More"), **overview** static
+  (`aria-label="Company stats"` on `bg-night`: four `bg-white/10`
+  cards 286+ / 942+ / 263+ / 2000+ filling `hover:bg-brand
+hover:text-ink`, lucide Building2 / Smile / Users / Coffee geometry
+  via `Icon.astro`), **portfolio island** (`#projects`: "OUR
+  PORTFOLIO" eyebrow + h2 "Latest Completed Projects" + four
+  alternating `pinnacle-portfolio-1…4/700/500` cards ("December,
+  2018", "Pure Bedroom Architecture", border-y "Read More") and the
+  "Load More Projects" button revealing `pinnacle-portfolio-5…6`
+  (Lakeside Villa, Skyline Loft) — SSR ships only the first four),
+  **estimate** static (`aria-label="Project estimate"` on `bg-brand`:
+  h2 "Get to Know Project Estimate?" + the planning paragraph + the
+  dark "Get Estimate" → `#contact`), **testimonials** static
+  (`aria-label="Testimonials"` on `bg-night`: "OUR TESTIMONIAL"
+  eyebrow + h2 "What People Say About Us" + two bordered Falcon
+  Astle / Google Android quote cards — no carousel in this design),
+  **footer** static (`#contact`: Top Products / Quick Links /
+  Features / Resources columns + the "Newsletter" column mounting the
+  **NewsletterForm island**, then the bar with `© 2026 Pinnacle. All
+rights reserved.`, four 36px brand circles Facebook / X /
+  Instagram / LinkedIn via `BrandIcon.astro`, and "More templates at
+  Component Dock" → `https://www.componentdock.com/`). **Exactly 4
+  islands** asserted (`NavControls`, `Hero`, `Portfolio`,
+  `NewsletterForm`, all `client="load"`); everything else static
+  `.astro`. Tokens: brand yellow `#f9cc41` + `brand-dark #e2b62a` +
+  the yellow `--color-primary-50…900` ramp (`#fef9e7`→`#6b4d09`,
+  primary-400 `#f9cc41`, primary-500 `#f0b91f`, primary-600
+  `#d9a312`) redeclared after shared `tokens.css` (indigo
+  `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted absent), ink
+  `#262533` (dark navy — the same value as `night`), mist `#8f8f8f`,
+  paper `#f9f9ff`, night `#262533`, `@theme static` +
+  `@custom-variant dark`, **Oswald 400–700 (display) + Roboto
+  300–700 (body) in one Google Fonts link** (the original's own
+  typefaces, replacing the shared Inter stack). Spec
+  `openspec/specs/template-pinnacle` (11 requirements / 16 scenarios
+  / 18-item checklist `[x]`); TEMPLATES.md — Sparsh line 122 → `[x]`
+  (duplicate line 2065 stays `[ ]`); README → 2928 total · done 132
+  · wip 0 · todo 2796; PIPELINE.md → iteration 97.
+
+## Previous gates (measured 2026-12-16, iteration 96 — `apps/chisel`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                 |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2771,13 +2877,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Sparsh** → `apps/pinnacle` (react demo: componentdock-demo-pinnacle.surge.sh) — category "Architects"
-2. **Square** → `apps/facet` (react demo: componentdock-demo-facet.surge.sh) — category "Architects"
-3. **Tough** → `apps/bastion` (react demo: componentdock-demo-bastion.surge.sh) — category "Architects"
+1. **Square** → `apps/facet` (react demo: componentdock-demo-facet.surge.sh) — category "Architects"
+2. **Tough** → `apps/bastion` (react demo: componentdock-demo-bastion.surge.sh) — category "Architects"
+3. **Woodrox** → `apps/rafter` (react demo: componentdock-demo-rafter.surge.sh) — category "Architects"
 
-2,797 entries not started (README status: total 2928 · done 131 · wip 0 ·
-todo 2797 — measured from `node scripts/readme-status.mjs` after marking
-Reshape done). Duplicate source lines stay
+2,796 entries not started (README status: total 2928 · done 132 · wip 0 ·
+todo 2796 — measured from `node scripts/readme-status.mjs` after marking
+Sparsh done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -2902,4 +3008,4 @@ already-built app, mark it `[x]` without re-doing the template.
 - `rm -rf` is blocked in this environment (cron, no approver) — clean build
   output with `npx rimraf <path>` or leave `dist/` for the build to overwrite.
 - The full `npm run gate` exceeds the 420 s foreground terminal limit — run
-  it as a background process and poll the log (this iteration: ~21 min).
+  it as a background process and poll the log (this iteration: ~24 min).

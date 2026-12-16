@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the NavControls island), instead
+   of Tailwind v4's default prefers-color-scheme media query — the reference
+   uses a class toggle too, and this design ships dark by default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand yellow, brand-dark, ink, mist, paper, night and the primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's yellow ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Pinnacle brand palette — measured from the React port's index.css
+     (itself extracted from the reference stylesheet): primary yellow
+     #f9cc41, hover #e2b62a; dark navy #262533; light background
+     #f9f9ff; muted gray #8f8f8f. */
+  --color-brand: #f9cc41;
+  --color-brand-dark: #e2b62a;
+
+  /* Ink — dark navy headings/buttons (#262533 from the original). */
+  --color-ink: #262533;
+
+  /* Mist — muted body text (#8f8f8f from the original). */
+  --color-mist: #8f8f8f;
+
+  /* Paper — light section background (#f9f9ff from the original). */
+  --color-paper: #f9f9ff;
+
+  /* Night — dark section background (#262533 hero/footer base). */
+  --color-night: #262533;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand yellow. */
+  --color-primary-50: #fef9e7;
+  --color-primary-100: #fdf0c4;
+  --color-primary-200: #fbe28e;
+  --color-primary-300: #f9d455;
+  --color-primary-400: #f9cc41;
+  --color-primary-500: #f0b91f;
+  --color-primary-600: #d9a312;
+  --color-primary-700: #b5840e;
+  --color-primary-800: #8f680c;
+  --color-primary-900: #6b4d09;
+
+  /* Original fonts: Oswald (display) + Roboto (body) via one Google
+     Fonts link in the page head — the original's own typefaces replace
+     the shared Inter stack on both axes. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Oswald', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

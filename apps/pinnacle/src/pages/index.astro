@@ -1,0 +1,53 @@
+---
+/**
+ * Page shell — Oswald + Roboto (the reference's typefaces, via one Google
+ * Fonts link), the static document title and the section composition. The
+ * page ships dark by default (`<html class="dark">`) because the
+ * reference design is a dark-navy theme and the NavControls island
+ * starts its toggle in dark mode, exactly like the React port's
+ * `useState(true)`. Four React islands ship: NavControls (dark flip +
+ * mobile menu), Hero (photo carousel), Portfolio (Load More reveal) and
+ * NewsletterForm (subscribe). Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero'
+import About from '../components/About.astro'
+import Overview from '../components/Overview.astro'
+import Portfolio from '../components/Portfolio'
+import Estimate from '../components/Estimate.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Pinnacle — Architecture Template'
+const description =
+  'Pinnacle — a free architecture studio template with a hero carousel, stats band, project grid, estimate CTA, testimonials, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-night dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero client:load />
+      <About />
+      <Overview />
+      <Portfolio client:load />
+      <Estimate />
+      <Testimonials />
+    </main>
+    <Footer />
+  </body>
+</html>

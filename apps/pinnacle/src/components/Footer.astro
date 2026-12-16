@@ -1,0 +1,109 @@
+---
+/**
+ * Footer — static `.astro`: the four link columns, the Newsletter
+ * column (mounting the NewsletterForm island), the copyright bar with
+ * the four brand circles and the Component Dock credit.
+ */
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from './NewsletterForm'
+
+const socials = [
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'X', name: 'x' },
+  { label: 'Instagram', name: 'instagram' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const columns = [
+  {
+    heading: 'Top Products',
+    links: [
+      { label: 'Managed Website', href: '#home' },
+      { label: 'Manage Reputation', href: '#service' },
+      { label: 'Power Tools', href: '#service' },
+      { label: 'Marketing Service', href: '#service' },
+    ],
+  },
+  {
+    heading: 'Quick Links',
+    links: [
+      { label: 'Jobs', href: '#home' },
+      { label: 'Brand Assets', href: '#home' },
+      { label: 'Investor Relations', href: '#home' },
+      { label: 'Terms of Service', href: '#home' },
+    ],
+  },
+  {
+    heading: 'Features',
+    links: [
+      { label: 'Jobs', href: '#home' },
+      { label: 'Brand Assets', href: '#home' },
+      { label: 'Investor Relations', href: '#home' },
+      { label: 'Terms of Service', href: '#home' },
+    ],
+  },
+  {
+    heading: 'Resources',
+    links: [
+      { label: 'Guides', href: '#home' },
+      { label: 'Research', href: '#home' },
+      { label: 'Experts', href: '#home' },
+      { label: 'Agencies', href: '#home' },
+    ],
+  },
+] as const
+---
+
+<footer id="contact" class="bg-night text-white/70 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
+    {columns.map((column) => (
+      <nav aria-label={column.heading}>
+        <h3 class="font-display text-lg font-medium uppercase tracking-wide text-white">
+          {column.heading}
+        </h3>
+        <ul class="mt-4 space-y-2.5">
+          {column.links.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm transition-colors hover:text-brand">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+
+    <div>
+      <h3 class="font-display text-lg font-medium uppercase tracking-wide text-white">
+        Newsletter
+      </h3>
+      <p class="mt-4 text-sm leading-relaxed">You can trust us. We only send promo offers,</p>
+      <NewsletterForm client:load />
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 py-5">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <p class="text-xs">© 2026 Pinnacle. All rights reserved.</p>
+      <ul class="flex items-center gap-2">
+        {socials.map((social) => (
+          <li>
+            <a
+              href="#contact"
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand hover:text-ink"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="text-xs">
+        More templates at
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

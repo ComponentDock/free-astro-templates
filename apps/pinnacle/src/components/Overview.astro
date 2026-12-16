@@ -1,0 +1,76 @@
+---
+/**
+ * Overview — static `.astro`: the four translucent stat cards on the
+ * dark band, each with a lucide geometry via `Icon.astro` (Building2 /
+ * Smile / Users / Coffee) that fills yellow on hover with the card.
+ */
+import Icon from './Icon.astro'
+
+const stats = [
+  {
+    value: '286+',
+    label: 'Projects done',
+    icon: {
+      paths: [
+        'M10 12h4',
+        'M10 8h4',
+        'M14 21v-3a2 2 0 0 0-4 0v3',
+        'M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2',
+        'M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16',
+      ],
+    },
+  },
+  {
+    value: '942+',
+    label: 'Happy Clients',
+    icon: {
+      paths: ['M15 10V9', 'M16.472 15a6 6 0 0 1-8.943 0', 'M9 10V9'],
+      circles: [{ cx: 12, cy: 12, r: 10 }],
+    },
+  },
+  {
+    value: '263+',
+    label: 'Real professionals',
+    icon: {
+      paths: [
+        'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+        'M16 3.128a4 4 0 0 1 0 7.744',
+        'M22 21v-2a4 4 0 0 0-3-3.87',
+      ],
+      circles: [{ cx: 9, cy: 7, r: 4 }],
+    },
+  },
+  {
+    value: '2000+',
+    label: 'Cups of Coffee',
+    icon: {
+      paths: [
+        'M10 2v2',
+        'M14 2v2',
+        'M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1',
+        'M6 2v2',
+      ],
+    },
+  },
+] as const
+---
+
+<section aria-label="Company stats" class="bg-night py-16 dark:bg-gray-900 lg:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <li class="flex items-center gap-5 bg-white/10 px-6 py-5 transition-colors hover:bg-brand hover:text-ink">
+          <Icon
+            paths={[...stat.icon.paths]}
+            circles={'circles' in stat.icon ? [...stat.icon.circles] : []}
+            class="h-10 w-10 shrink-0 text-brand transition-colors hover:text-ink"
+          />
+          <div>
+            <p class="font-display text-3xl font-medium text-white">{stat.value}</p>
+            <p class="mt-1 text-xs uppercase tracking-[2px] text-white/60">{stat.label}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
