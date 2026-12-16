@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 85 (2026-12-16). Iteration 0 = bootstrap (reference port
+- **Iteration:** 88 (2026-12-16). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -43,11 +43,113 @@
   `apps/abode`; iteration 80 = `apps/elevation`; iteration 81 =
   `apps/girder`; iteration 82 = `apps/edifice`; iteration 83 =
   `apps/manorly`; iteration 84 = `apps/terracotta`; iteration 85 =
-  `apps/anvil`; iteration 86 = `apps/foyer`; iteration 87 = `apps/mint`.
-- **Current template:** `apps/mint` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/anvil`; iteration 86 = `apps/foyer`; iteration 87 = `apps/mint`;
+  iteration 88 = `apps/gable`.
+- **Current template:** `apps/gable` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 87 — `apps/mint`)
+## Last gates (measured 2026-12-16, iteration 88 — `apps/gable`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                 |
+| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 89 passed, 0 failed (all previous specs + `template-gable`)                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; gable = 15 files) | 0 errors, 0 warnings, 0 hints — all 89 apps clean (89 `Result` blocks)                                                                                                                 |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate; standalone `npx eslint apps/gable` also exit 0)                                                                                                    |
+| Tests + coverage | `npx vitest run`                                          | 286 test files, 1588/1588 passed; coverage statements 100% (2063/2063), branches 100% (748/748), functions 100% (1139/1139), lines 100% (1882/1882) — "No files with missing coverage" |
+| Build            | `npm run build`                                           | exit 0; all 89 apps built (`Complete!` × 89); `apps/gable` 1 page → `dist/index.html` (24,468 B)                                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log,
+06:07→06:31 ≈ 23 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Gable's three test files (15
+tests) were run standalone first (15/15 via `npx vitest run apps/gable
+--coverage.enabled=false`), then again inside the gate after Prettier
+`--write` reformatted five app files (rebuilt with `npx rimraf
+apps/gable/dist` + `astro build` first — the build-output test reuses
+an existing `dist/`). `npx openspec validate --specs` run separately
+(89 passed). Provenance sweeps: `grep -ri colorlib apps/gable` (excl.
+node_modules/dist/.astro) = **0 hits** (exit 1) and filename sweep
+(`-iname '*colorlib*'`) = **0 files**; the source slug is a two-letter
+string that only occurs inside ordinary words ("background",
+"backdrop") — no identifier sweep beyond `colorlib` is possible or
+needed. The words "Interior" / "Architecture" ARE legitimate design
+copy in this app (project titles "Home Interior Design" / "Office
+Interior Design", h2 "About Gable Architecture", caption "Interior
+Architecture" — matching the React reference), documented as a
+content-not-provenance exception in the spec. Prettier `--check` clean
+on apps/gable + spec + TEMPLATES + README + PIPELINE. The lockfile
+registers the new workspace (`grep -c 'free-astro-templates/gable'`
+package-lock.json = 2).
+
+Iteration 88 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/gable`: Navbar / Hero / About / Projects /
+  Footer / SubscribeForm / BrandIcon): navbar island (sticky
+  `bg-white/95 backdrop-blur` bar — the "Gable." wordmark
+  (`font-extrabold`, gold dot) → `#home`, six links Home / About /
+  Services / Projects / Blog / Contact hidden below `lg` — Services →
+  `#about`, Blog → `#projects` as in React — the bordered gold "Dark
+  mode" ↔ "Light mode" toggle flipping `.dark` on `<html>`, hamburger →
+  full-screen mobile menu `id="mobile-menu"` closing on link click,
+  lucide Menu/X inlined, mobile links merged with the real `cn()` /
+  tailwind-merge from `packages/ui`), hero (`#home` `bg-paper`: no photo
+  and no CTA — the reference's right-aligned `ml-auto max-w-3xl` column
+  with the "Gable Architecture Studio" eyebrow, h1 "Architects with need
+  a different design", "Far far away…" blurb), about (`#about`: seeded
+  `gable-1/1600/700` backdrop under `bg-black/70` with "Who we are" /
+  "About Gable Architecture", the `bg-paper` counter strip 18 Years of
+  Experienced / 351 Happy Clients / 564 Finished Projects / 300 Working
+  Days, then 3 feature cards Perfectly Design / Carefully Planned /
+  Smartly Execute — one shared blurb — with Lightbulb / Compass /
+  Layers geometry via `Icon.astro`), projects (`#projects` white:
+  "Selected work" / "Our Projects" + the gold pill "View All Projects"
+  → `#contact` with ArrowRight, 6 cards `gable-2…7/600/450` (Home
+  Interior Design / Office Interior Design / Apartment Design / Dining
+  Table / Workspace Design / Lounge Design) each over the
+  "Interior Architecture" caption, decorative `alt=""` like React),
+  footer (`#contact` `bg-coal`: About column + 4 social circles via
+  `BrandIcon.astro`, Navigation (6 links, all `#home`) / Archives
+  (January 2026 / December 2025 / November 2025) columns, "Have a
+  Questions?" column with the **SubscribeForm island**, `© 2026 Gable.
+All rights reserved.` + Component Dock credit via `{' '}`). **Exactly
+  2 islands** asserted (`Navbar` + `SubscribeForm`, both `client:load`);
+  everything else static `.astro`. Tokens: gold `#ccb78f` +
+  `brand-dark #b59a68` + gold primary ramp `#faf6ef`→`#5a432f`
+  redeclared after shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/
+  `#4338ca`/`#eef2ff` asserted absent), ink `#212529` / mist `#6c757d`
+  / paper `#f8f9fa` / coal `#000000`, `@theme static` + `@custom-variant
+dark`, Poppins 300–700 (body) + Work Sans 400–800 (display) in one
+  Google Fonts link (shared Inter pruned). Static ButtonLink class set
+  (projects CTA) resolved with the **real `tailwind-merge`** via the
+  repo's `cn()` and asserted verbatim; the island Subscribe Button set
+  ships from the real `cn()` at SSR and is asserted verbatim too. Build
+  output asserts 1 h1 / 2 h2 / 13 h3 / 0 h4, 3 sections, 2 islands, 6
+  seeded photos + the CSS background, `alt=""` ×6. Spec
+  `openspec/specs/template-gable` (10 requirements / 13 scenarios /
+  9-item checklist `[x]`); TEMPLATES.md — Kd (line 113) → `[x]`
+  (duplicates 1140 / 2058 stay `[ ]` per rule); README → 2928 total ·
+  done 123 · wip 0 · todo 2805; PIPELINE.md → iteration 88.
+- Gotchas found/fixed:
+  - Unlike mint (0 empty alts), gable's gallery covers ship
+    `alt=""` ×6 — the card title + caption sit beside each image, so the
+    decorative treatment is deliberate and documented in the spec's
+    accessibility requirement; the build test asserts exactly 6.
+  - The static ButtonLink class was measured with a scratch script
+    against the repo's real `cn()` (node `--experimental-strip-types`),
+    not hand-written: tailwind-merge keeps `hover:bg-primary-700` /
+    `focus-visible:ring-primary-500/40` at their first-seen group
+    position, which differs from the override-heavy order other apps
+    assert.
+  - Brand-path assertions must be prefixes (a trailing `"` after a
+    mid-attribute cut counts 0 — same lesson as mint); the About
+    backdrop is a `style="background-image: url(...)"`, not an `<img>`,
+    so the photo count is 6 `src=` + 1 CSS URL.
+  - `<strong>`/`<span>` counter text authored on its own source line
+    needs the `tight` normaliser (`>18</strong>`), while prose joins use
+    `flat`.
+
+## Previous gates (measured 2026-12-16, iteration 87 — `apps/mint`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                 |
 | ---------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
