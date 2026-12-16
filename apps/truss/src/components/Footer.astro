@@ -1,0 +1,112 @@
+---
+/**
+ * Footer — static band (`#contact`): the About column with blurb and six
+ * social circles, the Projects and Services link columns, the Contact
+ * column, then the copyright bar with the Component Dock credit. No
+ * island — this design ships no form.
+ */
+import BrandIcon from './BrandIcon.astro'
+
+const socials = [
+  { label: 'Instagram', name: 'instagram' },
+  { label: 'X', name: 'x' },
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'LinkedIn', name: 'linkedin' },
+  { label: 'Pinterest', name: 'pinterest' },
+  { label: 'Dribbble', name: 'dribbble' },
+] as const
+
+const projectLinks = [
+  'La Lega Stadium',
+  'France Building',
+  '22 New Homes',
+  'Manage Center',
+  'Sports Hall',
+] as const
+
+const serviceLinks = ['Architect', 'Interior Design', 'Landscape Design', 'Consultancy'] as const
+---
+
+<footer id="contact" class="bg-paper py-16 text-mist dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h3 class="font-display text-base font-bold text-ink dark:text-white">About Truss.</h3>
+        <p class="mt-4 text-sm leading-relaxed">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts.
+        </p>
+        <h3 class="mt-8 font-display text-base font-bold text-ink dark:text-white">Connect</h3>
+        <div class="mt-4 flex items-center gap-2">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-mist text-white transition-colors hover:bg-brand-hover"
+            >
+              <BrandIcon name={social.name} class="h-3.5 w-3.5" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-base font-bold text-ink dark:text-white">Projects</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          {projectLinks.map((label) => (
+            <li>
+              <a href="#projects" class="transition-colors hover:text-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-base font-bold text-ink dark:text-white">Services</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          {serviceLinks.map((label) => (
+            <li>
+              <a href="#services" class="transition-colors hover:text-brand">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-base font-bold text-ink dark:text-white">Contact</h3>
+        <p class="mt-4 text-sm leading-relaxed">43 Raymouth Rd. Baltemoer, London 3910</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li>
+            <a href="tel:+112****7890" class="transition-colors hover:text-brand">
+              +1(123)-456-7890
+            </a>
+          </li>
+          <li>
+            <a href="tel:+112****7890" class="transition-colors hover:text-brand">
+              +1(123)-456-7890
+            </a>
+          </li>
+          <li>
+            <a href="mailto:info@mydomain.com" class="transition-colors hover:text-brand">
+              info@mydomain.com
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-2 border-t border-black/10 pt-8 text-center text-xs sm:flex-row sm:text-left dark:border-white/10">
+      <p>© 2026 Truss. All rights reserved.</p>
+      <p>
+        More templates at{' '}
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

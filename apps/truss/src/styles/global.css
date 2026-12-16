@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the reference uses
+   a class toggle too. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand orange, brand-hover, ink, mist, faint, paper, coal and the orange
+   primary ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's orange ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Truss brand orange — measured from the reference stylesheet
+     (css/style.min.css): #ff5200 buttons, links, active nav, stat
+     numbers, logo dot. */
+  --color-brand: #ff5200;
+
+  /* Slightly lighter orange for hover states (#ff6014 from the original). */
+  --color-brand-hover: #ff6014;
+
+  /* Ink — headings and primary text (#000000 from the original). */
+  --color-ink: #000000;
+
+  /* Mist — muted body text (#888 from the original footer, #333 body). */
+  --color-mist: #888888;
+
+  /* Faint — small uppercase section labels (#bfbfbf subtext). */
+  --color-faint: #bfbfbf;
+
+  /* Paper — light footer background (#efefef from the original). */
+  --color-paper: #efefef;
+
+  /* Coal — dark surfaces (#000000 from the original). */
+  --color-coal: #000000;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand orange. */
+  --color-primary-50: #fff6f2;
+  --color-primary-100: #ffe9df;
+  --color-primary-200: #ffd0bd;
+  --color-primary-300: #ffab8a;
+  --color-primary-400: #ff7d4d;
+  --color-primary-500: #ff5c1f;
+  --color-primary-600: #ff5200;
+  --color-primary-700: #e04700;
+  --color-primary-800: #b83a00;
+  --color-primary-900: #8f2d00;
+
+  /* Original font: Bootstrap system sans stack — recreated with Inter.
+     This design IS the shared Inter stack: both axes stay Inter. */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

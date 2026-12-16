@@ -1,0 +1,91 @@
+---
+/**
+ * Hero — static bands: `#home` (the two-column typographic hero with the
+ * square ArrowRight CTA and the three stat counters) and `#about` (the
+ * overlapping photo pair + mission block). Both live in one component in
+ * the reference too. No client JS.
+ */
+import Icon from './Icon.astro'
+
+const stats = [
+  { number: '25', unit: 'Years', label: 'experience' },
+  { number: '159', unit: 'Projects', label: 'build' },
+  { number: '298', unit: 'Number', label: 'people' },
+] as const
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+---
+
+<section id="home" class="bg-white pb-24 pt-16 dark:bg-gray-950 sm:pt-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <h1 class="font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-ink dark:text-white sm:text-6xl lg:text-7xl">
+        Creates Smart Architecture.
+      </h1>
+
+      <div class="lg:ml-auto lg:max-w-md">
+        <p class="mb-4 text-[11px] font-bold uppercase tracking-[0.1em] text-faint">Intro</p>
+        <p class="text-base leading-relaxed text-mist dark:text-white/60">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts. Separated they live in Bookmarksgrove right at the coast of
+          the Semantics, a large language ocean.
+        </p>
+        <a
+          href="#about"
+          aria-label="Read more"
+          class="mt-6 inline-flex h-[60px] w-[60px] items-center justify-center bg-brand text-white transition-colors hover:bg-brand-hover"
+        >
+          <Icon paths={arrowRight} class="h-6 w-6" />
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-12 grid max-w-2xl grid-cols-3 gap-6">
+      {stats.map((stat) => (
+        <div>
+          <strong class="font-display text-4xl font-bold text-ink dark:text-white sm:text-5xl">
+            <span class="text-brand">{stat.number}</span>
+          </strong>
+          <span class="mt-1 block text-sm font-medium text-ink dark:text-white">{stat.unit}</span>
+          <span class="block text-sm text-mist dark:text-white/60">{stat.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <div id="about" class="mt-16 grid items-center gap-10 lg:grid-cols-2">
+      <div class="relative">
+        <img
+          src="https://picsum.photos/seed/truss-1/900/650"
+          alt="Modern living space designed by Truss"
+          class="w-full rounded-sm object-cover"
+          loading="lazy"
+        />
+        <img
+          src="https://picsum.photos/seed/truss-2/500/700"
+          alt="Bright reading corner with a wooden chair"
+          class="absolute -bottom-10 right-0 hidden w-2/5 border-8 border-white object-cover shadow-xl sm:block dark:border-gray-950"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="lg:pl-10">
+        <p class="mb-4 text-[11px] font-bold uppercase tracking-[0.1em] text-faint">Mission</p>
+        <h2 class="font-display text-3xl font-extrabold leading-tight text-ink dark:text-white sm:text-4xl">
+          Architectures for Complex Projects
+        </h2>
+        <p class="mt-5 max-w-lg text-base leading-relaxed text-mist dark:text-white/60">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts. Separated they live in Bookmarksgrove right at the coast of
+          the Semantics, a large language ocean.
+        </p>
+        <a
+          href="#services"
+          class="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-brand transition-colors hover:text-brand-hover"
+        >
+          Read more
+          <Icon paths={arrowRight} class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
