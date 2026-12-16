@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 93 (2026-12-16). Iteration 0 = bootstrap (reference port
+- **Iteration:** 95 (2026-12-16). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -47,19 +47,165 @@
   iteration 88 = `apps/gable`; iteration 89 = `apps/truss`; iteration 90 =
   `apps/villa`; iteration 91 = `apps/maison`; iteration 92 =
   `apps/lintel`; iteration 93 = `apps/cantilever`; iteration 94 =
-  `apps/trellis`.
-- **Current template:** `apps/trellis` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/trellis`; iteration 95 = `apps/tessera`.
+- **Current template:** `apps/tessera` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 94 — `apps/trellis`)
+## Last gates (measured 2026-12-16, iteration 95 — `apps/tessera`)
 
-| Gate             | Command                                                        | Result                                                                                                                                                                                 |
-| ---------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                                | 95 passed, 0 failed (all previous specs + `template-trellis`)                                                                                                                          |
-| Astro check      | `npm run check` (`astro check` per app; trellis = 12 files)   | 0 errors, 0 warnings, 0 hints — all 95 apps clean (95 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
-| Lint             | `npx eslint .`                                                 | exit 0, no output (inside the gate; standalone `npx eslint apps/trellis` also exit 0)                                                                                                  |
-| Tests + coverage | `npx vitest run`                                               | 307 test files, 1704/1704 passed; coverage statements 100% (2234/2234), branches 100% (794/794), functions 100% (1245/1245), lines 100% (2047/2047) — "No files with missing coverage" |
-| Build            | `npm run build`                                                | exit 0; all 95 apps built (`Complete!` × 95); `apps/trellis` 1 page → `dist/index.html` (24,580 B)                                                                                    |
+| Gate             | Command                                                     | Result                                                                                                                                                                                 |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 96 passed, 0 failed (all previous specs + `template-tessera`)                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; tessera = 26 files) | 0 errors, 0 warnings, 0 hints — all 96 apps clean (96 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/tessera` also exit 0)                                                                                                  |
+| Tests + coverage | `npx vitest run`                                            | 313 test files, 1731/1731 passed; coverage statements 100% (2293/2293), branches 100% (810/810), functions 100% (1278/1278), lines 100% (2098/2098) — "No files with missing coverage" |
+| Build            | `npm run build`                                             | exit 0; all 96 apps built (`Complete!` × 96); `apps/tessera` 1 page → `dist/index.html` (45,121 B)                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+19:52:38→20:16:55 ≈ 24 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Tessera's six test files (27
+tests) were run standalone first — the five island files passed
+17/17 on the **first run (zero assertion fixes)**, then 27/27 with
+the build-output test after one fix (React SSR emits the form's
+boolean attribute as `noValidate=""`, not `novalidate`) — and again
+after Prettier `--write` reformatted six app files + the spec
+(rebuilt with `npx rimraf apps/tessera/dist` + `npx astro build`
+first — the build-output test reuses an existing `dist/`; 27/27
+re-verified on the Prettier-formatted tree), then once more inside
+the gate. One `astro check` error found and fixed en route: the
+stats loop destructured `[value, label]` from a plain array
+(ts2345 under `noUncheckedIndexedAccess`) — `as const` on the tuple
+list took it to 0/0/0. `npx openspec validate --specs` run
+separately (96 passed). Provenance sweeps: `grep -ri -e colorlib
+-e mosaic apps/tessera` (excl. node_modules/dist/.astro) = **0
+hits** (exit 1), filename sweep (`-iname '*colorlib*' -o -iname
+'*mosaic*'`, excluding node_modules/dist/.astro) = **0 files**.
+Prettier `--check` clean on apps/tessera + spec + TEMPLATES + README
+(PIPELINE run through `prettier --write` with this entry). The
+lockfile registers the new workspace (`grep -c
+'free-astro-templates/tessera'` package-lock.json = 2).
+
+Iteration 95 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/tessera`: Navbar / Hero / About / Stats
+  / Workflow / Services / Projects / Testimonials / Team / Blog /
+  Clients / Footer / BrandIcon): navbar static `.astro`
+  (`Navbar.astro` — sticky `header#home` `bg-white` bar with the
+  "Tessera**.**" wordmark → `#home` and the seven desktop links Home
+  / About / Project / Services / Team / Blog / Contact in
+  `hidden lg:flex`) mounting the **NavControls island**
+  (`client:load`: bordered "Dark mode" ↔ "Light mode" toggle flipping
+  `.dark` on `<html>`, hamburger `aria-label="Open menu"` + lucide
+  Menu, full-screen mobile menu `id="mobile-menu"` with the wordmark
+  - all seven links closing on the close control or a link click,
+    mobile links merged with the real `cn()`/tailwind-merge), **hero
+    island** (`section[aria-label="Featured"]`: `tessera-hero/1600/750`
+    CSS backdrop under `bg-black/55`, two slides — "Architecture Firm /
+    We Love Modern Designs" and "Since - 2018 / We Create Amazing
+    Architecture Designs", both with the Duden river copy — the shared
+    ButtonLink "View our works" → `#projects`, prev/next chevron
+    circles, two dots with `aria-current`, **6000 ms autoplay** with
+    wrap-around), **about** static (`#about`: `tessera-about/800/600`
+    alt "Architecture studio workspace", "About" eyebrow, h2 "We are
+    the best Interior, Exterior &amp; Architecture Firm", the Little
+    Blind Text paragraph, "Read more" → `#projects` + ArrowRight),
+    **stats** static (`aria-label="Company stats"`: `tessera-stats/
+1600/500` backdrop under `bg-brand/90`, 25 / 600 / 1200 / 300 with
+    their four labels), **workflow** static (`aria-label="Work flow"`:
+    "Our Work Flow" + 3 steps in 100px `bg-brand` circles with PenTool
+    / ClipboardList / Rocket geometry via `Icon.astro`), **services**
+    static (`#services` on `bg-paper`: "Our Services" + 4 cards Design
+    / Industrial Design / Architecture Support / Renovation with
+    PencilRuler / Factory / HardHat / Hammer), **projects island**
+    (`#projects`: four `aria-pressed` filter tabs All Work / Interior /
+    Exterior / Landscape over 8 cards `tessera-work-1…8/600/450`
+    (alt = card title) under a `from-black/70` gradient — filtering
+    re-renders the grid), **testimonials island**
+    (`aria-label="Testimonials"`: "Our satisfied customer says" + the
+    curly-quoted Garreth Smith carousel, three roles, prev/next with
+    wrap-around), **team** static (`#team`: "Expert Team" eyebrow +
+    "Our Architect Team" + John Wilson (Co-Founder / CEO) and David
+    Smith (Architect) ×2 with `tessera-team-1…3/400/400` round
+    avatars), **blog** static (`#blog` on `bg-paper`: "Recent Blog" +
+    3 cards `tessera-blog-1…3/600/400` decorative `alt=""`, Calendar /
+    User / MessageSquare meta rows Jan. 20, 2019 · Admin · 3), clients
+    static (`aria-label="Clients"`: "Our Clients" + 7 "Client Logo N"
+    tiles), **footer** static (`#contact` `bg-charcoal`: wordmark →
+    `#home`, blurb, three 40px social circles Facebook / X / Instagram
+    via `BrandIcon.astro`, "Links" + "Services" columns, "Newsletter"
+    column with the **NewsletterForm island**, `© 2026 Tessera. All
+rights reserved.` + "More templates at Component Dock" →
+    `https://www.componentdock.com/`). **Exactly 5 islands** asserted
+    (`NavControls`, `Hero`, `Projects`, `Testimonials`,
+    `NewsletterForm`, all `client="load"`); everything else static
+    `.astro`. Tokens: brand blue `#0033c7` + `brand-dark #00299e` +
+    Bootstrap action-blue `--color-primary-50…900` ramp
+    (`#e8f1ff`→`#00337a`, primary-600 `#007bff`) redeclared after
+    shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/
+    `#eef2ff` asserted absent), ink `#212529`, mist `#6c757d`, paper
+    `#f8f9fa`, charcoal `#141313`, `@theme static` +
+    `@custom-variant dark`, **Poppins 300–800 on both axes in one
+    Google Fonts link** (the original's own typeface replaces the
+    shared Inter stack). The island's ButtonLink class set was resolved
+    with the **real `tailwind-merge`** via the repo's `cn()` (scratch
+    script — `px-8` displaces `px-4` and lands after `mt-10`) and
+    asserted verbatim. Build output asserts 1 h1 / 8 h2 / 24 h3 /
+    0 h4–h6, 10 sections, 3 navs, 5 islands, 15 seeded `<img>` photos
+    (15 lazy) + the two CSS backdrops, 3 empty alts (blog covers),
+    `fonts.googleapis.com` ×2. Spec `openspec/specs/template-tessera`
+    (17 requirements / 26 scenarios / 16-item checklist `[x]`);
+    TEMPLATES.md — Mosaic line 120 → `[x]` (duplicates 1175 / 2061
+    stay `[ ]` per rule); README → 2928 total · done 130 · wip 0 ·
+    todo 2798; PIPELINE.md → iteration 95.
+- Gotchas found/fixed:
+  - React SSR renders the newsletter form's boolean attribute as
+    `noValidate=""` (camelCase + empty value) — the first build test
+    asserted lowercase `novalidate` and failed 1/10; fixed to the
+    measured form (27/27 after).
+  - `astro check` failed the build-output test with ts(2345) after
+    Prettier: destructuring `[value, label]` out of a plain
+    `string[][]` gives `string | undefined` under
+    `noUncheckedIndexedAccess` — `as const` on the tuple list fixed
+    it (1 error → 0/0/0).
+  - Prettier rewrote the about link's `Read more <svg` (one authored
+    line) to `Read more{' '}` + newline; after rebuild the join is
+    still `Read more <svg` (asserted 1) — same `{' '}` trick as the
+    footer credit.
+  - Slide two never ships in the static HTML (the island
+    server-renders index 0): "We Create Amazing Architecture
+    Designs" is asserted **0** in the build output and covered by the
+    island tests instead.
+  - "Newsletter" occurs 3× in the built page (the h3, the
+    `NewsletterForm` chunk name and the island's serialized props) —
+    assert `>Newsletter</h3>`; "Architecture Firm" occurs 2× (hero
+    subheading + about h2).
+  - `rounded-full bg-brand` ships **7×** (3 workflow + 4 service
+    icon circles) while `bg-brand text-white` ships **8×** (those 7
+    - the active filter tab); `aria-label="Services"` ships 2×
+      (section + footer column).
+  - lucide chevrons ship **2×** each (hero prev/next + testimonial
+    prev/next); Calendar / User / MessageSquare geometries **3×**
+    each (one per blog card); `aria-live="polite"` **3×** (hero,
+    testimonial figure, newsletter status).
+  - `BrandIcon.astro` carries the four-mark record 1:1 but only
+    Facebook / X / Instagram render — the LinkedIn path is asserted
+    **0** in the built HTML.
+  - The island's hero backdrop serialises as
+    `background-image:url(...)` (React style object, no space) while
+    the static stats band keeps `background-image: url(...)` — each
+    asserted in its own form.
+
+## Previous gates (measured 2026-12-16, iteration 94 — `apps/trellis`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                 |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 95 passed, 0 failed (all previous specs + `template-trellis`)                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; trellis = 12 files) | 0 errors, 0 warnings, 0 hints — all 95 apps clean (95 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                            |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/trellis` also exit 0)                                                                                                  |
+| Tests + coverage | `npx vitest run`                                            | 307 test files, 1704/1704 passed; coverage statements 100% (2234/2234), branches 100% (794/794), functions 100% (1245/1245), lines 100% (2047/2047) — "No files with missing coverage" |
+| Build            | `npm run build`                                             | exit 0; all 95 apps built (`Complete!` × 95); `apps/trellis` 1 page → `dist/index.html` (24,580 B)                                                                                     |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process. First attempt
@@ -109,7 +255,7 @@ Iteration 94 fidelity notes:
   us" + three 50px social chips X / Facebook / Instagram via
   `BrandIcon.astro`, "Navigation" column + heading-less Press /
   Legal columns, then the `bg-charcoal` copyright bar `© 2026 Trellis
-  …` + "More templates at Component Dock" → `https://www.componentdock.com/`).
+…` + "More templates at Component Dock" → `https://www.componentdock.com/`).
   Tokens: sage `#8db1ab` + `brand-dark #7b9c96` + sage
   `--color-primary-50…900` ramp (`#f4f8f7`→`#3b4f4a`) redeclared
   after shared `tokens.css` (indigo asserted absent), ink
