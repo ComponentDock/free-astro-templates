@@ -43,11 +43,110 @@
   `apps/abode`; iteration 80 = `apps/elevation`; iteration 81 =
   `apps/girder`; iteration 82 = `apps/edifice`; iteration 83 =
   `apps/manorly`; iteration 84 = `apps/terracotta`; iteration 85 =
-  `apps/anvil`; iteration 86 = `apps/foyer`.
-- **Current template:** `apps/foyer` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/anvil`; iteration 86 = `apps/foyer`; iteration 87 = `apps/mint`.
+- **Current template:** `apps/mint` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 86 — `apps/foyer`)
+## Last gates (measured 2026-12-16, iteration 87 — `apps/mint`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 88 passed, 0 failed (all previous specs + `template-mint`)                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; mint = 18 files) | 0 errors, 0 warnings, 0 hints — all 88 apps clean (88 `Result` blocks)                                                                                                                 |
+| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate; standalone `npx eslint apps/mint` also exit 0)                                                                                                     |
+| Tests + coverage | `npx vitest run`                                         | 283 test files, 1573/1573 passed; coverage statements 100% (2043/2043), branches 100% (744/744), functions 100% (1126/1126), lines 100% (1863/1863) — "No files with missing coverage" |
+| Build            | `npm run build`                                          | exit 0; all 88 apps built (`Complete!` × 88); `apps/mint` 1 page → `dist/index.html` (30,299 B)                                                                                        |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log,
+04:22→04:48 ≈ 26 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Mint's three test files (18
+tests) were run standalone first (18/18 via `npx vitest run apps/mint
+--coverage.enabled=false`), then again inside the gate on the
+Prettier-formatted tree (the gate rebuilds `dist/` before the test
+phase). `npx openspec validate --specs` run
+separately (88 passed). Provenance sweeps: `grep -ri colorlib
+apps/mint` = **0 hits** (exit 1) and filename sweep (`find apps/mint
+-iname '*colorlib*'`, excluding node_modules/dist/.astro) = **0
+files**; the phrase "Interior Design" IS legitimate design copy in
+this app (hero h1 "Experience Interior Design", service card,
+document title — matching the React reference), so the source-slug
+sweep is limited to `colorlib` + filenames (documented as a
+content-not-provenance exception in the spec). Prettier `--check`
+clean on apps/mint + spec + README + TEMPLATES. The lockfile
+registers the new workspace (`grep -c 'free-astro-templates/mint'`
+package-lock.json = 2).
+
+Iteration 87 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/mint`: Navbar / Hero / Services / WhyUs /
+  Testimonials / Works / Blog / Footer / SubscribeForm / BrandIcon):
+  navbar island (sticky `bg-white/95 backdrop-blur` bar — the "Mint."
+  wordmark (`font-extrabold`, teal dot) → `#home`, six links Home /
+  About / Services / Projects / Blog / Contact hidden below `lg`, the
+  bordered teal "Dark mode" ↔ "Light mode" toggle flipping `.dark` on
+  `<html>`, hamburger → full-screen mobile menu `id="mobile-menu"`
+  closing on link click, lucide Menu/X inlined, mobile links merged
+  with the real `cn()`/tailwind-merge from `packages/ui`), hero (`#home`
+  `bg-coal`: `mint-hero/1600/900` at `opacity-80` under
+  `bg-brand/30 mix-blend-multiply`, eyebrow "Interior Design Studio",
+  h1 "Experience Interior Design", blurb, "Get Started" → `#service`),
+  services (`#service` white: "Our services" / "What we offer" + 3
+  cards Interior Architecture / Interior Design / Furniture with
+  Ruler/Sofa/Armchair via `Icon.astro`), why-us (`#why-us`
+  `bg-paper`: "Why choose us" / "Why Us" + 4 numbered FAQ cards with
+  CheckCircle2), testimonials (`#testimonials` white: "Happy clients" /
+  "Testimonials" + 4 figures — curly-quoted text, brand-teal initial
+  avatar, Cloe Marena · Homeowner / Nathalie Channie · Interior
+  Architect / Will Turner · Property Developer / Nicolas Stainer ·
+  Design Consultant), works (`#works` `bg-paper`: "Portfolio" / "Our
+  Works" + 4 cards Pool Decor / Seat Decor / Intuitive Idea /
+  Decorations with `mint-work-1..4/800/560` and gradient captions),
+  blog (`#blog` white: "Latest news" / "Our Blog Posts" + 3 posts
+  `mint-blog-1..3/700/420`, "May 02 2019" date lines, title "Architecture
+  is ready to take the world to the next level"), footer (`#contact`
+  `bg-coal`: About column + 4 social circles via `BrandIcon.astro`,
+  Navigation (6 links) / Recent News (3 headlines) columns, Newsletter
+  column with the **SubscribeForm island**, `© 2026 Mint. All rights
+reserved.` + Component Dock credit via the `{' '}` marker).
+  **Exactly 2 islands** (asserted): `Navbar` (dark flip + mobile menu)
+  and `SubscribeForm` (controlled input, submit prevented + cleared),
+  both `client:load`; everything else static `.astro`. Tokens: teal
+  brand `#98ccd3` + `brand-dark #7dbfc8` + teal
+  `--color-primary-50…900` ramp redeclared after shared `tokens.css`
+  (indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted **absent**),
+  ink `#212529` / mist `#6c757d` / paper `#edf0f5` / coal `#212529`,
+  `@theme static` + `@custom-variant dark`, Nunito Sans 300–900 (shared
+  Inter pruned). Both static ButtonLink / Button class sets (hero CTA
+  and Subscribe) resolved with the **real `tailwind-merge`** via the
+  repo's `cn()` and asserted verbatim. Spec
+  `openspec/specs/template-mint` (13 requirements / 16 scenarios /
+  12-item checklist `[x]`); TEMPLATES.md — Interior Design (line 112)
+  → `[x]` (duplicates 1129 / 2057 stay `[ ]` per rule); README → 2928
+  total · done 122 · wip 0 · todo 2806; PIPELINE.md → iteration 87.
+- Gotchas found/fixed:
+  - The Subscribe button's merged class order is driven by the shared
+    `Button`'s `cn()` argument order: `focus-visible:ring-primary-500/40`
+    ships **after** the `disabled:` classes (variant group comes after
+    base group) — the first assertion used my assumed order and failed;
+    fixed to the measured string.
+  - Brand-path assertions must not end with a closing quote: the SVG
+    `d` attribute continues past the probed prefix (`…22.846h-7.406…`),
+    so `d="…22.846"` counted 0 — dropped the trailing quote (all four
+    social paths now assert on prefixes).
+  - The services array could not stay `as const`: readonly tuples do
+    not satisfy `Icon.astro`'s mutable `string[]` prop
+    (`astro check` ts(2322)) — dropped `as const` on that one
+    frontmatter array only.
+  - The FAQ answer sentence ships **9×** byte-identical (4 why-us
+    cards + 4 testimonials + the footer's About blurb), and the
+    services blurb ships **3×**; the testimonial quotes are the only
+    text wrapped in `“…”` (asserted 4×).
+  - `More templates at <a` needs the `{' '}` marker (Prettier reflows
+    the credit line; the built HTML keeps the single space).
+
+## Previous gates (measured 2026-12-16, iteration 86 — `apps/foyer`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                 |
 | ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
