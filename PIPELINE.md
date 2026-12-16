@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 84 (2026-12-15). Iteration 0 = bootstrap (reference port
+- **Iteration:** 85 (2026-12-16). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -42,11 +42,87 @@
   `apps/facade`; iteration 78 = `apps/masonry`; iteration 79 =
   `apps/abode`; iteration 80 = `apps/elevation`; iteration 81 =
   `apps/girder`; iteration 82 = `apps/edifice`; iteration 83 =
-  `apps/manorly`; iteration 84 = `apps/terracotta`.
-- **Current template:** `apps/terracotta` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/manorly`; iteration 84 = `apps/terracotta`; iteration 85 =
+  `apps/anvil`.
+- **Current template:** `apps/anvil` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-15, iteration 84 — `apps/terracotta`)
+## Last gates (measured 2026-12-16, iteration 85 — `apps/anvil`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 86 passed, 0 failed (all previous specs + `template-anvil`)                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; anvil = 16 files)   | 0 errors, 0 warnings, 0 hints — all 86 apps clean (86 `Result` blocks)                                                                                                                 |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/anvil` also exit 0)                                                                                                    |
+| Tests + coverage | `npx vitest run`                                            | 277 test files, 1536/1536 passed; coverage statements 100% (2003/2003), branches 100% (736/736), functions 100% (1100/1100), lines 100% (1825/1825) — "No files with missing coverage" |
+| Build            | `npm run build`                                             | exit 0; all 86 apps built (`Complete!` × 86); `apps/anvil` 1 page → `dist/index.html` (31,501 B)                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0` in the log,
+~17 min). Anvil's two test files (15 tests) were run standalone first
+(15/15 via `npx vitest run apps/anvil --coverage.enabled=false`), then
+again inside the gate after Prettier `--write` reformatted five app
+files + the spec (rebuilt `npx astro build` first — the build-output
+test reuses an existing `dist/`). Provenance sweeps: `grep -ri colorlib
+apps/anvil` = **0 hits** (exit 1) and `grep -ri industrie apps/anvil` =
+**0 hits** (exit 1); filename sweep (`-iname '*colorlib*' -o -iname
+'*industrie*'`, excluding node_modules/dist/.astro) = **0 files**.
+Prettier `--check` clean on apps/anvil + spec + PIPELINE + README.
+Bookkeeping: spec `openspec/specs/template-anvil` (13 requirements / 15
+scenarios / 12-item checklist `[x]`); TEMPLATES.md — Industrie → `[x]`;
+README → 2928 total · done 120 · wip 0 · todo 2808; PIPELINE.md →
+iteration 85. One tooling fix along the way: `scripts/readme-status.mjs`
+now emits the status block with blank lines inside the markers, so
+`npm run readme:status` output stays Prettier-clean (README previously
+failed `prettier --check` right after regeneration — pre-existing, now
+round-trip stable).
+
+Iteration 85 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/anvil`: Navbar / Hero / Stats / Services /
+  Grow / Projects / Promo / Footer / BrandIcon): navbar island (sticky
+  `bg-white/95 backdrop-blur` bar — the contact top strip (hidden below
+  `sm`) with the lucide Mail / Phone geometries inlined, `youremail@domain.com`
+  + `+1 291 2830 302`; the "Anvil." wordmark → `#home`; six links Home /
+  About / Services / Projects / News / Contact hidden below `lg`; the
+  bordered red "Dark mode" ↔ "Light mode" toggle flipping `.dark` on
+  `<html>`; hamburger → full-screen mobile menu `id="mobile-menu"`
+  closing on link click, lucide Menu/X inlined), hero (`#home`
+  `bg-coal`: `anvil-hero/1600/900` at `opacity-60` under the
+  `from-black/85 via-black/60 to-black/30` gradient, mono eyebrow "Anvil
+  / Industrial Solutions", h1 "Specialized Technical Solutions",
+  "Get In Touch" → `#contact` + outlined "Download" → `#projects`),
+  stats (`#about` `bg-paper`: "Let the number speaks for us." + 7000+ /
+  90+ / 2900+ counters), services (`#services`: "What we do" / "Our
+  Specialty" + 4 cards — Automative Manufacturing / Mechanical
+  Engineering / Oil & Gas Energy / Industrial Construction — with Cog /
+  Fuel / Factory / HardHat via `Icon.astro`, "Read More" → `#contact`),
+  growth (`#news`: "Let's grow together" + 3-item CheckCircle2
+  checklist + testimonial figure with the Quote glyph, `anvil-john`
+  avatar, "John doe" / "CEO, XYZ Inc"), projects (`#projects`
+  `bg-paper`: "See Our Video" + video cover (filled Play glyph) + 4
+  cards `anvil-p1…p4` with matching alt/caption text), promo
+  (`bg-brand`: "Contact us for quotations" + outlined "Get In Touch",
+  **`id="contact"` added** — the React port's `#contact` anchors had no
+  target; documented deviation in the spec), footer (`bg-coal`: wordmark
+  + blurb, 4 social circles via `BrandIcon.astro`, Company / Navigations
+  / Quick Menu / Europe / USA columns, `Copyright © 2026 Anvil. All
+  Rights Reserved.` + Component Dock credit — no form, so no second
+  island). **Exactly 1 island** (asserted): `Navbar` `client:load`;
+  everything else static `.astro`. Tokens: red brand `#f23a2e` +
+  `brand-dark #d92a1f` + red `--color-primary-50…900` ramp redeclared
+  after shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/
+  `#eef2ff` asserted **absent**), ink `#343a40` / mist `#6c757d` / paper
+  `#edf0f5` / coal `#25262a`, `@theme static` + `@custom-variant dark`,
+  Nunito Sans 300–800 + Roboto Mono 400–500 in one Google Fonts link
+  (shared Inter pruned). All 3 static ButtonLink class sets (hero
+  primary / hero outline / promo) resolved with the **real
+  `tailwind-merge`** via the repo's `cn()` and asserted verbatim. Build
+  output asserts 1 h1 / 5 h2 / 9 h3 / 0 h4, 6 sections, 1 island, 7
+  seeded photos, no empty alts.
+
+## Previous gates (measured 2026-12-15, iteration 84 — `apps/terracotta`)
 
 | Gate             | Command                                                        | Result                                                                                                                                                                                 |
 | ---------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1467,13 +1543,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Industrie** → `apps/anvil` (react demo: componentdock-demo-anvil.surge.sh) — category "Architects"
-2. **Interior** → `apps/foyer` (react demo: componentdock-demo-foyer.surge.sh) — category "Architects"
-3. **Interior Design** → `apps/mint` (react demo: componentdock-demo-mint.surge.sh) — category "Architects"
+1. **Interior** → `apps/foyer` (react demo: componentdock-demo-foyer.surge.sh) — category "Architects"
+2. **Interior Design** → `apps/mint` (react demo: componentdock-demo-mint.surge.sh) — category "Architects"
+3. **Kd** → `apps/gable` (react demo: componentdock-demo-gable.surge.sh) — category "Architects"
 
-2,809 entries not started (README status: total 2928 · done 119 · wip 0 ·
-todo 2809 — measured from `node scripts/readme-status.mjs` after marking
-Heaven done). Duplicate source lines stay
+2,808 entries not started (README status: total 2928 · done 120 · wip 0 ·
+todo 2808 — measured from `node scripts/readme-status.mjs` after marking
+Industrie done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

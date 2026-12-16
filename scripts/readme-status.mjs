@@ -11,9 +11,11 @@ for (const line of readFileSync('TEMPLATES.md', 'utf8').split('\n')) {
 
 const total = counts.done + counts.wip + counts.todo
 const block = `<!-- status:start -->
+
 - Checklist entries: ${total} · Done: ${counts.done} · In progress: ${
   counts.wip
 } · Not started: ${counts.todo}
+
 <!-- status:end -->`
 
 const readme = readFileSync('README.md', 'utf8')
