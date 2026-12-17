@@ -53,11 +53,157 @@
   `apps/rafter`; iteration 101 = `apps/schola`; iteration 102 =
   `apps/cortex`; iteration 103 = `apps/keynote`; iteration 104 =
   `apps/arlo`; iteration 105 = `apps/endpoint`; iteration 106 =
-  `apps/forma`; iteration 107 = `apps/fade`.
-- **Current template:** `apps/fade` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/forma`; iteration 107 = `apps/fade`; iteration 108 =
+  `apps/mocha`.
+- **Current template:** `apps/mocha` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 107 — `apps/fade`)
+## Last gates (measured 2026-12-18, iteration 108 — `apps/mocha`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 109 passed, 0 failed (all previous specs + `template-mocha`)                                                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; mocha = 19 files) | 0 errors, 0 warnings, 0 hints — all 109 apps clean (109 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                                           |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate)                                                                                                                                                                                                     |
+| Tests + coverage | `npx vitest run`                                          | 360 test files, 1982/1982 passed; coverage statements 100% (2848/2848), branches 100% (1090/1090), functions 100% (1541/1541), lines 100% (2596/2596) — "No files with missing coverage", 259 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                           | exit 0; all 109 apps built (`Complete!` × 109); `apps/mocha` 1 page → `dist/index.html` (47,820 B)                                                                                                                                      |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process. Two earlier attempts failed
+and were fixed at the root, never by weakening a gate: attempt 1
+(`GATE_EXIT=1`, ended 23:16:45) failed `astro check` with **4 ×
+ts(2345)** in `build-output.test.ts` — `noUncheckedIndexedAccess`
+turns tuple destructuring into `string | undefined`, so the three
+`for (const [a, b] of …)` loops now iterate explicitly typed
+`[string, string][]` consts (mocha check 0/0/0 afterwards, re-measured
+19 files); attempt 2 (`GATE_EXIT=1`, ended 23:48:06) failed the
+coverage thresholds because `Glyph.tsx`'s `circles` branch was never
+rendered (lines 75% / branches 66.66% / functions 75% — the report
+named exactly that file), fixed by giving the Sun glyph its lucide
+center circle (`circles=[{ cx: 12, cy: 12, r: 4 }]` — the reference's
+lucide Sun ships it, so this is a fidelity gain, not a coverage hack);
+the re-measured full run was 100% everywhere before the final gate.
+The green attempt 3 ran **23:54:34 → 00:24:59 ≈ 30.5 min**
+(`GATE_START`/`GATE_END` echoed by the gate itself). Mocha's three
+test files (18 tests) were run standalone first: the two
+island files (Navbar 3, Newsletter 3 = **6/6 on the first run**) and
+the build-output test (**12/12 on its first run** — every assertion was
+measured against the real `dist/` with a scratch census script before
+the test was written, so zero assertion fixes were needed), 18/18
+again after Prettier (`--write` reformatted 10 app files + the spec)
+with a rebuild, then once more inside the gate. `npx openspec validate
+--specs` run separately (109 passed, 0 failed). Provenance sweeps:
+`grep -ri -e colorlib -e brewhouse apps/mocha` (excl. node_modules/
+dist/.astro) = **0 hits** (exit 1), filename sweep (`-iname '*colorlib*'
+-o -iname '*brewhouse*'`) = **0 files**. Prettier `--check` clean on
+apps/mocha + spec + TEMPLATES.md + README.md. The lockfile registers
+the new workspace (`grep -c 'free-astro-templates/mocha'
+package-lock.json` = 2).
+
+Iteration 108 build-output gotchas (assertions vs the real `dist/`):
+
+- `.astro` bands author text on its own source line, so `>text</tag>`
+  assertions must use the whitespace-**collapsed** `tight` copy
+  (`>Take It Home</h2>`, `>Popular</span>`, `>Add to Cart</button>`,
+  `>15+</p>`, `>Step 1</p>`, `>Hours</h4>` …); `flat` only matches
+  text authored inline on one line (`>Espresso</h4>`, `>Contact</h4>`)
+  or React-island SSR output (JSX strips the newlines). Every such
+  assertion was resolved from the census before the test was written.
+- The four process icon discs and the newsletter disc share the class
+  substring `flex h-12 w-12 … bg-primary-600` — the disc assertion is
+  **quote-anchored** (`"flex h-12 w-12 …`) so the newsletter's
+  `mx-auto`-prefixed disc is excluded (4, not 5).
+- Anchor census: there is **no `#home` at all** — `href="#menu"` = **21**
+  (navbar wordmark + navbar Menu + hero primary + shop "Shop All
+  Coffee" + 12 footer column links + Privacy/Terms + 3 socials),
+  `#process` = 2 (navbar + Story link), `#join` = 2 (navbar CTA + hero
+  outline), `#story`/`#shop` = 1 each (navbar only).
+- Copy counts: `Roasting` = **2** in `flat` (Story stat "Years Roasting"
+  - the process h3) — the step headings assert as `>Roasting</h3>`;
+    "Our Menu" = 2 (h2 + "View Our Menu" button) so the heading asserts
+    `>Our Menu</h2>`; `Order Online` = 2 / `>Order Online</a>` = 2
+    (navbar ButtonLink + hero outline); the coffee geometry ships **3×**
+    (navbar tile + process Cupping + footer brand), the lucide Star path
+    **15×** (3 quotes × 5), `fill-amber-400` = 15.
+- Landmark census: h1 = 1, h2 = 6, h3 = 13 (menu 3 + process 4 + shop
+  3 + footer 3), h4 = 12 (9 drink names + 3 footer detail titles),
+  `<section>` = 7, `<nav>` = 4 (desktop + 3 footer columns), `<ul>` =
+  9, tight `<li>` = 27 (9 drinks + 12 column links + 2+2+2 detail
+  lines), `<figure>` = `<blockquote` = 3, imgs = 4 (hero + 3 products,
+  **0 lazy, 0 image preloads** — the reference ships no `loading`
+  attributes), `role="status"` = 0 (the island SSRs the form state;
+  the confirmation copy lives in the chunk and the island tests).
+- Light SSR: `aria-label="Switch to dark mode"` = 1, Moon path = 1,
+  `d="M12 2v2"` = 0 and `aria-label="Switch to light mode"` = 0 — the
+  Sun (paths + its center circle) only ever ships client-side; no
+  hamburger (`aria-label="Open menu"` = 0).
+- Static ButtonLink/Button class sets resolved with the **real
+  `tailwind-merge`** (scratch script using the repo's exact component
+  order): hero primary ×1 (`h-10 rounded-full px-8 py-4 text-base`),
+  hero outline ×1 (`border-primary-600` displaces `border-gray-300`;
+  `dark:text-primary-300` displaces `dark:text-gray-200`), navbar
+  `size="sm"` ×1, island submit `Button` ×1 (its base carries the
+  `disabled:` modifiers), Shop inert `Button` ×3 (plain markup).
+- The credit line ships its space: `More templates at <a
+href="https://www.componentdock.com/"` = 1, `More templates at<a` = 0
+  (the `{' '}` expression before `<a>`).
+- The h1 ships `Crafted with Passion &amp; <span` = 1 (the `{' '}`
+  expression + the italic "Precision" span on the next source line).
+
+Iteration 108 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/mocha`: Navbar / Hero / Menu / Story /
+  Process / Shop / Testimonials / Newsletter / Footer / BrandIcon):
+  **exactly two islands** ship — `Navbar` (`client:load`: Coffee tile +
+  "Mocha" wordmark → `#menu`, four desktop links Menu / Our Story /
+  Process / Shop in `hidden lg:flex` — **the reference ships no mobile
+  menu** — Order Online ButtonLink → `#join`, Moon/Sun dark flip
+  toggling `.dark` on `<html>`, ships light) and `Newsletter`
+  (`client:load`: `#join` subscribe form — empty submit keeps the form,
+  typed submit swaps it for the `role="status"` confirmation — lucide
+  Mail path+rect inlined). Static `.astro` bands: **hero** (no section
+  id, as in the reference: italic brown eyebrow, h1 "Crafted with
+  Passion & Precision", blurb, both CTAs, the circular
+  `mocha-hero/640/640` photo on amber/cream blur discs, the Scroll cue
+  with ArrowDown), **menu** (`#menu`: three category cards, nine priced
+  drinks, three "Popular" badges as plain markup — the shared `Badge`
+  is a React component), **story** (`#story`: four stat cards + "From
+  Portland, With Love" + Learn More → `#process`), **process**
+  (`#process`: four steps — Sprout / Flame / Coffee / HeartHandshake
+  via `Icon.astro`), **shop** (`#shop`: deep-brown band, three product
+  cards with seeded `mocha-shop-1|2|3/400/300` photos, amber
+  Bestseller pill, inert "Add to Cart" as plain markup, Shop All
+  Coffee → `#menu` with ArrowRight), **testimonials** (no section id:
+  three figures, 5 filled lucide Stars each, curly-quoted blockquotes,
+  initial avatars), **footer** (deep brown: brand block, Menu / Shop /
+  Company column navs all → `#menu` (12 column links), Hours / Contact /
+  Flagship Location lists, `© 2026 Mocha. All rights reserved.` +
+  Privacy/Terms + GitHub / X / LinkedIn via `BrandIcon.astro`, `More
+templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): primary = warm brown ramp `#fdf8f6 50 → #f2e8e5 100 →
+#eaddd7 200 → #e0cec7 300 → #d2bab0 400 → #a18072 500 → #846358 600
+→ #6f574d 700 → #5c4a41 800 → #4a3b34 900 → #362b26 950` redeclared
+  after shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/
+  `#eef2ff` asserted absent), `@theme static` + `@custom-variant dark`,
+  **Playfair Display** (`--font-display`) + **DM Sans** (`--font-sans`)
+  in one Google Fonts link (shared Inter absent). Live brand-claim
+  re-probe at prep time: `https://preview.colorlib.com/theme/brewhouse/`
+  → HTTP 200, 53,735 B; stylesheet `Base.umyEL11O.css` → 32,739 B
+  sha256 `a44422f20817a09378b798dc36ac148be497a4e16f246d53244f05affb319fa3`
+  — byte-identical to the React prep's hash — carrying `#846358` ×14,
+  `#6f574d` ×7, `#a18072` ×9, `#fdf8f6`, `#d2bab0` ×8, `#030712` ×2,
+  `font-family:DM Sans` and `font-family:Playfair Display`; the two
+  tokens absent from the live sheet (`#4a3b34`, `#facc15`) match the
+  React prep's note, and the port follows the React app 1:1 for them.
+- Spec `openspec/specs/template-mocha` (12 requirements / 16
+  scenarios / 13-item checklist `[x]`); TEMPLATES.md — Brewhouse line
+  136 → `[x]` (duplicate lines 1853 / 2988 stay `[ ]`); README → 2928
+  total · done 143 · wip 0 · todo 2785; PIPELINE.md → iteration 108.
+
+## Previous gates (measured 2026-12-17, iteration 107 — `apps/fade`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                                                                  |
 | ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
