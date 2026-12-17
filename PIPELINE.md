@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 99 (2026-12-17). Iteration 0 = bootstrap (reference port
+- **Iteration:** 100 (2026-12-17). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -49,19 +49,118 @@
   `apps/lintel`; iteration 93 = `apps/cantilever`; iteration 94 =
   `apps/trellis`; iteration 95 = `apps/tessera`; iteration 96 =
   `apps/chisel`; iteration 97 = `apps/pinnacle`; iteration 98 =
-  `apps/facet`; iteration 99 = `apps/bastion`.
-- **Current template:** `apps/bastion` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/facet`; iteration 99 = `apps/bastion`; iteration 100 =
+  `apps/rafter`.
+- **Current template:** `apps/rafter` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 99 — `apps/bastion`)
+## Last gates (measured 2026-12-17, iteration 100 — `apps/rafter`)
 
-| Gate             | Command                                                     | Result                                                                                                                                                                                                             |
-| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Spec             | `npx openspec validate --specs`                             | 100 passed, 0 failed (all previous specs + `template-bastion`)                                                                                                                                                    |
-| Astro check      | `npm run check` (`astro check` per app; bastion = 18 files) | 0 errors, 0 warnings, 0 hints — all 100 apps clean (100 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                      |
-| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/bastion` also exit 0)                                                                                                                              |
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 101 passed, 0 failed (all previous specs + `template-rafter`)                                                                                                                                                                         |
+| Astro check      | `npm run check` (`astro check` per app; rafter = 15 files) | 0 errors, 0 warnings, 0 hints — all 101 apps clean (101 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                                         |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate; standalone `npx eslint apps/rafter` also exit 0)                                                                                                                                                  |
+| Tests + coverage | `npx vitest run`                                           | 328 test files, 1817/1817 passed; coverage statements 100% (2411/2411), branches 100% (860/860), functions 100% (1352/1352), lines 100% (2201/2201) — "No files with missing coverage", 230 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                            | exit 0; all 101 apps built (`Complete!` × 101); `apps/rafter` 1 page → `dist/index.html` (29,194 B)                                                                                                                                   |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+04:56:45→05:19:34 ≈ 23 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Rafter's two test files (13 tests)
+were run standalone first — the Navbar island file passed **4/4 on the
+first run**, the build-output test passed 8/9 on its first run and needed
+**two** assertion fixes against the real `dist/` (see the gotchas
+below), then 13/13 after the `Icon.astro` readonly-Props fix + Prettier
+(`--write` reformatted `Icon.astro` + the spec; `--check` clean
+afterwards) with a rebuild (`npx rimraf apps/rafter/dist` + `npx
+astro build`), then once more inside the gate. One `astro check` error
+found and fixed en route: `Features.astro` passes `as const` readonly
+tuples into `Icon.astro`'s `string[]` Props (ts2322) — the Props arrays
+became `readonly` (1 error → 0/0/0). `npx openspec validate --specs`
+run separately (101 passed, 0 failed). Provenance sweeps: `grep -ri -e
+colorlib -e sparsh -e woodrox apps/rafter` (excl. node_modules/dist/.astro)
+= **0 hits** (exit 1), filename sweep (`-iname '*colorlib*' -o -iname
+'*woodrox*' -o -iname '*sparsh*'`, excluding node_modules/dist/.astro) =
+**0 files**. Prettier `--check` clean on apps/rafter + spec + TEMPLATES
+
+- README (PIPELINE run through `prettier --write` with this entry). The
+  lockfile registers the new workspace (`grep -c
+'free-astro-templates/rafter'` package-lock.json = 2).
+
+Iteration 100 build-output gotchas (assertions vs the real `dist/`):
+
+- `href="#home"` = **4**, not 3 — wordmark ×2 + navbar Home + the
+  footer Quick Links item (the quick link was forgotten on the first
+  pass; failed 12/13).
+- `href="#projects"` = **3** — navbar + hero CTA + the footer quick
+  link; the four project cards link to `#contact` (they were counted
+  here on the retry).
+- Alt attributes do not match `>text<` joins (`alt="Green Butter Sofa"`
+  is preceded by `"`), so the sofa / project / post title counts are
+  plain `count(flat, title)` (6 / 8 / 6), not `>title<`.
+
+Iteration 100 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/rafter`: Navbar / Hero / Furniture /
+  Projects / Features / Blog / Footer / BrandIcon): **exactly one
+  island** — `Navbar` (`client:load`: sticky `bg-charcoal/95
+backdrop-blur` header — yellow "R" tile + "Rafter" wordmark →
+  `#home`, five desktop links Home / About / Projects / Blog / Contact
+  in `hidden lg:flex`, Moon/Sun dark flip toggling `.dark` on `<html>`
+  — this design **ships light** (`<html lang="en">` + island
+  `useState(false)`, matching the React port) — hamburger +
+  inline `border-t` mobile menu closing on a link click, lucide
+  Menu/X/Moon/Sun geometries inlined). Static `.astro` bands:
+  **hero** (`section#home aria-label="Featured projects"`:
+  `rafter-hero/1920/1080` alt "" under `opacity-40` + a
+  `from-charcoal` gradient, "Architecture & Interiors" eyebrow, h1
+  "Precise concept design for stylish living", blurb, "Get Started" →
+  `#projects`), **furniture** (`#about` on `bg-paper`: "Our furniture"
+  eyebrow + "Most Popular Furnitures" + 3 "Green Butter Sofa" cards
+  `rafter-1…3/800/600`), **projects** (`#projects`: "Our projects" +
+  h2 "Alex Complex for esidence" + 4 cards (`rafter-4,5,7/800/900`,
+  `rafter-6/1200/900`) with charcoal gradient title overlays →
+  `#contact`), **features** (no id: "Why choose us" eyebrow + "Some
+  Features that Made us Unique" + 6 cards with `rounded-[10px] bg-brand`
+  icon chips — Wrench / BadgeCheck / Headphones / GraduationCap / Star
+  / ThumbsUp via `Icon.astro`), **blog** (`#blog`: "Our blog" eyebrow +
+  "Recent Posts from our blog" + 3 cards Travel · 31st January, 2018 ·
+  Low Cost Advertising `rafter-8…10/800/500` + "Read Details" ×3),
+  **footer** (`id="contact"` `bg-charcoal`: brand block + blurb + 4
+  socials X / Facebook / LinkedIn / Instagram via `BrandIcon.astro`,
+  "Newsletter" h2 + `mailto:hello@rafter.studio` with the lucide Mail
+  path + rect, "Quick Links" nav, `© 2026 Rafter. All rights
+reserved.` + "More templates at Component Dock" →
+  `https://www.componentdock.com/`). Both static ButtonLink class sets
+  (hero "Get Started" + blog "Read Details") resolved with the **real
+  `tailwind-merge`** via the repo's `cn()` (scratch script) and
+  asserted verbatim; images ship with **no `loading` attributes** (the
+  React reference has none) — 11 imgs / 11 picsum refs / 0 lazy / 0
+  image preloads.
+- Tokens (from the React port's `index.css`): brand yellow `#faba00` +
+  `brand-dark #d89f00` + accent `#ffc93c` + the yellow
+  `--color-primary-50…900` ramp (`#fffbea`→`#5c4400`) redeclared
+  after shared `tokens.css` (indigo `#4f46e5`/`#6366f1`/`#4338ca`/
+  `#eef2ff` asserted absent), ink/charcoal `#222222`, mist `#777777`,
+  paper `#f9f9ff`, `@theme static` + `@custom-variant dark`,
+  **Heebo 400–800 (display) + Roboto 300–700 (body) in one Google
+  Fonts link** (the original's own typefaces, replacing the shared
+  Inter stack). Spec `openspec/specs/template-rafter` (10 requirements
+  / 13 scenarios / 11-item checklist `[x]`); TEMPLATES.md — Woodrox
+  line 125 → `[x]` (duplicate line 2070 stays `[ ]`); README → 2928
+  total · done 135 · wip 0 · todo 2793; PIPELINE.md → iteration 100.
+
+## Previous gates (measured 2026-12-17, iteration 99 — `apps/bastion`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                          |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 100 passed, 0 failed (all previous specs + `template-bastion`)                                                                                                                                                  |
+| Astro check      | `npm run check` (`astro check` per app; bastion = 18 files) | 0 errors, 0 warnings, 0 hints — all 100 apps clean (100 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                   |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/bastion` also exit 0)                                                                                                                           |
 | Tests + coverage | `npx vitest run`                                            | 326 test files, 1804/1804 passed; coverage statements 100% (2396/2396), branches 100% (850/850), functions 100% (1342/1342), lines 100% (2188/2188) — "No files with missing coverage", 229 files fully covered |
-| Build            | `npm run build`                                             | exit 0; all 100 apps built (`Complete!` × 100); `apps/bastion` 1 page → `dist/index.html`                                                                                                                          |
+| Build            | `npm run build`                                             | exit 0; all 100 apps built (`Complete!` × 100); `apps/bastion` 1 page → `dist/index.html`                                                                                                                       |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (`GATE_EXIT=0`,
@@ -134,7 +233,7 @@ Iteration 99 fidelity notes:
   `© 2026 Bastion. All rights reserved.` + "More templates at
   Component Dock" → `https://www.componentdock.com/`). Static cards
   mirror the shared React `Card` geometry (`rounded-xl border …
-  shadow-sm`) as plain markup — `Card` is island-only.
+shadow-sm`) as plain markup — `Card` is island-only.
 - Tokens (from the React port's `index.css`): brand mint `#53d397` +
   `brand-dark #3fbf82` + accent `#79efb4` + the mint
   `--color-primary-50…900` ramp (`#eefaf3`→`#185438`, primary-400 =
@@ -3060,13 +3159,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Woodrox** → `apps/rafter` (react demo: componentdock-demo-rafter.surge.sh) — category "Architects"
-2. **Academix** → `apps/schola` (react demo: componentdock-demo-schola.surge.sh) — category "Astro"
-3. **Agentforge** → `apps/cortex` (react demo: componentdock-demo-cortex.surge.sh) — category "Astro"
+1. **Academix** → `apps/schola` (react demo: componentdock-demo-schola.surge.sh) — category "Astro"
+2. **Agentforge** → `apps/cortex` (react demo: componentdock-demo-cortex.surge.sh) — category "Astro"
+3. **Ai Summit** → `apps/keynote` (react demo: componentdock-demo-keynote.surge.sh) — category "Astro"
 
-2,794 entries not started (README status: total 2928 · done 134 · wip 0 ·
-todo 2794 — measured from `node scripts/readme-status.mjs` after marking
-Tough done). Duplicate source lines stay
+2,793 entries not started (README status: total 2928 · done 135 · wip 0 ·
+todo 2793 — measured from `node scripts/readme-status.mjs` after marking
+Woodrox done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
