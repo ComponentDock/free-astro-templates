@@ -1,0 +1,104 @@
+---
+/**
+ * Footer — static `bg-gray-950` footer: brand block + blurb, four
+ * link-column navs (all → #home), the copyright bar with the two
+ * bottom links and the three socials, then the Component Dock credit.
+ */
+import BrandIcon from './BrandIcon.astro'
+
+interface Column {
+  title: string
+  links: string[]
+}
+
+const columns: Column[] = [
+  {
+    title: 'Services',
+    links: ['Classic Haircut', 'Skin Fade', 'Beard Trim', 'Hot Towel Shave'],
+  },
+  {
+    title: 'Info',
+    links: ['About Us', 'Our Barbers', 'Gallery', 'Blog'],
+  },
+  {
+    title: 'Shop',
+    links: ['Pricing', 'Book Now', 'Contact', 'FAQ'],
+  },
+  {
+    title: 'Contact Us',
+    links: ['(555) 741-2580', 'hello@barberkraft.com'],
+  },
+]
+
+const socials: { label: string; name: 'github' | 'x' | 'linkedin' }[] = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+]
+---
+
+<footer class="bg-gray-950 pt-16 text-gray-300 lg:pt-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-1">
+        <p class="flex items-center gap-2 text-lg font-bold text-white">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-500 text-sm font-extrabold text-gray-900">
+            F
+          </span>
+          Fade
+        </p>
+        <p class="mt-4 text-sm leading-relaxed text-gray-400">
+          Brooklyn's premier barbershop where classic craftsmanship meets modern style. Expert
+          barbers, premium products, and an experience you'll look forward to every time.
+        </p>
+      </div>
+
+      {columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">{column.title}</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="text-gray-400 transition-colors hover:text-accent-400">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="mt-16 flex flex-col items-center justify-between gap-6 border-t border-gray-800 py-8 sm:flex-row">
+      <p class="text-sm text-gray-500">© 2026 Fade. All rights reserved.</p>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="#home" class="text-gray-400 transition-colors hover:text-accent-400">
+          Privacy Policy
+        </a>
+        <a href="#home" class="text-gray-400 transition-colors hover:text-accent-400">
+          Terms of Service
+        </a>
+      </div>
+      <div class="flex items-center gap-4">
+        {socials.map((social) => (
+          <a
+            href="#home"
+            aria-label={social.label}
+            class="text-gray-500 transition-colors hover:text-accent-400"
+          >
+            <BrandIcon name={social.name} class="h-5 w-5" />
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="mt-8 border-t border-white/10 pt-6 text-center text-xs text-gray-500">
+      More templates at{' '}
+      <a
+        href="https://www.componentdock.com/"
+        class="text-gray-400 underline underline-offset-4 transition-colors hover:text-accent-400"
+      >
+        Component Dock
+      </a>
+    </div>
+  </div>
+</footer>

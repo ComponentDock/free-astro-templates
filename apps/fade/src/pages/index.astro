@@ -1,0 +1,49 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services'
+import Team from '../components/Team.astro'
+import WhyUs from '../components/WhyUs.astro'
+import Results from '../components/Results.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Cta from '../components/Cta.astro'
+import Faq from '../components/Faq'
+import Contact from '../components/Contact'
+import Footer from '../components/Footer.astro'
+
+const title = 'Fade — Astro Template'
+const description =
+  'Fade — a free barbershop landing template with a hero, filterable service menu, barber team, results gallery, testimonials, FAQ accordion, contact form, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Services client:load />
+      <Team />
+      <WhyUs />
+      <Results />
+      <Testimonials />
+      <Cta />
+      <Faq client:load />
+      <Contact client:load />
+    </main>
+    <Footer />
+  </body>
+</html>

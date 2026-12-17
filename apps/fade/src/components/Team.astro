@@ -1,0 +1,76 @@
+---
+/**
+ * Team — static `#team` band: heading block + three barber cards with
+ * seeded picsum portraits (lazy).
+ */
+interface Barber {
+  name: string
+  role: string
+  blurb: string
+  image: string
+}
+
+const barbers: Barber[] = [
+  {
+    name: 'Marcus Johnson',
+    role: 'Master Barber & Owner',
+    blurb:
+      'Marcus founded Fade with a vision to create a neighborhood barbershop that combines old-school hospitality with modern precision. His fades are legendary in Brooklyn.',
+    image: 'https://picsum.photos/seed/fade-marcus/600/700',
+  },
+  {
+    name: 'Jake Rivera',
+    role: 'Senior Barber',
+    blurb:
+      'Jake specializes in classic cuts and hot towel shaves. Trained in traditional barbering techniques, he brings old-world craftsmanship to every chair.',
+    image: 'https://picsum.photos/seed/fade-jake/600/700',
+  },
+  {
+    name: 'Tony Chen',
+    role: 'Style Specialist',
+    blurb:
+      'Tony is our go-to for modern styles, fades, and beard design. He stays ahead of the trends so you always leave looking fresh.',
+    image: 'https://picsum.photos/seed/fade-tony/600/700',
+  },
+]
+---
+
+<section id="team" class="py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">
+        Our Team
+      </p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        Meet Your Barbers
+      </h2>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">
+        Skilled, friendly, and dedicated to their craft — get to know the team behind the chair.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {barbers.map((barber) => (
+        <article class="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-800">
+          <div class="aspect-[4/5] overflow-hidden bg-gray-100 dark:bg-gray-700">
+            <img
+              src={barber.image}
+              alt={barber.name}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{barber.name}</h3>
+            <p class="mt-1 text-sm font-medium text-accent-600 dark:text-accent-400">
+              {barber.role}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              {barber.blurb}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
