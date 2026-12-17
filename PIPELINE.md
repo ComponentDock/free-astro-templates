@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 100 (2026-12-17). Iteration 0 = bootstrap (reference port
+- **Iteration:** 105 (2026-12-17). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -52,11 +52,160 @@
   `apps/facet`; iteration 99 = `apps/bastion`; iteration 100 =
   `apps/rafter`; iteration 101 = `apps/schola`; iteration 102 =
   `apps/cortex`; iteration 103 = `apps/keynote`; iteration 104 =
-  `apps/arlo`.
-- **Current template:** `apps/arlo` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/arlo`; iteration 105 = `apps/endpoint`.
+- **Current template:** `apps/endpoint` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 104 — `apps/arlo`)
+## Last gates (measured 2026-12-17, iteration 105 — `apps/endpoint`)
+
+| Gate             | Command                                                      | Result                                                                                                                                                                                                                                |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 106 passed, 0 failed (all previous specs + `template-endpoint`)                                                                                                                                                                       |
+| Astro check      | `npm run check` (`astro check` per app; endpoint = 21 files) | 0 errors, 0 warnings, 0 hints — all 106 apps clean (106 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                                         |
+| Lint             | `npx eslint .`                                               | exit 0, no output (inside the gate; standalone `npx eslint apps/endpoint` also exit 0)                                                                                                                                                |
+| Tests + coverage | `npx vitest run`                                             | 347 test files, 1919/1919 passed; coverage statements 100% (2669/2669), branches 100% (990/990), functions 100% (1474/1474), lines 100% (2434/2434) — "No files with missing coverage", 246 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                              | exit 0; all 106 apps built (`Complete!` × 106); `apps/endpoint` 1 page → `dist/index.html` (41,333 B)                                                                                                                                 |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`, 16:24→17:01
+≈ 37 min — the lockfile change re-triggered Vite's dependency
+re-optimization per app). Endpoint's five test files (22 tests) were
+run standalone first: the four island files (Navbar 3, Testimonials 3,
+Faq 3, Contact 3 = **12/12 on the first run**) and the build-output
+test (**10/10 on its first run** — every assertion was measured
+against the real `dist/` with a scratch census script before the test
+was written, so zero assertion fixes were needed), then 22/22 after
+Prettier (`--write` reformatted 8 app files + the spec; `--check`
+clean afterwards) with a rebuild (`npx rimraf dist` + `npx astro
+build`), then once more inside the gate. Two `astro check` problems
+found and fixed en route: 56 × ts(2339) (`toBeInTheDocument`/
+`toHaveAttribute` unknown — `@testing-library/jest-dom` types were
+missing; the app needed its own `src/test/setup.ts` importing
+`@testing-library/jest-dom/vitest`, exactly like every other app) and
+1 × ts(6133) (an unused `Icon` import in `Hero.astro`, which the hero
+does not use); 0/0/0 afterwards, `npx eslint .` 0 after the same
+import fix. `npx openspec validate --specs` run separately (106
+passed, 0 failed). Provenance sweeps:
+`grep -ri -e colorlib -e apiforge -e "api-forge" apps/endpoint`
+(excl. node_modules/dist/.astro) = **0 hits** (exit 1), filename sweep
+(`-iname '*colorlib*' -o -iname '*apiforge*'`) = **0 files**. Prettier
+`--check` clean on apps/endpoint + spec + TEMPLATES.md + README.md +
+PIPELINE.md. The lockfile registers the new workspace (`grep -c
+'free-astro-templates/endpoint' package-lock.json` = 2).
+
+Iteration 105 build-output gotchas (assertions vs the real `dist/`):
+
+- The hero terminal's JSON line ships **HTML-escaped**: Astro escapes
+  quotes in expressions, so the built page carries
+  `{ &quot;status&quot;: &quot;ok&quot;, &quot;latency&quot;: &quot;2ms&quot; }`
+  (asserted = 1) and plain `"status"` = 0.
+- The Testimonials island SSRs **only the active quote**: `Marcus
+Rivera` / `Priya Sharma` = 0 in `dist/` (covered by the island
+  tests), and the counter renders with React's text separators —
+  `1<!-- --> / <!-- -->3`, not `1 / 3`.
+- The FAQ starts with **none open** (the reference's `open === null`
+  initial state): `aria-expanded="true"` = 0, `"false"` = 5 (five
+  toggles — this design's navbar has **no hamburger**), no `hidden`
+  attribute ships and no answer text is in the HTML.
+- The raw `<li` pattern also matches the head `<link` tags — the list
+  census is `tight` `<li>` = 12 (footer columns only; this design has
+  no brand list).
+- `>Products</a>` = **1** (navbar only — "Products" in the footer is
+  an `h3` column title), while `>About</a>` / `>Blog</a>` /
+  `>Contact</a>` = 2 (navbar + footer column) and `>Pricing</a>` = 1.
+- `count(flat, 'Developers')` = **4** (hero `dt` + stats band `p` +
+  footer `h3` + the footer `nav aria-label`).
+- Terminal tone census is 4/4/4 (comment `text-gray-500`, command
+  `text-gray-200`, output `text-emerald-400`), not 3/5/4 — 12
+  `<code>` lines total.
+- `API Gateway` = **3** (feature card + footer Products column + the
+  FAQ question), `Authentication` = 2 (feature + footer).
+- The Sun glyph never ships (light SSR): `<circle cx="12" cy="12"
+r="4">` = 0 and `d="M12 2v2"` = 0; the Moon path = 1.
+- The credit line needed the `{' '}` expression before `<a>` —
+  asserted `More templates at <a href="https://www.componentdock.com/"`
+  = 1 and `More templates at<a` = 0.
+- Anchor census (no mobile menu): `#home` = 18 (navbar wordmark + 12
+  footer column links + 2 bottom links + 3 socials), `#services` = 2,
+  `#faq` = 1, `#testimonials` = 1, `#contact` = 6 (navbar Blog +
+  navbar Contact + navbar CTA + hero CTA + both CTA-band buttons).
+- Five static ButtonLink/Button class sets were resolved with the
+  **real `tailwind-merge`** (scratch script) and asserted verbatim:
+  hero primary ×2 (hero + CTA band), hero outline ×1, CTA outline ×1
+  (the `border-white/30` set displaces `border-gray-300`/`text-gray-700`/
+  `hover:bg-gray-100`), navbar `size="sm"` ×1, and the island submit
+  `Button` (its base carries the `disabled:` modifiers ButtonLink's
+  does not).
+
+Iteration 105 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/endpoint`: Navbar / Hero / Stats /
+  Features / Testimonials / Contact / Faq / Cta / Footer /
+  BrandIcon): **exactly four islands** ship — `Navbar`
+  (`client:load`: "E" orange tile + "Endpoint" wordmark → `#home`,
+  five desktop links Products / Pricing / About / Blog / Contact in
+  `hidden lg:flex` — **the reference ships no mobile menu at all**,
+  so the island exists only for the Moon/Sun dark flip toggling
+  `.dark` on `<html>` — ships **light** (`<html lang="en">`, island
+  `useState(false)`) — and the `Get API Key` ButtonLink CTA; lucide
+  Moon/Sun geometries inlined), `Testimonials` (`client:load`: the
+  whole `#testimonials` band — heading block + the active curly-quoted
+  figure with the two-path lucide Quote glyph + prev/next round
+  controls with wrap-around and the `n / 3` counter), `Contact`
+  (`client:load`: the whole `#contact` band — Full Name / Email /
+  Phone / Project Type / Project Details form with `noValidate`
+  custom validation (4 error alerts on invalid submit, `role="status"`
+  success panel on valid) + the Phone / Email / Address / Office Hours
+  detail cards; lucide Phone / Mail / MapPin / Clock / Send inlined),
+  and `Faq` (`client:load`: the whole `#faq` — five-question
+  accordion, **none open on first render**, `aria-expanded` only,
+  ChevronDown rotates via the conditional class). Static `.astro`
+  bands: **hero** (`#home` — orange-dot trust badge "Trusted by 1M+
+  developers worldwide", h1 "Ship Better APIs <span>Faster</span>",
+  blurb, "Get Free API Key" + "View Documentation" CTAs, the 4-stat
+  `dl` with `order-2`/`order-1` flip, and the 12-line terminal window
+  `endpoint — zsh` with traffic-light dots), **stats band**
+  (`aria-label="Platform metrics"` repeating the same four metrics),
+  **features** (`#services`: "Everything You Need to Ship APIs" + 6
+  cards — API Gateway / Rate Limiting / Authentication / Analytics
+  Dashboard / Webhook Management / SDK Generation with Network /
+  Gauge / ShieldCheck / BarChart3 / Webhook / Code2 geometry via
+  `Icon.astro`), **CTA band** (`aria-label="Call to action"`:
+  "Ready to Ship Better APIs?" + both CTAs), **footer** (E tile +
+  "Endpoint" wordmark in a `<p>`, blurb, `(555) 678-9012 ·
+hello@endpoint.dev`, Products / Developers / Company column navs
+  all → `#home`, `© 2026 Endpoint. All rights reserved.` + Privacy
+  Policy / Terms of Service + GitHub / X / LinkedIn socials (filled
+  paths, `href="#home"`, as in the reference) via
+  `BrandIcon.astro`, `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`). This design ships **zero images**
+  (0 `<img>`, 0 picsum refs, 0 image preloads).
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): primary **orange** Tailwind ramp `#fff7ed 50 → #ffedd5 100 →
+#fed7aa 200 → #fdba74 300 → #fb923c 400 → #f97316 500 → #ea580c 600
+→ #c2410c 700 → #9a3412 800 → #7c2d12 900` redeclared after shared
+  `tokens.css` (indigo `#eef2ff`/`#6366f1`/`#4f46e5`/`#4338ca`
+  asserted absent), surfaces `paper #f9fafb` / `ink #111827` / `body
+#6b7280` / `muted #9ca3af` / `night #030712` / `carbon #111827` /
+  `slate #1f2937`, `@theme static` + `@custom-variant dark`, **Outfit
+  400–800** in one Google Fonts link (`--font-sans` Outfit asserted,
+  shared Inter absent), `--font-mono` for the terminal. Live
+  brand-claim re-probe at prep time:
+  `https://preview.colorlib.com/theme/apiforge/` → HTTP 200, 73,032 B
+  sha256 `906f3e53fac71f71…`, stylesheet `Base.mMnpPx9A.css` → 69,535 B
+  sha256 `f103be96fd3717b2…` (byte-identical to the React prep's
+  `f103be96fd37…`) carrying `#f97316` ×7, `#ea580c` ×19, `#fb923c`
+  ×11, `#c2410c` ×6, `#030712` ×5, `#111827` ×12 and
+  `font-family:Outfit` — the live build still paints the palette and
+  typeface the React port implemented; this port follows the React
+  app 1:1.
+- Spec `openspec/specs/template-endpoint` (12 requirements / 16
+  scenarios / 13-item checklist `[x]`); TEMPLATES.md — Apiforge line
+  133 → `[x]` (duplicate lines 2934 / 2985 stay `[ ]`); README → 2928
+  total · done 140 · wip 0 · todo 2788; PIPELINE.md → iteration 105.
+
+## Previous gates (measured 2026-12-17, iteration 104 — `apps/arlo`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                                                                |
 | ---------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3644,13 +3793,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Alex Rivera** → `apps/arlo` (react demo: componentdock-demo-arlo.surge.sh) — category "Astro"
-2. **Apiforge** → `apps/endpoint` (react demo: componentdock-demo-endpoint.surge.sh) — category "Astro"
-3. **Atelier** → `apps/forma` (react demo: componentdock-demo-forma.surge.sh) — category "Astro"
+1. **Atelier** → `apps/forma` (react demo: componentdock-demo-forma.surge.sh) — category "Astro"
+2. **Barberkraft** → `apps/fade` (react demo: componentdock-demo-fade.surge.sh) — category "Astro"
+3. **Brewhouse** → `apps/mocha` (react demo: componentdock-demo-mocha.surge.sh) — category "Astro"
 
-2,790 entries not started (README status: total 2928 · done 138 · wip 0 ·
-todo 2790 — measured from `node scripts/readme-status.mjs` after marking
-Ai Summit done). Duplicate source lines stay
+2,788 entries not started (README status: total 2928 · done 140 · wip 0 ·
+todo 2788 — measured from `node scripts/readme-status.mjs` after marking
+Apiforge done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
