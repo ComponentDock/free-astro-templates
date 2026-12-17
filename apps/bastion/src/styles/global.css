@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead
+   of Tailwind v4's default prefers-color-scheme media query — the reference
+   uses a class toggle too; this design ships light by default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   mint brand, brand-dark, accent, ink, mist, paper, charcoal and the primary
+   ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's mint ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Bastion brand palette — measured from the React port's index.css (itself
+     extracted from the reference stylesheet): primary mint #53d397,
+     hover #3fbf82; accent light mint #79efb4. */
+  --color-brand: #53d397;
+  --color-brand-dark: #3fbf82;
+
+  /* Accent — lighter mint used on hover states. */
+  --color-accent: #79efb4;
+
+  /* Ink — headings (#1b212c from the original). */
+  --color-ink: #1b212c;
+
+  /* Mist — muted body text (#6c757d from the original). */
+  --color-mist: #6c757d;
+
+  /* Paper — light section backgrounds (#f8f9fa from the original). */
+  --color-paper: #f8f9fa;
+
+  /* Charcoal — dark hero/footer background (#1b212c from the original). */
+  --color-charcoal: #1b212c;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand mint. */
+  --color-primary-50: #eefaf3;
+  --color-primary-100: #d5f3e2;
+  --color-primary-200: #aee8c8;
+  --color-primary-300: #7fdaa9;
+  --color-primary-400: #53d397;
+  --color-primary-500: #3fbf82;
+  --color-primary-600: #2ea86e;
+  --color-primary-700: #268a5a;
+  --color-primary-800: #1f6e49;
+  --color-primary-900: #185438;
+
+  /* Original font: Montserrat (Google Fonts link in the page head). */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,45 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import HeroSlider from '../components/HeroSlider'
+import CounterBand from '../components/CounterBand.astro'
+import Services from '../components/Services.astro'
+import QuoteBand from '../components/QuoteBand.astro'
+import Portfolio from '../components/Portfolio.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Pricing from '../components/Pricing.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Bastion — Architecture Template'
+const description =
+  'Bastion — a free architecture landing template with a four-slide photo hero, a counter band, service cards, a portfolio grid, testimonials, pricing plans, and a dark footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <HeroSlider client:load />
+      <CounterBand />
+      <Services />
+      <QuoteBand />
+      <Portfolio />
+      <Testimonials />
+      <Pricing />
+    </main>
+    <Footer />
+  </body>
+</html>

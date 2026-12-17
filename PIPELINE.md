@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 98 (2026-12-17). Iteration 0 = bootstrap (reference port
+- **Iteration:** 99 (2026-12-17). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -49,11 +49,103 @@
   `apps/lintel`; iteration 93 = `apps/cantilever`; iteration 94 =
   `apps/trellis`; iteration 95 = `apps/tessera`; iteration 96 =
   `apps/chisel`; iteration 97 = `apps/pinnacle`; iteration 98 =
-  `apps/facet`.
-- **Current template:** `apps/facet` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/facet`; iteration 99 = `apps/bastion`.
+- **Current template:** `apps/bastion` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 98 — `apps/facet`)
+## Last gates (measured 2026-12-17, iteration 99 — `apps/bastion`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                             |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec             | `npx openspec validate --specs`                             | 100 passed, 0 failed (all previous specs + `template-bastion`)                                                                                                                                                    |
+| Astro check      | `npm run check` (`astro check` per app; bastion = 18 files) | 0 errors, 0 warnings, 0 hints — all 100 apps clean (100 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                      |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/bastion` also exit 0)                                                                                                                              |
+| Tests + coverage | `npx vitest run`                                            | 326 test files, 1804/1804 passed; coverage statements 100% (2396/2396), branches 100% (850/850), functions 100% (1342/1342), lines 100% (2188/2188) — "No files with missing coverage", 229 files fully covered |
+| Build            | `npm run build`                                             | exit 0; all 100 apps built (`Complete!` × 100); `apps/bastion` 1 page → `dist/index.html`                                                                                                                          |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+03:07→03:31 ≈ 24 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Bastion's three test files
+(17 tests) were run standalone first: the two island files
+(`Navbar.test.tsx` 4/4, `HeroSlider.test.tsx` 5/5) passed on the
+**first run**, the build-output test passed 13/17 on its first run and
+needed **four** assertion fixes against the real `dist/` (see the
+gotchas below), then all 17 passed again after Prettier (`--write`
+reformatted 5 app files — Footer / Portfolio / Services / Testimonials
+/ index.astro; the spec was already clean; `--check` clean
+afterwards) with a rebuild inside the gate. `npx openspec validate
+--specs` run separately (100 passed, 0 failed). Provenance sweeps:
+`grep -ri -e colorlib -e sparsh apps/bastion` (excl.
+node_modules/dist) = **0 hits** (exit 1), filename sweep
+(`-iname '*colorlib*' -o -iname '*sparsh*' -o -iname '*tough*'` over
+`apps/bastion`) = **0 files**. The lockfile registers the new
+workspace (`package-lock.json` updated + committed).
+
+Iteration 99 build-output gotchas (assertions vs the real `dist/`):
+
+- `<h3` = 16, not 8 — the eight portfolio titles are `<h3>` too
+  (services 4 + portfolio 8 + pricing 3 + footer quick links 1).
+- `>Request a quote</a>` = 3 (hero + quote band + premium plan),
+  `>Get started</a>` = 2 (basic + standard).
+- The `<title>` contains the word "Architecture", so a raw
+  `count(flat, 'Architect')` for the Dennis Green role = 2 — assert
+  roles as `>${role}</p>` instead.
+- Blog's nav link anchors to `#testimonials` — this page has no
+  `#blog` element (the section id is `testimonials`).
+- Astro emits `<link rel="preload" as="image">` for the hero island's
+  LCP image, so the picsum URL count is 11 for 10 `<img>` tags
+  (9 `loading="lazy"`).
+- Navbar JSX renders numbered links as `</span>Home</a>` (JSX strips
+  the newline between the number span and the label) — `>Home</a>`
+  still matches because `</span>` ends with `>`.
+
+Iteration 99 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/bastion`: Navbar / Hero / CounterBand /
+  Services / QuoteBand / Portfolio / Testimonials / Pricing / Footer /
+  BrandIcon): **two islands** ship — `Navbar` (`client:load`: the whole
+  sticky charcoal header — mint "B" tile + "Bastion" wordmark, seven
+  numbered desktop links 01–07 in `hidden lg:flex`, Moon/Sun dark-mode
+  flip toggling `.dark` on `<html>` — this design **ships light**
+  (`<html lang="en">`, island `useState(false)`, matching the React
+  port) — hamburger + inline `border-t` mobile menu with the same
+  seven links, closing on a link click) and `HeroSlider`
+  (`client:load`: four-slide carousel `#01 Exterior Building` /
+  `#02 American Building` / `#03 Louie's Residences` /
+  `#04 Business Building` over `bastion-1…4/1920/1080` at
+  `opacity-40`, mint dots + prev/next round controls with wrap-around,
+  "Request a quote" + "View our work" `ButtonLink`s from `packages/ui`
+  inside the island); **counter band** static (250 / 1,200 / 9,500 /
+  750 under a `bastion-5/1920/600` photo at `opacity-20`, "Explore
+  Further" outline CTA); **services** static (4 cards —
+  DraftingCompass (with circle) / Lightbulb / Home / Building2 via
+  `Icon.astro`, icon chips filling mint on `group-hover`, "Learn More"
+  × 4); **quote band** static (dark "Get started" + mint button);
+  **portfolio** static 8 cards (`bastion-6…13/800/600`, lazy, gradient
+  title overlay); **testimonials** static 3 cards (lucide Quote glyph
+  — two paths per card — on `bg-white/5`); **pricing** static 3 plans
+  ($29 per month, Check glyph × 4 features per plan, Standard featured
+  with `border-brand/60 ring-2 ring-brand/40`, "Free 30 Day Trial");
+  **footer** static charcoal (`id="contact"` — brand block + intro +
+  X / Facebook / LinkedIn / Instagram socials via `BrandIcon.astro`,
+  "Contact Us" + `mailto:hello@bastion.studio`, "Quick Links" nav,
+  `© 2026 Bastion. All rights reserved.` + "More templates at
+  Component Dock" → `https://www.componentdock.com/`). Static cards
+  mirror the shared React `Card` geometry (`rounded-xl border …
+  shadow-sm`) as plain markup — `Card` is island-only.
+- Tokens (from the React port's `index.css`): brand mint `#53d397` +
+  `brand-dark #3fbf82` + accent `#79efb4` + the mint
+  `--color-primary-50…900` ramp (`#eefaf3`→`#185438`, primary-400 =
+  `#53d397`, primary-500 = `#3fbf82`) redeclared after the shared
+  `tokens.css` (indigo `#4f46e5` / `#6366f1` / `#4338ca` / `#eef2ff`
+  asserted absent), ink `#1b212c`, mist `#6c757d`, paper `#f8f9fa`,
+  charcoal `#1b212c`, `@theme static` + `@custom-variant dark`,
+  **Montserrat 400–800 in one Google Fonts link** (display + sans both
+  Montserrat).
+
+## Previous gates (measured 2026-12-17, iteration 98 — `apps/facet`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                          |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2968,13 +3060,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Tough** → `apps/bastion` (react demo: componentdock-demo-bastion.surge.sh) — category "Architects"
-2. **Woodrox** → `apps/rafter` (react demo: componentdock-demo-rafter.surge.sh) — category "Architects"
-3. **Academix** → `apps/schola` (react demo: componentdock-demo-schola.surge.sh) — category "Astro"
+1. **Woodrox** → `apps/rafter` (react demo: componentdock-demo-rafter.surge.sh) — category "Architects"
+2. **Academix** → `apps/schola` (react demo: componentdock-demo-schola.surge.sh) — category "Astro"
+3. **Agentforge** → `apps/cortex` (react demo: componentdock-demo-cortex.surge.sh) — category "Astro"
 
-2,795 entries not started (README status: total 2928 · done 133 · wip 0 ·
-todo 2795 — measured from `node scripts/readme-status.mjs` after marking
-Square done). Duplicate source lines stay
+2,794 entries not started (README status: total 2928 · done 134 · wip 0 ·
+todo 2794 — measured from `node scripts/readme-status.mjs` after marking
+Tough done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

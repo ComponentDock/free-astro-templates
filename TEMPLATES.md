@@ -121,7 +121,7 @@
 - [x] **Reshape** — [colorlib](https://colorlib.com/wp/template/reshape/) · [react demo](https://componentdock-demo-chisel.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/reshape-free-template.jpg)
 - [x] **Sparsh** — [colorlib](https://colorlib.com/wp/template/sparsh/) · [react demo](https://componentdock-demo-pinnacle.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/sparsh-free-template.jpg)
 - [x] **Square** — [colorlib](https://colorlib.com/wp/template/square/) · [react demo](https://componentdock-demo-facet.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/square-free-template.jpg)
-- [~] **Tough** — [colorlib](https://colorlib.com/wp/template/tough/) · [react demo](https://componentdock-demo-bastion.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/tough-free-template.jpg)
+- [x] **Tough** — [colorlib](https://colorlib.com/wp/template/tough/) · [react demo](https://componentdock-demo-bastion.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/tough-free-template.jpg)
 - [ ] **Woodrox** — [colorlib](https://colorlib.com/wp/template/woodrox/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/woodrox-free-template.jpg) · [react demo](https://componentdock-demo-rafter.surge.sh)
 
 ## Astro (48)
