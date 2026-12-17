@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 105 (2026-12-17). Iteration 0 = bootstrap (reference port
+- **Iteration:** 106 (2026-12-17). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -52,11 +52,93 @@
   `apps/facet`; iteration 99 = `apps/bastion`; iteration 100 =
   `apps/rafter`; iteration 101 = `apps/schola`; iteration 102 =
   `apps/cortex`; iteration 103 = `apps/keynote`; iteration 104 =
-  `apps/arlo`; iteration 105 = `apps/endpoint`.
-- **Current template:** `apps/endpoint` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/arlo`; iteration 105 = `apps/endpoint`; iteration 106 =
+  `apps/forma`.
+- **Current template:** `apps/forma` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 105 — `apps/endpoint`)
+## Last gates (measured 2026-12-17, iteration 106 — `apps/forma`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 107 passed, 0 failed (all previous specs + `template-forma`)                                                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; forma = 23 files) | 0 errors, 0 warnings, 0 hints — all 107 apps clean (107 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                                           |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate; standalone `npx eslint apps/forma` also exit 0)                                                                                                                                                     |
+| Tests + coverage | `npx vitest run`                                          | 352 test files, 1942/1942 passed; coverage statements 100% (2744/2744), branches 100% (1032/1032), functions 100% (1501/1501), lines 100% (2501/2501) — "No files with missing coverage", 251 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                           | exit 0; all 107 apps built (`Complete!` × 107); `apps/forma` 1 page → `dist/index.html` (54,180 B)                                                                                                                                      |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`, 18:41→19:14
+≈ 33 min — the lockfile change re-triggered Vite's dependency
+re-optimization per app). Forma's five test files (23 tests) were run
+standalone first: the four island files (Navbar 3, Testimonials 3,
+Faq 3, Contact 3 = **12/12 on the first run**) and the build-output
+test (**11/11** — every assertion measured against the real `dist/`
+with a scratch census script before the test was written), 23/23 after
+Prettier (`--write` reformatted `Services.astro` + the spec; `--check`
+clean afterwards) with a rebuild (`npx astro build`), then once more
+inside the gate. astro check en-route fixes: 8 × ts(2613) (the
+four islands needed `export default` alongside the named export, like
+every other app), 2 × ts(6385) (`FormEvent` is deprecated in React
+19 — switched to React's own `type SubmitEvent` from `react`, exactly
+like `apps/endpoint`, which first failed as 1 × ts(2315) when the
+type was used without importing it); 0/0/0 afterwards. `npx openspec validate
+--specs` run separately (107 passed, 0 failed). Provenance sweeps:
+`grep -ri -e colorlib -e atelier apps/forma` (excl. node_modules/dist/
+.astro) = **0 hits** (exit 1), filename sweep (`-iname '*colorlib*' -o
+-iname '*atelier*'`) = **0 files**. Prettier `--check` clean on
+apps/forma + spec. The lockfile registers the new workspace (`grep -c
+'free-astro-templates/forma' package-lock.json` = 2). Live preview
+re-probed at prep time: `https://preview.colorlib.com/theme/atelier/`
+HTTP 200, 103,351 B; stylesheet `Base.C6KfloYb.css` 56,193 B carries
+`#c49536` ×9 / `#a87a2a` ×16 / `#d4a854` ×10 / `#8c6124` ×6 /
+`#030712` ×3 / `#111827` ×11 / `Playfair` ×1 / `DM Sans` ×1 (recorded
+in the spec).
+
+Iteration 106 build-output gotchas (assertions vs the real `dist/`):
+
+- `Icon.astro` always emits an explicit `fill` on `<circle>`
+  (`fill="none"` unless the geometry carries one) — the award /
+  pen-tool / map-pin / clock circles assert
+  `<circle … fill="none">`, not a bare `<circle …>`; the palette's
+  four `r="0.5"` dots ship `fill="currentColor"`.
+- Static ButtonLink class sets resolved with the real `tailwind-merge`
+  (scratch script): hero + CTA primary ×2 (`h-10 rounded-full px-8 py-3
+text-base`), hero outline ×1 (`border-white/40`), CTA outline ×1
+  (`border-white/30`), navbar `size="sm"` ×1 (`h-8 text-sm rounded-full
+px-5`), island submit `Button` ×1 (its base carries the `disabled:`
+  modifiers ButtonLink's does not).
+- The FAQ island SSRs **none open**: `aria-expanded="false"` = 5,
+  `"true"` = 0, no answer text, no `hidden`, `rotate-180` = 0; five
+  ChevronDown paths ship.
+- The Testimonials island SSRs **only the active quote** (Isabella
+  Fontaine = 1, Daniel Okafor / Elena Marchetti = 0) and the counter
+  renders with React's text separators — `1<!-- --> / <!-- -->3`.
+- The Contact island ships the **empty state**: `role="status"` = 0,
+  `role="alert"` = 0, `Thanks for reaching out!` = 0; 3 inputs +
+  1 select + 1 textarea; `(305) 555-0142` / `studio@forma.design` =
+  2 (detail card + footer line).
+- Anchor census: `#home` = 18 (navbar wordmark + 12 footer column
+  links + 2 bottom links + 3 socials), `#services` = 2, `#portfolio`
+  = 3 (navbar + hero + CTA band), `#faq` = 1 (navbar Pricing),
+  `#contact` = 5 (navbar Blog/Contact/CTA + hero CTA + CTA band),
+  `#process`/`#testimonials`/`#awards` = 0.
+- Heading census: h1 = 1, h2 = 8, h3 = 34 (services 6 + portfolio 6 +
+  process 4 + awards 6 + faq 5 + contact cards 4 + footer columns 3),
+  `<section>` = 9, `<figure>` = 7 (6 gallery + 1 testimonial),
+  `<nav>` = 4, `<ul>` = 3, tight `<li>` = 12.
+- Copy that recurs: `Residential Design`/`Commercial Design`/
+  `Hospitality Design` = 3 each (service card + footer link + awards
+  copy), `Space Planning` = 3 (card + footer + select option),
+  each project title = 2 (img `alt` + figcaption), `>Services</a>` =
+  1 (the footer's Services is an `h3` column title).
+- One Google Fonts `<link>` carries both families joined by a raw
+  `&family=` (asserted un-escaped), plus 2 preconnects.
+- The hero background is a CSS `background-image` (seeded picsum), not
+  an `<img>`: `src="https://picsum.photos/` = 6 (gallery only),
+  `background-image: url(https://picsum.photos/` = 1.
+
+## Previous gates (measured 2026-12-17, iteration 105 — `apps/endpoint`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                                                |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3793,13 +3875,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Atelier** → `apps/forma` (react demo: componentdock-demo-forma.surge.sh) — category "Astro"
-2. **Barberkraft** → `apps/fade` (react demo: componentdock-demo-fade.surge.sh) — category "Astro"
-3. **Brewhouse** → `apps/mocha` (react demo: componentdock-demo-mocha.surge.sh) — category "Astro"
+1. **Barberkraft** → `apps/fade` (react demo: componentdock-demo-fade.surge.sh) — category "Astro"
+2. **Brewhouse** → `apps/mocha` (react demo: componentdock-demo-mocha.surge.sh) — category "Astro"
+3. **Brightsmile** → `apps/dentora` (react demo: componentdock-demo-dentora.surge.sh) — category "Astro"
 
-2,788 entries not started (README status: total 2928 · done 140 · wip 0 ·
-todo 2788 — measured from `node scripts/readme-status.mjs` after marking
-Apiforge done). Duplicate source lines stay
+2,787 entries not started (README status: total 2928 · done 141 · wip 0 ·
+todo 2787 — measured from `node scripts/readme-status.mjs` after marking
+Atelier done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
@@ -3865,6 +3947,9 @@ already-built app, mark it `[x]` without re-doing the template.
   static icon renderer: takes `paths`/`circles`/`dots`/`rects`/`lines`
   arrays of lucide geometry (`dots` = filled circles with
   `stroke="none"`); copy it into new apps that need several inline icons.
+  It always emits an explicit `fill` on `<circle>` (`fill="none"`
+  unless the geometry carries one) — assert
+  `<circle … fill="none">` in build tests, not a bare `<circle …>`.
   Extract geometries from
   `/root/free-react-templates/node_modules/lucide-react/dist/esm/icons/<name>.mjs`
   (`__iconData.node`); deprecated aliases (`layout`, `code-2`,
