@@ -1,0 +1,121 @@
+---
+/**
+ * Services — static `#services` band: heading block + six icon cards
+ * (lucide geometries inlined via Icon.astro).
+ */
+import Icon from './Icon.astro'
+
+interface Service {
+  title: string
+  blurb: string
+  paths?: readonly string[]
+  circles?: readonly { cx: number; cy: number; r: number; fill?: string }[]
+  rects?: readonly { x: number; y: number; width: number; height: number; rx?: number }[]
+}
+
+const services: readonly Service[] = [
+  {
+    title: 'Residential Design',
+    blurb:
+      'Bespoke interiors for homes of every scale, from full renovations to curated styling, designed around how you actually live.',
+    paths: [
+      'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8',
+      'M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+    ],
+  },
+  {
+    title: 'Commercial Design',
+    blurb:
+      'Workplaces and retail environments that express brand identity while keeping employees and customers comfortable.',
+    paths: [
+      'M10 12h4',
+      'M10 8h4',
+      'M14 21v-3a2 2 0 0 0-4 0v3',
+      'M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2',
+      'M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16',
+    ],
+  },
+  {
+    title: 'Hospitality Design',
+    blurb:
+      'Hotels, restaurants, and lounges with memorable atmospheres that turn first-time guests into loyal regulars.',
+    paths: [
+      'M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3',
+      'M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z',
+      'M4 18v2',
+      'M20 18v2',
+      'M12 4v9',
+    ],
+  },
+  {
+    title: 'Color & Material Consulting',
+    blurb:
+      'Palette, finish, and material guidance grounded in light, texture, and longevity — so every surface earns its place.',
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    circles: [
+      { cx: 13.5, cy: 6.5, r: 0.5, fill: 'currentColor' },
+      { cx: 17.5, cy: 10.5, r: 0.5, fill: 'currentColor' },
+      { cx: 6.5, cy: 12.5, r: 0.5, fill: 'currentColor' },
+      { cx: 8.5, cy: 7.5, r: 0.5, fill: 'currentColor' },
+    ],
+  },
+  {
+    title: 'Space Planning',
+    blurb:
+      'Thoughtful layouts that maximize flow, storage, and natural light, whether we are working with one room or an entire floor.',
+    rects: [
+      { x: 3, y: 3, width: 18, height: 7, rx: 1 },
+      { x: 3, y: 14, width: 9, height: 7, rx: 1 },
+      { x: 16, y: 14, width: 5, height: 7, rx: 1 },
+    ],
+  },
+  {
+    title: 'Renovation Management',
+    blurb:
+      'End-to-end oversight of contractors, permits, and schedules, keeping complex renovations on time and on budget.',
+    paths: [
+      'm15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9',
+      'm18 15 4-4',
+      'm21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5',
+    ],
+  },
+]
+---
+
+<section id="services" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+        Services
+      </p>
+      <h2 class="mt-3 font-serif text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
+        Comprehensive Design Services
+      </h2>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">
+        From the first sketch to the final styling, our studio covers every stage of the design
+        journey.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <article class="rounded-xl border border-gray-200 bg-white p-7 transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-600 dark:bg-primary-900/40 dark:text-primary-400">
+            <Icon
+              paths={service.paths ?? []}
+              circles={service.circles ?? []}
+              rects={service.rects ?? []}
+              class="h-6 w-6"
+            />
+          </span>
+          <h3 class="mt-5 text-lg font-semibold text-gray-900 dark:text-white">{service.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {service.blurb}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

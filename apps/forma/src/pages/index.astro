@@ -1,0 +1,49 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import Portfolio from '../components/Portfolio.astro'
+import Process from '../components/Process.astro'
+import Testimonials from '../components/Testimonials'
+import Awards from '../components/Awards.astro'
+import Faq from '../components/Faq'
+import Contact from '../components/Contact'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Forma — Astro Template'
+const description =
+  'Forma — a free design studio landing template with a hero, services, portfolio gallery, process steps, testimonials, awards, FAQ accordion, contact form, CTA band, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Services />
+      <Portfolio />
+      <Process />
+      <Testimonials client:load />
+      <Awards />
+      <Faq client:load />
+      <Contact client:load />
+      <Cta />
+    </main>
+    <Footer />
+  </body>
+</html>

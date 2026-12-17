@@ -1,0 +1,51 @@
+---
+/**
+ * Portfolio — static `#portfolio` band: heading block + the six-project
+ * gallery (seeded picsum placeholders, lazy-loaded).
+ */
+const projects = [
+  { title: 'Coral Gables Residence', category: 'Residential', seed: 'forma-port-1' },
+  { title: 'SoFi Office Complex', category: 'Commercial', seed: 'forma-port-2' },
+  { title: 'The Setai Penthouse', category: 'Hospitality', seed: 'forma-port-3' },
+  { title: 'Mandarin Oriental Suite', category: 'Hospitality', seed: 'forma-port-4' },
+  { title: 'Wynwood Gallery', category: 'Commercial', seed: 'forma-port-5' },
+  { title: 'Brickell Heights Loft', category: 'Residential', seed: 'forma-port-6' },
+] as const
+---
+
+<section id="portfolio" class="bg-gray-50 py-20 lg:py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+        Portfolio
+      </p>
+      <h2 class="mt-3 font-serif text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
+        Featured Projects
+      </h2>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">
+        A selection of recent work across residential, commercial, and hospitality interiors.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <figure class="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-800">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src={`https://picsum.photos/seed/${project.seed}/800/600`}
+              alt={project.title}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <figcaption class="p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+              {project.category}
+            </p>
+            <h3 class="mt-1 font-semibold text-gray-900 dark:text-white">{project.title}</h3>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

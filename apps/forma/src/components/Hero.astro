@@ -1,0 +1,48 @@
+---
+/**
+ * Hero — static `#home` band: seeded background image behind a dark
+ * gradient, eyebrow badge, serif h1, blurb and the two resolved
+ * ButtonLink class sets (primary ×1, outline ×1 — computed with the
+ * real tailwind-merge).
+ */
+const primaryCta =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 rounded-full px-8 py-3 text-base'
+const outlineCta =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border bg-transparent dark:text-gray-200 dark:hover:bg-gray-800 h-10 rounded-full border-white/40 px-8 py-3 text-base text-white hover:bg-white/10 dark:border-gray-500'
+---
+
+<section id="home" class="relative overflow-hidden bg-gray-950">
+  <div
+    class="absolute inset-0 bg-cover bg-center opacity-40"
+    style="background-image: url(https://picsum.photos/seed/forma-hero/1920/1080)"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-gray-950/70 via-gray-950/60 to-gray-950"
+    aria-hidden="true"
+  ></div>
+  <div class="relative mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 lg:py-36">
+    <p class="inline-flex items-center gap-2 rounded-full border border-primary-400/40 bg-primary-900/40 px-4 py-1.5 text-sm font-medium text-primary-300">
+      <span class="h-1.5 w-1.5 rounded-full bg-primary-400" aria-hidden="true"></span>
+      Award-Winning Design Studio
+    </p>
+    <h1
+      class="mt-6 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
+      style="text-shadow: 0 2px 20px rgba(0,0,0,0.3)"
+    >
+      Transforming Spaces Into Extraordinary Experiences
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300">
+      Forma is a full-service interior design studio. We craft timeless residential, commercial, and
+      hospitality interiors that balance beauty, function, and craft.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <a href="#contact" class={primaryCta}>
+        Book a Consultation
+      </a>
+      <a href="#portfolio" class={outlineCta}>
+        View Our Work
+      </a>
+    </div>
+  </div>
+</section>

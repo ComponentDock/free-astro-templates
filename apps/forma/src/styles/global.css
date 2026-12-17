@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead
+   of Tailwind 4's default prefers-color-scheme media query — the reference
+   uses a class toggle too; this design ships light by default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   gold primary ramp and the Playfair/DM Sans stacks.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's gold ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Forma brand palette — measured from the reference stylesheet (via the
+     React port's index.css): primary gold/bronze (#c49536 accent-500,
+     #a87a2a accent-600 hover, #d4a854 accent-400 highlights, #8c6124 deep),
+     dark surfaces #030712/#111827/#1f2937, light surfaces #ffffff/#f9fafb,
+     heading text #111827, muted body #6b7280. */
+  --color-primary-50: #fbf6ec;
+  --color-primary-100: #f5ead2;
+  --color-primary-200: #ead3a5;
+  --color-primary-300: #ddba74;
+  --color-primary-400: #d4a854;
+  --color-primary-500: #c49536;
+  --color-primary-600: #a87a2a;
+  --color-primary-700: #8c6124;
+  --color-primary-800: #6f4c1f;
+  --color-primary-900: #573a1a;
+
+  --color-paper: #f9fafb;
+  --color-ink: #111827;
+  --color-body: #6b7280;
+  --color-muted: #9ca3af;
+  --color-night: #030712;
+  --color-carbon: #111827;
+  --color-slate: #1f2937;
+
+  /* Original fonts: "Playfair Display" (display serif) + "DM Sans" (body)
+     via one Google Fonts <link> in the page head. */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

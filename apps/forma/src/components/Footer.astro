@@ -1,0 +1,94 @@
+---
+/**
+ * Footer — static contentinfo: brand blurb + contact line, three link
+ * columns (Studio / Services / Resources), the bottom bar (copyright,
+ * Privacy/Terms, three socials with inline filled brand paths) and the
+ * Component Dock credit line.
+ */
+import BrandIcon from './BrandIcon.astro'
+
+const columns: { title: string; links: string[] }[] = [
+  {
+    title: 'Studio',
+    links: ['About', 'Blog', 'Careers', 'Contact'],
+  },
+  {
+    title: 'Services',
+    links: ['Residential Design', 'Commercial Design', 'Hospitality Design', 'Renovation'],
+  },
+  {
+    title: 'Resources',
+    links: ['Portfolio', 'Process', 'Pricing', 'FAQ'],
+  },
+]
+
+const socials: { label: string; name: 'github' | 'x' | 'linkedin' }[] = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+]
+---
+
+<footer class="border-t border-gray-800 bg-gray-950 text-gray-400">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-4">
+      <div>
+        <p class="flex items-center gap-2 text-lg font-bold text-white">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600 text-sm font-extrabold text-white">
+            F
+          </span>
+          Forma
+        </p>
+        <p class="mt-4 text-sm leading-relaxed">
+          A full-service interior design studio crafting timeless residential, commercial, and
+          hospitality interiors.
+        </p>
+        <p class="mt-4 text-sm">(305) 555-0142 · studio@forma.design</p>
+      </div>
+
+      {columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">{column.title}</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="transition-colors hover:text-primary-400">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="mt-14 flex flex-col items-center justify-between gap-6 border-t border-gray-800 pt-8 sm:flex-row">
+      <p class="text-sm">© 2026 Forma. All rights reserved.</p>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="#home" class="transition-colors hover:text-primary-400">
+          Privacy Policy
+        </a>
+        <a href="#home" class="transition-colors hover:text-primary-400">
+          Terms of Service
+        </a>
+      </div>
+      <div class="flex items-center gap-4">
+        {socials.map((social) => (
+          <a
+            href="#home"
+            aria-label={social.label}
+            class="text-gray-500 transition-colors hover:text-primary-400"
+          >
+            <BrandIcon name={social.name} class="h-5 w-5" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
