@@ -1,0 +1,103 @@
+---
+/**
+ * Features — static `#platform` band: heading + six feature cards with
+ * emerald icon chips. lucide geometries (Bot / Workflow / Database /
+ * Users / Plug / Activity) are inlined via Icon.astro.
+ */
+import Icon from './Icon.astro'
+
+interface Feature {
+  title: string
+  blurb: string
+  paths: readonly string[]
+  rects?: readonly { x: number; y: number; width: number; height: number; rx?: number }[]
+  circles?: readonly { cx: number; cy: number; r: number }[]
+  ellipses?: readonly { cx: number; cy: number; rx: number; ry: number }[]
+}
+
+const features: Feature[] = [
+  {
+    title: 'Agent Builder',
+    blurb:
+      'Design conversational and autonomous agents with a visual builder, custom prompts, and rich tooling.',
+    paths: ['M12 8V4H8', 'M2 14h2', 'M20 14h2', 'M15 13v2', 'M9 13v2'],
+    rects: [{ x: 4, y: 8, width: 16, height: 12, rx: 2 }],
+  },
+  {
+    title: 'Workflow Orchestration',
+    blurb: 'Chain agents, tools, and human-in-the-loop steps into robust multi-step workflows.',
+    paths: ['M7 11v4a2 2 0 0 0 2 2h4'],
+    rects: [
+      { x: 3, y: 3, width: 8, height: 8, rx: 2 },
+      { x: 13, y: 13, width: 8, height: 8, rx: 2 },
+    ],
+  },
+  {
+    title: 'Knowledge Base',
+    blurb: 'Connect documents and data sources so your agents answer with context, not guesses.',
+    paths: ['M3 5V19A9 3 0 0 0 21 19V5', 'M3 12A9 3 0 0 0 21 12'],
+    ellipses: [{ cx: 12, cy: 5, rx: 9, ry: 3 }],
+  },
+  {
+    title: 'Multi-Agent Teams',
+    blurb: 'Coordinate specialized agents that collaborate to tackle complex missions end to end.',
+    paths: [
+      'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+      'M16 3.128a4 4 0 0 1 0 7.744',
+      'M22 21v-2a4 4 0 0 0-3-3.87',
+    ],
+    circles: [{ cx: 9, cy: 7, r: 4 }],
+  },
+  {
+    title: 'API Gateway',
+    blurb: 'Expose your agents as secure, versioned APIs with built-in rate limiting and keys.',
+    paths: [
+      'M12 22v-5',
+      'M15 8V2',
+      'M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z',
+      'M9 8V2',
+    ],
+  },
+  {
+    title: 'Monitoring & Observability',
+    blurb: 'Trace every run, tool call, and token — and measure cost, latency, and quality.',
+    paths: [
+      'M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2',
+    ],
+  },
+]
+---
+
+<section id="platform" class="bg-gray-50 py-20 dark:bg-gray-900 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+        Everything You Need to Build AI Agents
+      </h2>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">
+        A complete platform for shipping production-grade agents — from first prototype to global
+        scale.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-800">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-900/40 dark:text-primary-400">
+            <Icon
+              paths={feature.paths}
+              rects={feature.rects}
+              ellipses={feature.ellipses}
+              circles={feature.circles}
+              class="h-6 w-6"
+            />
+          </span>
+          <h3 class="mt-5 text-lg font-semibold text-gray-900 dark:text-white">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {feature.blurb}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

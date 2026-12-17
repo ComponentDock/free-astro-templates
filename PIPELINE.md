@@ -50,11 +50,131 @@
   `apps/trellis`; iteration 95 = `apps/tessera`; iteration 96 =
   `apps/chisel`; iteration 97 = `apps/pinnacle`; iteration 98 =
   `apps/facet`; iteration 99 = `apps/bastion`; iteration 100 =
-  `apps/rafter`; iteration 101 = `apps/schola`.
-- **Current template:** `apps/schola` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/rafter`; iteration 101 = `apps/schola`; iteration 102 =
+  `apps/cortex`.
+- **Current template:** `apps/cortex` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 101 — `apps/schola`)
+## Last gates (measured 2026-12-17, iteration 102 — `apps/cortex`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 103 passed, 0 failed (all previous specs + `template-cortex`)                                                                                                                                                                         |
+| Astro check      | `npm run check` (`astro check` per app; cortex = 18 files) | 0 errors, 0 warnings, 0 hints — all 103 apps clean (103 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                                         |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate; standalone `npx eslint apps/cortex` also exit 0)                                                                                                                                                  |
+| Tests + coverage | `npx vitest run`                                           | 335 test files, 1856/1856 passed; coverage statements 100% (2520/2520), branches 100% (924/924), functions 100% (1400/1400), lines 100% (2300/2300) — "No files with missing coverage", 236 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                            | exit 0; all 103 apps built (`Complete!` × 103); `apps/cortex` 1 page → `dist/index.html` (41,095 B)                                                                                                                                   |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`, 09:06→09:27
+≈ 21 min — the lockfile change re-triggered Vite's dependency
+re-optimization per app). Cortex's four test files (21 tests) were run
+standalone first: the three island files (Navbar 5, Contact 4, Faq 3 =
+**12/12 on the first run**), the build-output test passed **19/21 on
+its first run** and needed **two** assertion fixes against the real
+`dist/` (see the gotchas below), then 21/21 after Prettier (`--write`
+reformatted 9 app files + the spec; `--check` clean afterwards) with a
+rebuild, then once more inside the gate. One `astro check` complaint
+found and fixed en route: 2 **hints** (ts6385 — `FormEvent` is
+deprecated in `@types/react` 19.3.3; the submit handler now takes
+`SubmitEvent<HTMLFormElement>`), 0/0/0 afterwards. `npx openspec
+validate --specs` run separately (103 passed, 0 failed). Provenance
+sweeps: `grep -ri -e colorlib -e agentforge -e sparsh apps/cortex`
+(excl. node_modules/dist/.astro) = **0 hits** (exit 1), filename sweep
+(`-iname '*colorlib*' -o -iname '*agentforge*'`, excluding
+node_modules/dist/.astro) = **0 files**. Prettier `--check` clean on
+apps/cortex + spec + TEMPLATES.md + README.md + PIPELINE.md. The
+lockfile registers the new workspace (`grep -c
+'free-astro-templates/cortex'` package-lock.json = 2).
+
+Iteration 102 build-output gotchas (assertions vs the real `dist/`):
+
+- `html.match(/<img/g)` returns **null** when the page has no photos —
+  this design ships zero images — so the census is
+  `expect(html.match(/<img/g) ?? []).toHaveLength(0)` (first failure).
+- `Button`'s resolved class set is **not** ButtonLink's: the shared
+  `Button` base adds `disabled:cursor-not-allowed disabled:opacity-50`
+  before the variant classes; asserting the ButtonLink-resolved string
+  on the submit button failed 0/1 until the real class was pasted from
+  `dist/`.
+- `>Cortex</a>` = **1** (footer wordmark only) — the header wordmark
+  text sits in a nested `<span>` inside the anchor, so it asserts as
+  `>Cortex</span>` = 1.
+- `href="#contact"` = **3** (navbar Contact link + navbar CTA + CTA
+  band), `href="#home"` = **17** (navbar + footer wordmark + 12 column
+  links + 3 bottom links).
+- `count(flat, 'Integrations')` = **2** (navbar link + stats dd), and
+  `>Integrations<` also matches `>Integrations</a>` (the closing tag
+  starts with `<`) — the other three stats assert as exact `>value<`.
+- `Documentation</a>` = **2** (footer column + the hero's "View
+  Documentation") — assert `>Documentation</a>` = 1 instead.
+- Astro text expressions HTML-escape quotes: the Python code panel
+  ships `&quot;research-assistant&quot;` (1) and plain
+  `"research-assistant"` (0).
+- `Icon.astro` initially emitted `ry={rect.rx}` on every rect (lucide
+  rects carry `rx` only) — caught by grepping the built markup and
+  fixed before the final build; rect assertions use the Astro/JSX
+  attribute order (`<rect x="4" y="8" width="16" height="12" rx="2">`),
+  not lucide's width-first order.
+
+Iteration 102 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/cortex`: Navbar / Hero / Features /
+  SocialProof / Contact / Faq / CtaBand / Footer / social-icons):
+  **exactly three islands** — `Navbar` (`client:load`: Bot tile +
+  "Cortex" wordmark → `#home`, six desktop links Platform / Pricing /
+  Integrations / About / Blog / Contact in `hidden lg:flex`, Start
+  Building → `#contact`, Moon/Sun dark flip toggling `.dark` on
+  `<html>` — ships **light** (`<html lang="en">`, island
+  `useState(false)`) — hamburger + inline `border-t` mobile menu
+  closing on link/CTA click, lucide Bot/Menu/X/Moon/Sun geometries
+  inlined), `Contact` (`client:load`: the whole `<section
+id="contact">` — Full Name / Email / Phone / Project Type / Project
+  Details form with `noValidate` custom validation (4 error alerts on
+  invalid submit, `role="status"` success panel on valid), plus the
+  Phone / Email / Address / Office Hours detail cards; Phone/Mail/
+  MapPin/Clock/Send glyphs inlined) and `Faq` (`client:load`: the
+  whole `<section id="faq">` — four-question accordion with
+  `aria-expanded` / `aria-controls` / `hidden` panels, first question
+  open on load, ChevronDown rotates via `cn()`). Static `.astro`
+  bands: **hero** (`#home` on `bg-gray-950`: Sparkles badge "Trusted
+  by 10,000+ developers worldwide", h1 "Build Autonomous AI
+  Agents" with the emerald span, blurb, "Start Building Free" + "View Documentation" CTAs,
+  4-stat dl 100K+ / 5B+ / 200+ / 99.99%, `agent.py` code panel with
+  traffic-light dots), **features** (`#platform`: "Everything You Need
+  to Build AI Agents" + 6 cards — Agent Builder / Workflow
+  Orchestration / Knowledge Base / Multi-Agent Teams / API Gateway /
+  Monitoring & Observability — with emerald `bg-primary-50` chips via
+  `Icon.astro`, including the `ellipse` geometry Knowledge Base
+  needs), **social proof** (`#about`: 2 testimonial figures with
+  initial avatars — this design ships **no photos at all**, 0 `<img>`),
+  **CTA band** (`bg-gray-950`: "Ready to Build Your First Agent?" +
+  both CTAs), **footer** (brand blurb + GitHub / X / LinkedIn via
+  `BrandIcon.astro`, three link-column navs Platform / Resources /
+  Company, `© 2026 Cortex. All rights reserved.` + Privacy Policy /
+  Terms of Service / Style Guide + "More templates at Component Dock"
+  → `https://www.componentdock.com/`). All four shared-component class
+  sets (hero + CTA primary ×2, hero + CTA outline ×2, navbar CTA,
+  submit button) were resolved with the **real `tailwind-merge`** via
+  the repo's `cn()` (scratch script) and asserted verbatim.
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): emerald ramp `#ecfdf5`→`#064e3b` (`primary-600 #059669`)
+  redeclared after shared `tokens.css` (indigo `#eef2ff`/`#6366f1`/
+  `#4f46e5`/`#4338ca` asserted absent), `@theme static` +
+  `@custom-variant dark`, **Manrope** (300–800) in one Google Fonts
+  link. Live evidence recorded in the spec's brand-claim table:
+  `https://preview.colorlib.com/theme/agentforge/` → HTTP 200, 80,888 B
+  and its `Base.Doq5tvlT.css` → 64,808 B sha256 `d40abb483f98…`
+  (identical to the React prep's hash) carrying `#059669` ×20 (incl.
+  alpha variants), `#34d399` ×12, `#10b981` ×8, `#047857` ×6 and
+  `font-family:Manrope`.
+- Spec `openspec/specs/template-cortex` (11 requirements / 17
+  scenarios / 13-item checklist `[x]`); TEMPLATES.md — Agentforge line
+  130 → `[x]` (duplicate lines 2933 / 2982 stay `[ ]`); README → 2928
+  total · done 137 · wip 0 · todo 2791; PIPELINE.md → iteration 102.
+
+## Previous gates (measured 2026-12-17, iteration 101 — `apps/schola`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

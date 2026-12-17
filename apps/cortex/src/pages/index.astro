@@ -1,0 +1,43 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Features from '../components/Features.astro'
+import SocialProof from '../components/SocialProof.astro'
+import Contact from '../components/Contact'
+import Faq from '../components/Faq'
+import CtaBand from '../components/CtaBand.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Cortex — AI Agent Platform Template'
+const description =
+  'Cortex — an AI agent platform template. Build, deploy and orchestrate autonomous AI agents at scale.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <Features />
+      <SocialProof />
+      <Contact client:load />
+      <Faq client:load />
+      <CtaBand />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,100 @@
+---
+/**
+ * Footer — static contentinfo: brand block + blurb + three socials
+ * (GitHub / X / LinkedIn via BrandIcon.astro), the three link-column
+ * navs (Platform / Resources / Company), the copyright bar and the
+ * Component Dock credit.
+ */
+import BrandIcon from './BrandIcon.astro'
+
+const columns = [
+  {
+    title: 'Platform',
+    links: ['Agent Builder', 'Workflows', 'Knowledge Base', 'API'],
+  },
+  {
+    title: 'Resources',
+    links: ['Documentation', 'Tutorials', 'Blog', 'Community'],
+  },
+  {
+    title: 'Company',
+    links: ['About', 'Careers', 'Contact', 'Press'],
+  },
+] as const
+
+const socials = [
+  { name: 'github', label: 'GitHub', href: 'https://github.com' },
+  { name: 'x', label: 'X', href: 'https://x.com' },
+  { name: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com' },
+] as const
+
+const bottomLinks = ['Privacy Policy', 'Terms of Service', 'Style Guide'] as const
+---
+
+<footer class="bg-gray-900 text-white dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-4">
+      <div>
+        <a href="#home" class="text-xl font-bold tracking-tight text-primary-400">
+          Cortex
+        </a>
+        <p class="mt-4 max-w-xs text-sm text-gray-400">
+          The AI agent platform for building, deploying, and orchestrating autonomous agents at
+          scale.
+        </p>
+        <ul class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-800 text-gray-400 transition-colors hover:bg-primary-600 hover:text-white"
+              >
+                <BrandIcon name={social.name} class="h-4 w-4" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-300">
+            {column.title}
+          </h3>
+          <ul class="mt-4 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href="#home"
+                  class="text-sm text-gray-400 transition-colors hover:text-primary-400"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-8 sm:flex-row">
+      <p class="text-sm text-gray-500">© 2026 Cortex. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        {bottomLinks.map((link) => (
+          <a href="#home" class="text-sm text-gray-500 transition-colors hover:text-gray-300">
+            {link}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
