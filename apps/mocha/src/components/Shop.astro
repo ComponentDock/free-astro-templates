@@ -1,0 +1,92 @@
+---
+/**
+ * Shop — static `#shop` band on the deep-brown surface: the heading
+ * block, three product cards (seeded picsum photos, the amber
+ * "Bestseller" pill, the inert "Add to Cart" button rendered as plain
+ * markup with Button's resolved class set), and the "Shop All Coffee"
+ * link → `#menu` with the lucide ArrowRight geometry.
+ */
+import Icon from './Icon.astro'
+
+type Product = {
+  name: string
+  price: string
+  description: string
+  badge?: string
+  image: string
+}
+
+const products: Product[] = [
+  {
+    name: 'House Blend',
+    price: '$18.00',
+    description: 'Our signature blend with notes of chocolate, caramel, and toasted nuts',
+    badge: 'Bestseller',
+    image: 'https://picsum.photos/seed/mocha-shop-1/400/300',
+  },
+  {
+    name: 'Single Origin - Ethiopia',
+    price: '$22.00',
+    description: 'Light roast with bright citrus and floral notes',
+    image: 'https://picsum.photos/seed/mocha-shop-2/400/300',
+  },
+  {
+    name: 'Decaf Blend',
+    price: '$19.00',
+    description: 'All the flavor, none of the buzz',
+    image: 'https://picsum.photos/seed/mocha-shop-3/400/300',
+  },
+]
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+---
+
+<section id="shop" class="scroll-mt-20 bg-primary-900 py-20 text-white lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Take It Home</h2>
+      <p class="mt-4 text-lg text-primary-200">Fresh-roasted beans delivered to your door</p>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {products.map((product) => (
+        <div class="overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+          <img src={product.image} alt={product.name} class="h-48 w-full object-cover" />
+          <div class="p-6">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="font-display text-xl font-bold">{product.name}</h3>
+              {product.badge && (
+                <span class="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-medium text-gray-900">
+                  {product.badge}
+                </span>
+              )}
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-primary-200">{product.description}</p>
+            <div class="mt-4 flex items-baseline justify-between">
+              <p class="font-display text-2xl font-bold">
+                {product.price}
+                <span class="ml-1 text-sm font-normal text-primary-300">/ 12oz bag</span>
+              </p>
+              <button
+                type="button"
+                class="inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-8 px-3 text-sm rounded-full bg-amber-400 text-gray-900 hover:bg-amber-300"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a
+        href="#menu"
+        class="inline-flex items-center gap-2 font-medium text-primary-200 underline-offset-4 transition-colors hover:text-white hover:underline"
+      >
+        Shop All Coffee
+        <Icon paths={arrowRight} class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</section>

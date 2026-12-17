@@ -1,0 +1,135 @@
+---
+/**
+ * Footer — static contentinfo on the deep-brown surface: brand block
+ * with the Coffee tile, three link-column navs (all → `#menu`, as in
+ * the reference), Hours / Contact / Flagship Location lists, the
+ * bottom bar (copyright, Privacy/Terms, three socials with inline
+ * filled brand paths) and the Component Dock credit line.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+
+const columns: { title: string; links: string[] }[] = [
+  {
+    title: 'Menu',
+    links: ['Espresso Drinks', 'Pour Overs', 'Cold Drinks', 'Pastries'],
+  },
+  {
+    title: 'Shop',
+    links: ['Coffee Beans', 'Subscriptions', 'Merchandise', 'Gift Cards'],
+  },
+  {
+    title: 'Company',
+    links: ['Our Story', 'Locations', 'Careers', 'Contact'],
+  },
+]
+
+const hours = ['Mon-Fri: 7am - 7pm', 'Sat-Sun: 8am - 6pm']
+const contact = ['hello@mochacoffee.com', '(555) 234-5678']
+const location = ['123 Roastery Lane', 'Portland, OR 97201']
+
+const socials: { label: string; name: 'github' | 'x' | 'linkedin' }[] = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+]
+
+const coffeePaths = [
+  'M10 2v2',
+  'M14 2v2',
+  'M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1',
+  'M6 2v2',
+]
+---
+
+<footer class="bg-primary-900 pt-16 text-primary-200 lg:pt-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-6">
+      <div class="lg:col-span-2">
+        <p class="flex items-center gap-2 font-display text-lg font-bold text-white">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-600 text-white">
+            <Icon paths={coffeePaths} class="h-4 w-4" />
+          </span>
+          Mocha
+        </p>
+        <p class="mt-4 text-sm leading-relaxed text-primary-300">
+          Artisan coffee roasters dedicated to sourcing, roasting, and serving the finest specialty
+          coffees from around the world.
+        </p>
+      </div>
+
+      {columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">{column.title}</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            {column.links.map((link) => (
+              <li>
+                <a href="#menu" class="text-primary-300 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+
+      <div class="space-y-6">
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-white">Hours</h4>
+          <ul class="mt-4 space-y-2 text-sm">
+            {hours.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-white">Contact</h4>
+          <ul class="mt-4 space-y-2 text-sm">
+            {contact.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-white">
+            Flagship Location
+          </h4>
+          <ul class="mt-4 space-y-2 text-sm">
+            {location.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col items-center justify-between gap-6 border-t border-white/10 py-8 sm:flex-row">
+      <p class="text-sm text-primary-300">© 2026 Mocha. All rights reserved.</p>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="#menu" class="text-primary-300 transition-colors hover:text-white">
+          Privacy Policy
+        </a>
+        <a href="#menu" class="text-primary-300 transition-colors hover:text-white">
+          Terms of Service
+        </a>
+      </div>
+      <div class="flex items-center gap-4">
+        {socials.map((social) => (
+          <a
+            href="#menu"
+            aria-label={social.label}
+            class="text-primary-300 transition-colors hover:text-white"
+          >
+            <BrandIcon name={social.name} class="h-5 w-5" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
