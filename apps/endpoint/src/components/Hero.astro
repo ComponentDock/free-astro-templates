@@ -1,0 +1,96 @@
+---
+/**
+ * Hero — static `#home` band: trust badge, level-1 headline, blurb,
+ * both CTA buttons (shared ButtonLink class sets resolved with the real
+ * tailwind-merge), the four-stat strip and the terminal window.
+ */
+
+const stats = [
+  { value: '1M+', label: 'Developers' },
+  { value: '50B+', label: 'API Calls/mo' },
+  { value: '99.999%', label: 'Uptime' },
+  { value: '200+', label: 'SDKs' },
+]
+
+const terminalLines = [
+  { text: '# Install the Endpoint CLI', tone: 'comment' },
+  { text: '$ npm install -g @endpoint/cli', tone: 'command' },
+  { text: '# Initialize your project', tone: 'comment' },
+  { text: '$ endpoint init my-api', tone: 'command' },
+  { text: '# Deploy to production', tone: 'comment' },
+  { text: '$ endpoint deploy --prod', tone: 'command' },
+  { text: '✓ Deployed to https://api.example.com', tone: 'output' },
+  { text: '✓ Gateway configured (3 routes)', tone: 'output' },
+  { text: '✓ SDKs generated (Node, Python, Go)', tone: 'output' },
+  { text: '# Make your first API call', tone: 'comment' },
+  { text: '$ curl https://api.example.com/v1/health', tone: 'command' },
+  { text: '{ "status": "ok", "latency": "2ms" }', tone: 'output' },
+] as const
+
+const toneClasses: Record<(typeof terminalLines)[number]['tone'], string> = {
+  comment: 'text-gray-500',
+  command: 'text-gray-200',
+  output: 'text-emerald-400',
+}
+
+/* ButtonLink (packages/ui) resolved with the real cn()/tailwind-merge —
+   the static markup ships the exact class set the island would render. */
+const primaryCtaClass =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 rounded-full px-8 py-3 text-base'
+const outlineCtaClass =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 rounded-full px-8 py-3 text-base'
+---
+
+<section id="home" class="relative overflow-hidden bg-white dark:bg-gray-950">
+  <div class="absolute inset-0 bg-gradient-to-br from-white via-white to-primary-50 dark:from-gray-950 dark:via-gray-950 dark:to-primary-950/40"></div>
+  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-sm font-medium text-primary-700 dark:border-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-primary-500" aria-hidden="true"></span>
+        Trusted by 1M+ developers worldwide
+      </p>
+      <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
+        Ship Better APIs <span class="text-primary-600 dark:text-primary-400">Faster</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+        The complete API infrastructure platform. Build, deploy, and scale production-ready APIs
+        with built-in gateway, authentication, analytics, and auto-generated SDKs.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="#contact" class={primaryCtaClass}>
+          Get Free API Key
+        </a>
+        <a href="#services" class={outlineCtaClass}>
+          View Documentation
+        </a>
+      </div>
+      <dl class="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {stats.map((stat) => (
+          <div class="flex flex-col">
+            <dt class="order-2 text-sm text-gray-500 dark:text-gray-400">{stat.label}</dt>
+            <dd class="order-1 text-2xl font-bold text-primary-600 dark:text-primary-400">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div
+      aria-label="Terminal"
+      class="overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-2xl"
+    >
+      <div class="flex items-center gap-2 border-b border-gray-800 bg-gray-800/60 px-4 py-3">
+        <span class="h-3 w-3 rounded-full bg-red-500" aria-hidden="true"></span>
+        <span class="h-3 w-3 rounded-full bg-yellow-500" aria-hidden="true"></span>
+        <span class="h-3 w-3 rounded-full bg-green-500" aria-hidden="true"></span>
+        <span class="ml-3 text-xs font-medium text-gray-400">endpoint — zsh</span>
+      </div>
+      <pre class="overflow-x-auto p-6 font-mono text-sm leading-7">
+        {terminalLines.map((line) => (
+          <code class={`block whitespace-pre ${toneClasses[line.tone]}`}>{line.text}</code>
+        ))}
+      </pre>
+    </div>
+  </div>
+</section>
