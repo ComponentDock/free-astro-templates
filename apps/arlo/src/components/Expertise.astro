@@ -1,0 +1,90 @@
+---
+/**
+ * Expertise — the static `#skills` band: three skill cards with lucide
+ * geometry chips (Code2 / Server / Palette) via Icon.astro.
+ */
+import Icon from './Icon.astro'
+
+type Skill = {
+  title: string
+  blurb: string
+  paths?: readonly string[]
+  circles?: readonly { cx: number; cy: number; r: number; fill?: string }[]
+  rects?: readonly {
+    x: number
+    y: number
+    width: number
+    height: number
+    rx?: number
+    ry?: number
+  }[]
+  lines?: readonly { x1: number; y1: number; x2: number; y2: number }[]
+}
+
+const skills: Skill[] = [
+  {
+    title: 'Frontend',
+    blurb:
+      'React, TypeScript, and modern CSS — building fast, accessible interfaces with attention to every detail.',
+    paths: ['m18 16 4-4-4-4', 'm6 8-4 4 4 4', 'm14.5 4-5 16'],
+  },
+  {
+    title: 'Backend',
+    blurb:
+      'Node.js, databases, and APIs — designing robust services that scale gracefully under real traffic.',
+    rects: [
+      { x: 2, y: 2, width: 20, height: 8, rx: 2, ry: 2 },
+      { x: 2, y: 14, width: 20, height: 8, rx: 2, ry: 2 },
+    ],
+    lines: [
+      { x1: 6, y1: 6, x2: 6.01, y2: 6 },
+      { x1: 6, y1: 18, x2: 6.01, y2: 18 },
+    ],
+  },
+  {
+    title: 'Design',
+    blurb:
+      'From wireframes to design systems — crafting visual identities that are both beautiful and usable.',
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    circles: [
+      { cx: 13.5, cy: 6.5, r: 0.5, fill: 'currentColor' },
+      { cx: 17.5, cy: 10.5, r: 0.5, fill: 'currentColor' },
+      { cx: 6.5, cy: 12.5, r: 0.5, fill: 'currentColor' },
+      { cx: 8.5, cy: 7.5, r: 0.5, fill: 'currentColor' },
+    ],
+  },
+]
+---
+
+<section id="skills" class="bg-gray-50 py-20 dark:bg-gray-900 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+        My Expertise
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        A versatile skill set spanning frontend development, backend engineering, and design.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      {skills.map((skill) => (
+        <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-800">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-400">
+            <Icon
+              paths={skill.paths}
+              rects={skill.rects}
+              lines={skill.lines}
+              circles={skill.circles}
+              class="h-6 w-6"
+            />
+          </span>
+          <h3 class="mt-5 text-lg font-semibold text-gray-900 dark:text-white">{skill.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{skill.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

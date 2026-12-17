@@ -1,0 +1,84 @@
+---
+/**
+ * Contact — the static `#contact` band: heading, contact details and the
+ * message form. The React reference's form only calls preventDefault()
+ * (no state, no validation) and its CTA is a mailto link, so the Astro
+ * port ships plain markup with no client JS — no submit button exists,
+ * exactly like the reference.
+ */
+import Icon from './Icon.astro'
+
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const mailRects = [{ x: 2, y: 4, width: 20, height: 16, rx: 2 }]
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: 12, cy: 10, r: 3 }]
+
+// ButtonLink (primary, size md, `w-full`) resolved with the real
+// tailwind-merge — asserted verbatim in the build-output test.
+const sendCta =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 px-4 text-sm w-full'
+
+const inputClass =
+  'mt-1 w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 dark:border-gray-700 dark:bg-gray-800 dark:text-white'
+const textareaClass =
+  'mt-1 w-full resize-none rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/30 dark:border-gray-700 dark:bg-gray-800 dark:text-white'
+---
+
+<section id="contact" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+          Let's Work Together
+        </h2>
+        <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+          Have a project in mind or just want to chat? I'd love to hear from you. Send a message and
+          I'll get back to you within 24 hours.
+        </p>
+        <ul class="mt-8 space-y-4">
+          <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+            <Icon paths={mailPaths} rects={mailRects} class="h-5 w-5 text-primary-500" />
+            hello@arlo.dev
+          </li>
+          <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+            <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-5 w-5 text-primary-500" />
+            San Francisco, CA
+          </li>
+        </ul>
+      </div>
+
+      <form class="rounded-2xl border border-gray-200 bg-gray-50 p-8 dark:border-gray-800 dark:bg-gray-900">
+        <div class="space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              Name
+            </label>
+            <input id="name" type="text" placeholder="Jane Doe" class={inputClass} />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              Email
+            </label>
+            <input id="email" type="email" placeholder="jane@example.com" class={inputClass} />
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              Message
+            </label>
+            <textarea
+              id="message"
+              rows="4"
+              placeholder="Tell me about your project..."
+              class={textareaClass}
+            ></textarea>
+          </div>
+          <a href="mailto:hello@arlo.dev" class={sendCta}>
+            Send Message
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

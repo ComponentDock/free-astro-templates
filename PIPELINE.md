@@ -51,11 +51,140 @@
   `apps/chisel`; iteration 97 = `apps/pinnacle`; iteration 98 =
   `apps/facet`; iteration 99 = `apps/bastion`; iteration 100 =
   `apps/rafter`; iteration 101 = `apps/schola`; iteration 102 =
-  `apps/cortex`; iteration 103 = `apps/keynote`.
-- **Current template:** `apps/keynote` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/cortex`; iteration 103 = `apps/keynote`; iteration 104 =
+  `apps/arlo`.
+- **Current template:** `apps/arlo` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 103 — `apps/keynote`)
+## Last gates (measured 2026-12-17, iteration 104 — `apps/arlo`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                                                                |
+| ---------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 105 passed, 0 failed (all previous specs + `template-arlo`)                                                                                                                                                                           |
+| Astro check      | `npm run check` (`astro check` per app; arlo = 19 files) | 0 errors, 0 warnings, 0 hints — all 105 apps clean (105 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                                         |
+| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate; standalone `npx eslint apps/arlo` also exit 0)                                                                                                                                                    |
+| Tests + coverage | `npx vitest run`                                         | 342 test files, 1897/1897 passed; coverage statements 100% (2593/2593), branches 100% (954/954), functions 100% (1442/1442), lines 100% (2366/2366) — "No files with missing coverage", 241 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                          | exit 0; all 105 apps built (`Complete!` × 105); `apps/arlo` 1 page → `dist/index.html` (36,826 B)                                                                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`, 13:11:04→13:42:07
+≈ 31 min — the lockfile change re-triggered Vite's dependency
+re-optimization per app). Arlo's three test files (18 tests) were run
+standalone first: the two island files (`Navbar.test.tsx` 4,
+`Faq.test.tsx` 2 = **6/6 on the first run**), the build-output test
+passed **11/12 on its first run** and needed one assertion fix against
+the real `dist/` (see the gotchas below), then 12/12, then 18/18 after
+Prettier (`--write` reformatted 8 app files + the spec; `--check`
+clean afterwards) with a rebuild (`npx astro build`, `dist/index.html`
+36,826 B), then once more inside the gate. `npx openspec validate
+--specs` run separately (105 passed, 0 failed). Provenance sweeps:
+`grep -ri -e colorlib -e "alex-rivera" -e alexrivera -e "alex rivera"
+apps/arlo` (excl. node_modules/dist/.astro) = **0 hits** (exit 1),
+filename sweep (`-iname '*colorlib*' -o -iname '*rivera*' -o -iname
+'*alex*'`, excluding node_modules/dist/.astro) = **0 files**. Prettier
+`--check` clean on apps/arlo + spec + TEMPLATES.md + README.md +
+PIPELINE.md. The lockfile registers the new workspace (`grep -c
+'free-astro-templates/arlo'` package-lock.json = 2).
+
+Iteration 104 build-output gotchas (assertions vs the real `dist/`):
+
+- `html.match(/<li/g)` is **32**, not 26 — the pattern also catches
+  the four `<link …>` head tags and the two lucide `<line>` glyphs the
+  Server icon renders. The assertion is anchored: `/<li[ >]/g` = 26
+  (5 mobile + 2 contact + 3 socials + 12 footer + 4 timeline); that
+  was the first run's only failure (11/12).
+- The React reference's mobile menu is **always in the DOM**
+  (`cn('md:hidden', open ? 'block' : 'hidden')`, closed as
+  `class="md:hidden hidden"`), unlike designs that conditionally render
+  it — so every navbar link ships twice and the anchor census is
+  `#home` = 14 (navbar wordmark + footer wordmark + 12 footer links),
+  `#about`/`#skills`/`#experience` = 2 (navbar + mobile), and
+  `#projects`/`#contact` = 3 (navbar + mobile + hero CTA); the footer
+  wordmark + 12 column links give `href="#home"` = 13 inside `<footer>`.
+- Only the **first FAQ answer** ships in the SSR output (the accordion
+  is stateful) — answers 2–4 are asserted **0** in the build output and
+  covered by the island tests; `aria-expanded` ships `"true"` ×1 and
+  `"false"` ×4 (three FAQ panels + the closed hamburger).
+- lucide circles rendered through `Icon.astro` carry an explicit
+  attribute: `<circle cx="18" cy="20" r="2" fill="none">` (the raw
+  lucide markup has no fill), while Palette's four dots ship
+  `fill="currentColor"` ×4. MapPin's circle is `r="3" fill="none"`.
+- The hero's primary ButtonLink class string is a **prefix** of the
+  contact CTA's (`… h-10 px-4 text-sm` + ` w-full`), so the global
+  substring count is 2; the `w-full` tail (= 1) pins the send CTA, and
+  the outline set (= 1) pins the hero.
+- `hello@arlo.dev` = **2** in the contact slice (detail list + mailto
+  href); `TechCorp`/`Innovate Labs`/`Pixelworks` = 2 **globally**
+  (experience role + testimonial role) — the timeline assertions are
+  scoped to the `#experience` slice.
+- The hero's CTA text precedes an icon, so it needs the `{' '}`
+  space-expression before `<Icon>` (same trick as the footer credit) —
+  without it Astro ships `View My Work<svg` with no space.
+- The FAQ questions contain no apostrophes, but the `.astro` hero /
+  contact copy keeps plain ones (`Hello, I'm Arlo`, `Let's Talk`,
+  `Let's Work Together` all = 1 as authored).
+
+Iteration 104 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/arlo`: Navbar / Hero / About / Expertise
+  / Projects / Experience / Testimonials / Faq / Contact / Footer /
+  social-icons): **exactly two islands** ship — `Navbar`
+  (`client:load`: "A" yellow tile + "Arlo" wordmark → `#home`, five
+  desktop links About / Skills / Projects / Experience / Contact in
+  `hidden md:flex`, Moon/Sun dark flip toggling `.dark` on `<html>` —
+  ships **light** (`<html lang="en">`, island `useState(false)`) —
+  hamburger `md:hidden` + the always-present `#mobile-menu` nav
+  (`md:hidden hidden`, five links closing on click, lucide Menu/X/Moon/
+  Sun geometries inlined) and `Faq` (`client:load`: the whole `#faq`
+  section — four-question accordion, first open, `aria-expanded` only,
+  answers rendered conditionally, ChevronDown rotates via `cn()`).
+  Static `.astro` bands: **hero** (`#home` `bg-gray-50`: "Hello, I'm
+  Arlo" eyebrow, h1 "I design &amp; build digital experiences", blurb,
+  "View My Work" → `#projects` with the lucide ArrowRight + "Let's
+  Talk" → `#contact`), **about** (`#about`: "About Me" + two
+  paragraphs), **expertise** (`#skills`: "My Expertise" + Frontend /
+  Backend / Design cards with Code2 / Server / Palette geometry via
+  `Icon.astro`), **projects** (`#projects`: "Featured Work" + 4 cards —
+  E-commerce Platform / Design System / Analytics Dashboard / Mobile
+  Fitness App — ShoppingCart / Layout / BarChart3 / Smartphone), **
+  experience** (`#experience`: "Career Journey" timeline, 4 roles, 4
+  `border-primary-500` dots), **testimonials** (`#testimonials`: 3
+  figures with the two-path lucide Quote glyph + curly-quoted
+  blockquotes), **contact** (`#contact`: "Let's Work Together" +
+  Mail/MapPin details + the static name/email/message form — no submit
+  button, its CTA is the `mailto:hello@arlo.dev` link, exactly like the
+  reference's handler-free form), **footer** (brand block + blurb,
+  GitHub / X / LinkedIn via `BrandIcon.astro` — no `target` attrs, as
+  in the reference — Explore / Resources / Contact columns all anchoring
+  `#home`, `© 2026 Arlo. All rights reserved.` + `More templates at{' '}`
+  Component Dock credit → `https://www.componentdock.com/`). All three
+  static ButtonLink class sets (hero primary, hero outline, contact
+  send) were resolved with the **real `tailwind-merge`** (scratch
+  script) and asserted verbatim.
+- This design ships **zero images** (0 `<img>`, 0 picsum refs, 0 image
+  preloads): every visual is typography, cards and inline SVG.
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): yellow primary ramp `#fefce8`→`#713f12` (`primary-400
+#facc15`, `primary-500 #eab308`, `primary-600 #ca8a04`) redeclared
+  after shared `tokens.css` (indigo `#eef2ff`/`#6366f1`/`#4f46e5`/
+  `#4338ca` asserted absent), `@theme static` + `@custom-variant dark`,
+  **Inter 400–700 + Space Grotesk 500–700** in one Google Fonts link.
+  Live brand-claim re-probe at prep time:
+  `https://preview.colorlib.com/theme/alexrivera/` → HTTP 200,
+  105,858 B sha256 `cd02d98d367f8206…`, stylesheet `Base.DSJ9xNgp.css`
+  → 62,363 B sha256 `da08a59639910283…` (byte-identical to the React
+  prep's `da08a5963991…`). ⚠️ The live sheet paints **purple**
+  (`#7c3aed` ×10) while both React and Astro ports ship **yellow** —
+  the React port was built from the pre-migration mirror's tokens and
+  the spec records that it follows the mirror, not today's host; this
+  port follows the React app 1:1 (documented divergence in the spec).
+- Spec `openspec/specs/template-arlo` (13 requirements / 16 scenarios /
+  14-item checklist `[x]`); TEMPLATES.md — Alex Rivera line 132 →
+  `[x]` (duplicate lines 2574 / 2984 stay `[ ]`); README → 2928 total
+  · done 139 · wip 0 · todo 2789; PIPELINE.md → iteration 104.
+
+## Previous gates (measured 2026-12-17, iteration 103 — `apps/keynote`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                       |
 | ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
