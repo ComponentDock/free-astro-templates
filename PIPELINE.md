@@ -50,11 +50,125 @@
   `apps/trellis`; iteration 95 = `apps/tessera`; iteration 96 =
   `apps/chisel`; iteration 97 = `apps/pinnacle`; iteration 98 =
   `apps/facet`; iteration 99 = `apps/bastion`; iteration 100 =
-  `apps/rafter`.
-- **Current template:** `apps/rafter` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/rafter`; iteration 101 = `apps/schola`.
+- **Current template:** `apps/schola` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 100 — `apps/rafter`)
+## Last gates (measured 2026-12-17, iteration 101 — `apps/schola`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 102 passed, 0 failed (all previous specs + `template-schola`)                                                                                                                                                                         |
+| Astro check      | `npm run check` (`astro check` per app; schola = 19 files) | 0 errors, 0 warnings, 0 hints — all 102 apps clean (102 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                                         |
+| Lint             | `npx eslint .`                                             | exit 0, no output (inside the gate; standalone `npx eslint apps/schola` also exit 0)                                                                                                                                                  |
+| Tests + coverage | `npx vitest run`                                           | 331 test files, 1835/1835 passed; coverage statements 100% (2442/2442), branches 100% (892/892), functions 100% (1372/1372), lines 100% (2229/2229) — "No files with missing coverage", 232 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                            | exit 0; all 102 apps built (`Complete!` × 102); `apps/schola` 1 page → `dist/index.html` (90,822 B)                                                                                                                                   |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`, ~19 min).
+Schola's three test files (18 tests) were run standalone first: the two
+island files (`Navbar.test.tsx` 5/5, `Pricing.test.tsx` 3/3) passed on
+the **first run**; the build-output test passed 16/18 on its first run
+and needed **three** assertion fixes against the real `dist/` (see the
+gotchas below), then 18/18 after one `astro check` pass (0/0/0) +
+Prettier (`--write` reformatted 9 app files + the spec; `--check` clean
+afterwards) with a rebuild (`npx rimraf apps/schola/dist` + `npx astro
+build`), then once more inside the gate. `npx openspec validate
+--specs` run separately (102 passed, 0 failed). Provenance sweeps:
+`grep -ri -e colorlib -e academix -e sparsh apps/schola` (excl.
+node_modules/dist/.astro) = **0 hits** (exit 1), filename sweep
+(`-iname '*colorlib*' -o -iname '*academix*'`, excluding
+node_modules/dist/.astro) = **0 files**. Prettier `--check` clean on
+apps/schola + spec. The lockfile registers the new workspace
+(`grep -c 'free-astro-templates/schola'` package-lock.json = 2).
+
+Iteration 101 build-output gotchas (assertions vs the real `dist/`):
+
+- `count(flat, '4.9')` is **not** the stats figure — the ratings
+  `4.96`/`4.94`/`4.92`/`4.91`/`4.89` all contain it; assert the dd as
+  `count(tight, '>4.9<')` = 1 instead.
+- `>Get Started Free</a>` ships **1×**, not 2 — the CTA band's anchor
+  carries the arrow icon child, so only the pricing Explorer CTA ends
+  with `</a>` right after the label; `count(tight, '>Get Started Free')`
+  = 2 covers both.
+- `30-day money-back guarantee` ships **2×** (CTA trust bullet + the
+  pricing note), so the trust-loop assertion is `>= 1` with an exact
+  `= 2` count beside it.
+- `>42 hours<` and `>Sale<` only match the whitespace-**collapsed**
+  `tight` copy (the badges/text sit on their own source line); `flat`
+  keeps a space on each side.
+- The pricing island's blurb ships as `you&#x27;re ready` (React SSR
+  escapes `'`), while `.astro` literal text keeps plain apostrophes
+  (`who've accelerated` = 1) and `{expr}` output is Astro-escaped
+  (`Data &amp; Analytics` = 3).
+
+Iteration 101 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/schola`: Navbar / Hero / Categories /
+  Courses / Features / Instructors / Testimonials / Pricing / CtaBand /
+  Footer / BrandIcon): **exactly two islands** ship — `Navbar`
+  (`client:load`: sticky translucent header — gradient tile +
+  "Schola" wordmark → `#home`, five desktop links Courses / Categories
+  / Instructors / Pricing / About in `hidden lg:flex`, Sign in →
+  `#login` + gradient Get Started → `#signup`, Moon/Sun dark flip
+  toggling `.dark` on `<html>` — ships **light** (`<html lang="en">`,
+  island `useState(false)`) — hamburger + inline `border-t` mobile
+  menu closing on link click, lucide Menu/X/Moon/Sun geometries
+  inlined) and `Pricing` (`client:load`: the whole `<section
+id="pricing">` — heading, Monthly/Yearly `role="switch"` (Save 25%
+  pill), three plans with the Check glyph ×17, "Most Popular" badge on
+  Professional, money-back note; SSR ships monthly with
+  `aria-checked="false"`). Static `.astro` bands: **hero** (`#home`:
+  Award badge "New: AI &amp; Machine Learning Track", h1 "Forge Your
+  Future with Expert-Led Courses", gradient `btn-glow` "Browse Courses"
+  - the resolved outline "View Pricing", course-card visual
+    `schola-course/800/450` with Bestseller/42 hours chips + progress
+    bar, `schola-instructor/40/40` avatar + 4.96, stats 100K+ / 500+ /
+    95% / 4.9), **categories** (`#categories`: 8 tiles with the red /
+    pink / cyan / violet / emerald / amber / blue / orange chips →
+    `#courses`), **courses** (`#courses`: header + "View All Courses",
+    5 cards `schola-ml/ux/react/aws/python/800/450` with Bestseller/Sale
+    badges, level chips, prices, "Enroll Now"), **features** (6 tiles on
+    `bg-primary-100` chips — Award / Wrench / Clock / LifeBuoy / Users /
+    FileBadge), **instructors** (`#instructors`: 5 cards
+    `schola-maya/marcus/elena/james/priya/120/120` + BookOpen course
+    counts), **testimonials** (4 figures `schola-david/sophie/ahmed/
+rachel/48/48`, Quote glyph + five amber stars each), **CTA band**
+    (gradient panel, two resolved ButtonLink class sets, 3 trust bullets
+    with ShieldCheck), **footer** (brand tile + blurb + X / LinkedIn /
+    YouTube / Instagram via `BrandIcon.astro`, four link-column navs
+    `aria-label` Categories / Company / Support / Legal, `© 2026 Schola.
+All rights reserved.` + "More templates at Component Dock" →
+    `https://www.componentdock.com/`). Both static ButtonLink class sets
+    (hero "View Pricing" + CTA "Get Started Free" / "Browse Courses")
+    were resolved with the **real `tailwind-merge`** via the repo's `cn()`
+    (scratch script) and asserted verbatim; images ship with **no
+    `loading` attributes** (the React reference ships none) — 16 imgs /
+    16 picsum refs / 0 lazy / 0 image preloads / 0 empty alts.
+- **Documented fidelity note (dangling anchors kept 1:1):** the
+  reference navbar also links `#about`, `#login` and `#signup`, but the
+  design ships no about section and no auth pages — the React port
+  leaves them unresolved and so does this port (no ids invented); the
+  real section ids are `#home` / `#categories` / `#courses` /
+  `#instructors` / `#pricing` (asserted, `id="about"` = 0).
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): teal primary ramp `#e6f7f4`→`#003730` (`primary-500 #008574`)
+  - orange accent ramp (`accent-500 #e65f2a`) + ink `#111827`
+    redeclared after shared `tokens.css` (indigo `#eef2ff`/`#6366f1`/
+    `#4f46e5`/`#4338ca` asserted absent), `@theme static` +
+    `@custom-variant dark`, **DM Sans + Space Grotesk in one Google
+    Fonts link**, plus the reference's `card-hover` / `btn-glow`
+    utilities. Live evidence recorded in the spec's brand-claim table:
+    `https://preview.colorlib.com/theme/academix/` → HTTP 200, 124,316 B
+    and its `Base.C0cRSdWV.css` → 60,932 B sha256 `d689871f317901…`
+    carrying `--color-primary-500: oklch(55% .14 180)` and `#e65f2a`.
+- Spec `openspec/specs/template-schola` (14 requirements / 18
+  scenarios / 15-item checklist `[x]`); TEMPLATES.md — Academix line
+  129 → `[x]` (duplicate lines 1702 / 2981 stay `[ ]`); README → 2928
+  total · done 136 · wip 0 · todo 2792; PIPELINE.md → iteration 101.
+
+## Previous gates (measured 2026-12-17, iteration 100 — `apps/rafter`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3159,13 +3273,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Academix** → `apps/schola` (react demo: componentdock-demo-schola.surge.sh) — category "Astro"
-2. **Agentforge** → `apps/cortex` (react demo: componentdock-demo-cortex.surge.sh) — category "Astro"
-3. **Ai Summit** → `apps/keynote` (react demo: componentdock-demo-keynote.surge.sh) — category "Astro"
+1. **Agentforge** → `apps/cortex` (react demo: componentdock-demo-cortex.surge.sh) — category "Astro"
+2. **Ai Summit** → `apps/keynote` (react demo: componentdock-demo-keynote.surge.sh) — category "Astro"
+3. **Alex Rivera** → `apps/arlo` (react demo: componentdock-demo-arlo.surge.sh) — category "Astro"
 
-2,793 entries not started (README status: total 2928 · done 135 · wip 0 ·
-todo 2793 — measured from `node scripts/readme-status.mjs` after marking
-Woodrox done). Duplicate source lines stay
+2,792 entries not started (README status: total 2928 · done 136 · wip 0 ·
+todo 2792 — measured from `node scripts/readme-status.mjs` after marking
+Academix done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

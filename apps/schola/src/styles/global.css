@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead
+   of Tailwind v4's default prefers-color-scheme media query — the reference
+   uses a class toggle too; this design ships light by default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   teal primary ramp, the orange accent ramp, ink and the font axes.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's teal ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Schola brand palette — measured from the reference stylesheet (via the
+     React port's index.css): primary teal #008574, accent orange #e65f2a,
+     gray neutrals, light gray section bands (gray-100/50). */
+  --color-primary-50: #e6f7f4;
+  --color-primary-100: #c8ede7;
+  --color-primary-200: #97dccf;
+  --color-primary-300: #5fc4b1;
+  --color-primary-400: #2ba892;
+  --color-primary-500: #008574;
+  --color-primary-600: #006f61;
+  --color-primary-700: #005a4f;
+  --color-primary-800: #00463e;
+  --color-primary-900: #003730;
+
+  --color-accent-50: #fdf1eb;
+  --color-accent-100: #fbe0d2;
+  --color-accent-300: #f29762;
+  --color-accent-400: #ee7b3d;
+  --color-accent-500: #e65f2a;
+  --color-accent-600: #c74e1f;
+  --color-accent-700: #a23d18;
+  --color-accent-900: #5c210c;
+
+  /* Ink — headings on light surfaces (gray-900). */
+  --color-ink: #111827;
+
+  /* DM Sans (body) + Space Grotesk (display) via Google Fonts <link> in
+     the page head — the original fonts from the demo stylesheet. */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Demo utilities (from the reference stylesheet): hover lift for cards
+   and a blurred gradient glow behind primary CTAs. */
+.card-hover {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+}
+
+.btn-glow {
+  position: relative;
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-accent-500));
+  filter: blur(12px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s;
+}
+
+.btn-glow:hover::before {
+  opacity: 0.6;
+}

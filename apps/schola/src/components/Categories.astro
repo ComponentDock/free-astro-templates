@@ -1,0 +1,114 @@
+---
+/**
+ * Categories — static band: "Browse by Category" + eight coloured icon
+ * tiles (lucide geometry via Icon.astro), each linking to the courses
+ * anchor.
+ */
+import Icon from './Icon.astro'
+
+const categories: ReadonlyArray<{
+  name: string
+  color: string
+  paths: readonly string[]
+  circles?: readonly { cx: number; cy: number; r: number }[]
+  rects?: readonly { x: number; y: number; width: number; height: number; rx?: number }[]
+}> = [
+  {
+    name: 'Software Engineering',
+    color: 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-300',
+    paths: ['m18 16 4-4-4-4', 'm6 8-4 4 4 4', 'm14.5 4-5 16'],
+  },
+  {
+    name: 'Creative Design',
+    color: 'bg-pink-100 text-pink-600 dark:bg-pink-900/40 dark:text-pink-300',
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    circles: [
+      { cx: 13.5, cy: 6.5, r: 0.5 },
+      { cx: 17.5, cy: 10.5, r: 0.5 },
+      { cx: 6.5, cy: 12.5, r: 0.5 },
+      { cx: 8.5, cy: 7.5, r: 0.5 },
+    ],
+  },
+  {
+    name: 'Digital Marketing',
+    color: 'bg-cyan-100 text-cyan-600 dark:bg-cyan-900/40 dark:text-cyan-300',
+    paths: [
+      'M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',
+      'M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14',
+      'M8 6v8',
+    ],
+  },
+  {
+    name: 'Data & Analytics',
+    color: 'bg-violet-100 text-violet-600 dark:bg-violet-900/40 dark:text-violet-300',
+    paths: ['M3 3v16a2 2 0 0 0 2 2h16', 'M18 17V9', 'M13 17V5', 'M8 17v-3'],
+  },
+  {
+    name: 'Cloud & DevOps',
+    color: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300',
+    paths: ['M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'],
+  },
+  {
+    name: 'Leadership & Management',
+    color: 'bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-300',
+    paths: [
+      'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+      'M16 3.128a4 4 0 0 1 0 7.744',
+      'M22 21v-2a4 4 0 0 0-3-3.87',
+    ],
+    circles: [{ cx: 9, cy: 7, r: 4 }],
+  },
+  {
+    name: 'Cybersecurity',
+    color: 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300',
+    paths: [
+      'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+      'm9 12 2 2 4-4',
+    ],
+  },
+  {
+    name: 'Product Management',
+    color: 'bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-300',
+    paths: ['M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'],
+    rects: [{ x: 2, y: 6, width: 20, height: 14, rx: 2 }],
+  },
+]
+---
+
+<section id="categories" class="bg-gray-100/50 py-20 dark:bg-gray-900/50 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+        Browse by Category
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
+        Explore our diverse catalog of courses across every in-demand field.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {categories.map((category) => (
+        <a
+          href="#courses"
+          class="card-hover group rounded-2xl border border-gray-200 bg-white p-6 transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900"
+        >
+          <span
+            class={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${category.color}`}
+          >
+            <Icon
+              paths={category.paths}
+              circles={category.circles}
+              rects={category.rects}
+              class="h-6 w-6"
+            />
+          </span>
+          <h3 class="mt-4 font-display text-lg font-bold text-gray-900 dark:text-white">
+            {category.name}
+          </h3>
+          <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">12 courses</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
