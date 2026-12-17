@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro'
+
+/** Venue — the static `#venue` band: The Armory details + nearby hotels. */
+const features = [
+  'Historic landmark with modern AV',
+  '100Gbps dedicated internet',
+  'Multiple breakout spaces',
+  'On-site production kitchen',
+  'Fully accessible venue',
+  'BART & Muni accessible',
+]
+
+const hotels = ['The Foundry Hotel', 'Mission Bay Inn', 'Civic Grand', 'SoMa Lofts']
+
+// ButtonLink (primary) class set resolved with the real tailwind-merge.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 mt-6 rounded-full px-6 py-2.5 text-sm'
+
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: 12, cy: 10, r: 3 }]
+const checkPaths = ['M20 6 9 17l-5-5']
+const buildingPaths = [
+  'M10 12h4',
+  'M10 8h4',
+  'M14 21v-3a2 2 0 0 0-4 0v3',
+  'M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2',
+  'M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16',
+]
+const bedPaths = [
+  'M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8',
+  'M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4',
+  'M12 4v6',
+  'M2 18h20',
+]
+---
+
+<section id="venue" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+          The Armory
+        </h2>
+        <p class="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
+          A stunning industrial venue in the heart of San Francisco's Mission District, transformed
+          into a neural wonderland for three days of AI innovation.
+        </p>
+        <p class="mt-4 flex items-center gap-2 text-gray-700 dark:text-gray-300">
+          <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-5 w-5 text-primary-500" />
+          1800 Mission Street, San Francisco, CA 94103
+        </p>
+        <a
+          href="https://maps.google.com/?q=1800+Mission+Street+San+Francisco"
+          target="_blank"
+          rel="noopener noreferrer"
+          class={ctaClass}
+        >
+          Get Directions
+        </a>
+
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+          {features.map((feature) => (
+            <li class="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
+              <Icon paths={checkPaths} class="mt-0.5 h-4 w-4 flex-shrink-0 text-primary-500" />
+              {feature}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-gray-200 bg-gray-50 p-8 dark:border-gray-800 dark:bg-gray-900">
+        <h3 class="flex items-center gap-2 font-display text-lg font-bold text-gray-900 dark:text-white">
+          <Icon paths={buildingPaths} class="h-5 w-5 text-primary-500" />
+          Nearby Hotels
+        </h3>
+        <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          Partner rates available at these properties — mention Keynote when booking.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {hotels.map((hotel) => (
+            <li class="flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
+              {hotel}
+              <Icon paths={bedPaths} class="h-4 w-4 text-gray-400" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

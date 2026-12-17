@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead
+   of Tailwind v4's default prefers-color-scheme media query — the reference
+   uses a class toggle too; this design ships light by default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   green primary ramp and the Outfit / Space Grotesk stacks.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's green ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Keynote brand palette — measured from the reference stylesheet (via the
+     React port's index.css): green primary #22c55e (the reference paints it
+     as oklch(60% .2 195)), full Tailwind green scale 50 → 900. */
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #4ade80;
+  --color-primary-500: #22c55e;
+  --color-primary-600: #16a34a;
+  --color-primary-700: #15803d;
+  --color-primary-800: #166534;
+  --color-primary-900: #14532d;
+
+  /* Outfit (body) + Space Grotesk (display) — the original's typefaces
+     (Google Fonts <link> in the page head). */
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

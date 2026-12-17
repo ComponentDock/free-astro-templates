@@ -1,0 +1,145 @@
+---
+import Icon from './Icon.astro'
+
+/** Tickets — the static `#tickets` band: four pricing tiers. */
+const tiers = [
+  {
+    name: 'Early Access',
+    price: '$599',
+    compareAt: '$999',
+    note: 'Limited to first 500 registrants',
+    features: [
+      '3-day conference access',
+      'All keynotes & talks',
+      'Networking events',
+      'Conference swag',
+      'Lunch & refreshments',
+    ],
+    soldOut: true,
+    popular: false,
+  },
+  {
+    name: 'Builder',
+    price: '$999',
+    compareAt: null,
+    note: 'For practitioners and engineers',
+    features: [
+      'Everything in Early Access',
+      '2 workshop sessions',
+      'Hackathon participation',
+      'Discord community access',
+      'Talk recordings (1 year)',
+    ],
+    soldOut: false,
+    popular: true,
+  },
+  {
+    name: 'Researcher',
+    price: '$1,499',
+    compareAt: null,
+    note: 'For academics and lab members',
+    features: [
+      'Everything in Builder',
+      'Poster presentation slot',
+      'Research networking dinner',
+      'Mentorship with lab leads',
+    ],
+    soldOut: false,
+    popular: false,
+  },
+  {
+    name: 'Enterprise',
+    price: 'Custom',
+    compareAt: null,
+    note: 'For teams of 10+',
+    features: [
+      'Everything in Researcher',
+      'Private team tracks',
+      'Dedicated concierge',
+      'On-site meeting rooms',
+    ],
+    soldOut: false,
+    popular: false,
+  },
+]
+
+// cn('flex flex-col rounded-2xl border p-6', <tier card classes>) resolved
+// with the real tailwind-merge — asserted verbatim in the build test.
+const standardCard =
+  'flex flex-col rounded-2xl border p-6 border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900'
+const popularCard =
+  'flex flex-col rounded-2xl border p-6 border-primary-500 bg-gray-950 text-white shadow-xl dark:bg-gray-900'
+
+// ButtonLink (primary) class set resolved with the real tailwind-merge.
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 w-full rounded-full px-4 py-2.5 text-center text-sm'
+
+const checkPaths = ['M20 6 9 17l-5-5']
+const xPaths = ['M18 6 6 18', 'm6 6 12 12']
+const ticketPaths = [
+  'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z',
+  'M13 5v2',
+  'M13 17v2',
+  'M13 11v2',
+]
+---
+
+<section id="tickets" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+        Secure Your Spot
+      </h2>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">
+        Early bird pricing sold out in 48 hours. Don't miss your chance to be part of the future.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {tiers.map((tier) => (
+        <div class={tier.popular ? popularCard : standardCard}>
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">{tier.name}</h3>
+            {tier.popular && (
+              <span class="rounded-full bg-primary-500 px-3 py-1 text-xs font-semibold text-white">
+                Popular
+              </span>
+            )}
+          </div>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="font-display text-3xl font-bold">{tier.price}</span>
+            {tier.compareAt && (
+              <span class="text-sm text-gray-400 line-through">{tier.compareAt}</span>
+            )}
+          </div>
+          <p class="mt-1 text-sm text-gray-400">{tier.note}</p>
+
+          <ul class="mt-6 flex-1 space-y-3">
+            {tier.features.map((feature) => (
+              <li class="flex items-start gap-2 text-sm">
+                <Icon paths={checkPaths} class="mt-0.5 h-4 w-4 flex-shrink-0 text-primary-400" />
+                <span class={tier.popular ? 'text-gray-300' : 'text-gray-600 dark:text-gray-300'}>
+                  {feature}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-8">
+            {tier.soldOut ? (
+              <span class="flex w-full items-center justify-center gap-2 rounded-full border border-gray-700 px-4 py-2.5 text-sm font-medium text-gray-400">
+                <Icon paths={xPaths} class="h-4 w-4" />
+                Sold Out
+              </span>
+            ) : (
+              <a href="#faq" class={ctaClass}>
+                <Icon paths={ticketPaths} class="h-4 w-4" />
+                Get Tickets
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

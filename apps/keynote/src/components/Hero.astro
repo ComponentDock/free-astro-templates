@@ -1,0 +1,84 @@
+---
+import Icon from './Icon.astro'
+import Countdown from './Countdown'
+
+/** Hero — the static `#home` band; the countdown mounts as an island. */
+const stats = [
+  { value: '5,000+', label: 'Attendees' },
+  { value: '80+', label: 'Speakers' },
+  { value: '3', label: 'Days' },
+  { value: '30+', label: 'Workshops' },
+]
+
+const calendarPaths = [
+  'M8 2v3',
+  'M16 2v3',
+  'M3 9h18',
+  'M8 13h.01',
+  'M12 13h.01',
+  'M16 13h.01',
+  'M8 17h.01',
+  'M12 17h.01',
+  'M16 17h.01',
+]
+const calendarRects = [{ x: 3, y: 3, width: 18, height: 18, rx: 2 }]
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: 12, cy: 10, r: 3 }]
+const ticketPaths = [
+  'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z',
+  'M13 5v2',
+  'M13 17v2',
+  'M13 11v2',
+]
+
+// ButtonLink class sets resolved with the real tailwind-merge (packages/ui
+// `cn`) — asserted verbatim in the build-output test.
+const primaryCta =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 w-full rounded-full px-7 py-3 text-base sm:w-auto'
+const outlineCta =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 w-full rounded-full border-gray-700 bg-transparent px-7 py-3 text-base text-white hover:border-gray-500 hover:bg-gray-900 sm:w-auto'
+---
+
+<section id="home" class="bg-gray-950 text-white">
+  <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-gray-900 px-4 py-1.5 text-sm text-gray-300">
+        <Icon paths={calendarPaths} rects={calendarRects} class="h-4 w-4 text-primary-400" />
+        September 18–20, 2026 · San Francisco, CA
+      </p>
+      <h1 class="mt-6 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+        The Future of AI is Here
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-gray-400">
+        Join 5,000+ researchers, engineers, and builders for three days of cutting-edge talks,
+        hands-on workshops, and the largest gathering of LLM practitioners.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#tickets" class={primaryCta}>
+          <Icon paths={ticketPaths} class="h-4 w-4" />
+          Get Your Ticket
+        </a>
+        <a href="#schedule" class={outlineCta}>
+          <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-4 w-4" />
+          View Schedule
+        </a>
+      </div>
+
+      <p class="mt-14 text-sm uppercase tracking-widest text-gray-500">Event starts in</p>
+      <div class="mt-4">
+        <Countdown client:load />
+      </div>
+
+      <dl class="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {stats.map((stat) => (
+          <div class="text-center">
+            <dt class="font-display text-3xl font-bold text-primary-400">{stat.value}</dt>
+            <dd class="mt-1 text-sm text-gray-400">{stat.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

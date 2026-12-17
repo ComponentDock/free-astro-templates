@@ -51,11 +51,133 @@
   `apps/chisel`; iteration 97 = `apps/pinnacle`; iteration 98 =
   `apps/facet`; iteration 99 = `apps/bastion`; iteration 100 =
   `apps/rafter`; iteration 101 = `apps/schola`; iteration 102 =
-  `apps/cortex`.
-- **Current template:** `apps/cortex` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/cortex`; iteration 103 = `apps/keynote`.
+- **Current template:** `apps/keynote` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 102 — `apps/cortex`)
+## Last gates (measured 2026-12-17, iteration 103 — `apps/keynote`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                       |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec             | `npx openspec validate --specs`                             | 104 passed, 0 failed (all previous specs + `template-keynote`)                                                                                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; keynote = 21 files) | 0 errors, 0 warnings, 0 hints — all 104 apps clean (104 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate; standalone `npx eslint apps/keynote` also exit 0)                                                                                                                        |
+| Tests + coverage | `npx vitest run`                                            | 339 test files, 1879/1879 passed; coverage statements 100% (2568/2568), branches 100% (938/938), functions 100% (1425/1425), lines 100% (2343/2343) — "No files with missing coverage", 1 empty file skipped |
+| Build            | `npm run build`                                             | exit 0; all 104 apps built (`Complete!` × 104); `apps/keynote` 1 page → `dist/index.html` (62,746 B)                                                                                                         |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`, 11:13→11:40
+≈ 27 min — the lockfile change re-triggered Vite's dependency
+re-optimization per app). Keynote's four test files (23 tests) were run
+standalone first (`npx vitest run apps/keynote --coverage.enabled=false`):
+the three island files (Navbar 5, Countdown 3, Faq 4 = **12/12 on the
+first run**), the build-output test passed **21/23 on its first run**
+and needed **two** assertion fixes against the real `dist/`, then 23/23
+after two more scoped-count fixes, then once more inside the gate after
+Prettier (`--write` reformatted 10 app files + the spec; `--check` clean
+afterwards) with a rebuild (`npx astro build`, `dist/index.html`
+62,746 B). `npx openspec validate --specs` run separately (104 passed,
+0 failed). Provenance sweeps: `grep -ri -e colorlib -e "ai-summit" -e
+aisummit apps/keynote` (excl. node_modules/dist/.astro) = **0 hits**
+(exit 1), filename sweep (`-iname '*colorlib*' -o -iname '*summit*' -o
+-i '*aisummit*'`, excluding node_modules/dist/.astro) = **0 files**.
+Prettier `--check` clean on apps/keynote + spec + TEMPLATES.md. The
+lockfile registers the new workspace (`grep -c
+'free-astro-templates/keynote'` package-lock.json = 2).
+
+Iteration 103 build-output gotchas (assertions vs the real `dist/`):
+
+- The X glyph `d="M18 6 6 18"` is **not** unique to the navbar — the
+  Tickets section's "Sold Out" state renders the same lucide X geometry
+  (global count 1 while the menu is closed), so the close-button
+  assertions are scoped to a `navbar` slice (`<header` … `<main`).
+- `count(flat, 'Get Your Ticket')` is **2** (navbar CTA + hero CTA) —
+  hero assertions must slice the hero (`id="home"` … `id="speakers"`),
+  where each CTA label counts 1.
+- `>Speakers<` matches `>Speakers</a>` as a substring, so the stats dd
+  assertions need a hero-scoped tight copy (`heroTight`); and `>Days<`
+  is **2 inside the hero** (the countdown unit label + the stats dd) —
+  the other three dd labels are 1.
+- React-island SSR escapes `'` → `&#x27;` (FAQ questions ship
+  `What&#x27;s included in my ticket?`), while `.astro` literal text
+  keeps a plain apostrophe (`Don't miss your chance…` = 1) — assert the
+  form that actually ships.
+- The footer credit line needs `More templates at{' '}` (a JSX-style
+  space expression): Astro strips the newline between trailing text and
+  the next element, so without it the built HTML ships
+  `More templates at<a` with **no space** (caught by asserting
+  `More templates at <a href="https://www.componentdock.com/"`).
+- The hero's CalendarDays badge ships the lucide `<rect x="3" y="3"
+width="18" height="18" rx="2">` — the first draft passed only the
+  paths and the rect assertion caught it before the gate.
+- Scoped counts that were measured, not guessed: schedule `<li` = 21
+  (3 days × 7), speakers `<li` = 8, tickets checks = 18 (5+5+4+4),
+  venue checks = 6, venue `<li` = 10, sponsors `<li` = 12, FAQ
+  chevrons = 6, `>9:00 AM<` = 3, `>Lunch<` = 2 (Day 1 has "Lunch &
+  Sponsor Expo"), `$999` = 2 (Builder price + Early Access compare-at),
+  `Code of Conduct` = 2 (column + bottom link), `href="#tickets"` = 4
+  (navbar link + navbar CTA + hero CTA + sponsors CTA).
+
+Iteration 103 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/keynote`: Navbar / Hero+Countdown /
+  Speakers / Tracks / Schedule / Tickets / Sponsors / Venue / Faq /
+  Footer / social-icons): **exactly three islands** — `Navbar`
+  (`client:load`: "K" round tile + "Keynote" wordmark → `#home`, five
+  desktop links Speakers / Tracks / Schedule / Tickets / Venue in
+  `hidden lg:flex`, Get Your Ticket → `#tickets`, Moon/Sun dark flip
+  toggling `.dark` on `<html>` — ships **light** (`<html lang="en">`,
+  island `useState(false)`) — hamburger + inline `border-t` mobile menu
+  closing on link/CTA click, lucide Ticket/Moon/Sun/Menu/X geometries
+  inlined), `Countdown` (`client:load` inside the hero: fixed event date
+  2026-09-18T09:00:00-07:00, 1 s interval, zero-padded units — the
+  event date has passed as of this port, so build-time SSR and the first
+  client render both compute all-`00` and hydration stays mismatch-free
+  without a mount flag), and `Faq` (`client:load`: whole `#faq`
+  accordion, six questions, first open, `aria-expanded`/`aria-controls`/
+  `hidden` panels, `keynote-faq-panel-<i>` ids, ChevronDown rotates via
+  `cn()`). Static `.astro` bands: **hero** (`#home` on `bg-gray-950`:
+  CalendarDays date badge "September 18–20, 2026 · San Francisco, CA",
+  h1 "The Future of AI is Here", both CTAs, "Event starts in" +
+  countdown island, 4-stat dl 5,000+/80+/3/30+), **speakers**
+  (`#speakers`: 8 cards, seeded `keynote-<lastname>/200/200` portraits
+  `loading="lazy"` — the page's only 8 photos), **tracks** (`#tracks`:
+  3 cards with FlaskConical/Presentation/HardHat glyphs on
+  `bg-primary-500` discs), **schedule** (`#schedule`: three day columns
+  × 7 sessions), **tickets** (`#tickets`: Early Access Sold Out /
+  Builder Popular / Researcher / Enterprise), **sponsors**
+  (`#sponsors`: Diamond/Platinum/Gold/Silver pills + Become a Sponsor
+  card), **venue** (`#venue`: The Armory, address, external Get
+  Directions → maps.google.com, 6 features, 4 hotels), **footer**
+  (brand block + GitHub/X/LinkedIn via `BrandIcon.astro`, Event /
+  Resources / Connect columns, `© 2026 Keynote Conference. All rights
+reserved.` + Privacy Policy / Terms of Service / Code of Conduct,
+  `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`). All six static ButtonLink class
+  sets (hero primary + hero outline, tickets CTA ×3, sponsors outline,
+  venue directions) were resolved with the **real `tailwind-merge`**
+  (scratch script) and asserted verbatim; the tier card class sets
+  (`cn()` popular vs standard) likewise.
+- Tokens: green primary ramp `#f0fdf4`→`#14532d` (`primary-500
+#22c55e`) redeclared after shared `tokens.css` (indigo `#eef2ff` /
+  `#6366f1` / `#4f46e5` / `#4338ca` asserted absent), `@theme static` +
+  `@custom-variant dark`, **Outfit 300–700 + Space Grotesk 400–700**
+  in one Google Fonts link (`--font-sans` Outfit, `--font-display`
+  Space Grotesk asserted; shared Inter absent). Live brand-claim
+  re-probe at prep time: `https://preview.colorlib.com/theme/aisummit/`
+  → HTTP 200, 110,070 B sha256 `88ad882723a5…` (identical to the React
+  prep), stylesheet `index.Dbq_dtys.css` → 44,737 B sha256
+  `ea44ccd13c7c…` (identical) carrying `oklch(60% .2 195)` ×5 (+ ×4
+  `.3` / ×3 `.5` alpha variants) and `font-family:Space Grotesk` /
+  `Outfit` / `JetBrains Mono`. Note the live slug is `aisummit` —
+  `…/theme/ai-summit/` 404s.
+- Spec `openspec/specs/template-keynote` (14 requirements / 19
+  scenarios / 15-item checklist `[x]`); TEMPLATES.md — Ai Summit line
+  131 → `[x]` (duplicate lines 1748 / 2983 stay `[ ]`); README → 2928
+  total · done 138 · wip 0 · todo 2790; PIPELINE.md → iteration 103.
+
+## Previous gates (measured 2026-12-17, iteration 102 — `apps/cortex`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3393,13 +3515,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Agentforge** → `apps/cortex` (react demo: componentdock-demo-cortex.surge.sh) — category "Astro"
-2. **Ai Summit** → `apps/keynote` (react demo: componentdock-demo-keynote.surge.sh) — category "Astro"
-3. **Alex Rivera** → `apps/arlo` (react demo: componentdock-demo-arlo.surge.sh) — category "Astro"
+1. **Alex Rivera** → `apps/arlo` (react demo: componentdock-demo-arlo.surge.sh) — category "Astro"
+2. **Apiforge** → `apps/endpoint` (react demo: componentdock-demo-endpoint.surge.sh) — category "Astro"
+3. **Atelier** → `apps/forma` (react demo: componentdock-demo-forma.surge.sh) — category "Astro"
 
-2,792 entries not started (README status: total 2928 · done 136 · wip 0 ·
-todo 2792 — measured from `node scripts/readme-status.mjs` after marking
-Academix done). Duplicate source lines stay
+2,790 entries not started (README status: total 2928 · done 138 · wip 0 ·
+todo 2790 — measured from `node scripts/readme-status.mjs` after marking
+Ai Summit done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
