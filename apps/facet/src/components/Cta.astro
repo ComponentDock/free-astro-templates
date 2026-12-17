@@ -1,0 +1,24 @@
+---
+/**
+ * Cta — static `.astro`: the green call-to-action band with the headline,
+ * the service paragraph and the white "Request A Quote" button (plain
+ * markup — static pages do not ship React components).
+ */
+---
+
+<section aria-label="Call to action" class="bg-brand py-16 lg:py-20">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 text-center sm:px-6 lg:flex-row lg:text-left">
+    <div>
+      <h2 class="font-display text-3xl font-extrabold text-white">Be Part of our Business</h2>
+      <p class="mt-2 text-white/80">
+        Select your services and let us build the space you dream about.
+      </p>
+    </div>
+    <a
+      href="#contact"
+      class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-medium text-brand transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40"
+    >
+      Request A Quote
+    </a>
+  </div>
+</section>

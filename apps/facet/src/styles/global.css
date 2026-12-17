@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the NavControls island), instead
+   of Tailwind v4's default prefers-color-scheme media query — the reference
+   uses a class toggle too; this design ships light by default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand green, brand-dark, accent, ink, mist, paper, charcoal and the primary
+   ramp.
+
+   The app's scale is declared AFTER the shared tokens.css import, so later
+   @theme wins: the shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`
+   scale is replaced by the design's green ramp (asserted absent from the
+   built stylesheet), exactly like the React port's index.css. */
+@theme static {
+  /* Facet brand palette — measured from the React port's index.css (itself
+     extracted from the reference stylesheet): primary green #2e9e5b, hover
+     #268a4f; accent yellow #fdb72c. */
+  --color-brand: #2e9e5b;
+  --color-brand-dark: #268a4f;
+
+  /* Accent — yellow #fdb72c from the original. */
+  --color-accent: #fdb72c;
+
+  /* Ink — headings (#000000 from the original). */
+  --color-ink: #000000;
+
+  /* Mist — muted body text (#6c757d from the original). */
+  --color-mist: #6c757d;
+
+  /* Paper — light chip backgrounds (#f8f9fa from the original). */
+  --color-paper: #f8f9fa;
+
+  /* Charcoal — dark hero/footer base (#212529 from the original). */
+  --color-charcoal: #212529;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand green. */
+  --color-primary-50: #eef8f1;
+  --color-primary-100: #d7efe0;
+  --color-primary-200: #aedec1;
+  --color-primary-300: #7fd29d;
+  --color-primary-400: #4db878;
+  --color-primary-500: #2e9e5b;
+  --color-primary-600: #268a4f;
+  --color-primary-700: #1f7042;
+  --color-primary-800: #185834;
+  --color-primary-900: #114125;
+
+  /* Original font: Rubik (Google Fonts link in the page head) — the
+     original's own typeface on both axes, replacing the shared Inter
+     stack. */
+  --font-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Rubik', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,116 @@
+---
+/**
+ * Footer — static `.astro`: the wordmark column with the intro line and
+ * the four brand circles (BrandIcon.astro), the "Links" and "Services"
+ * navs, the "Have a Questions?" column, then the black copyright bar
+ * with the Component Dock credit.
+ */
+import BrandIcon from './BrandIcon.astro'
+
+const socials = [
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'X', name: 'x' },
+  { label: 'Instagram', name: 'instagram' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const linksLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Team', href: '#team' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Contact', href: '#contact' },
+] as const
+
+const serviceLinks = [
+  { label: 'Architectural Design', href: '#about' },
+  { label: 'Lighting Design', href: '#about' },
+  { label: 'AutoCAD Service', href: '#about' },
+  { label: 'Interior Design', href: '#projects' },
+] as const
+---
+
+<footer class="bg-charcoal text-white/70">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+    <div>
+      <a href="#home" class="font-display text-2xl font-bold text-white">
+        Facet<span class="text-brand">.</span>
+      </a>
+      <p class="mt-4 text-sm leading-relaxed">
+        We have a passion in creating new and unique spaces, from concept to completion.
+      </p>
+      <h3 class="mt-8 font-display text-lg font-bold text-white">Connect</h3>
+      <ul class="mt-4 flex items-center gap-2">
+        {socials.map((social) => (
+          <li>
+            <a
+              href="#contact"
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white transition-colors hover:bg-brand-dark"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <nav aria-label="Links">
+      <h3 class="font-display text-lg font-bold text-white">Links</h3>
+      <ul class="mt-4 space-y-2.5">
+        {linksLinks.map((link) => (
+          <li>
+            <a href={link.href} class="text-sm transition-colors hover:text-brand">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Services">
+      <h3 class="font-display text-lg font-bold text-white">Services</h3>
+      <ul class="mt-4 space-y-2.5">
+        {serviceLinks.map((link) => (
+          <li>
+            <a href={link.href} class="text-sm transition-colors hover:text-brand">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h3 class="font-display text-lg font-bold text-white">Have a Questions?</h3>
+      <p class="mt-4 text-sm leading-relaxed">
+        203 Fake St. Mountain View, San Francisco, California, USA
+      </p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li>
+          <a href="tel:+239****2210" class="transition-colors hover:text-brand">
+            +2 392 3929 210
+          </a>
+        </li>
+        <li>
+          <a href="mailto:info@yourdomain.com" class="transition-colors hover:text-brand">
+            info@yourdomain.com
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bg-black py-5 text-white/60">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center text-xs sm:flex-row sm:px-6 sm:text-left">
+      <p>© 2026 Facet. All rights reserved.</p>
+      <p>
+        More templates at
+        <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

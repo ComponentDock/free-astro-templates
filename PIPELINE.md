@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 97 (2026-12-16). Iteration 0 = bootstrap (reference port
+- **Iteration:** 98 (2026-12-17). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -48,11 +48,102 @@
   `apps/villa`; iteration 91 = `apps/maison`; iteration 92 =
   `apps/lintel`; iteration 93 = `apps/cantilever`; iteration 94 =
   `apps/trellis`; iteration 95 = `apps/tessera`; iteration 96 =
-  `apps/chisel`; iteration 97 = `apps/pinnacle`.
-- **Current template:** `apps/pinnacle` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/chisel`; iteration 97 = `apps/pinnacle`; iteration 98 =
+  `apps/facet`.
+- **Current template:** `apps/facet` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-16, iteration 97 — `apps/pinnacle`)
+## Last gates (measured 2026-12-17, iteration 98 — `apps/facet`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 99 passed, 0 failed (all previous specs + `template-facet`)                                                                                                                                                     |
+| Astro check      | `npm run check` (`astro check` per app; facet = 19 files) | 0 errors, 0 warnings, 0 hints — all 99 apps clean (99 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                     |
+| Lint             | `npx eslint .`                                            | exit 0, no output (inside the gate; standalone `npx eslint apps/facet` also exit 0)                                                                                                                             |
+| Tests + coverage | `npx vitest run`                                          | 323 test files, 1787/1787 passed; coverage statements 100% (2369/2369), branches 100% (838/838), functions 100% (1325/1325), lines 100% (2167/2167) — "No files with missing coverage", 227 files fully covered |
+| Build            | `npm run build`                                           | exit 0; all 99 apps built (`Complete!` × 99); `apps/facet` 1 page → `dist/index.html`                                                                                                                           |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+01:16:51→01:41:13 ≈ 1462 s ≈ 24 min — the lockfile change re-triggered
+Vite's dependency re-optimization per app). Facet's two test files
+(15 tests) were run standalone first: the NavControls island file
+passed 5/5 on the **first run**, the build-output test passed 9/10 on
+its first run and needed **one** assertion fix against the real
+`dist/` (see the gotcha below), then everything passed again after
+Prettier (`--write` reformatted 8 app files + the spec; `--check`
+clean afterwards) with a rebuild inside the gate. `npx openspec
+validate --specs` run separately (99 passed, 0 failed). Provenance
+sweeps: `grep -ri -e colorlib -e sparsh apps/facet` (excl.
+node_modules/dist) = **0 hits** (exit 1), filename sweep
+(`-iname '*colorlib*' -o -iname '*square*'` over `apps/facet`) = **0
+files**. The lockfile registers the new workspace
+(`package-lock.json` updated + committed).
+
+Iteration 98 build-output gotchas (assertions vs the real `dist/`):
+
+- There is no plain `.hover\:bg-brand:hover` rule in facet's
+  stylesheet — this design only fills green on **group** hover (the
+  three services icon chips use `group-hover:bg-brand
+group-hover:text-white`), so the CSS assertion targets
+  `group-hover\:bg-brand` + `group-hover\:text-white` instead.
+- Stable counts worth remembering: `<nav` = 3 (desktop primary +
+  footer Links/Services — the mobile menu ships only while open),
+  `<h3` = 22 (services 3 + projects 4 + team 5 + blog 3 + contact 3 +
+  footer 4), `>Request a quote</a>` = 2 (header + hero — the
+  mobile-menu copy ships only while open), `Facet<span …>` = 2
+  (header + footer).
+
+Iteration 98 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/facet`: Navbar / Hero / Services / Cta /
+  Stats / Projects / Team / Blog / Contact / Footer / BrandIcon):
+  navbar static `.astro` (`Navbar.astro` — `absolute inset-x-0 top-0
+z-50` bar over the hero, "Facet**.**" wordmark → `#home`, six desktop
+  links Home / About / Projects / Team / Blog / Contact in `hidden
+lg:flex`, the green "Request a quote" → `#contact` in `hidden
+lg:inline-flex`) mounting the **NavControls island** (`client:load`:
+  bordered "Dark mode" ↔ "Light mode" toggle flipping `.dark` on
+  `<html>` — this design **ships light** (`<html lang="en">`, no dark
+  class + island `useState(false)`, matching the React port) —
+  hamburger + full-screen `#mobile-menu` with the six links and the
+  quote link, closing on the close control or a link click);
+  **hero** static (eager `facet-hero/1600/900` under `opacity-40` on
+  `bg-charcoal`, accent eyebrow, h1 "We have a passion in creating new
+  and unique spaces", subtext, green primary button as plain markup +
+  glass "Watch Video" with the lucide Play glyph); **services** static
+  (three chips via `Icon.astro` — PencilRuler / DraftingCompass
+  (circle) / Ruler — filling green on `group-hover`, "Read more"
+  × 3); **CTA** green band ("Be Part of our Business" + white "Request
+  A Quote"); **stats** paper band (42 / 740 / 86 / 1200 under "Since we
+  started work in 1980"); **projects** static 4 cards
+  (`facet-project-1…4/800/600`, lazy); **team** static 5 members
+  (`facet-team-1…5/300/300` round, lazy); **blog** static 3 posts
+  (`facet-blog-1…3/600/400`, lazy, "Read More" × 3); **contact**
+  static 3 cards (MapPin / Phone `tel:` / Mail `mailto:` via
+  `Icon.astro` on green circles); **footer** charcoal (wordmark +
+  intro + "Connect" social circles via `BrandIcon.astro`, "Links" and
+  "Services" navs, "Have a Questions?", `bg-black` bar with `© 2026
+Facet. All rights reserved.` + "More templates at Component Dock" →
+  `https://www.componentdock.com/`). **Exactly one island**
+  (`NavControls`) — every other band is static `.astro`.
+- Tokens (from the React port's `index.css`): brand green `#2e9e5b` +
+  `brand-dark #268a4f` + accent `#fdb72c` + the green
+  `--color-primary-50…900` ramp (`#eef8f1`→`#114125`, primary-500 =
+  `#2e9e5b`, primary-600 = `#268a4f`, primary-700 = `#1f7042`)
+  redeclared after the shared `tokens.css` (indigo `#4f46e5` /
+  `#6366f1` / `#4338ca` / `#eef2ff` asserted absent), ink `#000000`,
+  mist `#6c757d`, paper `#f8f9fa`, charcoal `#212529`, `@theme static`
+  - `@custom-variant dark`, **Rubik 300–900 in one Google Fonts link**
+    (display + sans both Rubik).
+- The hero eyebrow keeps the reference's own visible copy line
+  ("Square — Free Bootstrap 4 Template") — it is design copy carried
+  over from the React port, not a provenance identifier: no
+  `colorlib` string, URL or filename exists anywhere under
+  `apps/facet/`, and the source name is not used as the app name.
+
+## Previous gates (measured 2026-12-16, iteration 97 — `apps/pinnacle`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                 |
 | ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2877,13 +2968,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Square** → `apps/facet` (react demo: componentdock-demo-facet.surge.sh) — category "Architects"
-2. **Tough** → `apps/bastion` (react demo: componentdock-demo-bastion.surge.sh) — category "Architects"
-3. **Woodrox** → `apps/rafter` (react demo: componentdock-demo-rafter.surge.sh) — category "Architects"
+1. **Tough** → `apps/bastion` (react demo: componentdock-demo-bastion.surge.sh) — category "Architects"
+2. **Woodrox** → `apps/rafter` (react demo: componentdock-demo-rafter.surge.sh) — category "Architects"
+3. **Academix** → `apps/schola` (react demo: componentdock-demo-schola.surge.sh) — category "Astro"
 
-2,796 entries not started (README status: total 2928 · done 132 · wip 0 ·
-todo 2796 — measured from `node scripts/readme-status.mjs` after marking
-Sparsh done). Duplicate source lines stay
+2,795 entries not started (README status: total 2928 · done 133 · wip 0 ·
+todo 2795 — measured from `node scripts/readme-status.mjs` after marking
+Square done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

@@ -1,0 +1,31 @@
+---
+/**
+ * Stats — static `.astro`: the "Accomplishments" eyebrow, the heading
+ * and the four counters.
+ */
+const stats = [
+  { value: '42', label: 'Years of experience' },
+  { value: '740', label: 'Project Done' },
+  { value: '86', label: 'Our Architect' },
+  { value: '1200', label: 'Happy Customers' },
+] as const
+---
+
+<section aria-label="Company stats" class="bg-paper py-16 dark:bg-gray-900 lg:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-center text-xs font-bold uppercase tracking-[3px] text-brand">Accomplishments</p>
+    <h2 class="mt-3 text-center font-display text-3xl font-extrabold text-ink dark:text-white">
+      Since we started work in 1980
+    </h2>
+    <ul class="mt-12 grid grid-cols-2 gap-10 text-center lg:grid-cols-4">
+      {stats.map((stat) => (
+        <li>
+          <p class="font-display text-4xl font-extrabold text-brand lg:text-5xl">{stat.value}</p>
+          <p class="mt-2 text-sm uppercase tracking-[2px] text-mist dark:text-white/60">
+            {stat.label}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

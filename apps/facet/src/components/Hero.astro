@@ -1,0 +1,53 @@
+---
+/**
+ * Hero — static `.astro`: the seeded photo hero with the accent eyebrow,
+ * the level-1 headline, the subtext and the two action links (the green
+ * primary button is plain markup — static pages do not ship React
+ * components). No behaviour in this band.
+ */
+import Icon from './Icon.astro'
+---
+
+<section
+  id="home"
+  aria-label="Hero"
+  class="relative flex min-h-screen items-center overflow-hidden bg-charcoal"
+>
+  <img
+    src="https://picsum.photos/seed/facet-hero/1600/900"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover opacity-40"
+  />
+  <div class="relative mx-auto w-full max-w-6xl px-4 py-28 sm:px-6 lg:py-32">
+    <p class="max-w-md text-sm font-medium uppercase tracking-[3px] text-accent">
+      Square — Free Bootstrap 4 Template
+    </p>
+    <h1 class="mt-4 max-w-2xl font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+      We have a passion in creating new and unique spaces
+    </h1>
+    <p class="mt-6 max-w-xl text-lg text-white/70">
+      Travel to the any corner of the world, without going around in circles
+    </p>
+    <p class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="#contact"
+        class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-medium text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40"
+      >
+        Request a quote
+      </a>
+      <a
+        href="#projects"
+        class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-white/10 px-4 text-sm font-medium text-white backdrop-blur transition-colors hover:bg-white/20"
+      >
+        <Icon
+          paths={[
+            'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+          ]}
+          class="h-4 w-4"
+        />
+        Watch Video
+      </a>
+    </p>
+  </div>
+</section>

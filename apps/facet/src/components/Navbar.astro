@@ -1,0 +1,48 @@
+---
+/**
+ * Navbar — static `.astro` bar (absolute over the hero, the "Facet."
+ * wordmark, the six desktop section anchors and the green "Request a
+ * quote" link) mounting the NavControls island for the interactive
+ * subtree: dark-mode flip, hamburger, mobile menu.
+ */
+import NavControls from './NavControls'
+
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Team', href: '#team' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Contact', href: '#contact' },
+] as const
+---
+
+<header class="absolute inset-x-0 top-0 z-50">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+    <a href="#home" class="font-display text-2xl font-bold text-ink dark:text-white">
+      Facet<span class="text-brand">.</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-6 lg:flex">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-ink/80 transition-colors hover:text-brand dark:text-white/80 dark:hover:text-brand"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="#contact"
+        class="hidden rounded bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-dark lg:inline-flex"
+      >
+        Request a quote
+      </a>
+
+      <NavControls client:load />
+    </div>
+  </div>
+</header>

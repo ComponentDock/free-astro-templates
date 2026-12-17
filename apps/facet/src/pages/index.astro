@@ -1,0 +1,56 @@
+---
+/**
+ * Page shell — Rubik (the reference's typeface, via one Google Fonts link),
+ * the static document title and the section composition. The page ships
+ * light by default (`<html lang="en">`, no `dark` class) because the
+ * reference design is a light theme and the NavControls island starts its
+ * toggle in light mode, exactly like the React port's `useState(false)`.
+ * One React island ships: NavControls (dark flip + mobile menu). Every
+ * other band is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import Cta from '../components/Cta.astro'
+import Stats from '../components/Stats.astro'
+import Projects from '../components/Projects.astro'
+import Team from '../components/Team.astro'
+import Blog from '../components/Blog.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Facet — Architecture Template'
+const description =
+  'Facet — a free architecture firm template with a hero, services, stats band, projects gallery, team, blog, contact, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <Services />
+      <Cta />
+      <Stats />
+      <Projects />
+      <Team />
+      <Blog />
+      <Contact />
+    </main>
+    <Footer />
+  </body>
+</html>

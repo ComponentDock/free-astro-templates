@@ -1,0 +1,43 @@
+---
+/**
+ * Projects — static `.astro`: the "Portfolio" eyebrow, the heading and
+ * the four-card gallery with hover zoom (no reveal control in this
+ * design).
+ */
+const projects = [
+  { title: 'Office Interior Design', category: 'Interior Design', seed: 'facet-project-1' },
+  { title: 'Modern House Architecture', category: 'Architecture', seed: 'facet-project-2' },
+  { title: 'Commercial Building Exterior', category: 'Exterior Design', seed: 'facet-project-3' },
+  { title: 'Creative Studio Renovation', category: 'Renovation', seed: 'facet-project-4' },
+] as const
+---
+
+<section id="projects" aria-label="Our projects" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-[3px] text-brand">Portfolio</p>
+    <h2 class="mt-3 font-display text-3xl font-extrabold text-ink dark:text-white">Our Projects</h2>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2">
+      {projects.map((project) => (
+        <article class="group">
+          <a href="#projects" aria-label={project.title} class="block overflow-hidden rounded">
+            <img
+              src={`https://picsum.photos/seed/${project.seed}/800/600`}
+              alt={project.title}
+              loading="lazy"
+              class="h-[260px] w-full object-cover transition-transform duration-300 group-hover:scale-105 lg:h-[320px]"
+            />
+          </a>
+          <p class="mt-4 text-xs uppercase tracking-[2px] text-mist dark:text-white/50">
+            {project.category}
+          </p>
+          <h3 class="mt-1 font-display text-xl font-bold text-ink dark:text-white">
+            <a href="#projects" class="hover:text-brand">
+              {project.title}
+            </a>
+          </h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
