@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 106 (2026-12-17). Iteration 0 = bootstrap (reference port
+- **Iteration:** 107 (2026-12-17). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -53,11 +53,156 @@
   `apps/rafter`; iteration 101 = `apps/schola`; iteration 102 =
   `apps/cortex`; iteration 103 = `apps/keynote`; iteration 104 =
   `apps/arlo`; iteration 105 = `apps/endpoint`; iteration 106 =
-  `apps/forma`.
-- **Current template:** `apps/forma` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/forma`; iteration 107 = `apps/fade`.
+- **Current template:** `apps/fade` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-17, iteration 106 — `apps/forma`)
+## Last gates (measured 2026-12-17, iteration 107 — `apps/fade`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                                                                  |
+| ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 108 passed, 0 failed (all previous specs + `template-fade`)                                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; fade = 23 files) | 0 errors, 0 warnings, 0 hints — all 108 apps clean (108 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                                           |
+| Lint             | `npx eslint .`                                           | exit 0, no output (inside the gate)                                                                                                                                                                                                     |
+| Tests + coverage | `npx vitest run`                                         | 357 test files, 1964/1964 passed; coverage statements 100% (2820/2820), branches 100% (1076/1076), functions 100% (1528/1528), lines 100% (2570/2570) — "No files with missing coverage", 256 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                          | exit 0; all 108 apps built (`Complete!` × 108); `apps/fade` 1 page → `dist/index.html` (52,694 B)                                                                                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+20:45:48→21:23:29 ≈ 38 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Fade's five test files (22 tests)
+were run standalone first: the four island files (Navbar 3, Services 2,
+Faq 3, Contact 3 = **11/11**) and the build-output test (**11/11 after
+two assertion fixes against the real `dist/`** — both were apostrophe
+escapes, see gotchas), then 22/22 after Prettier (`--write` reformatted
+10 app files + the spec; `--check` clean afterwards) with a rebuild
+(`npx astro build`), then once more inside the gate. `astro check` was
+clean on first contact (0/0/0, 23 files). `npx openspec validate
+--specs` run separately (108 passed, 0 failed). Provenance sweeps:
+`grep -ri -e colorlib apps/fade` (excl. node_modules/dist/.astro) =
+**0 hits** (exit 1), filename sweep (`-iname '*colorlib*' -o -iname
+'*barberkraft*'`) = **0 files** — the source name does appear as
+**carried design copy** (8 lines in `apps/fade/src`: the Why Us
+heading "The BarberKraft Difference", the shop email
+`hello@barberkraft.com` in the contact card + footer, and the
+assertions for both), identical to the React reference and documented
+as such in the spec's provenance requirement. Prettier `--check` clean
+on apps/fade + spec + TEMPLATES.md + README.md. The lockfile registers
+the new workspace (`grep -c 'free-astro-templates/fade'
+package-lock.json` = 2).
+
+Iteration 107 build-output gotchas (assertions vs the real `dist/`):
+
+- **React-island SSR escapes apostrophes**: the FAQ intro ships
+  `Got questions? We&#x27;ve got answers.` and two questions ship
+  `What if I&#x27;m not sure…` / `Do you cut children&#x27;s hair?` —
+  the plain-apostrophe assertions were the build test's only first-run
+  failures (11 tests → 9 passed, 2 failed); `.astro` literal text keeps
+  plain apostrophes (`Brooklyn's premier barbershop`).
+- The lucide Phone path ships **3×** (contact detail card + hero CTA +
+  CTA band), not 1 — first-run failure #2.
+- `Brooklyn's premier barbershop` = **2** (hero badge + the footer
+  blurb's first words).
+- Service-name counts are 4 for Classic Haircut / Skin Fade / Beard
+  Trim / Hot Towel Shave (card h3 + footer column link + select
+  `value` + option label) and 1 for the other seven; `>$35<` = 2,
+  `>$25<` = 3.
+- Anchor census: `#home` = **21** (navbar About + header wordmark + 14
+  footer column links + Privacy/Terms + 3 socials), `#contact` = 5
+  (navbar Blog + navbar Contact + navbar Book Now + hero primary + CTA
+  primary), `#services`/`#team`/`#faq` = 1 each, and **no** hrefs to
+  `#why-us`/`#results`/`#testimonials` (the navbar never links them).
+- `>Book Now</a>` = **3** (navbar + footer Shop link + CTA band — the
+  hero's label is "Book Appointment"), `>Call (555) 741-2580</a>` = 2
+  (hero + CTA band), the bare number = 4 (those two + contact card +
+  footer column), `>Pricing</a>`/`>Blog</a>`/`>Contact</a>` = 2
+  (navbar + footer column), `>About</a>`/`>Barbers</a>`/`>Services</a>`
+  = 1 (navbar only — the footer's Services is an `h3`).
+- Heading/landmark census: h1 = 1, h2 = 8, h3 = 33 (services 11 + team
+  3 + why-us 4 + results 2 + faq 5 + contact cards 4 + footer columns
+  4), `<section>` = 9, `<nav>` = 5 (desktop + 4 footer columns),
+  `<ul>` = 4, tight `<li>` = 14, `<figure>` = `<blockquote` = 4, imgs
+  = 5 (3 team + 2 results — all lazy, all picsum, **0 preloads**; the
+  hero is a pure gradient).
+- Static ButtonLink/Button class sets were resolved with the **real
+  `tailwind-merge`** (scratch script using the repo's exact component
+  order) and asserted verbatim: hero+CTA primary ×2, hero outline ×1,
+  CTA outline ×1 (`border-2` displaces the variant's `border`/
+  `border-gray-300`; there is **no** `dark:border-gray-600` — that was
+  a first-draft invention caught by the script), navbar `size="sm"` ×1,
+  island submit `Button` ×1 (its base carries the `disabled:`
+  modifiers ButtonLink's does not).
+- Navbar wordmark asserts as `>Fade</a>` = 1 (header) and `>Fade</p>` =
+  1 (footer); the scissors tile ships both lucide circles with
+  `fill="none"` (`<circle cx="6" cy="6" r="3"` / `cx="6" cy="18"`),
+  the Moon path = 1, the Sun circle and `d="M12 2v2"` = 0.
+- Islands: `<astro-island` = 4, `client="load"` = 4, `props="{}"` = 4,
+  one chunk each for `Navbar.` / `Services.` / `Faq.` / `Contact.`.
+- Credit line: `More templates at <a href="https://www.componentdock.com/"`
+  = 1 and `More templates at<a` = 0 (the text and the anchor share a
+  source line in `Footer.astro`, so no `{' '}` expression is needed).
+
+Iteration 107 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/fade`: Navbar / Hero / Services / Team /
+  WhyUs / Results / Testimonials / Cta / Faq / Contact / Footer /
+  BrandIcon): **exactly four islands** ship — `Navbar` (`client:load`:
+  amber scissors tile + "Fade" wordmark → `#home`, six desktop links
+  About / Services / Barbers / Pricing / Blog / Contact in
+  `hidden lg:flex` — **the reference ships no mobile menu** — Moon/Sun
+  dark flip toggling `.dark` on `<html>`, ships light, `Book Now`
+  ButtonLink), `Services` (`client:load`: five filter pills with
+  `aria-pressed`, All active first, eleven cards re-render on filter),
+  `Faq` (`client:load`: five-question accordion, **none open first**,
+  `aria-expanded` only, ChevronDown rotate), `Contact` (`client:load`:
+  five-field `noValidate` form — 4 error alerts / `role="status"`
+  success panel — + 4 Visit/Call/Email/Shop Hours detail cards, lucide
+  MapPin/Phone/Mail/Clock/Send inlined). Static `.astro` bands:
+  **hero** (`#home`: dark gradient, amber-dot trust badge, h1
+  "Crafting Style, Building Confidence", both CTAs — no image),
+  **team** (`#team`: 3 cards, `fade-marcus|jake|tony/600/700` lazy),
+  **why-us** (`#why-us`: 4 cards — Award / Package / CalendarCheck /
+  Sofa via `Icon.astro`), **results** (`#results`: 2 cards,
+  `fade-result-1|2/800/500` lazy), **testimonials**
+  (`#testimonials`: 4 static quote figures with initial avatars — the
+  reference has **no carousel**), **CTA band**
+  (`aria-label="Call to action"`: "Ready for Your Best Cut Yet?" + both
+  CTAs), **footer** (brand tile + blurb, Services / Info / Shop /
+  Contact Us column navs all → `#home`, 14 links, `© 2026 Fade. All
+rights reserved.` + Privacy Policy / Terms of Service + GitHub / X /
+  LinkedIn via `BrandIcon.astro`, `More templates at` Component Dock
+  credit → `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): accent = Tailwind **amber** ramp `#fffbeb 50 → #fef3c7 100 →
+#fde68a 200 → #fcd34d 300 → #fbbf24 400 → #f59e0b 500 → #d97706 600
+→ #b45309 700 → #92400e 800 → #78350f 900`, surfaces `paper
+#f9fafb` / `ink #111827` / `body #6b7280` / `muted #9ca3af` / `night
+#030712` / `carbon #111827` / `slate #1f2937`, `@theme static` +
+  `@custom-variant dark`, **Space Grotesk 300–700** in one Google
+  Fonts link (`--font-sans` asserted, shared Inter absent). **The
+  shared `primary` scale is redeclared to the same amber values** so
+  the shared `Button`/`ButtonLink` default variant paints the design's
+  palette (`bg-primary-600` → `#d97706` = accent-600, the exact color
+  the original design uses for its "Book Now" nav button); indigo
+  `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted absent. Documented
+  in the spec: the React reference's built demo CSS contains **0**
+  occurrences of `primary` (measured on
+  `componentdock-demo-fade.surge.sh`'s `index-CB8PamWk.css`, 31,567 B),
+  so those two buttons render unstyled there — this port keeps the
+  class strings byte-identical and lets the amber ramp resolve them.
+  Live brand-claim re-probe at prep time:
+  `https://preview.colorlib.com/theme/barberkraft/` → HTTP 200,
+  109,321 B; stylesheet `Base.IGJSKSQB.css` → 58,909 B sha256
+  `1fcc6a7d8410…` — **byte-identical to the React prep's hash** —
+  carrying `#fbbf24` / `#f59e0b` / `#d97706` / `#030712` / `#111827`
+  and `font-family:Space Grotesk`.
+- Spec `openspec/specs/template-fade` (14 requirements / 19 scenarios
+  / 15-item checklist `[x]`); TEMPLATES.md — Barberkraft line 135 →
+  `[x]` (duplicate lines 213 / 2987 stay `[ ]`); README → 2928 total
+  · done 142 · wip 0 · todo 2786; PIPELINE.md → iteration 107.
+
+## Previous gates (measured 2026-12-17, iteration 106 — `apps/forma`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3875,13 +4020,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Barberkraft** → `apps/fade` (react demo: componentdock-demo-fade.surge.sh) — category "Astro"
-2. **Brewhouse** → `apps/mocha` (react demo: componentdock-demo-mocha.surge.sh) — category "Astro"
-3. **Brightsmile** → `apps/dentora` (react demo: componentdock-demo-dentora.surge.sh) — category "Astro"
+1. **Brewhouse** → `apps/mocha` (react demo: componentdock-demo-mocha.surge.sh) — category "Astro"
+2. **Brightsmile** → `apps/dentora` (react demo: componentdock-demo-dentora.surge.sh) — category "Astro"
+3. **Buildcraft** → `apps/parapet` (react demo: componentdock-demo-parapet.surge.sh) — category "Astro"
 
-2,787 entries not started (README status: total 2928 · done 141 · wip 0 ·
-todo 2787 — measured from `node scripts/readme-status.mjs` after marking
-Atelier done). Duplicate source lines stay
+2,786 entries not started (README status: total 2928 · done 142 · wip 0 ·
+todo 2786 — measured from `node scripts/readme-status.mjs` after marking
+Barberkraft done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
