@@ -56,11 +56,129 @@
   `apps/forma`; iteration 107 = `apps/fade`; iteration 108 =
   `apps/mocha`; iteration 109 = `apps/dentora`; iteration 110 =
   `apps/parapet`; iteration 111 = `apps/stratos`; iteration 112 =
-  `apps/kreativ`; iteration 113 = `apps/shutter`.
-- **Current template:** `apps/shutter` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/kreativ`; iteration 113 = `apps/shutter`; iteration 114 =
+  `apps/keyhaven`.
+- **Current template:** `apps/keyhaven` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 113 — `apps/shutter`)
+## Last gates (measured 2026-12-18, iteration 114 — `apps/keyhaven`)
+
+| Gate             | Command                                                      | Result                                                                                                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 115 passed, 0 failed (all previous specs + `template-keyhaven`)                                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; keyhaven = 20 files) | 0 errors, 0 warnings, 0 hints — the gate's check phase reported `0 errors` / `0 warnings` / `0 hints` ×115 (all 115 apps) with `packages/ui` `tsc --noEmit`; keyhaven re-measured standalone = 0/0/0 (`Result (20 files)`) |
+| Lint             | `npx eslint .`                                               | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                             |
+| Tests + coverage | `npx vitest run`                                             | 390 test files, 2148/2148 passed; coverage statements 100% (3356/3356), branches 100% (1324/1324), functions 100% (1740/1740), lines 100% (3053/3053)                                                                      |
+| Build            | `npm run build`                                              | exit 0; all 115 apps built (`find apps -path '*/dist/index.html'` = 115); `apps/keyhaven` 1 page → `dist/index.html` (53,624 B)                                                                                            |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process. The FIRST run
+(GATE_START 13:31:50 → GATE_END 14:03:30) failed **only** on
+coverage (`GATE_EXIT=1`: statements 99.97% / branches 100% /
+functions 99.94% / lines 99.96% — all 389 test files and 2146 tests
+green): `Glyph.tsx`'s `rects.map` callback was never invoked (no
+island glyph uses a rect — the Mail rect lives in the static Agents
+band). Root-cause fix: a new `Glyph.test.tsx` (2 tests — full
+geometry render + empty defaults), then a full re-run
+(**GATE_EXIT=0**, GATE_START 14:05:14 → GATE_END 14:38:48 ≈ 33.6
+min; vitest `Start 14:32:03`, `Duration 404.07s`). Standalone
+re-runs after the gate: keyhaven `npx astro check` = 0/0/0 (20
+files), `npx eslint .` = exit 0, `npx prettier --check` on
+apps/keyhaven + spec + TEMPLATES.md + README.md + PIPELINE.md
+clean, `npx openspec validate --specs` = 115 passed / 0 failed,
+lockfile registers the workspace (`grep -c
+'free-astro-templates/keyhaven' package-lock.json` = 2). Keyhaven's
+four test files (25 tests): Navbar 5 + Hero 6 **passed on the
+first run**; the build-output test needed **three first-run
+assertion fixes** (all measured-vs-assumed, see the gotchas below),
+then 12/12, then 12/12 again after Prettier + rebuild; `Glyph.test`
+2/2. Provenance sweeps `grep -ri -e colorlib -e estatehub
+apps/keyhaven` (excl. node_modules/dist/.astro) = **0 hits** (exit
+1), filename sweep (`-iname '*colorlib*' -o -iname '*estatehub*'`)
+= **0 files**.
+
+Iteration 114 build-output gotchas (assertions vs the real `dist/`):
+
+- The Hero island's photo seed appears **twice** — `img src` plus
+  the image preload Astro hoists for the island — so assert
+  `src="https://picsum.photos/seed/keyhaven-hero/1920/1080"` = 1,
+  not the bare seed (= 2). Exactly **ONE** preload ships
+  (`rel="preload" as="image"` = 1, the hero) — far fewer than the
+  React port's island-SSR preloads; `loading="lazy"` = 10 (every
+  static-band image; the hero sets none, as the reference does).
+- `.astro` strips the newline between link text and the next
+  element exactly like the reference's JSX: `View All
+Properties<svg` = 1 and `>View All Properties</a>` = **0** —
+  same for `View All Agents`; `Browse Properties<svg` = 1.
+- `Sales Volume` occurs twice (hero quick stats + the stats strip's
+  "Total Sales Volume") — assert the hero adjacency
+  `>Sales Volume</div>` = 1; `Find Your Dream Home` is not
+  contiguous (the accent phrase sits in a `<span>`) — assert
+  `Find Your <span` = 1 + `>Dream Home</span>` = 1.
+- Astro escapes `&` in text the way React SSR does: `David &amp;
+Emma Thompson` = 2 (avatar alt + name), the raw `&` form = 0.
+- `<li>` ships without a space (`<li ` needle = 0) — the li census
+  must use the `<li[ >]` regex (= 12: quick links 6 +
+  neighborhoods 6).
+- KeyRound's filled dot renders `r="0.5"` (lucide writes `.5`);
+  DollarSign's vertical stroke is a lucide `<line>`, which only
+  `Glyph.tsx` supports (`Icon.astro` has no line support — the
+  island is its only user).
+
+Iteration 114 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/keyhaven`): **exactly TWO `client:load`
+  islands** ship — `Navbar` (Building2 tile + "Keyhaven" wordmark →
+  `#home`, four desktop links, "List Your Property" ButtonLink
+  desktop-only, Moon/Sun dark flip persisting `keyhaven-dark`,
+  hamburger + `#mobile-menu` closing on link/CTA click) and `Hero`
+  (`section#home`: seeded photo under the gray gradient, h1 "Find
+  Your **Dream Home**", Buy/Rent/Sell tabs with `aria-pressed` +
+  hidden `status` input, three labelled selects, `preventDefault`
+  Search form, quick-stats row). Stats strip / Featured Properties /
+  Why Choose / Agents / Testimonials / CTA banner / Footer are
+  static `.astro` markup; the shared `Badge` (For Sale ×4 + New)
+  and `ButtonLink` (nav desktop/mobile + both CTAs) ship as plain
+  markup / island SSR with `tailwind-merge`-resolved class sets
+  (computed with a scratch script using the repo's exact `cn` order
+  before writing, then asserted verbatim in `dist/`).
+- The reference reads `window.localStorage` inside `useState`; the
+  island guards it with `typeof window !== 'undefined'` so the
+  server render ships light — the browser-side initializer then
+  restores a persisted choice exactly like the reference (test
+  "restores a persisted dark preference on mount" passes).
+- `#home` is **not** dangling here (unlike shutter): the Hero
+  section defines `id="home"`; navbar + footer wordmarks link it
+  (`href="#home"` = 2). Decorative `href="#"` = 13 (footer
+  socials 4 + neighborhoods 6 + legal 3). Anchor census:
+  `#properties` = 13 (nav links/CTAs ×4 + featured header + 4 cards
+  - CTA + footer ×3), `#agents` = 4, `#why-choose` = 3,
+    `#contact` = 4, `#main` = 1.
+- Landmark/copy census: `<section>` = 7, h1 = 1, h2 = 5, h3 = 11,
+  h4 = 3, `<nav>` = 1, `<figure>` = 3, `<blockquote>` = 3, `<img>`
+  = 11 (hero 1 + properties 4 + agents 3 + avatars 3), `<button>` =
+  6 (dark + hamburger + 3 tabs + Search), selects 3 / options 20,
+  `<astro-island>` = 2 (`client="load"` = 2, `props="{}"` = 2,
+  one chunk each for Navbar/Hero + 2× the client runtime), tel: =
+  4 / mailto: = 4, `target="_blank"` = 0 (the reference's socials
+  are `#` anchors).
+- Live preview re-probed at prep time (2026-12-18):
+  `https://preview.colorlib.com/theme/estatehub/` = **HTTP 200**,
+  74,129 B; its stylesheet `Base.BJEv5z7q.css` = 38,265 B sha256
+  `fc2832838c08…` — identical to the hash the React prep recorded —
+  carrying the brand green (`#16a34a` ×10, `#22c55e` ×7, `#15803d`
+  ×5, `#f0fdf4` ×1). The live sheet's serif stack is Georgia; this
+  port follows the React reference's fonts (Playfair Display +
+  Inter, one Google Fonts link with a raw `&family=`), exactly as
+  the React prep documented that it followed the mirror's tokens.
+- Bookkeeping: spec `openspec/specs/template-keyhaven` (15
+  requirements / 22 scenarios / 17-item checklist, 17 `[x]`);
+  TEMPLATES.md — "Estatehub" appears 3×, line 142 → `[x]`,
+  duplicates 2673/2994 stay `[ ]`; README → 2928 total · done 149 ·
+  wip 0 · todo 2779; PIPELINE.md → iteration 114.
+
+## Previous gates (measured 2026-12-18, iteration 113 — `apps/shutter`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                     |
 | ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -4991,13 +5109,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Elena Voss** → `apps/shutter` (react demo: componentdock-demo-shutter.surge.sh) — category "Astro"
-2. **Estatehub** → `apps/keyhaven` (react demo: componentdock-demo-keyhaven.surge.sh) — category "Astro"
-3. **Eventor** → `apps/podium` (react demo: componentdock-demo-podium.surge.sh) — category "Astro"
+1. **Eventor** → `apps/podium` (react demo: componentdock-demo-podium.surge.sh) — category "Astro"
+2. **Faithcommunity** → `apps/sanctuary` (react demo: componentdock-demo-sanctuary.surge.sh) — category "Astro"
+3. **Financeflow** → `apps/ticker` (react demo: componentdock-demo-ticker.surge.sh) — category "Astro"
 
-2,781 entries not started (README status: total 2928 · done 147 · wip 0 ·
-todo 2781 — measured from `node scripts/readme-status.mjs` after marking
-Creativex 3 done). Duplicate source lines stay
+2,779 entries not started (README status: total 2928 · done 149 · wip 0 ·
+todo 2779 — measured from `node scripts/readme-status.mjs` after marking
+Estatehub/keyhaven done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
