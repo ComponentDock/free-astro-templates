@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 107 (2026-12-17). Iteration 0 = bootstrap (reference port
+- **Iteration:** 109 (2026-12-18). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -54,11 +54,152 @@
   `apps/cortex`; iteration 103 = `apps/keynote`; iteration 104 =
   `apps/arlo`; iteration 105 = `apps/endpoint`; iteration 106 =
   `apps/forma`; iteration 107 = `apps/fade`; iteration 108 =
-  `apps/mocha`.
-- **Current template:** `apps/mocha` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/mocha`; iteration 109 = `apps/dentora`.
+- **Current template:** `apps/dentora` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 108 — `apps/mocha`)
+## Last gates (measured 2026-12-18, iteration 109 — `apps/dentora`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 110 passed, 0 failed (all previous specs + `template-dentora`)                                                                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; dentora = 25 files) | 0 errors, 0 warnings, 0 hints — all 110 apps clean (110 `Result` blocks) + `packages/ui` `tsc --noEmit` clean                                                                                                                           |
+| Lint             | `npx eslint .`                                              | exit 0, no output (inside the gate)                                                                                                                                                                                                     |
+| Tests + coverage | `npx vitest run`                                            | 365 test files, 2010/2010 passed; coverage statements 100% (2933/2933), branches 100% (1130/1130), functions 100% (1572/1572), lines 100% (2672/2672) — "No files with missing coverage", 264 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                             | exit 0; all 110 apps built (`Complete!` × 110); `apps/dentora` 1 page → `dist/index.html` (64,084 B)                                                                                                                                    |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+01:56:03→02:26:46 ≈ 30.7 min — the lockfile change re-triggered Vite's
+dependency re-optimization per app). Dentora's five test files (28
+tests) were run standalone first: the four island files (Navbar 3,
+Testimonials 3, Faq 3, Contact 3 = **12/12 on the first run**) and the
+build-output test (**16/16 on its first run** — every assertion was
+measured against the real `dist/` with two scratch census scripts
+before the test was written, so zero assertion fixes were needed),
+28/28 after Prettier (`--write` reformatted only `spec.md`; all app
+files already clean, `--check` clean afterwards), then once more inside
+the gate. `npx openspec validate --specs` run separately (110 passed,
+0 failed). Provenance sweeps: `grep -ri -e colorlib -e brightsmile
+apps/dentora` (excl. node_modules/dist/.astro) = **0 hits** (exit 1),
+filename sweep (`-iname '*colorlib*' -o -iname '*brightsmile*'`) =
+**0 files**. Prettier `--check` clean on apps/dentora + spec +
+TEMPLATES.md + README.md. The lockfile registers the new workspace
+(`grep -c 'free-astro-templates/dentora' package-lock.json` = 2).
+
+Iteration 109 build-output gotchas (assertions vs the real `dist/`):
+
+- `href="#contact"` is **4**, not 3 — the navbar's own `Contact` link
+  counts too (navbar Contact + navbar CTA + hero primary + CTA "Book
+  Online"); `href="#home"` = 22 (navbar wordmark + 15 footer column
+  links + 3 bottom links + 3 socials).
+- The r="10" circle pattern is **4**: the Smile tile ships 3×
+  (navbar + Services Orthodontics + footer brand) and the Contact
+  island's Office Hours Clock shares it; assert `d="M16.472 15a6 6 0
+01-8.943 0"` = 3 to pin the smile copies.
+- `d="M12 2v2"` (the Sun rays) is **2**, not 0 — the static Services
+  "Teeth Whitening" sun and the Why Us cpu both carry it; the navbar's
+  Sun glyph itself never ships (Moon ships once, `Switch to dark mode`
+  = 1).
+- Copy counts are global: `Teeth Whitening` = 6 (services card +
+  results figcaption + 2 alts + select option value/label),
+  `Dental Implants`/`Orthodontics` = 4, `Emergency Care` = 3,
+  `General Dentistry`/`Cosmetic Dentistry` = 2, `>(555) 234-5678<`
+  context aside the raw number = 3 (hero CTA + contact card + footer
+  column), `789 Dental Way` = 2, `hello@dentora.com` = 2.
+- The FAQ island SSRs **none open**: `aria-expanded="false"` = 5,
+  `"true"` = 0, no answer text ships; five ChevronDown paths. The
+  Testimonials island SSRs **only the first review** (Jennifer Walsh =
+  1, the other five names = 0) with `“`/`”` = 1 and 5 filled Stars
+  (`text-yellow-400` = 5). The Contact island ships the **empty
+  state**: `role="status"` = 0, `role="alert"` = 0, 4 inputs + 1 select
+  (9 options) + 1 textarea.
+- `>FAQ</a>` / `>Contact</a>` = **2** each (navbar + footer column),
+  `>Services</a>` = 1 (the footer's Services is an h3), `>Book
+Appointment</a>` = 2 (navbar island + hero).
+- Landmark census: h1 = 1, h2 = 9, h3 = 26 (services 6 + team 3 +
+  why-us 4 + contact 4 + footer 4 + faq 5), h4/h5/h6 = 0,
+  `<section>` = 11, `<nav>` = 5, `<ul>` = 4, tight `<li>` = 15,
+  `<figure>` = 3, `<blockquote>` = 1, imgs = 8 (all lazy, 0 preloads),
+  one Google Fonts link + 2 preconnects (`Plus+Jakarta+Sans:wght@
+300;400;500;600;700;800`).
+- Four static ButtonLink class sets + the navbar `size="sm"` set +
+  the island submit `Button` set were resolved with the **real
+  `tailwind-merge`** (scratch script using the repo's exact component
+  order) and asserted verbatim — each = 1.
+- The credit line ships its space: `More templates at <a
+href="https://www.componentdock.com/"` = 1, `More templates at<a` =
+  0 (the `{' '}` expression before `<a>`); the h1 ships `Your Smile
+Deserves <span` = 1 (both parts authored on one source line).
+- CSS: the teal ramp (`#f0fdfa`…`#134e4a`) ships, indigo
+  `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` absent, `--font-sans:
+"Plus Jakarta Sans"`, shared Inter gone; the star yellow is
+  Tailwind's default `--color-yellow-400:oklch(85.2% .199 91.936)` —
+  the reference sheet omits `#facc15`, so the hex is never asserted.
+
+Iteration 109 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/dentora`: Navbar / Hero / Stats /
+  Services / Team / WhyUs / Results / Testimonials / Insurance / Cta /
+  Faq / Contact / Footer / BrandIcon): **exactly four islands** ship —
+  `Navbar` (`client:load`: Smile tile + "Dentora" wordmark → `#home`,
+  six desktop links Services / Team / Why Us / Testimonials / FAQ /
+  Contact in `hidden lg:flex` — **the reference ships no mobile menu**
+  — Book Appointment ButtonLink → `#contact`, Moon/Sun dark flip
+  toggling `.dark` on `<html>`, ships light), `Testimonials`
+  (`client:load`: the whole `#testimonials` band — six-review carousel
+  with prev/next wrap-around, six dots and 5 filled lucide Stars per
+  active quote), `Faq` (`client:load`: whole `#faq` — five-question
+  accordion, **none open first**, `aria-expanded` only, ChevronDown
+  rotates) and `Contact` (`client:load`: whole `#contact` — six-field
+  `noValidate` booking form with custom validation (4 error alerts,
+  `role="status"` success panel) + the Visit/Call/Email/Office Hours
+  detail cards). Static `.astro` bands: **hero** (`#home` teal-gradient
+  wash, "Now Accepting New Patients" badge, h1 "Your Smile Deserves the
+  Best Care", both CTAs with CalendarCheck/Phone geometry, 4-stat `dl`
+  with the `order-2`/`order-1` flip, `dentora-1/1200/600` office photo
+  lazy), **stats** (aria-label "Clinic statistics", border-y: 10,000+ /
+  15+ / 12 / 99%), **services** (`#services`: 6 cards — Stethoscope /
+  Sparkles / Bone / Smile / Sun / Siren via `Icon.astro`), **team**
+  (`#team`: 3 cards `dentora-2|3|4/600/800` lazy), **why-us**
+  (`#why-us`: 4 cards — Cpu / HeartHandshake / CalendarClock /
+  ShieldCheck), **results** (`#results`: 2 figures, `dentora-5…8/
+800/600` lazy, Before / After pills), **insurance** (`#insurance`:
+  6 plan cards + note), **CTA** (aria-label "Dental emergency", teal
+  gradient, Phone + CalendarCheck CTAs), **footer** (`bg-gray-950`:
+  Smile tile brand block, blurb, Facebook / Instagram / X socials →
+  `#home` via `BrandIcon.astro`, Services / Patient Info / Clinic /
+  Contact Us navs all → `#home` (15 links), `© 2026 Dentora. All
+rights reserved.` + Privacy Policy / Terms of Service / Style Guide,
+  `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`). Images ship with `loading="lazy"`
+  (the React reference has none) — 8 imgs / 8 picsum / 0 preloads.
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): teal ramp `#f0fdfa 50 → #ccfbf1 100 → #99f6e4 200 → #5eead4
+300 → #2dd4bf 400 → #14b8a6 500 → #0d9488 600 → #0f766e 700 →
+#115e59 800 → #134e4a 900` redeclared after shared `tokens.css`
+  (indigo `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` asserted absent),
+  surfaces paper `#f9fafb` / ink `#111827` / body `#6b7280` / muted
+  `#9ca3af` / night `#030712` / carbon `#111827` / slate `#1f2937`,
+  `@theme static` + `@custom-variant dark`, **Plus Jakarta Sans**
+  (300–800) in one Google Fonts link (`--font-sans` asserted, shared
+  Inter absent). Live brand-claim re-probe at prep time:
+  `https://preview.colorlib.com/theme/brightsmile/` → HTTP 200,
+  98,660 B; stylesheet `Base.C5WGEIoF.css` → 62,334 B sha256
+  `eecacaeac5e95e168c1d5fc0a686cf12f2cb6890a9e427557579127179d42bfb`
+  — byte-identical to the React prep's hash — carrying `#0d9488` ×19,
+  `#14b8a6` ×6, `#0f766e` ×6, `#115e59` ×2, `#ccfbf1` ×2, `#f0fdfa`
+  ×3, `#030712` ×3, `#111827` ×14, `#1f2937` ×11 and
+  `font-family:Plus Jakarta Sans`; the star yellow `#facc15` is
+  absent from the live sheet (as the React prep noted) — the port
+  follows the React app 1:1 (Tailwind default `yellow-400`).
+- Spec `openspec/specs/template-dentora` (16 requirements / 22
+  scenarios / 17-item checklist `[x]`); TEMPLATES.md — Brightsmile
+  line 137 → `[x]` (duplicates 1583 / 2989 stay `[ ]`); README → 2928
+  total · done 144 · wip 0 · todo 2784; PIPELINE.md → iteration 109.
+
+## Previous gates (measured 2026-12-18, iteration 108 — `apps/mocha`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
