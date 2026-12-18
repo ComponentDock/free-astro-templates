@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+
+/**
+ * Footer — static `bg-primary-900` band: Camera tile brand → `#home`,
+ * blurb, three external socials (Instagram / X / LinkedIn) via
+ * BrandIcon.astro, the "Explore" legal column → `#home`, the copyright
+ * line and the Component Dock credit. Ported 1:1 from the React
+ * reference's Footer.
+ */
+const cameraPaths = [
+  'M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z',
+]
+const cameraCircles = [{ cx: 12, cy: 13, r: 3 }]
+
+const socials = [
+  { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' as const },
+  { label: 'X', href: 'https://x.com', icon: 'x' as const },
+  { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' as const },
+]
+
+const legalLinks = ['Privacy Policy', 'Terms of Service', 'Style Guide']
+---
+
+<footer class="bg-primary-900 text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="flex flex-col items-center gap-10 text-center md:flex-row md:justify-between md:text-left">
+      <div class="max-w-md">
+        <a href="#home" class="inline-flex items-center gap-2" aria-label="Shutter home">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white">
+            <Icon paths={cameraPaths} circles={cameraCircles} class="h-4 w-4" />
+          </span>
+          <span class="font-serif text-xl font-semibold tracking-tight text-white">Shutter</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-gray-400">
+          Fine art and documentary photographer capturing authentic moments and timeless stories.
+        </p>
+        <ul class="mt-6 flex items-center justify-center gap-3 md:justify-start">
+          {socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-gray-300 transition-colors hover:bg-accent-500 hover:text-white"
+              >
+                <BrandIcon name={social.icon} class="h-4 w-4" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="flex flex-col items-center gap-3 text-sm md:items-end">
+        <h4 class="text-sm font-medium uppercase tracking-widest text-white">Explore</h4>
+        <div class="flex flex-col items-center gap-3 md:items-end">
+          {legalLinks.map((link) => (
+            <a href="#home" class="text-gray-400 transition-colors hover:text-accent-500">
+              {link}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-white/10 pt-8 text-center">
+      <p class="text-sm text-gray-400">© 2026 Shutter. All rights reserved.</p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
