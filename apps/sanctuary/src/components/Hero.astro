@@ -1,0 +1,67 @@
+---
+/**
+ * Hero — static full-screen dark hero band: congregation photo overlay
+ * (eager), serif "A Place to Belong" headline, sub-paragraph, two pill
+ * CTAs (the shared ButtonLink class sets resolved with the repo's exact
+ * `cn` order) and the glass "Join Us This Week" card with the three
+ * service times in the gold accent. The reference has no `section` id.
+ */
+import Icon from './Icon.astro'
+
+const services = [
+  { day: 'Sunday', name: 'Sunday Worship', time: '9:00 AM & 11:00 AM' },
+  { day: 'Wednesday', name: 'Wednesday Bible Study', time: '7:00 PM' },
+  { day: 'Friday', name: 'Youth Group', time: '6:30 PM' },
+] as const
+
+const playPaths = [
+  'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+]
+
+const heroPrimary =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-full bg-white px-8 py-4 text-base font-medium text-primary-700 hover:bg-primary-50'
+---
+
+<section class="relative min-h-screen overflow-hidden bg-gray-900">
+  <img
+    src="https://picsum.photos/seed/sanctuary-1/1600/900"
+    alt="Congregation gathered during a Sunday service"
+    loading="eager"
+    class="absolute inset-0 h-full w-full object-cover opacity-40"
+  />
+  <div class="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-4 py-32 text-center">
+    <h1 class="font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+      A Place to Belong
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-300">
+      Whether you&apos;re exploring faith for the first time or looking for a church home, you're
+      welcome here. Join our community of believers as we grow together.
+    </p>
+    <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row">
+      <a href="#contact" class={heroPrimary}>
+        Plan Your Visit
+      </a>
+      <a
+        href="#contact"
+        class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white bg-transparent px-8 py-4 text-base font-medium text-white transition-all hover:bg-white/10"
+      >
+        <Icon paths={playPaths} class="h-5 w-5" />
+        Watch Online
+      </a>
+    </div>
+
+    {/* Join Us This Week */}
+    <div class="mt-16 w-full max-w-3xl rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm sm:p-8">
+      <h2 class="font-serif text-xl font-semibold text-white">Join Us This Week</h2>
+      <div class="mt-6 grid gap-6 text-left sm:grid-cols-3">
+        {services.map((service) => (
+          <div>
+            <p class="text-sm font-medium text-primary-100">{service.day}</p>
+            <p class="mt-1 font-semibold text-white">{service.name}</p>
+            <p class="mt-1 text-sm font-semibold text-gold">{service.time}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

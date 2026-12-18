@@ -1,0 +1,116 @@
+---
+/**
+ * Events — static "Upcoming Events" band: the featured Easter Sunday
+ * Celebration card (seeded photo + primary-900/70 overlay, badge,
+ * date/time/place line, description, "Learn More" link), the divided
+ * list of three events and the "View All Events" link.
+ */
+import Icon from './Icon.astro'
+
+const events = [
+  {
+    name: 'Community Service Day',
+    date: 'March 15, 2025',
+    time: '8:00 AM - 2:00 PM',
+    description:
+      'Serve our community together! Projects include park cleanup, food bank service, and visiting nursing homes.',
+  },
+  {
+    name: 'Marriage Enrichment Workshop',
+    date: 'March 22, 2025',
+    time: '9:00 AM - 3:00 PM',
+    description:
+      'A day for couples to strengthen their relationship through biblical principles, practical tools, and quality time together.',
+  },
+  {
+    name: 'Vacation Bible School',
+    date: 'June 16-20, 2025',
+    time: '9:00 AM - 12:00 PM',
+    description:
+      'A week of fun, games, crafts, and Bible stories for kids ages 4-12. Registration opens May 1st.',
+  },
+] as const
+
+const arrowPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+---
+
+<section id="events" class="py-20 lg:py-28 bg-white dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-serif text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl lg:text-5xl">
+        Upcoming Events
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        Join us for fellowship, growth, and community
+      </p>
+    </div>
+
+    {/* Featured event */}
+    <div class="relative mt-12 overflow-hidden rounded-2xl">
+      <img
+        src="https://picsum.photos/seed/sanctuary-2/800/600"
+        alt="Easter Sunday Celebration"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-primary-900/70"></div>
+      <div class="relative p-8 sm:p-12">
+        <span class="inline-flex rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white">
+          Featured Event
+        </span>
+        <h3 class="mt-4 max-w-xl font-serif text-2xl font-bold text-white sm:text-3xl">
+          Easter Sunday Celebration
+        </h3>
+        <p class="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-sm text-primary-100">
+          <span>April 20, 2025</span>
+          <span aria-hidden="true">·</span>
+          <span>9:00 AM &amp; 11:00 AM</span>
+          <span aria-hidden="true">·</span>
+          <span>Main Sanctuary</span>
+        </p>
+        <p class="mt-4 max-w-xl leading-relaxed text-primary-100">
+          Join us for a special Easter celebration with worship, a powerful message of hope, and
+          activities for the whole family.
+        </p>
+        <a
+          href="#contact"
+          class="mt-6 inline-flex items-center gap-1 font-medium text-white transition-colors hover:text-primary-200"
+        >
+          Learn More
+          <Icon paths={arrowPaths} class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+
+    {/* Event list */}
+    <ul class="mt-12 divide-y divide-gray-100 dark:divide-gray-800">
+      {events.map((event) => (
+        <li class="py-6">
+          <div class="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-gray-900 dark:text-white">
+                {event.name}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                {event.description}
+              </p>
+            </div>
+            <div class="shrink-0 text-sm text-gray-500 dark:text-gray-400 md:text-right">
+              <p>{event.date}</p>
+              <p>{event.time}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10 text-center">
+      <a
+        href="#events"
+        class="inline-flex items-center gap-1 font-medium text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400"
+      >
+        View All Events
+        <Icon paths={arrowPaths} class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</section>

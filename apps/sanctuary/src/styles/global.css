@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead
+   of Tailwind 4's default prefers-color-scheme media query — the reference
+   uses a class toggle too and ships light by default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   full purple ramp and the gold accent.
+
+   The shared tokens.css declares the indigo primary scale used by the shared
+   Button/ButtonLink defaults; this design's brand IS the warm purple scale,
+   so the app block re-declares `--color-primary-*` over it (later @theme
+   wins), exactly like the React port's index.css declares its own palette
+   after the reset. */
+@theme static {
+  /* Sanctuary brand palette — measured from the reference design (warm purple
+     primary scale, gold accent for service times). */
+  --color-primary-50: #faf5ff;
+  --color-primary-100: #f3e8ff;
+  --color-primary-200: #e9d5ff;
+  --color-primary-300: #d8b4fe;
+  --color-primary-400: #c084fc;
+  --color-primary-500: #a855f7;
+  --color-primary-600: #9333ea;
+  --color-primary-700: #7e22ce;
+  --color-primary-800: #6b21a8;
+  --color-primary-900: #581c87;
+
+  /* Signature accent: gold service times */
+  --color-gold: #facc15;
+
+  /* Lora (serif headings) + Inter (body) — the original's fonts */
+  --font-serif: 'Lora', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
