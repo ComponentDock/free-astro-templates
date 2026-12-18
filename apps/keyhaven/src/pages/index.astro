@@ -1,0 +1,51 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import StatsStrip from '../components/StatsStrip.astro'
+import FeaturedProperties from '../components/FeaturedProperties.astro'
+import WhyChoose from '../components/WhyChoose.astro'
+import Agents from '../components/Agents.astro'
+import Testimonials from '../components/Testimonials.astro'
+import CtaBanner from '../components/CtaBanner.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Keyhaven — Real Estate Template'
+const description =
+  'Keyhaven — a luxury real estate website template. Featured properties, expert agents, client testimonials and a property search.'
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <Navbar client:load />
+    <main id="main">
+      <Hero client:load />
+      <StatsStrip />
+      <FeaturedProperties />
+      <WhyChoose />
+      <Agents />
+      <Testimonials />
+      <CtaBanner />
+    </main>
+    <Footer />
+  </body>
+</html>

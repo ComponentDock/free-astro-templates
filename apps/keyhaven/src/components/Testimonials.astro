@@ -1,0 +1,87 @@
+---
+/**
+ * Testimonials — static band: centered header plus three `figure` cards
+ * (first white/shadowed, the rest gray) with Quote glyph, blockquote,
+ * property line and the author row. Ported 1:1 from the React
+ * reference's Testimonials component.
+ */
+import Icon from './Icon.astro'
+
+interface Testimonial {
+  quote: string
+  property: string
+  name: string
+  role: string
+}
+
+const testimonials: Testimonial[] = [
+  {
+    quote:
+      'Sarah made our dream of owning a Manhattan penthouse a reality. Her expertise and dedication throughout the process was exceptional.',
+    property: 'Manhattan Penthouse',
+    name: 'David & Emma Thompson',
+    role: 'Homeowners',
+  },
+  {
+    quote:
+      'Michael found us incredible investment opportunities across Brooklyn. His market knowledge and honest advice made all the difference.',
+    property: 'Multiple Properties',
+    name: 'Robert Chen',
+    role: 'Investor',
+  },
+  {
+    quote:
+      'As first-time buyers we were nervous, but Jennifer guided us through every step. We found our dream condo in Brooklyn.',
+    property: 'Brooklyn Condo',
+    name: 'Sofia Martinez',
+    role: 'First-time Buyer',
+  },
+]
+
+const quotePaths = [
+  'M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+  'M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+]
+---
+
+<section class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">
+        What Our Clients Say
+      </h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-400">
+        Hear from homeowners who found their perfect property with us.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {testimonials.map((testimonial, index) => (
+        <figure
+          class={`relative rounded-2xl p-8${index === 0 ? ' bg-white shadow-md dark:bg-gray-800' : ' bg-gray-50 dark:bg-gray-900'}`}
+        >
+          <Icon
+            paths={quotePaths}
+            class="absolute right-8 top-8 h-10 w-10 text-primary-100 dark:text-primary-900/40"
+          />
+          <blockquote class="mt-6 text-gray-700 dark:text-gray-300">{testimonial.quote}</blockquote>
+          <figcaption>
+            <p class="mt-4 text-sm font-medium text-primary-600">{testimonial.property}</p>
+            <div class="mt-6 flex items-center gap-4 border-t border-gray-200 pt-6 dark:border-gray-700">
+              <img
+                src={`https://picsum.photos/seed/keyhaven-${testimonial.name.toLowerCase().replace(/[^a-z]+/g, '-')}/100/100`}
+                alt={testimonial.name}
+                loading="lazy"
+                class="h-12 w-12 rounded-full object-cover"
+              />
+              <div>
+                <div class="font-semibold text-gray-900 dark:text-white">{testimonial.name}</div>
+                <div class="text-sm text-gray-500">{testimonial.role}</div>
+              </div>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

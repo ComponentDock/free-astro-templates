@@ -1,0 +1,116 @@
+---
+/**
+ * Agents — static `#agents` band: centered header, three agent cards
+ * (photo, role, sales tagline, specialty tags, Call/Email links) and the
+ * "View All Agents" link. Ported 1:1 from the React reference's Agents
+ * component.
+ */
+import Icon from './Icon.astro'
+
+interface Agent {
+  name: string
+  role: string
+  sales: string
+  tags: string[]
+  phone: string
+  email: string
+}
+
+const agents: Agent[] = [
+  {
+    name: 'Sarah Mitchell',
+    role: 'Senior Partner',
+    sales: '$500M+ in sales',
+    tags: ['Luxury Properties', 'Penthouses'],
+    phone: 'tel:+155****0101',
+    email: 'mailto:sarah@keyhaven.example',
+  },
+  {
+    name: 'Michael Chen',
+    role: 'Senior Agent',
+    sales: '$250M+ in sales',
+    tags: ['Brooklyn', 'Investment Properties'],
+    phone: 'tel:+155****0102',
+    email: 'mailto:michael@keyhaven.example',
+  },
+  {
+    name: 'Jennifer Ross',
+    role: 'Agent',
+    sales: '$150M+ in sales',
+    tags: ['Downtown Manhattan', 'Lofts'],
+    phone: 'tel:+155****0103',
+    email: 'mailto:jennifer@keyhaven.example',
+  },
+]
+
+const arrowRightPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const mailRects = [{ x: 2, y: 4, width: 20, height: 16, rx: 2 }]
+---
+
+<section id="agents" class="bg-gray-50 py-20 lg:py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">
+        Meet Our Agents
+      </h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-400">
+        Our experienced team is dedicated to helping you find your perfect property.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {agents.map((agent) => (
+        <div class="rounded-2xl bg-white p-6 text-center shadow-md transition-all hover:shadow-xl dark:bg-gray-800">
+          <div class="relative mx-auto h-32 w-32 overflow-hidden rounded-full">
+            <img
+              src={`https://picsum.photos/seed/keyhaven-${agent.name.toLowerCase().replace(' ', '-')}/400/400`}
+              alt={agent.name}
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <h3 class="mt-6 text-lg font-bold text-gray-900 dark:text-white">{agent.name}</h3>
+          <p class="text-sm text-primary-600">{agent.role}</p>
+          <p class="mt-2 text-sm text-gray-500">{agent.sales}</p>
+          <div class="mt-3 flex flex-wrap justify-center gap-2">
+            {agent.tags.map((tag) => (
+              <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div class="mt-4 flex justify-center gap-6">
+            <a
+              href={agent.phone}
+              class="flex items-center gap-1.5 text-sm text-gray-600 hover:text-primary-600 dark:text-gray-400"
+            >
+              <Icon paths={phonePaths} class="h-4 w-4" />
+              Call
+            </a>
+            <a
+              href={agent.email}
+              class="flex items-center gap-1.5 text-sm text-gray-600 hover:text-primary-600 dark:text-gray-400"
+            >
+              <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4" />
+              Email
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-10 flex justify-center">
+      <a
+        href="#agents"
+        class="flex items-center gap-2 text-sm font-semibold text-primary-600 hover:text-primary-700"
+      >
+        View All Agents
+        <Icon paths={arrowRightPaths} class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</section>

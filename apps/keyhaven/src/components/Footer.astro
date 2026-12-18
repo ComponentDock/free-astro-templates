@@ -1,0 +1,163 @@
+---
+/**
+ * Footer — static `#contact` band: brand blurb + four social icon buttons
+ * (Facebook / Instagram / LinkedIn / YouTube → `#`) via BrandIcon.astro,
+ * the Quick Links and Neighborhoods columns, the `address` contact block,
+ * the bottom bar with the copyright and legal links, and the Component
+ * Dock credit. Ported 1:1 from the React reference's Footer component.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+
+const buildingPaths = [
+  'M10 12h4',
+  'M10 8h4',
+  'M14 21v-3a2 2 0 0 0-4 0v3',
+  'M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2',
+  'M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16',
+]
+
+const socials = [
+  { label: 'Facebook', icon: 'facebook' as const },
+  { label: 'Instagram', icon: 'instagram' as const },
+  { label: 'LinkedIn', icon: 'linkedin' as const },
+  { label: 'YouTube', icon: 'youtube' as const },
+]
+
+const quickLinks = [
+  { label: 'Properties', href: '#properties' },
+  { label: 'Agents', href: '#agents' },
+  { label: 'About', href: '#why-choose' },
+  { label: 'Contact', href: '#contact' },
+  { label: 'Properties for Sale', href: '#properties' },
+  { label: 'Properties for Rent', href: '#properties' },
+]
+
+const neighborhoods = [
+  'Manhattan',
+  'Brooklyn',
+  'Queens',
+  'The Hamptons',
+  'Westchester',
+  'Greenwich',
+]
+
+const legalLinks = ['Privacy Policy', 'Terms of Service', 'Fair Housing']
+---
+
+<footer
+  id="contact"
+  class="border-t border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900"
+>
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand + socials -->
+      <div>
+        <a href="#home" class="flex items-center gap-2" aria-label="Keyhaven home">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600 text-white">
+            <Icon paths={buildingPaths} class="h-4 w-4" />
+          </span>
+          <span class="font-serif text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+            Keyhaven
+          </span>
+        </a>
+        <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">
+          Find your dream home with our curated selection of luxury properties and expert guidance.
+        </p>
+        <div class="mt-5 flex gap-3">
+          {socials.map((social) => (
+            <a
+              href="#"
+              aria-label={social.label}
+              class="rounded-lg bg-gray-200 p-2.5 text-gray-600 transition-colors hover:bg-primary-600 hover:text-white dark:bg-gray-800 dark:text-gray-400"
+            >
+              <BrandIcon name={social.icon} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
+          Quick Links
+        </h4>
+        <ul class="mt-4 space-y-3 text-sm">
+          {quickLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-400"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Neighborhoods -->
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
+          Neighborhoods
+        </h4>
+        <ul class="mt-4 space-y-3 text-sm">
+          {neighborhoods.map((neighborhood) => (
+            <li>
+              <a
+                href="#"
+                class="text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-400"
+              >
+                {neighborhood}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
+          Contact Us
+        </h4>
+        <address class="mt-4 space-y-3 text-sm not-italic text-gray-600 dark:text-gray-400">
+          <div>100 Park Avenue, Suite 500</div>
+          <div>New York, NY 10017</div>
+          <div>
+            <a href="tel:+155****5678" class="transition-colors hover:text-primary-600">
+              (555) 234-5678
+            </a>
+          </div>
+          <div>
+            <a href="mailto:info@keyhaven.example" class="transition-colors hover:text-primary-600">
+              info@keyhaven.example
+            </a>
+          </div>
+        </address>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-gray-200 py-6 dark:border-gray-800">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row lg:px-8">
+      <p class="text-sm text-gray-600 dark:text-gray-400">© 2026 Keyhaven. All rights reserved.</p>
+      <div class="flex gap-6 text-sm">
+        {legalLinks.map((link) => (
+          <a
+            href="#"
+            class="text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-400"
+          >
+            {link}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
