@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 109 (2026-12-18). Iteration 0 = bootstrap (reference port
+- **Iteration:** 111 (2026-12-18). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -55,11 +55,171 @@
   `apps/arlo`; iteration 105 = `apps/endpoint`; iteration 106 =
   `apps/forma`; iteration 107 = `apps/fade`; iteration 108 =
   `apps/mocha`; iteration 109 = `apps/dentora`; iteration 110 =
-  `apps/parapet`.
-- **Current template:** `apps/parapet` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/parapet`; iteration 111 = `apps/stratos`.
+- **Current template:** `apps/stratos` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 110 — `apps/parapet`)
+## Last gates (measured 2026-12-18, iteration 111 — `apps/stratos`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 112 passed, 0 failed (all previous specs + `template-stratos`)                                                                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; stratos = 18 files) | 0 errors, 0 warnings, 0 hints — 112 `Result` blocks (every app) + `packages/ui` `tsc --noEmit` clean (CHECK_EXIT=0)                                                                                                                     |
+| Lint             | `npx eslint .`                                              | exit 0, no output                                                                                                                                                                                                                       |
+| Tests + coverage | `npx vitest run`                                            | 373 test files, 2052/2052 passed; coverage statements 100% (3040/3040), branches 100% (1185/1185), functions 100% (1614/1614), lines 100% (2769/2769) — "No files with missing coverage", 272 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                             | exit 0; all 112 apps built (`find apps -path '*/dist/index.html'` = 112); `apps/stratos` 1 page → `dist/index.html` (36,339 B)                                                                                                          |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+`GATE_START 06:34:49` → `GATE_END 07:07:42` ≈ 32.9 min — the lockfile
+change re-triggered Vite's dependency re-optimization per app; the
+vitest phase `Start 07:04:06`, `Duration 215.74s`). A separate
+re-run of `npm run check` afterwards reproduced **112 × `0 errors / 0
+warnings / 0 hints`** (`CHECK_EXIT=0`; the stratos block is `Result
+(18 files)`), and `npx eslint .` was re-run standalone on the final
+tree (`ESLINT_EXIT=0`, no output) together with `npx prettier --check`
+on apps/stratos + spec + TEMPLATES.md + README.md + PIPELINE.md (all
+clean). Stratos' three test files (16 tests) were run standalone
+first: the two island files (Navbar 3, Faq 2 = **5/5 on the first
+run**) and the build-output test (**11/11 on its first run** — every
+assertion was measured against the real `dist/` with two scratch
+census scripts before the test was written, so zero assertion fixes
+were needed), **16/16 after Prettier + rebuild**, then once more
+inside the gate. `npx openspec validate --specs` run separately (112
+passed, 0 failed). One `astro check` error found and fixed en route:
+Features.astro's map read `feature.ellipses` on five cards that never
+declare the key (ts(2339) on the union element type) — fixed by
+declaring `ellipses: []` on every feature, 0/0/0 afterwards. Provenance
+sweeps: `grep -ri -e colorlib -e cloudnest apps/stratos` (excl.
+node_modules/dist/.astro) = **0 hits** (exit 1), filename sweep
+(`-iname '*colorlib*' -o -iname '*cloudnest*'`) = **0 files**. The
+lockfile registers the new workspace (`grep -c
+'free-astro-templates/stratos' package-lock.json` = 2).
+
+Iteration 111 build-output gotchas (assertions vs the real `dist/`):
+
+- The `<50ms` hero stat ships **HTML-escaped** twice (`&lt;50ms` —
+  the dl and the terminal's `Latency: <50ms globally` line); the raw
+  `> <50ms` form = 0. Both were authored as Astro expressions, so the
+  literal `<` never reaches the parser.
+- Anchor census: `#home` = **19** (navbar wordmark + 12 footer column
+  links + 3 bottom links + 3 socials), `#services` = **3** (navbar
+  Products + hero secondary + CTA primary), `#cta` = **3** (navbar
+  Blog + navbar CTA + hero primary), `#contact` = **2** (navbar
+  Contact + CTA "Talk to Sales"), `#faq`/`#testimonials` = 1 each
+  (navbar link only), `target="_blank"` = 0.
+- `>Get Started Free</a>` = **1** (navbar) while flat
+  `Get Started Free` = 2 — the CTA band's copy is followed by the
+  ArrowRight `<svg`, so it never closes with `</a>` right after the
+  text; the navbar wordmark asserts `>Stratos</a>` = 1 and the footer
+  brand `>Stratos</p>` = 1.
+- The "Products" pill ships as a **`<p>`** (`>Products</p>` = 1), the
+  footer column title as `<h3>` (`>Products</h3>` = 1) and the navbar
+  link as `<a>` (`>Products</a>` = 1) — three different tags, three
+  assertions; `>About</a>`/`>Blog</a>`/`>Contact</a>` = **2** each
+  (navbar + footer column).
+- Copy that recurs: `(555) 456-7890` = **2** (tel href + text),
+  `hello@stratos.dev` = **3** (terminal line + mailto href + text),
+  `800 NW 6th Ave, Portland, OR 97209` = 1; each testimonial name =
+  2 (figcaption + avatar `alt`), `“`/`”` = 3, `Active Teams` = 1.
+- Landmark census: sections = **6** (hero, stats, features,
+  testimonials, faq, cta — the footer is `<footer id="contact">`),
+  h1 = 1, h2 = 4, h3 = **14** (features 6 + footer columns 3 + faq
+  5), h4/h5/h6 = 0, `<nav>` = 4 (desktop + 3 footer columns),
+  `<ul>` = 3, tight `<li>` = 12, `<figure>` = `<blockquote` = 3,
+  imgs = **3** (all seeded `stratos-1|2|3/96/96`, all lazy, 0 eager,
+  0 preloads), one DM Sans Google Fonts link + 2 preconnects
+  (`family=DM+Sans:ital,opsz,wght@…`), `<dl` = 1.
+- Light SSR: `aria-label="Switch to dark mode"` = 1, Moon path = 1,
+  `d="M12 2v2"` = 0 and `<circle cx="12" cy="12" r="4"` = 0 (the Sun
+  only ships client-side), the Cloud tile = **2** (navbar + footer
+  brand), ArrowRight = **2** (hero + CTA), no hamburger
+  (`aria-label="Open menu"` = 0).
+- FAQ island SSRs **none open**: `aria-expanded="false"` = 5,
+  `"true"` = 0, no answer text, five `m6 9 6 6 6-6` chevrons.
+- Feature geometries: `<ellipse` = **1** (the Database chip — the
+  page's only ellipse), Rocket/Zap/HardDrive/Container/Scale paths =
+  1 each; footer glyphs Phone path / Mail rect / MapPin `r="3"`
+  circle = 1 each; the three filled brand paths = 1 each.
+- Five class sets resolved with the **real `tailwind-merge`**
+  (scratch script using the repo's exact ButtonLink component order):
+  navbar `size="sm"` + `rounded-lg px-5` ×1 and the four static
+  anchors ×1 each. The React reference never passes `variant`, so
+  every static anchor resolves from the default **primary** variant —
+  the hero secondary therefore keeps `bg-primary-600` and
+  `focus-visible:ring-primary-500/40` under its `border-2
+border-white/15` classes (asserted verbatim, each = 1).
+- The credit line ships its space: `More templates at <a
+href="https://www.componentdock.com/"` = 1, `More templates at<a`
+  = 0 (the `{' '}` expression before `<a>`); the h1 ships
+  `Deploy at the <span` = 1 and `Deploy at the<span` = 0 (the same
+  `{' '}` trick before the gradient span).
+- CSS: the full indigo ramp ships (50–950, `#1e1b4b` included — the
+  shared `tokens.css` stops at 700, the app block adds 800/900/950),
+  sky `#38bdf8` present, `--font-sans:"DM Sans"` and the shared Inter
+  default absent, `.dark\:bg-gray-950` / `.dark\:bg-gray-900`
+  variants present.
+
+Iteration 111 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/stratos`: Navbar / Hero / Stats /
+  Features / Testimonials / Faq / Cta / Footer / BrandIcon): **exactly
+  two islands** ship — `Navbar` (`client:load`: Cloud tile +
+  "Stratos" wordmark → `#home`, five desktop links Products / Pricing
+  / About / Blog / Contact in `hidden lg:flex` — **the reference
+  ships no mobile menu** — "Get Started Free" ButtonLink → `#cta`,
+  Moon/Sun dark flip toggling `.dark` on `<html>`, ships light) and
+  `Faq` (`client:load`: the whole `#faq` — five-question accordion,
+  **none open first**, `aria-expanded` only, ChevronDown rotates).
+  Static `.astro` bands: **hero** (`#home`:
+  `from-gray-950 via-primary-950 to-gray-950` gradient with two blur
+  orbs, pulsing-dot badge "Trusted by 10,000+ developers worldwide",
+  h1 "Deploy at the Speed of Light" with the `from-primary-400
+to-accent-400` gradient span, blurb, "Start Deploying Free" +
+  "View Documentation" CTAs, the 4-stat dl, and the `stratos — zsh`
+  terminal with traffic-light dots and an 11-line transcript),
+  **stats** (aria-label "Company statistics", border-y: 500K+ / 40+
+  / 99.99% / 10K+), **features** (`#services`: "Products" pill, H2
+  "Everything You Need to Ship", 6 cards — App Hosting / Managed
+  Databases / Edge Functions / Object Storage / Container Registry /
+  Load Balancing via `Icon.astro`), **testimonials**
+  (`#testimonials`: 3 quote figures with seeded
+  `stratos-1|2|3/96/96` avatars — the reference has **no carousel**),
+  **CTA** (`#cta`, aria-label "Start deploying", indigo gradient,
+  "Ready to Ship Faster?"), **footer** (`id="contact"`,
+  `bg-gray-900`: Cloud brand block, blurb, phone / email / address,
+  GitHub / Twitter / LinkedIn → `#home` via `BrandIcon.astro`,
+  Products / Developers / Company navs all → `#home` (12 links),
+  `© 2026 Stratos. All rights reserved.` + Privacy / Terms / Style
+  Guide, `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): indigo ramp `#eef2ff 50 → #e0e7ff 100 → #c7d2fe 200 →
+#a5b4fc 300 → #818cf8 400 → #6366f1 500 → #4f46e5 600 → #4338ca
+700 → #3730a3 800 → #312e81 900 → #1e1b4b 950` redeclared after
+  shared `tokens.css` (this design IS indigo — the shared 50–700
+  values match, the app block adds 800/900/950 for the hero
+  gradient), accent sky `#38bdf8`, surfaces paper `#f9fafb` / ink
+  `#111827` / body `#6b7280` / muted `#9ca3af` / night `#030712` /
+  carbon `#111827` / slate `#1f2937`, `@theme static` +
+  `@custom-variant dark`, **DM Sans** in one Google Fonts link
+  (`--font-sans` asserted, shared Inter absent). Live re-probe at
+  prep: `https://preview.colorlib.com/theme/cloudnest/` → HTTP 200,
+  64,602 B; stylesheet `Base.Br5w7dWI.css` → 65,014 B sha256
+  `e21f2a892cfd07e99965c489064669301bf0e659a37ba184a15ef8a6bad63569`
+  — byte-identical to the React prep's hash — carrying `#6366f1` ×9,
+  `#4f46e5` ×18, `#4338ca` ×6, `#818cf8` ×12, `#a5b4fc` ×4, `#38bdf8`
+  ×2, `#030712` ×6, `#111827` ×12, `#1f2937` ×11 and `DM Sans`; the
+  hero's `#1e1b4b` stop = **0 hits** in the live sheet, exactly as
+  the React prep recorded — the port follows the React app 1:1.
+- Spec `openspec/specs/template-stratos` (11 requirements / 16
+  scenarios / 12-item checklist — 11 `[x]` + the provenance item
+  `[ ]`); TEMPLATES.md — Cloudnest line 139 → `[x]` (duplicates 2991
+  / 3135 stay `[ ]`); README → 2928 total · done 146 · wip 0 · todo
+  2782; PIPELINE.md → iteration 111.
+
+## Previous gates (measured 2026-12-18, iteration 110 — `apps/parapet`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
 | ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
