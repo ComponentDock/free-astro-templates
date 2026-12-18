@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 117 (2026-12-18). Iteration 0 = bootstrap (reference port
+- **Iteration:** 118 (2026-12-18). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -58,11 +58,170 @@
   `apps/parapet`; iteration 111 = `apps/stratos`; iteration 112 =
   `apps/kreativ`; iteration 113 = `apps/shutter`; iteration 114 =
   `apps/keyhaven`; iteration 115 = `apps/podium`; iteration 116 =
-  `apps/sanctuary`; iteration 117 = `apps/ticker`.
-- **Current template:** `apps/ticker` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/sanctuary`; iteration 117 = `apps/ticker`; iteration 118 =
+  `apps/sapor`.
+- **Current template:** `apps/sapor` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 117 — `apps/ticker`)
+## Last gates (measured 2026-12-18, iteration 118 — `apps/sapor`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 119 passed, 0 failed (all previous specs + `template-sapor`)                                                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; sapor = 21 files) | 0 errors, 0 warnings, 0 hints ×119 apps + `packages/ui` `tsc --noEmit`; sapor re-measured standalone = 0/0/0 (`Result (21 files)`)                                                                                                      |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                                          |
+| Tests + coverage | `npx vitest run`                                          | 407 test files, 2246/2246 passed; coverage statements 100% (3563/3563), branches 100% (1442/1442), functions 100% (1836/1836), lines 100% (3243/3243) — "No files with missing coverage", 302 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                           | exit 0; all 119 apps built (`find apps -path '*/dist/index.html'` = 119); `apps/sapor` 1 page → `dist/index.html` (39,453 B)                                                                                                            |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 23:09:45` → `GATE_END 23:41:41` ≈ 31.9 min — the lockfile
+change re-triggered Vite's dependency re-optimization per app; the
+vitest phase `Start 23:37:13`, `Duration 267.83s`). The FIRST gate
+attempt passed — no gate was ever weakened or re-run. Standalone
+re-runs after the gate: sapor `npx astro check` = 0/0/0 (21 files),
+`npx eslint .` = exit 0, `npx prettier --check` on apps/sapor + spec +
+TEMPLATES.md + README.md + PIPELINE.md = clean, `npx openspec validate
+--specs` = 119 passed / 0 failed, `find apps -path '*/dist/index.html'`
+= 119, provenance sweeps `grep -ri -e colorlib -e 'flavor-6' -e
+'la tavola' apps/sapor` (excl. node_modules/dist/.astro) = **0 hits**
+(exit 1) / filename sweep = **0 files**. Sapor's five test files (24
+tests) were run standalone first: the four island files (Glyph 2 +
+Navbar 4 + Reservation 4 + NewsletterForm 2) ran **11/12 on the first
+run** — one assertion fix (see below) — then 12/12; the build-output
+test ran **12/12 on its first execution** (every assertion came from
+three scratch census scripts against the real `dist/`; four
+assertions were re-measured and corrected against those censuses
+before that first run), **24/24 after Prettier + rebuild**, then once
+more inside the gate (407 files / 2246 tests).
+
+One first-run test fix (a measurement bug in the test itself, never a
+gate weakening): the newsletter test asserted `getByRole('form')`, but
+a `<form>` only exposes the `form` role when it has an accessible name
+— replaced with `getByLabelText('Email address')`.
+
+Iteration 118 build-output gotchas (assertions vs the real `dist/`):
+
+- The two island submit buttons carry the shared `Button`'s
+  `disabled:cursor-not-allowed disabled:opacity-50` segment — the
+  pre-authored class sets were re-read from the real `dist/` (the
+  scratch resolver had modelled `ButtonLink`, not `Button`) and both
+  ship verbatim; the four `ButtonLink`/`Badge` sets matched the
+  pre-computed strings on the first measurement.
+- Apostrophes ship **raw** in both `.astro` literal text and island SSR
+  here (`Chef's Selections`, `Chef's Pick`, `Don't just…` — the
+  `&#39;`/`&amp;` entity forms = 0), while `Reviews &amp; Testimonials`
+  ships the entity (authored `&amp;`); no `<!-- -->` text separators
+  ship anywhere (`<!-- -->` = 0) and React 19 writes `noValidate`
+  (camelCase; `novalidate` = 0).
+- Images: 15 `<img>` total (hero 1 + dishes 4 + testimonial avatars 2
+  - gallery 8) but only **14** `loading="lazy"` — the hero sets none,
+    as the reference does; **0** preloads, **0** eager.
+- Anchor census (measured): `#home` = **10** (navbar wordmark + 2 nav
+  copies of Home + footer wordmark + footer Quick Link + 2 legal +
+  3 socials) with `id="home"` = 1, `#menu` = 4, `#about` = 4
+  (incl. the hero scroll arrow), `#gallery` = 3, `#reservations` =
+  **6** (nav ×2 + navbar CTA ×2 + hero + footer Quick Links),
+  `#main` = 0 (no skip link in the reference), `href="#"` = 0,
+  `target="_blank"` = 0.
+- Landmark/copy census: sections = 6 (hero, about, menu, testimonials,
+  gallery static + reservations island), h1 = 1, h2 = 5 (4 static +
+  island), h3 = **7** (menu dishes 4 + footer columns 3), h4/h5/h6 =
+  0, `<nav>` = 1, `<ul>` = 3, tight `<li>` = **15** (contact 3 +
+  Quick Links 5 + Hours 7), `<figure>` = `<blockquote` = 2, labels =
+  8 (7 fields + newsletter sr-only), inputs = 5, selects = 2,
+  textareas = 1, options = **15** (time 1+5, guests 1+8), buttons =
+  3 (hamburger + 2 submits), `<astro-island` = 3 / `client="load"` =
+  3 / `props="{}"` = 3, `role="status"` = **0** (both islands SSR
+  their empty states), `aria-expanded="false"` = 1 / `"true"` = 0,
+  `data-variant="transparent"` = 1 / `"solid"` = 0, the always-present
+  drawer ships
+  `id="mobile-menu" class="border-t border-gray-100 bg-white px-4 py-4 lg:hidden hidden"`.
+- Copy: `Reserve a Table` = 3 flat and `>Reserve a Table</a>` = 3
+  (navbar island ×2 + hero), `View Our Menu` = 1, `since 1985` = 2,
+  `Burrata`/`Tiramisu` = 2 each (name + alt), the four prices = 1
+  each, `>Our Menu</` tight = **1** (the other flat hit is the hero
+  CTA's "View Our Menu"), `5:00 PM – 10:00 PM` = 4, `© 2026 Sapor.
+All rights reserved.` = 1, `More templates at <a` = 1 /
+  `More templates at<a` = 0, `“`/`”` = 2 each.
+- Geometry counts: UtensilsCrossed path1 = **2** (navbar island +
+  footer), closed hamburger Menu `d="M4 5h16"` = 1 and X = 0,
+  ArrowDown 2 paths = 1 each, Star path = **10** (2 figures × 5) with
+  `fill-current` = 10, Phone / Mail path / Mail `<rect x="2" y="4"…>`
+  / MapPin path / MapPin `r="3"` circle / Clock `r="10"` circle /
+  Clock path = 1 each, Send path = 1 (newsletter island), the three
+  brand paths = 1 each, `aria-label="5 out of 5 stars"` = 2,
+  `aria-label="Sapor home"` = 2, `aria-label="Subscribe"` = 1.
+- Head: one Google Fonts link with raw `&family=` ×1 / `&amp;family=`
+  = 0, both preconnects, `<html lang="en" class="scroll-smooth">` = 1,
+  `class="dark` = **0** (no dark mode ships).
+- CSS (25,847 B): the full red ramp `#fef2f2` … `#7f1d1d` (10 hexes)
+  ships, the shared indigo (`#6366f1` / `#4f46e5` / `#4338ca` /
+  `#eef2ff` / `#e0e7ff`) is **absent** (the app `@theme static`
+  overrides every shared primary key), `Playfair Display` +
+  `Inter` + `.font-serif` + `.scroll-smooth` present, and the
+  class-based `.dark\:bg-gray-800` / `.dark\:text-gray-300` rules
+  exist but are inert (nothing toggles `.dark`).
+
+Iteration 118 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/sapor`: Navbar / Hero / About / Menu /
+  Testimonials / Reservation / Gallery / Footer / social-icons):
+  **exactly THREE `client:load` islands** ship — `Navbar` (fixed
+  header: UtensilsCrossed tile + "Sapor" wordmark → `#home`, five
+  desktop links Home/Menu/About/Gallery/Contact → `#reservations`,
+  desktop-only "Reserve a Table" ButtonLink, hamburger + the
+  always-present `#mobile-menu` drawer closing on link/CTA click, and
+  the transparent → `bg-white/95 shadow-sm backdrop-blur-sm` scroll
+  flip mirroring `data-variant` past `scrollY > 10`), `Reservation`
+  (whole `#reservations` band — the ONLY dark section — seven-field
+  `noValidate` form with zod validation: six field errors on invalid
+  submit, `role="status"` confirmation naming the visitor on valid,
+  form replaced by the confirmation) and `NewsletterForm` (the footer's
+  subscribe form: empty submit does nothing, an email flips it to
+  `role="status"` "Thanks for subscribing!"). Static `.astro` bands:
+  **hero** (`#home`: `min-h-[90vh]` seeded `sapor-1/1920/1080` at
+  `opacity-60` under `bg-black/50`, red uppercase eyebrow "Welcome to
+  Sapor", white serif h1 "Authentic Italian Cuisine", sub, both
+  resolved ButtonLink CTAs, ArrowDown scroll link → `#about`),
+  **about** (`#about`: "A Family Tradition of Excellence" + two
+  history paragraphs + 3 serif red stats 40+ / 50K+ / 4.9), **menu**
+  (`#menu`: eyebrow "Our Menu" + "Chef's Selections" + 4 dish cards,
+  seeded `sapor-2…5/800/600` lazy, prices in red, the shared Badge's
+  resolved class set as plain markup on the Burrata "Chef's Pick"),
+  **testimonials** (2 figures, 5 Stars each via `Icon.astro` with
+  `fill-current`, seeded `sapor-6|7/100/100` lazy avatars), **gallery**
+  (`#gallery`: "A Glimpse of Sapor" + 8 seeded `sapor-10…17/800/600`
+  lazy tiles in a 2/3/4-col grid) and **footer** (`bg-gray-900`: brand
+  block + phone/mail/address rows + 3 socials → `#home` via
+  `BrandIcon.astro`, Quick Links → section anchors, the 7-row Hours
+  table, the Newsletter island, "© 2026 Sapor. All rights reserved." +
+  Privacy/Terms → `#home`, `More templates at{' '}` Component Dock
+  credit → `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep):
+  red primary `--color-primary-50 #fef2f2` → `900 #7f1d1d` (600
+  `#dc2626` brand/button fill, 700 `#b91c1c` hover, 400 `#f87171`
+  eyebrow), `@theme static` (shared indigo fully pruned) +
+  `@custom-variant dark` (inert — no toggle ships), **Playfair
+  Display** (`--font-serif`) + **Inter** (`--font-sans`) in one Google
+  Fonts link, `<html class="scroll-smooth">`. Live re-probe at prep:
+  `https://preview.colorlib.com/theme/flavor/` → HTTP 200, 59,552 B
+  (the exact size the React prep recorded); stylesheet
+  `Base.Cdu-mown.css` → 45,097 B sha256
+  `07d43ef09429e448df6b29894ed45723cf2d6822081a93fb0dd98eae6640d2b7`
+  — identical to the hash the React prep recorded — carrying the red
+  scale (`#dc2626` ×10, `#b91c1c` ×5, `#f87171` ×5, `#ef4444` ×5,
+  `#fee2e2` ×2, `#fca5a5` ×3) + `Playfair Display` + `Inter`;
+  `#7f1d1d` absent from the live sheet exactly as the React prep
+  recorded, indigo `#6366f1`/`#4f46e5`/`#eef2ff` = 0 — the port
+  follows the React app 1:1.
+- Spec `openspec/specs/template-sapor` (11 requirements / 16 scenarios
+  / 17-item checklist, all `[x]`); TEMPLATES.md — "Flavor 6" appears
+  3×, line 146 → `[x]`, duplicates 1863 / 2998 stay `[ ]`; README →
+  2928 total · done 153 · wip 0 · todo 2775; PIPELINE.md → iteration 118.
+
+## Previous gates (measured 2026-12-18, iteration 117 — `apps/ticker`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                  |
 | ---------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
