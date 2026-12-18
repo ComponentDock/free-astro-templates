@@ -1,0 +1,73 @@
+---
+/**
+ * Hero — static `#home` band: the seeded construction photo under the
+ * `gray-900/80` navy overlay, the pulsing-dot acceptance badge, the
+ * level-1 headline with the amber span, the blurb, both CTAs
+ * (ArrowRight lucide geometry via Icon.astro) and the four-stat dl.
+ */
+import Icon from './Icon.astro'
+
+const arrowRightPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+
+const stats = [
+  { value: '500+', label: 'Projects Completed' },
+  { value: '25+', label: 'Years Experience' },
+  { value: '98%', label: 'On-time Delivery' },
+  { value: '12', label: 'Industry Awards' },
+]
+---
+
+<section id="home" class="relative overflow-hidden">
+  <div class="absolute inset-0 -z-10">
+    <img
+      src="https://picsum.photos/seed/parapet-1/1920/1080"
+      alt=""
+      class="h-full w-full object-cover"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gray-900/80" aria-hidden="true"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 lg:px-8 lg:py-40">
+    <div class="mx-auto max-w-4xl">
+      <p class="inline-flex items-center gap-2 rounded-full border border-primary-500/30 bg-primary-500/10 px-4 py-1.5 text-sm font-medium text-primary-300">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-primary-500"></span>
+        </span>
+        Trusted by 500+ clients since 1998
+      </p>
+      <h1 class="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-7xl">
+        Building Tomorrow's <span class="text-primary-400">Landmarks</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-300 sm:text-xl">
+        We deliver exceptional quality construction for residential and commercial projects. From
+        concept to completion, our expert team ensures every detail meets the highest standards.
+      </p>
+      <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-lg bg-primary-600 px-8 py-4 text-base font-medium text-white shadow-lg shadow-primary-600/25 transition-all hover:bg-primary-700"
+        >
+          Get Free Estimate
+          <Icon paths={arrowRightPaths} class="h-5 w-5" />
+        </a>
+        <a
+          href="#projects"
+          class="inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 focus-visible:ring-primary-500/40 h-10 rounded-lg border-2 border-white/20 px-8 py-4 text-base font-medium text-white transition-all hover:border-white/40 hover:bg-white/5"
+        >
+          View Our Projects
+        </a>
+      </div>
+
+      <dl class="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-8 border-t border-white/10 pt-10 sm:grid-cols-4">
+        {stats.map((stat) => (
+          <div>
+            <dd class="text-3xl font-bold text-primary-400 lg:text-4xl">{stat.value}</dd>
+            <dt class="mt-1 text-sm text-gray-400">{stat.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

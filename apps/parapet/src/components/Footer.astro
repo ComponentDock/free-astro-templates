@@ -1,0 +1,105 @@
+---
+/**
+ * Footer — static contentinfo on the dark surface: brand block with the
+ * HardHat tile, blurb, three socials (LinkedIn / X / Facebook inline
+ * filled paths), three link-column navs (all → `#home`, as in the
+ * reference), the bottom bar (copyright, Privacy / Terms / Style Guide)
+ * and the Component Dock credit line.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+
+const columns: { title: string; links: string[] }[] = [
+  {
+    title: 'Services',
+    links: ['Residential', 'Commercial', 'Renovation', 'Project Management'],
+  },
+  {
+    title: 'Company',
+    links: ['About', 'Team', 'Careers', 'News'],
+  },
+  {
+    title: 'Support',
+    links: ['Contact', 'FAQ', 'Safety Policy', 'Certifications'],
+  },
+]
+
+const socials: { label: string; name: 'facebook' | 'linkedin' | 'x' }[] = [
+  { label: 'LinkedIn', name: 'linkedin' },
+  { label: 'X', name: 'x' },
+  { label: 'Facebook', name: 'facebook' },
+]
+
+const hardHatPaths = [
+  'M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5',
+  'M14 6a6 6 0 0 1 6 6v3',
+  'M4 15v-3a6 6 0 0 1 6-6',
+]
+const hardHatRects = [{ x: 2, y: 15, width: 20, height: 4, rx: 1 }]
+---
+
+<footer class="bg-gray-950 pt-16 text-gray-300 lg:pt-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <p class="flex items-center gap-2 text-lg font-bold text-white">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600 text-sm font-extrabold text-white">
+            <Icon paths={hardHatPaths} rects={hardHatRects} class="h-4 w-4" />
+          </span>
+          Parapet
+        </p>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-gray-400">
+          Premium construction services delivering exceptional quality for residential and
+          commercial projects.
+        </p>
+        <div class="mt-6 flex gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-800 text-gray-400 transition-colors hover:bg-primary-600 hover:text-white"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">{column.title}</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="text-gray-400 transition-colors hover:text-primary-400">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-800 py-6 text-sm text-gray-500 sm:flex-row">
+      <p>© 2026 Parapet. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#home" class="transition-colors hover:text-primary-400">
+          Privacy Policy
+        </a>
+        <a href="#home" class="transition-colors hover:text-primary-400">
+          Terms of Service
+        </a>
+        <a href="#home" class="transition-colors hover:text-primary-400">
+          Style Guide
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

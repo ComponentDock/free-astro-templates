@@ -1,0 +1,108 @@
+---
+/**
+ * Process — static `#process` band: centered heading block and the four
+ * numbered process cards (MessagesSquare / ClipboardList / Hammer /
+ * KeyRound geometries via Icon.astro).
+ */
+import Icon from './Icon.astro'
+
+const messagesSquarePaths = [
+  'M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z',
+  'M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1',
+]
+const clipboardListPaths = [
+  'M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2',
+  'M12 11h4',
+  'M12 16h4',
+  'M8 11h.01',
+  'M8 16h.01',
+]
+const clipboardListRects = [{ x: 8, y: 2, width: 8, height: 4, rx: 1 }]
+const hammerPaths = [
+  'm15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9',
+  'm18 15 4-4',
+  'm21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5',
+]
+const keyRoundPaths = [
+  'M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z',
+]
+const keyRoundCircles = [{ cx: 16.5, cy: 7.5, r: 0.5 }]
+
+type Step = {
+  number: string
+  title: string
+  description: string
+  paths: readonly string[]
+  rects?: readonly { x: number; y: number; width: number; height: number; rx?: number }[]
+  circles?: readonly { cx: number; cy: number; r: number }[]
+}
+
+const steps: Step[] = [
+  {
+    number: '01',
+    title: 'Consultation',
+    description:
+      'We meet to discuss your vision, requirements, budget, and timeline to ensure perfect alignment from day one.',
+    paths: messagesSquarePaths,
+  },
+  {
+    number: '02',
+    title: 'Planning',
+    description:
+      'Detailed blueprints, engineering specs, permits, and a comprehensive project timeline with clear milestones.',
+    paths: clipboardListPaths,
+    rects: clipboardListRects,
+  },
+  {
+    number: '03',
+    title: 'Construction',
+    description:
+      'Expert execution with rigorous quality checkpoints, regular progress updates, and transparent communication.',
+    paths: hammerPaths,
+  },
+  {
+    number: '04',
+    title: 'Handover',
+    description:
+      'Final inspection, quality assurance walkthrough, complete documentation, and confident project delivery.',
+    paths: keyRoundPaths,
+    circles: keyRoundCircles,
+  },
+]
+---
+
+<section id="process" class="bg-gray-50 py-20 lg:py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+        Our Process
+      </p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        How We Build
+      </h2>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">
+        Our proven four-step process ensures every project is delivered on time, on budget, and to
+        the highest quality standards.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step) => (
+        <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-800">
+          <div class="flex items-center justify-between">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400">
+              <Icon paths={step.paths} rects={step.rects} circles={step.circles} class="h-6 w-6" />
+            </span>
+            <span class="text-3xl font-extrabold text-gray-200 dark:text-gray-700">
+              {step.number}
+            </span>
+          </div>
+          <h3 class="mt-5 text-lg font-semibold text-gray-900 dark:text-white">{step.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {step.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
