@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 112 (2026-12-18). Iteration 0 = bootstrap (reference port
+- **Iteration:** 117 (2026-12-18). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -58,11 +58,165 @@
   `apps/parapet`; iteration 111 = `apps/stratos`; iteration 112 =
   `apps/kreativ`; iteration 113 = `apps/shutter`; iteration 114 =
   `apps/keyhaven`; iteration 115 = `apps/podium`; iteration 116 =
-  `apps/sanctuary`.
-- **Current template:** `apps/sanctuary` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/sanctuary`; iteration 117 = `apps/ticker`.
+- **Current template:** `apps/ticker` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 116 — `apps/sanctuary`)
+## Last gates (measured 2026-12-18, iteration 117 — `apps/ticker`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                  |
+| ---------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 118 passed, 0 failed (all previous specs + `template-ticker`)                                                                                                                                                                           |
+| Astro check      | `npm run check` (`astro check` per app; ticker = 23 files) | 0 errors, 0 warnings, 0 hints ×118 apps + `packages/ui` `tsc --noEmit`; ticker re-measured standalone = 0/0/0 (`Result (23 files)`)                                                                                                     |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                                          |
+| Tests + coverage | `npx vitest run`                                           | 402 test files, 2222/2222 passed; coverage statements 100% (3493/3493), branches 100% (1402/1402), functions 100% (1807/1807), lines 100% (3178/3178) — "No files with missing coverage", 298 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                            | exit 0; all 118 apps built (`find apps -path '*/dist/index.html'` = 118); `apps/ticker` 1 page → `dist/index.html` (115,073 B)                                                                                                          |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 20:58:57` → `GATE_END 21:34:47` ≈ 35.8 min — the lockfile
+change re-triggered Vite's dependency re-optimization per app; the
+vitest phase `Start 21:29:57`, `Duration 289.10s`). The FIRST gate
+attempt passed — no gate was ever weakened or re-run. Standalone
+re-runs after the gate: ticker `npx astro check` = 0/0/0 (23 files),
+`npx eslint .` = exit 0, `npx openspec validate --specs` = 118 passed
+/ 0 failed, `find apps -path '*/dist/index.html'` = 118. Ticker's four
+test files (24 tests) were run standalone first: the three island
+files (Glyph 3 + Navbar 7 + Faq 4 = **14/14 on the first run**) and
+the build-output test (**10/10 on its first run** — every assertion
+was measured against the real `dist/` with three scratch census
+scripts before the file was written), **24/24 again after Prettier +
+rebuild**, then once more inside the gate (402 files / 2222 tests).
+Provenance sweeps `grep -ri -e colorlib -e financeflow apps/ticker`
+(excl. node_modules/dist/.astro) = **0 hits** (exit 1) / filename
+sweep = **0 files**; Prettier `--check` on apps/ticker + spec = clean;
+the lockfile registers the workspace (`grep -c
+'free-astro-templates/ticker' package-lock.json` = 2).
+
+Two en-route fixes BEFORE any gate (both root causes, no gate was
+weakened): (1) the Navbar island's guarded initializer was written
+`typeof window !== 'undefined' && …`, which SSRs the LIGHT state while
+the page ships `<html class="dark">` — flipped to
+`typeof window === 'undefined' || …` so the build-time render ships the
+default dark state (Sun glyph) exactly like the React reference's
+`useState(() => localStorage.getItem('ticker-theme') !== 'light')`;
+(2) the Markets `.astro` map omitted the `circles` prop on the Icon
+call, dropping BrainCircuit's four `r=".5"` dots — added, then
+re-measured (`r=".5"` = 4).
+
+Iteration 117 build-output gotchas (assertions vs the real `dist/`):
+
+- Dark-by-default page: `<html lang="en" class="dark">` ships, and the
+  Navbar island SSRs `dark=true` → Sun rays `d="M12 2v2"` = 1 + centre
+  circle = 1, Moon path = **0**, closed hamburger Menu `d="M4 5h16"` = 1,
+  X `d="M18 6 6 18"` = **0**. `aria-expanded="false"` = **9** (8 FAQ
+  triggers + hamburger), `"true"` = 0, `rotate-180` = 0 (the accordion
+  chevron only rotates client-side), the always-present drawer ships
+  `… lg:hidden dark:border-gray-800 dark:bg-gray-950 hidden` (twMerge
+  keeps both classes).
+- Two islands only (`<astro-island` = 2, `client="load"` = 2): Navbar +
+  Faq. The Faq island SSRs its h2, so the h2 census is 7 (markets,
+  courses, mentors, testimonials, pricing, cta are static + the faq
+  island) and `<section>` = 9.
+- Ticker strip: `role="list"` = 1, `role="listitem"` = **12** (six
+  items ×2 for the marquee), `class="ticker-animate` = 1,
+  `font-mono text-sm font-medium` = **36** (3 spans × 12),
+  `+2.4%`/`-0.3%`/`-1.5%` = **2 each** (duplicated row), positive
+  change class = 8, `text-danger-500` = 4.
+- `>4.9/5</span>` = **3** (hero social proof + two course cards rated
+  4.9), `from 2,847 traders` = 1; `Start Trading` = 5 flat —
+  `>Start Trading</a>` = 3 (navbar island ×2 + pricing featured) and
+  `Start Trading<svg` = 2 (hero + CTA banner); `>Sign in</a>` = 2.
+- Anchor census: `#home` = 22 (navbar + footer wordmarks + 17 footer
+  column links + 3 socials) with `id="home"` = 1 (the hero),
+  `#courses` = 10, `#mentors` = 15 (12 mentor socials + hero + nav ×2),
+  `#markets` = 2, `#pricing` = 16, `#faq` = 3, `#cta`/`#testimonials`
+  = **0** (nothing links them), `href="#"` = **0**, `target="_blank"`
+  = 0, `#main` = 0 (no skip link in the reference).
+- Landmark/copy census: h1 = 1, h2 = 7, h3 = **33** (markets 8 +
+  courses 5 + mentors 4 + pricing 3 + custom 1 + faq 8 + footer 4),
+  h4/h5/h6 = 0, `<nav>` = 1, `<ul>` = 7, tight `<li>` = 30,
+  `<figure>` = `<blockquote` = 3, imgs = **16** (hero 4 + courses 5 +
+  mentors 4 + testimonials 3 — all lazy, **0 eager, 0 preloads**), one
+  Google Fonts link + 2 preconnects with raw `&family=` ×2 and
+  `&display=swap` (`&amp` form = 0).
+- Geometry counts: CandlestickChart paths/rects = 3 (navbar island +
+  Stock Trading card + footer), Star = **45** (hero 5 + courses 25 +
+  testimonials 15), ArrowRight tail = 15 (hero 1 + markets 8 +
+  courses 5 + CTA 1), pricing Check = 13, FAQ chevron = 8, Quote
+  first path = 3, TrendingUp = 2 (hero pill + Prediction Markets),
+  Play = 5, DollarSign `<line>` = 1 (the page's only line — Icon.astro
+  gained a `lines` prop for it), BrainCircuit `r=".5"` = 4, brand
+  socials ×5 each (4 mentor cards + footer).
+- Eight ButtonLink class sets resolved with the real `tailwind-merge`
+  (scratch script, repo's exact ButtonLink cn order) and asserted
+  verbatim: navbar desktop ×1 + mobile ×1 (island SSR — React runs the
+  same merge), hero primary ×1 + outline ×1, pricing featured ×1 +
+  plain ×2 (Free + Elite) + custom ×1, CTA ×1.
+- Copy: `Ticker` = 9, `FAQ` = 2 (pill + the meta description),
+  `Prediction Markets` = 3, `Learn more` = 8, `Enroll` = 5,
+  `© 2026 Ticker. All rights reserved.` = 1, `More templates at <a` =
+  1 / `More templates at<a` = 0, `&ldquo;` = 3 (testimonial quotes).
+- CSS: amber ramp `#ebb25f` … `#713408` + success `#2ecb84`/`#1c985a`/
+  `#1e7f4e` + danger `#de3b3d` + surfaces `#f6f9fc`/`#08090a`/
+  `#030304` all ship (`@theme static`), the shared indigo
+  (`#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`/`#e0e7ff`) is **absent**
+  (pruned — no class references it), `Sora`/`JetBrains Mono`/`Inter` +
+  `font-display`/`font-mono` present, `ticker-scroll` keyframes +
+  `.ticker-animate` rule, `.dark\:bg-gray-950` variant; built CSS
+  31,668 B.
+
+Iteration 117 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/ticker`: TickerBar / Navbar / Hero /
+  StatsStrip / Markets / Courses / Mentors / Testimonials / Pricing /
+  Faq / CtaBanner / Footer / social-icons): **exactly TWO `client:load`
+  islands** ship — `Navbar` (CandlestickChart tile + "Ticker" wordmark
+  → `#home`, five desktop links Courses/Mentors/Markets/Pricing/About,
+  Moon/Sun dark flip toggling `.dark` + persisting `ticker-theme`
+  (default DARK — the page ships `<html class="dark">`), "Sign in"
+  `hidden sm:block`, gradient "Start Trading" → `#pricing`, hamburger +
+  always-present `#mobile-menu` closing on link/CTA click) and `Faq`
+  (whole `#faq` band — eight-question accordion, none open first,
+  `aria-expanded`, ChevronDown chip rotates 180°, answers render as
+  `<p>` only while open). Static `.astro` bands: **ticker bar** (six
+  mono price items ×2 for the 32s marquee), **hero** (`#home`: live
+  badge, gold-gradient "Millionaire Mentors" headline, both resolved
+  CTAs, 4-avatar stack + 5 stars + "4.9/5 from 2,847 traders", glass
+  "Live Portfolio" card — $124,723.45, +18.2% pill, green SVG chart
+  with gradient fill, BTC Long pill, 156/73%/2.4 stats), **stats
+  strip**, **markets** (8 cards), **courses** (5 cards, seeded
+  `ticker-1…5/800/450` lazy), **mentors** (4 cards, seeded
+  `ticker-11…14/200/200` lazy, green record pills, X/LinkedIn/GitHub
+  via `BrandIcon.astro`), **testimonials** (3 figures, seeded
+  `ticker-15…17/200/200` lazy), **pricing** (Free/Trader/Elite +
+  dashed custom card, resolved ButtonLink sets), **CTA**, **footer**
+  (brand blurb + 3 socials, Markets/Popular Courses/Company/Legal →
+  `#home`, copyright + risk disclaimer, `More templates at{' '}`
+  Component Dock credit).
+- Tokens (from the React port's `index.css`, re-probed live at prep):
+  amber primary `#ebb25f` → `#713408` (500 `#cc7800`, 600 `#ab5900`,
+  700 `#8f4700`), success/danger accents, paper/ink/night surfaces,
+  `@theme static` + `@custom-variant dark`, Sora (`--font-display`) +
+  Inter (`--font-sans`) + JetBrains Mono (`--font-mono`) in one Google
+  Fonts link; `.ticker-animate` marquee keyframes copied from the
+  reference's CSS. Live re-probe at prep:
+  `https://preview.colorlib.com/theme/financeflow/` → HTTP 200,
+  173,497 B; stylesheet `Base.KX0sDdux.css` → 55,018 B sha256
+  `e5b4aa3bf2e47456e0924e08ef479498cfe83b0a1cc354626c67aa76aac81f8f`
+  — byte-identical to the hash the React prep recorded — carrying 6 of
+  the 20 hex tokens (`#DE3B3D`, `#030304`, `#EEF2F7`, `#6D7277`,
+  `#191B1D`, `#08090A`) + `Sora`/`JetBrains Mono`; the amber scale is
+  absent from the live sheet exactly as the React prep recorded — the
+  port follows the React app 1:1.
+- Spec `openspec/specs/template-ticker` (16 requirements / 19
+  scenarios / 20-item checklist, all `[x]`); TEMPLATES.md —
+  "Financeflow" appears 3×, line 145 → `[x]`, duplicates 1833 / 2997
+  stay `[ ]`; README → 2928 total · done 152 · wip 0 · todo 2776;
+  PIPELINE.md → iteration 117.
+
+## Previous gates (measured 2026-12-18, iteration 116 — `apps/sanctuary`)
 
 | Gate             | Command                                                       | Result                                                                                                                                                                                    |
 | ---------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
