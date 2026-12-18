@@ -56,11 +56,209 @@
   `apps/forma`; iteration 107 = `apps/fade`; iteration 108 =
   `apps/mocha`; iteration 109 = `apps/dentora`; iteration 110 =
   `apps/parapet`; iteration 111 = `apps/stratos`; iteration 112 =
-  `apps/kreativ`.
-- **Current template:** `apps/kreativ` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/kreativ`; iteration 113 = `apps/shutter`.
+- **Current template:** `apps/shutter` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 112 — `apps/kreativ`)
+## Last gates (measured 2026-12-18, iteration 113 — `apps/shutter`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec             | `npx openspec validate --specs`                             | 114 passed, 0 failed (all previous specs + `template-shutter`)                                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; shutter = 31 files) | 0 errors, 0 warnings, 0 hints — the gate's check phase passed for all 114 apps + `packages/ui` `tsc --noEmit` (`GATE_EXIT=0`; npm workspaces check fails on the first error), shutter re-measured standalone = 0/0/0 (`Result (31 files)`) |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                                             |
+| Tests + coverage | `npx vitest run`                                            | 386 test files, 2123/2123 passed; coverage statements 100% (3305/3305), branches 100% (1305/1305), functions 100% (1715/1715), lines 100% (3004/3004) — "No files with missing coverage", 286 files fully covered, 1 empty file skipped    |
+| Build            | `npm run build`                                             | exit 0; all 114 apps built (`find apps -path '*/dist/index.html'` = 114); `apps/shutter` 1 page → `dist/index.html` (62,695 B)                                                                                                             |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+`GATE_START 11:21:43` → `GATE_END 11:52:30` ≈ 30.8 min — the lockfile
+change re-triggered Vite's dependency re-optimization per app; the
+vitest phase `Start 11:48:18`, `Duration 252.05s`). Standalone
+re-runs after the gate: shutter `npx astro check` = 0/0/0 (31 files),
+`npx eslint .` = exit 0, `npx prettier --check` on apps/shutter +
+spec + TEMPLATES.md + README.md clean, `npx openspec validate
+--specs` = 114 passed / 0 failed. Shutter's ten test files (51
+tests) were run standalone first: the nine island files (36 tests =
+**36/36 on the first run**) and the build-output test (**15/15
+after two first-run assertion fixes**, both measured against the real
+`dist/` with three scratch census scripts: `html.match(/<figure/g)`
+returns `null` when zero matches — needed `?? []` for `toHaveLength(0)`
+— and React 19 SSR ships the form attribute camel-cased as
+`noValidate`, not `novalidate`), then **51/51 after Prettier +
+rebuild**, then once more inside the gate. One `astro check` en-route
+problem: none (clean on first contact, 0/0/0). Provenance sweeps:
+`grep -ri -e colorlib -e elena-voss apps/shutter` (excl.
+node_modules/dist/.astro) = **0 hits** (exit 1), filename sweep
+(`-iname '*colorlib*' -o -iname '*elena*'`) = **0 files** — the source
+name does appear as **carried design copy** ("About Elena", the
+testimonial quote "Elena captured our wedding…", identical to the
+React reference and documented in the spec's faithfulness notes);
+Prettier `--check` clean. The lockfile registers the new workspace
+(`grep -c 'free-astro-templates/shutter' package-lock.json` = 2).
+
+Iteration 113 build-output gotchas (assertions vs the real `dist/`):
+
+- React-island SSR escapes what `.astro` literal text keeps:
+  `Let&#x27;s Create Together` (island h2) vs plain `life's most` /
+  `Harper's Bazaar` (about), `Sarah &amp; James Mitchell` (island)
+  vs raw `Services & Packages` / `Awards & Recognition` (.astro) —
+  assert the form each string actually ships as. The testimonial
+  blockquote carries React text separators: `“<!-- -->Elena captured
+our wedding…art.<!-- -->”`.
+- React 19 island SSR hoists `<link rel="preload" as="image">` for the
+  **12 island-rendered images** (portfolio 8 + before/after 4); the
+  two `.astro` images (hero, about) are **not** preloaded — so the
+  preload census is 12, not 0, and `src="https://picsum.photos/` = 14
+  (img tags) with `loading="lazy"` = 0 (the React reference sets no
+  loading attributes).
+- `Inquire More<svg` ships with **no space** (Astro trims the newline
+  before `<Icon>`, exactly like the reference's JSX) — assert
+  `>Inquire More<svg` = 3, not `>Inquire More</a>`.
+- Anchor census: `#home` = **5** (navbar wordmark + footer wordmark +
+  3 legal links — dangling, no `id="home"` target, reproduced 1:1),
+  `#portfolio` = 5 (navbar desktop + mobile + Gallery ×2 + hero CTA),
+  `#contact` = 8 (navbar ×2 + navbar CTA + mobile CTA + 3× Inquire
+  More + island Book a Session), `#about`/`#services`/`#testimonials`
+  = 2 each (navbar desktop + mobile), `href="#"` = 4 (Pricing/Blog ×
+  desktop + mobile), `#main` = 1, `#results`/`#faq` = 0 (nothing
+  links them).
+- Landmark census: h1 = 1, h2 = 7 (portfolio, about, services,
+  results, testimonials, faq, contact-island), h3 = **10** (about
+  awards 1 + services cards 3 + contact island 1 + faq questions 5),
+  h4 = 1 (footer "Explore"), h5/h6 = 0, `<section>` = **9**
+  (hero/stats/portfolio/about/services/results/testimonials/faq/
+  contact — the footer is `<footer>`), `<nav>` = 1, `<ul>` = 5
+  (about 1 + services 3 + footer socials 1), tight `<li>` = 18
+  (4 + 11 + 3), `<figure>` = **0** (the lightbox figure only renders
+  when open), `<blockquote>` = 1 (island SSRs the first quote),
+  `<img>` = 14, inputs 3 + select 1 + textarea 1 + options 5.
+- Island census: `<astro-island` = **10** across **9 components**
+  (Navbar/Stats/Portfolio/Testimonials/Faq/Contact/CookieConsent/
+  BackToTop one each + BeforeAfter ×2), `client="load"` = 10,
+  `props="{}"` = 8 (BeforeAfter carries seed/caption), one chunk per
+  component + `/_astro/BeforeAfter.` ×2.
+- Light-SSR states: `aria-expanded="false"` = **6** (hamburger + 5 FAQ
+  toggles), `"true"` = 0; `aria-pressed` true 1 / false 4 (portfolio
+  filters, All active); stats ship `data-counter="0+"` ×3 + `"0%"`
+  ×1; both sliders ship `aria-valuenow="50"` with
+  `clip-path:inset(0 50% 0 0)` + `left:50%`; contact island ships the
+  **empty form** (`role="status"` = 0, `role="alert"` = 0, no error
+  copy); FAQ ships **no** answer ids (`id="faq-answer-` = 0) and no
+  `rotate-45`; no lightbox (`role="dialog"` = 0, `aria-modal` = 0);
+  Moon path = 1, Sun `d="M12 2v2"` = 0, Menu `d="M4 5h16"` = 1, X
+  `d="M18 6 6 18"` = 0, mobile menu ships
+  `… lg:hidden hidden"`; back-to-top ships
+  `pointer-events-none opacity-0`.
+- Geometry counts: Camera = **3** (navbar + services Portrait Session
+  - footer, each with `<circle cx="12" cy="13" r="3"`), Award = 4
+    (about list, each with `<circle cx="12" cy="8" r="6"`), ArrowRight
+    tail `m12 5 7 7-7 7` = 3, `d="M5 12h14"` = **8** (3 ArrowRight + 5
+    FAQ Plus), `d="M12 5v14"` = 5 (Plus), Heart/Briefcase paths = 1
+    each (Briefcase rect ships as `<rect x="2" y="6" width="20"
+height="14" rx="2"` — Icon.astro's attribute order), Quote = 1,
+    ChevronLeft/ChevronRight = 1 each, Phone = **2** (detail card +
+    Call Now), Mail rect + MapPin circle = 1 each, ChevronsLeftRight =
+    2 (two sliders), ArrowUp = 1, brand socials = 1 each.
+- Five shared-component class sets resolved with the **real
+  `tailwind-merge`** (scratch script, repo's exact Button/ButtonLink
+  order) and asserted verbatim, each = 1: contact Call Now (outline),
+  contact Book a Session (`bg-primary-600` displaced by
+  `bg-accent-500`), island submit Button (`… sm:w-auto sm:px-10`),
+  CookieConsent Decline (outline) + Accept All (accent). The Results
+  eyebrow pill is plain markup carrying the shared Badge's resolved
+  set.
+- Copy counts: `Book a Session` = 3 (navbar desktop + mobile + contact
+  island), each nav label = 2 (desktop + mobile), `Inquire More` = 3,
+  `View Portfolio` = 1, each portfolio title = **3** (img alt +
+  overlay span + button aria-label), category tags = 2 per category
+  (two cards each; the filter pills are `<button>`s), each FAQ
+  question = 1, `hello@shutter.photo` = 2, `(555) 123-4567` = 1 +
+  `tel:+155****4567` = 2, `© 2026 Shutter. All rights reserved.` =
+  1, `opacity-0` = **9** (8 portfolio overlays + back-to-top).
+- CSS: the full stone ramp (`#fafaf9` … `#1c1917`) and amber ramp
+  (`#fffbeb` … `#78350f`) ship, the shared indigo (`#6366f1` /
+  `#4f46e5` / `#4338ca` / `#eef2ff`) is **absent** (the app `@theme
+static` overrides every shared primary key — same mechanism as
+  `apps/kreativ`'s fuchsia), `--font-sans:"DM Sans"` + `--font-serif:
+"Fraunces"` (shared Inter gone), and the class-based
+  `.dark\:bg-gray-950` / `.dark\:bg-gray-900` variants exist. One
+  Google Fonts link carries both families joined by a raw
+  `&family=` (asserted un-escaped) + 2 preconnects.
+- The credit line ships its space: `More templates at <a
+href="https://www.componentdock.com/"` = 1, `More templates at<a`
+  = 0 (the `{' '}` expression before `<a>`).
+
+Iteration 113 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/shutter`: Navbar / Hero / Stats /
+  Portfolio / About / Services / Results / BeforeAfter / Testimonials
+  / Faq / Contact / Footer / CookieConsent / BackToTop): **exactly
+  ten `client:load` islands across nine components** ship — every one
+  has genuine behaviour: `Navbar` (Camera tile + "Shutter" wordmark →
+  `#home`, eight desktop links Portfolio/About/Services/Testimonials/
+  Pricing `#`/Blog `#`/Gallery → `#portfolio`/Contact in
+  `hidden lg:flex`, "Book a Session" outline pill → `#contact`,
+  Moon/Sun dark flip toggling `.dark`, hamburger + always-present
+  `#mobile-menu` closing on click), `Stats` (IntersectionObserver +
+  rAF count-up 1600 ms ease-out, SSR zeroed), `Portfolio` (five
+  `aria-pressed` filter pills + masonry grid of eight cards + lightbox
+  closing on backdrop/close/Escape), `Testimonials` (six-quote
+  carousel, prev/next wrap-around, six dots with `aria-current`),
+  `Faq` (five-question accordion, none open first, Plus chip rotates),
+  `Contact` (Contact Details panel + five-field `noValidate` form —
+  five `role="alert"` errors, `role="status"` success naming the
+  visitor), `CookieConsent` (Decline/Accept All unmounts the region),
+  `BackToTop` (scrollY > 300 threshold + smooth scrollTo),
+  `BeforeAfter` ×2 (pointer-drag + arrow-key clip split, `role="slider"`
+  at 50%). Static `.astro` bands: **hero** (full-bleed
+  `shutter-hero/1920/1080` under the `from-black/75 via-black/45
+to-black/35` overlay, h1 "Capturing Moments That Last Forever"
+  (Fraunces), sub, ghost CTA "View Portfolio" → `#portfolio`), **stats**
+  (`border-y` chrome inside the island), **about** (`#about`: seeded
+  `shutter-about/600/700` photo, "About Elena", two bios (Vogue /
+  National Geographic / Harper's Bazaar), "Awards & Recognition" ×4
+  with Award glyphs), **services** (`#services`: three package cards —
+  Portrait Session / Wedding Coverage / Commercial — Camera/Heart/
+  Briefcase discs, serif prices From $350/$1,500/$800, 4/4/3 bullet
+  lists, "Inquire More" → `#contact` + ArrowRight), **results**
+  (`#results`: "Editing" eyebrow pill (shared Badge's resolved class
+  set as plain markup), "The Edit Makes the Shot", two BeforeAfter
+  islands), **footer** (`bg-primary-900`: Camera tile brand → `#home`,
+  blurb, Instagram / X / LinkedIn → external via `BrandIcon.astro`,
+  "Explore" legal column → `#home`, `© 2026 Shutter. All rights
+reserved.`, `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`). The page ships the reference's
+  skip link → `#main` and `<main id="main">`; title/description come
+  from the reference's index.html (the React app set `document.title`
+  via `useEffect`).
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): warm-stone ramp `#fafaf9 50 → #f5f5f4 100 → #e7e5e4 200 →
+#d6d3d1 300 → #a8a29e 400 → #78716c 500 → #57534e 600 → #44403c
+700 → #292524 800 → #1c1917 900` redeclared after shared
+  `tokens.css` (indigo asserted absent), amber accent ramp
+  `#fffbeb → #78350f` (500 `#f59e0b` CTA fill, 600 `#d97706` hover),
+  `@theme static` + `@custom-variant dark`, **Fraunces** (`--font-serif`)
+  - **DM Sans** (`--font-sans`) in one Google Fonts link
+    (`family=Fraunces:wght@400;500;600;700;800&family=DM+Sans:wght@
+400;500;600;700` + 2 preconnects). Live re-probe at prep:
+    `https://preview.colorlib.com/theme/elenavoss/` → HTTP 200, 77,449
+    B; stylesheet `Base.UfbsfXhY.css` → 63,624 B sha256
+    `852833330729a20b6ad25628b6db43f1fdb1af2c17bf0dcbe0bbd9e54770e7af`
+    — byte-identical to the hash the React prep recorded — carrying
+    `#1c1917` ×13, `#57534e` ×14, `#f59e0b` ×15, `#d97706` ×4,
+    `#fbbf24` ×3, `font-family:DM Sans` + `font-family:Fraunces`, with
+    indigo `#6366f1`/`#4f46e5`/`#eef2ff` = 0 and `#fffbeb` absent from
+    the live sheet (the app's `@theme static` declares it, as the React
+    port does) — the port follows the React app 1:1.
+- Spec `openspec/specs/template-shutter` (16 requirements / 26
+  scenarios / 18-item checklist — 16 `[x]` + the provenance item
+  `[ ]` + the assets item `[ ]`); TEMPLATES.md — Elena Voss line 141
+  → `[x]` (duplicates 2528 / 2993 stay `[ ]`); README → 2928 total ·
+  done 148 · wip 0 · todo 2780; PIPELINE.md → iteration 113.
+
+## Previous gates (measured 2026-12-18, iteration 112 — `apps/kreativ`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
 | ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
