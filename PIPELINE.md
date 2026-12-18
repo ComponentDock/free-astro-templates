@@ -54,11 +54,167 @@
   `apps/cortex`; iteration 103 = `apps/keynote`; iteration 104 =
   `apps/arlo`; iteration 105 = `apps/endpoint`; iteration 106 =
   `apps/forma`; iteration 107 = `apps/fade`; iteration 108 =
-  `apps/mocha`; iteration 109 = `apps/dentora`.
-- **Current template:** `apps/dentora` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/mocha`; iteration 109 = `apps/dentora`; iteration 110 =
+  `apps/parapet`.
+- **Current template:** `apps/parapet` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 109 — `apps/dentora`)
+## Last gates (measured 2026-12-18, iteration 110 — `apps/parapet`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 111 passed, 0 failed (all previous specs + `template-parapet`)                                                                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; parapet = 25 files) | 0 errors, 0 warnings, 0 hints — 111 `Result` blocks (every app) + `packages/ui` `tsc --noEmit` clean (exit 0)                                                                                                                           |
+| Lint             | `npx eslint .`                                              | exit 0, no output                                                                                                                                                                                                                       |
+| Tests + coverage | `npx vitest run`                                            | 370 test files, 2036/2036 passed; coverage statements 100% (3016/3016), branches 100% (1170/1170), functions 100% (1602/1602), lines 100% (2746/2746) — "No files with missing coverage", 269 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                             | exit 0; all 111 apps built (`find apps -path '*/dist/index.html'` = 111); `apps/parapet` 1 page → `dist/index.html` (59,298 B)                                                                                                          |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+`GATE_END 04:33:53`; the vitest phase `Start at 04:29:45`,
+`Duration 247.02s` — ≈30 min end to end, the lockfile change
+re-triggered Vite's dependency re-optimization per app). A separate
+re-run of `npm run check` afterwards reproduced **111 × `0 errors / 0
+warnings / 0 hints`** (`CHECK_EXIT=0`) and `npx eslint .` was re-run
+standalone (`ESLINT_EXIT=0`, no output). An earlier gate attempt was
+killed at ~2 min: Prettier still flagged **12** of this run's files, so
+they were formatted first (`npx prettier --write apps/parapet
+openspec/specs/template-parapet`; `--check` clean afterwards on app +
+spec + TEMPLATES.md + README.md + PIPELINE.md), `apps/parapet` rebuilt
+and its five test files re-run (**26/26 after Prettier + rebuild**)
+before the green gate. Parapet's test files were run standalone first:
+the four island files (Navbar 3, Testimonials 2, Faq 2, Contact 3 =
+**10/10 on the first run**) and the build-output test (**16/16 on its
+first run** — every assertion was measured against the real `dist/`
+with three scratch census scripts before the test was written, so zero
+assertion fixes were needed). `npx openspec validate --specs` run
+separately (111 passed, 0 failed). Provenance sweeps: `grep -ri -e
+colorlib -e buildcraft apps/parapet` (excl. node_modules/dist/.astro)
+= **0 hits** (exit 1), filename sweep (`-iname '*colorlib*' -o -iname
+'*buildcraft*'`) = **0 files**. The lockfile registers the new
+workspace (`grep -c 'free-astro-templates/parapet' package-lock.json`
+= 2).
+
+Iteration 110 build-output gotchas (assertions vs the real `dist/`):
+
+- The `&` in the copy ships **HTML-escaped**: the service card asserts
+  `>Renovation &amp; Remodeling</h3>` and the active review asserts
+  `Robert &amp; Maria Garcia` (the React JSX renders a raw `&`).
+- Anchor census: `#home` = **19** (navbar wordmark + 12 footer column
+  links + 3 bottom links + 3 socials), `#projects` = 2 (navbar + hero
+  secondary), `#contact` = 4 (navbar link + navbar CTA + hero primary +
+  CTA primary), `#services`/`#process`/`#about` = 1 each (navbar only),
+  `tel:5551234567` = 1 (the CTA only — navbar/hero use `#contact`), and
+  `#results`/`#testimonials`/`#faq` = **0** (nothing in the reference
+  links to them).
+- Landmark census: h1 = 1, h2 = 9, h3 = 26 (services 6 + projects 4 +
+  process 4 + contact 4 + footer 3 + faq 5), h4/h5/h6 = 0,
+  `<section>` = 11, `<nav>` = 4 (desktop + 3 footer columns), `<ul>` =
+  3, tight `<li>` = 12, `<figure>` = 3, `<blockquote>` = 1, imgs =
+  **9** (hero `parapet-1/1920/1080` is the only **eager** one + 4
+  projects + 4 before/after = 8 lazy, 0 preloads), one Outfit Google
+  Fonts link + 2 preconnects
+  (`family=Outfit:wght@300;400;500;600;700;800`).
+- Light SSR: `aria-label="Switch to dark mode"` = 1, the Moon path =
+  1, the Sun's `d="M12 2v2"` = **0** and `<circle cx="12" cy="12"
+r="4"` = 0 (the Sun only ships client-side — the Settings gear's
+  `r="3"` circle = 1 and the Clock's `r="10"` = 1), the HardHat
+  `<rect x="2" y="15" … rx="1"` = 2 (navbar + footer brand). No
+  hamburger (`aria-label="Open menu"` = 0).
+- Copy counts: `Get Free Estimate` = 2 in `flat` but
+  `>Get Free Estimate</a>` = **1** (the hero anchor puts the ArrowRight
+  geometry after the text, the CTA puts it before); `>About</a>` /
+  `>Contact</a>` = 2 each (navbar + footer column),
+  `>Services</a>` = 1 (the footer's Services is an h3); `Houston, TX`
+  = 2 (project location + the contact address line).
+- Static ButtonLink/Button class sets resolved with the **real
+  `tailwind-merge`** (scratch script using the repo's exact component
+  order) and asserted verbatim, each = 1: navbar `size="sm"` +
+  `rounded-lg px-5`, hero primary, hero secondary, CTA white, CTA
+  outline, island submit `Button`. The reference's two bordered
+  buttons ("View Our Projects", "Call Us Now") **keep
+  `bg-primary-600`** — `ButtonLink` defaults to the primary variant
+  and the JSX never overrides the fill; the port reproduces that 1:1.
+- The FAQ island SSRs **none open**: `aria-expanded="false"` = 5,
+  `"true"` = 0, no answer text ships, five `m6 9 6 6 6-6` chevrons.
+  The Testimonials island SSRs **only the first review**
+  (`Robert &amp; Maria Garcia` = 1, the other five names = 0) with
+  `“`/`”` = 1 and 5 filled Stars (`text-yellow-400` = 5, the lucide
+  Star path = 5). The Contact island ships the **empty state**:
+  `role="status"` = 0, `role="alert"` = 0, 3 inputs + 1 select (6
+  options) + 1 textarea.
+- CSS: the amber ramp (`#fffbeb` … `#78350f`) ships, indigo
+  `#4f46e5`/`#6366f1`/`#4338ca`/`#eef2ff` absent, `--font-sans:
+"Outfit"` (shared Inter gone), `.text-yellow-400` +
+  `--color-yellow-400:oklch(85.2% .199 91.936)` present, and the
+  class-based `.dark\:bg-gray-950` / `.dark\:bg-gray-900` variants
+  present.
+- The credit line ships its space: `More templates at <a
+href="https://www.componentdock.com/"` = 1, `More templates at<a` =
+  0 (the `{' '}` expression before `<a>`); the h1 ships
+  `Building Tomorrow's <span` = 1.
+- `FormEvent` is **deprecated** in this repo's `@types/react`
+  ("FormEvent doesn't actually exist") — `Contact.tsx` types the
+  handler as `SubmitEvent<HTMLFormElement>` (as `apps/dentora` does),
+  which keeps `astro check` at **0 hints**.
+
+Iteration 110 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/parapet`: Navbar / Hero / Stats /
+  Services / Projects / Results / Process / About / Testimonials /
+  Contact / Faq / Cta / Footer / BrandIcon): **exactly four islands**
+  ship — `Navbar` (`client:load`: HardHat tile + "Parapet" wordmark →
+  `#home`, five desktop links Services / Projects / Process / About /
+  Contact in `hidden lg:flex` — **the reference ships no mobile menu**
+  — "Get a Quote" ButtonLink → `#contact`, Moon/Sun dark flip toggling
+  `.dark` on `<html>`, ships light), `Testimonials` (`client:load`:
+  whole `#testimonials` — six-review carousel with prev/next
+  wrap-around, six dots, five filled Stars per active quote), `Faq`
+  (`client:load`: whole `#faq` — five-question accordion, **none open
+  first**, `aria-expanded` only) and `Contact` (`client:load`: whole
+  `#contact` — five-field `noValidate` quote form with custom
+  validation (4 error alerts, `role="status"` success panel) + the
+  Phone / Email / Address / Office Hours detail cards). Static
+  `.astro` bands: **hero** (`#home`: `parapet-1/1920/1080` eager
+  under a `bg-gray-900/80` navy overlay, pulsing-dot badge "Trusted by
+  500+ clients since 1998", h1 "Building Tomorrow's Landmarks", both
+  CTAs with ArrowRight geometry, 4-stat `dl`), **stats** (aria-label
+  "Company statistics", border-y), **services** (`#services`: 6 cards
+  — Home / Building2 / Hammer / Paintbrush / Settings / Leaf via
+  `Icon.astro`), **projects** (`#projects`: 4 cards
+  `parapet-2…5/800/600` with year · type chips), **results**
+  (`#results`: 2 figures `parapet-6…9/800/600` with Before / After
+  pills), **process** (`#process`: 4 steps — MessagesSquare /
+  ClipboardList / Hammer / KeyRound), **about** (`#about`: heading +
+  two blurbs + 4-stat grid), **CTA** (aria-label "Start your
+  project", amber gradient `from-primary-600 to-primary-800`),
+  **footer** (`bg-gray-950`: HardHat brand block, blurb, LinkedIn /
+  X / Facebook → `#home` via `BrandIcon.astro`, Services / Company /
+  Support navs all → `#home` (12 links), `© 2026 Parapet. All rights
+reserved.` + Privacy / Terms / Style Guide, `More templates at{' '}`
+  Component Dock credit → `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): amber ramp `#fffbeb 50 → #fef3c7 100 → #fde68a 200 →
+#fcd34d 300 → #fbbf24 400 → #f59e0b 500 → #d97706 600 → #b45309
+700 → #92400e 800 → #78350f 900` redeclared after shared
+  `tokens.css` (indigo asserted absent), hero overlay `#0f172a` at
+  80%, `@theme static` + `@custom-variant dark`, **Outfit** (300–800)
+  in one Google Fonts link. Live re-probe at prep:
+  `https://preview.colorlib.com/theme/buildcraft/` → HTTP 200,
+  90,728 B; stylesheet `Base.BXLcODiI.css` → 200, 61,883 B sha256
+  `ed1a848cf75ca8f5b823b92e7f220b21c0c3e52a956fb5daa66d20b95ad5634c`
+  — identical to the hash the React prep recorded — carrying
+  `#d97706` ×19, `#f59e0b` ×6, `#b45309` ×6, `#fbbf24` ×12,
+  `#fef3c7` ×2, `#fffbeb` ×1, `#78350f` ×2, `#0f172a` ×1 and
+  `Outfit`.
+- Spec `openspec/specs/template-parapet` (16 requirements / 22
+  scenarios / 17-item checklist — 16 `[x]` + the provenance item
+  `[ ]`); TEMPLATES.md — Buildcraft line 138 → `[x]` (duplicates 1414
+  / 2990 stay `[ ]`); README → 2928 total · done 145 · wip 0 · todo
+  2783; PIPELINE.md → iteration 110.
+
+## Previous gates (measured 2026-12-18, iteration 109 — `apps/dentora`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
 | ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -4307,13 +4463,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Brewhouse** → `apps/mocha` (react demo: componentdock-demo-mocha.surge.sh) — category "Astro"
-2. **Brightsmile** → `apps/dentora` (react demo: componentdock-demo-dentora.surge.sh) — category "Astro"
-3. **Buildcraft** → `apps/parapet` (react demo: componentdock-demo-parapet.surge.sh) — category "Astro"
+1. **Cloudnest** → `apps/stratos` (react demo: componentdock-demo-stratos.surge.sh) — category "Astro"
+2. **Creativex 3** → `apps/kreativ` (react demo: componentdock-demo-kreativ.surge.sh) — category "Astro"
+3. **Elena Voss** → `apps/shutter` (react demo: componentdock-demo-shutter.surge.sh) — category "Astro"
 
-2,786 entries not started (README status: total 2928 · done 142 · wip 0 ·
-todo 2786 — measured from `node scripts/readme-status.mjs` after marking
-Barberkraft done). Duplicate source lines stay
+2,783 entries not started (README status: total 2928 · done 145 · wip 0 ·
+todo 2783 — measured from `node scripts/readme-status.mjs` after marking
+Buildcraft done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
