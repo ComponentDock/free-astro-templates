@@ -1,0 +1,109 @@
+---
+/**
+ * CtaBanner — static dark aurora band (gradient base, two blur orbs, 1px
+ * grid overlay) with the eyebrow, gradient-accent headline, date and venue
+ * lines, the "Get Tickets Now" ButtonLink class set (resolved with the
+ * repo's exact `cn` order) and the trust row.
+ */
+import Icon from './Icon.astro'
+
+const trustItems = [
+  {
+    paths: [
+      'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+      'm9 12 2 2 4-4',
+    ],
+    label: 'Secure checkout',
+  },
+  {
+    paths: [
+      'M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8',
+      'M3 3v5h5',
+      'M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16',
+      'M16 16h5v5',
+    ],
+    label: '30-day refund policy',
+  },
+  {
+    paths: [
+      'M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z',
+    ],
+    label: 'Instant confirmation',
+  },
+]
+
+const calendarPaths = ['M8 2v3', 'M16 2v3', 'M3 9h18']
+const calendarRects = [{ x: 3, y: 3, width: 18, height: 18, rx: 2 }]
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: 12, cy: 10, r: 3 }]
+const arrowPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+
+const getTicketsClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 rounded-full bg-gradient-to-r from-primary-500 to-accent-500 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-primary-500/25 transition-shadow hover:shadow-xl'
+---
+
+<section class="relative overflow-hidden bg-gray-950 py-20 lg:py-28">
+  {/* Aurora/grid overlay reuse */}
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-gradient-to-br from-primary-950 via-gray-950 to-accent-950"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute -left-32 -top-32 h-[24rem] w-[24rem] rounded-full bg-primary-500/20 blur-[120px]"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute -bottom-32 -right-32 h-[24rem] w-[24rem] rounded-full bg-accent-500/20 blur-[120px]"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:80px_80px]"
+  ></div>
+
+  <div class="relative mx-auto max-w-4xl px-4 text-center lg:px-8">
+    <p class="text-sm font-semibold uppercase tracking-wider text-primary-400">
+      Limited tickets remaining
+    </p>
+    <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+      Don't Miss{' '}
+      <span class="bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent">
+        Out
+      </span>
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-300">
+      Join us for three days of inspiring talks, hands-on workshops, and networking with industry
+      leaders. Secure your spot today.
+    </p>
+
+    <div class="mt-8 flex flex-col items-center justify-center gap-4 text-gray-300 sm:flex-row">
+      <span class="inline-flex items-center gap-2">
+        <Icon paths={calendarPaths} rects={calendarRects} class="h-4 w-4 text-primary-400" />
+        March 15-17, 2032
+      </span>
+      <span class="hidden text-gray-600 sm:inline">•</span>
+      <span class="inline-flex items-center gap-2">
+        <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-4 w-4 text-primary-400" />
+        Moscone Center, San Francisco, CA
+      </span>
+    </div>
+
+    <div class="mt-10">
+      <a href="#tickets" class={getTicketsClass}>
+        Get Tickets Now
+        <Icon paths={arrowPaths} class="h-5 w-5" />
+      </a>
+    </div>
+
+    <ul class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+      {trustItems.map((item) => (
+        <li class="inline-flex items-center gap-2 text-sm text-gray-400">
+          <Icon paths={item.paths} class="h-4 w-4 text-primary-400" />
+          {item.label}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

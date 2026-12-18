@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead
+   of Tailwind 4's default prefers-color-scheme media query — the reference
+   uses a class toggle too; this design ships light by default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   full violet and rose ramps and the Space Grotesk stack.
+
+   The shared tokens.css declares the indigo primary scale used by the shared
+   Button/ButtonLink defaults; this design's brand IS violet, so the app block
+   re-declares `--color-primary-*` over it (later @theme wins), exactly like
+   the React port's index.css declares its own palette after the reset. */
+@theme static {
+  /* Podium brand palette — measured from the reference design
+     (dark tech conference: violet primary → rose accent gradient). */
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #8b5cf6;
+  --color-primary-600: #7c3aed;
+  --color-primary-700: #6d28d9;
+  --color-primary-800: #5b21b6;
+  --color-primary-900: #4c1d95;
+  --color-primary-950: #2e1065;
+
+  --color-accent-50: #fff1f2;
+  --color-accent-100: #ffe4e6;
+  --color-accent-200: #fecdd3;
+  --color-accent-300: #fda4af;
+  --color-accent-400: #fb7185;
+  --color-accent-500: #f43f5e;
+  --color-accent-600: #e11d48;
+  --color-accent-700: #be123c;
+  --color-accent-800: #9f1239;
+  --color-accent-900: #881337;
+  --color-accent-950: #4c0519;
+
+  /* Space Grotesk — the original's typeface */
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}

@@ -1,0 +1,116 @@
+---
+/**
+ * Sponsors — static `#sponsors` band: eyebrow, gradient-accent h2, four
+ * sponsor tier groups (card and wordmark class sets resolved with the
+ * repo's exact `cn` order) and the "Become a Sponsor" callout with two
+ * CTAs.
+ */
+import Icon from './Icon.astro'
+
+interface SponsorTier {
+  label: string
+  heightClass: string
+  names: string[]
+  link?: boolean
+}
+
+const tiers: SponsorTier[] = [
+  {
+    label: 'Platinum Sponsors',
+    heightClass:
+      'group flex items-center justify-center rounded-xl border border-gray-200 bg-white px-10 py-4 transition-all hover:border-primary-300 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800 h-20',
+    names: ['TechCorp', 'CloudScale'],
+  },
+  {
+    label: 'Gold Sponsors',
+    heightClass:
+      'group flex items-center justify-center rounded-xl border border-gray-200 bg-white px-10 py-4 transition-all hover:border-primary-300 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800 h-16',
+    names: ['DataFlow', 'SecureNet', 'DevTools Inc'],
+  },
+  {
+    label: 'Silver Sponsors',
+    heightClass:
+      'group flex items-center justify-center rounded-xl border border-gray-200 bg-white px-10 py-4 transition-all hover:border-primary-300 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800 h-16',
+    names: ['StartupHub', 'CodeCraft', 'InnovateLab'],
+  },
+  {
+    label: 'Community Partners',
+    heightClass:
+      'group flex items-center justify-center rounded-xl border border-gray-200 bg-white px-10 py-4 transition-all hover:border-primary-300 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800 h-12',
+    names: ['TechMedia', 'DevCommunity'],
+    link: true,
+  },
+]
+
+const nameClassRegular =
+  'font-bold text-gray-400 transition-colors group-hover:text-primary-500 text-xl'
+const nameClassLink =
+  'text-gray-400 transition-colors group-hover:text-primary-500 text-sm font-semibold'
+
+const handshakePaths = [
+  'm11 17 2 2a1 1 0 1 0 3-3',
+  'm14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4',
+  'm21 3 1 11h-2',
+  'M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3',
+  'M3 4h8',
+]
+
+const downloadKitClass =
+  'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary-500 to-accent-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/25 transition-shadow hover:shadow-xl'
+const contactClass =
+  'inline-flex items-center justify-center rounded-full border-2 border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition-colors hover:border-primary-500 hover:text-primary-500 dark:border-gray-600 dark:text-gray-200 dark:hover:border-primary-400 dark:hover:text-primary-400'
+---
+
+<section id="sponsors" class="bg-gray-50 py-20 dark:bg-gray-900 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary-500">Our Partners</p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+        Proudly{' '}
+        <span class="bg-gradient-to-r from-primary-500 to-accent-500 bg-clip-text text-transparent">
+          Sponsored By
+        </span>
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        We are grateful to the organizations that make this conference possible.
+      </p>
+    </div>
+
+    <div class="mt-16 space-y-12">
+      {tiers.map((tier) => (
+        <div>
+          <p class="mb-8 text-center text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            {tier.label}
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-6">
+            {tier.names.map((name) => (
+              <div class={tier.heightClass}>
+                <span class={tier.link ? nameClassLink : nameClassRegular}>{name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-16 flex flex-col items-center justify-between gap-6 rounded-2xl border border-gray-200 bg-white p-8 dark:border-gray-800 dark:bg-gray-900 lg:flex-row">
+      <div class="text-center lg:text-left">
+        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Become a Sponsor</h3>
+        <p class="mt-2 max-w-xl text-gray-600 dark:text-gray-400">
+          Showcase your brand to 3,000+ tech professionals with premium placement, speaking
+          opportunities, and exclusive networking.
+        </p>
+      </div>
+      <div class="flex flex-col gap-4 sm:flex-row">
+        <a href="#sponsors" class={downloadKitClass}>
+          <Icon paths={handshakePaths} class="h-4 w-4" />
+          Download Sponsorship Kit
+        </a>
+        <a href="#sponsors" class={contactClass}>
+          {' '}
+          Contact Sponsorship Team{' '}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
