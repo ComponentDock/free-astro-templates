@@ -1,0 +1,55 @@
+---
+/**
+ * Icon — renders a lucide geometry (paths + optional circles / rects /
+ * ellipses) as an inline SVG. Static `.astro` markup; no JS. Geometries
+ * are extracted from the reference repo's lucide-react icon modules.
+ */
+interface Props {
+  paths?: readonly string[]
+  circles?: readonly { cx: number; cy: number; r: number; fill?: string }[]
+  rects?: readonly {
+    x: number
+    y: number
+    width: number
+    height: number
+    rx?: number
+  }[]
+  ellipses?: readonly { cx: number; cy: number; rx: number; ry: number }[]
+  strokeWidth?: number
+  class?: string
+}
+
+const {
+  paths = [],
+  circles = [],
+  rects = [],
+  ellipses = [],
+  strokeWidth = 2,
+  class: className = 'h-6 w-6',
+} = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d}></path>
+  ))}
+  {circles.map((circle) => (
+    <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={circle.fill ?? 'none'}></circle>
+  ))}
+  {rects.map((rect) => (
+    <rect x={rect.x} y={rect.y} width={rect.width} height={rect.height} rx={rect.rx}></rect>
+  ))}
+  {ellipses.map((ellipse) => (
+    <ellipse cx={ellipse.cx} cy={ellipse.cy} rx={ellipse.rx} ry={ellipse.ry}></ellipse>
+  ))}
+</svg>

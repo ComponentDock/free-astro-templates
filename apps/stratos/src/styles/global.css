@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead
+   of Tailwind 4's default prefers-color-scheme media query — the reference
+   uses a class toggle too; this design ships light by default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   full indigo ramp (including the hero gradient's indigo-950 stop) and the
+   DM Sans stack.
+
+   The shared tokens.css already declares this design's indigo 50–700 scale
+   (identical values — this template IS indigo), but it stops at 700; the app
+   block re-declares the whole ramp through 950, the sky accent stop and the
+   typeface, exactly like the React port's index.css. */
+@theme static {
+  /* Stratos brand colors — measured from the reference stylesheet
+     (_astro/Base.*.css): primary = indigo scale (#6366f1 indigo-500
+     accents, #4f46e5 indigo-600 buttons, #4338ca indigo-700 hover,
+     #818cf8 indigo-400 hero stat values, #a5b4fc indigo-300 pill text,
+     #1e1b4b indigo-950 hero gradient), accent = sky #38bdf8 (gradient
+     text end stop), hero gradient from-gray-950 via-indigo-950 to-gray-950,
+     stats band bg-gray-50 bordered, CTA gradient from-primary-600 to
+     -primary-800, footer bg-gray-900, text grays gray-500..gray-900. */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
+
+  --color-accent-400: #38bdf8;
+
+  --color-paper: #f9fafb;
+  --color-ink: #111827;
+  --color-body: #6b7280;
+  --color-muted: #9ca3af;
+  --color-night: #030712;
+  --color-carbon: #111827;
+  --color-slate: #1f2937;
+
+  /* Original font: "DM Sans" (Google Fonts <link> in the page head). */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
