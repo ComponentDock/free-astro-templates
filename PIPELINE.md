@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 111 (2026-12-18). Iteration 0 = bootstrap (reference port
+- **Iteration:** 112 (2026-12-18). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -55,11 +55,181 @@
   `apps/arlo`; iteration 105 = `apps/endpoint`; iteration 106 =
   `apps/forma`; iteration 107 = `apps/fade`; iteration 108 =
   `apps/mocha`; iteration 109 = `apps/dentora`; iteration 110 =
-  `apps/parapet`; iteration 111 = `apps/stratos`.
-- **Current template:** `apps/stratos` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/parapet`; iteration 111 = `apps/stratos`; iteration 112 =
+  `apps/kreativ`.
+- **Current template:** `apps/kreativ` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 111 — `apps/stratos`)
+## Last gates (measured 2026-12-18, iteration 112 — `apps/kreativ`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 113 passed, 0 failed (all previous specs + `template-kreativ`)                                                                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; kreativ = 19 files) | 0 errors, 0 warnings, 0 hints for every one of the 113 apps + `packages/ui` `tsc --noEmit` clean (gate exit 0); kreativ's block re-measured standalone = 0/0/0 (`Result (19 files)`)                                                    |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`, no output)                                                                                                                                               |
+| Tests + coverage | `npx vitest run`                                            | 376 test files, 2072/2072 passed; coverage statements 100% (3119/3119), branches 100% (1225/1225), functions 100% (1644/1644), lines 100% (2840/2840) — "No files with missing coverage", 276 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                             | exit 0; all 113 apps built (`find apps -path '*/dist/index.html'` = 113); `apps/kreativ` 1 page → `dist/index.html` (52,835 B)                                                                                                          |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (`GATE_EXIT=0`,
+`GATE_START 09:10:50` → `GATE_END 09:39:22` ≈ 28.5 min; the vitest
+phase `Start 09:35:38`, `Duration 223.60s`). Standalone re-runs after
+the gate: kreativ `npx astro check` = 0/0/0 (19 files), `npx eslint .`
+= exit 0, `npx prettier --check` on apps/kreativ + spec + TEMPLATES.md
+
+- README.md + PIPELINE.md = clean, `npx openspec validate --specs` =
+  113 passed / 0 failed. Kreativ's three test files (20 tests) were run
+  standalone first: the two island files (Navbar 5, Contact 4 = **9/9 on
+  the first run**) and the build-output test (**10/11 on its first run**
+  — one assertion fix: the Twitter brand path was asserted with a
+  trailing `"` that the `d` attribute doesn't have; every other
+  assertion was measured against the real `dist/` with a scratch census
+  script before the test was written), then **11/11** after the fix and
+  **20/20 after Prettier + rebuild** (`npx astro build`, `dist/index.html`
+  52,835 B — byte-identical size to the pre-Prettier build), then once
+  more inside the gate. One en-route fix, never a gate weakening: none
+  needed for `astro check` (clean on first contact, 0/0/0). Provenance
+  sweeps: `grep -ri -e colorlib -e creativex apps/kreativ` (excl.
+  node_modules/dist/.astro) = **0 hits** (exit 1), filename sweep
+  (`-iname '*colorlib*' -o -iname '*creativex*'`) = **0 files**. The
+  lockfile registers the new workspace (`grep -c
+'free-astro-templates/kreativ' package-lock.json` = 2).
+
+Iteration 112 build-output gotchas (assertions vs the real `dist/`):
+
+- **Three apostrophe forms ship at once:** React-island SSR escapes to
+  `&#x27;` (`>Let&#x27;s Work Together</h2>`), `.astro` **expressions**
+  (the testimonial quotes come from a JS array) escape to `&quot;` and
+  `&#39;` (`&quot;Pixel Studio transformed…`, `didn&#39;t just design a
+logo`), while `.astro` **literal text** keeps plain apostrophes
+  (`Don't just take our word for it.`) — assert the form each string
+  actually ships as.
+- Anchor census: `#contact` = **10** (navbar desktop + navbar CTA +
+  mobile link + mobile CTA + hero secondary + 4 Learn More + footer
+  Navigation), `#services` = **7** (navbar ×2 + footer Navigation +
+  4 footer Services column links), `#work` = 8, `#home` = 4, `#main` =
+  1 — and `#home`/`#about` have **no target element** (`id="home"` /
+  `id="about"` = 0): the React reference links dangling anchors and
+  the port reproduces them 1:1 instead of inventing targets. `#about`
+  = 3 (navbar + mobile + footer).
+- Landmark census: h1 = 1, h2 = 4 (services, work, testimonials,
+  contact), h3 = **14** (services 4 + work 6 — each card has an
+  overlay **and** an always-visible label h3 — + contact info blocks
+  4), h4 = 3 (footer column titles), h5/h6 = 0, `<section>` = 6,
+  `<nav>` = **1** (the reference's footer columns are plain lists and
+  the mobile menu is a div), `<ul>` = 8, tight `<li>` = 31 (services
+  16 + footer socials 4 + columns 11), `<figure>` = `<blockquote` = 3,
+  imgs = 6 (3 project + 3 avatar, all lazy, 0 eager, 0 preloads).
+- Copy counts: the hero subtext and the footer blurb are the **same
+  sentence** (flat = 2), `hello@kreativ.studio` = 4 (island href +
+  text, footer href + text), `(555) 987-6543` / `456 Creative Ave,
+Suite 200` = 2 each, each testimonial name = 2 (figcaption + avatar
+  `alt`), `Start a Project` = 3 (navbar + mobile + hero), `>Learn
+More</a>` = 4, `View All Projects` = 1, `Branding` = 2 (category
+  label ships twice per card — overlay + always-visible), each project
+  title = 3 (img alt + two h3s).
+- Light SSR: `aria-label="Toggle dark mode"` = 1, `Switch to light
+mode` = 0, Moon path = 1, `d="M12 2v2"` = 0 and `<circle cx="12"
+cy="12" r="4"` = 0 (the Sun only ships client-side); the closed
+  hamburger ships the Menu geometry (`d="M4 5h16"` = 1) and **no** X
+  geometry (`d="M18 6 6 18"` = 0), `aria-expanded="false"` = 1 /
+  `"true"` = 0, and the always-present mobile menu ships
+  `id="mobile-menu" class="… lg:hidden hidden"` (the reference
+  renders it hidden, not conditionally).
+- Geometry counts: Sparkles ships **3×** (navbar + services Brand
+  Identity card + footer brand), Check = **16** (4 cards × 4
+  features), the gradient tile `bg-gradient-to-br from-primary-500
+to-accent-500` = **6** (navbar + footer + 4 service cards), ArrowRight
+  = 2, the scroll chevron = 1 (`animate-bounce` = 1), the Contact
+  island's Mail rect / Phone path / MapPin circle / Users circle /
+  Send paths = 1 each, and every brand social path ships **2×** (island
+  - footer) with `aria-label` = 2 per label.
+- Palette's four dots ship `r="0.5"` (Astro formats the number; the
+  lucide source says `.5`), each with `fill="currentColor"`.
+- The island submit Button's class set is asserted from the real
+  `dist/` (tailwind-merge resolved by the React SSR): `… disabled:opacity-50
+bg-primary-600 … h-10 px-4 text-sm mt-8 w-full rounded-full py-4
+sm:w-auto` = 1.
+- Contact island SSRs the **empty form**: `role="status"` = 0,
+  `role="alert"` = 0, `Message sent successfully!` = 0, 3 inputs +
+  2 selects (11 options = 5 services + 4 budgets + 2 placeholders) +
+  1 textarea.
+- CSS: the full fuchsia ramp (`#fdf4ff` … `#701a75`) and orange ramp
+  (`#fff7ed` … `#7c2d12`) ship, the shared indigo (`#6366f1` /
+  `#4f46e5` / `#eef2ff`) is **absent** (the app `@theme` overrides
+  every shared primary key — same mechanism as `apps/fade`'s amber),
+  `.text-gradient{color:#0000;background-image:linear-gradient(90deg,#d946ef,#f97316)` ships,
+  `--font-sans: "Inter"` (shared default, same value), and the
+  class-based `.dark\:bg-gray-950` / `.dark\:bg-gray-900` variants
+  exist.
+- The credit line ships its space: `More templates at <a
+href="https://www.componentdock.com/"` = 1, `More templates at<a`
+  = 0 (the `{' '}` expression before `<a>`).
+
+Iteration 112 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/kreativ`: Navbar / Hero / Awards /
+  Services / Work / Testimonials / Contact / Footer / social-icons):
+  **exactly two islands** ship — `Navbar` (`client:load`: Sparkles
+  fuchsia-gradient tile + "Kreativ" wordmark → `#home`, four desktop
+  links Work (`#work`) / Services (`#services`) / About (`#about`) /
+  Contact (`#contact`) in `hidden lg:flex`, "Start a Project" pill →
+  `#contact`, Moon/Sun dark flip toggling `.dark` on `<html>`, ships
+  light, hamburger + the always-present `#mobile-menu` dropdown that
+  closes on link/CTA click) and `Contact` (`client:load`: the whole
+  `#contact` band — Email Us / Call Us / Visit Us / Follow Us blocks
+  with Mail/Phone/MapPin/Users geometry + four `target="_blank"`
+  socials, and the six-field `noValidate` project form with custom
+  validation — five error alerts on invalid submit, `role="status"`
+  success panel on valid — carrying the shared `Button`'s resolved
+  class set). Static `.astro` bands: **hero** (`bg-gray-50`, two
+  `blur-[128px]` glow blobs — fuchsia top-left / orange bottom-right,
+  pulsing-dot badge "Award-Winning Creative Agency", h1 "We Create
+  Bold Digital Experiences" with the `text-gradient` span, subtext,
+  "View Our Work" → `#work` + "Start a Project" → `#contact`, 4-stat
+  row 150+ / 50+ / 12 / 8, "Scroll" indicator with animated
+  ChevronDown), **awards** (border-y strip: Awwwards 2024 / CSS
+  Design Awards 2024 / FWA 2023 / Webby 2023), **services**
+  (`#services`: "What We Do" + 4 cards — Web Design / Mobile Apps /
+  Brand Identity / Digital Marketing — Palette / Smartphone /
+  Sparkles / Megaphone tiles via `Icon.astro`, 4-item Check lists,
+  "Learn More" → `#contact`), **work** (`#work`: "Selected Work" +
+  "View All Projects", 3 seeded `kreativ-1|2|3/800/600` cards with
+  hover overlay + always-visible label), **testimonials** ("What
+  Clients Say", 3 quote figures with `kreativ-avatar-1|2|3/100/100`
+  avatars), **footer** (border-t `bg-gray-50`: Sparkles brand →
+  `#home`, blurb, 4 socials via `BrandIcon.astro`, Navigation /
+  Services / Contact columns, `© 2026 Kreativ. All rights reserved.`
+  - Privacy / Terms → `#home`, `More templates at{' '}` Component
+    Dock credit → `https://www.componentdock.com/`). The page also
+    ships the reference's skip link → `#main` and `<main id="main">`.
+- Tokens (from the React port's `index.css`, re-probed live at prep
+  time): fuchsia ramp `#fdf4ff 50 → #fae8ff 100 → #f5d0fe 200 →
+#f0abfc 300 → #e879f9 400 → #d946ef 500 → #c026d3 600 → #a21caf
+700 → #86198f 800 → #701a75 900` redeclared after shared
+  `tokens.css` (this design's brand IS fuchsia — the shared indigo
+  keys are fully overridden, indigo asserted absent), orange accent
+  ramp `#fff7ed → #7c2d12` (500 `#f97316` = the gradient end stop +
+  glow blob), `.text-gradient` = `linear-gradient(90deg,#d946ef,#f97316)`
+  with `background-clip: text`, `@custom-variant dark`, **Inter**
+  (`--font-sans`, shared default — one Google Fonts link
+  `family=Inter:wght@400;500;600;700;800` + 2 preconnects). Live
+  re-probe at prep: `https://preview.colorlib.com/theme/creativex/`
+  → HTTP 200, 67,351 B; stylesheet `Base.D2FQB9Bi.css` → 40,578 B
+  sha256 `6c3bf736cb4657adcc00b7d20aa269bff14f6e31067a0d5d4055f488de8bf374`
+  — byte-identical to the hash the React prep recorded — carrying
+  `#d946ef` ×20, `#c026d3` ×5, `#f97316` ×3, `#f0abfc` ×4,
+  `#e879f9` ×5, `#a21caf` ×3, `#f9fafb` ×3, `#030712` ×2,
+  `#111827` ×9 and `font-family:Inter` — the port follows the React
+  app 1:1.
+- Spec `openspec/specs/template-kreativ` (11 requirements / 16
+  scenarios / 12-item checklist — 11 `[x]` + the provenance item
+  `[ ]`); TEMPLATES.md — Creativex 3 line 140 → `[x]` (duplicates
+  1538 / 2992 stay `[ ]`); README → 2928 total · done 147 · wip 0 ·
+  todo 2781; PIPELINE.md → iteration 112.
+
+## Previous gates (measured 2026-12-18, iteration 111 — `apps/stratos`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
 | ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -4623,13 +4793,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Cloudnest** → `apps/stratos` (react demo: componentdock-demo-stratos.surge.sh) — category "Astro"
-2. **Creativex 3** → `apps/kreativ` (react demo: componentdock-demo-kreativ.surge.sh) — category "Astro"
-3. **Elena Voss** → `apps/shutter` (react demo: componentdock-demo-shutter.surge.sh) — category "Astro"
+1. **Elena Voss** → `apps/shutter` (react demo: componentdock-demo-shutter.surge.sh) — category "Astro"
+2. **Estatehub** → `apps/keyhaven` (react demo: componentdock-demo-keyhaven.surge.sh) — category "Astro"
+3. **Eventor** → `apps/podium` (react demo: componentdock-demo-podium.surge.sh) — category "Astro"
 
-2,783 entries not started (README status: total 2928 · done 145 · wip 0 ·
-todo 2783 — measured from `node scripts/readme-status.mjs` after marking
-Buildcraft done). Duplicate source lines stay
+2,781 entries not started (README status: total 2928 · done 147 · wip 0 ·
+todo 2781 — measured from `node scripts/readme-status.mjs` after marking
+Creativex 3 done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
