@@ -57,11 +57,72 @@
   `apps/mocha`; iteration 109 = `apps/dentora`; iteration 110 =
   `apps/parapet`; iteration 111 = `apps/stratos`; iteration 112 =
   `apps/kreativ`; iteration 113 = `apps/shutter`; iteration 114 =
-  `apps/keyhaven`; iteration 115 = `apps/podium`.
-- **Current template:** `apps/podium` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/keyhaven`; iteration 115 = `apps/podium`; iteration 116 =
+  `apps/sanctuary`.
+- **Current template:** `apps/sanctuary` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 115 — `apps/podium`)
+## Last gates (measured 2026-12-18, iteration 116 — `apps/sanctuary`)
+
+| Gate             | Command                                                       | Result                                                                                                                                                                                    |
+| ---------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                               | 117 passed, 0 failed (all previous specs + `template-sanctuary`)                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; sanctuary = 19 files) | 0 errors, 0 warnings, 0 hints — the gate's check phase reported `0 errors` / `0 warnings` / `0 hints` ×117 (all 117 apps); sanctuary re-measured standalone = 0/0/0 (`Result (19 files)`) |
+| Lint             | `npx eslint .`                                                | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                            |
+| Tests + coverage | `npx vitest run`                                              | 398 test files, 2198/2198 passed; coverage statements 100% (3456/3456), branches 100% (1380/1380), functions 100% (1787/1787), lines 100% (3143/3143) — "No files with missing coverage"  |
+| Build            | `npm run build`                                               | exit 0; all 117 apps built; `apps/sanctuary` 1 page → `dist/index.html` (47,031 B)                                                                                                        |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+≈`18:44` → `GATE_END 19:19:21` ≈ 35 min; the vitest phase
+`Start 19:14:25`, `Duration 295.65s`). The FIRST gate attempt passed —
+no gate was ever weakened or re-run. Standalone re-runs before the
+gate: sanctuary `npx astro check` = 0/0/0 (19 files), `npx eslint .`
+= exit 0, `npx prettier --write` + `--check` on apps/sanctuary + spec
+= clean, provenance sweep `grep -ri colorlib apps/sanctuary` (excl.
+node_modules/dist) = **0 hits** (exit 1). Sanctuary's three test files
+(21 tests): Glyph 3 + Navbar 9 (both islands) and the
+build-output test (**6 assertions corrected against the real
+`dist/` over three runs** — all were measurement bugs in the test
+itself: a truncated `d="…6.5"`/`d="…0 20"` path with a spurious
+closing quote, `Plan Your Visit`/`7:00 PM` counts that forgot the
+footer copies, `>View All Events</a>` authored with an inline icon
+after the text, and `Children's Ministry`/`Whether you're…`/`9:00 AM
+& …` shipping as `&#39;`/`&apos;`/`&amp;` entities — all re-measured,
+then **21/21 green**). Live reference re-probed at prep:
+`https://preview.colorlib.com/theme/faithcommunity/` = HTTP 200,
+67,898 B, stylesheet `Base.DMbVHkoj.css` 39,269 B sha256
+`9be1764a71c2…` — byte-identical to the React prep's recorded hash.
+
+Iteration 116 notes (sanctuary):
+
+- Exactly ONE island ships (`Navbar`, `client:load`) — the reference
+  has no other stateful component (all sections are pure render
+  functions), so Hero/Services/About/Events/Ministries/Sermons/
+  Stories/CtaBanner/Footer are static `.astro`.
+- The navbar island differs from podium's: it carries the
+  scroll-driven `data-variant` transparent → solid flip AND persists
+  the dark choice to `localStorage` (`sanctuary-dark`) — the
+  initializer needs a `typeof window !== 'undefined'` guard so the
+  build-time SSR ships light (keyhaven pattern).
+- Apostrophe/ampersand encoding in `dist/`: text authored in the
+  template ships `&apos;`, interpolated values ship `&#39;`, raw `&`
+  in text ships `&amp;` — assert the entity form, never the raw
+  character. The Google Fonts href keeps raw `&` (`&amp;display` = 0).
+- ButtonLink class sets were resolved with the repo's real
+  tailwind-merge (`resolve-btn.mjs` scratch script) before the
+  `.astro` anchors were written — hero/services/CTA each ship the
+  exact resolved string, asserted verbatim in the build test.
+- `Small Groups` = 2 (card + footer Connect link), `Plan Your Visit`
+  = 6, `7:00 PM` = 4 (`Thursdays 7:00 PM` in ministries), nav
+  labels Events/Ministries/Sermons = 3 (footer Grow repeats them).
+- Bookkeeping: spec `openspec/specs/template-sanctuary` (15
+  requirements / 19 scenarios / 18-item checklist `[x]`); TEMPLATES.md
+  — Faithcommunity appears 3×, only line 144 `[x]` (duplicates 1375 /
+  2996 stay `[ ]`); README → 2928 total · done 151 · wip 0 ·
+  todo 2777; PIPELINE.md → iteration 116.
+
+## Previous gates (measured 2026-12-18, iteration 115 — `apps/podium`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                   |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -5277,13 +5338,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Eventor** → `apps/podium` (react demo: componentdock-demo-podium.surge.sh) — category "Astro"
-2. **Faithcommunity** → `apps/sanctuary` (react demo: componentdock-demo-sanctuary.surge.sh) — category "Astro"
-3. **Financeflow** → `apps/ticker` (react demo: componentdock-demo-ticker.surge.sh) — category "Astro"
+1. **Financeflow** → `apps/ticker` (react demo: componentdock-demo-ticker.surge.sh) — category "Astro"
+2. **Flavor 6** → `apps/sapor` (react demo: componentdock-demo-sapor.surge.sh) — category "Astro"
+3. **Forever Always** → `apps/vows` (react demo: componentdock-demo-vows.surge.sh) — category "Astro"
 
-2,779 entries not started (README status: total 2928 · done 149 · wip 0 ·
-todo 2779 — measured from `node scripts/readme-status.mjs` after marking
-Estatehub/keyhaven done). Duplicate source lines stay
+2,777 entries not started (README status: total 2928 · done 151 · wip 0 ·
+todo 2777 — measured from `node scripts/readme-status.mjs` after marking
+Faithcommunity/sanctuary done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
