@@ -1,0 +1,63 @@
+---
+/**
+ * Page shell — Inter + JetBrains Mono + Sora (the reference's typefaces, via
+ * one Google Fonts link), the static document title and the section
+ * composition. The page ships dark by default (`<html class="dark">`)
+ * because the reference design is a dark trading theme and the Navbar
+ * island starts its toggle in dark mode, exactly like the React port's
+ * `useState(() => localStorage.getItem('ticker-theme') !== 'light')`.
+ * Two React islands ship: Navbar (dark flip + mobile menu) and Faq
+ * (accordion). Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import TickerBar from '../components/TickerBar.astro'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import StatsStrip from '../components/StatsStrip.astro'
+import Markets from '../components/Markets.astro'
+import Courses from '../components/Courses.astro'
+import Mentors from '../components/Mentors.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Pricing from '../components/Pricing.astro'
+import Faq from '../components/Faq'
+import CtaBanner from '../components/CtaBanner.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Ticker — Trading Education Template'
+const description =
+  'Ticker — a free trading education landing template with a scrolling live-price ticker, sticky navbar, dark-mode default, hero with a live portfolio card, market categories, courses, mentors, testimonials, pricing, FAQ, CTA, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <header class="sticky top-0 z-50">
+      <TickerBar />
+      <Navbar client:load />
+    </header>
+    <main class="flex-1">
+      <Hero />
+      <StatsStrip />
+      <Markets />
+      <Courses />
+      <Mentors />
+      <Testimonials />
+      <Pricing />
+      <Faq client:load />
+      <CtaBanner />
+    </main>
+    <Footer />
+  </body>
+</html>

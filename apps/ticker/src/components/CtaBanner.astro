@@ -1,0 +1,30 @@
+---
+/**
+ * CtaBanner — static `#cta` band: "Ready to Start Your Trading Journey?"
+ * + sub + the large gradient "Start Trading" anchor (ButtonLink class set
+ * resolved with the repo's real tailwind-merge).
+ */
+import Icon from './Icon.astro'
+
+const arrowPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+
+const ctaBtn =
+  'inline-flex items-center justify-center gap-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 bg-gradient-to-br from-primary-500 to-primary-600 px-10 py-5 text-lg font-semibold text-white'
+---
+
+<section id="cta" class="bg-gray-100 py-24 dark:bg-gray-900">
+  <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+    <h2 class="font-display text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl">
+      Ready to Start Your Trading Journey?
+    </h2>
+    <p class="mt-6 text-lg text-gray-600 dark:text-gray-400">
+      Join 50,000+ students learning from millionaire mentors. Your first course is free.
+    </p>
+    <div class="mt-10">
+      <a href="#pricing" class={ctaBtn}>
+        Start Trading
+        <Icon paths={arrowPaths} class="h-5 w-5" />
+      </a>
+    </div>
+  </div>
+</section>

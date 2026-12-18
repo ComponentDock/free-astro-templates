@@ -1,0 +1,112 @@
+---
+/**
+ * Footer — static footer band: the brand block (CandlestickChart tile +
+ * "Ticker" wordmark → `#home` + blurb + three social circles), the Markets /
+ * Popular Courses / Company / Legal link columns (all → `#home`), the
+ * copyright + trading-risk disclaimer bar, and the Component Dock credit
+ * line.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+
+const candlePaths = ['M9 5v4', 'M9 15v2', 'M17 3v2', 'M17 13v3', 'M3 3v16a2 2 0 0 0 2 2h16']
+const candleRects = [
+  { x: '7', y: '9', width: '4', height: '6', rx: '1' },
+  { x: '15', y: '5', width: '4', height: '8', rx: '1' },
+]
+
+const columns = [
+  {
+    title: 'Markets',
+    links: ['Cryptocurrency', 'Stock Trading', 'Forex', 'Options Trading', 'Prediction Markets'],
+  },
+  {
+    title: 'Popular Courses',
+    links: [
+      'Crypto Trading',
+      'Day Trading Stocks',
+      'Options Strategy',
+      'Algo Trading',
+      'Prediction Markets',
+    ],
+  },
+  { title: 'Company', links: ['About', 'Mentors', 'Careers', 'Contact'] },
+  { title: 'Legal', links: ['Terms of Service', 'Privacy Policy', 'Disclaimer'] },
+] as const
+
+const socials = [
+  { label: 'Ticker on Twitter', icon: 'x' },
+  { label: 'Ticker on LinkedIn', icon: 'linkedin' },
+  { label: 'Ticker on GitHub', icon: 'github' },
+] as const
+---
+
+<footer class="border-t border-gray-200 bg-gray-100 dark:border-gray-800 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <a
+          href="#home"
+          class="flex items-center gap-2 font-display text-xl font-bold text-gray-900 dark:text-white"
+        >
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 text-white">
+            <Icon paths={candlePaths} rects={candleRects} class="h-4 w-4" />
+          </span>
+          Ticker
+        </a>
+        <p class="mt-4 max-w-sm text-sm text-gray-600 dark:text-gray-400">
+          Trading education from millionaire mentors. Learn stocks, crypto, forex, and options with
+          verified track records and live trading rooms.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-500 transition-colors hover:bg-primary-500 hover:text-white dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-primary-600 dark:hover:text-white"
+            >
+              <BrandIcon name={social.icon} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white">
+            {column.title}
+          </h3>
+          <ul class="mt-4 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href="#home"
+                  class="text-sm text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14 border-t border-gray-200 pt-8 dark:border-gray-800">
+      <p class="text-center text-sm text-gray-600 dark:text-gray-400">
+        © 2026 Ticker. All rights reserved.
+      </p>
+      <p class="mx-auto mt-3 max-w-3xl text-center text-xs leading-relaxed text-gray-500 dark:text-gray-500">
+        Disclaimer: Trading involves significant risk of loss and is not suitable for all investors.
+        Past performance is not indicative of future results. Ticker provides education only and
+        does not offer financial advice.
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

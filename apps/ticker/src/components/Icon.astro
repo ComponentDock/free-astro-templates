@@ -1,0 +1,60 @@
+---
+/**
+ * Icon — renders a lucide geometry (paths + optional lines / circles /
+ * rects / polygons) as an inline SVG. Static `.astro` markup; no JS.
+ * Geometries are extracted from the reference repo's lucide-react modules.
+ */
+interface Props {
+  paths?: readonly string[]
+  lines?: readonly { x1: string; y1: string; x2: string; y2: string }[]
+  circles?: readonly { cx: string; cy: string; r: string; fill?: string }[]
+  rects?: readonly {
+    x: string
+    y: string
+    width: string
+    height: string
+    rx?: string
+  }[]
+  polygons?: readonly { points: string }[]
+  strokeWidth?: number
+  class?: string
+}
+
+const {
+  paths = [],
+  lines = [],
+  circles = [],
+  rects = [],
+  polygons = [],
+  strokeWidth = 2,
+  class: className = 'h-6 w-6',
+} = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d}></path>
+  ))}
+  {lines.map((line) => (
+    <line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2}></line>
+  ))}
+  {circles.map((circle) => (
+    <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={circle.fill ?? 'none'}></circle>
+  ))}
+  {rects.map((rect) => (
+    <rect x={rect.x} y={rect.y} width={rect.width} height={rect.height} rx={rect.rx}></rect>
+  ))}
+  {polygons.map((polygon) => (
+    <polygon points={polygon.points}></polygon>
+  ))}
+</svg>

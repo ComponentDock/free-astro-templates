@@ -1,0 +1,25 @@
+---
+/**
+ * StatsStrip — static band between the hero and markets: the three figures
+ * 156 / 73% / 2.4 (the same numbers as the portfolio card) with their
+ * captions.
+ */
+const stats = [
+  { value: '156', caption: 'Combined profits from our trading community' },
+  { value: '73%', caption: 'Across all verified student trades' },
+  { value: '2.4', caption: 'Learning and trading with us daily' },
+] as const
+---
+
+<section class="border-y border-gray-200 bg-gray-100/50 py-16 dark:border-gray-800 dark:bg-gray-900/50">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
+    {stats.map((stat) => (
+      <div class="text-center">
+        <p class="font-display text-4xl font-bold text-gray-900 sm:text-5xl dark:text-white">
+          {stat.value}
+        </p>
+        <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{stat.caption}</p>
+      </div>
+    ))}
+  </div>
+</section>
