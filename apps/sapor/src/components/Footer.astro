@@ -1,0 +1,164 @@
+---
+/**
+ * Footer — `bg-gray-900`: brand block (UtensilsCrossed tile + "Sapor"
+ * wordmark → `#home` + blurb + phone/mail/address rows + three socials
+ * → `#home`), Quick Links, the weekly Hours table, the Newsletter
+ * column (React island), the copyright bar with the legal links and the
+ * Component Dock credit. Static `.astro`; the subscribe form is the
+ * only island inside.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from './NewsletterForm'
+
+const utensilsPaths = [
+  'm16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8',
+  'M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7',
+  'm2.1 21.8 6.4-6.3',
+  'm19 5-7 7',
+]
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const mailRects = [{ x: '2', y: '4', width: '20', height: '16', rx: '2' }]
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: '12', cy: '10', r: '3' }]
+const clockCircles = [{ cx: '12', cy: '12', r: '10' }]
+const clockPaths = ['M12 6v6l4 2']
+
+const quickLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'Menu', href: '#menu' },
+  { label: 'About', href: '#about' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Reservations', href: '#reservations' },
+]
+
+const hours = [
+  { day: 'Monday', time: '5:00 PM – 10:00 PM' },
+  { day: 'Tuesday', time: '5:00 PM – 10:00 PM' },
+  { day: 'Wednesday', time: '5:00 PM – 10:00 PM' },
+  { day: 'Thursday', time: '5:00 PM – 10:00 PM' },
+  { day: 'Friday', time: '5:00 PM – 11:00 PM' },
+  { day: 'Saturday', time: '12:00 PM – 11:00 PM' },
+  { day: 'Sunday', time: '12:00 PM – 9:00 PM' },
+]
+
+const socials = [
+  { label: 'Facebook', brand: 'facebook' },
+  { label: 'Instagram', brand: 'instagram' },
+  { label: 'YouTube', brand: 'youtube' },
+] as const
+---
+
+<footer class="bg-gray-900 text-white">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-4">
+      <div>
+        <a href="#home" class="flex items-center gap-3" aria-label="Sapor home">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-600 text-white">
+            <Icon paths={utensilsPaths} class="h-5 w-5" />
+          </span>
+          <span class="font-serif text-xl font-bold">Sapor</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-gray-400">
+          Authentic Italian cuisine crafted with love and served with passion since 1985.
+        </p>
+        <ul class="mt-6 space-y-3 text-sm text-gray-400">
+          <li>
+            <a
+              href="tel:+155****4567"
+              class="flex items-center gap-3 transition-colors hover:text-white"
+            >
+              <Icon paths={phonePaths} class="h-4 w-4 text-primary-500" />
+              (555) 123-4567
+            </a>
+          </li>
+          <li>
+            <a
+              href="mailto:reservations@sapor.com"
+              class="flex items-center gap-3 transition-colors hover:text-white"
+            >
+              <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 text-primary-500" />
+              reservations@sapor.com
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-4 w-4 text-primary-500" />
+            123 Main Street, San Francisco, CA 94102
+          </li>
+        </ul>
+        <div class="mt-6 flex gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-800 text-gray-400 transition-colors hover:bg-primary-600 hover:text-white"
+            >
+              <BrandIcon brand={social.brand} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-300">Quick Links</h3>
+        <ul class="mt-4 space-y-3 text-sm">
+          {quickLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-gray-400 transition-colors hover:text-white">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gray-300">
+          <Icon circles={clockCircles} paths={clockPaths} class="h-4 w-4 text-primary-500" />
+          Hours
+        </h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          {hours.map((entry) => (
+            <li class="flex justify-between gap-4">
+              <span class="text-gray-400">{entry.day}</span>
+              <span class="text-white">{entry.time}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-300">Newsletter</h3>
+        <p class="mt-4 text-sm text-gray-400">
+          Subscribe for seasonal menus, wine dinners and private event invitations.
+        </p>
+        <NewsletterForm client:load />
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-gray-800">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-gray-400 sm:flex-row lg:px-8">
+      <p>© 2026 Sapor. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#home" class="transition-colors hover:text-white">
+          Privacy Policy
+        </a>
+        <a href="#home" class="transition-colors hover:text-white">
+          Terms of Service
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

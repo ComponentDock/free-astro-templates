@@ -1,0 +1,81 @@
+---
+/**
+ * Menu — `#menu`: the "Our Menu" eyebrow, the "Chef's Selections"
+ * heading and four dish cards (seeded lazy photos, prices in the red
+ * accent, the resolved Badge class set as plain markup on the featured
+ * Burrata card). Static `.astro`; no JS.
+ */
+const dishes = [
+  {
+    name: 'Burrata',
+    price: '$18',
+    description: 'Creamy burrata with prosciutto di Parma, arugula, and aged balsamic.',
+    image: 'https://picsum.photos/seed/sapor-2/800/600',
+    alt: 'Burrata with prosciutto and arugula',
+    featured: true,
+  },
+  {
+    name: 'Spaghetti alla Carbonara',
+    price: '$24',
+    description: 'House-made spaghetti tossed with guanciale, pecorino romano, and farm egg.',
+    image: 'https://picsum.photos/seed/sapor-3/800/600',
+    alt: 'Spaghetti alla carbonara',
+    featured: false,
+  },
+  {
+    name: 'Branzino al Forno',
+    price: '$38',
+    description: 'Oven-roasted Mediterranean sea bass with lemon, herbs, and olive oil.',
+    image: 'https://picsum.photos/seed/sapor-4/800/600',
+    alt: 'Roasted branzino with lemon and herbs',
+    featured: false,
+  },
+  {
+    name: 'Tiramisu',
+    price: '$12',
+    description: 'Layers of espresso-soaked ladyfingers and mascarpone cream, dusted with cocoa.',
+    image: 'https://picsum.photos/seed/sapor-5/800/600',
+    alt: 'Tiramisu dusted with cocoa',
+    featured: false,
+  },
+]
+---
+
+<section id="menu" class="bg-gray-50 py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="mb-4 inline-block text-sm font-medium uppercase tracking-widest text-primary-600">
+        Our Menu
+      </span>
+      <h2 class="font-serif text-3xl font-bold text-gray-900 sm:text-4xl lg:text-5xl">
+        Chef's Selections
+      </h2>
+      <p class="mt-6 text-lg text-gray-600">
+        Discover our most beloved dishes, crafted with the finest ingredients and time-honored
+        recipes.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {dishes.map((dish) => (
+        <article class="overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md">
+          <div class="relative">
+            <img src={dish.image} alt={dish.alt} loading="lazy" class="h-48 w-full object-cover" />
+            {dish.featured && (
+              <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium dark:bg-gray-800 dark:text-gray-300 absolute left-4 top-4 bg-primary-600 text-white">
+                Chef's Pick
+              </span>
+            )}
+          </div>
+          <div class="p-6">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-serif text-xl font-semibold text-gray-900">{dish.name}</h3>
+              <span class="text-lg font-semibold text-primary-600">{dish.price}</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-gray-600">{dish.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

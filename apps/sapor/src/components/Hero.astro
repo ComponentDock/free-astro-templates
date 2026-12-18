@@ -1,0 +1,59 @@
+---
+/**
+ * Hero — `section#home`: the `min-h-[90vh]` dark band with the seeded
+ * dining photo under the black overlay, the red uppercase eyebrow, the
+ * white serif headline, the sub-paragraph, both resolved ButtonLink CTAs
+ * and the ArrowDown scroll link. Static `.astro`; no JS.
+ */
+import Icon from './Icon.astro'
+
+const arrowDownPaths = ['M12 5v14', 'm19 12-7 7-7-7']
+---
+
+<section
+  id="home"
+  class="relative flex min-h-[90vh] items-center justify-center overflow-hidden bg-gray-950"
+>
+  <img
+    src="https://picsum.photos/seed/sapor-1/1920/1080"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover opacity-60"
+  />
+  <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
+
+  <div class="relative mx-auto px-4 py-20 text-center lg:px-8">
+    <span class="mb-4 inline-block text-sm font-medium uppercase tracking-widest text-primary-400">
+      Welcome to Sapor
+    </span>
+    <h1 class="font-serif text-5xl font-bold text-white sm:text-6xl lg:text-7xl">
+      Authentic Italian Cuisine
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-200">
+      Experience the finest Italian traditions, crafted with love and served with passion since
+      1985.
+    </p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href="#reservations"
+        class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-auto w-full px-8 py-4 text-base sm:w-auto"
+      >
+        Reserve a Table
+      </a>
+      <a
+        href="#menu"
+        class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-auto w-full border-2 border-white/60 bg-transparent px-8 py-4 text-base text-white hover:bg-white/10 sm:w-auto"
+      >
+        View Our Menu
+      </a>
+    </div>
+  </div>
+
+  <a
+    href="#about"
+    aria-label="Scroll down"
+    class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/80 transition-colors hover:text-white"
+  >
+    <Icon paths={arrowDownPaths} class="h-6 w-6" />
+  </a>
+</section>

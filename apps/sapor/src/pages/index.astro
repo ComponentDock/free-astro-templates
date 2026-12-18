@@ -1,0 +1,52 @@
+---
+/**
+ * Page shell — Inter + Playfair Display (the reference's typefaces, via
+ * one Google Fonts link), the static document title and the section
+ * composition. Light theme, `class="scroll-smooth"` exactly like the
+ * reference's `<html>`; no dark class ships (this design has no dark
+ * mode). Three React islands ship: Navbar (scroll flip + mobile
+ * drawer), Reservation (zod form) and the footer's NewsletterForm.
+ * Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Menu from '../components/Menu.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Reservation from '../components/Reservation'
+import Gallery from '../components/Gallery.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Sapor — Restaurant Template'
+const description =
+  "Sapor — an authentic Italian restaurant template. Chef's selections, testimonials, reservations, gallery and hours."
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <About />
+      <Menu />
+      <Testimonials />
+      <Reservation client:load />
+      <Gallery />
+    </main>
+    <Footer />
+  </body>
+</html>
