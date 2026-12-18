@@ -1,0 +1,78 @@
+---
+/**
+ * Hero — static `#home` band: teal-dot acceptance badge, the level-1
+ * headline with the teal span, the blurb, both CTAs (CalendarCheck /
+ * Phone lucide geometries via Icon.astro), the four-stat dl and the
+ * seeded office photo.
+ */
+import Icon from './Icon.astro'
+
+const calendarPaths = ['M8 2v3', 'M16 2v3', 'M3 9h18', 'm9 15 2 2 4-4']
+const calendarRects = [{ x: 3, y: 3, width: 18, height: 18, rx: 2 }]
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+
+const stats = [
+  { value: '15+', label: 'Years Experience' },
+  { value: '10,000+', label: 'Happy Patients' },
+  { value: '4.9★', label: 'Star Rating' },
+  { value: 'Same-Day', label: 'Appointments' },
+]
+---
+
+<section
+  id="home"
+  class="relative overflow-hidden bg-gradient-to-b from-primary-50 to-white dark:from-gray-900 dark:to-gray-950"
+>
+  <div class="relative mx-auto max-w-7xl px-4 pb-16 pt-20 text-center sm:px-6 lg:px-8 lg:pt-28">
+    <p class="inline-flex items-center gap-2 rounded-full bg-primary-100 px-4 py-1.5 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
+      <span class="h-1.5 w-1.5 rounded-full bg-primary-500" aria-hidden="true"></span>
+      Now Accepting New Patients
+    </p>
+    <h1 class="mx-auto mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
+      Your Smile Deserves <span class="text-primary-600 dark:text-primary-400">the Best Care</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-lg text-gray-600 sm:text-xl dark:text-gray-400">
+      Experience modern, gentle dental care in a warm and welcoming environment. Our expert team
+      combines advanced technology with compassionate treatment to give you the confident smile you
+      deserve.
+    </p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href="#contact"
+        class="inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-full bg-primary-600 px-8 py-4 text-base font-medium text-white hover:bg-primary-700"
+      >
+        <Icon paths={calendarPaths} rects={calendarRects} class="h-5 w-5" />
+        Book Appointment
+      </a>
+      <a
+        href="tel:5552345678"
+        class="inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border dark:hover:bg-gray-800 h-10 rounded-full border-gray-300 bg-white px-8 py-4 text-base text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
+      >
+        <Icon paths={phonePaths} class="h-5 w-5" />
+        Call (555) 234-5678
+      </a>
+    </div>
+    <dl class="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
+      {stats.map((stat) => (
+        <div>
+          <dt class="order-2 mt-1 block text-sm font-medium text-gray-600 dark:text-gray-400">
+            {stat.label}
+          </dt>
+          <dd class="order-1 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-white">
+            {stat.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <img
+      src="https://picsum.photos/seed/dentora-1/1200/600"
+      alt="Modern dental office with a treatment chair and overhead light"
+      class="mx-auto w-full max-w-5xl rounded-2xl object-cover shadow-lg"
+      loading="lazy"
+    />
+  </div>
+</section>

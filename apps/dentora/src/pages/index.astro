@@ -1,0 +1,53 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Stats from '../components/Stats.astro'
+import Services from '../components/Services.astro'
+import Team from '../components/Team.astro'
+import WhyUs from '../components/WhyUs.astro'
+import Results from '../components/Results.astro'
+import Testimonials from '../components/Testimonials'
+import Insurance from '../components/Insurance.astro'
+import Cta from '../components/Cta.astro'
+import Faq from '../components/Faq'
+import Contact from '../components/Contact'
+import Footer from '../components/Footer.astro'
+
+const title = 'Dentora — Astro Template'
+const description =
+  'Dentora — a free dental clinic landing template with a hero, services, dentist team, why-us features, results gallery, testimonials carousel, insurance plans, emergency CTA, FAQ accordion, booking form, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Stats />
+      <Services />
+      <Team />
+      <WhyUs />
+      <Results />
+      <Testimonials client:load />
+      <Insurance />
+      <Cta />
+      <Faq client:load />
+      <Contact client:load />
+    </main>
+    <Footer />
+  </body>
+</html>

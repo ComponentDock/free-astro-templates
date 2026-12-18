@@ -1,0 +1,58 @@
+---
+/**
+ * Insurance — static `#insurance` band: six accepted-plan cards with
+ * the round ShieldCheck chip, "In-network provider" label and the
+ * closing note.
+ */
+import Icon from './Icon.astro'
+
+const shieldCheckPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  'm9 12 2 2 4-4',
+]
+
+const plans = [
+  'Aetna',
+  'Cigna',
+  'Delta Dental',
+  'MetLife',
+  'United Healthcare',
+  'Blue Cross Blue Shield',
+]
+---
+
+<section id="insurance" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+        Insurance
+      </p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        We Accept Most Insurance Plans
+      </h2>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">
+        Making quality dental care accessible is important to us. We work with a wide range of
+        insurance providers.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {plans.map((plan) => (
+        <div class="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-800">
+          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400">
+            <Icon paths={shieldCheckPaths} class="h-5 w-5" />
+          </span>
+          <div>
+            <p class="font-semibold text-gray-900 dark:text-white">{plan}</p>
+            <p class="text-sm text-gray-600 dark:text-gray-400">In-network provider</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="mx-auto mt-10 max-w-xl text-center text-sm text-gray-600 dark:text-gray-400">
+      Don't see your insurance plan? Contact us — we likely accept it or can help you find a
+      solution.
+    </p>
+  </div>
+</section>

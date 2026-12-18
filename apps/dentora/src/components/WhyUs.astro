@@ -1,0 +1,115 @@
+---
+/**
+ * WhyUs — static `#why-us` band: four feature cards with round teal
+ * icon chips (Cpu / HeartHandshake / CalendarClock / ShieldCheck via
+ * Icon.astro).
+ */
+import Icon from './Icon.astro'
+
+type Feature = {
+  title: string
+  description: string
+  paths: readonly string[]
+  rects?: readonly { x: number; y: number; width: number; height: number; rx?: number }[]
+  circles?: readonly { cx: number; cy: number; r: number }[]
+}
+
+const cpuPaths = [
+  'M12 20v2',
+  'M12 2v2',
+  'M17 20v2',
+  'M17 2v2',
+  'M2 12h2',
+  'M2 17h2',
+  'M2 7h2',
+  'M20 12h2',
+  'M20 17h2',
+  'M20 7h2',
+  'M7 20v2',
+  'M7 2v2',
+]
+const cpuRects = [
+  { x: 4, y: 4, width: 16, height: 16, rx: 2 },
+  { x: 8, y: 8, width: 8, height: 8, rx: 1 },
+]
+const heartHandshakePaths = [
+  'M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762',
+]
+const calendarClockPaths = [
+  'M16 14v2.2l1.6 1',
+  'M16 2v3',
+  'M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338',
+  'M3 9h5.859',
+  'M8 2v3',
+]
+const calendarClockCircles = [{ cx: 16, cy: 16, r: 6 }]
+const shieldCheckPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  'm9 12 2 2 4-4',
+]
+
+const features: Feature[] = [
+  {
+    title: 'Advanced Technology',
+    description:
+      'Digital X-rays, 3D imaging, and laser dentistry for more accurate diagnoses and less invasive treatments.',
+    paths: cpuPaths,
+    rects: cpuRects,
+  },
+  {
+    title: 'Gentle Approach',
+    description:
+      'Sedation options and a compassionate team ensure a comfortable, anxiety-free experience for every patient.',
+    paths: heartHandshakePaths,
+  },
+  {
+    title: 'Flexible Scheduling',
+    description:
+      'Early morning, evening, and weekend appointments available to fit your busy schedule seamlessly.',
+    paths: calendarClockPaths,
+    circles: calendarClockCircles,
+  },
+  {
+    title: 'Insurance Friendly',
+    description:
+      'We accept most major insurance plans and offer flexible payment options to make quality care accessible.',
+    paths: shieldCheckPaths,
+  },
+]
+---
+
+<section id="why-us" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+        Why Choose Us
+      </p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        Modern Care You Can Trust
+      </h2>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">
+        We combine cutting-edge technology with a warm, patient-first approach to make every visit
+        comfortable and effective.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map((feature) => (
+        <div class="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm dark:border-gray-800 dark:bg-gray-800">
+          <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400">
+            <Icon
+              paths={feature.paths}
+              rects={feature.rects}
+              circles={feature.circles}
+              class="h-6 w-6"
+            />
+          </span>
+          <h3 class="mt-5 text-lg font-semibold text-gray-900 dark:text-white">{feature.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {feature.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
