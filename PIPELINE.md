@@ -57,11 +57,179 @@
   `apps/mocha`; iteration 109 = `apps/dentora`; iteration 110 =
   `apps/parapet`; iteration 111 = `apps/stratos`; iteration 112 =
   `apps/kreativ`; iteration 113 = `apps/shutter`; iteration 114 =
-  `apps/keyhaven`.
-- **Current template:** `apps/keyhaven` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/keyhaven`; iteration 115 = `apps/podium`.
+- **Current template:** `apps/podium` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 114 — `apps/keyhaven`)
+## Last gates (measured 2026-12-18, iteration 115 — `apps/podium`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                   |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec             | `npx openspec validate --specs`                            | 116 passed, 0 failed (all previous specs + `template-podium`)                                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; podium = 22 files) | 0 errors, 0 warnings, 0 hints — the gate's check phase reported `0 errors` / `0 warnings` / `0 hints` ×116 (all 116 apps) with `packages/ui` `tsc --noEmit`; podium re-measured standalone = 0/0/0 (`Result (22 files)`) |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                           |
+| Tests + coverage | `npx vitest run`                                           | 395 test files, 2177/2177 passed; coverage statements 100% (3419/3419), branches 100% (1346/1346), functions 100% (1767/1767), lines 100% (3110/3110) — "No files with missing coverage"                                 |
+| Build            | `npm run build`                                            | exit 0; all 116 apps built (`find apps -path '*/dist/index.html'` = 116); `apps/podium` 1 page → `dist/index.html` (84,254 B)                                                                                            |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 16:18:05` → `GATE_END 17:05:03` ≈ 47 min — the lockfile
+change re-triggered Vite's dependency re-optimization per app; the
+vitest phase `Start 16:59:21`, `Duration 342.11s`). The FIRST gate
+attempt passed — no gate was ever weakened or re-run. Standalone
+re-runs after the gate: podium `npx astro check` = 0/0/0 (22 files),
+`npx eslint .` = exit 0, `npx prettier --check` on apps/podium +
+spec + TEMPLATES.md + README.md + PIPELINE.md = clean,
+`npx openspec validate --specs` = 116 passed / 0 failed, lockfile
+registers the workspace (`grep -c 'free-astro-templates/podium'
+package-lock.json` = 2), provenance sweeps `grep -ri -e colorlib -e
+eventor apps/podium` (excl. node_modules/dist/.astro) = **0 hits**
+(exit 1) / filename sweep = **0 files**. Podium's five test files
+(29 tests): the four island files (Navbar 7 + Countdown 3 +
+Schedule 5 + Glyph 2 = **17/17 on the first run**) and the
+build-output test (**12/12 on its first run** — every assertion was
+measured against the real `dist/` with one scratch census script
+before the test was written, so zero assertion fixes were needed),
+**29/29 again after Prettier + rebuild**, then once more inside the
+gate (395 files / 2177 tests). One en-route build fix, before any
+gate: `write_file` dropped the opening `---` of `Icon.astro`'s
+frontmatter (the compiler reported `Unexpected token` at 7:8) —
+re-added, clean afterwards.
+
+Iteration 115 build-output gotchas (assertions vs the real `dist/`):
+
+- React-island SSR inserts text-node comment separators: the
+  schedule h2 ships `Event<!-- --> <span` while the static venue
+  h2 ships `Event <span` — two forms on one page, one assertion
+  each; the day tabs ship `>March 15<!-- --> <!-- -->Day 1</button>`
+  (`{d.label} {d.sublabel}` is two text nodes + a space).
+- Astro strips the newline between text and the next element
+  exactly like the reference's JSX: `Get Your Tickets<svg` = 1;
+  inline-authored spaces survive (`The Premier <span`, `>View
+Speakers</a>` after the `> +` collapse), and the h1's
+  `> Conference</h1>` collapses to `>Conference</h1>` in `tight`.
+- The countdown's exact values drift with the build date (fixed
+  target 2032-03-15) — assert the four labels, `tabular-nums` ×4
+  and the `>[0-9]{2,4}</div>` shape (= 4), never the remaining time.
+- Speaker names recur across bands: Day-1 speakers (Dr. Sarah Chen,
+  Marcus Johnson, David Kim) = **5** each (card + alt + 2 social
+  aria-labels + schedule island), the other three = **4** (the
+  Day-2/3 timeline is client-side only: `Workshop: Kubernetes Deep
+Dive` / `Closing Keynote` / `Lightning Talks` = 0 in `dist/`).
+- Anchor census (measured): `#tickets` = **10** (nav link ×2 +
+  nav CTA ×2 + hero + 3 tier CTAs + CTA banner + footer),
+  `#speakers` = 16 (nav ×2 + hero + 12 speaker socials + footer),
+  `#schedule` = 9 (nav ×2 + 5 add-to-calendar + download + footer),
+  `#sponsors` = 5, `#venue` = 5, `#home` = 9 with
+  `id="home"` = **0** (dangling, reproduced 1:1), `#main` = 1,
+  `target="_blank"` = 4 (footer socials).
+- Landmark census: sections = 7 (hero, speakers, schedule, tickets,
+  sponsors, venue, cta — footer is `<footer>`), h1 = 1, h2 = 6,
+  h3 = 23 (speakers 6 + schedule rows 9 + tiers 4 + sponsors
+  callout 1 + venue 3), h4 = 6 (trust 3 + footer columns 3),
+  h5/h6 = 0, `<nav>` = 3 (navbar + footer Event/Resources),
+  `<ul>` = 10, tight `<li>` = 53, `<figure>` = `<blockquote` = 0,
+  imgs = **6** (all seeded `podium-<n>/400/500`, all lazy, **0
+  preloads** — no island renders an image), one Space Grotesk
+  Google Fonts link + 2 preconnects (single family → `&family=` =
+  0; raw `&display=swap` ships unescaped).
+- Geometry counts: Presentation = 2 (navbar + footer brand), the
+  gradient tile class = 9, Check = **27** (5+6+8+8 ticket rows),
+  MapPin path+circle = **13** (9 schedule rows + venue card +
+  venue CTA + cta banner + footer), Calendar rect = 8 (5 rows +
+  hero badge + cta date + footer email), CheckCircle2 `r="10"` =
+  6, Navigation `<polygon>` = 1, Hotel `<rect x="4" y="2" …>` =
+  1, Download = 1, ShieldCheck / RefreshCcw / Zap = 2 each
+  (tickets + cta), Handshake = 1, ArrowRight tail/head = 2 each,
+  ChevronDown = 1, Moon = 1, Menu = 1, X-close / Sun = 0.
+- Brand paths: X = **7** (6 speaker cards + footer), LinkedIn =
+  **7**, GitHub = YouTube = 1 (footer only).
+- Light SSR: `aria-label="Toggle dark mode"` = 1, "Open menu" = 1,
+  "Close menu" = 0, `aria-expanded="false"` = 1 / `"true"` = 0,
+  the always-present mobile menu ships
+  `id="mobile-menu" class="… lg:hidden hidden"` (twMerge keeps
+  both), `<html lang="en">` with no `dark` class.
+- Schedule island SSRs Day 1 only: `role="tablist"` = 1, tabs = 3,
+  `aria-selected` true 1 / false 2, one `role="tabpanel"`
+  (`id="panel-day1"`), Add to Calendar = 5, chips Keynote 2 /
+  Talk 4 / Workshop 2 / Break 4 / Networking 2 (Day-1 rows +
+  legend), `d="M12 15V3"` (Download) = 1.
+- Six class sets resolved with the **real `tailwind-merge`**
+  (scratch script, repo's exact ButtonLink `cn` order) and
+  asserted verbatim: hero primary ×2 (hero + CTA banner — the
+  base `bg-primary-600`/`rounded-lg`/`text-sm` are displaced),
+  hero ghost ×1 (keeps `focus-visible:ring-primary-500/40`,
+  gains `h-10`), venue Get Directions ×1 (keeps `text-sm`), plus
+  the Tickets card/badge/CTA sets (Regular CTA `mt-8 block …`,
+  disabled `mt-8 w-full … cursor-not-allowed`, VIP/Team outline
+  ×2) and the sponsor `h-20`/`h-16`/`h-12` card sets — every
+  tier data string in `Tickets.astro`/`Sponsors.astro` is stored
+  pre-merged.
+- The credit line ships its space: `More templates at <a
+href="https://www.componentdock.com/"` = 1 (on `flat`),
+  `More templates at<a` = 0 (the `{' '}` expression before `<a>`).
+- CSS: the full violet ramp (`#f5f3ff` … `#2e1065`) and rose ramp
+  (`#fff1f2` … `#4c0519`) ship (lightningcss short-hex accepted by
+  `hasHex`), the shared indigo (`#6366f1` / `#4f46e5` / `#4338ca` /
+  `#eef2ff`) is **absent** (the app `@theme static` overrides every
+  shared primary key), `--font-sans:"Space Grotesk"` (shared Inter
+  gone), and `.dark\:bg-gray-950` / `.dark\:bg-gray-900` exist.
+
+Iteration 115 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/podium`: Navbar / Hero / Countdown /
+  Speakers / Schedule / Tickets / Sponsors / Venue / CtaBanner /
+  Footer / social-icons): **exactly THREE `client:load` islands**
+  ship — `Navbar` (Presentation tile + "Podium" wordmark → `#home`,
+  five desktop links, desktop-only "Get Tickets" gradient pill →
+  `#tickets`, Moon/Sun dark flip toggling `.dark` on `<html>` — the
+  reference does **not** persist it, so neither does this port —
+  hamburger + always-present `#mobile-menu` closing on link/CTA
+  click), `Countdown` (fixed target 2032-03-15T09:00:00-07:00,
+  1 s interval, cleared on unmount; SSR ships build-time digits)
+  and `Schedule` (three `role="tab"` day tabs with
+  `aria-selected`, Day-1 panel SSR, Add to Calendar rows, legend +
+  download link). Static `.astro` bands: **hero** (aurora mesh —
+  gradient base + two 28rem blur orbs + centered 24rem orb + 80px
+  grid overlay, date badge, h1 "The Premier **Technology**
+  Conference", sub, two CTAs with resolved ButtonLink sets, 4-stat
+  dl, SCROLL cue), **speakers** (6 cards, seeded 400×500 photos
+  lazy, gradient overlay, talk in primary-400, X/LinkedIn links →
+  `#speakers`), **tickets** (4 tiers — Early Bird disabled "Sold
+  Out" + `$499` strikethrough, Regular highlighted "Most Popular",
+  VIP, Team — Check lists + trust strip), **sponsors** (4 tier
+  groups, text wordmark cards, "Become a Sponsor" box with two
+  CTAs), **venue** (Moscone Center card + Directions, 6
+  CheckCircle2 features, Recommended Hotels box with promo code +
+  resolved "Get Directions" set, 3 hotel cards), **CTA banner**
+  (aurora reuse, date/venue lines, "Get Tickets Now", trust row),
+  **footer** (brand block + 4 external socials
+  `target="_blank"` via `BrandIcon.astro`, Event nav → section
+  anchors, Resources → `#home`, `<address>`, © 2026 Podium +
+  legal, `More templates at{' '}` Component Dock credit). Skip
+  link → `#main`, `<main id="main">`, one Space Grotesk Google
+  Fonts link (raw `&display=swap`).
+- Tokens: violet primary ramp (50–950) + rose accent ramp (50–950)
+  redeclared over shared indigo (`@theme static` +
+  `@custom-variant dark`), `--font-sans: 'Space Grotesk'`; ships
+  light. Spec `openspec/specs/template-podium` (15 requirements /
+  22 scenarios / 17-item checklist, all `[x]`); live preview
+  re-probed at prep: HTTP 200, 106,807 B; stylesheet
+  `index.K91MFDzv.css` 42,072 B sha256 `32e32344af82…` —
+  byte-identical to the React prep's hash — violet ×16/×3/×1,
+  rose ×3/×3/×1 + `Space Grotesk`.
+- Icons: lucide v1.48.0 geometries extracted from the reference
+  repo's modules; islands via `Glyph.tsx` (paths/circles/rects —
+  no `lines` needed here), static bands via `Icon.astro`, which
+  gained a `polygons` prop for the Navigation glyph; brand socials
+  ship as the reference's filled paths via `BrandIcon.astro`
+  (x/linkedin/github/youtube).
+- Bookkeeping: TEMPLATES.md — "Eventor" appears 3×, line 143 →
+  `[x]`, duplicates 1759/2995 stay `[ ]`; README → 2928 total ·
+  done 150 · wip 0 · todo 2778; PIPELINE.md → iteration 115.
+
+## Previous gates (measured 2026-12-18, iteration 114 — `apps/keyhaven`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
