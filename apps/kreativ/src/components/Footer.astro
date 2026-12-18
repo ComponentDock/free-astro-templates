@@ -1,0 +1,157 @@
+---
+import BrandIcon from './BrandIcon.astro'
+
+/**
+ * Footer — static footer: Sparkles tile brand → `#home`, blurb, four
+ * socials, Navigation / Services / Contact columns, the copyright bar and
+ * the Component Dock credit. Ported 1:1 from the React reference's Footer.
+ */
+const navigation = [
+  { label: 'Work', href: '#work' },
+  { label: 'Services', href: '#services' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+]
+
+const services = ['Web Design', 'Mobile Apps', 'Brand Identity', 'Digital Marketing']
+
+const socials = [
+  { label: 'Twitter', href: 'https://twitter.com', name: 'twitter' as const },
+  { label: 'Instagram', href: 'https://instagram.com', name: 'instagram' as const },
+  { label: 'LinkedIn', href: 'https://linkedin.com', name: 'linkedin' as const },
+  { label: 'Dribbble', href: 'https://dribbble.com', name: 'dribbble' as const },
+]
+---
+
+<footer class="border-t border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-4">
+      <div>
+        <a href="#home" class="flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-accent-500 text-white">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+              <path d="M20 2v4"></path>
+              <path d="M22 4h-4"></path>
+              <circle cx="4" cy="20" r="2" fill="none"></circle>
+            </svg>
+          </span>
+          <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+            Kreativ
+          </span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+          We craft bold digital experiences that captivate audiences and drive results.
+        </p>
+        <ul class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                class="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-200 text-gray-600 transition-colors hover:bg-primary-500 hover:text-white dark:bg-gray-800 dark:text-gray-400"
+              >
+                <BrandIcon name={social.name} class="h-4 w-4" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white">
+          Navigation
+        </h4>
+        <ul class="mt-4 space-y-3">
+          {navigation.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-gray-600 transition-colors hover:text-primary-500 dark:text-gray-400"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white">
+          Services
+        </h4>
+        <ul class="mt-4 space-y-3">
+          {services.map((service) => (
+            <li>
+              <a
+                href="#services"
+                class="text-sm text-gray-600 transition-colors hover:text-primary-500 dark:text-gray-400"
+              >
+                {service}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white">
+          Contact
+        </h4>
+        <ul class="mt-4 space-y-3 text-sm text-gray-600 dark:text-gray-400">
+          <li>
+            <a href="mailto:hello@kreativ.studio" class="transition-colors hover:text-primary-500">
+              hello@kreativ.studio
+            </a>
+          </li>
+          <li>
+            <a href="tel:+155****6543" class="transition-colors hover:text-primary-500">
+              (555) 987-6543
+            </a>
+          </li>
+          <li>
+            456 Creative Ave, Suite 200
+            <br />
+            Los Angeles, CA 90028
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-8 sm:flex-row dark:border-gray-800">
+      <p class="text-sm text-gray-500 dark:text-gray-400">© 2026 Kreativ. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a
+          href="#home"
+          class="text-sm text-gray-500 transition-colors hover:text-primary-500 dark:text-gray-400"
+        >
+          Privacy Policy
+        </a>
+        <a
+          href="#home"
+          class="text-sm text-gray-500 transition-colors hover:text-primary-500 dark:text-gray-400"
+        >
+          Terms of Service
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

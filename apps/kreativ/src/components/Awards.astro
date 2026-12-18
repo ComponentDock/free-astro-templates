@@ -1,0 +1,23 @@
+---
+/**
+ * Awards — static border-y strip of the four industry awards. Ported 1:1
+ * from the React reference's Awards.
+ */
+const awards = [
+  { name: 'Awwwards Site of the Day', year: '2024' },
+  { name: 'CSS Design Awards', year: '2024' },
+  { name: 'FWA of the Month', year: '2023' },
+  { name: 'Webby Awards Honoree', year: '2023' },
+]
+---
+
+<section class="border-y border-gray-200 bg-white py-8 dark:border-gray-800 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-7xl gap-6 px-4 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    {awards.map((award) => (
+      <div class="flex flex-col items-center gap-1 text-center sm:items-start sm:text-left">
+        <p class="font-semibold text-gray-900 dark:text-white">{award.name}</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">{award.year}</p>
+      </div>
+    ))}
+  </div>
+</section>
