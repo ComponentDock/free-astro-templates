@@ -1,0 +1,62 @@
+---
+/**
+ * Page shell — Plus Jakarta Sans + Inter + JetBrains Mono (the reference's
+ * typefaces, via one Google Fonts link), the static document title and the
+ * section composition. The page ships LIGHT by default (no `dark` class)
+ * because the reference is a light design whose Navbar island restores a
+ * persisted `tradewell-theme` choice. Three React islands ship: Navbar
+ * (dark flip + mobile menu), Pricing (billing switch) and Faq (accordion).
+ * Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import TickerBar from '../components/TickerBar.astro'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Stats from '../components/Stats.astro'
+import Features from '../components/Features.astro'
+import Markets from '../components/Markets.astro'
+import Security from '../components/Security.astro'
+import Pricing from '../components/Pricing'
+import Testimonials from '../components/Testimonials.astro'
+import Faq from '../components/Faq'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Tradewell — Investing Template'
+const description =
+  'Tradewell — a free investing/fintech landing template with a market ticker, sticky navbar, split hero with portfolio mockup, stats, features, markets, security, pricing, testimonials, FAQ accordion, CTA, footer and dark mode, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <TickerBar />
+    <header class="sticky top-0 z-50">
+      <Navbar client:load />
+    </header>
+    <main class="flex-1">
+      <Hero />
+      <Stats />
+      <Features />
+      <Markets />
+      <Security />
+      <Pricing client:load />
+      <Testimonials />
+      <Faq client:load />
+      <Cta />
+    </main>
+    <Footer />
+  </body>
+</html>

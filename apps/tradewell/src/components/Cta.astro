@@ -1,0 +1,56 @@
+---
+/**
+ * Cta — static closing band: gradient card on the white section with the
+ * 48px white grid overlay, heading, sub, both CTAs (the primary carrying
+ * the resolved ButtonLink set as plain markup) and the three accent-bullet
+ * trust lines.
+ */
+import Icon from './Icon.astro'
+
+const arrowPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+
+const primaryCta =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-xl bg-white px-8 py-3.5 font-semibold text-primary-700 hover:bg-primary-50'
+const outlineCta =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border bg-transparent h-10 text-sm rounded-xl border-white/40 px-8 py-3.5 font-semibold text-white hover:bg-white/10 dark:border-white/40 dark:text-white dark:hover:bg-white/10'
+
+const bullets = ['No account minimums', 'Commission-free trading', 'SIPC insured up to $500K']
+---
+
+<section class="bg-white py-20 lg:py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-600 to-primary-800 px-8 py-16 text-center sm:px-16 lg:py-20">
+      <div
+        class="pointer-events-none absolute inset-0 opacity-20"
+        style="background-image: linear-gradient(to right, rgb(255 255 255 / 0.2) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.2) 1px, transparent 1px); background-size: 48px 48px;"
+        aria-hidden="true"
+      ></div>
+      <div class="relative">
+        <h2 class="mx-auto max-w-2xl font-display text-3xl font-extrabold text-white sm:text-4xl">
+          Ready to Start Building Wealth?
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-lg text-primary-100">
+          Open your free account in minutes. No minimum deposit required. Start investing with as
+          little as $1.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href="#pricing" class={primaryCta}>
+            Get Started Free
+            <Icon paths={arrowPaths} class="h-4 w-4" />
+          </a>
+          <a href="#pricing" class={outlineCta}>
+            View Pricing
+          </a>
+        </div>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-primary-100">
+          {bullets.map((bullet) => (
+            <span class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent-400" aria-hidden="true" />
+              {bullet}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

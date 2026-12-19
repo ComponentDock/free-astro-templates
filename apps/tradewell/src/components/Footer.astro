@@ -1,0 +1,141 @@
+---
+/**
+ * Footer — static footer band: the brand block (CandlestickChart tile +
+ * "Tradewell" wordmark → `#home` + blurb + phone/email/address rows + four
+ * social circles), the Products / Company / Resources link columns (all →
+ * `#home`), the © bar with legal links, and the Component Dock credit line.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+
+const candlePaths = ['M9 5v4', 'M9 15v2', 'M17 3v2', 'M17 13v3', 'M3 3v16a2 2 0 0 0 2 2h16']
+const candleRects = [
+  { x: '7', y: '9', width: '4', height: '6', rx: '1' },
+  { x: '15', y: '5', width: '4', height: '8', rx: '1' },
+]
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const mailRects = [{ x: '2', y: '4', width: '20', height: '16', rx: '2' }]
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: '12', cy: '10', r: '3' }]
+
+const columns = [
+  { title: 'Products', links: ['Stocks', 'ETFs', 'Crypto', 'Options', 'Retirement'] },
+  { title: 'Company', links: ['About Us', 'Careers', 'Press', 'Contact', 'Legal'] },
+  { title: 'Resources', links: ['Blog', 'Help Center', 'API Docs', 'Security', 'Status'] },
+] as const
+
+const socials = [
+  { label: 'Tradewell on X', icon: 'x' },
+  { label: 'Tradewell on LinkedIn', icon: 'linkedin' },
+  { label: 'Tradewell on Facebook', icon: 'facebook' },
+  { label: 'Tradewell on Instagram', icon: 'instagram' },
+] as const
+
+const legal = ['Privacy Policy', 'Terms of Service', 'Disclosures'] as const
+---
+
+<footer class="border-t border-gray-200 bg-gray-50 pt-16 text-gray-600 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-400">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-6">
+      <div class="lg:col-span-2">
+        <a
+          href="#home"
+          class="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-gray-900 dark:text-white"
+        >
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 text-white">
+            <Icon paths={candlePaths} rects={candleRects} class="h-5 w-5" />
+          </span>
+          Tradewell
+        </a>
+        <p class="mt-4 max-w-sm text-sm">
+          The modern investment platform for stocks, ETFs, crypto, and options. Start with as little
+          as $1 and build your wealth commission-free.
+        </p>
+
+        <ul class="mt-6 space-y-3 text-sm">
+          <li class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-4 w-4 text-gray-400" />
+            <a
+              href="tel:+155****2834"
+              class="transition-colors hover:text-gray-900 dark:hover:text-white"
+            >
+              (555) 492-2834
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 text-gray-400" />
+            <a
+              href="mailto:hello@tradewell.com"
+              class="transition-colors hover:text-gray-900 dark:hover:text-white"
+            >
+              hello@tradewell.com
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-4 w-4 text-gray-400" />
+            <span>500 Wall Street, New York, NY 10005</span>
+          </li>
+        </ul>
+
+        <nav aria-label="Social links" class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-200 text-gray-500 transition-colors hover:bg-primary-600 hover:text-white dark:bg-gray-800 dark:text-gray-400"
+            >
+              <BrandIcon name={social.icon} class="h-4 w-4" />
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-900 dark:text-white">
+            {column.title}
+          </h3>
+          <ul class="mt-4 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href="#home"
+                  class="text-sm transition-colors hover:text-gray-900 dark:hover:text-white"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14 border-t border-gray-200 pt-8 pb-8 dark:border-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm">© 2026 Tradewell. All rights reserved.</p>
+        <div class="flex flex-wrap gap-6">
+          {legal.map((item) => (
+            <a
+              href="#home"
+              class="text-sm transition-colors hover:text-gray-900 dark:hover:text-white"
+            >
+              {item}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,174 @@
+---
+/**
+ * Hero — static `#home` band: faint 48px grid overlay, green badge pill
+ * (ShieldCheck + "$0 Commission Trading"), the split headline with the blue
+ * accent phrase, subtext, both CTAs (the primary carrying the resolved
+ * ButtonLink set as plain markup), the avatar stack + 5-star 4.9/5 social
+ * proof, and the portfolio mockup card — balance, inline area chart, four
+ * holdings — plus the two floating notification cards (`animate-float` /
+ * `animate-float-delayed`). No photos: the design is markup-only.
+ */
+import Icon from './Icon.astro'
+
+const shieldPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  'm9 12 2 2 4-4',
+]
+const arrowPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+const playPaths = [
+  'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+]
+const starPath =
+  'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'
+const trendingPaths = ['M16 7h6v6', 'm22 7-8.5 8.5-5-5L2 17']
+
+const primaryCta =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 text-sm rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 px-8 py-3.5 font-semibold shadow-[0_4px_20px_-4px] shadow-primary-500/40 hover:from-primary-400 hover:to-primary-500'
+const outlineCta =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 text-sm rounded-xl px-8 py-3.5 font-semibold'
+
+const avatars = [
+  { initials: 'JD', gradient: 'from-primary-400 to-primary-600' },
+  { initials: 'MK', gradient: 'from-accent-400 to-accent-600' },
+  { initials: 'AS', gradient: 'from-amber-400 to-orange-500' },
+  { initials: 'RB', gradient: 'from-rose-400 to-rose-600' },
+  { initials: 'TL', gradient: 'from-violet-400 to-violet-600' },
+] as const
+
+const holdings = [
+  { symbol: 'AAPL', name: 'Apple Inc.', value: '$8,412.30', change: '+1.39%' },
+  { symbol: 'BTC', name: 'Bitcoin', value: '$12,048.50', change: '+2.28%' },
+  { symbol: 'NVDA', name: 'NVIDIA Corp.', value: '$9,731.20', change: '+4.11%' },
+  { symbol: 'SPY', name: 'S&P 500 ETF', value: '$17,190.54', change: '+0.72%' },
+] as const
+---
+
+<section id="home" class="relative overflow-hidden bg-gray-50 py-20 lg:py-28 dark:bg-gray-950">
+  <div
+    class="pointer-events-none absolute inset-0 opacity-60 dark:opacity-20"
+    style="background-image: linear-gradient(to right, rgb(15 23 42 / 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgb(15 23 42 / 0.04) 1px, transparent 1px); background-size: 48px 48px;"
+    aria-hidden="true"
+  ></div>
+  <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full bg-accent-100 px-4 py-1.5 text-sm font-semibold text-accent-700 dark:bg-accent-900/50 dark:text-accent-300">
+        <Icon paths={shieldPaths} class="h-4 w-4" />
+        $0 Commission Trading
+      </span>
+
+      <h1 class="mt-6 font-display text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
+        Invest Smarter, <span class="text-primary-600 dark:text-primary-400">Trade Better</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-400">
+        The modern investment platform for stocks, ETFs, crypto, and options. Start with as little
+        as $1 and build your wealth commission-free.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#pricing" class={primaryCta}>
+          Start Investing
+          <Icon paths={arrowPaths} class="h-4 w-4" />
+        </a>
+        <a href="#markets" class={outlineCta}>
+          <Icon paths={playPaths} class="h-4 w-4" />
+          Watch Demo
+        </a>
+      </div>
+
+      <div class="mt-10 flex items-center gap-4">
+        <div class="flex -space-x-2">
+          {avatars.map((avatar) => (
+            <span
+              class={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br text-xs font-bold text-white dark:border-gray-950 ${avatar.gradient}`}
+            >
+              {avatar.initials}
+            </span>
+          ))}
+        </div>
+        <div>
+          <div class="flex items-center gap-1 text-amber-400" aria-label="Rated 4.9 out of 5">
+            {Array.from({ length: 5 }).map(() => (
+              <Icon paths={[starPath]} class="h-4 w-4 fill-current" />
+            ))}
+          </div>
+          <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            <span class="font-semibold text-gray-900 dark:text-white">4.9/5</span> from 50K+ reviews
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-md" aria-label="Portfolio preview">
+      <div class="rounded-[2.5rem] border-[10px] border-gray-900 bg-white shadow-2xl dark:border-gray-800 dark:bg-gray-900">
+        <div class="flex items-center justify-between border-b border-gray-100 px-5 py-3 dark:border-gray-800">
+          <div class="flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 text-white">
+              <Icon paths={trendingPaths} class="h-4 w-4" />
+            </span>
+            <span class="text-sm font-semibold text-gray-900 dark:text-white">Portfolio</span>
+          </div>
+          <span class="rounded-full bg-accent-100 px-2.5 py-1 text-xs font-semibold text-accent-700 dark:bg-accent-900/50 dark:text-accent-300">
+            +12.4% YTD
+          </span>
+        </div>
+        <div class="px-5 py-4">
+          <p class="text-xs text-gray-500 dark:text-gray-400">Total Balance</p>
+          <p class="mt-1 font-mono text-3xl font-bold text-gray-900 dark:text-white">$47,382.54</p>
+          <div class="mt-4">
+            <svg
+              viewBox="0 0 300 90"
+              class="h-24 w-full text-primary-500"
+              role="img"
+              aria-label="Portfolio performance line chart"
+            >
+              <defs>
+                <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.25"></stop>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 70 L30 62 L60 66 L90 48 L120 54 L150 40 L180 44 L210 28 L240 34 L270 18 L300 22 L300 90 L0 90 Z"
+                fill="url(#chart-fill)"
+              ></path>
+              <path
+                d="M0 70 L30 62 L60 66 L90 48 L120 54 L150 40 L180 44 L210 28 L240 34 L270 18 L300 22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </div>
+          <ul class="mt-4 space-y-2.5">
+            {holdings.map((holding) => (
+              <li class="flex items-center justify-between text-sm">
+                <span class="flex items-center gap-2">
+                  <span class="flex h-7 w-7 items-center justify-center rounded-md bg-gray-100 font-mono text-[10px] font-bold text-gray-900 dark:bg-gray-800 dark:text-white">
+                    {holding.symbol}
+                  </span>
+                  <span class="font-medium text-gray-700 dark:text-gray-300">{holding.name}</span>
+                </span>
+                <span class="font-mono text-gray-900 dark:text-white">{holding.value}</span>
+                <span class="w-14 text-right font-mono text-accent-600 dark:text-accent-400">
+                  {holding.change}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="absolute -left-4 top-16 hidden animate-float rounded-xl border border-gray-100 bg-white px-4 py-3 shadow-xl sm:block dark:border-gray-800 dark:bg-gray-900">
+        <p class="text-xs font-semibold text-gray-900 dark:text-white">Order Filled</p>
+        <p class="mt-0.5 font-mono text-xs text-gray-600 dark:text-gray-400">Bought 5 TSLA</p>
+      </div>
+      <div class="absolute -right-4 bottom-24 hidden animate-float-delayed rounded-xl border border-gray-100 bg-white px-4 py-3 shadow-xl sm:block dark:border-gray-800 dark:bg-gray-900">
+        <p class="text-xs font-semibold text-gray-900 dark:text-white">Disbursed</p>
+        <p class="mt-0.5 font-mono text-xs text-accent-600 dark:text-accent-400">$42.39 AAPL</p>
+      </div>
+    </div>
+  </div>
+</section>
