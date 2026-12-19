@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design ships a
+   header dark toggle, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   full orange ramp.
+
+   The shared tokens.css declares the indigo primary scale used by the shared
+   Button/ButtonLink defaults; this design's brand IS the burnt-orange scale
+   (Tailwind's orange values), so the app block re-declares every shared
+   primary key 1:1 with the orange values (exactly like the React port's
+   index.css) and Tailwind's built-in gray scale drives the dark hero/footer +
+   light section rhythm. */
+@theme static {
+  /* Forgefit brand palette — measured from the reference design: primary =
+     orange scale (#ea580c primary-600 CTA fill / brand, #c2410c primary-700
+     hover, #f97316 primary-500 accents + headline word). */
+  --color-primary-50: #fff7ed;
+  --color-primary-100: #ffedd5;
+  --color-primary-200: #fed7aa;
+  --color-primary-300: #fdba74;
+  --color-primary-400: #fb923c;
+  --color-primary-500: #f97316;
+  --color-primary-600: #ea580c;
+  --color-primary-700: #c2410c;
+  --color-primary-800: #9a3412;
+  --color-primary-900: #7c2d12;
+
+  /* Space Grotesk (display) + DM Sans (body) — the original's pairing, via
+     one Google Fonts <link>. */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}

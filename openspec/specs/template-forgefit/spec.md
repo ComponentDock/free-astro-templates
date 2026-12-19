@@ -19,7 +19,7 @@ center / gym template).
   (source: https://colorlib.com/wp/template/ironforge/).
 - **Preview URL:** https://preview.colorlib.com/theme/ironforge/ — re-probed
   at Astro prep (2026-12-19): **HTTP 200**, 118,096 B `text/html; charset=
-  utf-8` — the exact byte size the React prep recorded. The port follows the
+utf-8` — the exact byte size the React prep recorded. The port follows the
   React reference (`free-react-templates/apps/forgefit`), section-for-section.
 - **Screenshot:** https://colorlib.com/wp/wp-content/uploads/sites/2/ironforge-template-1771943626586.jpg
 - **Section order (1:1, from the React reference):**

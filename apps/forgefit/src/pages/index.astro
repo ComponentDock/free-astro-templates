@@ -1,0 +1,58 @@
+---
+/**
+ * Page shell — Space Grotesk + DM Sans (the reference's typefaces, via one
+ * Google Fonts link), the static document title and the section composition.
+ * The page ships LIGHT by default (no `dark` class) — the Navbar island
+ * restores a persisted `forgefit-dark` choice. Exactly SIX React islands
+ * ship: Navbar (drawer + dark flip + scroll variant), Counters (count-up),
+ * Pricing (billing switch), Testimonials (carousel), Faq (accordion) and
+ * NewsletterForm (footer). Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Counters from '../components/Counters'
+import Programs from '../components/Programs.astro'
+import Schedule from '../components/Schedule.astro'
+import Trainers from '../components/Trainers.astro'
+import Pricing from '../components/Pricing'
+import Testimonials from '../components/Testimonials'
+import Faq from '../components/Faq'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Forgefit — Fitness Template'
+const description =
+  'Forgefit — a fitness center template. Training programs, weekly class schedule, expert trainers, membership plans and member stories.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <Counters client:load />
+      <Programs />
+      <Schedule />
+      <Trainers />
+      <Pricing client:load />
+      <Testimonials client:load />
+      <Faq client:load />
+      <Cta />
+    </main>
+    <Footer />
+  </body>
+</html>
