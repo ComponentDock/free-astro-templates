@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 121 (2026-12-19). Iteration 0 = bootstrap (reference port
+- **Iteration:** 122 (2026-12-19). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -60,11 +60,184 @@
   `apps/keyhaven`; iteration 115 = `apps/podium`; iteration 116 =
   `apps/sanctuary`; iteration 117 = `apps/ticker`; iteration 118 =
   `apps/sapor`; iteration 119 = `apps/vows`; iteration 120 =
-  `apps/jobfield`; iteration 121 = `apps/congregate`.
-- **Current template:** `apps/congregate` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/jobfield`; iteration 121 = `apps/congregate`; iteration 122 =
+  `apps/uplift`.
+- **Current template:** `apps/uplift` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-19, iteration 121 — `apps/congregate`)
+## Last gates (measured 2026-12-19, iteration 122 — `apps/uplift`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                  |
+| ---------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 123 passed, 0 failed (all previous specs + `template-uplift`)                                                                                                                                                                           |
+| Astro check      | `npm run check` (`astro check` per app; uplift = 26 files) | 0 errors / 0 warnings / 0 hints ×123 apps + `packages/ui` `tsc --noEmit`; uplift re-measured standalone = 0/0/0 (`Result (26 files)`)                                                                                                   |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                                          |
+| Tests + coverage | `npx vitest run`                                           | 429 test files, 2358/2358 passed; coverage statements 100% (3821/3821), branches 100% (1562/1562), functions 100% (1949/1949), lines 100% (3483/3483) — "No files with missing coverage", 321 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                            | exit 0; all 123 apps built (`find apps -path '*/dist/index.html'` = 123); `apps/uplift` 1 page → `dist/index.html` (48,335 B)                                                                                                           |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 08:19:14` → `GATE_END 08:54:29` ≈ 35.3 min; vitest
+`Start 08:50:05`, `Duration 263.86s` — the lockfile change re-triggered
+Vite's dependency re-optimization per app, which stretched the check
+phase). The FIRST gate attempt passed — no gate was ever weakened or
+re-run. Standalone re-runs after the gate: uplift `npx astro check` =
+0/0/0 (26 files), `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 123 passed / 0 failed, `npx prettier --check` on
+apps/uplift + spec + TEMPLATES.md + README.md + PIPELINE.md = clean,
+`find apps -path '*/dist/index.html'` = 123, the lockfile registers the
+workspace (`grep -c 'free-astro-templates/uplift' package-lock.json`
+= 2), provenance sweeps `grep -ri -e colorlib -e hopehand
+apps/uplift` (excl. node_modules/dist/.astro) = **0 hits** (exit 1) /
+filename sweep = **0 files**.
+
+Uplift's six test files (25 tests) were run standalone first: the five
+island files (Navbar 8 + FaqAccordion 3 + DonatePanel 2 +
+NewsletterForm 2 + Glyph 2 = **17/17 on their first execution**) and the
+build-output test (**8/8 on its first execution** — every assertion was
+measured against the real `dist/` with four scratch census/probe scripts
+before the file was written), **25/25 after Prettier** (coverage 100% ×4,
+"No files with missing coverage", 5 files fully covered), then once more
+inside the gate (429 files / 2358 tests).
+
+Iteration 122 build-output gotchas (assertions vs the real `dist/`):
+
+- Exactly **FOUR `client:load` islands** ship (Navbar, FaqAccordion,
+  DonatePanel, NewsletterForm) — `astro-island` = `client="load"` =
+  `props="{}"` = `component-export="default"` = `opts="` = 4,
+  `role="status"` = 0 (the newsletter SSRs its empty form), and the four
+  island chunks (`/_astro/Navbar.` / `FaqAccordion.` / `DonatePanel.` /
+  `NewsletterForm.`) = 1 each.
+- `DonatePanel` returns a **fragment root** (archon's SubscribeForm
+  precedent): the island ships the reference's three sibling blocks —
+  chip group, CTA row, badge `<ul>` — with no wrapper element, so the
+  section DOM matches the React reference exactly.
+- The CTA label ships with React's text-node separator:
+  `Donate <!-- -->$50</a>` = 1 (a plain `Donate $50` needle = 0).
+- SSR states: `aria-expanded="false"` = **5** (hamburger + four
+  collapsed FAQ triggers) / `"true"` = 1 (the first answer ships open —
+  the reference's `openIndex` default), `aria-pressed="false"` = 4 /
+  `"true"` = 1 ($50 preselected), `role="region"` = 5 (FAQ panels),
+  `role="group"` = 1 (donation amount), `aria-controls="faq-panel-` = 5,
+  `id="faq-panel-0"` = 1, `id="mobile-menu"` = 1 with
+  `lg:hidden hidden` = 1 (twMerge keeps both), `data-variant="transparent"`
+  = 1 / `"solid"` = 0, closed hamburger `d="M4 5h16"` = 1 / X = 0, light
+  Moon path = 1 / Sun `r="4"` circle = 0, `aria-label="Uplift home"` = 2
+  (navbar island + footer brand), `id="newsletter-email"` = 1,
+  `>Subscribe</button>` = 1.
+- Landmark/copy census: sections = **8** (hero, mission, programs,
+  impact, stories, get-involved, faq, donate — the footer is `<footer>`,
+  the header is the island), h1 = 1, h2 = **7** (all in document order:
+  Building a Better World Together / How We Help / Numbers That Matter /
+  Lives Transformed / Join Our Mission / Frequently Asked Questions /
+  Every Dollar Makes a Difference), h3 = **19** (mission 3 + programs 4 +
+  get-involved 3 + FAQ island 5 + footer columns 3 + "Stay Updated" 1),
+  h4/h5/h6 = 0, `<nav>` = 1, `<ul>` = 4 (donate badge list + 3 footer
+  columns), `<li>` = **14** (footer 12 + badges 2), `<figure>` =
+  `<blockquote` = 3.
+- Images: 4 `<img>` — hero `uplift-1/1200/675` **eager** + 3 round
+  `uplift-2|3|4/96/96` avatars **lazy**, **0 preloads**, all seeded
+  `picsum.photos/seed/uplift-<n>`.
+- Anchor census (measured): `href="#home"` = **17** (navbar wordmark +
+  footer brand + 12 column links + 3 socials) with `id="home"` = 1,
+  `#donate` = 6, `#mission` = 4 (About + Mission, desktop + drawer),
+  `#contact` = 4, `#impact` = 3, `#programs`/`#stories`/
+  `#get-involved` = 2 each, `href="#"` = **2** (Blog desktop + drawer —
+  the reference's decorative dead anchors), `mailto:` = 1,
+  `target="_blank"` = **0**; all eight section ids present exactly once.
+- Copy: `Donate Now` = 3 (`>Donate Now</a>` tight = 3 — navbar desktop,
+  drawer, hero), `Uplift` = 8, `>Uplift</span>` = 2, FAQ questions = 2
+  each (button label + panel aria-label), `501(c)(3)` = 1,
+  `100% Tax Deductible`/`Charity Navigator 4-Star` = 1 each,
+  `© 2026 Uplift Foundation. All rights reserved.` = 1, `More templates
+at <a` = 1 / `More templates at<a` = 0, `Health &amp; Wellness` = 1 /
+  raw = 0 (the title interpolates from frontmatter, and Astro escapes
+  expressions), `Thanks for subscribing` = **0** in `dist/` (client-only
+  state).
+- Entity census: exactly **1 `&amp;`** ships (the above), `&quot;` = 24
+  (four island `opts` JSONs × 6), `&#39;` = **0** and raw `'` = **0**
+  (no apostrophe exists anywhere in the copy), `&ldquo;` = 3 (authored
+  testimonial quotes), raw `“` = 0.
+- Geometry counts: HandHeart path1 = **3** (navbar island + footer brand
+  - Volunteer card), FAQ ChevronDown = 5, HeartHandshake = **3** (hero
+    badge + hero CTA + donate CTA), GraduationCap/Leaf/BookOpen/
+    TrendingUp/Recycle/Megaphone/Handshake/Play = 1 each, HeartPulse = 2
+    (mission + programs), ShieldCheck path1 + `m9 12 2 2 4-4` = 1 each,
+    Award path + `r="6"` circle = 1 each, the three footer brand marks
+    (Facebook/Instagram/Twitter) = 1 each with `aria-label` = 1 each.
+- Shared-component class sets resolved with the repo's real
+  `tailwind-merge` (scratch script, packages/ui ButtonLink `cn` order)
+  and asserted verbatim: hero primary ×1, get-involved card CTA ×3
+  (identical string), navbar desktop CTA ×1, drawer CTA ×1, hero
+  secondary ×1; the DonatePanel chips resolve through the island's own
+  `cn()` — selected set ×1 / unselected set ×4, asserted as measured.
+- Head: one Google Fonts link — the single family ships
+  `?family=Manrope:wght@300;400;500;600;700;800&display=swap` (raw
+  `&display=swap`, so `&family=` = 0 / `&amp;family=` = 0), 2 preconnects,
+  `<html lang="en">`, `class="dark` = **0** (light until the toggle
+  flips it).
+- CSS (28,766 B): the emerald brand scale (`#059669` ×3, `#047857`,
+  `#ecfdf5`, `#d1fae5`) and the orange accent (`#f97316`, `#fb923c`,
+  `#ea580c`) ship; the shared indigo (`#6366f1` / `#4f46e5` / `#4338ca`
+  / `#eef2ff`) and the shared `Inter` are **absent** (the app's
+  `@theme static` re-declares every shared primary key with the emerald
+  values, exactly like the React port), `Manrope` present, and the
+  class-based `.dark\:bg-gray-900` ×3 / `.dark\:bg-gray-950` /
+  `.dark\:text-white` / `.dark\:from-gray-900` variants are active.
+
+Iteration 122 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/uplift`: Navbar / Hero / Mission /
+  Programs / Impact / Stories / GetInvolved / Faq / Donate / Footer /
+  social-icons): **exactly FOUR `client:load` islands** ship, each with
+  genuine behaviour — `Navbar` (HandHeart tile + "Uplift" wordmark →
+  `#home`, nine desktop links — About/Mission → `#mission`, Blog as a
+  dead `#` anchor — the emerald "Donate Now" pill (`sm:inline-flex`),
+  the Moon/Sun dark flip toggling `.dark` on `<html>` and persisting
+  `uplift-dark` — SSR-guarded, light ships — the hamburger +
+  `#mobile-menu` drawer closing on link/CTA click, and the reference's
+  scroll-driven `data-variant` transparent→solid flip past scrollY>10),
+  `FaqAccordion` (five questions, first open on load exactly like the
+  reference's `useState(0)`, `aria-expanded` + labelled regions +
+  rotating ChevronDown), `DonatePanel` (five amount chips with
+  `aria-pressed` and $50 preselected, mailto CTA whose label follows the
+  selection, two trust badges — fragment root, no wrapper) and
+  `NewsletterForm` (required email input; submit swaps the form for
+  "Thanks for subscribing — talk soon!"). Static `.astro` bands:
+  **hero** (`#home`: `from-primary-50 to-white` gradient, HeartHandshake
+  pill badge, h1 "Change Lives, One <span class="text-accent-500">
+  Community</span> at a Time", both CTAs — the primary carrying the
+  resolved ButtonLink set as plain markup — 4-stat row, seeded eager
+  `uplift-1/1200/675` rounded photo), **mission** (`#mission`: 3 cause
+  cards), **programs** (`#programs`: gray-50 band, 4 cards), **impact**
+  (`#impact`: emerald `rounded-3xl` stats strip — static values, the
+  reference has no count-up), **stories** (`#stories`: 3 `<figure>`
+  testimonials with `&ldquo;` quotes + seeded lazy round avatars),
+  **get-involved** (`#get-involved`: 3 cards, emerald icon tiles, three
+  resolved ButtonLink CTAs as plain anchors), **faq shell**
+  (`#faq`: heading + sub around the island), **donate shell**
+  (`#donate`: `bg-gray-900` heading + intro around the island) and
+  **footer** (`#contact`: brand → `#home`, blurb, 3 socials → `#home`
+  via BrandIcon.astro, Programs/Organization/Support columns, "Stay
+  Updated" + island, © bar + cookie notice, `More templates at{' '}`
+  Component Dock credit → `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep):
+  emerald primary `#ecfdf5` → `#064e3b` (600 `#059669` brand/button
+  fill, 700 `#047857` hover), warm orange accent `#f97316` (headline
+  word), `@theme static` (the shared indigo primary re-declared away
+  1:1 with emerald, exactly like the React port) + `@custom-variant
+dark` **active**, **Manrope** 300–800 in one Google Fonts link; the
+  light/dark section rhythm rides Tailwind's built-in gray scale. Live
+  re-probe at prep: `https://preview.colorlib.com/theme/hopehand/` →
+  **HTTP 200**, 76,687 B `text/html` — the exact size the React prep
+  recorded — so the live build still matches the design the port follows.
+- Spec `openspec/specs/template-uplift` (13 requirements / 19 scenarios
+  / 20-item checklist, all `[x]`); TEMPLATES.md — "Hopehand" appears
+  3×, line 150 → `[x]`, duplicates 1350 / 3002 stay `[ ]`; README →
+  2928 total · done 157 · wip 0 · todo 2771; PIPELINE.md → iteration 122.
+
+## Previous gates (measured 2026-12-19, iteration 121 — `apps/congregate`)
 
 | Gate             | Command                                                        | Result                                                                                                                                                                                                                                  |
 | ---------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
