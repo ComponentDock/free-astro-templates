@@ -369,7 +369,7 @@ recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [x] Spec written before any implementation (this file)
+- [x] Spec written and `openspec validate`d in this run before the push (this file — authored alongside the port, not strictly before the first component file)
 - [x] Footer credits Component Dock with a link to https://www.componentdock.com/
 - [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
 - [x] Navbar — Heart tile + "Vows" wordmark, 8 links, rose "Start Planning", dark-mode toggle (`vows-theme`), mobile drawer with aria-expanded (island, `client:load`)
