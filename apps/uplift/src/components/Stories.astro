@@ -1,0 +1,65 @@
+---
+/**
+ * Stories — static `.astro` band (`#stories`, gray-50 alternating band):
+ * "Lives Transformed" + the three testimonial figures with seeded round
+ * avatars. No client JS.
+ */
+
+const stories = [
+  {
+    quote:
+      'The scholarship program changed everything for my daughter. She is the first in our family to finish high school.',
+    name: 'Maria Gonzalez',
+    role: 'Parent · Guatemala',
+    seed: 'uplift-2',
+  },
+  {
+    quote:
+      'The clean water well in our village means the children no longer miss school because of waterborne illness.',
+    name: 'James Otieno',
+    role: 'Community Leader · Kenya',
+    seed: 'uplift-3',
+  },
+  {
+    quote:
+      'I started a small tailoring business with a micro-loan. Today I employ three women from my neighborhood.',
+    name: 'Sarah Kim',
+    role: 'Entrepreneur · Vietnam',
+    seed: 'uplift-4',
+  },
+]
+---
+
+<section id="stories" class="bg-gray-50 py-20 dark:bg-gray-900 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl dark:text-white">
+        Lives Transformed
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+        Real stories from the people your generosity reaches.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      {stories.map((story) => (
+        <figure class="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-800">
+          <blockquote class="text-gray-700 dark:text-gray-200">
+            &ldquo;{story.quote}&rdquo;
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-4">
+            <img
+              src={`https://picsum.photos/seed/${story.seed}/96/96`}
+              alt={`Portrait of ${story.name}`}
+              loading="lazy"
+              class="h-12 w-12 rounded-full object-cover"
+            />
+            <div>
+              <p class="font-bold text-gray-900 dark:text-white">{story.name}</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">{story.role}</p>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

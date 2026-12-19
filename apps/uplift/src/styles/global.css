@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind 4's default prefers-color-scheme media query — this design ships a
+   header dark toggle, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   full emerald ramp.
+
+   The shared tokens.css declares the indigo primary scale used by the shared
+   Button/ButtonLink defaults; this design's brand IS the emerald scale, so the
+   app block re-declares every shared primary key 1:1 with the emerald values
+   (exactly like the React port's index.css) and adds the warm orange accent
+   that highlights the headline word. Tailwind's built-in gray scale drives the
+   light/dark section rhythm, exactly as in the reference. */
+@theme static {
+  /* Uplift brand palette — measured from the reference stylesheet
+     (compiled Tailwind v4 CSS): primary = emerald scale (#059669
+     primary-600 CTA fill / brand, #047857 primary-700 hover). */
+  --color-primary-50: #ecfdf5;
+  --color-primary-100: #d1fae5;
+  --color-primary-200: #a7f3d0;
+  --color-primary-300: #6ee7b7;
+  --color-primary-400: #34d399;
+  --color-primary-500: #10b981;
+  --color-primary-600: #059669;
+  --color-primary-700: #047857;
+  --color-primary-800: #065f46;
+  --color-primary-900: #064e3b;
+
+  /* Warm orange accent — the highlighted word in the hero headline and
+     secondary highlights (accent-500 #f97316). */
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+
+  /* Manrope (300–800) — the original's font, via Google Fonts <link> */
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+}

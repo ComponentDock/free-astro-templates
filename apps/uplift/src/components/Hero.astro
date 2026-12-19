@@ -1,0 +1,81 @@
+---
+/**
+ * Hero — static `.astro` band: mint→white gradient hero (`#home`) with the
+ * pill badge, the headline with the orange accent word, the mission subtext,
+ * both CTAs (the primary is the shared ButtonLink's resolved class set as
+ * plain markup), the four impact stats and the rounded photo. No client JS.
+ */
+import Icon from './Icon.astro'
+
+const heartHandshakePaths = [
+  'M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762',
+]
+const playPaths = [
+  'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+]
+
+const stats = [
+  { value: '50,000+', label: 'Lives Changed' },
+  { value: '120+', label: 'Communities' },
+  { value: '15', label: 'Countries' },
+  { value: '$10M+', label: 'Raised' },
+]
+
+// Shared ButtonLink (primary/md) resolved with the repo's real
+// tailwind-merge before this markup was written — asserted verbatim in
+// the build-output test.
+const primaryCta =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-full bg-primary-600 px-10 py-4 text-lg font-bold text-white shadow-lg shadow-primary-600/25 hover:bg-primary-700'
+---
+
+<section
+  id="home"
+  class="bg-gradient-to-b from-primary-50 to-white py-20 pt-32 dark:from-gray-900 dark:to-gray-950 lg:py-28"
+>
+  <div class="mx-auto max-w-7xl px-4 text-center lg:px-8">
+    <span class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300">
+      <Icon paths={heartHandshakePaths} class="h-4 w-4" />
+      Together, We Make a Difference
+    </span>
+
+    <h1 class="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-tight text-gray-900 sm:text-5xl dark:text-white lg:text-6xl">
+      Change Lives, One <span class="text-accent-500 dark:text-accent-400">Community</span> at a
+      Time
+    </h1>
+
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+      We empower communities through education, healthcare and opportunity — one family, one
+      village, one nation at a time.
+    </p>
+
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a href="#donate" class={primaryCta}>
+        <Icon paths={heartHandshakePaths} class="h-5 w-5" />
+        Donate Now
+      </a>
+      <a
+        href="#impact"
+        class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-10 py-4 text-lg font-bold text-gray-900 shadow-lg shadow-gray-900/10 transition-colors hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
+      >
+        <Icon paths={playPaths} class="h-5 w-5" />
+        See Our Impact
+      </a>
+    </div>
+
+    <div class="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-8 sm:grid-cols-4">
+      {stats.map((stat) => (
+        <div>
+          <p class="text-3xl font-extrabold text-primary-600 dark:text-primary-400">{stat.value}</p>
+          <p class="mt-1 text-sm font-medium text-gray-500 dark:text-gray-400">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+
+    <img
+      src="https://picsum.photos/seed/uplift-1/1200/675"
+      alt="Smiling children in an uplifted community"
+      loading="eager"
+      class="mx-auto mt-14 w-full max-w-4xl rounded-3xl object-cover shadow-2xl"
+    />
+  </div>
+</section>

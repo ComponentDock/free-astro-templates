@@ -1,0 +1,35 @@
+---
+/**
+ * Impact — static `.astro` band (`#impact`): "Numbers That Matter" + the
+ * emerald stats strip (static values — the reference renders them directly,
+ * no count-up). No client JS.
+ */
+
+const metrics = [
+  { value: '$2.4M', label: 'Funds Raised' },
+  { value: '50,000+', label: 'Lives Impacted' },
+  { value: '120+', label: 'Communities Served' },
+  { value: '350K', label: 'Volunteer Hours' },
+]
+---
+
+<section id="impact" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <h2 class="text-center text-3xl font-extrabold text-gray-900 sm:text-4xl dark:text-white">
+      Numbers That Matter
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-600 dark:text-gray-300">
+      Every gift adds up to real, measurable change.
+    </p>
+    <div class="mt-12 grid gap-8 rounded-3xl bg-primary-50 p-10 text-center sm:grid-cols-2 dark:bg-gray-900 lg:grid-cols-4">
+      {metrics.map((metric) => (
+        <div>
+          <p class="text-4xl font-extrabold text-primary-600 dark:text-primary-400">
+            {metric.value}
+          </p>
+          <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-300">{metric.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

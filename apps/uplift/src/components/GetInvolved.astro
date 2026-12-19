@@ -1,0 +1,85 @@
+---
+/**
+ * GetInvolved — static `.astro` band (`#get-involved`): "Join Our Mission"
+ * + the three involvement cards (Volunteer, Fundraise, Partner). The card
+ * CTAs are the shared ButtonLink's resolved class set as plain markup.
+ * No client JS.
+ */
+import Icon from './Icon.astro'
+
+const handHeartPaths = [
+  'M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16',
+  'm14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95',
+  'm2 15 6 6',
+  'm7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91',
+]
+const megaphonePaths = [
+  'M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',
+  'M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14',
+  'M8 6v8',
+]
+const handshakePaths = [
+  'm11 17 2 2a1 1 0 1 0 3-3',
+  'm14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4',
+  'm21 3 1 11h-2',
+  'M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3',
+  'M3 4h8',
+]
+
+const ways = [
+  {
+    paths: handHeartPaths,
+    title: 'Volunteer',
+    blurb: 'Lend your skills and time — in the field or from home.',
+    link: 'Become a Volunteer',
+    href: '#contact',
+  },
+  {
+    paths: megaphonePaths,
+    title: 'Fundraise',
+    blurb: 'Start a campaign and rally your friends around a cause.',
+    link: 'Start Fundraising',
+    href: '#donate',
+  },
+  {
+    paths: handshakePaths,
+    title: 'Partner',
+    blurb: 'Join us as a corporate or community partner.',
+    link: 'Become a Partner',
+    href: '#contact',
+  },
+]
+
+// Shared ButtonLink (primary/md) resolved with the repo's real
+// tailwind-merge before this markup was written — all three cards ship
+// the identical set, asserted verbatim in the build-output test.
+const cardCta =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-6 self-start rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-600/25 hover:bg-primary-700'
+---
+
+<section id="get-involved" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl dark:text-white">
+        Join Our Mission
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+        No matter where you are in your journey, there is a way for you to help.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-3">
+      {ways.map((way) => (
+        <div class="flex flex-col rounded-2xl border border-gray-100 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-600 text-white shadow-lg shadow-primary-600/25">
+            <Icon paths={way.paths} class="h-6 w-6" />
+          </span>
+          <h3 class="mt-5 text-xl font-bold text-gray-900 dark:text-white">{way.title}</h3>
+          <p class="mt-2 flex-1 text-gray-600 dark:text-gray-300">{way.blurb}</p>
+          <a href={way.href} class={cardCta}>
+            {way.link}
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,110 @@
+---
+/**
+ * Footer — static `.astro` band (`#contact`): gray-900 brand block
+ * (HandHeart tile + wordmark → `#home`), blurb, 3 socials via
+ * BrandIcon.astro, the Programs / Organization / Support link columns,
+ * the "Stay Updated" column with the NewsletterForm React island
+ * (`client:load` — the submit swap is behaviour), the © bar with the
+ * cookie notice and the Component Dock credit. No other client JS.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from './NewsletterForm'
+
+const handHeartPaths = [
+  'M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16',
+  'm14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95',
+  'm2 15 6 6',
+  'm7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91',
+]
+
+const columns = [
+  {
+    heading: 'Programs',
+    links: ['Education', 'Healthcare', 'Economic Empowerment', 'Environment'],
+  },
+  {
+    heading: 'Organization',
+    links: ['About Us', 'Our Team', 'Annual Report', 'Press'],
+  },
+  {
+    heading: 'Support',
+    links: ['Donate', 'Volunteer', 'Contact Us', 'FAQ'],
+  },
+]
+
+const socials = [
+  { label: 'Facebook', icon: 'facebook' },
+  { label: 'Instagram', icon: 'instagram' },
+  { label: 'Twitter', icon: 'twitter' },
+] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-gray-900 text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-4">
+      <div>
+        <a href="#home" class="flex items-center gap-3" aria-label="Uplift home">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-600 text-white">
+            <Icon paths={handHeartPaths} class="h-5 w-5" />
+          </span>
+          <span class="text-xl font-extrabold tracking-tight text-white">Uplift</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed">
+          Empowering communities through education, healthcare and sustainable development
+          worldwide.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-800 text-gray-300 transition-colors hover:bg-primary-600 hover:text-white"
+            >
+              <BrandIcon name={social.icon} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white">{column.heading}</h3>
+          <ul class="mt-4 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href="#home"
+                  class="text-sm text-gray-400 transition-colors hover:text-primary-400"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Stay Updated</h3>
+        <p class="mt-4 text-sm text-gray-400">Get stories of impact in your inbox, once a month.</p>
+        <NewsletterForm client:load />
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-gray-800 pt-8 text-center">
+      <p class="text-sm text-gray-400">© {year} Uplift Foundation. All rights reserved.</p>
+      <p class="mt-2 text-xs text-gray-500">
+        We use cookies to improve your experience on our site.
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
