@@ -336,35 +336,35 @@ Component Dock (`https://www.componentdock.com/`) instead.
 ## Verification checklist
 
 - [x] Spec written before implementation (this file)
-- [ ] `npx astro check` clean for `apps/coursely` (0 errors / 0 warnings /
+- [x] `npx astro check` clean for `apps/coursely` (0 errors / 0 warnings /
       0 hints)
-- [ ] `npx eslint .` exit 0
-- [ ] Island tests at 100% coverage (Navbar, Pricing, Glyph) —
+- [x] `npx eslint .` exit 0
+- [x] Island tests at 100% coverage (Navbar, Pricing, Glyph) —
       `npx vitest run` green with coverage thresholds
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections, the island SSR states and the Component Dock
       footer link
-- [ ] `npm run build` succeeds (`apps/coursely` → `dist/index.html`)
-- [ ] Navbar island: GraduationCap tile + "Coursely" wordmark, 5 anchor
+- [x] `npm run build` succeeds (`apps/coursely` → `dist/index.html`)
+- [x] Navbar island: GraduationCap tile + "Coursely" wordmark, 5 anchor
       links, "Get Started" CTA, dark toggle, mobile drawer, transparent →
       solid scroll variant
-- [ ] Hero: trusted badge, two-tone H1, subcopy, two CTAs, trust row,
+- [x] Hero: trusted badge, two-tone H1, subcopy, two CTAs, trust row,
       4-stat row, Browse Categories pill
-- [ ] Categories: eyebrow + heading + 8 icon cards with course counts
-- [ ] Courses: eyebrow + heading + 4 cards with badges, meta, instructor,
+- [x] Categories: eyebrow + heading + 8 icon cards with course counts
+- [x] Courses: eyebrow + heading + 4 cards with badges, meta, instructor,
       price / old price
-- [ ] Why-us: heading + 4 cards
-- [ ] Instructors: heading + 4 avatar cards
-- [ ] Testimonials: heading + 3 star-rated figure quotes
-- [ ] Pricing island: Monthly/Yearly switch + Free/Pro/Team, Pro "Most
+- [x] Why-us: heading + 4 cards
+- [x] Instructors: heading + 4 avatar cards
+- [x] Testimonials: heading + 3 star-rated figure quotes
+- [x] Pricing island: Monthly/Yearly switch + Free/Pro/Team, Pro "Most
       Popular" card, SSR monthly prices
-- [ ] CTA: "Ready to Start Learning?" gradient band + note
-- [ ] Footer: brand, 3 link columns, © line + cookie notice, Component
+- [x] CTA: "Ready to Start Learning?" gradient band + note
+- [x] Footer: brand, 3 link columns, © line + cookie notice, Component
       Dock credit
-- [ ] Brand tokens in `@theme static`: indigo `#4f46e5` scale
+- [x] Brand tokens in `@theme static`: indigo `#4f46e5` scale
       (#eef2ff…#312e81), Plus Jakarta Sans + Inter in one Google Fonts link
-- [ ] Placeholder images via `picsum.photos/seed/coursely-<n>/<w>/<h>`;
+- [x] Placeholder images via `picsum.photos/seed/coursely-<n>/<w>/<h>`;
       icons from lucide geometry (brand icons as inline SVG)
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit

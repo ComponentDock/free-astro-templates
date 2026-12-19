@@ -1,0 +1,84 @@
+---
+/**
+ * Footer — bg-gray-900: brand block (GraduationCap tile + "Coursely" →
+ * `#home`), blurb, Categories / Company / Support link columns → `#home`,
+ * the © year line + cookie notice, and the Component Dock credit. Static
+ * `.astro` — the reference ships no footer island.
+ */
+import Icon from './Icon.astro'
+
+const graduationCapPaths = [
+  'M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z',
+  'M22 10v6',
+  'M6 12.5V16a6 3 0 0 0 12 0v-3.5',
+]
+
+const columns = [
+  {
+    heading: 'Categories',
+    links: ['Web Development', 'Data Science', 'UI/UX Design', 'Business'],
+  },
+  {
+    heading: 'Company',
+    links: ['About Us', 'Careers', 'Blog', 'Press'],
+  },
+  {
+    heading: 'Support',
+    links: ['Help Center', 'Contact Us', 'Terms of Service', 'Privacy Policy'],
+  },
+]
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-gray-900 text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-4">
+      <div>
+        <a href="#home" class="flex items-center gap-2.5" aria-label="Coursely home">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600 text-white">
+            <Icon paths={graduationCapPaths} class="h-5 w-5" />
+          </span>
+          <span class="font-display text-xl font-extrabold tracking-tight text-white">
+            Coursely
+          </span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed">
+          Learn without limits. Thousands of courses, world-class instructors, and a community of
+          50,000+ learners.
+        </p>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white">{column.heading}</h3>
+          <ul class="mt-4 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href="#home"
+                  class="text-sm text-gray-400 transition-colors hover:text-primary-400"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 border-t border-gray-800 pt-8 text-center">
+      <p class="text-sm text-gray-400">© {year} Coursely. All rights reserved.</p>
+      <p class="mt-2 text-xs text-gray-500">
+        We use cookies to improve your experience on our site.
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

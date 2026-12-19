@@ -1,0 +1,34 @@
+---
+/**
+ * CtaBand — the closing gradient band (`from-primary-600 to-primary-800`):
+ * "Ready to Start Learning?" heading, subcopy, the "Browse Courses" button
+ * (arrow glyph + the resolved ButtonLink class set as plain markup) and the
+ * no-credit-card note. Static `.astro` — no behaviour.
+ */
+import Icon from './Icon.astro'
+
+const arrowRightPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+---
+
+<section class="bg-gradient-to-br from-primary-600 to-primary-800 py-20 lg:py-28">
+  <div class="mx-auto max-w-3xl px-4 text-center lg:px-8">
+    <h2 class="font-display text-3xl font-extrabold text-white sm:text-4xl">
+      Ready to Start Learning?
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-primary-100">
+      Join 50,000+ students already learning on Coursely today.
+    </p>
+    <div class="mt-10">
+      <a
+        href="#courses"
+        class="inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-8 rounded-full bg-white px-8 py-4 text-base font-bold text-primary-700 shadow-lg transition-colors hover:bg-primary-50"
+      >
+        <Icon paths={arrowRightPaths} class="h-5 w-5" />
+        Browse Courses
+      </a>
+    </div>
+    <p class="mt-6 text-sm text-primary-200">
+      No credit card required. 7-day free Pro trial. Cancel anytime.
+    </p>
+  </div>
+</section>

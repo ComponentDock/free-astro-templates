@@ -1,0 +1,125 @@
+---
+/**
+ * Categories — `#categories`: the eyebrow pill, "Browse by category" heading
+ * and the 8 category cards (icon tile + title + course count + arrow), each
+ * linking to `#courses`. Static `.astro` — no behaviour.
+ */
+import Icon from './Icon.astro'
+
+const arrowRightPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+
+interface Category {
+  title: string
+  count: string
+  paths: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string; fill?: string }[]
+  rects?: readonly {
+    width: string
+    height: string
+    x: string
+    y: string
+    rx?: string
+    ry?: string
+  }[]
+}
+
+const categories: Category[] = [
+  {
+    title: 'Web Development',
+    count: '156 courses',
+    paths: ['m18 16 4-4-4-4', 'm6 8-4 4 4 4', 'm14.5 4-5 16'],
+  },
+  {
+    title: 'Data Science',
+    count: '98 courses',
+    paths: ['M3 3v16a2 2 0 0 0 2 2h16', 'M18 17V9', 'M13 17V5', 'M8 17v-3'],
+  },
+  {
+    title: 'UI/UX Design',
+    count: '124 courses',
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    circles: [
+      { cx: '13.5', cy: '6.5', r: '.5', fill: 'currentColor' },
+      { cx: '17.5', cy: '10.5', r: '.5', fill: 'currentColor' },
+      { cx: '6.5', cy: '12.5', r: '.5', fill: 'currentColor' },
+      { cx: '8.5', cy: '7.5', r: '.5', fill: 'currentColor' },
+    ],
+  },
+  {
+    title: 'Business',
+    count: '87 courses',
+    paths: [
+      'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+      'M16 3.128a4 4 0 0 1 0 7.744',
+      'M22 21v-2a4 4 0 0 0-3-3.87',
+    ],
+    circles: [{ cx: '9', cy: '7', r: '4' }],
+  },
+  {
+    title: 'Digital Marketing',
+    count: '76 courses',
+    paths: [
+      'M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',
+      'M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14',
+      'M8 6v8',
+    ],
+  },
+  {
+    title: 'Mobile Development',
+    count: '64 courses',
+    paths: ['M12 18h.01'],
+    rects: [{ width: '14', height: '20', x: '5', y: '2', rx: '2', ry: '2' }],
+  },
+  {
+    title: 'Cloud & DevOps',
+    count: '112 courses',
+    paths: ['M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'],
+  },
+  {
+    title: 'Photography',
+    count: '43 courses',
+    paths: [
+      'M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z',
+    ],
+    circles: [{ cx: '12', cy: '13', r: '3' }],
+  },
+]
+---
+
+<section id="categories" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="text-center">
+      <span class="inline-flex rounded-full bg-primary-100 px-3 py-1 text-sm font-semibold text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
+        Explore Our Top Categories
+      </span>
+      <h2 class="mt-4 font-display text-3xl font-extrabold text-gray-900 sm:text-4xl dark:text-white">
+        Browse by category
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+        Find the perfect course across eight in-demand fields.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {categories.map((category) => (
+        <a
+          href="#courses"
+          class="group flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all hover:border-primary-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-900 dark:hover:border-primary-800"
+        >
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-600 transition-colors group-hover:bg-primary-600 group-hover:text-white dark:bg-primary-900/40 dark:text-primary-400">
+            <Icon paths={category.paths} circles={category.circles} rects={category.rects} />
+          </span>
+          <span class="flex-1">
+            <span class="block font-bold text-gray-900 dark:text-white">{category.title}</span>
+            <span class="block text-sm text-gray-500 dark:text-gray-400">{category.count}</span>
+          </span>
+          <Icon
+            paths={arrowRightPaths}
+            class="h-4 w-4 text-gray-300 transition-colors group-hover:text-primary-600 dark:text-gray-600"
+          />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

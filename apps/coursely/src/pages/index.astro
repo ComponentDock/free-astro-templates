@@ -1,0 +1,55 @@
+---
+/**
+ * Page shell — Plus Jakarta Sans + Inter (the reference's typefaces, via one
+ * Google Fonts link), the static document title and the section composition.
+ * The page ships LIGHT by default (no `dark` class) — the Navbar island
+ * restores a persisted `coursely-dark` choice. Exactly TWO React islands
+ * ship: Navbar (drawer + dark flip + scroll variant) and Pricing (billing
+ * switch). Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Categories from '../components/Categories.astro'
+import Courses from '../components/Courses.astro'
+import WhyUs from '../components/WhyUs.astro'
+import Instructors from '../components/Instructors.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Pricing from '../components/Pricing'
+import CtaBand from '../components/CtaBand.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Coursely — Learning Template'
+const description =
+  'Coursely — an online learning platform template. Top categories, popular courses, instructors, testimonials and pricing.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <Categories />
+      <Courses />
+      <WhyUs />
+      <Instructors />
+      <Testimonials />
+      <Pricing client:load />
+      <CtaBand />
+    </main>
+    <Footer />
+  </body>
+</html>

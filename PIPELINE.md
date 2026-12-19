@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 124 (2026-12-19). Iteration 0 = bootstrap (reference port
+- **Iteration:** 126 (2026-12-19). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -62,11 +62,134 @@
   `apps/sapor`; iteration 119 = `apps/vows`; iteration 120 =
   `apps/jobfield`; iteration 121 = `apps/congregate`; iteration 122 =
   `apps/uplift`; iteration 123 = `apps/tradewell`; iteration 124 =
-  `apps/forgefit`; iteration 125 = `apps/blastoff`.
-- **Current template:** `apps/blastoff` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/forgefit`; iteration 125 = `apps/blastoff`; iteration 126 =
+  `apps/coursely`.
+- **Current template:** `apps/coursely` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-19, iteration 125 — `apps/blastoff`)
+## Last gates (measured 2026-12-19, iteration 126 — `apps/coursely`)
+
+| Gate             | Command                                                      | Result                                                                                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 127 passed, 0 failed (all previous specs + `template-coursely`)                                                                                                                                                                         |
+| Astro check      | `npm run check` (`astro check` per app; coursely = 20 files) | 0 errors / 0 warnings / 0 hints ×127 apps + `packages/ui` `tsc --noEmit`; coursely re-measured standalone = 0/0/0 (`Result (20 files)`)                                                                                                 |
+| Lint             | `npx eslint .`                                               | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                                          |
+| Tests + coverage | `npx vitest run`                                             | 454 test files, 2474/2474 passed; coverage statements 100% (4095/4095), branches 100% (1756/1756), functions 100% (2082/2082), lines 100% (3728/3728) — "No files with missing coverage", 342 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                              | exit 0; all 127 apps built (`find apps -path '*/dist/index.html'` = 127); `apps/coursely` 1 page → `dist/index.html` (72,569 B)                                                                                                         |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 16:39:19` → `GATE_END 17:21:29` ≈ 42.2 min; vitest
+`Start 17:16:00`, `Duration 328.40s` — the lockfile change re-triggered
+Vite's dependency re-optimization per app, which stretched the check
+phase). The FIRST gate attempt passed — no gate was ever weakened or
+re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status)
+was edited during the gate window; none of the four gates reads those
+files. Standalone re-runs after the gate: coursely `npx astro check` =
+0/0/0 (20 files), `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 127 passed / 0 failed, `npx prettier --check` on
+apps/coursely + spec + TEMPLATES.md + README.md + PIPELINE.md = clean,
+`find apps -path '*/dist/index.html'` = 127, the lockfile registers the
+workspace (`grep -c 'free-astro-templates/coursely' package-lock.json`
+= 2), provenance sweeps `grep -ri -e colorlib -e learnhub
+apps/coursely` (excl. node_modules/dist/.astro) = **0 hits** (exit 1)
+/ filename sweep = **0 files**.
+
+Coursely's four test files (24 tests) followed strict TDD: the spec
+(`openspec/specs/template-coursely`) was committed first, then the three
+island test files were written BEFORE their components — Glyph 3 +
+Navbar 9 + Pricing 3 = **15/15 on the first execution**. The
+build-output test (**9 tests**) was written after the app was built and
+measured with two scratch census scripts (landmark/anchor/entity/class
+censuses against the real `dist/`) — it ran **9/9 on its first
+execution**, then **24/24 after Prettier + rebuild**, then once more
+inside the gate (454 files / 2474 tests). Coursely-only coverage
+(`--coverage.include='apps/coursely/src/**'`): 100% ×4 (statements
+43/43, branches 41/41, functions 23/23, lines 38/38), "No files with
+missing coverage", 3 files fully covered.
+
+Two en-route fixes BEFORE any gate (both root causes, nothing weakened):
+(1) the first `astro check` reported 2× ts(2613) — the two island
+components had named exports only while `index.astro` default-imports
+them; `export default` lines were appended (the blastoff pattern, so
+`component-export="default"` ships); (2) the first `Hero.astro` draft
+carried a convoluted trust-row conditional plus an unused `clockPaths`
+const — rewritten to a clean `paths`/`circles` data shape (no unused
+binding) before the check ran. Disclosure: spec-first held, island
+tests preceded their components (TDD order held this run); the
+build-output test necessarily follows the first build.
+
+Iteration 126 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/coursely`: Navbar / Hero / Categories /
+  Courses / WhyUs / Instructors / Testimonials / Pricing / CtaBand /
+  Footer): **exactly TWO `client:load` islands** ship, each with genuine
+  behaviour — `Navbar` (GraduationCap tile + "Coursely" wordmark →
+  `#home`, five desktop links — Courses → `#courses`, Categories →
+  `#categories`, Instructors → `#instructors`, Pricing → `#pricing`,
+  About → `#why-us` — the indigo "Get Started" pill (`sm:inline-flex`) →
+  `#pricing`, the Moon/Sun dark flip toggling `.dark` on `<html>` and
+  persisting `coursely-dark` — SSR-guarded so light ships — the hamburger
+  - `#mobile-menu` drawer closing on link / CTA click, and the
+    reference's scroll-driven `data-variant` transparent → solid flip past
+    scrollY > 10) and `Pricing` (the whole `#pricing` band: Monthly/Yearly
+    `role="switch"` — SSR monthly $0/$29/$49, `aria-checked="false"`,
+    "Save 20%", Free/Pro/Team with the Pro "Most Popular" ring card and
+    the two emerald "Save $X/year" lines — yearly 232/392 on toggle).
+    Static `.astro` bands: **hero** (`#home`: `from-primary-50 to-white`
+    gradient, BadgeCheck "Trusted by 50,000+ learners worldwide" pill, H1
+    "Learn Without _Limits_" (indigo accent), subcopy, the resolved
+    ButtonLink primary "Explore Courses" class set as plain markup →
+    `#courses` + the outline "View Pricing" → `#pricing`, trust row (Star
+    / ShieldCheck / Clock3 → 4.8 average rating / 30-day money-back
+    guarantee / Lifetime access), 4-stat row 50K+ / 500+ / 2,500+ / 95%,
+    "Browse Categories" pill → `#categories`), **categories**
+    (`#categories`: eyebrow + "Browse by category" + 8 cards — CodeXml /
+    ChartColumn / Palette / Users / Megaphone / Smartphone (rect) / Cloud
+    / Camera via `Icon.astro`, counts 156…43, each → `#courses`),
+    **courses** (`#courses`: 4 cards with seeded `coursely-1…4/400/225`
+    thumbnails + BESTSELLER / 55% OFF badges + PlayCircle tile, category,
+    rating + reviews, hours + lessons, seeded `coursely-instructor-1…4/32/32`
+    avatars, price / strikethrough), **why-us** (`#why-us`: "Why Coursely"
+  - "The Best Platform to Learn New Skills" + 4 cards), **instructors**
+    (`#instructors`: 4 cards, seeded `coursely-teacher-1…4/96/96` lazy
+    portraits, role at company), **testimonials** (`#testimonials`: 3
+    static `<figure>` quotes — 5 amber Stars, authored `&ldquo;`/`&rdquo;`,
+    seeded `coursely-student-1…3/48/48` avatars; the reference has NO
+    carousel, so no island), **cta** (gradient `from-primary-600
+to-primary-800`: "Ready to Start Learning?" + the resolved ButtonLink
+    white class set (arrow-then-text) → `#courses` + the no-credit-card
+    note) and **footer** (`bg-gray-900`: GraduationCap brand → `#home`,
+    blurb, Categories/Company/Support columns ×4 links → `#home`, © 2026 +
+    cookie notice, `More templates at{' '}` Component Dock credit →
+    `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`): indigo primary `#eef2ff` →
+  `#312e81` (600 `#4f46e5` brand/button fill, 700 `#4338ca` hover) —
+  the design's brand IS indigo, re-declared 1:1 over the shared
+  `packages/ui` scale in the app's `@theme static` block (plus 800/900),
+  emerald trust/save accents + amber-400 star fills + `bg-red-800` /
+  `bg-rose-800` badges ride Tailwind's built-in scales,
+  `@custom-variant dark` **active**, **Plus Jakarta Sans** (display,
+  `--font-display`) + **Inter** (body) in one Google Fonts link (raw
+  `&family=` ×1, `&display=swap` ×1).
+- Build-output census highlights (all measured with two scratch census
+  scripts): 8 sections / h1 = 1 / h2 = 7 / h3 = 18 / `<nav>` = 1,
+  2 islands (`client="load"` = `props="{}"` = `component-export=
+"default"` = `opts="` = `ssr` = 2, `role="status"` = 0, `&quot;` = 12),
+  15 lazy `<img>` (0 eager, 0 preloads) all seeded `coursely-<n>`,
+  `href="#"` = 0 (the reference has no dead anchors), `&amp;` = 5
+  (two "Cloud & DevOps", two "Python & R", "Analytics & reporting"),
+  `&#39;` = 0, `&ldquo;`/`&rdquo;` = 3 each, light SSR (`class="dark`
+  = 0, Moon path = 1, Sun `r="4"` circle = 0), CSS 30,891 B carrying the
+  indigo ramp + both fonts with class-based `.dark\:` rules active.
+- Spec `openspec/specs/template-coursely` (13 requirements / 19
+  scenarios / 20-item checklist, all `[x]`); TEMPLATES.md — "Learnhub"
+  appears 3×, line 154 → `[x]`, duplicates 1727 / 3006 stay `[ ]`;
+  README → 2928 total · done 161 · wip 0 · todo 2767; PIPELINE.md →
+  iteration 126.
+
+## Previous gates (measured 2026-12-19, iteration 125 — `apps/blastoff`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                                                  |
 | ---------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
