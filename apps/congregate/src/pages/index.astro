@@ -1,0 +1,53 @@
+---
+/**
+ * Page shell — Outfit (the reference's typeface, via one Google Fonts
+ * link), the static document title and the section composition. Light by
+ * default with a class-based dark flip: the Navbar island toggles `.dark`
+ * on <html> and persists the choice. Exactly ONE React island ships:
+ * Navbar (dark flip + mobile drawer + scroll variant). Every band around
+ * it is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import ServiceTimes from '../components/ServiceTimes.astro'
+import WhatToExpect from '../components/WhatToExpect.astro'
+import WatchListen from '../components/WatchListen.astro'
+import GetInvolved from '../components/GetInvolved.astro'
+import Stories from '../components/Stories.astro'
+import CtaStats from '../components/CtaStats.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Congregate — Church Community Template'
+const description =
+  'Congregate — a welcoming church community template. Service times, messages, ways to connect, member stories and more.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-charcoal-900 transition-colors dark:bg-charcoal-900 dark:text-white">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <ServiceTimes />
+      <WhatToExpect />
+      <WatchListen />
+      <GetInvolved />
+      <Stories />
+      <CtaStats />
+    </main>
+    <Footer />
+  </body>
+</html>

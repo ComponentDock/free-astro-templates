@@ -1,0 +1,88 @@
+---
+/**
+ * WhatToExpect — static `.astro` band (#about): "You're Invited" with the
+ * four feature cards (amber icon tiles). No client JS.
+ */
+import Icon from './Icon.astro'
+
+const usersPaths = [
+  'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+  'M16 3.128a4 4 0 0 1 0 7.744',
+  'M22 21v-2a4 4 0 0 0-3-3.87',
+]
+const usersCircles = [{ cx: '9', cy: '7', r: '4' }]
+const musicPaths = ['M9 18V5l12-2v13']
+const musicCircles = [
+  { cx: '6', cy: '18', r: '3' },
+  { cx: '18', cy: '16', r: '3' },
+]
+const bookPaths = [
+  'M12 5v16',
+  'M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z',
+]
+const sparklesPaths = [
+  'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
+  'M20 2v4',
+  'M22 4h-4',
+]
+const sparklesCircles = [{ cx: '4', cy: '20', r: '2' }]
+
+const features = [
+  {
+    title: 'Welcoming Community',
+    blurb: "You'll be greeted with a smile and helped to find your way around.",
+    paths: usersPaths,
+    circles: usersCircles,
+  },
+  {
+    title: 'Engaging Worship',
+    blurb: 'Modern music that inspires and creates space to connect with God.',
+    paths: musicPaths,
+    circles: musicCircles,
+  },
+  {
+    title: 'Relevant Teaching',
+    blurb: 'Messages that speak to real life and help you grow.',
+    paths: bookPaths,
+    circles: [],
+  },
+  {
+    title: 'Great Kids Programs',
+    blurb: "Safe, fun-filled environments where kids learn about God's love.",
+    paths: sparklesPaths,
+    circles: sparklesCircles,
+  },
+]
+---
+
+<section id="about" class="py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <p class="text-sm font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-400">
+      What to Expect
+    </p>
+    <h2 class="mt-3 text-3xl font-bold text-charcoal-900 dark:text-white sm:text-4xl">
+      You're Invited
+    </h2>
+    <p class="mt-4 max-w-3xl text-lg text-charcoal-600 dark:text-charcoal-300">
+      At Congregate, we believe church should be the best hour of your week. Expect warm welcomes,
+      uplifting worship, and practical teaching that applies to real life. Come as you are—there's
+      no dress code, and coffee is always free.
+    </p>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map((feature) => (
+        <div class="rounded-lg p-6">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
+            <Icon paths={feature.paths} circles={feature.circles} class="h-6 w-6" />
+          </span>
+          <h3 class="mt-4 text-lg font-semibold text-charcoal-900 dark:text-white">
+            {feature.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-charcoal-600 dark:text-charcoal-300">
+            {feature.blurb}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

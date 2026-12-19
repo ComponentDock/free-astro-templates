@@ -1,0 +1,85 @@
+---
+/**
+ * ServiceTimes — static `.astro` band (#service-times): cream section with
+ * the Sunday / Wednesday service cards and the location card (Get
+ * Directions opens the reference's external maps link). No client JS.
+ */
+import Icon from './Icon.astro'
+
+const clock = [{ cx: '12', cy: '12', r: '10' }]
+const clockPaths = ['M12 6v6l4 2']
+const calendarPaths = [
+  'M8 2v3',
+  'M16 2v3',
+  'M3 9h18',
+  'M8 13h.01',
+  'M12 13h.01',
+  'M16 13h.01',
+  'M8 17h.01',
+  'M12 17h.01',
+  'M16 17h.01',
+]
+const calendarRects = [{ x: '3', y: '3', width: '18', height: '18', rx: '2' }]
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: '12', cy: '10', r: '3' }]
+---
+
+<section id="service-times" class="bg-cream-50 py-20 dark:bg-charcoal-900 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <p class="text-sm font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-400">
+      Join Us
+    </p>
+    <h2 class="mt-3 text-3xl font-bold text-charcoal-900 dark:text-white sm:text-4xl">
+      Service Times
+    </h2>
+    <p class="mt-4 max-w-2xl text-lg text-charcoal-600 dark:text-charcoal-300">
+      Whether in person or online, we'd love to worship with you. Join us this weekend!
+    </p>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-charcoal-800">
+        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
+          <Icon paths={clockPaths} circles={clock} class="h-5 w-5" />
+        </span>
+        <h3 class="mt-4 text-xl font-semibold text-charcoal-900 dark:text-white">Sunday</h3>
+        <p class="mt-1 text-lg font-semibold text-amber-600 dark:text-amber-400">
+          9:00 AM &amp; 11:00 AM
+        </p>
+        <p class="mt-1 text-sm text-charcoal-600 dark:text-charcoal-300">In-person &amp; Online</p>
+      </div>
+
+      <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-charcoal-800">
+        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
+          <Icon paths={calendarPaths} rects={calendarRects} class="h-5 w-5" />
+        </span>
+        <h3 class="mt-4 text-xl font-semibold text-charcoal-900 dark:text-white">Wednesday</h3>
+        <p class="mt-1 text-lg font-semibold text-amber-600 dark:text-amber-400">7:00 PM</p>
+        <p class="mt-1 text-sm text-charcoal-600 dark:text-charcoal-300">Midweek Service</p>
+      </div>
+
+      {/* Location card */}
+      <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-charcoal-800">
+        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
+          <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-5 w-5" />
+        </span>
+        <h3 class="mt-4 text-xl font-semibold text-charcoal-900 dark:text-white">Our Location</h3>
+        <p class="mt-1 text-sm text-charcoal-600 dark:text-charcoal-300">
+          1200 Grace Avenue
+          <br />
+          Austin, TX 78701
+        </p>
+        <a
+          href="https://maps.google.com/?q=1200+Grace+Avenue+Austin+TX"
+          target="_blank"
+          rel="noreferrer"
+          class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 transition-colors hover:text-amber-700 dark:text-amber-400"
+        >
+          Get Directions
+          <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

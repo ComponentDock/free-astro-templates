@@ -1,0 +1,60 @@
+---
+/**
+ * Hero — static `.astro` band: full-viewport charcoal photo hero (#home)
+ * with the reference's headline, sub-paragraph, both CTAs (the primary is
+ * the shared ButtonLink's resolved class set as plain markup) and the
+ * SCROLL indicator. No client JS.
+ */
+import Icon from './Icon.astro'
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+const play = ['M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z']
+const arrowDown = ['M12 5v14', 'm19 12-7 7-7-7']
+
+// Shared ButtonLink (primary/md) resolved with the repo's real
+// tailwind-merge before this markup was written — asserted verbatim in
+// the build-output test.
+const primaryCta =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-lg bg-amber-500 px-8 py-4 text-lg font-semibold text-white hover:bg-amber-600'
+---
+
+<section id="home" class="relative min-h-screen overflow-hidden bg-charcoal-900">
+  <img
+    src="https://picsum.photos/seed/congregate-1/1920/1080"
+    alt="Hands holding an open Bible"
+    loading="eager"
+    class="absolute inset-0 h-full w-full object-cover opacity-60"
+  />
+  <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-4 py-32 text-center">
+    <h1 class="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+      Everyone is welcome here.
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-charcoal-300">
+      Whether you're exploring faith for the first time or looking for a church home, you belong at
+      Congregate.
+    </p>
+    <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row">
+      <a href="#service-times" class={primaryCta}>
+        <Icon paths={arrowRight} class="h-5 w-5" />
+        Plan Your Visit
+      </a>
+      <a
+        href="#watch"
+        class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/30 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white/10"
+      >
+        <Icon paths={play} class="h-5 w-5" />
+        Watch Online
+      </a>
+    </div>
+
+    {/* Scroll indicator */}
+    <a
+      href="#service-times"
+      class="mt-16 inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-white/60 transition-colors hover:text-white"
+    >
+      Scroll
+      <Icon paths={arrowDown} class="h-4 w-4" />
+    </a>
+  </div>
+</section>
