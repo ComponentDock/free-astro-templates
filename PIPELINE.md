@@ -59,11 +59,197 @@
   `apps/kreativ`; iteration 113 = `apps/shutter`; iteration 114 =
   `apps/keyhaven`; iteration 115 = `apps/podium`; iteration 116 =
   `apps/sanctuary`; iteration 117 = `apps/ticker`; iteration 118 =
-  `apps/sapor`; iteration 119 = `apps/vows`.
-- **Current template:** `apps/vows` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/sapor`; iteration 119 = `apps/vows`; iteration 120 =
+  `apps/jobfield`.
+- **Current template:** `apps/jobfield` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-19, iteration 119 — `apps/vows`)
+## Last gates (measured 2026-12-19, iteration 120 — `apps/jobfield`)
+
+| Gate             | Command                                                      | Result                                                                                                                                                                                                |
+| ---------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 121 passed, 0 failed (all previous specs + `template-jobfield`)                                                                                                                                       |
+| Astro check      | `npm run check` (`astro check` per app; jobfield = 29 files) | 0 errors, 0 warnings, 0 hints ×121 apps + `packages/ui` `tsc --noEmit`; jobfield re-measured standalone = 0/0/0 (`Result (29 files)`)                                                                 |
+| Lint             | `npx eslint .`                                               | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                        |
+| Tests + coverage | `npx vitest run`                                             | 420 test files, 2314/2314 passed; coverage statements 100% (3726/3726), branches 100% (1514/1514), functions 100% (1904/1904), lines 100% (3396/3396) — 314 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                              | exit 0; all 121 apps built (`find apps -path '*/dist/index.html'` = 121); `apps/jobfield` 1 page → `dist/index.html` (76,158 B)                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process. **The FIRST gate attempt
+passed** (`GATE_START 03:51:48` → `GATE_END 04:31:09` ≈ 39.4 min,
+`GATE_EXIT=0`; vitest `Start 04:23:20`, `Duration 468.23s` — the
+lockfile change re-triggered Vite's dependency re-optimization per app,
+which stretched the check phase) — no gate was ever weakened or re-run.
+Standalone re-runs after the gate: jobfield `npx astro check` =
+0/0/0 (29 files), `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 121 passed / 0 failed, `find apps -path '*/dist/index.html'`
+= 121, provenance sweeps `grep -ri -e colorlib -e hirehub apps/jobfield`
+(excl. node_modules/dist/.astro) = **0 hits** (exit 1) / filename sweep
+= **0 files**. Jobfield's nine test files (42 tests) were run standalone
+first: the eight island/Glyph files (33 tests) passed **33/33 on their
+first execution**, and the build-output test (9 tests) passed **9/9 on
+its first execution** — every assertion was measured against the real
+`dist/` with three scratch census scripts (flat/tight copies, geometry,
+resolved class sets) before the file was written — **42/42** after
+Prettier + rebuild, then once more inside the gate (420 files / 2314
+tests). Prettier `--check` on apps/jobfield + spec = clean.
+
+Two en-route fixes BEFORE any gate (both root causes, nothing weakened):
+(1) `astro check` reported ts(2741) — Categories.astro's `Category`
+interface declared `paths` required while the Sales card ships circles
+only; fixed by making `paths` optional (matching `Icon.astro`'s Props).
+(2) The HowItWorks island's UserCircle2 geometry was first written as
+fabricated arc paths for lucide's two circles; corrected to the
+extracted lucide nodes (`circle r=4` + `circle r=10`) before any test
+ran. Disclosure: the spec (`openspec/specs/template-jobfield`) was
+written first, but the test files (adapted from the React reference's
+suite) were written after the component files rather than strictly
+before them.
+
+Iteration 120 build-output gotchas (assertions vs the real `dist/`):
+
+- Exactly **7 `client:load` islands** ship (Navbar, Stats, HowItWorks,
+  Testimonials, Faq, CookieConsent, BackToTop) — `astro-island` =
+  `client="load"` = `props="{}"` = 7, `role="status"` = 0, the cookie
+  banner ships as the page's only `role="region"`.
+- Landmark/copy census: sections = **9** (hero, featured jobs,
+  categories, companies, how-it-works, testimonials, faq, job alerts,
+  CTA — the footer is `<footer>` and the stats row is a gradient
+  `<div>`, as in the reference), h1 = 1, h2 = 8, h3 = **32** (jobs 6
+  - categories 8 + companies 6 + how-it-works 3 SSR seekers + FAQ 5
+  - footer columns 4), h4/h5/h6 = 0, `<nav>` = 1, `<ul>` = 5, tight
+    `<li>` = 19 (footer contact 3 + 4 columns × 4), `<figure>` =
+    `<blockquote` = 1 (the SSR'd first testimonial).
+- Images: 13 `<img>` (6 job logos + 6 company logos at 96×96 + the
+  island-rendered avatar) — **13 `loading="lazy"`, 0 eager, 0
+  preloads** (Astro does not hoist a preload for the island image),
+  all seeded `picsum.photos/seed/jobfield-<n>`.
+- Both static forms ship the inline no-op submit:
+  `onsubmit="return false"` = **2** (the reference only calls
+  `preventDefault()` — no client JS ships for either form),
+  `role="search"` = 1, `<input>` = 3, `<select>` = 1, `<option>` = 9.
+- Anchor census (measured): `href="#jobs"` = **31** (navbar ×2 + 6
+  trending + 6 Apply Now + 8 category cards + 6 company openings +
+  View All Jobs + View All Companies + Find Jobs Now), `#home` = **25**
+  with `id="home"` = 1 (the hero), `#` = **9** (Pricing/Blog/Contact ×2
+  - the three Post a Job links), `#companies` = 2, `#faq` = 2,
+    `#categories` = 1, `target="_blank"` = 0, `#main` = 0 (no skip link
+    in the reference).
+- Copy: `>Post a Job</a>` tight = **4** (navbar island desktop + drawer
+  - CTA band + footer For Employers column), `>Jobfield</a>` = 2
+    (navbar island + footer brand), `Apply Now` = 6 flat with
+    `Apply Now<svg` = 6 / `>Apply Now</a>` = 0 (Astro strips the newline
+    before the icon, exactly like the JSX), `>Featured<` = 1 and
+    `>Full-time<` = 5, `open positions` = 14 (8 categories + 6 companies),
+    `aria-label="Hiring now"` = 3 (live pulse dots), the eight section
+    headings = 1 each, `© 2026 Jobfield. All rights reserved.` = 1,
+    `More templates at <a` = 1 / `More templates at<a` = 0,
+    `hello@jobfield.com` = 2.
+- Entity census: exactly **2 `&amp;`** ship in the whole document —
+  the island step title `Apply &amp; Get Hired` (React SSR) and the
+  static `Data &amp; Analytics` (.astro expression) — the raw forms = 0;
+  the testimonial quote ships raw `“` (×1, `&ldquo;` = 0) and both
+  apostrophes ship raw `’` (×2: `world’s`, `you’re` — `&rsquo;` = 0)
+  because JSX entities decode at compile time.
+- Light SSR: `class="dark` = 0, Moon path = 1 / Sun `r="4"` circle = 0,
+  closed hamburger `d="M4 5h16"` = 1 / X = 0, `aria-expanded="false"`
+  = **6** (5 FAQ questions + the hamburger), `aria-pressed` true 1 /
+  false 1 (seekers tab active), `aria-current` true 1 / false 3 (slide
+  1 of 4), `data-counter=` = **4** with the zeroed states `>0+<` = 2 /
+  `>0K+<` = 1 / `>0.0<` = 1, the drawer ships
+  `id="mobile-menu" class="… lg:hidden dark:border-gray-800
+dark:bg-gray-950 hidden"` (twMerge keeps both).
+- Geometry counts: MapPin path + `r="3"` circle = **8** each (hero +
+  6 job cards + footer), ArrowRight tail = 6, Search `r="8"` circle = 2
+  (hero keyword + seeker step 2), SlidersHorizontal `M10 5H3` = 1
+  (hero only — the seeker steps ship no sliders), Briefcase path +
+  `<rect x="2" y="6" width="20" height="14" rx="2"` = 2 each (navbar
+  island + footer; the employer briefcase is client-only), Star = 5,
+  ChevronDown = 5 (FAQ island), ChevronLeft/Right = 1 each, Mail path +
+  rect = 2 each (job alerts + footer), Phone = 1, ArrowUp = 1,
+  Palette `r=".5"` dots = **4** (`r="0.5"` = 0 — Astro keeps the
+  string), `r="10"` circles = 2 (Sales Target + seeker profile circle),
+  the four footer brand paths = 1 each.
+- Eight shared-component class sets resolved with the repo's real
+  `tailwind-merge` (scratch script, packages/ui `cn` order) and
+  asserted verbatim: navbar desktop ×1 (`hidden … sm:inline-flex` —
+  `inline-flex` displaced by the later `hidden`), navbar drawer CTA ×1,
+  View All Jobs ×1, **Browse Categories ×2** (the Companies
+  "View All Companies" outline resolves to the identical string — one
+  assertion covers both anchors), Find Jobs Now ×1, CTA Post a Job ×1,
+  and the island SSR's two cookie Buttons (Decline outline /
+  Accept primary, both `rounded-full`) ×1 each.
+- Head: one Google Fonts link — single family ships `?family=Inter:…`
+  (so `&family=` = 0 / `&amp;family=` = 0), raw `&display=swap` = 1,
+  2 preconnects, `<html lang="en">`.
+- CSS (39,232 B): the indigo ramp (`#e0e7ff`/`#4f46e5`/`#4338ca` …)
+  and emerald accent (`#d1fae5`/`#10b981`/`#059669`/`#047857`) ship —
+  this design's brand IS indigo, so the shared scale is re-declared
+  1:1 (`@theme static`) — `hero-float` ×10, `Inter`, `scroll-behavior`
+  ×1, and the class-based `.dark\:bg-gray-950` / `.dark\:bg-gray-900`
+  variants are active (the toggle flips `.dark`).
+
+Iteration 120 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/jobfield`: Navbar / Hero / Stats /
+  FeaturedJobs / Categories / Companies / HowItWorks / Testimonials /
+  Faq / JobAlerts / Cta / Footer / CookieConsent / BackToTop):
+  **exactly SEVEN `client:load` islands** ship, each with genuine
+  behaviour — `Navbar` (Briefcase tile + "Jobfield" wordmark → `#home`,
+  six desktop links with Pricing/Blog/Contact as dead `#` anchors, the
+  desktop-only "Post a Job" ButtonLink, the Moon/Sun dark flip
+  persisting `jobfield-theme` (SSR-guarded → light state ships), and
+  the hamburger + `#mobile-menu` drawer closing on link/CTA click),
+  `Stats` (IntersectionObserver + rAF count-up 1600 ms ease-out, SSR
+  zeroed), `HowItWorks` (`aria-pressed` tabs switching seeker/employer
+  step sets — SSR ships the seekers), `Testimonials` (4-slide carousel,
+  prev/next wrap-around, 4 `aria-current` dots), `Faq` (5-question
+  single-open accordion, `aria-expanded` + rotating ChevronDown),
+  `CookieConsent` (Decline/Accept All unmounts the region) and
+  `BackToTop` (scrollY > 300 threshold + smooth scrollTo). Static
+  `.astro` bands: **hero** (`#home`: indigo→purple gradient + three
+  `animate-hero-float` circles, emerald "2500+" pill, white extrabold
+  h1 "Find Your Dream Job", white rounded-2xl search card — keyword +
+  location + 9-option category select + Search Jobs, "Advanced
+  Filters", "Trending:" row of six links → `#jobs`), **featured jobs**
+  (`#jobs`: border-y `bg-gray-50`, 6 cards with seeded 96×96 logos,
+  Featured/Full-time badges, MapPin · salary · posted, skill tags,
+  "Apply Now →" + the two resolved ButtonLinks), **categories**
+  (`#categories`: 8 cards, distinct-hue icon tiles via `Icon.astro`,
+  counts 840…310), **companies** (`#companies`: 6 cards, 3 live pulse
+  dots, `Data & Analytics` industry, resolved outline ButtonLink),
+  **job alerts** (`#alerts`: same gradient, email form + "Get Job
+  Alerts", microcopy), **CTA** ("Ready to Take the Next Step?" + both
+  resolved ButtonLinks) and **footer** (`bg-gray-900`: Briefcase brand
+  → `#home`, blurb, phone/email/address rows, 4 socials via
+  `BrandIcon.astro`, 4 uppercase columns, © 2026 bar + legal, "More
+  templates at{' '}" Component Dock credit →
+  `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep):
+  indigo primary `#e0e7ff` → `#1e1b4b` (600 `#4f46e5` brand/button
+  fill, 700 `#4338ca` hover), emerald accent `#d1fae5` → `#064e3b`
+  (100 badges, 400/500 pulse dots, 600 icon-tile text, 700 badge text,
+  900 dark tiles), purple-400/800 gradient partners, `@theme static`
+  (re-declared 1:1 over the shared indigo) + `@custom-variant dark`
+  **active**, **Inter** 300–800 in one Google Fonts link,
+  `--animate-hero-float`/`-reverse` keyframes inside `@theme`, smooth
+  scrolling via the base rule. Live re-probe at prep:
+  `https://preview.colorlib.com/theme/hirehub/` → **HTTP 200**,
+  117,736 B (the exact size the React prep recorded); stylesheet
+  `Base.CP2aKeSg.css` → 59,692 B sha256
+  `fb714562efef1ff682aaa083f6062ba6effd8716cb9e82616cfcc66a5582abd8`
+  — identical to the hash the React prep recorded — carrying the brand
+  indigo (`#4f46e5` ×21, `#4338ca` ×10) + emerald (`#059669` ×3) +
+  `Inter`, with `#6b21a8`/`#1e1b4b` absent exactly as the React prep
+  recorded — the port follows the React app 1:1.
+- Spec `openspec/specs/template-jobfield` (17 requirements / 20
+  scenarios / 22-item checklist, all `[x]`); TEMPLATES.md — "Hirehub"
+  appears 3×, line 148 → `[x]`, duplicates 1110 / 3000 stay `[ ]`;
+  README → 2928 total · done 155 · wip 0 · todo 2773; PIPELINE.md →
+  iteration 120.
+
+## Previous gates (measured 2026-12-19, iteration 119 — `apps/vows`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                                                                  |
 | ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
