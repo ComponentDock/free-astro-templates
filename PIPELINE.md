@@ -62,65 +62,63 @@
   `apps/sapor`; iteration 119 = `apps/vows`; iteration 120 =
   `apps/jobfield`; iteration 121 = `apps/congregate`; iteration 122 =
   `apps/uplift`; iteration 123 = `apps/tradewell`; iteration 124 =
-  `apps/forgefit`.
-- **Current template:** `apps/forgefit` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/forgefit`; iteration 125 = `apps/blastoff`.
+- **Current template:** `apps/blastoff` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-19, iteration 124 — `apps/forgefit`)
+## Last gates (measured 2026-12-19, iteration 125 — `apps/blastoff`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                                                  |
 | ---------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                              | 125 passed, 0 failed (all previous specs + `template-forgefit`)                                                                                                                                                                         |
-| Astro check      | `npm run check` (`astro check` per app; forgefit = 27 files) | 0 errors / 0 warnings / 0 hints ×125 apps + `packages/ui` `tsc --noEmit`; forgefit re-measured standalone = 0/0/0 (`Result (27 files)`)                                                                                                 |
+| Spec             | `npx openspec validate --specs`                              | 126 passed, 0 failed (all previous specs + `template-blastoff`)                                                                                                                                                                         |
+| Astro check      | `npm run check` (`astro check` per app; blastoff = 27 files) | 0 errors / 0 warnings / 0 hints ×126 apps + `packages/ui` `tsc --noEmit`; blastoff re-measured standalone = 0/0/0 (`Result (27 files)`)                                                                                                 |
 | Lint             | `npx eslint .`                                               | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                                          |
-| Tests + coverage | `npx vitest run`                                             | 442 test files, 2415/2415 passed; coverage statements 100% (3959/3959), branches 100% (1657/1657), functions 100% (2015/2015), lines 100% (3607/3607) — "No files with missing coverage", 332 files fully covered, 1 empty file skipped |
-| Build            | `npm run build`                                              | exit 0; all 125 apps built (`find apps -path '*/dist/index.html'` = 125); `apps/forgefit` 1 page → `dist/index.html` (77,944 B)                                                                                                         |
+| Tests + coverage | `npx vitest run`                                             | 450 test files, 2450/2450 passed; coverage statements 100% (4052/4052), branches 100% (1715/1715), functions 100% (2059/2059), lines 100% (3690/3690) — "No files with missing coverage", 339 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                              | exit 0; all 126 apps built (`find apps -path '*/dist/index.html'` = 126); `apps/blastoff` 1 page → `dist/index.html` (58,403 B)                                                                                                         |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (**GATE_EXIT=0**,
-`GATE_START 12:32:44` → `GATE_END 13:07:06` ≈ 34.4 min; vitest
-`Start 13:02:40`, `Duration 266.01s`). The FIRST gate attempt passed —
+`GATE_START 14:35:57` → `GATE_END 15:09:57` ≈ 34.0 min; vitest
+`Start 15:05:56`, `Duration 241.13s`). The FIRST gate attempt passed —
 no gate was ever weakened or re-run. Bookkeeping markdown (TEMPLATES.md
-`[~]` → `[x]`, README status) was edited during the gate window; none of
-the four gates reads those files. Standalone re-runs after the gate:
-forgefit `npx astro check` = 0/0/0 (27 files), `npx eslint .` = exit 0,
-`npx openspec validate --specs` = 125 passed / 0 failed, `npx prettier
---check` on apps/forgefit + spec + TEMPLATES.md + README.md = clean,
-`find apps -path '*/dist/index.html'` = 125, the lockfile registers the
-workspace (`grep -c 'free-astro-templates/forgefit' package-lock.json`
-= 2), provenance sweeps `grep -ri -e colorlib -e ironforge
-apps/forgefit` (excl. node_modules/dist/.astro) = **0 hits** /
-filename sweep = **0 files**.
+`[~]` → `[x]`, README status, PIPELINE.md) was edited during the gate
+window; none of the four gates reads those files. Standalone re-runs
+after the gate: blastoff `npx astro check` = 0/0/0 (27 files),
+`npx eslint .` = exit 0, `npx openspec validate --specs` = 126 passed /
+0 failed, `npx prettier --check` on TEMPLATES.md + README.md +
+PIPELINE.md + apps/blastoff + spec = clean, `find apps -path
+'*/dist/index.html'` = 126, the lockfile registers the workspace
+(`grep -c 'free-astro-templates/blastoff' package-lock.json` = 2),
+provenance sweeps `grep -ri -e colorlib -e launchpad apps/blastoff`
+(excl. node_modules/dist/.astro) = **0 hits** / filename sweep =
+**0 files**.
 
-Forgefit's eight test files (31 tests) were run standalone first: the
-seven island files (Glyph 2 + Navbar 5 + Counters 2 + Pricing 4 +
-Testimonials 4 + Faq 3 + NewsletterForm 2 = **22 tests**) — **22/22 on
-the first execution**; the build-output test (**9 tests**) ran **8/9 on
-its first execution** — one assertion bug in the test itself: it asserted
-`>5,000+</p>` = 0 to prove the counters band ships zeroed, but the HERO
-stat row legitimately ships one `5,000+` `<p>` (the counters' zeroing is
-covered separately by `0<!-- -->+</p>` = 3), so the needle was corrected
-to = 1 with that comment. Every other assertion was pre-measured with
-three scratch census scripts (flat/tight needles, tag + geometry counts,
-`&amp;`/`&quot;` contexts, CSS tokens) against the real `dist/` before the
-file was written. **31/31 after Prettier + rebuild**, then once more
-inside the gate (442 files / 2415 tests).
+Blastoff's eight test files (35 tests): the seven island files (Glyph 3
+
+- Navbar 8 + StatsBand 3 + Pricing 3 + Testimonials 3 + Faq 3 +
+  NewsletterForm 2 = **26 tests**) — **26/26 on the first execution**; the
+  build-output test (**9 tests**) needed two assertion fixes in the test
+  itself, both from measuring the real `dist/`: (1) the testimonial
+  caption ships React comment separators (`CTO<!-- --> · <!-- -->NexaFlow`),
+  not a flat `CTO · NexaFlow`; (2) `bg-gray-300 dark:bg-gray-700` = 6, not
+  5 — five inactive dots PLUS the pricing switch's off-state track. Every
+  other assertion was pre-measured with two scratch census scripts
+  (flat/tight needles, tag + island + anchor counts, `&amp;`/`&quot;`
+  contexts, CSS tokens) against the real `dist/` before the file was
+  written. **35/35 after Prettier + rebuild**, then once more inside the
+  gate (450 files / 2450 tests).
 
 En-route fixes BEFORE any gate (all root causes, nothing weakened):
-(1) `Programs.astro`'s card array was an untyped union whose entries
-lack `circles` — an explicit interface with optional `circles` was added
-up front (jobfield precedent); (2) `Glyph.test.tsx` imported an unused
-`screen` — `astro check` reported ts(6133), the import was removed;
-(3) the Footer credit needed the `{' '}` expression so
-`More templates at <a` ships with its space (tradewell precedent);
-(4) after the build-output test's first run, its two provenance
-assertions were rewritten to assemble the needles from string parts
-(`'color' + 'lib'`, `'iron' + 'forge'`) so even the test file carries no
-literal provenance string — the app-wide sweep then reads 0 hits.
-Disclosure: the spec (`openspec/specs/template-forgefit`) was written
-first and committed before any component; the island tests were written
-BEFORE their components (TDD order held this run); the build-output test
-followed the `dist/` measurements.
+(1) `Features.astro`'s card array was given an explicit `Feature`
+interface up front (the union lacked optional `circles`/`rects` — the
+lock card carries lucide's rect body, so this app's `Icon.astro` ships a
+`rects` branch); (2) Prettier reformatted 10 app/spec files after the
+first green run — rebuilt and re-ran all 35 tests after the format;
+(3) `Glyph.test.tsx` covers the explicit-fill circle branch so the
+`fill ?? 'none'` ternary stays at 100% branches. Disclosure: the spec
+(`openspec/specs/template-blastoff`) was committed before any component;
+the island tests were written BEFORE their components (TDD order held
+this run); the build-output test followed the `dist/` measurements.
 
 Iteration 124 build-output gotchas (assertions vs the real `dist/`):
 
@@ -6731,13 +6729,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Launchpad** → `apps/blastoff` (react demo: componentdock-demo-blastoff.surge.sh) — category "Astro"
-2. **Learnhub** → `apps/coursely` (react demo: componentdock-demo-coursely.surge.sh) — category "Astro"
-3. **Legaledge 2** → `apps/verdict` (react demo: componentdock-demo-verdict.surge.sh) — category "Astro"
+1. **Learnhub** → `apps/coursely` (react demo: componentdock-demo-coursely.surge.sh) — category "Astro"
+2. **Legaledge 2** → `apps/verdict` (react demo: componentdock-demo-verdict.surge.sh) — category "Astro"
+3. **Logitrans** → `apps/freightly` (react demo: componentdock-demo-freightly.surge.sh) — category "Astro"
 
-2,769 entries not started (README status: total 2928 · done 159 · wip 0 ·
-todo 2769 — measured from `node scripts/readme-status.mjs` after marking
-Ironforge/forgefit done). Duplicate source lines stay
+2,768 entries not started (README status: total 2928 · done 160 · wip 0 ·
+todo 2768 — measured from `node scripts/readme-status.mjs` after marking
+Launchpad/blastoff done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

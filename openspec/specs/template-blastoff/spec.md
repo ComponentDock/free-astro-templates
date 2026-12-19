@@ -384,37 +384,37 @@ Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Spec written before implementation (this file)
-- [ ] `npx astro check` clean for `apps/blastoff` (0 errors / 0 warnings /
+- [x] Spec written before implementation (this file)
+- [x] `npx astro check` clean for `apps/blastoff` (0 errors / 0 warnings /
       0 hints)
-- [ ] `npx eslint .` exit 0
-- [ ] Island tests at 100% coverage (Navbar, StatsBand, Pricing,
+- [x] `npx eslint .` exit 0
+- [x] Island tests at 100% coverage (Navbar, StatsBand, Pricing,
       Testimonials, Faq, NewsletterForm, Glyph) — `npx vitest run` green
       with coverage thresholds
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections, the island SSR states and the Component Dock
       footer link
-- [ ] `npm run build` succeeds (`apps/blastoff` → `dist/index.html`)
-- [ ] Navbar island: Rocket tile + "Blastoff" wordmark, 10 anchor links
+- [x] `npm run build` succeeds (`apps/blastoff` → `dist/index.html`)
+- [x] Navbar island: Rocket tile + "Blastoff" wordmark, 10 anchor links
       (Blog/Changelog dead `#`), "Get Early Access" CTA, dark toggle,
       mobile drawer, transparent → solid scroll variant
-- [ ] Hero: "Now in Beta" badge, two-tone H1, blurb, two CTAs, 4-stat
+- [x] Hero: "Now in Beta" badge, two-tone H1, blurb, two CTAs, 4-stat
       row, eager seeded dashboard photo
-- [ ] StatsBand island: 4 counters, SSR zeroed, 1400 ms count-up
-- [ ] Features: heading + 6 icon cards
-- [ ] How It Works: heading + 3 numbered steps
-- [ ] Integrations: heading + 8 cards with Connected badges
-- [ ] Pricing island: Monthly/Yearly switch + Hobby/Startup/Scale,
+- [x] StatsBand island: 4 counters, SSR zeroed, 1400 ms count-up
+- [x] Features: heading + 6 icon cards
+- [x] How It Works: heading + 3 numbered steps
+- [x] Integrations: heading + 8 cards with Connected badges
+- [x] Pricing island: Monthly/Yearly switch + Hobby/Startup/Scale,
       Startup "Most Popular" primary card
-- [ ] Testimonials island: 6-slide carousel with wrap-around controls
-- [ ] FAQ island: 4-question accordion, first answer open on load
-- [ ] Waitlist: "Ready to launch faster?" gradient CTA + note
-- [ ] Footer: brand, GitHub/LinkedIn socials, 3 link columns, newsletter
+- [x] Testimonials island: 6-slide carousel with wrap-around controls
+- [x] FAQ island: 4-question accordion, first answer open on load
+- [x] Waitlist: "Ready to launch faster?" gradient CTA + note
+- [x] Footer: brand, GitHub/LinkedIn socials, 3 link columns, newsletter
       island, © bar + legal links + Component Dock credit
-- [ ] Brand tokens in `@theme`: indigo `#4f46e5` scale (#eef2ff…#312e81),
+- [x] Brand tokens in `@theme`: indigo `#4f46e5` scale (#eef2ff…#312e81),
       Manrope (300–800) in one Google Fonts link
-- [ ] Placeholder images via `picsum.photos/seed/blastoff-<n>/<w>/<h>`;
+- [x] Placeholder images via `picsum.photos/seed/blastoff-<n>/<w>/<h>`;
       icons from lucide geometry (brand icons as inline SVG)
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
