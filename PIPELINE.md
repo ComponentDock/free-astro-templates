@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 118 (2026-12-18). Iteration 0 = bootstrap (reference port
+- **Iteration:** 119 (2026-12-19). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -59,11 +59,166 @@
   `apps/kreativ`; iteration 113 = `apps/shutter`; iteration 114 =
   `apps/keyhaven`; iteration 115 = `apps/podium`; iteration 116 =
   `apps/sanctuary`; iteration 117 = `apps/ticker`; iteration 118 =
-  `apps/sapor`.
-- **Current template:** `apps/sapor` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/sapor`; iteration 119 = `apps/vows`.
+- **Current template:** `apps/vows` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-18, iteration 118 — `apps/sapor`)
+## Last gates (measured 2026-12-19, iteration 119 — `apps/vows`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                                                                  |
+| ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 120 passed, 0 failed (all previous specs + `template-vows`)                                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; vows = 24 files) | 0 errors, 0 warnings, 0 hints ×120 apps + `packages/ui` `tsc --noEmit`; vows re-measured standalone = 0/0/0 (`Result (24 files)`)                                                                                                       |
+| Lint             | `npx eslint .`                                           | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                                          |
+| Tests + coverage | `npx vitest run`                                         | 411 test files, 2272/2272 passed; coverage statements 100% (3605/3605), branches 100% (1465/1465), functions 100% (1856/1856), lines 100% (3283/3283) — "No files with missing coverage", 306 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                          | exit 0; all 120 apps built (`find apps -path '*/dist/index.html'` = 120); `apps/vows` 1 page → `dist/index.html` (66,533 B)                                                                                                             |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process. **Two attempts, no gate ever
+weakened:** attempt 1 `GATE_START 01:11:43` → `GATE_END 01:44:09`
+(≈32.4 min) **failed only at the coverage step** — `apps/vows`'s
+`Glyph.tsx` shipped an unused `rects` render branch (line 57) that no
+test or markup exercised, dropping lines/functions/statements to
+99.96/99.94/99.97% against the 100% threshold (everything else green:
+411 files / 2272 tests passed, branches 100%). Root cause fixed by
+removing the dead `rects` prop from the island Glyph (deleting unused
+code, never a test or assertion); vows re-measured with
+`--coverage.include='apps/vows/src/**'` = **100% ×4**
+(statements 42/42, branches 23/23, functions 20/20, lines 40/40, "No
+files with missing coverage"). Attempt 2 `GATE_START 01:46:22` →
+`GATE_END 02:18:12` ≈ 31.8 min, **GATE_EXIT=0** (vitest `Start
+02:12:57`, `Duration 313.96s`). Standalone re-runs after the gate:
+vows `npx astro check` = 0/0/0 (24 files), `npx eslint .` = exit 0,
+`npx prettier --check` on apps/vows + spec + TEMPLATES.md + README.md =
+clean, `npx openspec validate --specs` = 120 passed / 0 failed,
+`find apps -path '*/dist/index.html'` = 120, provenance sweeps
+`grep -ric -e colorlib -e 'forever' -e 'flavor-6' -e 'la tavola'`
+across `apps/vows` = **0 hits** (exit 1) / filename sweep = **0 files**.
+
+Vows test history: the three island files (Navbar 9 + FaqAccordion 3 +
+NewsletterForm 2 = 14 tests) ran **14/14 on their first execution**. The
+build-output test (12 tests) ran **11/12 on its first execution** — one
+assertion fix, a measurement bug in the test itself: `Our Work` occurs
+twice in the flat HTML (the eyebrow AND the hero CTA's "View Our Work"),
+so the eyebrow is now counted via the tight copy `>Our Work</p>`. Four
+other assertions (`>Before</span>` ×2, `>After</span>` ×2, `>FAQ</div>`,
+`>12</div>`/`>12+</div>`) were pre-corrected from `flat` to the
+whitespace-`tight` copy against the scratch census before that first
+run. **26/26 after Prettier + rebuild**, then once more inside the gate
+(411 files / 2272 tests).
+
+Iteration 119 build-output gotchas (assertions vs the real `dist/`):
+
+- Exactly **3 `client:load` islands** ship (Navbar, FaqAccordion,
+  NewsletterForm) — `astro-island` = `client="load"` = `props="{}"` = 3,
+  `role="status"` = 0 (the newsletter SSRs its empty form),
+  `aria-expanded="false"` = **6** (5 accordion questions + the mobile
+  menu toggle) / `"true"` = 0, closed hamburger Menu
+  `d="M4 5h16"` = 1 and X = 0, light mode ships the Moon path = 1 and
+  the Sun's `r="4"` circle = 0.
+- Landmark/copy census: sections = **10** (hero, stats band, services,
+  portfolio, transformations, planner, packages, testimonials, faq, CTA
+  — the footer is a `<footer>`), h1 = 1, h2 = 8, h3 = **25** (services 6
+  - portfolio 6 + packages 3 + planner 1 + footer columns 4 + FAQ
+    accordion 5), h4/h5/h6 = 0, `<nav>` = 1, `<ul>` = 6, tight `<li>` =
+    26, `<figure>` = `<blockquote` = 3.
+- Images: 12 `<img>` (hero 1 + portfolio 6 + transformations 4 +
+  planner 1), all seeded picsum — **11 `loading="lazy"` + 1 `eager`**
+  (the hero, as the reference), **0** preloads; `/600/600` = 6,
+  `/800/600` = 4, `/600/750` = 1, `/1200/600` = 1.
+- Anchor census (measured): `href="#"` = **4** (Blog + Gallery, desktop
+  - drawer — the reference's decorative dead anchors), `#home` = 16
+    (navbar wordmark + footer brand + 11 column links + 3 legal) with
+    `id="home"` = **0** (the reference has no `#home` target either),
+    `#contact` = 8, `#portfolio` = 3, `#services`/`#about`/`#packages`/
+    `#testimonials` = 2 each, `#main` = 0 (no skip link), `target="_blank"`
+    = 0.
+- Geometry counts: Star path = **15** (3 figures × 5) with
+  `fill-primary-500` = 15, Check path = **15** (3 packages × 5 features),
+  Heart path = **2** (navbar island + footer), ChevronDown = 5, Send = 1
+  (newsletter island), wave divider path = 1, `aria-label="Rated 5 out of
+5 stars"` = 3.
+- Copy: `500+` = 2 (hero row + stats band), `>Start Planning</a>` tight
+  = 3 (navbar island ×2 + hero), `$3,500`/`$7,500`/`$15,000` = 1 each,
+  `Most Popular` = 1, `© 2026 Vows. All rights reserved.` = 1,
+  `More templates at <a` = 1 / `More templates at<a` = 0, `&amp;` text
+  entities ship for every bare `&` (Astro escapes text nodes);
+  apostrophes ship **raw** (`Let's Create…` = 1, `&apos;`/`&#39;` = 0).
+- Head: one Google Fonts link with raw `&family=` ×1 / `&amp;family=` =
+  0 (Playfair Display 400–800 + Lora 400–700), both preconnects,
+  `<html lang="en">` (smooth scrolling comes from the CSS base rule, not
+  a class), `class="dark` = **0** (light until the toggle flips it).
+- CSS: the full rose ramp `#fff1f2` … `#82181a` (11 hexes) ships, the
+  shared indigo (`#6366f1` / `#4f46e5` / `#4338ca` / `#eef2ff`) is
+  **absent** (the app `@theme static` overrides every shared primary
+  key), `Lora` + `Playfair Display` + `.font-serif` + `scroll-behavior` +
+  `hero-float` keyframes present, and the class-based dark variants
+  (`.dark\:bg-gray-950`, `.dark\:text-gray-400`) are **active** — this
+  design toggles `.dark`, unlike light-only templates.
+
+Iteration 119 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/vows`: Navbar / Hero / StatsBand /
+  Services / Portfolio / Transformations / Planner / Packages /
+  Testimonials / Faq / ContactCta / Footer): **exactly THREE
+  `client:load` islands** ship — `Navbar` (Heart tile + "Vows"
+  wordmark → `#home`, eight desktop links with Blog/Gallery as dead `#`
+  anchors, desktop-only "Start Planning" ButtonLink → `#contact`, the
+  Moon/Sun flip toggling `.dark` on `<html>` and persisting to
+  `vows-theme` (SSR-guarded initializer ships the light state), and the
+  hamburger + `#mobile-menu` drawer closing on link/CTA click), the
+  `FaqAccordion` (five questions, one open at a time, all closed on
+  load, `aria-expanded` + rotating ChevronDown — the section header
+  around it is static `.astro`, per the island policy) and
+  `NewsletterForm` (footer subscribe: `required` email input, submit
+  swaps the form for "Thanks for subscribing — wedding inspiration is on
+  its way!"). Static `.astro` bands: **hero** (blush
+  `from-primary-50 → white` gradient with three `animate-hero-float`
+  blur circles, line + `&` mark, serif h1 "Your Dream Wedding Begins
+  Here", both resolved ButtonLink CTAs, 3-stat row, seeded
+  `vows-venue/1200/600` eager photo, wave divider), **stats band**
+  (`border-y bg-gray-50`, 4 target values — the reference's count-up is
+  an optional nicety the spec allows rendering directly), **services**
+  (6 cards, lucide icons via `Icon.astro`), **portfolio** (6 couple
+  cards, seeded `vows-portfolio-1…6/600/600` lazy), **transformations**
+  (Ceremony Setup + Reception Design, before photo clipped to
+  `width: 50%` over the after, corner badges), **planner** (Isabella
+  Sterling in a rose outline frame + credentials + pull-quote),
+  **packages** (Intimate/Classic/Grand, "Most Popular" badge, resolved
+  ButtonLink "Inquire" sets), **testimonials** (3 figures × 5 stars
+  `fill-primary-500`), **faq** shell (pill + heading + sub) and
+  **footer** (`bg-gray-900`: brand blurb, 3 link columns, Mailing List +
+  island, © 2026 bar + legal links, `More templates at{' '}` Component
+  Dock credit → `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep):
+  rose primary `--color-primary-50 #fff1f2` → `950 #82181a` (600
+  `#e11d48` brand/button fill, 700 `#be123c` hover, 50 `#fff1f2` hero
+  gradient), `@theme static` (shared indigo fully pruned) +
+  `@custom-variant dark` **active** (the toggle flips `.dark`),
+  **Playfair Display** (`--font-serif`) + **Lora** (`--font-sans`) in one
+  Google Fonts link, smooth scrolling via the base rule,
+  `animate-hero-float` / `-reverse` keyframes. Live re-probe at prep:
+  the hyphenated preview slug (`/theme/forever-always/`, also without
+  trailing slash) → **HTTP 404** (9 B), while
+  `https://preview.colorlib.com/theme/foreveralways/` → **HTTP 200**,
+  106,410 B (the exact size the React prep recorded); stylesheet
+  `Base.DPJob0lg.css` → 63,412 B sha256
+  `7dd53e579b98935a4c4bcafaabbff7f17bf39d136eb9603ace25d35f99f23b63`
+  — identical to the hash the React prep recorded — carrying the rose
+  scale (`#e11d48` ×19, `#be123c` ×7, `#fff1f2` ×3, `#9f1239` ×3) +
+  `Playfair Display` + `Lora`; indigo `#6366f1` = 0 — the port follows
+  the React app 1:1.
+- React 19 types: `FormEvent` is deprecated — the newsletter submit
+  handler is typed `SubmitEvent<HTMLFormElement>` (the deprecation would
+  otherwise surface as astro-check hints and break the 0-hint bar; the
+  PIPELINE gotchas list already flagged this).
+- Spec `openspec/specs/template-vows` (15 requirements / 18 scenarios /
+  21-item checklist, all `[x]`); TEMPLATES.md — "Forever Always" appears
+  3×, line 147 → `[x]`, duplicates 2999 / 3181 stay `[ ]`; README →
+  2928 total · done 154 · wip 0 · todo 2774; PIPELINE.md → iteration 119.
+
+## Previous gates (measured 2026-12-18, iteration 118 — `apps/sapor`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -5651,13 +5806,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Financeflow** → `apps/ticker` (react demo: componentdock-demo-ticker.surge.sh) — category "Astro"
-2. **Flavor 6** → `apps/sapor` (react demo: componentdock-demo-sapor.surge.sh) — category "Astro"
-3. **Forever Always** → `apps/vows` (react demo: componentdock-demo-vows.surge.sh) — category "Astro"
+1. **Hirehub** → `apps/jobfield` (react demo: componentdock-demo-jobfield.surge.sh) — category "Astro"
+2. **Hopefoundation** → `apps/congregate` (react demo: componentdock-demo-congregate.surge.sh) — category "Astro"
+3. **Hopehand** → `apps/uplift` (react demo: componentdock-demo-uplift.surge.sh) — category "Astro"
 
-2,777 entries not started (README status: total 2928 · done 151 · wip 0 ·
-todo 2777 — measured from `node scripts/readme-status.mjs` after marking
-Faithcommunity/sanctuary done). Duplicate source lines stay
+2,774 entries not started (README status: total 2928 · done 154 · wip 0 ·
+todo 2774 — measured from `node scripts/readme-status.mjs` after marking
+Forever Always/vows done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 
