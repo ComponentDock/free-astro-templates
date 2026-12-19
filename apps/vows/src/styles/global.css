@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind 4's default prefers-color-scheme media query — the reference
+   design is a full `dark:` site with a header toggle, so the variant must
+   actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   full rose ramp and both font families.
+
+   The shared tokens.css declares the indigo primary scale used by the shared
+   Button/ButtonLink defaults; this design's brand IS the rose scale, so the
+   app block re-declares `--color-primary-*` over it (later @theme wins),
+   exactly like the React port's index.css declares its own palette. */
+@theme static {
+  /* Vows brand palette — measured from the reference stylesheet
+     (rose scale: #e11d48 primary-600 buttons/badges/links, #be123c
+     primary-700 hover, #fff1f2 primary-50 hero gradient, #9f1239
+     primary-800 gradient end). */
+  --color-primary-50: #fff1f2;
+  --color-primary-100: #ffe4e6;
+  --color-primary-200: #fecdd3;
+  --color-primary-300: #fda4af;
+  --color-primary-400: #fb7185;
+  --color-primary-500: #f43f5e;
+  --color-primary-600: #e11d48;
+  --color-primary-700: #be123c;
+  --color-primary-800: #9f1239;
+  --color-primary-900: #881337;
+  --color-primary-950: #82181a;
+
+  /* Original fonts (Google Fonts <link> in index.astro): Playfair Display
+     for headings/logo/stat numbers (font-serif), Lora for body/nav/buttons
+     (font-sans). */
+  --font-sans: 'Lora', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Gentle floating motion for the decorative hero blur circles. The `translate`
+   property is used (not `transform`) so the circles keep their layout
+   transforms (e.g. -translate-x-1/2) from Tailwind classes. */
+@keyframes hero-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -24px;
+  }
+}
+
+.animate-hero-float {
+  animation: hero-float 8s ease-in-out infinite;
+}
+
+.animate-hero-float-reverse {
+  animation: hero-float 10s ease-in-out infinite reverse;
+}

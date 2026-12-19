@@ -1,0 +1,46 @@
+---
+/**
+ * Planner — `#about`: eyebrow "About Us" + "Meet Your Planner", the
+ * portrait in a rose outline frame, Isabella Sterling's bio, credentials
+ * line and the bordered pull-quote. Static `.astro`.
+ */
+---
+
+<section id="about" class="bg-white py-20 dark:bg-gray-950 lg:py-28">
+  <div class="container mx-auto px-4 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="relative mx-auto w-full max-w-md">
+        <div class="absolute -left-4 -top-4 h-full w-full rounded-2xl border-2 border-primary-200 dark:border-primary-800"></div>
+        <img
+          src="https://picsum.photos/seed/vows-planner/600/750"
+          alt="Isabella Sterling"
+          class="relative w-full rounded-2xl object-cover shadow-xl"
+          loading="lazy"
+        />
+      </div>
+
+      <div>
+        <p class="mb-3 text-sm font-medium uppercase tracking-widest text-primary-500">About Us</p>
+        <h2 class="font-serif text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+          Meet Your Planner
+        </h2>
+        <h3 class="mt-6 font-serif text-2xl font-semibold text-gray-900 dark:text-white">
+          Isabella Sterling
+        </h3>
+        <p class="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
+          With over twelve years of experience creating breathtaking celebrations, Isabella has
+          planned more than five hundred weddings — from intimate elopements to multi-day
+          destination affairs. Her philosophy is simple: every couple deserves a day that feels
+          unmistakably, beautifully theirs.
+        </p>
+        <p class="mt-4 text-sm font-medium text-gray-700 dark:text-gray-300">
+          Featured in Vogue Weddings, Martha Stewart Weddings, and Brides Magazine
+        </p>
+        <p class="mt-6 border-l-2 border-primary-200 pl-4 text-gray-600 italic dark:border-primary-800 dark:text-gray-400">
+          "A wedding should feel like the couple, not like a checklist. We design the day around
+          your story — and handle every detail so you can live in the moment."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

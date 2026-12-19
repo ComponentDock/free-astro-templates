@@ -1,0 +1,44 @@
+---
+/**
+ * ContactCta — `#contact`: the rose gradient band (from-primary-600 to
+ * primary-800) with two white/10 blur circles, white serif h2 "Let's
+ * Create Your Perfect Day", the sub and the two resolved ButtonLink CTAs
+ * (white pill → mailto, outline pill → tel). Static `.astro`.
+ */
+const whiteCta =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-full bg-white px-8 py-3.5 text-base font-medium text-primary-700 transition-colors hover:bg-gray-100'
+const outlineCta =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 focus-visible:ring-primary-500/40 h-10 rounded-full border border-white/60 px-8 py-3.5 text-base font-medium text-white transition-colors hover:bg-white/10'
+---
+
+<section
+  id="contact"
+  class="relative overflow-hidden bg-gradient-to-br from-primary-600 to-primary-800 py-20 lg:py-28"
+>
+  {/* Decorative background elements */}
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 right-1/4 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-10 h-56 w-56 rounded-full bg-white/10 blur-3xl"></div>
+  </div>
+
+  <div class="relative container mx-auto px-4 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+        Let's Create Your Perfect Day
+      </h2>
+      <p class="mt-4 text-lg text-primary-100">
+        Schedule your complimentary consultation and let us begin crafting a celebration as unique
+        and beautiful as your love story.
+      </p>
+
+      <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href="mailto:hello@vows.example.com" class={whiteCta}>
+          Schedule Consultation
+        </a>
+        <a href="tel:+155****4567" class={outlineCta}>
+          Call Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

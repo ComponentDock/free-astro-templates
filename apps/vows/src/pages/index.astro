@@ -1,0 +1,63 @@
+---
+/**
+ * Page shell — Playfair Display + Lora (the reference's typefaces, via one
+ * Google Fonts link), the static document title and the section
+ * composition. Light by default with a class-based dark flip: the Navbar
+ * island toggles `.dark` on <html> and persists the choice (this design is
+ * a full `dark:` site with a header toggle — unlike light-only templates,
+ * the variant must actually activate). Three React islands ship: Navbar
+ * (dark flip + mobile drawer), FaqAccordion and the footer's
+ * NewsletterForm. Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import StatsBand from '../components/StatsBand.astro'
+import Services from '../components/Services.astro'
+import Portfolio from '../components/Portfolio.astro'
+import Transformations from '../components/Transformations.astro'
+import Planner from '../components/Planner.astro'
+import Packages from '../components/Packages.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Faq from '../components/Faq.astro'
+import ContactCta from '../components/ContactCta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Vows — Wedding Planner Template'
+const description =
+  'Vows — a free wedding planner landing template with a sticky navbar, dark-mode toggle, hero with stats, animated stats band, services, portfolio, venue transformations, planner profile, wedding packages, testimonials, FAQ, contact CTA, and newsletter footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <header class="sticky top-0 z-50">
+      <Navbar client:load />
+    </header>
+    <main class="flex-1">
+      <Hero />
+      <StatsBand />
+      <Services />
+      <Portfolio />
+      <Transformations />
+      <Planner />
+      <Packages />
+      <Testimonials />
+      <Faq />
+      <ContactCta />
+    </main>
+    <Footer />
+  </body>
+</html>

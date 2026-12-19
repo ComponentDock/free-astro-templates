@@ -1,0 +1,124 @@
+---
+/**
+ * Packages — `#packages`: eyebrow "Investment" + "Wedding Packages" + sub,
+ * the 3 pricing cards (Intimate / Classic "Most Popular" / Grand) with
+ * feature lists and resolved ButtonLink "Inquire" CTAs. Static `.astro`.
+ */
+import Icon from './Icon.astro'
+
+const checkPaths = ['M20 6 9 17l-5-5']
+
+interface Plan {
+  name: string
+  price: string
+  guests: string
+  features: readonly string[]
+  popular?: boolean
+}
+
+const plans: Plan[] = [
+  {
+    name: 'Intimate',
+    price: '$3,500',
+    guests: 'Up to 50 guests',
+    features: [
+      'Day-of coordination',
+      'Basic decor consultation',
+      'Vendor coordination',
+      'Full event design',
+      'Rehearsal dinner planning',
+    ],
+  },
+  {
+    name: 'Classic',
+    price: '$7,500',
+    guests: 'Up to 150 guests',
+    popular: true,
+    features: [
+      'Partial planning & design',
+      'Custom design concept',
+      'Venue search assistance',
+      'Rehearsal dinner coordination',
+      'Honeymoon planning',
+    ],
+  },
+  {
+    name: 'Grand',
+    price: '$15,000',
+    guests: 'Unlimited guests',
+    features: [
+      'Full planning & design',
+      'Destination wedding coordination',
+      'Multi-day celebration extras',
+      'Guest concierge services',
+      'Honeymoon design',
+    ],
+  },
+]
+
+// Resolved ButtonLink class sets (the repo's real tailwind-merge applied to
+// the shared component's defaults + each card's overrides).
+const inquirePlain =
+  'items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 px-4 mt-8 block w-full rounded-full py-3 text-center text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:border-primary-600 hover:text-primary-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-primary-400 dark:hover:text-primary-400'
+const inquirePopular =
+  'items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 px-4 mt-8 block w-full rounded-full py-3 text-center text-sm font-medium bg-primary-600 text-white hover:bg-primary-700'
+---
+
+<section id="packages" class="bg-gray-50 py-20 dark:bg-gray-900 lg:py-28">
+  <div class="container mx-auto px-4 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="mb-3 text-sm font-medium uppercase tracking-widest text-primary-500">Investment</p>
+      <h2 class="font-serif text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        Wedding Packages
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        Choose the level of planning support that fits your needs. Every package is customizable to
+        match your unique vision.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-20 grid max-w-5xl gap-8 lg:grid-cols-3">
+      {plans.map((plan) => (
+        <div
+          class:list={[
+            'relative flex flex-col rounded-2xl border bg-white p-8 shadow-sm dark:bg-gray-900',
+            plan.popular
+              ? 'border-primary-600 ring-2 ring-primary-600 dark:border-primary-500 dark:ring-primary-500'
+              : 'border-gray-200 dark:border-gray-800',
+          ]}
+        >
+          {plan.popular && (
+            <span class="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-primary-600 px-4 py-1 text-sm font-medium text-white">
+              Most Popular
+            </span>
+          )}
+          <h3 class="font-serif text-xl font-semibold text-gray-900 dark:text-white">
+            {plan.name}
+          </h3>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="font-serif text-4xl font-bold text-gray-900 dark:text-white">
+              {plan.price}
+            </span>
+            <span class="text-sm text-gray-500 dark:text-gray-400">one-time investment</span>
+          </div>
+          <p class="mt-2 text-sm font-medium text-primary-600 dark:text-primary-400">
+            {plan.guests}
+          </p>
+          <ul class="mt-6 flex flex-1 flex-col gap-3">
+            {plan.features.map((feature) => (
+              <li class="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
+                <span class="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400">
+                  <Icon paths={checkPaths} class="h-3 w-3" />
+                </span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <a href="#contact" class={plan.popular ? inquirePopular : inquirePlain}>
+            Inquire
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
