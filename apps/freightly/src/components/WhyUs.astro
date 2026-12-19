@@ -1,0 +1,113 @@
+---
+/**
+ * WhyUs — `#why-us`: eyebrow + "Shipping Made Simple" + the four stat
+ * cards (98.5% / 150+ / 100% / Always) + the two-stat row (2,847 Active
+ * Routes, 3,247 Deliveries Today). Static `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const clockPaths = ['M12 6v6l4 2']
+const clockCircles = [{ cx: '12', cy: '12', r: '10' }]
+const globePaths = [
+  'M21.54 15H17a2 2 0 0 0-2 2v4.54',
+  'M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17',
+  'M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05',
+]
+const globeCircles = [{ cx: '12', cy: '12', r: '10' }]
+const shieldCheckPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  'm9 12 2 2 4-4',
+]
+const headsetPaths = [
+  'M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z',
+  'M21 16v2a4 4 0 0 1-4 4h-5',
+]
+
+const features = [
+  {
+    title: 'On-Time Delivery',
+    stat: '98.5%',
+    blurb: 'Industry-leading on-time performance across every route we serve.',
+    paths: clockPaths,
+    circles: clockCircles,
+    rects: [],
+  },
+  {
+    title: 'Global Network',
+    stat: '150+',
+    blurb: 'Partners and hubs in over 150 countries, ready when you are.',
+    paths: globePaths,
+    circles: globeCircles,
+    rects: [],
+  },
+  {
+    title: 'Cargo Insurance',
+    stat: '100%',
+    blurb: 'Every shipment protected with comprehensive coverage options.',
+    paths: shieldCheckPaths,
+    circles: [],
+    rects: [],
+  },
+  {
+    title: '24/7 Support',
+    stat: 'Always',
+    blurb: 'Real humans on call around the clock, in every time zone.',
+    paths: headsetPaths,
+    circles: [],
+    rects: [],
+  },
+] as const
+
+const stats = [
+  { value: '2,847', label: 'Active Routes' },
+  { value: '3,247', label: 'Deliveries Today' },
+] as const
+---
+
+<section id="why-us" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <p class="text-center text-sm font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+      Why Choose Us
+    </p>
+    <h2 class="mt-3 text-center text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
+      Shipping Made Simple
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-600 dark:text-gray-300">
+      We combine cutting-edge technology with decades of logistics expertise to move your goods
+      faster and safer.
+    </p>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map((feature) => (
+        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-8 transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-600 text-white">
+            <Icon
+              paths={feature.paths}
+              circles={feature.circles}
+              rects={feature.rects}
+              class="h-6 w-6"
+            />
+          </span>
+          <p class="mt-5 text-3xl font-extrabold tracking-tight text-primary-600 dark:text-primary-400">
+            {feature.stat}
+          </p>
+          <h3 class="mt-2 text-lg font-semibold text-gray-900 dark:text-white">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {feature.blurb}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-16 grid grid-cols-2 gap-8 border-t border-gray-200 pt-12 dark:border-gray-800">
+      {stats.map((stat) => (
+        <div class="text-center">
+          <p class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
+            {stat.value}
+          </p>
+          <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

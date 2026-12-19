@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 126 (2026-12-19). Iteration 0 = bootstrap (reference port
+- **Iteration:** 128 (2026-12-19). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -63,11 +63,183 @@
   `apps/jobfield`; iteration 121 = `apps/congregate`; iteration 122 =
   `apps/uplift`; iteration 123 = `apps/tradewell`; iteration 124 =
   `apps/forgefit`; iteration 125 = `apps/blastoff`; iteration 126 =
-  `apps/coursely`; iteration 127 = `apps/verdict`.
-- **Current template:** `apps/verdict` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/coursely`; iteration 127 = `apps/verdict`; iteration 128 =
+  `apps/freightly`.
+- **Current template:** `apps/freightly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-19, iteration 127 — `apps/verdict`)
+## Last gates (measured 2026-12-19, iteration 128 — `apps/freightly`)
+
+| Gate             | Command                                                       | Result                                                                                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                               | 129 passed, 0 failed (all previous specs + `template-freightly`)                                                                                                                                                                        |
+| Astro check      | `npm run check` (`astro check` per app; freightly = 20 files) | 0 errors / 0 warnings / 0 hints ×129 apps (in-gate) + `packages/ui` `tsc --noEmit` exit 0; freightly standalone re-run = 0/0/0 (`Result (20 files)`)                                                                                    |
+| Lint             | `npx eslint .`                                                | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                                            |
+| Tests + coverage | `npx vitest run`                                              | 463 test files, 2515/2515 passed; coverage statements 100% (4252/4252), branches 100% (1838/1838), functions 100% (2138/2138), lines 100% (3869/3869) — "No files with missing coverage", 349 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                               | exit 0; all 129 apps built (`find apps -path '*/dist/index.html'` = 129); `apps/freightly` 1 page → `dist/index.html` (59,139 B)                                                                                                        |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 21:19:37` → `GATE_END 21:55:31` ≈ 35.9 min; vitest
+`Start 21:50:37`, `Duration 293.54s`). The FIRST gate attempt passed —
+no gate was ever weakened or re-run. Bookkeeping markdown (TEMPLATES.md
+`[~]` → `[x]`, README status, this file) was edited after the gate; none
+of the four gates reads those files. Standalone re-runs after the gate:
+freightly `npx astro check` = 0/0/0 (20 files), `npx eslint .` = exit 0,
+`npx openspec validate --specs` = 129 passed / 0 failed, `npx prettier
+--check` on apps/freightly + spec + README.md + TEMPLATES.md = clean,
+`find apps -path '*/dist/index.html'` = 129, the lockfile registers the
+workspace (`grep -c 'free-astro-templates/freightly' package-lock.json`
+= 2), provenance sweeps `grep -ri -e colorlib -e logitrans apps/freightly`
+(excl. node_modules/dist/.astro) = **0 hits** (exit 1) / filename sweep
+for `colorlib`/`logitrans` = **0 files**.
+
+Freightly's five test files (23 tests): the four island files (Glyph 3 +
+Navbar 6 + Calculator 4 + Contact 4 = **17 island tests**) ran **16/17 on
+the first execution** — the one failure a measurement bug in the Contact
+test itself (the "Contact Us" eyebrow is a `<p>`, not a heading;
+`getByRole('heading')` → `getByText`) — then **17/17**. The
+build-output test (**5 tests**) ran **5/5 on its first execution**: every
+assertion was pre-measured with three scratch census scripts against the
+real `dist/`, and two needles were corrected before the file's first run
+(`Free tracking` = 2 — hero badge AND CTA bullet; the contact heading
+ships React's escaped apostrophe `Let&#x27;s Discuss…`). **23/23 after
+Prettier + rebuild**, then once more inside the gate (463 files / 2515
+tests). Freightly-only coverage (`--coverage.include='apps/freightly/
+src/**'`): 100% ×4 (statements 88/88, branches 42/42, functions 31/31,
+lines 80/80), "No files with missing coverage", 4 files fully covered —
+re-measured standalone after the gate. Disclosure: the spec
+(`openspec/specs/template-freightly`) was committed before any component;
+the island tests were written BEFORE their components (TDD order held
+this run); the build-output test necessarily follows the first build. No
+component fix was ever needed — `astro check` 0/0/0, `eslint` exit 0 and
+`astro build` all passed on the first try (the only en-route corrections
+were the two test-side measurement bugs above).
+
+Iteration 128 build-output gotchas (assertions vs the real `dist/`):
+
+- Exactly **THREE `client:load` islands** ship (Navbar, Calculator,
+  Contact) — `astro-island` = `client="load"` = `props="{}"` =
+  `component-export="default"` = 3, `role="status"` = 0 and
+  `role="alert"` = 0 (no stateful output has run), one named chunk each
+  (`/_astro/Navbar.` / `Calculator.` / `Contact.` = 1) plus the shared
+  React runtime chunk (`client.` ×3). `&quot;` = **18** = three opts
+  JSONs × 6.
+- SSR states: `aria-expanded="false"` = 1 (the closed hamburger) /
+  `"true"` = 0; closed hamburger `d="M4 5h16"` = 1 / X `d="M18 6 6 18"`
+  = 0; light ships the Moon path = 1 and the Sun `r="4"` circle = 0;
+  `id="mobile-menu"` = 1; `checked=""` = **1** (Standard preselected,
+  React SSR renders `checked=""`) with `type="radio"` = 4 and
+  `aria-checked` = 0; `border-transparent` = 1 (the navbar's unscrolled
+  chrome — `backdrop-blur-sm` = 1 belongs to the hero's glass tracking
+  card, not the header); `class="dark` = **0** (light until the toggle);
+  `Estimated Total` = 0 / `Message sent!` = 0 (client-only states).
+- Landmark/copy census: sections = **7** (home, services, why-us,
+  calculator, testimonials, cta, contact — the footer is `<footer>`),
+  h1 = 1, h2 = **6** (Complete Logistics Solutions / Shipping Made
+  Simple / Calculate Your Shipping Cost / Trusted by Industry Leaders /
+  Ready to Ship? / `Let&#x27;s Discuss Your Shipping Needs`), h3 = **19**
+  (hero card 1 + services 6 + why-us 4 + contact cards 4 + form heading 1
+  - footer columns 3), `<nav>` = 1 (the navbar island only), section ids
+    in document order = `home`, `services`, `why-us`, `calculator`,
+    `testimonials`, `contact` (the CTA band carries no id, as in the
+    reference).
+- Forms: `onsubmit="return false"` = **1** (the static hero tracking
+  form — the reference only preventDefaults), `noValidate` = **2** (both
+  island forms), `type="submit"` = **3** (hero + calculator + contact),
+  `<select>` = 1, `<fieldset>`/`<legend>` = 1 each, `<textarea>` =
+  `rows="4"` = 1, `placeholder="Enter tracking number"` = 1, `sr-only`
+  = 1.
+- Anchor census (measured): `href="#calculator"` = **12** (nav
+  Calculator link ×2 + nav "Get a Quote" ×2 + six service cards + CTA
+  band + footer Quick Link), `#services` = 9, `#home` = 5, `#why-us` =
+  3, `#testimonials` = 3, `#contact` = 3, `href="#"` = **0**,
+  `target="_blank"` = **0**, `tel:+180****3846` = 3 (navbar desktop +
+  drawer + CTA band).
+- Copy counts: `1-800-SWIFT-GO` = 6 (navbar ×2 + CTA bullets + CTA
+  button + contact card + footer), `Get a Quote` = 4, `Get Quote` = 6
+  (service cards), `Freightly home` = 2 (island + footer brand),
+  `Free tracking` = 2 (hero badge + CTA bullet), `hello@freightly.com`
+  = 2, `New York, USA` / `Dubai, UAE` = 2 each (option `value` + text),
+  `© … Freightly. All rights reserved.` = 1, `More templates at` = 1.
+- Entity census: exactly **2 `&amp;`** ship — `FCL &amp; LCL` and
+  `FTL &amp; LTL` (frontmatter expressions, Astro-escaped like React
+  SSR); `&ldquo;`/`&rdquo;` = 3 each (authored in the `.astro`
+  testimonials); `&#39;` = 0 while the contact heading's apostrophe
+  ships `&#x27;` (React SSR inside the island); `&family=` = 0 (the
+  fonts href keeps its raw `&display=swap`, single `family=Inter:…`
+  occurrence), 2 preconnects.
+- Images/geometry: **0 `<img>`, 0 `picsum.photos`, 0 `loading="lazy"`
+  — the design carries no photographs**, so no placeholder service is
+  used; 39 `<svg>` / 86 `<path>` / 15 `<circle>` / 3 `<rect>` (two Mail
+  bodies + the Calculator icon).
+- CSS (33,591 B): blue ramp (`#2563eb`, `#3b82f6` ×7, `#1d4ed8`,
+  `#1e3a8a` ×2, `#172554`, `#eff6ff`) + amber (`#f59e0b`, `#fbbf24`)
+  - `#00c758` status ship; the shared indigo (`#6366f1` / `#4f46e5`)
+    is **absent** (the app's `@theme static` block re-declares every
+    shared primary key with the blue values, exactly like the React
+    port), `Inter` present, and the class-based `.dark` rules = 81 (the
+    toggle flips `.dark`).
+
+Iteration 128 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/freightly`: Navbar / Hero / Services /
+  Features / Calculator / Testimonials / Cta / Contact / Footer):
+  **exactly THREE `client:load` islands** ship, each with genuine
+  behaviour — `Navbar` (Truck tile + "Freight**ly**" wordmark → `#home`,
+  five desktop links — Services → `#services`, Why Us → `#why-us`,
+  Calculator → `#calculator`, Testimonials → `#testimonials`, Contact →
+  `#contact` — the `tel:+180****3846` phone link (`xl:flex` only), the
+  Moon/Sun dark flip toggling `.dark` on `<html>` and persisting
+  `freightly-dark` — SSR-guarded so light ships — the blue "Get a Quote"
+  pill (`sm:inline-flex`) → `#calculator`, the hamburger +
+  `#mobile-menu` drawer closing on link / CTA click (the drawer phone
+  link stays open, exactly like the reference), and the reference's
+  scroll-driven chrome flip past `scrollY > 8`), `Calculator` (the whole
+  `#calculator` band: 8-city destination `<select>`, four speed radios
+  with Standard preselected and the amber "Most Popular" badge, and an
+  estimate that appears only after a submit WITH a destination —
+  `baseRate 120 × multiplier` to two decimals in a `role="status"`
+  panel with "No hidden fees"; no destination → no panel) and `Contact`
+  (the whole `#contact` band: Phone / Email / Headquarters / Business
+  Hours cards, then the "Send us a message" form whose submit blocks on
+  per-field `role="alert"` errors — name required, regex email, message
+  required — and swaps to a `role="status"` "Message sent! … Thank you,
+  {name}…" panel). Static `.astro` bands: **hero** (`#home`: navy →
+  gray-950 gradient + 64px grid overlay, H1 "Ship Anywhere, Anytime"
+  with the blue → amber gradient word, "Explore Services →" pill,
+  three trust badges — Free tracking / Insured shipments / 24/7 support
+  — and the glassmorphism "Track Your Shipment" card: input + "Track
+  Package" (`onsubmit="return false"`) + the green "In Transit" row),
+  **services** (`#services`: eyebrow "Our Services" + "Complete
+  Logistics Solutions" + 6 cards — Plane / Ship / Truck / Warehouse /
+  FileSearch / Zap tiles, 3 bullets each, "Get Quote" ×6 →
+  `#calculator`), **why-us** (`#why-us`: 4 stat cards — 98.5% / 150+ /
+  100% / Always — + the 2,847 / 3,247 two-stat row), **testimonials**
+  (`#testimonials`: 3 `<figure>` quotes with authored
+  `&ldquo;…&rdquo;` + the ISO 9001 / IATA / C-TPAT / WCA chip strip —
+  the reference has no carousel, so no island), **cta** (same grid
+  gradient: "Ready to Ship?" + 4 check bullets + "Get a Quote" →
+  `#calculator` + tel outline button) and **footer** (brand → `#home`,
+  blurb, Services ×6 → `#services`, Quick Links ×5, Contact ×4 icon
+  rows, © + Privacy / Terms → `#home`, `More templates at{' '}`
+  Component Dock credit → `https://www.componentdock.com/`). Tokens:
+  blue primary `#eff6ff` → `#172554` (600 `#2563eb` button fill, 700
+  `#1d4ed8` hover) + amber accent `#fffbeb` → `#78350f` (500 `#f59e0b`
+  badge, 400 `#fbbf24` gradient end) + `--color-status-500: #00c758`
+  re-declared 1:1 over the shared `tokens.css` in an `@theme static`
+  block, `@custom-variant dark` active, **Inter 400–800** in one Google
+  Fonts link. All lucide geometry inlined via `Glyph` (islands — paths /
+  circles / rect bodies: Truck, Phone, Moon, Sun, Menu, X, Calculator,
+  Check, Mail) / `Icon.astro` (static) — no icon package.
+- Spec `openspec/specs/template-freightly` (12 requirements / 20
+  scenarios / 11-item checklist, all `[x]`); TEMPLATES.md — "Logitrans"
+  appears 3×, line 156 → `[x]`, duplicates 1155 / 3008 stay `[ ]`;
+  README → 2928 total · done 163 · wip 0 · todo 2765; PIPELINE.md →
+  iteration 128.
+
+## Previous gates (measured 2026-12-19, iteration 127 — `apps/verdict`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
 | ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

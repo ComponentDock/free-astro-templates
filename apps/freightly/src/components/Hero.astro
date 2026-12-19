@@ -1,0 +1,124 @@
+---
+/**
+ * Hero — `#home`: the dark blue → gray-950 gradient band with the faint
+ * 64px grid overlay, the two-tone H1 ("Anytime" as a blue → amber gradient
+ * word), the primary CTA → `#services`, three trust badges, and the
+ * right-side glassmorphism "Track Your Shipment" card (the tracking form's
+ * submit is a no-op, exactly like the reference's preventDefault). Static
+ * `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const arrowPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+const packageSearchPaths = [
+  'M12 22V12',
+  'M20.27 18.27 22 20',
+  'M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559',
+  'M3.29 7 12 12l8.71-5',
+  'm7.5 4.27 8.997 5.148',
+]
+const packageSearchCircles = [{ cx: '18.5', cy: '16.5', r: '2.5' }]
+const shieldCheckPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  'm9 12 2 2 4-4',
+]
+const headsetPaths = [
+  'M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z',
+  'M21 16v2a4 4 0 0 1-4 4h-5',
+]
+const packageCheckPaths = [
+  'M12 22V12',
+  'm16 17 2 2 4-4',
+  'M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753',
+  'M3.29 7 12 12l8.71-5',
+  'm7.5 4.27 8.997 5.148',
+]
+
+const trustBadges = [
+  { label: 'Free tracking', paths: packageSearchPaths, circles: packageSearchCircles, rects: [] },
+  { label: 'Insured shipments', paths: shieldCheckPaths, circles: [], rects: [] },
+  { label: '24/7 support', paths: headsetPaths, circles: [], rects: [] },
+] as const
+
+const gridClass =
+  'absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px]'
+---
+
+<section
+  id="home"
+  class="relative overflow-hidden bg-gradient-to-b from-primary-900/90 via-primary-950 to-gray-950"
+>
+  {/* Faint grid pattern */}
+  <div aria-hidden="true" class={gridClass}></div>
+  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-28">
+    <div>
+      <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Ship Anywhere,
+        <span class="bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent">
+          Anytime
+        </span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-gray-300">
+        Global freight forwarding, warehousing, and express delivery — all managed from one
+        dashboard. Reliable shipping solutions for businesses of every size.
+      </p>
+      <a
+        href="#services"
+        class="mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-primary-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-primary-500/30 transition-colors hover:bg-primary-700"
+      >
+        Explore Services
+        <Icon paths={arrowPaths} class="h-5 w-5" />
+      </a>
+
+      <div class="mt-12 flex flex-wrap gap-8">
+        {trustBadges.map((badge) => (
+          <span class="flex items-center gap-2.5 text-sm font-medium text-gray-300">
+            <Icon
+              paths={badge.paths}
+              circles={badge.circles}
+              rects={badge.rects}
+              class="h-5 w-5 text-primary-400"
+            />
+            {badge.label}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-sm sm:p-8">
+      <h3 class="flex items-center gap-2.5 text-xl font-semibold text-white">
+        <Icon
+          paths={packageSearchPaths}
+          circles={packageSearchCircles}
+          class="h-5 w-5 text-primary-400"
+        />
+        Track Your Shipment
+      </h3>
+      <p class="mt-2 text-sm text-gray-400">Enter your tracking number to see real-time updates.</p>
+      <form class="mt-5 flex flex-col gap-3 sm:flex-row" onsubmit="return false">
+        <label for="tracking-number" class="sr-only">
+          Tracking number
+        </label>
+        <input
+          id="tracking-number"
+          type="text"
+          placeholder="Enter tracking number"
+          class="w-full rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm text-white placeholder:text-gray-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-400/30"
+        />
+        <button
+          type="submit"
+          class="rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+        >
+          Track Package
+        </button>
+      </form>
+      <div class="mt-6 flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+        <Icon paths={packageCheckPaths} class="h-5 w-5 text-status-500" />
+        <div>
+          <p class="text-sm font-semibold text-white">In Transit</p>
+          <p class="text-xs text-gray-400">Est. delivery: Tomorrow, 2:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

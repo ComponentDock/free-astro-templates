@@ -1,0 +1,53 @@
+---
+/**
+ * Page shell — Inter (the reference's typeface, via one Google Fonts link),
+ * the static document title and the section composition. The page ships
+ * LIGHT by default (no `dark` class) — the Navbar island restores a
+ * persisted `freightly-dark` choice. Exactly THREE React islands ship:
+ * Navbar (drawer + dark flip + scroll state), Calculator (the estimate)
+ * and Contact (form validation). Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import WhyUs from '../components/WhyUs.astro'
+import Calculator from '../components/Calculator'
+import Testimonials from '../components/Testimonials.astro'
+import Cta from '../components/Cta.astro'
+import Contact from '../components/Contact'
+import Footer from '../components/Footer.astro'
+
+const title = 'Freightly — Logistics Template'
+const description =
+  'Freightly — a logistics template. Air and ocean freight, ground transport, warehousing, customs brokerage, express delivery and a shipping cost calculator.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <Services />
+      <WhyUs />
+      <Calculator client:load />
+      <Testimonials />
+      <Cta />
+      <Contact client:load />
+    </main>
+    <Footer />
+  </body>
+</html>

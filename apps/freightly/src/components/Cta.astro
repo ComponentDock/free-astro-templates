@@ -1,0 +1,63 @@
+---
+/**
+ * Cta — the dark blue → gray-950 gradient closing band (same grid overlay
+ * as the hero): "Ready to Ship?" + four check bullets + the "Get a Quote"
+ * pill → `#calculator` and the tel outline button. Static `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const checkPaths = ['M20 6 9 17l-5-5']
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+
+const bullets = [
+  'Call 1-800-SWIFT-GO',
+  'Free tracking',
+  'No hidden fees',
+  'Cancel anytime',
+] as const
+
+const gridClass =
+  'absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px]'
+---
+
+<section class="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-950 to-gray-950 py-20 lg:py-28">
+  <div aria-hidden="true" class={gridClass}></div>
+  <div class="relative mx-auto max-w-4xl px-4 text-center lg:px-8">
+    <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+      Ready to Ship?
+    </h2>
+    <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-300">
+      Get started with Freightly today and experience the difference a dedicated logistics partner
+      makes.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+      {bullets.map((bullet) => (
+        <span class="inline-flex items-center gap-2 text-sm font-medium text-gray-200">
+          <span class="flex h-5 w-5 items-center justify-center rounded-full bg-primary-500/25 text-primary-400">
+            <Icon paths={checkPaths} class="h-3.5 w-3.5" />
+          </span>
+          {bullet}
+        </span>
+      ))}
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href="#calculator"
+        class="inline-flex items-center justify-center gap-2 rounded-full bg-primary-600 px-10 py-4 text-base font-semibold text-white shadow-lg shadow-primary-500/30 transition-colors hover:bg-primary-700"
+      >
+        Get a Quote
+      </a>
+      <a
+        href="tel:+180****3846"
+        class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-10 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10"
+      >
+        <Icon paths={phonePaths} class="h-5 w-5" />
+        Call 1-800-SWIFT-GO
+      </a>
+    </div>
+  </div>
+</section>
