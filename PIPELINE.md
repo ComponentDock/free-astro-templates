@@ -61,11 +61,216 @@
   `apps/sanctuary`; iteration 117 = `apps/ticker`; iteration 118 =
   `apps/sapor`; iteration 119 = `apps/vows`; iteration 120 =
   `apps/jobfield`; iteration 121 = `apps/congregate`; iteration 122 =
-  `apps/uplift`.
-- **Current template:** `apps/uplift` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/uplift`; iteration 123 = `apps/tradewell`.
+- **Current template:** `apps/tradewell` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-19, iteration 122 — `apps/uplift`)
+## Last gates (measured 2026-12-19, iteration 123 — `apps/tradewell`)
+
+| Gate             | Command                                                       | Result                                                                                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                               | 124 passed, 0 failed (all previous specs + `template-tradewell`)                                                                                                                                                  |
+| Astro check      | `npm run check` (`astro check` per app; tradewell = 24 files) | 0 errors / 0 warnings / 0 hints ×124 apps + `packages/ui` `tsc --noEmit`; tradewell re-measured standalone = 0/0/0 (`Result (24 files)`)                                                                          |
+| Lint             | `npx eslint .`                                                | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                    |
+| Tests + coverage | `npx vitest run`                                              | 434 test files, 2384/2384 passed; coverage statements 100% (3865/3865), branches 100% (1600/1600), functions 100% (1973/1973), lines 100% (3524/3524) — "No files with missing coverage", 325 files fully covered |
+| Build            | `npm run build`                                               | exit 0; all 124 apps built (`find apps -path '*/dist/index.html'` = 124); `apps/tradewell` 1 page → `dist/index.html` (107,811 B)                                                                                 |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 10:40:06` → `GATE_END 11:14:02` ≈ 33.9 min; vitest
+`Start 11:09:32`, `Duration 269.46s`). The FIRST gate attempt passed —
+no gate was ever weakened or re-run. Bookkeeping markdown (TEMPLATES.md
+`[~]` → `[x]`, README status) was edited during the gate window; none of
+the four gates reads those files. Standalone re-runs after the gate:
+tradewell `npx astro check` = 0/0/0 (24 files), `npx eslint .` = exit 0,
+`npx openspec validate --specs` = 124 passed / 0 failed, `npx prettier
+--check` on apps/tradewell + spec + TEMPLATES.md + README.md + PIPELINE.md
+= clean, `find apps -path '*/dist/index.html'` = 124, the lockfile
+registers the workspace (`grep -c 'free-astro-templates/tradewell'
+package-lock.json` = 2), provenance sweeps `grep -ri -e colorlib -e
+investpro apps/tradewell` (excl. node_modules/dist/.astro) = **0 hits** /
+filename sweep = **0 files**.
+
+Tradewell's five test files (26 tests) were run standalone first: the four
+island files (Glyph 2 + Navbar 7 + Pricing 4 + Faq 3 = **16 tests**) —
+**15/16 on the first execution**, the one failure a measurement bug in the
+Navbar test itself (jsdom does not apply Tailwind's `hidden`, so the
+desktop AND drawer copies of every nav link are queryable — the assertions
+were switched from `getByRole` to `getAllByRole` with both copies checked);
+the Pricing test's invalid `getByRole('text')` was corrected to
+`getByText` **before** its first run — then 16/16. The build-output test
+(**8 tests**) ran **6/8 on its first execution** — two assertion fixes,
+both measurement bugs in the test: (a) the island h2's React text-node
+separator `Simple, Transparent<!-- --> <span` loses its space under the
+test's `tight` collapse (` +<` → `<`), so the tight needle is
+`<!-- --><span`; (b) `html.match(/<img/g)` returns `null` on a
+photo-less page (`?? []` before `toHaveLength(0)`). Every other assertion
+was pre-measured with three scratch census scripts against the real
+`dist/`. **26/26 after Prettier**, then once more inside the gate
+(434 files / 2384 tests).
+
+Three en-route fixes BEFORE any gate (all root causes, nothing weakened):
+(1) four files were written without their opening `---` frontmatter fence
+(`index.astro`, `Icon.astro`, `BrandIcon.astro`, `TickerBar.astro`) —
+`astro check` reported 162 parse errors, the fences were re-added; (2) the
+app lacked `src/test/setup.ts` (`import '@testing-library/jest-dom/vitest'`),
+so the jest-dom matcher augmentations were invisible to the app's
+tsconfig program and `astro check` reported 64 `toHaveAttribute`-style
+errors — the one-line file was added (the root `test/setup.ts` alone does
+not reach app programs); (3) the `Stats`/`Features`/`Markets`/`Security`
+data arrays were given explicit interfaces with optional `circles`/`rects`
+up front (jobfield precedent) rather than relying on union inference.
+Disclosure: the spec (`openspec/specs/template-tradewell`) was written
+first, but the test files were written after the component files rather
+than strictly before them.
+
+Iteration 123 build-output gotchas (assertions vs the real `dist/`):
+
+- Exactly **THREE `client:load` islands** ship (Navbar, Pricing, Faq) —
+  `astro-island` = `client="load"` = `props="{}"` = `component-export=
+"default"` = `opts="` = 3, `role="status"` = 0 (nothing stateful has
+  run), the three island chunks (`/_astro/Navbar.` / `Pricing.` / `Faq.`)
+  = 1 each. `&quot;` = 18 (three opts JSONs × 6).
+- SSR states: `aria-expanded="false"` = **9** (hamburger + the eight
+  collapsed FAQ triggers) / `"true"` = 0, `aria-checked="false"` = 1
+  (the billing switch ships monthly) / `"true"` = 0, `rotate-180` = 0
+  (the FAQ chevron only rotates client-side), the drawer ships
+  `id="mobile-menu" class="border-t border-gray-200 bg-white px-4 pb-4
+lg:hidden dark:border-gray-800 dark:bg-gray-950 hidden"` (twMerge keeps
+  both), closed hamburger `d="M4 5h16"` = 1 / X `d="M18 6 6 18"` = 0,
+  light mode ships the Moon path = 1, the Sun rays `M12 2v2` = 0 and
+  `<circle cx="12" cy="12" r="4"` = 0, `$9.99`/`$29.99` = 1 each with
+  `$7.99`/`$23.99` = 0, `Most Popular` = 1, `Save 20%` = 1, the three
+  tier headings and CTAs = 1 each.
+- The island h2 carries React's text-node separator — `Simple,
+Transparent<!-- --> <span` (flat) / `<!-- --><span` (tight, the space
+  collapses) — while the static h2s ship `Everything You Need to <span`
+  with no comment.
+- Landmark/copy census: sections = **9** (hero, stats, features, markets,
+  security, pricing island, testimonials, faq island, cta — the footer is
+  `<footer>`), h1 = 1, h2 = **7**, h3 = **34** (features 8 + markets 6 +
+  security 6 + pricing island 3 + faq island 8 + footer columns 3),
+  h4/h5/h6 = 0, `<nav>` = **2** (navbar island + footer social nav),
+  `<ul>` = 8, `<li>` = **39** (holdings 4 + pricing features 17 + footer
+  contact 3 + columns 15), `<figure>` = `<blockquote` = **6**.
+- Images: **0 `<img>`, 0 preloads, 0 `loading=`** — the reference design
+  is markup-only (the portfolio mockup, chart and avatars are DOM), so no
+  seeded placeholders ship; icons are lucide geometry via `Icon.astro`
+  (static) / `Glyph.tsx` (islands).
+- Ticker: `animate-ticker` = 1, the two quote lists (`flex shrink-0
+items-center gap-8`) = 2 with `aria-hidden="false"` = 1 /
+  `"true"` = 107 (the second list + every `Icon.astro` svg), ticker-only
+  `>DIA</span>` = 2, `>+0.36%</span>` = 2, `>−1.33%</span>` = 2,
+  `>SPY</span>` = 3 (×2 ticker + the hero holding), the gain class
+  `text-accent-600 dark:text-accent-400` = **23** (6 up quotes ×2 + 4
+  hero holdings + the floating dividend card + 6 testimonial metric
+  chips) and the loss class `text-danger-500 dark:text-danger-400` = **4**
+  (2 down quotes ×2).
+- Anchor census (measured): `href="#home"` = **24** (navbar wordmark +
+  footer brand + 15 column links + 4 socials + 3 legal) with
+  `id="home"` = 1, `href="#"` = **5** (About desktop + drawer + the three
+  tier CTAs), `#pricing` = 7 (nav ×2 + drawer CTA + hero + both CTA
+  buttons), `#markets` = 3, `#invest` = 2, `#faq` = 2, `#login` = 1,
+  `tel:` = 1, `mailto:` = 1, `target="_blank"` = **0**, `#main` = 0; the
+  five section ids (`home`, `invest`, `markets`, `pricing`, `faq`) each
+  appear exactly once.
+- Entity census: exactly **4 `&amp;`** ship — `Protected &amp; Secure`
+  (authored in the Security h2), `S&amp;P 500 ETF` (expression-escaped),
+  `Commission-free stocks &amp; ETFs` and `Options &amp; futures trading`
+  (React SSR-escaped inside the Pricing island); `&quot;` = 18 (island
+  opts only); `&#39;` = 0 and raw `'` = 0 (no apostrophe exists in the
+  copy); the testimonials ship the authored raw `“`/`”` ×6 each
+  (`&ldquo;`/`&rdquo;` = 0 — the reference's JSX entities decode to the
+  smart-quote characters, and the .astro bands author them directly).
+- Copy: `Tradewell` = 15, `>Get Started</a>` = 2 / `Get Started` flat = 3
+  (the third is the CTA's "Get Started Free"), `>Start Investing<svg` = 1
+  and `</svg>Watch Demo` = 1 (text-then-icon adjacency, exactly like the
+  JSX), `4.9/5` = 2 (hero + a feature description), `© 2026 Tradewell.
+All rights reserved.` = 1, `More templates at <a` = 1 /
+  `More templates at<a` = 0, `hello@tradewell.com` = 2, `(555)
+492-2834` = 1 with `href="tel:+155****2834"` = 1 (the reference's
+  masked tel URI, copied verbatim).
+- Eight shared-component class sets resolved with the repo's real
+  `tailwind-merge` (scratch script, packages/ui ButtonLink `cn` order)
+  and asserted verbatim: hero primary ×1 + outline ×1, CTA primary ×1 +
+  outline ×1, navbar desktop ×1 + drawer ×1 (island SSR), the featured
+  tier ×1 and the plain tier ×2 — every static anchor carries the
+  resolved string as plain markup.
+- Head: one Google Fonts link with three families — `?family=Inter:…
+&family=JetBrains+Mono:…&family=Plus+Jakarta+Sans:…&display=swap`
+  (raw `&family=` ×2, `&amp;family=` = 0), 2 preconnects,
+  `<html lang="en">`, `class="dark` = **0** (light until the toggle).
+- CSS (40,359 B): the blue brand scale (`#2f6af0` ×5, `#2452d0`,
+  `#0c1530`, `#dbe3fb`), the green accent (`#1cb87a`, `#ccf8e6`,
+  `#12784f`) and the red danger (`#d93a2b`, `#fbdcd6`) ship; the shared
+  indigo (`#6366f1` / `#4f46e5`) is **absent** (the app's
+  `@theme static` block re-declares every shared primary key with the blue
+  values, exactly like the React port), `Inter` ×2 + `Plus Jakarta Sans`
+  - `JetBrains Mono` present, `@keyframes float` ×1, `ticker-scroll` ×2,
+    `pulse-live` ×5, `scroll-behavior` ×1, and the class-based
+    `.dark\:` rules = **43** (the toggle flips `.dark`).
+
+Iteration 123 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/tradewell`: Ticker / Navbar / Hero / Stats /
+  Features / Markets / Security / Pricing / Testimonials / Faq / Cta /
+  Footer / social-icons): **exactly THREE `client:load` islands** ship,
+  each with genuine behaviour — `Navbar` (CandlestickChart tile +
+  "Tradewell" wordmark → `#home`, five desktop links — Invest → `#invest`,
+  Markets → `#markets`, Pricing → `#pricing`, Learn → `#faq`, About as a
+  dead `#` — the "Markets Open" live pill, the "Log in" link, the gradient
+  "Get Started" CTA, the Moon/Sun dark flip toggling `.dark` on `<html>`
+  and persisting `tradewell-theme` — SSR-guarded, light ships — and the
+  hamburger + `#mobile-menu` drawer closing on link/CTA click),
+  `Pricing` (the whole `#pricing` band: Monthly/Yearly `role="switch"`
+  flipping all three prices — SSR ships monthly, exactly like the
+  reference's `useState(false)` — plus the three tiers with the Pro
+  "Most Popular" badge and 17 Check features), and `Faq` (the whole
+  `#faq` band: eight-question single-open accordion, all closed on load —
+  the reference's `useState<number | null>(null)` — `aria-expanded` +
+  rotating ChevronDown chip). Static `.astro` bands: **ticker** (eight
+  quotes ×2 for the 40s marquee, green gains / red losses, second list
+  `aria-hidden="true"`), **hero** (`#home`: 48px grid overlay, green
+  ShieldCheck badge "$0 Commission Trading", h1 "Invest Smarter, Trade
+  Better" with the blue accent phrase, both resolved ButtonLink CTAs as
+  plain anchors, avatar stack + 5-star "4.9/5 from 50K+ reviews", the
+  portfolio mockup — $47,382.54, gradient area chart, 4 holdings — and
+  the two floating `animate-float` notification cards), **stats**
+  (`aria-label="Platform statistics"`: 4 icon cards), **features**
+  (`#invest`: "Everything You Need to Invest Confidently" + 8 cards),
+  **markets** (`#markets`: 6 asset-class cards with green tiles),
+  **security** (the `bg-primary-950` navy band + 6 protection cards),
+  **testimonials** (6 `<figure>` quotes with authored `“ ”`, initials
+  avatars and metric chips), **cta** (gradient card on the white section
+  with the white 48px grid + 3 accent-bullet trust lines) and **footer**
+  (`#home` brand, blurb, phone/email/address rows, 4 socials via
+  `BrandIcon.astro` (X/LinkedIn/Facebook/Instagram), Products/Company/
+  Resources columns, © bar + legal, `More templates at{' '}` Component
+  Dock credit → `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep):
+  blue primary `#dbe3fb` → `#0c1530` (500 `#2f6af0` / 600 `#2452d0`
+  gradient CTA fill, 950 the navy Security band), green accent
+  `#ccf8e6` → `#1cb87a` (gains/pills), red danger `#d93a2b` (ticker
+  losses), `@theme static` (the shared indigo primary re-declared away
+  1:1 with blue, exactly like the React port) + `@custom-variant dark`
+  **active**, **Plus Jakarta Sans** (display) + **Inter** (sans) +
+  **JetBrains Mono** (all numbers) in one Google Fonts link; the marquee /
+  pulse / float keyframes copy the reference's animation names. Live
+  re-probe at prep: `https://preview.colorlib.com/theme/investpro/` →
+  **HTTP 200**, 141,653 B `text/html` — the exact byte size the React
+  prep recorded.
+- The design carries **no photographs** (unlike most templates): the hero
+  mockup, chart, avatars and floating cards are pure DOM, so the port
+  ships zero `<img>` — the spec checklist records this instead of a
+  picsum rule.
+- Spec `openspec/specs/template-tradewell` (15 requirements / 24
+  scenarios / 22-item checklist, all `[x]`); TEMPLATES.md — "Investpro"
+  appears 3×, line 151 → `[x]`, duplicates 1838 / 3003 stay `[ ]`;
+  README → 2928 total · done 158 · wip 0 · todo 2770; PIPELINE.md →
+  iteration 123.
+
+## Previous gates (measured 2026-12-19, iteration 122 — `apps/uplift`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                  |
 | ---------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
