@@ -66,9 +66,9 @@ firm / attorneys website template).
      heading "What Our Clients Say" + 4 quotes (Robert Williams — CEO,
      TechVenture Inc.; Jennifer Martinez — Owner, Martinez Properties;
      Michael Chen — Private Client; Patricia Thompson — Retired Executive)
-     + same-section "Recognized By Leading Legal Publications" strip: Super
-     Lawyers Top 100, Best Lawyers 2024, Martindale-Hubbell AV Preeminent,
-     Chambers USA Ranked.
+     - same-section "Recognized By Leading Legal Publications" strip: Super
+       Lawyers Top 100, Best Lawyers 2024, Martindale-Hubbell AV Preeminent,
+       Chambers USA Ranked.
   8. CTA (`bg-white`): "Ready to Discuss Your Legal Matter?" + "Schedule a
      free, confidential consultation…" + gold "Request Free Consultation"
      button + bullets (Free initial consultation · No obligation ·
