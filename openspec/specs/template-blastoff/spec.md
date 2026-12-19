@@ -100,7 +100,7 @@ https://colorlib.com/wp/template/launchpad/ (ColorLib "Launchpad" — startup
 - **Buttons:** rounded-lg — indigo primary filled with white text +
   `shadow-lg shadow-primary-600/25`, white/gray outlined secondary;
   eyebrow pills rounded-full (`bg-primary-100 px-3 py-1 text-sm
-  text-primary-700`).
+text-primary-700`).
 - **Cards:** rounded-2xl (feature cards `bg-white p-8 shadow-sm`,
   testimonial card `ring-1 ring-gray-200`).
 - **Animations:** count-up interval in the StatsBand island (1400 ms,
