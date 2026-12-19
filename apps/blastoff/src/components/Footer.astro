@@ -1,0 +1,115 @@
+---
+/**
+ * Footer — `#contact`: brand block (Rocket tile + "Blastoff" → `#home`),
+ * blurb, GitHub + LinkedIn socials, Product/Resources/Company columns, the
+ * "Stay Updated" block wrapping the NewsletterForm island, the © bar +
+ * legal links, and the Component Dock credit. Static `.astro` around the
+ * island.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from './NewsletterForm'
+
+const rocketPaths = [
+  'M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5',
+  'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09',
+  'M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z',
+  'M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05',
+]
+
+const columns = [
+  {
+    heading: 'Product',
+    links: ['Features', 'Pricing', 'Changelog', 'Roadmap'],
+  },
+  {
+    heading: 'Resources',
+    links: ['Documentation', 'API Reference', 'Blog', 'Tutorials'],
+  },
+  {
+    heading: 'Company',
+    links: ['About', 'Careers', 'Press', 'Contact'],
+  },
+]
+
+const socials: { label: 'GitHub' | 'LinkedIn'; brand: 'github' | 'linkedin' }[] = [
+  { label: 'GitHub', brand: 'github' },
+  { label: 'LinkedIn', brand: 'linkedin' },
+]
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-gray-900 text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <a href="#home" class="flex items-center gap-2.5" aria-label="Blastoff home">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600 text-white">
+            <Icon paths={rocketPaths} class="h-5 w-5" />
+          </span>
+          <span class="text-xl font-extrabold tracking-tight text-white">Blastoff</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed">
+          The modern development platform that helps startups go from idea to production in minutes.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map(({ label, brand }) => (
+            <a
+              href="#home"
+              aria-label={label}
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-800 text-gray-300 transition-colors hover:bg-primary-600 hover:text-white"
+            >
+              <BrandIcon brand={brand} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white">{column.heading}</h3>
+          <ul class="mt-4 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href="#home"
+                  class="text-sm text-gray-400 transition-colors hover:text-primary-400"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Stay Updated</h3>
+        <p class="mt-4 text-sm text-gray-400">Product updates and launch news, once a month.</p>
+        <NewsletterForm client:load />
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-gray-800 pt-8 text-center">
+      <p class="text-sm text-gray-400">© {year} Blastoff. All rights reserved.</p>
+      <div class="mt-3 flex items-center justify-center gap-6">
+        <a href="#home" class="text-xs text-gray-500 transition-colors hover:text-primary-400">
+          Privacy Policy
+        </a>
+        <a href="#home" class="text-xs text-gray-500 transition-colors hover:text-primary-400">
+          Terms of Service
+        </a>
+        <a href="#home" class="text-xs text-gray-500 transition-colors hover:text-primary-400">
+          Style Guide
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

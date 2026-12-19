@@ -1,0 +1,114 @@
+---
+/**
+ * Integrations — `#integrations`: eyebrow pill, heading, and the eight
+ * tool cards each carrying a "Connected" badge. Static `.astro` — no
+ * behaviour; lucide geometry inlined via Icon.
+ */
+import Icon from './Icon.astro'
+
+interface Integration {
+  name: string
+  paths: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string }[]
+}
+
+const integrations: Integration[] = [
+  {
+    name: 'GitHub',
+    paths: ['M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9', 'M12 12v3'],
+    circles: [
+      { cx: '12', cy: '18', r: '3' },
+      { cx: '6', cy: '6', r: '3' },
+      { cx: '18', cy: '6', r: '3' },
+    ],
+  },
+  {
+    name: 'GitLab',
+    paths: ['M13 6h3a2 2 0 0 1 2 2v7'],
+    circles: [
+      { cx: '18', cy: '18', r: '3' },
+      { cx: '6', cy: '6', r: '3' },
+    ],
+  },
+  {
+    name: 'Slack',
+    paths: [
+      'M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z',
+    ],
+  },
+  { name: 'AWS', paths: ['M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'] },
+  {
+    name: 'Vercel',
+    paths: ['m18 16 4-4-4-4', 'm6 8-4 4 4 4', 'm14.5 4-5 16'],
+  },
+  {
+    name: 'Docker',
+    paths: [
+      'M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z',
+      'M10 21.9V14L2.1 9.1',
+      'm10 14 11.9-6.9',
+      'M14 19.8v-8.1',
+      'M18 17.5V9.4',
+    ],
+  },
+  {
+    name: 'Jira',
+    paths: [
+      'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z',
+      'M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12',
+      'M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+    ],
+  },
+  {
+    name: 'Figma',
+    paths: [
+      'M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z',
+      'm7 16.5-4.74-2.85',
+      'm7 16.5 5-3',
+      'M7 16.5v5.17',
+      'M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z',
+      'm17 16.5-5-3',
+      'm17 16.5 4.74-2.85',
+      'M17 16.5v5.17',
+      'M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z',
+      'M12 8 7.26 5.15',
+      'm12 8 4.74-2.85',
+      'M12 13.5V8',
+    ],
+  },
+]
+
+const checkPaths = ['M20 6 9 17l-5-5']
+---
+
+<section id="integrations" class="bg-gray-50 py-20 lg:py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="text-center">
+      <span class="inline-flex rounded-full bg-primary-100 px-3 py-1 text-sm font-semibold text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
+        Integrations
+      </span>
+      <h2 class="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl dark:text-white">
+        Works with your favorite tools
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+        Connect the tools you already use and keep your workflow intact.
+      </p>
+    </div>
+    <div class="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
+      {integrations.map((integration) => (
+        <div class="flex items-center justify-between rounded-2xl border border-gray-100 bg-white px-5 py-4 shadow-sm dark:border-gray-800 dark:bg-gray-800">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200">
+              <Icon paths={integration.paths} circles={integration.circles} class="h-5 w-5" />
+            </span>
+            <span class="font-semibold text-gray-900 dark:text-white">{integration.name}</span>
+          </div>
+          <span class="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
+            <Icon paths={checkPaths} class="h-3 w-3" />
+            Connected
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

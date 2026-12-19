@@ -1,0 +1,58 @@
+---
+/**
+ * Page shell — Manrope (the reference's typeface, via a Google Fonts
+ * link), the static document title and the section composition. The page
+ * ships LIGHT by default (no `dark` class) — the Navbar island restores a
+ * persisted `blastoff-dark` choice. Exactly SIX React islands ship:
+ * Navbar (drawer + dark flip + scroll variant), StatsBand (count-up),
+ * Pricing (billing switch), Testimonials (carousel), Faq (accordion) and
+ * NewsletterForm (footer). Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import StatsBand from '../components/StatsBand'
+import Features from '../components/Features.astro'
+import HowItWorks from '../components/HowItWorks.astro'
+import Integrations from '../components/Integrations.astro'
+import Pricing from '../components/Pricing'
+import Testimonials from '../components/Testimonials'
+import Faq from '../components/Faq'
+import Waitlist from '../components/Waitlist.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Blastoff — Startup Template'
+const description =
+  'Blastoff — a startup landing template. CI/CD, analytics, integrations, pricing and a waitlist for modern development platforms.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <StatsBand client:load />
+      <Features />
+      <HowItWorks />
+      <Integrations />
+      <Pricing client:load />
+      <Testimonials client:load />
+      <Faq client:load />
+      <Waitlist />
+    </main>
+    <Footer />
+  </body>
+</html>
