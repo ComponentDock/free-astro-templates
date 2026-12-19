@@ -1,0 +1,136 @@
+---
+/**
+ * Footer — the static `bg-gray-900` contentinfo: Briefcase tile brand →
+ * `#home`, blurb, phone / email / address rows, four socials → `#home`
+ * via BrandIcon, four uppercase link columns, the © 2026 bar with legal
+ * links, and the Component Dock credit (AGENTS.md rule 5).
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+
+const briefcasePaths = ['M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16']
+const briefcaseRects = [{ x: '2', y: '6', width: '20', height: '14', rx: '2' }]
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const mailRects = [{ x: '2', y: '4', width: '20', height: '16', rx: '2' }]
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: '12', cy: '10', r: '3' }]
+
+const columns = [
+  {
+    title: 'For Job Seekers',
+    links: ['Browse Jobs', 'Companies', 'Career Tips', 'Salary Guide'],
+  },
+  {
+    title: 'For Employers',
+    links: ['Post a Job', 'Pricing', 'For Employers', 'Hiring Resources'],
+  },
+  {
+    title: 'Resources',
+    links: ['Blog', 'About Us', 'Features', 'Style Guide'],
+  },
+  {
+    title: 'Company',
+    links: ['About', 'Contact', 'Privacy Policy', 'Terms of Service'],
+  },
+]
+
+const socials = [
+  { label: 'Jobfield on X', brand: 'x' as const },
+  { label: 'Jobfield on LinkedIn', brand: 'linkedin' as const },
+  { label: 'Jobfield on Facebook', brand: 'facebook' as const },
+  { label: 'Jobfield on Instagram', brand: 'instagram' as const },
+]
+---
+
+<footer class="bg-gray-900 pt-16 text-gray-300 lg:pt-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-6">
+      <div class="lg:col-span-2">
+        <a href="#home" class="flex items-center gap-2 text-xl font-bold tracking-tight text-white">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600 text-white">
+            <Icon paths={briefcasePaths} rects={briefcaseRects} class="h-4 w-4" />
+          </span>
+          Jobfield
+        </a>
+        <p class="mt-4 max-w-sm text-sm text-gray-400">
+          Connect with your next career opportunity. Jobfield is the modern job board platform for
+          top talent and leading employers.
+        </p>
+
+        <ul class="mt-6 space-y-3 text-sm">
+          <li class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-4 w-4 text-gray-500" />
+            <a href="tel:+155****3847" class="transition-colors hover:text-white">
+              (555) 492-3847
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 text-gray-500" />
+            <a href="mailto:hello@jobfield.com" class="transition-colors hover:text-white">
+              hello@jobfield.com
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-4 w-4 text-gray-500" />
+            <span>200 Tech Boulevard, San Francisco, CA 94105</span>
+          </li>
+        </ul>
+
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-800 text-gray-400 transition-colors hover:bg-primary-600 hover:text-white"
+            >
+              <BrandIcon brand={social.brand} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">{column.title}</h3>
+          <ul class="mt-4 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14 border-t border-gray-800 pt-8 pb-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm text-gray-400">© 2026 Jobfield. All rights reserved.</p>
+        <div class="flex flex-wrap gap-6">
+          <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+            Privacy Policy
+          </a>
+          <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+            Terms of Service
+          </a>
+          <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+            Style Guide
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,48 @@
+---
+/**
+ * JobAlerts — the static `#alerts` band: the same indigo→purple gradient
+ * with "Never Miss an Opportunity", the email form and the microcopy. The
+ * reference's form only calls preventDefault(), so this ships plain markup
+ * with an inline `onsubmit="return false"` — no client JS.
+ */
+import Icon from './Icon.astro'
+
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const mailRects = [{ x: '2', y: '4', width: '20', height: '16', rx: '2' }]
+---
+
+<section
+  id="alerts"
+  class="bg-gradient-to-br from-primary-600 via-primary-700 to-purple-800 py-20 lg:py-28 dark:from-primary-900 dark:via-primary-950 dark:to-gray-950"
+>
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-white sm:text-4xl">Never Miss an Opportunity</h2>
+    <p class="mt-4 text-lg text-primary-100">
+      Get new job matches delivered straight to your inbox.
+    </p>
+
+    <form
+      aria-label="Job alerts"
+      onsubmit="return false"
+      class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
+    >
+      <label class="flex w-full max-w-md items-center gap-3 rounded-lg bg-white px-4 py-3.5 dark:bg-gray-900">
+        <Icon paths={mailPaths} rects={mailRects} class="h-5 w-5 flex-shrink-0 text-gray-400" />
+        <input
+          type="email"
+          aria-label="Email address"
+          placeholder="Enter your email"
+          class="w-full bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-400 dark:text-white"
+        />
+      </label>
+      <button
+        type="submit"
+        class="w-full rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50 sm:w-auto dark:bg-gray-900 dark:text-primary-300 dark:hover:bg-gray-800"
+      >
+        Get Job Alerts
+      </button>
+    </form>
+
+    <p class="mt-4 text-sm text-primary-200">Free forever. Unsubscribe anytime. No spam.</p>
+  </div>
+</section>

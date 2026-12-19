@@ -1,0 +1,125 @@
+---
+/**
+ * Categories — the static `#categories` band: "Explore by Category" + eight
+ * cards, each with a distinct-hue icon tile (100 bg / 600 text, dark:
+ * -900/50 + -400) and an open-position count.
+ */
+import Icon from './Icon.astro'
+
+interface Category {
+  name: string
+  count: number
+  paths?: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string; fill?: string }[]
+  tile: string
+}
+
+const categories: Category[] = [
+  {
+    name: 'Technology',
+    count: 840,
+    paths: ['m18 16 4-4-4-4', 'm6 8-4 4 4 4', 'm14.5 4-5 16'],
+    tile: 'bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-400',
+  },
+  {
+    name: 'Design',
+    count: 320,
+    paths: [
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ],
+    circles: [
+      { cx: '13.5', cy: '6.5', r: '.5', fill: 'currentColor' },
+      { cx: '17.5', cy: '10.5', r: '.5', fill: 'currentColor' },
+      { cx: '6.5', cy: '12.5', r: '.5', fill: 'currentColor' },
+      { cx: '8.5', cy: '7.5', r: '.5', fill: 'currentColor' },
+    ],
+    tile: 'bg-pink-100 text-pink-600 dark:bg-pink-900/50 dark:text-pink-400',
+  },
+  {
+    name: 'Marketing',
+    count: 275,
+    paths: [
+      'M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',
+      'M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14',
+      'M8 6v8',
+    ],
+    tile: 'bg-orange-100 text-orange-600 dark:bg-orange-900/50 dark:text-orange-400',
+  },
+  {
+    name: 'Finance',
+    count: 190,
+    paths: [
+      'M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1',
+      'M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4',
+    ],
+    tile: 'bg-accent-100 text-accent-600 dark:bg-accent-900/50 dark:text-accent-400',
+  },
+  {
+    name: 'Healthcare',
+    count: 210,
+    paths: [
+      'M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5',
+      'M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27',
+    ],
+    tile: 'bg-red-100 text-red-600 dark:bg-red-900/50 dark:text-red-400',
+  },
+  {
+    name: 'Education',
+    count: 165,
+    paths: [
+      'M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z',
+      'M22 10v6',
+      'M6 12.5V16a6 3 0 0 0 12 0v-3.5',
+    ],
+    tile: 'bg-purple-100 text-purple-600 dark:bg-purple-900/50 dark:text-purple-400',
+  },
+  {
+    name: 'Sales',
+    count: 230,
+    circles: [
+      { cx: '12', cy: '12', r: '10' },
+      { cx: '12', cy: '12', r: '6' },
+      { cx: '12', cy: '12', r: '2' },
+    ],
+    tile: 'bg-yellow-100 text-yellow-600 dark:bg-yellow-900/50 dark:text-yellow-400',
+  },
+  {
+    name: 'Engineering',
+    count: 310,
+    paths: [
+      'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z',
+    ],
+    tile: 'bg-teal-100 text-teal-600 dark:bg-teal-900/50 dark:text-teal-400',
+  },
+]
+---
+
+<section id="categories" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl dark:text-white">
+        Explore by Category
+      </h2>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">
+        Browse thousands of openings across every industry and role.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {categories.map((category) => (
+        <a
+          href="#jobs"
+          class="group rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-primary-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900"
+        >
+          <span class={`flex h-12 w-12 items-center justify-center rounded-xl ${category.tile}`}>
+            <Icon paths={category.paths} circles={category.circles} class="h-6 w-6" />
+          </span>
+          <h3 class="mt-4 text-lg font-semibold text-gray-900 dark:text-white">{category.name}</h3>
+          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            {category.count} open positions
+          </p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

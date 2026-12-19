@@ -1,0 +1,156 @@
+---
+/**
+ * Hero — the static `#home` band: indigo→purple gradient with three
+ * floating blur circles, emerald "2500+" pill, white extrabold h1, the
+ * white rounded-2xl search card (keyword + location + category select +
+ * Search Jobs), the "Advanced Filters" ghost button and the trending row.
+ * The reference's form only calls preventDefault() (no state, no
+ * validation), so the Astro port ships plain markup with an inline
+ * `onsubmit="return false"` — no client JS ships and submission does
+ * nothing, exactly like the reference.
+ */
+import Icon from './Icon.astro'
+
+const searchPaths = ['m21 21-4.34-4.34']
+const searchCircles = [{ cx: '11', cy: '11', r: '8' }]
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: '12', cy: '10', r: '3' }]
+const slidersPaths = [
+  'M10 5H3',
+  'M12 19H3',
+  'M14 3v4',
+  'M16 17v4',
+  'M21 12h-9',
+  'M21 19h-5',
+  'M21 5h-7',
+  'M8 10v4',
+  'M8 12H3',
+]
+
+const categories = [
+  'All Categories',
+  'Technology',
+  'Design',
+  'Marketing',
+  'Finance',
+  'Healthcare',
+  'Education',
+  'Sales',
+  'Engineering',
+]
+
+const trending = [
+  'React Developer',
+  'Product Manager',
+  'Data Scientist',
+  'UX Designer',
+  'DevOps Engineer',
+  'Marketing Lead',
+]
+---
+
+<section
+  id="home"
+  class="relative overflow-hidden bg-gradient-to-br from-primary-600 via-primary-700 to-purple-800 py-20 lg:py-32 dark:from-primary-900 dark:via-primary-950 dark:to-gray-950"
+>
+  {/* Decorative floating blur circles */}
+  <div
+    aria-hidden="true"
+    class="absolute -top-20 -left-20 h-72 w-72 animate-hero-float rounded-full bg-white/5 blur-3xl"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute top-1/3 -right-24 h-80 w-80 animate-hero-float-reverse rounded-full bg-purple-400/10 blur-3xl"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute -bottom-24 left-1/4 h-64 w-64 animate-hero-float rounded-full bg-primary-400/10 blur-3xl"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-block rounded-full bg-accent-100 px-3 py-1 text-xs font-semibold text-accent-700 dark:bg-accent-900/50 dark:text-accent-300">
+        2500+
+      </span>
+      <h1 class="mt-4 text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl">
+        Find Your Dream Job
+      </h1>
+      <p class="mt-4 text-lg text-primary-100">
+        Search thousands of opportunities from top companies worldwide. Your next career move starts
+        here.
+      </p>
+
+      <form
+        role="search"
+        aria-label="Job search"
+        onsubmit="return false"
+        class="mt-8 flex flex-col gap-3 rounded-2xl bg-white p-4 text-left shadow-2xl sm:flex-row sm:items-center dark:bg-gray-900"
+      >
+        <label class="flex flex-1 items-center gap-3 rounded-xl bg-gray-100 px-4 py-3 dark:bg-gray-800">
+          <Icon
+            paths={searchPaths}
+            circles={searchCircles}
+            class="h-5 w-5 flex-shrink-0 text-gray-400"
+          />
+          <input
+            type="text"
+            aria-label="Job title, keyword, or company"
+            placeholder="Job title, keyword, or company"
+            class="w-full bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-400 dark:text-white"
+          />
+        </label>
+        <label class="flex flex-1 items-center gap-3 rounded-xl bg-gray-100 px-4 py-3 dark:bg-gray-800">
+          <Icon
+            paths={mapPinPaths}
+            circles={mapPinCircles}
+            class="h-5 w-5 flex-shrink-0 text-gray-400"
+          />
+          <input
+            type="text"
+            aria-label="City, state, or remote"
+            placeholder="City, state, or remote"
+            class="w-full bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-400 dark:text-white"
+          />
+        </label>
+        <select
+          aria-label="Category"
+          class="rounded-xl bg-gray-100 px-4 py-3 text-sm text-gray-900 outline-none dark:bg-gray-800 dark:text-white"
+        >
+          {categories.map((category) => (
+            <option value={category}>{category}</option>
+          ))}
+        </select>
+        <button
+          type="submit"
+          class="rounded-lg bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
+        >
+          Search Jobs
+        </button>
+      </form>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 text-sm font-medium text-primary-100 transition-colors hover:text-white"
+        >
+          <Icon paths={slidersPaths} class="h-4 w-4" />
+          Advanced Filters
+        </button>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-sm">
+        <span class="text-primary-200">Trending:</span>
+        {trending.map((job, index) => (
+          <span class="flex items-center gap-2">
+            {index > 0 && <span class="text-white/30">·</span>}
+            <a href="#jobs" class="text-white/90 transition-colors hover:text-white">
+              {job}
+            </a>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

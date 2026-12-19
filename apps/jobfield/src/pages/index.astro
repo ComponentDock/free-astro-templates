@@ -1,0 +1,67 @@
+---
+/**
+ * Page shell — Inter (the reference's typeface, via one Google Fonts
+ * link), the static document title and the section composition. Light by
+ * default with a class-based dark flip: the Navbar island toggles `.dark`
+ * on <html> and persists the choice (this design is a full `dark:` site
+ * with a header toggle). Seven React islands ship: Navbar (dark flip +
+ * mobile drawer), Stats (count-up), HowItWorks (tabs), Testimonials
+ * (carousel), Faq (accordion), CookieConsent and BackToTop. Every band
+ * around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Stats from '../components/Stats'
+import FeaturedJobs from '../components/FeaturedJobs.astro'
+import Categories from '../components/Categories.astro'
+import Companies from '../components/Companies.astro'
+import HowItWorks from '../components/HowItWorks'
+import Testimonials from '../components/Testimonials'
+import Faq from '../components/Faq'
+import JobAlerts from '../components/JobAlerts.astro'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+import CookieConsent from '../components/CookieConsent'
+import BackToTop from '../components/BackToTop'
+
+const title = 'Jobfield — Job Board Template'
+const description =
+  'Jobfield — a free job-board landing template with a sticky navbar, gradient hero with job search, animated stats, featured jobs, categories, companies, how-it-works tabs, testimonials carousel, FAQ accordion, job alerts, CTA, dark footer and dark mode, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <header class="sticky top-0 z-50">
+      <Navbar client:load />
+    </header>
+    <main class="flex-1">
+      <Hero />
+      <Stats client:load />
+      <FeaturedJobs />
+      <Categories />
+      <Companies />
+      <HowItWorks client:load />
+      <Testimonials client:load />
+      <Faq client:load />
+      <JobAlerts />
+      <Cta />
+    </main>
+    <Footer />
+    <CookieConsent client:load />
+    <BackToTop client:load />
+  </body>
+</html>
