@@ -368,39 +368,39 @@ Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Spec written before implementation (this file)
-- [ ] `npx astro check` clean for `apps/forgefit` (0 errors / 0 warnings /
+- [x] Spec written before implementation (this file)
+- [x] `npx astro check` clean for `apps/forgefit` (0 errors / 0 warnings /
       0 hints)
-- [ ] `npx eslint .` exit 0
-- [ ] Island tests at 100% coverage (Navbar, Counters, Pricing,
+- [x] `npx eslint .` exit 0
+- [x] Island tests at 100% coverage (Navbar, Counters, Pricing,
       Testimonials, Faq, NewsletterForm, Glyph) — `npx vitest run` green
       with coverage thresholds
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections, the island SSR states and the Component Dock
       footer link
-- [ ] `npm run build` succeeds (`apps/forgefit` → `dist/index.html`)
-- [ ] Navbar island: Dumbbell tile + "Forgefit" wordmark, 7 anchor links
+- [x] `npm run build` succeeds (`apps/forgefit` → `dist/index.html`)
+- [x] Navbar island: Dumbbell tile + "Forgefit" wordmark, 7 anchor links
       (Blog dead `#`), "Join Now" CTA, dark toggle, mobile drawer,
       transparent → solid scroll variant
-- [ ] Hero: "Now Open 24/7" badge, two-tone H1, blurb, three CTAs, 4-stat
+- [x] Hero: "Now Open 24/7" badge, two-tone H1, blurb, three CTAs, 4-stat
       row, eager seeded photo under gradient overlay
-- [ ] Counters island: 4 counters, SSR zeroed, 1600 ms count-up
-- [ ] Programs: heading + 6 icon cards
-- [ ] Schedule: heading + 5 day cards × 5 classes with level badges
-- [ ] Trainers: heading + 4 cards with seeded photos and social overlays
-- [ ] Pricing island: Monthly/Yearly switch + Basic/Pro/Elite, Pro
+- [x] Counters island: 4 counters, SSR zeroed, 1600 ms count-up
+- [x] Programs: heading + 6 icon cards
+- [x] Schedule: heading + 5 day cards × 5 classes with level badges
+- [x] Trainers: heading + 4 cards with seeded photos and social overlays
+- [x] Pricing island: Monthly/Yearly switch + Basic/Pro/Elite, Pro
       "Most Popular" dark card
-- [ ] Testimonials island: 6-slide carousel with wrap-around controls and
+- [x] Testimonials island: 6-slide carousel with wrap-around controls and
       dots
-- [ ] FAQ island: 5-question accordion, first answer open on load
-- [ ] CTA: "Your Transformation Starts Today" + Claim Free Week / Talk to
+- [x] FAQ island: 5-question accordion, first answer open on load
+- [x] CTA: "Your Transformation Starts Today" + Claim Free Week / Talk to
       a Trainer
-- [ ] Footer: brand, 3 socials, 3 link columns, newsletter island, © bar +
+- [x] Footer: brand, 3 socials, 3 link columns, newsletter island, © bar +
       legal links + Component Dock credit
-- [ ] Brand tokens in `@theme static`: orange `#ea580c` scale
+- [x] Brand tokens in `@theme static`: orange `#ea580c` scale
       (#fff7ed…#7c2d12), Space Grotesk + DM Sans in one Google Fonts link
-- [ ] Placeholder images via `picsum.photos/seed/forgefit-<n>/<w>/<h>`;
+- [x] Placeholder images via `picsum.photos/seed/forgefit-<n>/<w>/<h>`;
       icons from lucide geometry (brand icons as inline SVG)
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
