@@ -1,0 +1,27 @@
+---
+/**
+ * Reveal — the static bands' scroll-reveal wrapper: every block starts
+ * `translate-y-6 opacity-0` (with its authored `transition-delay`) and the
+ * page's bundled reveal script (index.astro) swaps in `translate-y-0
+ * opacity-100` the first time the block intersects the viewport. Island
+ * internals use the React `Reveal` component instead — page script never
+ * touches hydrated DOM. Fallback: with no IntersectionObserver the script
+ * reveals everything immediately, matching the reference.
+ */
+import { cn } from '@free-astro-templates/ui'
+
+interface Props {
+  delay?: number
+  class?: string
+}
+
+const { delay = 0, class: className } = Astro.props
+---
+
+<div
+  data-reveal
+  class={cn('transition-all duration-700 ease-out', 'translate-y-6 opacity-0', className)}
+  style={delay ? `transition-delay: ${delay}ms` : undefined}
+>
+  <slot />
+</div>

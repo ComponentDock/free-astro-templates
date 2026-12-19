@@ -58,10 +58,10 @@ platform / ML API landing website template).
      (Healthcare, Finance, E-commerce, Manufacturing) — seeded image +
      title + blurb + 3 bullets each.
   7. Pricing (`id="pricing"`, island): "Usage-based pricing that scales"
-     + a Monthly/Yearly billing toggle with a "Save 20%" badge + 3 tiers —
-     Free $0 "Start Free", Pro $49 "Most Popular" "Start Pro Trial",
-     Enterprise $299 "Contact Sales" — each with a feature list; yearly
-     shows $0 / $39 / $239 with "billed annually" notes.
+     - a Monthly/Yearly billing toggle with a "Save 20%" badge + 3 tiers —
+       Free $0 "Start Free", Pro $49 "Most Popular" "Start Pro Trial",
+       Enterprise $299 "Contact Sales" — each with a feature list; yearly
+       shows $0 / $39 / $239 with "billed annually" notes.
   8. Developers (`id="developers"`, dark band): "Built by Developers, for
      Developers" + a code window labelled `example.py` + 4 feature cards
      (SDKs in 8 Languages, OpenAPI Spec, Webhooks & Streaming, 99.99%
@@ -80,8 +80,8 @@ platform / ML API landing website template).
       blurb, 4 socials (X, GitHub, LinkedIn, Discord), PRODUCT / RESOURCES
       / COMPANY link columns, a "Stay Updated" newsletter form (email
       input + Subscribe, `role="alert"` validation, success swap), © 2026
-      + Privacy Policy / Terms of Service / Style Guide, Component Dock
-      credit.
+      - Privacy Policy / Terms of Service / Style Guide, Component Dock
+        credit.
   - Extras: skip-to-content link (`#main`), scroll-reveal `fade-in-up`
     animations on every static band.
 - **Visual design:** dark AI-platform aesthetic — brand violet (`#7c3aed`)
@@ -463,32 +463,32 @@ instead.
 ## Verification checklist
 
 - [x] Spec written before implementation (this file)
-- [ ] `npx astro check` clean for `apps/sentient` (0 errors / 0 warnings
-  / 0 hints)
-- [ ] `npx eslint .` exit 0
-- [ ] Island tests at 100% coverage (Glyph, Navbar, Typewriter,
-  StatsStrip, Pricing, Faq, Testimonials, NewsletterForm, Reveal) —
-  `npx vitest run` green with coverage thresholds
-- [ ] Build-output test asserts the exported `dist/index.html` contains
-  the required sections, the island SSR states, the reveal wiring and the
-  Component Dock footer link
-- [ ] `npm run build` succeeds (`apps/sentient` → `dist/index.html`)
-- [ ] Section order matches the reference 1:1 (navbar → hero + typewriter
-  → stats strip → capabilities → how-it-works → use-cases → pricing →
-  developers → testimonials → faq → CTA → footer)
-- [ ] Brand tokens in `@theme static`: violet primary `#f5f3ff` →
-  `#2e1065` + cyan accent `#ecfeff` → `#083344`; Space Grotesk + Inter +
-  JetBrains Mono linked in `index.astro`
-- [ ] Dark-mode toggle + `dark:` variants on the light bands; hero grid
-  (`hero-grid`) and blinking caret (`animate-caret`) utilities defined
-- [ ] Typewriter headline, count-up stats, testimonial carousel, FAQ
-  accordion, billing toggle and scroll-reveal fade-in-up all behave as
-  specified — no extra runtime dependencies
-- [ ] Placeholder images seeded (`picsum.photos/seed/sentient-<n>`);
-  lucide geometries inlined via `Glyph` (islands) / `Icon.astro`
-  (static) — no icon package
-- [ ] Footer credits Component Dock with a link to
-  https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
-  filename — provenance stays in this spec, TEMPLATES.md and the commit
-  text
+- [x] `npx astro check` clean for `apps/sentient` (0 errors / 0 warnings
+      / 0 hints)
+- [x] `npx eslint .` exit 0
+- [x] Island tests at 100% coverage (Glyph, Navbar, Typewriter,
+      StatsStrip, Pricing, Faq, Testimonials, NewsletterForm, Reveal) —
+      `npx vitest run` green with coverage thresholds
+- [x] Build-output test asserts the exported `dist/index.html` contains
+      the required sections, the island SSR states, the reveal wiring and the
+      Component Dock footer link
+- [x] `npm run build` succeeds (`apps/sentient` → `dist/index.html`)
+- [x] Section order matches the reference 1:1 (navbar → hero + typewriter
+      → stats strip → capabilities → how-it-works → use-cases → pricing →
+      developers → testimonials → faq → CTA → footer)
+- [x] Brand tokens in `@theme static`: violet primary `#f5f3ff` →
+      `#2e1065` + cyan accent `#ecfeff` → `#083344`; Space Grotesk + Inter +
+      JetBrains Mono linked in `index.astro`
+- [x] Dark-mode toggle + `dark:` variants on the light bands; hero grid
+      (`hero-grid`) and blinking caret (`animate-caret`) utilities defined
+- [x] Typewriter headline, count-up stats, testimonial carousel, FAQ
+      accordion, billing toggle and scroll-reveal fade-in-up all behave as
+      specified — no extra runtime dependencies
+- [x] Placeholder images seeded (`picsum.photos/seed/sentient-<n>`);
+      lucide geometries inlined via `Glyph` (islands) / `Icon.astro`
+      (static) — no icon package
+- [x] Footer credits Component Dock with a link to
+      https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
+      filename — provenance stays in this spec, TEMPLATES.md and the commit
+      text

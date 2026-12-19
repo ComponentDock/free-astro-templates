@@ -1,0 +1,35 @@
+---
+/**
+ * Cta — `#cta`: the violet → cyan gradient card ("The Future of AI is
+ * Here") with both resolved ButtonLink CTAs as plain anchors — Start Free
+ * → `#pricing`, Talk to Sales → `#contact`. Static `.astro` inside the
+ * static Reveal.
+ */
+import Reveal from './Reveal.astro'
+
+/* Resolved shared ButtonLink class sets (packages/ui `cn`, ButtonLink
+   variant + size md + the reference's overrides). */
+const ctaPrimary =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 bg-white px-6 py-3 text-base text-primary-700 hover:bg-gray-100'
+const ctaOutline =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border bg-transparent dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 border-white/40 px-6 py-3 text-base text-white hover:bg-white/10'
+---
+
+<section id="cta" class="bg-gray-950 px-4 py-20 lg:py-28">
+  <Reveal class="mx-auto max-w-4xl rounded-3xl bg-gradient-to-br from-primary-700 via-primary-600 to-accent-600 px-8 py-16 text-center shadow-2xl shadow-primary-600/30 lg:px-16">
+    <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+      The Future of AI is Here
+    </h2>
+    <p class="mx-auto mt-4 max-w-xl text-primary-100">
+      Join thousands of teams building intelligent applications on Sentient.
+    </p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a href="#pricing" class={ctaPrimary}>
+        Start Free
+      </a>
+      <a href="#contact" class={ctaOutline}>
+        Talk to Sales
+      </a>
+    </div>
+  </Reveal>
+</section>
