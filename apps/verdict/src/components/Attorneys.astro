@@ -1,0 +1,72 @@
+---
+/**
+ * Attorneys — `#attorneys` gray-50 band: eyebrow + heading + intro + four
+ * attorney cards (picsum-seeded portrait, name, uppercase role, bio).
+ * Static `.astro` markup.
+ */
+const attorneys = [
+  {
+    name: 'James Morrison',
+    title: 'Founding Partner',
+    bio: 'With over 35 years of experience, James has built a reputation for excellence in corporate law and complex litigation.',
+    photo: 'https://picsum.photos/seed/verdict-1/600/720',
+  },
+  {
+    name: 'Sarah Chen',
+    title: 'Managing Partner',
+    bio: 'Sarah leads our firm’s strategic direction, guiding attorneys to deliver exceptional results for every client.',
+    photo: 'https://picsum.photos/seed/verdict-2/600/720',
+  },
+  {
+    name: 'Michael Thompson',
+    title: 'Senior Partner',
+    bio: 'Michael is a nationally recognized trial attorney with an exceptional record in complex civil and criminal litigation.',
+    photo: 'https://picsum.photos/seed/verdict-3/600/720',
+  },
+  {
+    name: 'Elena Rodriguez',
+    title: 'Partner',
+    bio: 'Elena brings compassion and fierce advocacy to her family law practice, helping clients navigate life transitions.',
+    photo: 'https://picsum.photos/seed/verdict-4/600/720',
+  },
+]
+---
+
+<section id="attorneys" class="bg-gray-50 py-20 lg:py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <p class="text-center text-sm font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">
+      Our Legal Team
+    </p>
+    <h2 class="font-display mt-3 text-center text-3xl font-bold text-primary-900 sm:text-4xl lg:text-5xl dark:text-white">
+      Meet Our Attorneys
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-600 dark:text-gray-300">
+      Our team of experienced attorneys is dedicated to providing exceptional legal representation
+      tailored to your unique needs.
+    </p>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {attorneys.map((attorney) => (
+        <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-950">
+          <img
+            src={attorney.photo}
+            alt={attorney.name}
+            loading="lazy"
+            class="h-72 w-full object-cover"
+          />
+          <div class="p-6">
+            <h3 class="font-display text-lg font-bold text-primary-900 dark:text-white">
+              {attorney.name}
+            </h3>
+            <p class="mt-1 text-xs font-bold uppercase tracking-wider text-accent-600 dark:text-accent-400">
+              {attorney.title}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              {attorney.bio}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

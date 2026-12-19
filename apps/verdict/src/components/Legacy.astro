@@ -1,0 +1,131 @@
+---
+/**
+ * Legacy — `#about` white band: "1985 Year Founded" stat chip, eyebrow +
+ * heading, two prose paragraphs, four value cards, and the four-stat row.
+ * Static `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const awardPaths = [
+  'm15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526',
+]
+const awardCircles = [{ cx: '12', cy: '8', r: '6' }]
+const usersPaths = [
+  'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+  'M16 3.128a4 4 0 0 1 0 7.744',
+  'M22 21v-2a4 4 0 0 0-3-3.87',
+]
+const usersCircles = [{ cx: '9', cy: '7', r: '4' }]
+const trophyPaths = [
+  'M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2',
+  'M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2',
+  'M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3',
+  'M4 22h16',
+  'M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z',
+  'M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3',
+]
+const messagePaths = [
+  'M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z',
+]
+
+const values = [
+  {
+    title: 'Proven Track Record',
+    blurb:
+      'Decades of successful outcomes in complex legal matters across multiple practice areas.',
+    paths: awardPaths,
+    circles: awardCircles,
+  },
+  {
+    title: 'Client-Focused Approach',
+    blurb:
+      'We prioritize understanding your unique needs and goals to deliver tailored legal solutions.',
+    paths: usersPaths,
+    circles: usersCircles,
+  },
+  {
+    title: 'Industry Recognition',
+    blurb:
+      'Our attorneys are consistently recognized by leading legal publications and peer organizations.',
+    paths: trophyPaths,
+    circles: [],
+  },
+  {
+    title: 'Transparent Communication',
+    blurb:
+      'We keep you informed at every stage, ensuring you understand your options and our strategy.',
+    paths: messagePaths,
+    circles: [],
+  },
+]
+
+const stats = [
+  { value: '40+', label: 'Years of Excellence' },
+  { value: '500+', label: 'Cases Won' },
+  { value: '98%', label: 'Client Satisfaction' },
+  { value: '25+', label: 'Expert Attorneys' },
+]
+---
+
+<section id="about" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <div class="inline-flex items-center gap-4 rounded-2xl border border-gray-200 bg-gray-50 px-6 py-4 dark:border-gray-800 dark:bg-gray-900">
+          <span class="font-display text-4xl font-bold text-accent-600 dark:text-accent-400">
+            1985
+          </span>
+          <span class="text-sm font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">
+            Year Founded
+          </span>
+        </div>
+
+        <p class="mt-8 text-sm font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">
+          About Our Firm
+        </p>
+        <h2 class="font-display mt-3 text-3xl font-bold text-primary-900 sm:text-4xl dark:text-white">
+          A Legacy of Legal Excellence
+        </h2>
+
+        <p class="mt-6 text-base leading-relaxed text-gray-600 dark:text-gray-300">
+          For over four decades, Verdict has been at the forefront of legal innovation and client
+          service. Founded on principles of integrity, excellence, and dedication, our firm has
+          grown from a small practice to one of the region's most respected legal institutions.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-300">
+          Our attorneys combine deep legal expertise with a genuine commitment to understanding each
+          client's unique circumstances. We believe that exceptional legal representation goes
+          beyond just knowing the law—it requires listening, strategizing, and advocating with
+          passion.
+        </p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2">
+        {values.map((value) => (
+          <div class="rounded-xl border border-gray-200 bg-gray-50 p-6 transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent-400/15 text-accent-600 dark:text-accent-400">
+              <Icon paths={value.paths} circles={value.circles} class="h-5 w-5" />
+            </span>
+            <h3 class="font-display mt-4 text-lg font-bold text-primary-900 dark:text-white">
+              {value.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              {value.blurb}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-16 grid grid-cols-2 gap-8 border-t border-gray-200 pt-12 sm:grid-cols-4 dark:border-gray-800">
+      {stats.map((stat) => (
+        <div class="text-center">
+          <p class="font-display text-4xl font-bold text-accent-600 dark:text-accent-400">
+            {stat.value}
+          </p>
+          <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

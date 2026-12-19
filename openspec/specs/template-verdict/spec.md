@@ -307,29 +307,29 @@ instead.
 
 ## Verification checklist
 
-- [ ] Spec written before implementation (this file)
-- [ ] `npx astro check` clean for `apps/verdict` (0 errors / 0 warnings /
+- [x] Spec written before implementation (this file)
+      ^- [x] `npx astro check` clean for `apps/verdict` (0 errors / 0 warnings /
       0 hints)
-- [ ] `npx eslint .` exit 0
-- [ ] Island tests at 100% coverage (Navbar, EvaluationForm, Glyph) —
+      ^- [x] `npx eslint .` exit 0
+- [x] Island tests at 100% coverage (Navbar, EvaluationForm, Glyph) —
       `npx vitest run` green with coverage thresholds
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections, the island SSR states and the Component Dock
       footer link
-- [ ] `npm run build` succeeds (`apps/verdict` → `dist/index.html`)
-- [ ] Section order matches the reference 1:1 (top bar → navbar → hero +
+      ^- [x] `npm run build` succeeds (`apps/verdict` → `dist/index.html`)
+- [x] Section order matches the reference 1:1 (top bar → navbar → hero +
       form → practice areas → legacy → attorneys → testimonials +
       recognition → CTA → footer)
-- [ ] Brand tokens in `@theme`: navy `#102a43` scale + gold `#c9a227`
+- [x] Brand tokens in `@theme`: navy `#102a43` scale + gold `#c9a227`
       scale; Playfair Display + Inter linked in `index.astro`
-- [ ] Glassmorphism case-evaluation form with per-field validation errors;
+- [x] Glassmorphism case-evaluation form with per-field validation errors;
       submit blocked until valid
-- [ ] Placeholders `picsum.photos/seed/verdict-<n>/<w>/<h>`; lucide
+- [x] Placeholders `picsum.photos/seed/verdict-<n>/<w>/<h>`; lucide
       geometries inlined via `Glyph` (islands) / `Icon.astro` (static) —
       no icon package
-- [ ] Dark-mode toggle + `dark:` variants on gray bands
-- [ ] Footer credits Component Dock with a link to
+- [x] Dark-mode toggle + `dark:` variants on gray bands
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the
       commit text

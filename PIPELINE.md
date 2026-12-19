@@ -63,11 +63,121 @@
   `apps/jobfield`; iteration 121 = `apps/congregate`; iteration 122 =
   `apps/uplift`; iteration 123 = `apps/tradewell`; iteration 124 =
   `apps/forgefit`; iteration 125 = `apps/blastoff`; iteration 126 =
-  `apps/coursely`.
-- **Current template:** `apps/coursely` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/coursely`; iteration 127 = `apps/verdict`.
+- **Current template:** `apps/verdict` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-19, iteration 126 — `apps/coursely`)
+## Last gates (measured 2026-12-19, iteration 127 — `apps/verdict`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 128 passed, 0 failed (all previous specs + `template-verdict`)                                                                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; verdict = 19 files) | 0 errors / 0 warnings / 0 hints ×128 apps (verdict measured in-gate at 19:38:11) + `packages/ui` `tsc --noEmit` clean; verdict standalone re-run = 0/0/0 (`Result (19 files)`)                                                          |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                                            |
+| Tests + coverage | `npx vitest run`                                            | 458 test files, 2492/2492 passed; coverage statements 100% (4164/4164), branches 100% (1796/1796), functions 100% (2107/2107), lines 100% (3789/3789) — "No files with missing coverage", 345 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                             | exit 0; all 128 apps built (`find apps -path '*/dist/index.html'` = 128); `apps/verdict` 1 page → `dist/index.html` (49,182 B)                                                                                                          |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 19:18:46` → `GATE_END 19:52:01` ≈ 33.3 min; vitest
+`Start 19:47:30`, `Duration 270.93s`). **The FIRST gate attempt failed
+(GATE_EXIT=1, 19:15:01)**: verdict's in-gate `astro check` reported 2×
+ts(2532) — `match[1]` is `string | undefined` under
+`noUncheckedIndexedAccess` in the two `matchAll(...).map()` heading-text
+extractors of `src/build-output.test.ts` (the standalone check I ran
+earlier predated that file). Root cause fixed with `(match[1] ?? '')` in
+both maps; verdict re-checked 0/0/0, then the gate was re-run from
+scratch and passed on attempt 2. Nothing was disabled, skipped or
+weakened. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README
+status, this file) was edited after the gate; none of the four gates
+reads those files. Standalone re-runs after the gate: verdict
+`npx astro check` = 0/0/0 (19 files), `npx eslint .` = exit 0, `npx
+openspec validate --specs` = 128 passed / 0 failed, `npx prettier
+--check` on apps/verdict + spec + PIPELINE.md + README.md + TEMPLATES.md
+= clean, `find apps -path '*/dist/index.html'` = 128, the lockfile
+registers the workspace (`grep -c 'free-astro-templates/verdict'
+package-lock.json` = 2), provenance sweeps `grep -ri colorlib apps/`
+= clean (exit 1) / filename sweep for `colorlib`/`legaledge` under
+apps/verdict = **0 files**.
+
+Verdict's three island test files (Glyph 3 + Navbar 5 + EvaluationForm 5
+= **13/13 on the first
+execution**, TDD: spec committed first, tests written before their
+components) plus the build-output test (**5 tests**, written after the
+first build with two scratch census scripts — landmark/heading/anchor/
+entity/token censuses against the real `dist/`) ran **5/5 on its first
+execution**, then **18/18 after Prettier**, then once more inside the
+gate (458 files / 2492 tests). Verdict-only coverage
+(`--coverage.include='apps/verdict/src/**'`): 100% ×4 (statements
+69/69, branches 40/40, functions 25/25, lines 61/61), "No files with
+missing coverage", 3 files fully covered.
+
+Two en-route fixes BEFORE the gate (both root causes, nothing
+weakened): (1) the first `astro check` reported 2× ts(6385) hints —
+this React types version deprecates `FormEvent`, so
+`EvaluationForm.handleSubmit` was switched to `SubmitEvent<HTMLFormElement>`
+(the `apps/archon` pattern) → 0/0/0; (2) the gate-1 ts(2532) fix above.
+Disclosure: island TDD order held; the build-output test necessarily
+follows the first build.
+
+Iteration 127 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/verdict`: TopBar / Navbar / Hero /
+  EvaluationForm / PracticeAreas / Legacy / Attorneys / Testimonials /
+  Cta / Footer): **exactly TWO `client:load` islands** ship, each with
+  genuine behaviour — `Navbar` (the dark top contact bar — phone
+  `(555) 234-5678`, `hello@verdictlaw.com`, hours `Mon - Fri: 8:00 AM -
+6:00 PM` — then the Shield tile + "Verdict" wordmark → `#home`, five
+  desktop links — Home → `#home`, About → `#about`, Practice Areas →
+  `#services`, Attorneys → `#attorneys`, Contact → `#contact` — the gold
+  "Free Consultation" pill (`sm:inline-flex`) → `#home`, the Moon/Sun
+  dark flip toggling `.dark` on `<html>` and persisting `verdict-dark` —
+  SSR-guarded so light ships — and the hamburger + `#mobile-menu` drawer
+  closing on link / CTA click) and `EvaluationForm` (the hero's whole
+  "Free Case Evaluation" glassmorphism card: Name / Email Address /
+  Phone Number / Practice Area select / Message, per-field
+  `role="alert"` validation that blocks submit until all five fields are
+  valid, then a `role="status"` confirmation naming the visitor; the six
+  practice-area options SSR in the `<select>`). Static `.astro` bands:
+  **hero** (`#home`: navy `bg-primary-900` over a picsum
+  `verdict-hero/1920/1080` backdrop at `opacity-20` + gradient overlay,
+  gold-outline "Serving clients since 1985" pill, serif two-tone H1
+  "Trusted Legal _Excellence_", both CTAs as plain markup — gold
+  "Schedule Consultation →" + white-outline "Our Practice Areas" — AV
+  Rated / 24-7 trust indicators), **practice areas** (`#services`,
+  gray-50, 6 cards incl. "Learn More" ×6 + "Talk to our team"), **legacy**
+  (`#about`, "1985 Year Founded" chip, 4 value cards, 4-stat row
+  40+/500+/98%/25+), **attorneys** (`#attorneys`, 4 seeded portraits),
+  **testimonials** (navy, 4 quote figures + "Recognized By Leading Legal
+  Publications" strip: Super Lawyers / Best Lawyers / Martindale-Hubbell
+  / Chambers USA), **cta** (4 check bullets + gold pill), **footer**
+  (`#contact`, brand blurb, 3 link columns, disclaimer, © + Privacy /
+  Terms, Component Dock credit). Tokens: navy `#102a43` scale (50–950)
+  - gold `#c9a227` scale (accent 100–700) re-declared 1:1 over the
+    shared `tokens.css` in an `@theme static` block, `@custom-variant
+dark` active, **Playfair Display + Inter** in one Google Fonts link.
+    All lucide geometry inlined via `Glyph` (islands — paths/circles/rects,
+    the top bar's Mail carries the rect body) / `Icon.astro` (static) — no
+    icon package.
+
+- Build-output census highlights (all measured with two scratch census
+  scripts): 6 sections / h1 = 1 / h2 = 5 / h3 = 18 / `<nav>` = 1,
+  2 islands (`client="load"` = 2, `role="status"` = 0, `role="alert"` =
+  0 — the success state must not ship), section ids `home` / `services` /
+  `about` / `attorneys`, `Request Free Consultation` = 2 (form button +
+  CTA band), `Verdict. All rights reserved.` = 1, `picsum.photos/seed/
+verdict-` = 5 (4 portraits + hero seed), `loading="lazy"` = 4, light
+  SSR (`class="dark` = 0), CSS carrying `#102a43` / `#0a1929` /
+  `#c9a227` / `#facc15` + both fonts with class-based `.dark` rules,
+  `colorlib` in shipped HTML = 0.
+
+- Spec `openspec/specs/template-verdict` (12 requirements / 15
+  scenarios / 10-item checklist, all `[x]`); TEMPLATES.md — "Legaledge
+  2" line 155 → `[x]`; README → 2928 total · done 162 · wip 0 · todo
+  2766; PIPELINE.md → iteration 127.
+
+## Previous gates (measured 2026-12-19, iteration 126 — `apps/coursely`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                                                  |
 | ---------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -6852,13 +6962,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Learnhub** → `apps/coursely` (react demo: componentdock-demo-coursely.surge.sh) — category "Astro"
-2. **Legaledge 2** → `apps/verdict` (react demo: componentdock-demo-verdict.surge.sh) — category "Astro"
-3. **Logitrans** → `apps/freightly` (react demo: componentdock-demo-freightly.surge.sh) — category "Astro"
+1. **Logitrans** → `apps/freightly` (react demo: componentdock-demo-freightly.surge.sh) — category "Astro"
+2. **Neuralflow** → `apps/sentient` (react demo: componentdock-demo-sentient.surge.sh) — category "Astro"
+3. **Pawpal** — DUPLICATE of the already-built `apps/groomly` (line 48 is `[x]`): mark lines 158 / 3010 `[x]` without re-building, then continue to the next `- [ ]`.
 
-2,768 entries not started (README status: total 2928 · done 160 · wip 0 ·
-todo 2768 — measured from `node scripts/readme-status.mjs` after marking
-Launchpad/blastoff done). Duplicate source lines stay
+2,766 entries not started (README status: total 2928 · done 162 · wip 0 ·
+todo 2766 — measured from `node scripts/readme-status.mjs` after marking
+Legaledge 2/verdict done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template.
 

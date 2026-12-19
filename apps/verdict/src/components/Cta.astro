@@ -1,0 +1,47 @@
+---
+/**
+ * Cta — closing white band: "Ready to Discuss Your Legal Matter?" heading,
+ * reassurance line, four check bullets, and the gold "Request Free
+ * Consultation" pill. Static `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const checkPaths = ['M20 6 9 17l-5-5']
+
+const assurances = [
+  'Free initial consultation',
+  'No obligation',
+  'completely confidential',
+  'in-person or virtual',
+]
+---
+
+<section class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-4xl px-4 text-center lg:px-8">
+    <h2 class="font-display text-3xl font-bold text-primary-900 sm:text-4xl lg:text-5xl dark:text-white">
+      Ready to Discuss Your Legal Matter?
+    </h2>
+    <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+      Schedule a free, confidential consultation with one of our experienced attorneys. We're here
+      to listen, advise, and advocate for you.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+      {assurances.map((assurance) => (
+        <span class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+          <span class="flex h-5 w-5 items-center justify-center rounded-full bg-accent-400/20 text-accent-600 dark:text-accent-400">
+            <Icon paths={checkPaths} class="h-3.5 w-3.5" />
+          </span>
+          {assurance}
+        </span>
+      ))}
+    </div>
+
+    <a
+      href="#home"
+      class="mt-10 inline-flex items-center justify-center rounded-full bg-accent-500 px-10 py-4 text-base font-semibold text-primary-950 shadow-lg shadow-accent-500/25 transition-colors hover:bg-accent-600"
+    >
+      Request Free Consultation
+    </a>
+  </div>
+</section>

@@ -1,0 +1,123 @@
+---
+/**
+ * Practice Areas — `#services` gray-50 band: eyebrow + heading + intro +
+ * six practice-area cards (icon tile, blurb, "Learn More") + the closing
+ * "Talk to our team" line. Static `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const buildingPaths = [
+  'M10 12h4',
+  'M10 8h4',
+  'M14 21v-3a2 2 0 0 0-4 0v3',
+  'M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2',
+  'M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16',
+]
+const gavelPaths = [
+  'm14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381',
+  'm16 16 6-6',
+  'm21.5 10.5-8-8',
+  'm8 8 6-6',
+  'm8.5 7.5 8 8',
+]
+const landmarkPaths = [
+  'M10 18v-7',
+  'M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z',
+  'M14 18v-7',
+  'M18 18v-7',
+  'M3 22h18',
+  'M6 18v-7',
+]
+const heartPaths = [
+  'M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5',
+]
+const fileTextPaths = [
+  'M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z',
+  'M14 2v5a1 1 0 0 0 1 1h5',
+  'M10 9H8',
+  'M16 13H8',
+  'M16 17H8',
+]
+const shieldPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+]
+
+const areas = [
+  {
+    title: 'Corporate Law',
+    blurb: 'Comprehensive legal solutions for businesses of all sizes.',
+    paths: buildingPaths,
+  },
+  {
+    title: 'Litigation',
+    blurb: 'Aggressive representation in complex civil disputes.',
+    paths: gavelPaths,
+  },
+  {
+    title: 'Real Estate',
+    blurb: 'Expert guidance in all real estate matters.',
+    paths: landmarkPaths,
+  },
+  {
+    title: 'Family Law',
+    blurb: 'Compassionate advocacy in family legal matters.',
+    paths: heartPaths,
+  },
+  {
+    title: 'Estate Planning',
+    blurb: 'Protecting your legacy for future generations.',
+    paths: fileTextPaths,
+  },
+  {
+    title: 'Criminal Defense',
+    blurb: 'Vigorous defense of your rights and freedom.',
+    paths: shieldPaths,
+  },
+]
+---
+
+<section id="services" class="bg-gray-50 py-20 lg:py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <p class="text-center text-sm font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">
+      What We Do
+    </p>
+    <h2 class="font-display mt-3 text-center text-3xl font-bold text-primary-900 sm:text-4xl lg:text-5xl dark:text-white">
+      Practice Areas
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-600 dark:text-gray-300">
+      Our attorneys bring decades of combined experience across diverse legal disciplines to serve
+      your needs.
+    </p>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {areas.map((area) => (
+        <div class="group rounded-xl border border-gray-200 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg dark:border-gray-800 dark:bg-gray-950">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent-400/15 text-accent-600 transition-colors group-hover:bg-accent-500 group-hover:text-primary-950 dark:text-accent-400">
+            <Icon paths={area.paths} class="h-6 w-6" />
+          </span>
+          <h3 class="font-display mt-5 text-xl font-bold text-primary-900 dark:text-white">
+            {area.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{area.blurb}</p>
+          <a
+            href="#services"
+            class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-600 transition-colors group-hover:text-accent-700 dark:text-accent-400"
+          >
+            Learn More
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-12 text-center text-gray-600 dark:text-gray-300">
+      Not sure which practice area fits your needs?
+      <a
+        href="#home"
+        class="font-semibold text-accent-600 underline-offset-4 hover:underline dark:text-accent-400"
+      >
+        Talk to our team
+      </a>
+      .
+    </p>
+  </div>
+</section>

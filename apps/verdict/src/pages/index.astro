@@ -1,0 +1,51 @@
+---
+/**
+ * Page shell — Playfair Display + Inter (the reference's typefaces, via one
+ * Google Fonts link), the static document title and the section composition.
+ * The page ships LIGHT by default (no `dark` class) — the Navbar island
+ * restores a persisted `verdict-dark` choice. Exactly TWO React islands
+ * ship: Navbar (top bar + drawer + dark flip) and EvaluationForm (the hero's
+ * case-evaluation validation). Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import PracticeAreas from '../components/PracticeAreas.astro'
+import Legacy from '../components/Legacy.astro'
+import Attorneys from '../components/Attorneys.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Verdict — Law Firm Template'
+const description =
+  'Verdict — a law firm landing template. Practice areas, attorneys, testimonials and a free case evaluation form.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <PracticeAreas />
+      <Legacy />
+      <Attorneys />
+      <Testimonials />
+      <Cta />
+    </main>
+    <Footer />
+  </body>
+</html>

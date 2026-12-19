@@ -1,0 +1,91 @@
+---
+/**
+ * Testimonials — navy band: eyebrow + heading + intro + four quote figures
+ * + the "Recognized By Leading Legal Publications" pill strip. Static
+ * `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const quotePaths = [
+  'M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+  'M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+]
+
+const testimonials = [
+  {
+    quote:
+      'Verdict guided us through a complex acquisition with precision and professionalism. Their strategic counsel was instrumental in securing favorable terms. I would recommend them without hesitation.',
+    author: 'Robert Williams',
+    role: 'CEO, TechVenture Inc.',
+  },
+  {
+    quote:
+      'From the first consultation, the team made me feel heard and supported. They resolved my case quickly and kept me informed at every step.',
+    author: 'Jennifer Martinez',
+    role: 'Owner, Martinez Properties',
+  },
+  {
+    quote:
+      'Exceptional attention to detail and genuine care for their clients. The outcome exceeded every expectation I had.',
+    author: 'Michael Chen',
+    role: 'Private Client',
+  },
+  {
+    quote:
+      'Professional, responsive, and thorough. Their expertise gave our family confidence during a difficult legal process.',
+    author: 'Patricia Thompson',
+    role: 'Retired Executive',
+  },
+]
+
+const recognitions = [
+  { name: 'Super Lawyers', detail: 'Top 100' },
+  { name: 'Best Lawyers', detail: '2024' },
+  { name: 'Martindale-Hubbell', detail: 'AV Preeminent' },
+  { name: 'Chambers USA', detail: 'Ranked' },
+]
+---
+
+<section class="bg-primary-900 py-20 lg:py-28 dark:bg-primary-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <p class="text-center text-sm font-bold uppercase tracking-widest text-accent-400">
+      Client Testimonials
+    </p>
+    <h2 class="font-display mt-3 text-center text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+      What Our Clients Say
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-300">
+      Our commitment to excellence is reflected in the experiences of those we've had the privilege
+      to represent.
+    </p>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {testimonials.map((testimonial) => (
+        <figure class="flex flex-col rounded-xl border border-white/10 bg-white/5 p-6">
+          <Icon paths={quotePaths} class="h-8 w-8 text-accent-400" />
+          <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-gray-300">
+            &ldquo;{testimonial.quote}&rdquo;
+          </blockquote>
+          <figcaption class="mt-5">
+            <p class="text-sm font-bold text-white">{testimonial.author}</p>
+            <p class="mt-0.5 text-xs text-gray-400">{testimonial.role}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-16 border-t border-white/10 pt-10 text-center">
+      <p class="text-xs font-bold uppercase tracking-widest text-gray-400">
+        Recognized By Leading Legal Publications
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+        {recognitions.map((recognition) => (
+          <div class="rounded-full border border-white/15 bg-white/5 px-6 py-3">
+            <p class="text-sm font-bold text-white">{recognition.name}</p>
+            <p class="text-xs text-accent-400">{recognition.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
