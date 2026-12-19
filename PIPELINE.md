@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 119 (2026-12-19). Iteration 0 = bootstrap (reference port
+- **Iteration:** 121 (2026-12-19). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -60,11 +60,184 @@
   `apps/keyhaven`; iteration 115 = `apps/podium`; iteration 116 =
   `apps/sanctuary`; iteration 117 = `apps/ticker`; iteration 118 =
   `apps/sapor`; iteration 119 = `apps/vows`; iteration 120 =
-  `apps/jobfield`.
-- **Current template:** `apps/jobfield` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/jobfield`; iteration 121 = `apps/congregate`.
+- **Current template:** `apps/congregate` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-19, iteration 120 — `apps/jobfield`)
+## Last gates (measured 2026-12-19, iteration 121 — `apps/congregate`)
+
+| Gate             | Command                                                        | Result                                                                                                                                                                                                                                  |
+| ---------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                                | 122 passed, 0 failed (all previous specs + `template-congregate`)                                                                                                                                                                       |
+| Astro check      | `npm run check` (`astro check` per app; congregate = 19 files) | 0 errors / 0 warnings / 0 hints ×122 apps + `packages/ui` `tsc --noEmit`; congregate re-measured standalone = 0/0/0 (`Result (19 files)`)                                                                                               |
+| Lint             | `npx eslint .`                                                 | exit 0 inside the gate + standalone re-run on the final tree (`ESLINT_EXIT=0`)                                                                                                                                                          |
+| Tests + coverage | `npx vitest run`                                               | 423 test files, 2333/2333 passed; coverage statements 100% (3761/3761), branches 100% (1533/1533), functions 100% (1922/1922), lines 100% (3427/3427) — "No files with missing coverage", 316 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                                | exit 0; all 122 apps built (`find apps -path '*/dist/index.html'` = 122); `apps/congregate` 1 page → `dist/index.html` (41,335 B)                                                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 06:06:36` → `GATE_END 06:44:09` ≈ 37.6 min; vitest
+`Start 06:39:32`, `Duration 276.17s` — the lockfile change re-triggered
+Vite's dependency re-optimization per app, which stretched the check
+phase). The FIRST gate attempt passed — no gate was ever weakened or
+re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status)
+was edited during the gate window; none of the four gates reads those
+files. Standalone re-runs after the gate: congregate `npx astro check` =
+0/0/0 (19 files), `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 122 passed / 0 failed, `npx prettier --check` on
+apps/congregate + spec + TEMPLATES.md + README.md + PIPELINE.md = clean,
+`find apps -path '*/dist/index.html'` = 122, the lockfile registers the
+workspace (`grep -c 'free-astro-templates/congregate' package-lock.json`
+= 2), provenance sweeps `grep -ri -e colorlib -e hopefoundation
+apps/congregate` (excl. node_modules/dist/.astro) = **0 hits** (exit 1)
+/ filename sweep = **0 files**.
+
+Congregate's three test files (19 tests) were run standalone first: the
+two island files (Glyph 2 + Navbar 8 = **10/10 on their first
+execution**) and the build-output test (**9/9 on its first execution** —
+every assertion was measured against the real `dist/` with a scratch
+census script plus two follow-up probes before the file was written),
+**19/19 after Prettier + rebuild** (coverage 100% ×4, "No files with
+missing coverage", 2 files fully covered), then once more inside the gate
+(423 files / 2333 tests).
+
+Iteration 121 build-output gotchas (assertions vs the real `dist/`):
+
+- Exactly **ONE `client:load` island** ships (Navbar) — `astro-island` =
+  `client="load"` = `props="{}"` = 1, `role="status"` = 0,
+  `aria-expanded="false"` = 1 (the hamburger) / `"true"` = 0,
+  `data-variant="transparent"` = 1 / `"solid"` = 0, closed hamburger
+  Menu `d="M4 5h16"` = 1 / X `d="M18 6 6 18"` = 0, light SSR Moon path
+  = 1 / Sun `r="4"` circle = 0, the drawer ships
+  `id="mobile-menu" class="… lg:hidden hidden"` (twMerge keeps both),
+  `aria-label="Congregate home"` = 2 (island wordmark + footer brand).
+- Landmark/copy census: sections = **7** (hero, service times, what to
+  expect, watch & listen, get involved, stories, CTA — the footer is
+  `<footer>` and the fixed header is the island), h1 = 1, h2 = 6, h3 =
+  **19** (service cards 3 + features 4 + messages 4 + connect 4 + footer
+  columns 3 + footer contact 1), h4/h5/h6 = 0, `<nav>` = 1, `<ul>` = 4,
+  `<li>` = 15, `<figure>` = `<blockquote` = 3.
+- Images: 8 `<img>` (hero + 4 message thumbnails + 3 avatars) — **7
+  `loading="lazy"` + 1 `eager`** (the hero, as the reference), **0
+  preloads**; `/1920/1080` = 1, `/800/450` = 4, `/200/200` = 3, all
+  seeded `picsum.photos/seed/congregate-<n>`.
+- Anchor census (measured): `#home` = **16** (navbar wordmark + footer
+  brand + 12 column links + 2 legal) with `id="home"` = 1 (the hero),
+  `#watch` = 6, `#service-times` = 6, `#connect` = 5, `#about` = 2,
+  `#give` = 2, `href="#"` = **0** (the reference has no dead anchors),
+  `target="_blank"` = 4 (3 footer socials + Get Directions),
+  `rel="noreferrer"` = 4, `mailto:` = 1, `tel:` = 1.
+- Copy: `Plan Your Visit` flat = **6** (navbar ×2, hero, the connect
+  card h3, the CTA band, the footer Visit column) with
+  `>Plan Your Visit</a>` = 4 and `Plan Your Visit<svg` = 1 (text before
+  icon, exactly like the JSX); icon-then-text adjacency ships with no
+  space, also exactly like the JSX (`</svg>Plan Your Visit`,
+  `</svg>Watch Online`, `</svg>Watch Live Every Sunday`,
+  `Find a Group<svg`, `Scroll<svg` = 1 each); `More templates at <a` = 1
+  / `More templates at<a` = 0, `© 2026 Congregate. All rights reserved.`
+  = 1, `hello@congregate.church` = 2, `Hope City Kids` = 1 (carried
+  design copy, byte-identical to the React reference), `Congregate` flat
+  = 13.
+- Entity census: exactly **3 `&amp;`** ship — all authored
+  (`Watch &amp; Listen`, `9:00 AM &amp; 11:00 AM`,
+  `In-person &amp; Online`). `.astro` literal text does **not** escape a
+  bare `&`: the first draft authored bare and shipped raw `&` in the two
+  service values; fixed to the entity form (root cause, before any gate)
+  after the census measured it. Apostrophes ship in two forms: **raw** in
+  `.astro` literal text (9) and `&#39;` in frontmatter expressions (6);
+  `&quot;` = 6 (the island's `opts` JSON only); the testimonial quotes
+  ship the authored `&ldquo;` ×3 (raw `“` = 0, `&rsquo;`/`’` = 0).
+- Geometry counts: Church path ×2 (navbar island + footer), Clock
+  `r="10"` circle + path ×1 each, CalendarDays
+  `<rect x="3" y="3" width="18" height="18" rx="2"` ×1, MapPin path +
+  `r="3"` circle = **4** each (service card + Get Directions + connect
+  card + footer), Users path + `r="4"` circle ×2 each, Music path ×1 +
+  two circles, BookOpen ×1, Sparkles path + `r="2"` circle ×1, Heart ×1,
+  ChevronRight = **5** (Next Steps card icon + 4 connect-card links),
+  ArrowRight tail/head ×2 each, ArrowDown ×1, Play ×2 (hero Watch Online
+  - Watch Live CTA), Mail path + rect ×1 each, Phone ×1, the three footer
+    brand marks ×1 each, `aria-label` Facebook/Instagram/YouTube = 1 each.
+- Four shared-component class sets resolved with the repo's real
+  `tailwind-merge` (scratch script, packages/ui ButtonLink `cn` order)
+  and asserted verbatim, each = 1: hero primary (`px-8 py-4 text-lg`),
+  CTA-band primary (`px-6 py-3 text-sm`), the navbar desktop
+  `lg:inline-flex` CTA, and the Get Directions link (a two-string `cn` in
+  the reference). Both ButtonLink uses live in static bands, so they ship
+  as plain anchors — the island renders no shared component.
+- Head: one Google Fonts link — the single family ships
+  `?family=Outfit:…` (so `&family=` = 0 / `&amp;family=` = 0), raw
+  `&display=swap` = 1, 2 preconnects, `<html lang="en">`,
+  `class="dark` = **0** (light until the toggle flips it).
+- CSS (25,129 B): the amber brand scale (`#f59e0b` ×2, `#d97706`,
+  `#fffbeb`, `#fef3c7`, `#b45309`, `#78350f`), the charcoal neutral
+  (`#1a1a1a` ×3, `#383838`, `#f7f7f7`) and the cream tint (`#fefdfb`)
+  ship; the shared indigo (`#6366f1` / `#4f46e5` / `#eef2ff`) and the
+  shared `Inter` are **absent** (the app's `@theme static` block
+  re-declares every shared primary key with the amber values, exactly
+  like the React port), `Outfit` present, and the class-based
+  `.dark\:bg-charcoal-900` / `.dark\:bg-charcoal-800` /
+  `.dark\:text-white` variants are active.
+
+Iteration 121 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/congregate`: Navbar / Hero / ServiceTimes /
+  WhatToExpect / WatchListen / GetInvolved / Stories / CtaStats / Footer
+  / social-icons): **exactly ONE `client:load` island** ships — `Navbar`
+  (Church tile + "Congregate" wordmark → `#home`, four desktop links
+  About/Watch/Connect/Give → section anchors, the amber "Plan Your Visit"
+  link (`lg:inline-flex`) → `#service-times`, the Moon/Sun dark flip
+  toggling `.dark` on `<html>` and persisting `congregate-dark` —
+  SSR-guarded so light ships — the hamburger + `#mobile-menu` drawer
+  closing on link/CTA click, and the reference's scroll-driven
+  `data-variant` transparent → solid flip past scrollY > 10). Static
+  `.astro` bands: **hero** (`#home`: `min-h-screen bg-charcoal-900`,
+  seeded eager `congregate-1/1920/1080` at `opacity-60` under
+  `bg-black/40`, h1 "Everyone is welcome here.", the two CTAs — the
+  primary carrying the resolved ButtonLink set as plain markup — and the
+  SCROLL + ArrowDown indicator), **service times** (`#service-times`:
+  cream section, Sunday "9:00 AM & 11:00 AM" / Wednesday "7:00 PM" cards,
+  Our Location card + Get Directions → external maps link), **what to
+  expect** (`#about`: "You're Invited" + 4 feature cards), **watch &
+  listen** (`#watch`: 4 message cards with duration badges + "View All
+  Messages" + "Watch Live Every Sunday"), **get involved** (`#connect`:
+  4 cards with icon tiles + section-anchor links), **stories** (3
+  `<figure>` testimonials with `&ldquo;` quotes and seeded round
+  avatars), **CTA** (`#give`: "Your story isn't over." + both CTAs + the
+  static `<dl>` stats row — the reference has no count-up) and **footer**
+  (`bg-charcoal-900`: brand → `#home`, blurb, 3 socials → external,
+  Visit/Connect/Resources columns, Contact row with amber icons, © bar +
+  legal, `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`).
+- Tokens (from the React port's `index.css`, re-probed live at prep):
+  amber primary `#fffbeb` → `#78350f` (500 `#f59e0b` brand/button fill,
+  600 `#d97706` hover), custom charcoal scale `#f7f7f7` → `#1a1a1a`,
+  cream `#fefdfb`, `@theme static` (the shared indigo primary
+  re-declared away 1:1 with amber, exactly like the React port) +
+  `@custom-variant dark` **active**, **Outfit** 300–800 in one Google
+  Fonts link; markup uses Tailwind's built-in `amber-*` utilities as the
+  React app does. Live re-probe at prep:
+  `https://preview.colorlib.com/theme/hopefoundation/` → **HTTP 200**,
+  49,631 B `text/html` (the exact size the React prep recorded);
+  stylesheet `Base.CWHfKze-.css` → 45,227 B sha256
+  `fb595f78cd33b4ad0789ec906dfce6e1f7fd08bf35358892cc95ae0b3a84d276`
+  — byte-identical to the hash the React spec recorded — carrying amber
+  (`#f59e0b` ×13, `#d97706` ×10), charcoal (`#1a1a1a` ×8, `#383838` ×11),
+  cream (`#fefdfb` ×1, `#f7f7f7` ×3) and `font-family:Outfit`, with the
+  shared indigo (`#6366f1`/`#4f46e5`/`#eef2ff`) = 0 — the port follows
+  the React app 1:1.
+- Carried design copy disclosure: `Hope City Kids` (footer Resources
+  column, 1 hit) ships exactly as the React reference ships it — it is
+  the design's own ministry name, not the source template's name (the
+  provenance sweeps for `colorlib` and `hopefoundation` are 0 hits /
+  0 filenames; the source name never appears in `apps/congregate`).
+- Spec `openspec/specs/template-congregate` (14 requirements / 17
+  scenarios / 18-item checklist, all `[x]`); TEMPLATES.md — "Hopefoundation"
+  appears 3×, line 149 → `[x]`, duplicates 1349 / 3001 stay `[ ]`;
+  README → 2928 total · done 156 · wip 0 · todo 2772; PIPELINE.md →
+  iteration 121.
+
+## Previous gates (measured 2026-12-19, iteration 120 — `apps/jobfield`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                |
 | ---------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
