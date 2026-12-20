@@ -121,10 +121,10 @@ insurance company website template).
     `bg-gray-900`.
   - Font: **Manrope** (400–800) via one Google Fonts link.
   - `.text-gradient` utility: `linear-gradient(to right,
-    var(--color-primary-600), var(--color-accent-600))` for the
+var(--color-primary-600), var(--color-accent-600))` for the
     typewriter tail.
   - Shapes: CTAs `rounded-lg` (NOT pill) with `shadow-lg
-    shadow-primary-600/25`; nav CTA pill; cards `rounded-2xl`; kickers
+shadow-primary-600/25`; nav CTA pill; cards `rounded-2xl`; kickers
     `rounded-full bg-primary-100 px-3 py-1 text-sm` (green
     `bg-accent-100` for the calculator).
 - **Recreation decisions:** no photography in the reference — the icon

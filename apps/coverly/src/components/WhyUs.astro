@@ -1,0 +1,80 @@
+---
+/**
+ * WhyUs — the `#why-us` band: blue kicker pill, heading, blurb and the
+ * four value cards with green icon tiles. Static `.astro`, no JS.
+ */
+import Icon from './Icon.astro'
+
+interface IconGeometry {
+  paths: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string }[]
+  rects?: readonly { x: string; y: string; width: string; height: string; rx?: string }[]
+}
+
+const reasons: readonly (IconGeometry & { title: string; blurb: string })[] = [
+  {
+    title: 'Save Up to 35%',
+    blurb:
+      'Bundle your policies and enjoy multi-line discounts without sacrificing coverage quality.',
+    paths: [
+      'M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z',
+      'M16 10h.01',
+      'M2 8v1a2 2 0 0 0 2 2h1',
+    ],
+  },
+  {
+    title: 'Claims in 24 Hours',
+    blurb: 'Our digital claims process gets you an answer within one business day — no runaround.',
+    paths: ['M10 2L14 2', 'M12 14L15 11'],
+    circles: [{ cx: '12', cy: '14', r: '8' }],
+  },
+  {
+    title: 'Personal Advisors',
+    blurb:
+      'A dedicated licensed advisor reviews your coverage every year and adjusts it to your life.',
+    paths: ['m16 11 2 2 4-4', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'],
+    circles: [{ cx: '9', cy: '7', r: '4' }],
+  },
+  {
+    title: 'Digital First',
+    blurb: 'Manage policies, file claims, and chat with support right from your phone, anytime.',
+    paths: ['M12 18h.01'],
+    rects: [{ x: '5', y: '2', width: '14', height: '20', rx: '2' }],
+  },
+] as const
+---
+
+<section id="why-us" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
+        Why ShieldGuard
+      </span>
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        The Smart Choice for Coverage
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        Fifty thousand families already trust us with what matters most. Here is why.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {reasons.map((reason) => (
+        <article class="rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-800 dark:bg-gray-900">
+          <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-accent-600/10 text-accent-600 dark:bg-accent-600/20 dark:text-accent-400">
+            <Icon
+              paths={reason.paths}
+              circles={reason.circles}
+              rects={reason.rects}
+              class="h-6 w-6"
+            />
+          </span>
+          <h3 class="mt-4 text-lg font-semibold text-gray-900 dark:text-white">{reason.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {reason.blurb}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
