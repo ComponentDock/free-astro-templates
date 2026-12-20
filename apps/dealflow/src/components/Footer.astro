@@ -1,0 +1,80 @@
+---
+/**
+ * Footer — `bg-gray-900` band: brand + blurb, phone + email, the Product /
+ * Company / Support columns (links → `#`, the reference's dead anchors),
+ * copyright + legal links, and the Component Dock credit line. Static
+ * `.astro` markup.
+ */
+import Icon from './Icon.astro'
+
+const workflowPaths = ['M7 11v4a2 2 0 0 0 2 2h4']
+const workflowRects = [
+  { x: '3', y: '3', width: '8', height: '8', rx: '2' },
+  { x: '13', y: '13', width: '8', height: '8', rx: '2' },
+]
+
+const columns = [
+  { title: 'Product', links: ['Pipeline', 'Contacts', 'Analytics', 'Automation'] },
+  { title: 'Company', links: ['About', 'Careers', 'Blog', 'Press'] },
+  { title: 'Support', links: ['Help Center', 'API Docs', 'Status', 'Contact'] },
+] as const
+
+const legalLinks = ['Privacy Policy', 'Terms of Service', 'Style Guide'] as const
+---
+
+<footer class="bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <a href="#home" class="flex items-center gap-2" aria-label="Dealflow home">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600 text-white">
+            <Icon paths={workflowPaths} rects={workflowRects} class="h-4 w-4" />
+          </span>
+          <span class="text-xl font-bold tracking-tight text-white">Dealflow</span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-gray-400">
+          Smart CRM that closes deals. AI-powered sales platform for modern teams to manage
+          pipelines, automate outreach, and drive revenue growth.
+        </p>
+        <div class="mt-6 flex flex-col gap-1 text-sm text-gray-400">
+          <span>(555) 234-5678</span>
+          <span>sales@dealflow.app</span>
+        </div>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-gray-300">
+            {column.title}
+          </h2>
+          <ul class="mt-4 flex flex-col gap-3">
+            {column.links.map((link) => (
+              <li>
+                <a href="#" class="text-sm text-gray-500 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-8 sm:flex-row">
+      <p class="text-sm text-gray-500">© 2026 Dealflow. All rights reserved.</p>
+      <div class="flex gap-6">
+        {legalLinks.map((link) => (
+          <a href="#" class="text-sm text-gray-500 transition-colors hover:text-white">
+            {link}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

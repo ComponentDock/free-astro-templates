@@ -1,0 +1,62 @@
+---
+/**
+ * Page shell — Inter (the reference's typeface, via one Google Fonts link,
+ * 300–800), the static document title and the section composition. The
+ * page ships LIGHT by default (no `dark` class) — the Navbar island
+ * restores a persisted `dealflow-dark` choice. Exactly SIX React islands
+ * ship: Navbar (drawer + dark flip), Testimonials (carousel), Faq
+ * (accordion), Contact (form validation), CookieBanner (dismiss) and
+ * BackToTop (scroll visibility). Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Features from '../components/Features.astro'
+import Testimonials from '../components/Testimonials'
+import Contact from '../components/Contact'
+import Faq from '../components/Faq'
+import CtaBanner from '../components/CtaBanner.astro'
+import Footer from '../components/Footer.astro'
+import CookieBanner from '../components/CookieBanner'
+import BackToTop from '../components/BackToTop'
+
+const title = 'Dealflow — CRM Template'
+const description =
+  'Dealflow — a sales CRM template. AI-powered pipeline management, contact management, email automation, sales analytics and lead scoring for modern sales teams.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <Navbar client:load />
+    <main id="main">
+      <Hero />
+      <Features />
+      <Testimonials client:load />
+      <Contact client:load />
+      <Faq client:load />
+      <CtaBanner />
+    </main>
+    <Footer />
+    <CookieBanner client:load />
+    <BackToTop client:load />
+  </body>
+</html>

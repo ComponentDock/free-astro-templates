@@ -1,0 +1,130 @@
+---
+/**
+ * Features — `#features`: the gray-50 band with the "Everything You Need
+ * to Sell Smarter" heading and the six feature cards (icon tile + title +
+ * blurb). Static `.astro` markup; lucide geometry (KanbanSquare,
+ * ContactRound, Send, BarChart3, Users, BrainCircuit) via Icon.
+ */
+import Icon from './Icon.astro'
+
+const kanbanPaths = ['M8 7v7', 'M12 7v4', 'M16 7v9']
+const kanbanRects = [{ x: '3', y: '3', width: '18', height: '18', rx: '2' }]
+const contactPaths = ['M16 2v2', 'M17.915 21a6 6 0 10-12 0', 'M8 2v2']
+const contactCircles = [{ cx: '12', cy: '11', r: '4' }]
+const contactRects = [{ x: '3', y: '3', width: '18', height: '18', rx: '2' }]
+const sendPaths = [
+  'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z',
+  'm21.854 2.147-10.94 10.939',
+]
+const chartPaths = ['M3 3v16a2 2 0 0 0 2 2h16', 'M18 17V9', 'M13 17V5', 'M8 17v-3']
+const usersPaths = [
+  'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+  'M16 3.128a4 4 0 0 1 0 7.744',
+  'M22 21v-2a4 4 0 0 0-3-3.87',
+]
+const usersCircles = [{ cx: '9', cy: '7', r: '4' }]
+const brainPaths = [
+  'M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z',
+  'M9 13a4.5 4.5 0 0 0 3-4',
+  'M6.003 5.125A3 3 0 0 0 6.401 6.5',
+  'M3.477 10.896a4 4 0 0 1 .585-.396',
+  'M6 18a4 4 0 0 1-1.967-.516',
+  'M12 13h4',
+  'M12 18h6a2 2 0 0 1 2 2v1',
+  'M12 8h8',
+  'M16 8V5a2 2 0 0 1 2-2',
+]
+const brainCircles = [
+  { cx: '16', cy: '13', r: '.5' },
+  { cx: '18', cy: '3', r: '.5' },
+  { cx: '20', cy: '21', r: '.5' },
+  { cx: '20', cy: '8', r: '.5' },
+]
+
+const features = [
+  {
+    title: 'Pipeline Management',
+    description:
+      'Visualize your entire sales pipeline with drag-and-drop deal stages, custom workflows, and real-time revenue forecasting at a glance.',
+    paths: kanbanPaths,
+    circles: [],
+    rects: kanbanRects,
+  },
+  {
+    title: 'Contact Management',
+    description:
+      'Centralize all customer data with rich contact profiles, interaction history, company hierarchies, and automated data enrichment.',
+    paths: contactPaths,
+    circles: contactCircles,
+    rects: contactRects,
+  },
+  {
+    title: 'Email Automation',
+    description:
+      'Create personalized email sequences, track opens and clicks, and automate follow-ups based on prospect behavior and engagement.',
+    paths: sendPaths,
+    circles: [],
+    rects: [],
+  },
+  {
+    title: 'Sales Analytics',
+    description:
+      'Make data-driven decisions with customizable dashboards, win/loss analysis, team performance metrics, and revenue forecasting.',
+    paths: chartPaths,
+    circles: [],
+    rects: [],
+  },
+  {
+    title: 'Team Collaboration',
+    description:
+      'Assign leads, share notes, coordinate handoffs, and keep your entire sales team aligned with built-in collaboration tools.',
+    paths: usersPaths,
+    circles: usersCircles,
+    rects: [],
+  },
+  {
+    title: 'AI Lead Scoring',
+    description:
+      'Prioritize your highest-value prospects with machine learning models that analyze engagement patterns and predict deal outcomes.',
+    paths: brainPaths,
+    circles: brainCircles,
+    rects: [],
+  },
+] as const
+---
+
+<section
+  id="features"
+  class="border-y border-gray-200 bg-gray-50 py-20 dark:border-gray-800 dark:bg-gray-950"
+>
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        Everything You Need to Sell Smarter
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        A complete suite of sales tools designed to help your team close more deals, build stronger
+        relationships, and grow revenue predictably.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <div class="rounded-xl border border-gray-200 bg-white p-6 transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+          <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-primary-600/10 text-primary-600 dark:bg-primary-600/20 dark:text-primary-400">
+            <Icon
+              paths={feature.paths}
+              circles={feature.circles}
+              rects={feature.rects}
+              class="h-5 w-5"
+            />
+          </span>
+          <h3 class="mt-4 text-lg font-semibold text-gray-900 dark:text-white">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {feature.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

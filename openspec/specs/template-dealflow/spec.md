@@ -33,7 +33,7 @@ sales / CRM platform website template).
      "Start Free Trial" pill → `#contact` (`lg:inline-flex`), hamburger +
      `#mobile-menu` drawer (link and CTA clicks close it).
   2. Hero (`id="home"`, `bg-gradient-to-b from-gray-950 via-blue-950/30
-     to-gray-950`): trust badge "Trusted by 10,000+ sales teams worldwide",
+to-gray-950`): trust badge "Trusted by 10,000+ sales teams worldwide",
      H1 "Close More Deals with AI-Powered CRM" ("AI-Powered CRM" in
      primary-400), subtext, "Start Free Trial" / "Book a Demo" pills →
      `#contact`, a stats `dl` (10K+ Teams Worldwide, 50M+ Deals Tracked,
@@ -76,7 +76,7 @@ sales / CRM platform website template).
   9. Cookie banner (island): fixed `role="region"` "Cookie consent" card
      with Decline / Accept All — both dismiss it; SSR ships it visible.
   10. Back-to-top (island): round button that appears past `scrollY >
-      400` and smooth-scrolls to the top; SSR ships nothing (reference
+400` and smooth-scrolls to the top; SSR ships nothing (reference
       renders null below the threshold).
 - **Design tokens (measured from the React reference's `index.css`):**
   - Brand primary (blue): `#eff6ff` (50) → `#172554` (950); primary-600
