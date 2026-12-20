@@ -1,0 +1,50 @@
+---
+/**
+ * TrustRow — four icon/title/blurb trust items on the gray-50 band. Static
+ * markup; reveal via `Reveal.astro`.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+import { badgeCheckPaths, leafPaths, shieldCheckPaths, starPaths } from './glyphs'
+
+const items = [
+  {
+    title: 'Fully Insured',
+    blurb: 'Up to $2M liability coverage for complete peace of mind.',
+    paths: shieldCheckPaths,
+  },
+  {
+    title: 'Background Checked',
+    blurb: 'Every team member passes thorough background screening.',
+    paths: badgeCheckPaths,
+  },
+  {
+    title: 'Eco-Friendly',
+    blurb: 'Green-certified products safe for kids, pets, and the planet.',
+    paths: leafPaths,
+  },
+  {
+    title: 'Satisfaction Guaranteed',
+    blurb: "Not happy? We'll re-clean for free within 24 hours.",
+    paths: starPaths,
+  },
+] as const
+---
+
+<section class="border-y border-gray-100 bg-gray-50 dark:border-gray-800 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    {items.map(({ title, blurb, paths }, index) => (
+      <Reveal delay={index * 100}>
+        <div class="flex items-start gap-4">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900/60 dark:text-primary-300">
+            <Icon paths={paths} class="h-6 w-6" />
+          </span>
+          <div>
+            <h3 class="text-base font-bold text-gray-900 dark:text-white">{title}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{blurb}</p>
+          </div>
+        </div>
+      </Reveal>
+    ))}
+  </div>
+</section>

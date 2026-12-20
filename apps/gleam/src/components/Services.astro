@@ -1,0 +1,85 @@
+---
+/**
+ * Services — the gray-50 services grid: heading block + six icon cards.
+ * Static markup; reveal via `Reveal.astro`.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+import {
+  brushPaths,
+  building2Paths,
+  homePaths,
+  recyclePaths,
+  rulerPaths,
+  sofaPaths,
+} from './glyphs'
+
+const services = [
+  {
+    title: 'Regular Cleaning',
+    blurb:
+      'Weekly, bi-weekly, or monthly visits to keep your home consistently fresh, tidy, and welcoming for your family.',
+    paths: homePaths,
+  },
+  {
+    title: 'Deep Cleaning',
+    blurb:
+      'An intensive top-to-bottom clean that reaches every corner, baseboard, and hidden surface for a like-new feeling.',
+    paths: brushPaths,
+  },
+  {
+    title: 'Move-In/Out Cleaning',
+    blurb:
+      'Comprehensive cleaning before you settle in or after you move out, helping you get your full deposit back.',
+    paths: sofaPaths,
+  },
+  {
+    title: 'Commercial Cleaning',
+    blurb:
+      'Flexible office and retail cleaning schedules tailored to your business hours and specific requirements.',
+    paths: building2Paths,
+  },
+  {
+    title: 'Post-Construction',
+    blurb:
+      'Dust, debris, and residue removal after renovations or new construction, making your space move-in ready.',
+    paths: rulerPaths,
+  },
+  {
+    title: 'Green Cleaning',
+    blurb:
+      '100% eco-friendly products that are safe for children, pets, and the environment without sacrificing cleaning power.',
+    paths: recyclePaths,
+  },
+] as const
+---
+
+<section id="services" class="bg-gray-50 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8 lg:py-20">
+    <Reveal>
+      <p class="text-center text-sm font-bold uppercase tracking-wider text-primary-600">
+        Our Services
+      </p>
+      <h2 class="mt-2 text-center text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+        Cleaning Services for Every Need
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center text-base text-gray-600 dark:text-gray-400">
+        From weekly home cleanings to large-scale commercial projects, we have the team and
+        expertise to handle it all.
+      </p>
+    </Reveal>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map(({ title, blurb, paths }, index) => (
+        <Reveal delay={index * 100}>
+          <div class="h-full rounded-2xl border border-gray-200 bg-white p-6 transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-600 dark:bg-primary-900/60 dark:text-primary-300">
+              <Icon paths={paths} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-4 text-lg font-bold text-gray-900 dark:text-white">{title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{blurb}</p>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
