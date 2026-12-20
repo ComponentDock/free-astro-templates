@@ -1,0 +1,146 @@
+---
+/**
+ * Footer — the `bg-stone-900` footer: the "Join Us in Prayer" strip, brand
+ * column (Mountain tile + "Hush" → `#home`, blurb, contact list), the
+ * EXPERIENCE / EXPLORE / CONNECT link columns, the Daily Office schedule,
+ * the verse + copyright bar and the Component Dock credit. Static markup.
+ */
+import Icon from './Icon.astro'
+
+const mountainPaths = ['m8 3 4 8 5-5 5 15H2L8 3z']
+
+const prayerTimes = [
+  { name: 'Lauds', time: '6:30 AM' },
+  { name: 'Midday Prayer', time: '12:00 PM' },
+  { name: 'Vespers', time: '5:30 PM' },
+  { name: 'Compline', time: '8:30 PM' },
+]
+
+const experienceLinks = ['Retreats', 'Spiritual Direction', 'Day Visits', 'Group Bookings']
+const exploreLinks = ['Sacred Spaces', 'Daily Office', 'Our Story', 'Resources']
+const connectLinks = ['Contact Us', 'Newsletter', 'Donate', 'Volunteer']
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-stone-900 text-stone-300">
+  {/* Join us in prayer strip */}
+  <div class="border-b border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-center gap-4 px-4 py-10 text-center lg:flex-row lg:justify-between lg:px-8">
+      <p class="font-heading text-xl font-medium text-white">Join Us in Prayer</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm">
+        {prayerTimes.map((prayer) => (
+          <p>
+            <span class="text-stone-500">{prayer.name}</span>
+            <span class="mx-2 text-stone-600">·</span>
+            <span class="text-stone-200">{prayer.time}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-4 pt-16 pb-8 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-12">
+      {/* Brand */}
+      <div class="lg:col-span-4">
+        <a href="#home" class="flex items-center gap-2" aria-label="Hush home">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-600 text-white">
+            <Icon paths={mountainPaths} class="h-4 w-4" />
+          </span>
+          <span class="font-heading text-xl font-semibold text-white">
+            Hush
+            <span class="mt-0.5 block text-[10px] font-medium tracking-widest text-stone-500 uppercase">
+              A Sanctuary for the Soul
+            </span>
+          </span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-stone-400">
+          A contemplative retreat in the mountains — eighty acres of forest and meadow set apart for
+          rest, prayer, and spiritual direction.
+        </p>
+        <ul class="mt-6 space-y-2 text-sm text-stone-400">
+          <li>welcome@hushretreat.org</li>
+          <li>(555) 234-5678</li>
+          <li>1247 Monastery Road, Cedar Valley, OR 97330</li>
+        </ul>
+      </div>
+
+      {/* Link columns */}
+      <div class="grid gap-8 sm:grid-cols-3 lg:col-span-5">
+        <div>
+          <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Experience</h3>
+          <ul class="mt-4 space-y-3">
+            {experienceLinks.map((link) => (
+              <li>
+                <a
+                  href="#retreats"
+                  class="text-sm text-stone-400 transition-colors hover:text-white"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Explore</h3>
+          <ul class="mt-4 space-y-3">
+            {exploreLinks.map((link) => (
+              <li>
+                <a href="#spaces" class="text-sm text-stone-400 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Connect</h3>
+          <ul class="mt-4 space-y-3">
+            {connectLinks.map((link) => (
+              <li>
+                <a
+                  href="#connect"
+                  class="text-sm text-stone-400 transition-colors hover:text-white"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Prayer schedule */}
+      <div class="lg:col-span-3">
+        <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Daily Office</h3>
+        <p class="mt-4 text-sm text-stone-400">
+          All are welcome in the chapel, every day of the year.
+        </p>
+        <ul class="mt-4 space-y-3 text-sm text-stone-400">
+          {prayerTimes.map((prayer) => (
+            <li class="flex justify-between border-b border-white/10 pb-2">
+              <span>{prayer.name}</span>
+              <span class="text-stone-200">{prayer.time}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    {/* Bottom bar */}
+    <div class="mt-14 border-t border-white/10 pt-8 text-center">
+      <p class="font-heading text-lg text-stone-400 italic">
+        &ldquo;Come to me, all you who are weary and burdened, and I will give you rest.&rdquo;
+      </p>
+      <p class="mt-4 text-sm text-stone-500">© {year} Hush Retreat. All rights reserved.</p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

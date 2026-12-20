@@ -1,0 +1,110 @@
+---
+/**
+ * Practices — the `#practices` band: eyebrow, H2 and the six contemplative
+ * practice cards (Compass / BookOpen / Footprints / CircleDot / Eye / Pause
+ * tiles). Static markup.
+ */
+import Reveal from './Reveal.astro'
+import Icon from './Icon.astro'
+
+interface Practice {
+  icon: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string }[]
+  rects?: readonly { x: string; y: string; width: string; height: string; rx?: string }[]
+  title: string
+  blurb: string
+}
+
+const practices: Practice[] = [
+  {
+    icon: [
+      'm16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z',
+    ],
+    circles: [{ cx: '12', cy: '12', r: '10' }],
+    title: 'Centering Prayer',
+    blurb: "A method of silent prayer that rests in God's presence beyond thoughts and words.",
+  },
+  {
+    icon: [
+      'M12 5v16',
+      'M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z',
+    ],
+    title: 'Lectio Divina',
+    blurb: 'A slow, prayerful reading of scripture — read, meditate, respond, and rest.',
+  },
+  {
+    icon: [
+      'M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z',
+      'M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z',
+      'M16 17h4',
+      'M4 13h4',
+    ],
+    title: 'Walking Meditation',
+    blurb: 'A mindful walk along forest trails, attending to each step as an act of prayer.',
+  },
+  {
+    icon: [],
+    circles: [
+      { cx: '12', cy: '12', r: '1' },
+      { cx: '12', cy: '12', r: '10' },
+    ],
+    title: 'Labyrinth Walk',
+    blurb: 'An ancient winding path through the meadow, a pilgrimage in miniature.',
+  },
+  {
+    icon: [
+      'M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0',
+    ],
+    circles: [{ cx: '12', cy: '12', r: '3' }],
+    title: 'Examen',
+    blurb: 'An evening review of the day, noticing where God was present and giving thanks.',
+  },
+  {
+    icon: [],
+    rects: [
+      { x: '14', y: '3', width: '5', height: '18', rx: '1' },
+      { x: '5', y: '3', width: '5', height: '18', rx: '1' },
+    ],
+    title: 'Silent Sitting',
+    blurb: 'Simply being still before God — no agenda, no words, just presence.',
+  },
+]
+---
+
+<section id="practices" class="bg-stone-100 py-20 lg:py-28 dark:bg-stone-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-medium tracking-wider text-primary-600 uppercase dark:text-primary-400">
+        Contemplative Practices
+      </p>
+      <h2 class="font-heading mt-3 text-3xl font-light text-stone-900 sm:text-4xl lg:text-5xl dark:text-white">
+        Ancient Paths to the Present
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-stone-600 dark:text-stone-300">
+        Time-tested ways of attending to God, offered daily and taught by our community.
+      </p>
+    </Reveal>
+
+    <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {practices.map((practice, index) => (
+        <Reveal
+          delay={index * 80}
+          class="rounded-2xl bg-white p-8 shadow-soft transition-shadow hover:shadow-soft-lg dark:bg-stone-950"
+        >
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900 dark:text-primary-300">
+            <Icon
+              paths={practice.icon}
+              circles={practice.circles}
+              rects={practice.rects}
+              class="h-6 w-6"
+            />
+          </span>
+          <h3 class="font-heading mt-6 text-xl font-semibold text-stone-900 dark:text-white">
+            {practice.title}
+          </h3>
+          <p class="mt-3 leading-relaxed text-stone-600 dark:text-stone-400">{practice.blurb}</p>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>

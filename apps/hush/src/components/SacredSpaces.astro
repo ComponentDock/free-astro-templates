@@ -1,0 +1,96 @@
+---
+/**
+ * SacredSpaces — the `#spaces` band: eyebrow, H2 and the four grounds cards
+ * (Building2 / CircleDot / Flower2 / Trees tiles). Static markup.
+ */
+import Reveal from './Reveal.astro'
+import Icon from './Icon.astro'
+
+interface Space {
+  icon: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string }[]
+  title: string
+  blurb: string
+}
+
+const spaces: Space[] = [
+  {
+    icon: [
+      'M10 12h4',
+      'M10 8h4',
+      'M14 21v-3a2 2 0 0 0-4 0v3',
+      'M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2',
+      'M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16',
+    ],
+    title: 'The Chapel',
+    blurb:
+      'A simple stone chapel seating forty, host to the daily offices. Candle lighting offered from 5:30 AM to 10:00 PM.',
+  },
+  {
+    icon: [],
+    circles: [
+      { cx: '12', cy: '12', r: '1' },
+      { cx: '12', cy: '12', r: '10' },
+    ],
+    title: 'The Labyrinth',
+    blurb:
+      'An eleven-circuit Chartres-style labyrinth set in the meadow, walked at your own pace in silence.',
+  },
+  {
+    icon: [
+      'M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1',
+      'M12 10v12',
+      'M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z',
+      'M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z',
+    ],
+    circles: [{ cx: '12', cy: '8', r: '2' }],
+    title: 'Prayer Garden',
+    blurb:
+      'A walled garden of native plants, fountains, and benches — a place to sit, pray, or simply breathe.',
+  },
+  {
+    icon: [
+      'M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z',
+      'M7 16v6',
+      'M13 19v3',
+      'M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5',
+    ],
+    title: 'Forest Trails',
+    blurb:
+      'Eight miles of quiet trails through cedar and fir, with hidden clearings for solitude and rest.',
+  },
+]
+---
+
+<section id="spaces" class="bg-white py-20 lg:py-28 dark:bg-stone-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-medium tracking-wider text-primary-600 uppercase dark:text-primary-400">
+        Sacred Spaces
+      </p>
+      <h2 class="font-heading mt-3 text-3xl font-light text-stone-900 sm:text-4xl lg:text-5xl dark:text-white">
+        80 Acres of Sanctuary
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-stone-600 dark:text-stone-300">
+        Our grounds are designed to invite encounter — places that hold silence gently.
+      </p>
+    </Reveal>
+
+    <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {spaces.map((space, index) => (
+        <Reveal
+          delay={index * 80}
+          class="flex flex-col rounded-2xl border border-stone-200 bg-stone-50 p-8 transition-shadow hover:shadow-soft-lg dark:border-stone-800 dark:bg-stone-900"
+        >
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900 dark:text-primary-300">
+            <Icon paths={space.icon} circles={space.circles} class="h-6 w-6" />
+          </span>
+          <h3 class="font-heading mt-6 text-xl font-semibold text-stone-900 dark:text-white">
+            {space.title}
+          </h3>
+          <p class="mt-3 leading-relaxed text-stone-600 dark:text-stone-400">{space.blurb}</p>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>

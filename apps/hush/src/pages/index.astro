@@ -1,0 +1,91 @@
+---
+/**
+ * Page shell — Inter (body) + Cormorant Garamond (headings), the
+ * reference's typeface pairing via one Google Fonts link, the static
+ * document title and the section composition. The page ships LIGHT by
+ * default (no `dark` class) — the Navbar island restores a persisted
+ * `hush-theme` choice. Exactly ONE React island ships: Navbar (drawer +
+ * dark flip + scrolled chrome); every other band is static `.astro`
+ * (the reference's only interactive surface is the navbar — Testimonials
+ * is a static grid, so no island). The bundled script at the end of
+ * `<body>` drives the scroll-reveal (data-reveal blocks).
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import DailyOffice from '../components/DailyOffice.astro'
+import About from '../components/About.astro'
+import Practices from '../components/Practices.astro'
+import Retreats from '../components/Retreats.astro'
+import SacredSpaces from '../components/SacredSpaces.astro'
+import Directors from '../components/Directors.astro'
+import Testimonials from '../components/Testimonials.astro'
+import ClosingCta from '../components/ClosingCta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Hush — Retreat Template'
+const description =
+  'Hush — a contemplative retreat & sanctuary template. Find rest for your soul with retreats, spiritual direction, and sacred spaces.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <Navbar client:load />
+    <main id="main">
+      <Hero />
+      <DailyOffice />
+      <About />
+      <Practices />
+      <Retreats />
+      <SacredSpaces />
+      <Directors />
+      <Testimonials />
+      <ClosingCta />
+    </main>
+    <Footer />
+    <script>
+      // Scroll-reveal for the static bands: every [data-reveal] block starts
+      // hidden (translate-y-6 opacity-0) and fades up the first time it
+      // intersects the viewport. With no IntersectionObserver the content is
+      // revealed immediately, matching the reference's fallback. The Navbar
+      // island carries no reveal content, so the page script owns every block.
+      const revealables = document.querySelectorAll<HTMLElement>('[data-reveal]')
+      const reveal = (element: HTMLElement) => {
+        element.classList.remove('translate-y-6', 'opacity-0')
+        element.classList.add('translate-y-0', 'opacity-100')
+      }
+      if (typeof IntersectionObserver === 'undefined') {
+        revealables.forEach(reveal)
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              reveal(entry.target as HTMLElement)
+              observer.unobserve(entry.target)
+            }
+          }
+        })
+        revealables.forEach((element) => observer.observe(element))
+      }
+    </script>
+  </body>
+</html>

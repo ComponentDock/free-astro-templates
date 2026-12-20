@@ -1,0 +1,69 @@
+---
+/**
+ * Testimonials — the static stories band (no section id, as in the
+ * reference): eyebrow, H2 and three quote cards with the Quote glyph and
+ * authored `&ldquo;…&rdquo;` blockquotes. The reference has no carousel, so
+ * no island ships here. Static markup.
+ */
+import Reveal from './Reveal.astro'
+import Icon from './Icon.astro'
+
+const quotePaths = [
+  'M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+  'M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
+]
+
+const testimonials = [
+  {
+    quote:
+      'After a 5-day silent retreat I came home lighter than I have felt in years. The stillness did what no amount of busyness could.',
+    name: 'Michael Torres',
+    context: 'After a 5-day silent retreat',
+  },
+  {
+    quote:
+      'My director listens with such patience. Months of ongoing spiritual direction have slowly reordered my whole life.',
+    name: 'Jennifer Walsh',
+    context: 'Ongoing spiritual direction',
+  },
+  {
+    quote:
+      'The chapel at Compline is the most peaceful place I know. I drive an hour every month just to sit there.',
+    name: 'Ruth Alvarado',
+    context: 'Monthly visitor since 2019',
+  },
+]
+---
+
+<section class="bg-stone-100 py-20 lg:py-28 dark:bg-stone-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-medium tracking-wider text-primary-600 uppercase dark:text-primary-400">
+        Stories
+      </p>
+      <h2 class="font-heading mt-3 text-3xl font-light text-stone-900 sm:text-4xl lg:text-5xl dark:text-white">
+        Transformed by Stillness
+      </h2>
+    </Reveal>
+
+    <div class="mt-16 grid gap-8 md:grid-cols-3">
+      {testimonials.map((testimonial, index) => (
+        <Reveal
+          delay={index * 80}
+          class="flex flex-col rounded-2xl bg-white p-8 shadow-soft dark:bg-stone-950"
+        >
+          <Icon paths={quotePaths} class="h-8 w-8 text-primary-200 dark:text-primary-900" />
+          <blockquote class="mt-4 flex-1 leading-relaxed text-stone-700 dark:text-stone-300">
+            &ldquo;{testimonial.quote}&rdquo;
+          </blockquote>
+          <figcaption class="mt-6">
+            <p class="font-heading text-lg font-semibold text-stone-900 dark:text-white">
+              {testimonial.name}
+            </p>
+            <p class="mt-0.5 text-sm text-stone-500 dark:text-stone-400">{testimonial.context}</p>
+          </figcaption>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>

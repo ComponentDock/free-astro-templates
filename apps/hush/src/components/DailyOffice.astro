@@ -1,0 +1,107 @@
+---
+/**
+ * DailyOffice — the `#rhythm` dark band (`bg-primary-900`): eyebrow, H2,
+ * blurb and the four glass prayer cards (Lauds / Midday Prayer / Vespers /
+ * Compline) with Sunrise / Sun / Sunset / Moon tiles. Static markup.
+ */
+import Reveal from './Reveal.astro'
+import Icon from './Icon.astro'
+
+interface Office {
+  icon: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string }[]
+  name: string
+  time: string
+  blurb: string
+}
+
+const offices: Office[] = [
+  {
+    icon: [
+      'M12 2v8',
+      'm4.93 10.93 1.41 1.41',
+      'M2 18h2',
+      'M20 18h2',
+      'm19.07 10.93-1.41 1.41',
+      'M22 22H2',
+      'm8 6 4-4 4 4',
+      'M16 18a4 4 0 0 0-8 0',
+    ],
+    name: 'Lauds',
+    time: '6:30 AM',
+    blurb: 'Morning prayer — praise for the new day as light breaks over the valley.',
+  },
+  {
+    icon: [
+      'M12 2v2',
+      'M12 20v2',
+      'm4.93 4.93 1.41 1.41',
+      'm17.66 17.66 1.41 1.41',
+      'M2 12h2',
+      'M20 12h2',
+      'm6.34 17.66-1.41 1.41',
+      'm19.07 4.93-1.41 1.41',
+    ],
+    circles: [{ cx: '12', cy: '12', r: '4' }],
+    name: 'Midday Prayer',
+    time: '12:00 PM',
+    blurb: 'A pause at noon to recollect the day and return to the presence of God.',
+  },
+  {
+    icon: [
+      'M12 10V2',
+      'm4.93 10.93 1.41 1.41',
+      'M2 18h2',
+      'M20 18h2',
+      'm19.07 10.93-1.41 1.41',
+      'M22 22H2',
+      'm16 6-4 4-4-4',
+      'M16 18a4 4 0 0 0-8 0',
+    ],
+    name: 'Vespers',
+    time: '5:30 PM',
+    blurb: 'Evening prayer of thanksgiving as the sun sets beyond the ridgeline.',
+  },
+  {
+    icon: [
+      'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401',
+    ],
+    name: 'Compline',
+    time: '8:30 PM',
+    blurb: "Night prayer — a quiet close to the day, committing rest into God's hands.",
+  },
+]
+---
+
+<section id="rhythm" class="bg-primary-900 py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-medium tracking-wider text-primary-300 uppercase">Daily Office</p>
+      <h2 class="font-heading mt-3 text-3xl font-light text-white sm:text-4xl lg:text-5xl">
+        A Rhythm of Prayer
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-stone-300">
+        Four times daily, our community gathers in the chapel to pray, to listen, and to hold the
+        world before God in silence.
+      </p>
+    </Reveal>
+
+    <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {offices.map((office, index) => (
+        <Reveal
+          delay={index * 80}
+          class="rounded-2xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur-sm"
+        >
+          <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-600 text-white">
+            <Icon paths={office.icon} circles={office.circles} class="h-6 w-6" />
+          </span>
+          <h3 class="font-heading mt-5 text-xl font-semibold text-white">{office.name}</h3>
+          <p class="mt-1 text-sm font-medium tracking-widest text-primary-300 uppercase">
+            {office.time}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-stone-300">{office.blurb}</p>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>

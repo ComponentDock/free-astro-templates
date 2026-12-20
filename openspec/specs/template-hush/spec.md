@@ -177,7 +177,7 @@ cue.
 - **THEN** it SHALL contain the page's only level-1 heading "Find Rest
   for Your Soul"
 - **AND** it SHALL show the quoted verse `&ldquo;Be still, and know
-  that I am God.&rdquo;` attributed to "— Psalm 46:10"
+that I am God.&rdquo;` attributed to "— Psalm 46:10"
 - **AND** it SHALL show links "Explore Retreats" → `#retreats` and
   "Begin Spiritual Direction" → `#directors`
 
