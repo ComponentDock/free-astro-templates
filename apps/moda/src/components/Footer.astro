@@ -1,0 +1,111 @@
+---
+/**
+ * Footer — `bg-gray-50`: the mini newsletter card (interior = the
+ * FooterSignup island), the ShoppingBag brand → `#home` + blurb, three
+ * link columns (Shop / Help / About, 15 dead anchors), the bottom bar
+ * (© 2026 Moda + Privacy / Terms + VISA / AMEX / Mastercard chips) and
+ * the Component Dock credit. No socials in this design.
+ */
+import Icon from './Icon.astro'
+import FooterSignup from './FooterSignup'
+
+const shoppingBagPaths = [
+  'M16 10a4 4 0 0 1-8 0',
+  'M3.103 6.034h17.794',
+  'M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z',
+]
+
+const columns = [
+  {
+    heading: 'Shop',
+    links: ['Clothing', 'Accessories', 'Footwear', 'Bags', 'Jewelry', 'Sale'],
+  },
+  {
+    heading: 'Help',
+    links: ['FAQ', 'Shipping & Returns', 'Size Guide', 'Contact Us', 'Track Order'],
+  },
+  {
+    heading: 'About',
+    links: ['Our Story', 'Sustainability', 'Careers', 'Press'],
+  },
+] as const
+
+const paymentChips = ['VISA', 'AMEX', 'Mastercard'] as const
+---
+
+<footer class="bg-gray-50 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    {/* Mini newsletter */}
+    <div class="flex flex-col items-start justify-between gap-6 rounded-2xl bg-white p-8 shadow-sm dark:bg-gray-950 sm:flex-row sm:items-center">
+      <FooterSignup client:load />
+    </div>
+
+    {/* Brand + link columns */}
+    <div class="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <a href="#home" class="flex items-center gap-2" aria-label="Moda home">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-600 text-white">
+            <Icon paths={shoppingBagPaths} class="h-4 w-4" />
+          </span>
+          <span class="font-display text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+            Moda
+          </span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm text-gray-600 dark:text-gray-400">
+          Discover curated collections of premium fashion, accessories, and lifestyle products.
+        </p>
+      </div>
+      {columns.map((column) => (
+        <div>
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
+            {column.heading}
+          </h3>
+          <ul class="mt-4 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    {/* Bottom bar */}
+    <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-8 dark:border-gray-800 sm:flex-row">
+      <p class="text-sm text-gray-500 dark:text-gray-400">&copy; 2026 Moda. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a
+          href="#"
+          class="text-sm text-gray-500 transition-colors hover:text-primary-600 dark:text-gray-400"
+        >
+          Privacy
+        </a>
+        <a
+          href="#"
+          class="text-sm text-gray-500 transition-colors hover:text-primary-600 dark:text-gray-400"
+        >
+          Terms
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        {paymentChips.map((chip) => (
+          <span class="rounded-md border border-gray-300 px-2.5 py-1 text-xs font-bold text-gray-600 dark:border-gray-700 dark:text-gray-300">
+            {chip}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

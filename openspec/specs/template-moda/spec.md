@@ -74,7 +74,7 @@ https://colorlib.com/wp/template/shopper/ (ColorLib "Shopper" — fashion
      badges (-25% / -18% / -17% / -19%) and strikethrough prices.
   9. Testimonials (`id="about"`, static + Reveal): heading "What Our
      Customers Say", 3 quote cards — 5-star row (`aria-label="5 out of
-     5 stars"`), `&ldquo;…&rdquo;` blockquote, seeded avatar, name /
+5 stars"`), `&ldquo;…&rdquo;` blockquote, seeded avatar, name /
      location and an emerald "Verified" BadgeCheck chip — plus the
      trust row (Trustpilot / SSL Secured / Verified Reviews).
   10. Newsletter (island): `bg-gray-900` band — h2 "Get 20% Off Your
@@ -91,7 +91,7 @@ https://colorlib.com/wp/template/shopper/ (ColorLib "Shopper" — fashion
       `role="status"` "Thanks for subscribing!"), the ShoppingBag brand
       → `#home` + blurb, three link columns (Shop / Help / About, 15
       links, `href="#"`), the bottom bar (`© 2026 Moda. All rights
-      reserved.` + Privacy / Terms → `#href="#"` + VISA / AMEX /
+reserved.` + Privacy / Terms → `#href="#"` + VISA / AMEX /
       Mastercard payment chips) and the `More templates at{' '}`
       Component Dock credit → `https://www.componentdock.com/`.
   12. Cookie-consent region (`role="region"` aria-label "Cookie

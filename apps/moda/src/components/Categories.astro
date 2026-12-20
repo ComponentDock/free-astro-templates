@@ -1,0 +1,64 @@
+---
+/**
+ * Categories — `#categories`: centered heading and the 6 photo cards
+ * (seeded picsum, lazy) with gradient scrim, product count and the
+ * "Shop Now" dead anchor, exactly as the reference generates them.
+ */
+import Reveal from './Reveal.astro'
+import Icon from './Icon.astro'
+
+const arrowRightPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+
+const categories = [
+  { name: 'Clothing', count: 124, seed: 'moda-cat-1' },
+  { name: 'Accessories', count: 86, seed: 'moda-cat-2' },
+  { name: 'Footwear', count: 52, seed: 'moda-cat-3' },
+  { name: 'Bags', count: 38, seed: 'moda-cat-4' },
+  { name: 'Jewelry', count: 64, seed: 'moda-cat-5' },
+  { name: 'Watches', count: 28, seed: 'moda-cat-6' },
+] as const
+---
+
+<section id="categories" class="bg-gray-50 py-16 dark:bg-gray-900 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal>
+      <div class="text-center">
+        <h2 class="font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+          Shop by Category
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-gray-600 dark:text-gray-400">
+          Explore our curated collections across fashion, accessories, and more.
+        </p>
+      </div>
+    </Reveal>
+    <Reveal delay={100}>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {categories.map((category) => (
+          <a
+            href="#"
+            class="group relative block overflow-hidden rounded-2xl bg-gray-200 dark:bg-gray-800"
+          >
+            <img
+              src={`https://picsum.photos/seed/${category.seed}/600/400`}
+              alt={category.name}
+              class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent" />
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <h3 class="font-display text-xl font-bold text-white">{category.name}</h3>
+              <p class="mt-1 text-sm text-gray-300">{category.count} Products</p>
+              <span class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+                Shop Now
+                <Icon
+                  paths={arrowRightPaths}
+                  class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </Reveal>
+  </div>
+</section>

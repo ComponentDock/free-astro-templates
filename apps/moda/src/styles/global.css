@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design ships a
+   header dark toggle, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those).
+
+   This design's brand IS the vibrant fuchsia ramp (#c026d3 announcement bar,
+   CTAs, sale gradient, H1 accent word) plus the orange discount-accent ramp —
+   re-declared 1:1 over the shared packages/ui scale in the app block, exactly
+   like the React reference's `@theme` block. Display font Outfit (headings,
+   logo, countdown digits), body font Inter. */
+@theme static {
+  --color-primary-50: #fdf4ff;
+  --color-primary-100: #fae8ff;
+  --color-primary-200: #f5d0fe;
+  --color-primary-300: #f0abfc;
+  --color-primary-400: #e879f9;
+  --color-primary-500: #d946ef;
+  --color-primary-600: #c026d3;
+  --color-primary-700: #a21caf;
+  --color-primary-800: #86198f;
+  --color-primary-900: #701a75;
+  --color-primary-950: #4a044e;
+
+  /* Accent orange — sale/discount badges */
+  --color-accent-200: #fed7aa;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-900: #7c2d12;
+
+  /* Display font — Outfit (headings, logo, countdown digits) */
+  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  /* Body font — Inter */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}

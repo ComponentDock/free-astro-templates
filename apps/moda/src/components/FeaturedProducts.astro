@@ -1,0 +1,217 @@
+---
+/**
+ * FeaturedProducts — `#featured`: heading + "View All Products" link and
+ * the 8-card grid (photo, badge, hover add-to-cart overlay, category,
+ * name, star rating, price + strikethrough, three colour swatches).
+ * Wrapped in Reveal.astro blocks driven by the bundled page script.
+ */
+import Reveal from './Reveal.astro'
+import Icon from './Icon.astro'
+
+const arrowRightPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+const starPaths = [
+  'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z',
+]
+const shoppingCartPaths = [
+  'm2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18',
+  'M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25',
+]
+const shoppingCartCircles = [
+  { cx: '18', cy: '20', r: '2' },
+  { cx: '8', cy: '20', r: '2' },
+]
+
+type Badge = 'new' | 'bestseller' | 'discount' | null
+
+interface Product {
+  name: string
+  category: string
+  rating: number
+  price: number
+  oldPrice?: number
+  badge: Badge
+  badgeLabel?: string
+  swatches: string[]
+  seed: string
+}
+
+const products: Product[] = [
+  {
+    name: 'Minimal Leather Jacket',
+    category: 'Clothing',
+    rating: 4.8,
+    price: 299,
+    oldPrice: 399,
+    badge: 'discount',
+    badgeLabel: '-25%',
+    swatches: ['Charcoal', 'Camel', 'Navy'],
+    seed: 'moda-2',
+  },
+  {
+    name: 'Cashmere Crewneck Sweater',
+    category: 'Clothing',
+    rating: 4.9,
+    price: 189,
+    badge: 'new',
+    swatches: ['Cream', 'Heather Gray', 'Forest'],
+    seed: 'moda-3',
+  },
+  {
+    name: 'Aviator Sunglasses',
+    category: 'Accessories',
+    rating: 4.7,
+    price: 145,
+    badge: 'bestseller',
+    swatches: ['Black', 'Tortoise', 'Gold'],
+    seed: 'moda-4',
+  },
+  {
+    name: 'Minimalist Leather Sneakers',
+    category: 'Footwear',
+    rating: 4.8,
+    price: 165,
+    badge: null,
+    swatches: ['White', 'Sand', 'Black'],
+    seed: 'moda-5',
+  },
+  {
+    name: 'Automatic Dress Watch',
+    category: 'Watches',
+    rating: 4.7,
+    price: 495,
+    badge: null,
+    swatches: ['Silver', 'Gold', 'Rose Gold'],
+    seed: 'moda-6',
+  },
+  {
+    name: 'Diamond Pendant Necklace',
+    category: 'Jewelry',
+    rating: 4.9,
+    price: 350,
+    badge: 'discount',
+    badgeLabel: '-19%',
+    swatches: ['Silver', 'Gold', 'Platinum'],
+    seed: 'moda-7',
+  },
+  {
+    name: 'Italian Wool Overcoat',
+    category: 'Clothing',
+    rating: 4.8,
+    price: 425,
+    oldPrice: 525,
+    badge: 'new',
+    swatches: ['Camel', 'Charcoal', 'Navy'],
+    seed: 'moda-8',
+  },
+  {
+    name: 'Performance Running Sneakers',
+    category: 'Footwear',
+    rating: 4.9,
+    price: 295,
+    badge: 'new',
+    swatches: ['White', 'Red', 'Gray'],
+    seed: 'moda-9',
+  },
+]
+
+const badgeStyles: Record<Exclude<Badge, null>, string> = {
+  new: 'bg-emerald-500 text-white',
+  bestseller: 'bg-gray-900 text-white',
+  discount: 'bg-accent-500 text-white',
+}
+
+function capitalize(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1)
+}
+---
+
+<section id="featured" class="bg-white py-16 dark:bg-gray-950 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+            Featured Products
+          </h2>
+          <p class="mt-3 text-gray-600 dark:text-gray-400">
+            Discover our handpicked selection of trending items
+          </p>
+        </div>
+        <a
+          href="#"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 hover:text-primary-700 dark:text-primary-400"
+        >
+          View All Products
+          <Icon paths={arrowRightPaths} class="h-4 w-4" />
+        </a>
+      </div>
+    </Reveal>
+    <Reveal delay={100}>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {products.map((product) => (
+          <article class="group relative">
+            <div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-900">
+              <img
+                src={`https://picsum.photos/seed/${product.seed}/800/1000`}
+                alt={product.name}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              {product.badge && (
+                <span
+                  class={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold ${badgeStyles[product.badge]}`}
+                >
+                  {product.badge === 'discount' ? product.badgeLabel : capitalize(product.badge)}
+                </span>
+              )}
+              <div class="absolute inset-x-3 bottom-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <button
+                  type="button"
+                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-gray-900/90 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-primary-600"
+                >
+                  <Icon paths={shoppingCartPaths} circles={shoppingCartCircles} class="h-4 w-4" />
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+            <div class="mt-4">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                {product.category}
+              </p>
+              <h3 class="mt-1 font-display text-base font-semibold text-gray-900 dark:text-white">
+                {product.name}
+              </h3>
+              <div class="mt-1 flex items-center gap-1">
+                <span
+                  aria-label={`rating: ${product.rating} stars`}
+                  class="inline-flex items-center gap-1 text-sm"
+                >
+                  <Icon paths={starPaths} class="h-4 w-4 fill-amber-400 text-amber-400" />
+                  <span class="font-medium text-gray-900 dark:text-white">{product.rating}</span>
+                </span>
+              </div>
+              <div class="mt-2 flex items-center gap-2">
+                <span class="font-display text-lg font-bold text-gray-900 dark:text-white">
+                  ${product.price}
+                </span>
+                {product.oldPrice && (
+                  <span class="text-sm text-gray-400 line-through">${product.oldPrice}</span>
+                )}
+              </div>
+              <div class="mt-2 flex items-center gap-1.5">
+                {product.swatches.map((color) => (
+                  <span
+                    data-swatch="true"
+                    aria-label={`${color} swatch`}
+                    title={color}
+                    class="h-3.5 w-3.5 rounded-full border border-gray-300 dark:border-gray-600"
+                  />
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Reveal>
+  </div>
+</section>

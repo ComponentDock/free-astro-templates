@@ -1,0 +1,70 @@
+---
+/**
+ * TrustBar — the four-feature `border-y` strip under the hero (static).
+ */
+import Icon from './Icon.astro'
+
+const truckPaths = [
+  'M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2',
+  'M15 18H9',
+  'M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14',
+]
+const truckCircles = [
+  { cx: '17', cy: '18', r: '2' },
+  { cx: '7', cy: '18', r: '2' },
+]
+const lockPaths = ['M7 11V7a5 5 0 0 1 10 0v4']
+const lockRects = [{ x: '3', y: '11', width: '18', height: '11', rx: '2' }]
+const rotateCcwPaths = ['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8', 'M3 3v5h5']
+const headphonesPaths = [
+  'M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3',
+]
+
+const features = [
+  {
+    title: 'Free Shipping',
+    description: 'on all orders over $100. Express delivery available.',
+    paths: truckPaths,
+    circles: truckCircles,
+  },
+  {
+    title: 'Secure Payment',
+    description: 'processed securely with SSL encryption.',
+    paths: lockPaths,
+    rects: lockRects,
+  },
+  {
+    title: 'Easy Returns',
+    description: '30-day return policy. No questions asked, hassle-free returns.',
+    paths: rotateCcwPaths,
+  },
+  {
+    title: '24/7 Support',
+    description: 'available around the clock to assist you.',
+    paths: headphonesPaths,
+  },
+] as const
+---
+
+<section class="border-y border-gray-200 bg-white py-12 dark:border-gray-800 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    {features.map((feature) => (
+      <div class="flex items-start gap-4">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900/40 dark:text-primary-300">
+          <Icon
+            paths={feature.paths}
+            circles={'circles' in feature ? feature.circles : undefined}
+            rects={'rects' in feature ? feature.rects : undefined}
+            class="h-5 w-5"
+          />
+        </span>
+        <div>
+          <h3 class="font-display text-base font-semibold text-gray-900 dark:text-white">
+            {feature.title}
+          </h3>
+          <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{feature.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
