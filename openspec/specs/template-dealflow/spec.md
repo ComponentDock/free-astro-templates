@@ -364,36 +364,36 @@ instead.
 
 ## Verification checklist
 
-- [ ] Spec written before implementation (this file)
-      ^- [ ] `npx astro check` clean for `apps/dealflow` (0 errors / 0
+- [x] Spec written before implementation (this file)
+      ^- [x] `npx astro check` clean for `apps/dealflow` (0 errors / 0
       warnings / 0 hints)
-      ^- [ ] `npx eslint .` exit 0
-- [ ] Island tests at 100% coverage (Navbar, Testimonials, Faq, Contact,
+      ^- [x] `npx eslint .` exit 0
+- [x] Island tests at 100% coverage (Navbar, Testimonials, Faq, Contact,
       CookieBanner, BackToTop, Glyph) — `npx vitest run` green with
       coverage thresholds
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections, the island SSR states and the Component Dock
       footer link
-      ^- [ ] `npm run build` succeeds (`apps/dealflow` → `dist/index.html`)
-- [ ] Section order matches the reference 1:1 (navbar → hero → features →
+      ^- [x] `npm run build` succeeds (`apps/dealflow` → `dist/index.html`)
+- [x] Section order matches the reference 1:1 (navbar → hero → features →
       testimonials → contact → FAQ → CTA → footer; cookie banner +
       back-to-top overlay)
-- [ ] Brand tokens in `@theme static`: blue primary `#eff6ff` → `#172554`;
+- [x] Brand tokens in `@theme static`: blue primary `#eff6ff` → `#172554`;
       Inter 300–800 linked in `index.astro`
-- [ ] Dashboard mockup with `$2.4M`, "+24% this month", "Live Demo" and
+- [x] Dashboard mockup with `$2.4M`, "+24% this month", "Live Demo" and
       the four chart bars
-- [ ] Testimonials 6-quote carousel (wrap-around prev/next, first quote
+- [x] Testimonials 6-quote carousel (wrap-around prev/next, first quote
       SSR); FAQ 6-question single-open accordion (all collapsed in SSR)
-- [ ] Contact form with per-field `role="alert"` validation; success panel
+- [x] Contact form with per-field `role="alert"` validation; success panel
       names the visitor and does not ship in SSR
-- [ ] Cookie banner dismisses on either action; back-to-top appears past
+- [x] Cookie banner dismisses on either action; back-to-top appears past
       400px and ships absent from SSR
-- [ ] Zero `<img>` elements (the design carries no photographs); lucide
+- [x] Zero `<img>` elements (the design carries no photographs); lucide
       geometries inlined via `Glyph` (islands) / `Icon.astro` (static) —
       no icon package
-- [ ] Dark-mode toggle + `dark:` variants; light ships by default
-- [ ] Footer credits Component Dock with a link to
+- [x] Dark-mode toggle + `dark:` variants; light ships by default
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the
       commit text
