@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 130 (2026-12-20). Iteration 0 = bootstrap (reference port
+- **Iteration:** 134 (2026-12-20). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -66,11 +66,204 @@
   `apps/coursely`; iteration 127 = `apps/verdict`; iteration 128 =
   `apps/freightly`; iteration 129 = `apps/sentient`; iteration 130 =
   `apps/dealflow`; iteration 131 = `apps/zenith`; iteration 132 =
-  `apps/sooth`; iteration 133 = `apps/hush`.
-- **Current template:** `apps/hush` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/sooth`; iteration 133 = `apps/hush`; iteration 134 =
+  `apps/coverly`.
+- **Current template:** `apps/coverly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 133 — `apps/hush`)
+## Last gates (measured 2026-12-20, iteration 134 — `apps/coverly`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 135 passed, 0 failed (all previous specs + `template-coverly`)                                                                                                                                                                          |
+| Astro check      | `npm run check` (`astro check` per app; coverly = 27 files) | 0 errors / 0 warnings / 0 hints ×135 apps + `packages/ui` `tsc --noEmit` exit 0; coverly standalone re-run = 0/0/0 (`Result (27 files)`)                                                                                                |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                                            |
+| Tests + coverage | `npx vitest run`                                            | 512 test files, 2721/2721 passed; coverage statements 100% (4954/4954), branches 100% (2188/2188), functions 100% (2418/2418), lines 100% (4505/4505) — "No files with missing coverage", 392 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                             | exit 0; all 135 apps built (`find apps -path '*/dist/index.html'` = 135); `apps/coverly` 1 page → `dist/index.html` (55,569 B) + CSS 32,668 B                                                                                           |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 11:50:05` → `GATE_END 12:35:03` ≈ 45.0 min — the lockfile
+change re-triggered Vite's dependency re-optimization per app, so the
+check phase alone took ~29 min for the 135 apps). The FIRST gate
+attempt passed — no gate was ever weakened or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file) was
+edited during the gate window; none of the four gates reads those
+files. Standalone re-runs after the gate: `npx eslint .` = exit 0,
+`npx openspec validate --specs` = 135 passed / 0 failed, `npx prettier
+--check` on apps/coverly + spec + TEMPLATES.md + README.md + PIPELINE.md
+= clean, `find apps -path '*/dist/index.html'` = 135, the lockfile
+registers the workspace (`grep -c 'free-astro-templates/coverly'
+package-lock.json` = 2), provenance sweeps `grep -ri colorlib
+apps/coverly` (excl. node_modules/dist/.astro) = **0 hits** (exit 1) /
+filename sweep for `colorlib` = **0 files**. Deliberate deviation from
+earlier runs' slug sweep: `grep -ri shieldguard apps/coverly` is NOT
+applied because the React reference's own visible wordmark IS
+"ShieldGuard" (the source slug), so that sweep only ever hits the
+mandated brand (8 files); the binding rule (docs/verification.md)
+forbids the `colorlib` string, which is clean. Recorded in the spec.
+
+Coverly's nine test files (33 tests): the eight island files (Glyph 4 +
+Navbar 4 + Typewriter 3 + StatsBand 3 + Calculator 3 + Testimonials 3 +
+Faq 3 + Contact 3 = **26 island tests**) ran **26/26 on the first
+execution**; the build-output test (**7 tests**) ran **5/7 on its first
+execution** — two assertion measurement bugs corrected against the real
+`dist/` before the gate: (a) the hero stats render each label twice
+(sr-only `dt` + visible `dd`), so `AM Best Rating` / `Support Available`
+count **2**, not 1; (b) `info@shieldguard.com` ships twice as link text
+plus twice inside `mailto:` hrefs = **4**, not 2. **7/7 after Prettier +
+rebuild**, then once more inside the gate (512 files / 2721 tests).
+Coverly-only coverage (`--coverage.include='apps/coverly/src/**'`):
+100% ×4 (statements 174/174, branches 79/79, functions 63/63, lines
+156/156), "No files with missing coverage", 8 files fully covered —
+measured before the gate. Disclosure: the spec
+(`openspec/specs/template-coverly`, commit `255157a`) was committed
+before any component; the island tests were written BEFORE their
+components (TDD order held this run — 26/26 first execution); the
+build-output test necessarily follows the first build. `astro check` was
+0/0/0 from the first run, `eslint` exit 0 from the first run, and the
+app built on the first try (the only en-route corrections were the two
+test-side measurement bugs above).
+
+Iteration 134 build-output facts (assertions vs the real `dist/`,
+measured with a scratch census script before the test was written):
+
+- Exactly **SEVEN `client:load` islands** ship (Navbar, Typewriter,
+  StatsBand, Calculator, Testimonials, Faq, Contact) — `astro-island` =
+  `client="load"` = `component-export="default"` = 7, `props="{}"` = 6
+  (the Typewriter carries `{"words":[…]}` in Astro's escaped island
+  encoding), each island's named chunk appears **1×**
+  (`/_astro/Navbar.` … `/_astro/Contact.`), `&quot;` = **52** = six
+  empty-props islands × 6 + the Typewriter's 10 (`{&quot;words&quot;:`
+  - four quoted phrases).
+- SSR states: `aria-expanded="false"` = **6** / `"true"` = **1** (the
+  first FAQ ships open, as in the reference); closed hamburger
+  `d="M4 5h16"` = 1 / X `d="M18 6 6 18"` = 0; Moon path = 1 / Sun
+  `cx="12" cy="12" r="4"` = 0 (light ships); `class="dark` = **0**;
+  `role="status"` / `role="alert"` = 0 (no stateful output — savings
+  panel, form errors and "Request received!" are client-only); the
+  stats band ships the reference's **final figures** —
+  `$<!-- -->2.5<!-- -->M+` / `50<!-- -->K+` / `99<!-- -->%` /
+  `30<!-- -->+` with React's text-node separators (the
+  `IntersectionObserver` guard is true while Astro prerenders —
+  disclosed below) inside four `id="counter-…"` wrappers; the typewriter
+  ships `Count On` = 2 (heading + words prop) with `Depend On` / `Trust
+In` / `Rely On` = 1 each (words prop only); testimonials ship page 1
+  (`Jennifer Martinez` = 1, `Michael Rodriguez` = 0,
+  `1<!-- --> / <!-- -->4` = 1); `text-gradient` = 1; forms ship
+  `noValidate` = 2, `<select>` = 3, `rows="4"` = 1, `type="number"` = 1,
+  `placeholder="e.g., 150"` = 1.
+- Landmarks/headings: **9 sections** with ids in document order =
+  `home`, `coverage`, `why-us`, `process`, `calculator`, `testimonials`,
+  `faq`, `contact` (8 — the stats band carries `aria-label="Key
+numbers"` and no id, as in the reference), `<header>`/`<main>`/
+  `<footer>`/`<nav>` = 1 each, h1 = 1, h2 = **7**, h3 = **24** (6
+  coverage + 4 why-us + 3 process + 6 faq + Contact Information + 3
+  footer columns + Contact Us), skip link = 1.
+- Anchor census: `href="#"` = **0**, `#home` = 10 (navbar brand + About
+  - footer brand + 4 company + 3 legal), `#coverage` = 7 (navbar ×2 +
+    5 footer), `#contact` = 9 (nav + nav CTA + hero CTA + 6 Learn More),
+    `#faq` = 6 (navbar ×2 + 4 footer), `#why-us` / `#process` /
+    `#testimonials` / `#calculator` = 1 each (navbar link only), `#main`
+    = 1 (skip link), `tel:` = 3, `mailto:` = 2, `target="_blank"` = 0;
+    `href="https://www.componentdock.com/"` = 1 and `<a href="https://`
+    = 1 (the credit is the only external anchor).
+- Entity census: exactly **0 `&amp;`** (no ampersand-bearing copy ships
+  — page 1 has no "Tom & Lisa Park"), `&ldquo;`/`&rdquo;` = **0** with
+  raw `“`/`”` = **3** each (the island's React SSR decodes the authored
+  entities for the three page-1 quotes), `&#39;` = **1** (Astro escapes
+  the static Process step's apostrophe — "You&#39;re Covered") with
+  `&#x27;` = 0 and raw `'` = 0, the fonts href keeps its raw
+  `&display=swap` (= 1; single `family=Manrope:…` param so `&family=`
+  = 0) with 2 preconnects.
+- Copy: `ShieldGuard home` = 2 (navbar + footer brand),
+  `>ShieldGuard<` = 2, `Get a Quote` = 2 (navbar pill + process step
+  title), `Get Free Quote` = 1, `Trusted by 50,000+ Families` = 1,
+  `Clients Protected` / `Claim Approval` / `AM Best Rating` /
+  `Support Available` = **2 each** (sr-only `dt` + visible `dd`),
+  `BBB Accredited` / `AM Best Rated` / `Licensed in 50 States` = 1 each,
+  `Licensed in All 50 States` = 1, `Learn More` = 6, `Bundle and save
+up to 25%` = 1, `$15/month` = 1, `(555) 567-8901` = 3,
+  `info@shieldguard.com` = 4, `More templates at` = 1 /
+  `>More templates at <a` = 1 (inline space authored) /
+  `>Component Dock</a>` = 1, `© 2026 ShieldGuard. All rights reserved.`
+  = 1.
+- Images/geometry: **0 `<img>`, 0 picsum, 0 `loading`** — the
+  reference is icon/badge-driven, so no photography ships; **32 `<svg>`
+  / 55 `<path>` / 5 `<circle>` / 5 `<rect>`** — Shield ×2 (navbar +
+  footer), Moon 1, Menu 1, Calculator + rect body, Mail rect ×2, Clock
+  circle, Car wheel circles ×2, Timer circle, UserCheck head circle,
+  Smartphone / Briefcase rect bodies — all inlined via `Glyph`
+  (islands) / `Icon.astro` (static), no icon package.
+- CSS (32,668 B): the blue ramp ships (`#2563eb` ×5, `#1d4ed8`,
+  `#1e3a8a` ×3, `#172554`, `#eff6ff`), the green accent (`#16a34a` ×4,
+  `#15803d`, `#dcfce7`), the shared indigo (`#6366f1` / `#4f46e5` /
+  `#4338ca`) **absent**, Manrope present, `.text-gradient` = 1,
+  class-based `.dark` rules = **147**.
+
+Iteration 134 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/coverly`: Navbar / Hero / Typewriter /
+  StatsBand / Coverage / WhyUs / Process / Calculator / Testimonials /
+  Faq / Contact / Footer): **exactly SEVEN `client:load` islands** ship,
+  each with genuine behaviour — `Navbar` (Shield tile + "ShieldGuard" →
+  `#home`, ten desktop links `xl:flex` — About → `#home`, Coverage →
+  `#coverage`, Why Us → `#why-us`, Process → `#process`, Testimonials →
+  `#testimonials`, Pricing → `#calculator`, Blog → `#faq`, FAQ →
+  `#faq`, Services → `#coverage`, Contact → `#contact` — the Moon/Sun
+  dark flip persisting `coverly-theme` as the reference's `'dark'` /
+  `'light'` strings, SSR-guarded so light ships, the blue "Get a Quote"
+  pill (`sm:inline-flex`) → `#contact`, the hamburger `xl:hidden` +
+  conditional drawer closing on link / CTA click), `Typewriter` (the H1
+  tail cycling [Count On, Depend On, Trust In, Rely On]
+  character-by-character with the gradient span and caret, mounted
+  inside the static H1), `StatsBand` (four IO + rAF count-ups over
+  1200ms in `counter-<label>` wrappers), `Calculator` (green-kicker
+  band: Auto/Home/Life/Health select, premium input with the
+  `role="alert"` error, age-range select, `accent-600` submit →
+  `role="status"` "Up to $N/year" where N = round(premium × 12 × 0.2 / 10) × 10 + the illustration disclaimer), `Testimonials` (6 quotes
+  paged 3 at a time, 4 pages with wrap-around arrows, authored
+  `&ldquo;…&rdquo;` blockquotes, initials avatars) and `Contact`
+  (per-field `role="alert"` validation → `role="status"` "Request
+  received!" naming the visitor, beside the tel / mailto / hours /
+  "Licensed in All 50 States" info card). Static `.astro` bands:
+  **hero** (`#home`: `from-primary-50 to-white` gradient, trust pill,
+  the H1 with the island tail, both `rounded-lg` CTAs — "Get Free
+  Quote" → `#contact`, "Call (555) 567-8901" `tel:` — the 4-stat `dl`
+  with `sr-only` labels and the three green BadgeCheck trust badges),
+  **coverage** (`#coverage`: 6 cards with Car / Home / HeartPulse /
+  Shield / Briefcase / Umbrella tiles, Learn More ×6 → `#contact`),
+  **why-us** (`#why-us`: 4 cards with green PiggyBank / Timer /
+  UserCheck / Smartphone tiles), **process** (`#process`: 01 / 02 / 03
+  numbered steps) and **footer** (`bg-gray-900`: brand → `#home`,
+  blurb, Coverage / Resources / Company columns + Contact Us (tel +
+  mailto), `© {year} ShieldGuard. All rights reserved.` with the three
+  legal links → `#home`, `More templates at{' '}` Component Dock credit
+  → `https://www.componentdock.com/`). No scroll-reveal ships — the
+  reference has none, so no bundled page script ships.
+- **Stats prerender disclosure:** the reference's guard
+  (`typeof IntersectionObserver === 'undefined' → value`) is true while
+  Astro prerenders, so the SSR HTML ships each counter's final figure
+  with React's `<!-- -->` text-node separators; hydration in the
+  browser resets to zero and counts up on intersect exactly like the
+  reference (same disclosure as iteration 132's sooth rAF guard).
+- Tokens (from the React reference's `index.css`): blue primary
+  `#eff6ff` → `#172554` (600 `#2563eb` button fill, 700 `#1d4ed8`
+  hover) + green accent `#f0fdf4` → `#052e16` (600 `#16a34a`
+  calculator submit / trust badges / license note, 700 `#15803d` hover)
+  re-declared 1:1 over the shared indigo in an `@theme static` block,
+  `@custom-variant dark` active, **Manrope 400–800** in one Google
+  Fonts link, `.text-gradient` (blue → green) ported 1:1; lucide
+  geometry via `Glyph` (islands) / `Icon.astro` (static) — 24 icons
+  extracted from the reference's lucide-react modules; zero `<img>`.
+- Spec `openspec/specs/template-coverly` (14 requirements / 23
+  scenarios / 12-item checklist, all `[x]`); TEMPLATES.md —
+  "Shieldguard" appears 3×, line 163 → `[x]`, duplicates 1844 / 3015
+  stay `[ ]`; README → 2928 total · done 171 · wip 0 · todo 2757;
+  PIPELINE.md → iteration 134.
+
+## Previous gates (measured 2026-12-20, iteration 133 — `apps/hush`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                                                                  |
 | ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -8036,16 +8229,17 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Shieldguard** → `apps/coverly` (react demo: componentdock-demo-coverly.surge.sh)
-2. **Shieldnet** → `apps/aegis` (react demo: componentdock-demo-aegis.surge.sh)
-3. **Shopper** → `apps/moda` (react demo: componentdock-demo-moda.surge.sh)
+1. **Shieldnet** → `apps/aegis` (react demo: componentdock-demo-aegis.surge.sh)
+2. **Shopper** → `apps/moda` (react demo: componentdock-demo-moda.surge.sh)
+3. **Solarshift** → `apps/helios` (react demo: componentdock-demo-helios.surge.sh)
 
-2,758 entries not started (README status: total 2928 · done 170 ·
-wip 0 · todo 2758 — measured from `node scripts/readme-status.mjs`
-after marking Serenity/hush done). Duplicate source lines stay
+2,757 entries not started (README status: total 2928 · done 171 ·
+wip 0 · todo 2757 — measured from `node scripts/readme-status.mjs`
+after marking Shieldguard/coverly done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
-(Serenity's duplicates at lines 3014/3079 still await their turn).
+(Serenity's duplicates at lines 3014/3079 still await their turn;
+Shieldguard's duplicates at 1844/3015 likewise).
 
 ## Open decisions / blockers
 
