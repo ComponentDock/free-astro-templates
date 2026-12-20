@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 128 (2026-12-19). Iteration 0 = bootstrap (reference port
+- **Iteration:** 130 (2026-12-20). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -64,11 +64,111 @@
   `apps/uplift`; iteration 123 = `apps/tradewell`; iteration 124 =
   `apps/forgefit`; iteration 125 = `apps/blastoff`; iteration 126 =
   `apps/coursely`; iteration 127 = `apps/verdict`; iteration 128 =
-  `apps/freightly`; iteration 129 = `apps/sentient`.
-- **Current template:** `apps/sentient` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/freightly`; iteration 129 = `apps/sentient`; iteration 130 =
+  `apps/dealflow`.
+- **Current template:** `apps/dealflow` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 129 — `apps/sentient`)
+## Last gates (measured 2026-12-20, iteration 130 — `apps/dealflow`)
+
+| Gate             | Command                                                      | Result                                                                                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 131 passed, 0 failed (all previous specs + `template-dealflow`)                                                                                                                                                   |
+| Astro check      | `npm run check` (`astro check` per app; dealflow = 23 files) | 0 errors / 0 warnings / 0 hints ×131 apps + `packages/ui` `tsc --noEmit` exit 0; dealflow standalone re-run = 0/0/0 (`Result (23 files)`)                                                                         |
+| Lint             | `npx eslint .`                                               | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                      |
+| Tests + coverage | `npx vitest run`                                             | 481 test files, 2588/2588 passed; coverage statements 100% (4502/4502), branches 100% (1959/1959), functions 100% (2235/2235), lines 100% (4099/4099) — "No files with missing coverage", 365 files fully covered |
+| Build            | `npm run build`                                              | exit 0; all 131 apps built (`grep 'page(s) built'` = 131); `apps/dealflow` 1 page → `dist/index.html` (43,680 B) + CSS 34,243 B                                                                                   |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 02:07:55` → `GATE_END 02:48:01` ≈ 40.1 min). The FIRST
+gate attempt passed — no gate was ever weakened or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file) was
+edited after the gate; none of the four gates reads those files.
+Standalone re-runs after the gate: dealflow `npx astro check` = 0/0/0
+(23 files), `npx eslint .` = exit 0, `npx openspec validate --specs` =
+131 passed / 0 failed, `npx prettier --check` on apps/dealflow +
+TEMPLATES.md + README.md + PIPELINE.md + the spec = clean, the lockfile
+registers the workspace (`grep -c 'free-astro-templates/dealflow'
+package-lock.json` = 2), provenance sweeps
+`grep -ri -e colorlib -e pipelineiq apps/dealflow` (excl.
+node_modules/dist/.astro) = **0 hits** (exit 1) / filename sweep for
+`colorlib`/`pipelineiq` = **0 files**.
+
+Dealflow's eight test files (33 tests): the seven island files
+(Glyph 4 + Navbar 5 + Testimonials 2 + Faq 3 + Contact 5 + CookieBanner
+4 + BackToTop 4 = **26 island tests**) ran **26/26 on the first
+execution**; the build-output test (**7 tests**) ran **7/7 on its first
+execution** — every assertion was pre-measured with a scratch census
+script against the real `dist/` (landmark/heading/id/anchor/entity/SSR-
+state/CSS-token censuses) before the file was written. **33/33 after
+Prettier**, then once more inside the gate (481 files / 2588 tests).
+Dealflow-only coverage (`--coverage.include='apps/dealflow/src/**'`):
+100% ×4 (statements 112/112, branches 42/42, functions 44/44, lines
+104/104), "No files with missing coverage", 7 files fully covered —
+measured before the gate. Disclosure: the spec
+(`openspec/specs/template-dealflow`, commit `8c2d98f`) was committed
+before any component; the island tests were written BEFORE their
+components (TDD order held this run); the build-output test necessarily
+follows the first build.
+
+En-route fixes BEFORE the gate (root causes, nothing weakened): the
+first `astro check` reported 2 hints — both `FormEvent` is deprecated
+in the React 19 types (the submit handler in `Contact.tsx`), fixed by
+the established `SubmitEvent<HTMLFormElement>` pattern → 0/0/0. Prettier
+then reformatted the build-output test; the dealflow suite was re-run
+after formatting (33/33) before committing.
+
+Iteration 130 build-output facts (assertions vs the real `dist/`):
+
+- Exactly **SIX `client:load` islands** ship (Navbar, Testimonials,
+  Faq, Contact, CookieBanner, BackToTop) — `astro-island` =
+  `client="load"` = `props="{}"` = `component-export="default"` = 6;
+  each island's named chunk appears **1×**; `&quot;` = **36** = six
+  opts JSONs × 6 (no authored entity).
+- SSR states: `aria-expanded="false"` = **7** (hamburger + 6 FAQ
+  triggers) / `"true"` = 0; closed hamburger `d="M4 5h16"` = 1 / X
+  `d="M18 6 6 18"` = 0; light ships the Moon path = 1 and the Sun
+  `r="4"` circle = 0; `id="mobile-menu"` = 1; `class="dark` = **0**;
+  FAQ answers client-only (`id="faq-answer-` = 0, "14-day free trial"
+  = 0); `role="alert"` / `role="status"` / "Request received!" = 0
+  (form SSRs unsubmitted, `noValidate=""` = 1); carousel SSRs slide 1
+  (Sarah Chen = 1, Marcus Johnson = 0); the cookie banner ships visible
+  (`role="region"` = 1) while the back-to-top ships absent ("Back to
+  top" = 0).
+- Landmarks/headings: sections = **6** (home, features, testimonials,
+  contact, faq — the CTA band carries no id), `<header>`/`<main>`/
+  `<footer>`/`<nav>` = 1 each, h1 = 1, h2 = **8** (5 section headings +
+  Product/Company/Support), h3 = **16** (6 features + 4 contact cards +
+  6 FAQ questions).
+- Copy: `Dealflow home` = 2 (navbar + footer brand), `Start Free Trial`
+  = 4, `Book a Demo` = 2, `© 2026 Dealflow. All rights reserved.` = 1,
+  `More templates at <a` = 1 / `More templates at<a` = 0 (inline space
+  authored — Astro trims newline-only whitespace), stats 10K+/50M+/
+  99.9%/4.9/5 = 1 each, `Live Demo` = 1, `$2.4M` = 1, phone/email = 2
+  each (contact card + footer).
+- Anchors: `href="#"` = **15** (12 footer column links + 3 legal — the
+  reference's dead anchors), `#contact` = 8 (nav ×2 + hero ×2 + CTA
+  ×2), `#features`/`#pricing`/`#integrations`/`#about`/`#blog` = 2
+  each, `#home` = 2, `#main` = 1, `#faq`/`#testimonials` = **0**
+  (nothing links them, as in the reference), `target="_blank"` /
+  `mailto:` / `tel:` = 0.
+- Entities: `&amp;` = **0**, `&#x27;` = **2** (the FAQ island's two
+  apostrophes, React-escaped), `&#39;`/`&ldquo;` = 0; the fonts href
+  keeps its raw `&family=`/`&display=` (`&amp;family=` = 0) with 2
+  preconnects.
+- Images: **0 `<img>`, 0 picsum, 0 lazy** — the design carries no
+  photographs. Geometry: 22 `<svg>` / 42 `<path>` / 7 `<rect>` /
+  8 `<circle>`; the Workflow brand tile path = 2 (navbar + footer),
+  Mail's `width="20" height="16"` rect = 1, the AI Lead Scoring
+  `r=".5"` dots = 4 — all inlined via `Glyph`/`Icon.astro`, no icon
+  package.
+- CSS (34,243 B): blue ramp declared `static` (`#2563eb` ×5, `#1d4ed8`,
+  `#60a5fa`, `#1e40af`, `#1e3a8a`, `#172554`), shared indigo default
+  `#6366f1`/`#4f46e5` fully re-declared away (= 0), `Inter` present,
+  class-based `.dark` variant active (75 hits).
+
+## Previous gates (measured 2026-12-20, iteration 129 — `apps/sentient`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                            |
 | ---------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -7347,15 +7447,18 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Logitrans** → `apps/freightly` (react demo: componentdock-demo-freightly.surge.sh) — category "Astro"
-2. **Neuralflow** → `apps/sentient` (react demo: componentdock-demo-sentient.surge.sh) — category "Astro"
-3. **Pawpal** — DUPLICATE of the already-built `apps/groomly` (line 48 is `[x]`): mark lines 158 / 3010 `[x]` without re-building, then continue to the next `- [ ]`.
+1. **Saasify** → `apps/zenith` (react demo: componentdock-demo-zenith.surge.sh)
+2. **Serenite** → `apps/sooth` (react demo: componentdock-demo-sooth.surge.sh)
+3. **Serenity** → `apps/hush` (react demo: componentdock-demo-hush.surge.sh)
 
-2,766 entries not started (README status: total 2928 · done 162 · wip 0 ·
-todo 2766 — measured from `node scripts/readme-status.mjs` after marking
-Legaledge 2/verdict done). Duplicate source lines stay
+2,761 entries not started (README status: total 2928 · done 167 · wip 0 ·
+todo 2761 — measured from `node scripts/readme-status.mjs` after marking
+Pipelineiq/dealflow done; the Pawpal duplicates at lines 158/3010 were
+also marked `[x]` this run — same template as the already-built
+`apps/groomly`, no rebuild). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
-already-built app, mark it `[x]` without re-doing the template.
+already-built app, mark it `[x]` without re-doing the template
+(Pipelineiq's duplicates at lines 2941/3011 still await their turn).
 
 ## Open decisions / blockers
 
