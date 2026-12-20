@@ -1,0 +1,174 @@
+---
+/**
+ * Footer — static `bg-gray-900` chrome: brand column (Sparkles tile +
+ * "Sooth" → `#home`, blurb, three inline-SVG social tiles), the SERVICES /
+ * VISIT US / CONNECT link columns, the "Stay Updated" column around the
+ * NewsletterForm island, the bordered © bar and the Component Dock credit
+ * line. `new Date().getFullYear()` renders the build year (2026).
+ */
+import NewsletterForm from './NewsletterForm'
+import Icon from './Icon.astro'
+
+const sparklesPaths = [
+  'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
+  'M20 2v4',
+  'M22 4h-4',
+]
+const sparklesCircles = [{ cx: '4', cy: '20', r: '2' }]
+
+const serviceLinks = ['Facials', 'Massage', 'Body Treatments', 'Hair Salon'] as const
+const connectLinks = ['Instagram', 'Facebook', 'Pinterest', 'Newsletter'] as const
+---
+
+<footer class="bg-gray-900 pt-16 pb-8 text-gray-300 lg:pt-24">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-12">
+      {/* Brand */}
+      <div class="lg:col-span-4">
+        <a href="#home" class="flex items-center gap-2" aria-label="Sooth home">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-600 text-white">
+            <Icon paths={sparklesPaths} circles={sparklesCircles} class="h-4 w-4" />
+          </span>
+          <span class="font-heading text-xl font-bold text-white">Sooth</span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-gray-400">
+          A serene sanctuary for body, mind, and spirit — premium spa and beauty treatments crafted
+          by dedicated specialists in the heart of Beverly Hills.
+        </p>
+        <div class="mt-6 flex gap-3">
+          <a
+            href="#home"
+            aria-label="Sooth on Instagram"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-800 text-gray-300 transition-colors hover:bg-primary-600 hover:text-white"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+          </a>
+          <a
+            href="#home"
+            aria-label="Sooth on Facebook"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-800 text-gray-300 transition-colors hover:bg-primary-600 hover:text-white"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a
+            href="#home"
+            aria-label="Sooth on Pinterest"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-800 text-gray-300 transition-colors hover:bg-primary-600 hover:text-white"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 20l4-9"></path>
+              <path d="M10.7 14c.4 1.1 1.6 2 2.8 2 2 0 3.5-1.8 3.5-4.2C17 9.1 15 7 12.2 7 9.5 7 8 9.3 8 11.4c0 1.2.6 2.1 1.4 2.5"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      {/* Link columns */}
+      <div class="grid gap-8 sm:grid-cols-3 lg:col-span-5">
+        <div>
+          <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Services</h3>
+          <ul class="mt-4 space-y-3">
+            {serviceLinks.map((link) => (
+              <li>
+                <a
+                  href="#services"
+                  class="text-sm text-gray-400 transition-colors hover:text-white"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Visit Us</h3>
+          <ul class="mt-4 space-y-3 text-sm text-gray-400">
+            <li>Mon–Fri: 9am–8pm</li>
+            <li>Sat–Sun: 10am–6pm</li>
+            <li>Beverly Hills, CA 90210</li>
+            <li>Free Parking Available</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Connect</h3>
+          <ul class="mt-4 space-y-3">
+            {connectLinks.map((link) => (
+              <li>
+                <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Newsletter */}
+      <div class="lg:col-span-3">
+        <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Stay Updated</h3>
+        <p class="mt-4 text-sm text-gray-400">
+          Seasonal offers, new treatments, and self-care tips — straight to your inbox.
+        </p>
+        <NewsletterForm client:load />
+      </div>
+    </div>
+
+    {/* Bottom bar */}
+    <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-8 sm:flex-row">
+      <p class="text-sm text-gray-500">
+        © {new Date().getFullYear()} Sooth Spa. All rights reserved.
+      </p>
+      <div class="flex gap-6">
+        <a href="#home" class="text-sm text-gray-500 transition-colors hover:text-white">
+          Privacy Policy
+        </a>
+        <a href="#home" class="text-sm text-gray-500 transition-colors hover:text-white">
+          Terms of Service
+        </a>
+        <a href="#home" class="text-sm text-gray-500 transition-colors hover:text-white">
+          Style Guide
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

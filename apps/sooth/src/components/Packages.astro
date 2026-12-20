@@ -1,0 +1,127 @@
+---
+/**
+ * Packages — static band (`#packages`): three one-time package cards —
+ * Refresher $149, Indulgence $249 (rose card + gold "Most Popular" badge),
+ * Ultimate Retreat $449 — each with a Check feature list and a Book
+ * Package CTA → `#contact`. Scroll reveal via Reveal.astro.
+ */
+import Reveal from './Reveal.astro'
+import Icon from './Icon.astro'
+
+const checkPath = 'M20 6 9 17l-5-5'
+
+const packages = [
+  {
+    name: 'Refresher',
+    tagline: 'A quick reset for busy days',
+    price: 149,
+    features: [
+      '60-minute massage',
+      'Express facial',
+      'Hand & foot care',
+      'Relaxation lounge access',
+    ],
+    popular: false,
+  },
+  {
+    name: 'Indulgence',
+    tagline: 'Our most-loved half-day escape',
+    price: 249,
+    features: [
+      '90-minute signature massage',
+      'Deluxe facial treatment',
+      'Full manicure & pedicure',
+      'Spa lunch & lounge access',
+    ],
+    popular: true,
+  },
+  {
+    name: 'Ultimate Retreat',
+    tagline: 'A full day of pure pampering',
+    price: 449,
+    features: [
+      'Full-body ritual & scrub',
+      'Signature facial & hair styling',
+      'Wellness coaching session',
+      'Champagne lunch & private suite',
+    ],
+    popular: false,
+  },
+] as const
+---
+
+<section id="packages" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-medium tracking-wider text-primary-600 uppercase dark:text-primary-400">
+        Packages
+      </p>
+      <h2 class="font-heading mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        Signature Packages
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
+        Thoughtfully curated escapes — one-time package pricing, no memberships required.
+      </p>
+    </Reveal>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-3">
+      {packages.map((pkg, index) => (
+        <Reveal
+          delay={index * 80}
+          class={`relative flex flex-col rounded-2xl p-8 shadow-soft transition-shadow hover:shadow-soft-lg ${
+            pkg.popular
+              ? 'bg-primary-600 text-white dark:bg-primary-700'
+              : 'bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white'
+          }`}
+        >
+          {pkg.popular ? (
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent-400 px-4 py-1 text-xs font-semibold tracking-wide text-gray-900 uppercase">
+              Most Popular
+            </span>
+          ) : null}
+          <h3 class="font-heading text-xl font-bold">{pkg.name}</h3>
+          <p
+            class={`mt-1 text-sm ${
+              pkg.popular ? 'text-primary-100' : 'text-gray-500 dark:text-gray-400'
+            }`}
+          >
+            {pkg.tagline}
+          </p>
+          <div class="mt-6 flex items-baseline gap-1">
+            <span class="font-heading text-4xl font-bold">${pkg.price}</span>
+            <span
+              class={`text-sm ${
+                pkg.popular ? 'text-primary-100' : 'text-gray-500 dark:text-gray-400'
+              }`}
+            >
+              One-time package price
+            </span>
+          </div>
+          <ul class="mt-8 flex-1 space-y-4">
+            {pkg.features.map((feature) => (
+              <li class="flex items-start gap-3">
+                <Icon
+                  paths={[checkPath]}
+                  class={`mt-0.5 h-5 w-5 shrink-0 ${
+                    pkg.popular ? 'text-accent-300' : 'text-primary-600 dark:text-primary-400'
+                  }`}
+                />
+                <span class="text-sm">{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#contact"
+            class={`mt-10 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-colors ${
+              pkg.popular
+                ? 'bg-white text-primary-700 hover:bg-primary-50'
+                : 'bg-primary-600 text-white hover:bg-primary-700'
+            }`}
+          >
+            Book Package
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>

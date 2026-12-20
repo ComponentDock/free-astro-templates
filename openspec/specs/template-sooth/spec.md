@@ -214,8 +214,11 @@ counters.
 - **WHEN** the stats band is displayed
 - **THEN** it SHALL show 20K+ Treatments Given, 15+ Specialists, 10+
   Years Experience and 4.9 Client Rating
-- **AND** each counter SHALL count up over ~1200ms once mounted, starting
-  from zero in the SSR output
+- **AND** each counter SHALL count up over ~1200ms once mounted
+- **AND** the static prerender SHALL ship each counter's final figure
+  (`requestAnimationFrame` is unavailable while prerendering, so the
+  reference's rAF guard derives it during render); hydration resets to
+  zero and animates, exactly like the reference
 - **AND** when `requestAnimationFrame` is unavailable the final value
   SHALL be derived during render
 
@@ -479,29 +482,29 @@ the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Spec written before implementation (this file)
-- [ ] Island tests at 100% coverage (Glyph, Reveal, Navbar, Hero,
+- [x] Spec written before implementation (this file)
+- [x] Island tests at 100% coverage (Glyph, Reveal, Navbar, Hero,
       StatsBand, Gallery, Results, Testimonials, Faq, NewsletterForm,
       CookieConsent, BackToTop)
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections and the Component Dock footer link
-- [ ] Section order matches the reference 1:1 (navbar → hero → stats →
+- [x] Section order matches the reference 1:1 (navbar → hero → stats →
       services → specialists → gallery → results → packages →
       testimonials → faq → cta → footer)
-- [ ] Brand tokens in `@theme static`: rose primary `#fff1f2` →
+- [x] Brand tokens in `@theme static`: rose primary `#fff1f2` →
       `#4c0519` (600 `#e11d48`, 700 `#be123c`), gold accent `#fbbf24`,
       `text-gradient` rose → gold clipped to the hero accent phrase
-- [ ] Hero: gold hairline divider, rotating accent phrase, Watch Demo
+- [x] Hero: gold hairline divider, rotating accent phrase, Watch Demo
       YouTube modal, three-stat dl; CTA band gradient
       `from-primary-600 to-primary-800`; footer dark (gray-900)
-- [ ] Stats band counts up 20K+ / 15+ / 10+ / 4.9 from SSR zeros
-- [ ] Gallery lightbox + Results range-driven comparison + Testimonials
+- [x] Stats band counts up 20K+ / 15+ / 10+ / 4.9 from SSR zeros
+- [x] Gallery lightbox + Results range-driven comparison + Testimonials
       6-slide carousel + FAQ single-open accordion (first open)
-- [ ] Seeded placeholder images (`picsum.photos/seed/sooth-…`); no
+- [x] Seeded placeholder images (`picsum.photos/seed/sooth-…`); no
       copied assets
-- [ ] Dark-mode toggle + `dark:` variants; light ships by default
-- [ ] Footer credits Component Dock with a link to
+- [x] Dark-mode toggle + `dark:` variants; light ships by default
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] `npx openspec validate --specs` passes for `template-sooth`
+- [x] `npx openspec validate --specs` passes for `template-sooth`

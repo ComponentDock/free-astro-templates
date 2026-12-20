@@ -65,11 +65,227 @@
   `apps/forgefit`; iteration 125 = `apps/blastoff`; iteration 126 =
   `apps/coursely`; iteration 127 = `apps/verdict`; iteration 128 =
   `apps/freightly`; iteration 129 = `apps/sentient`; iteration 130 =
-  `apps/dealflow`; iteration 131 = `apps/zenith`.
-- **Current template:** `apps/zenith` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/dealflow`; iteration 131 = `apps/zenith`; iteration 132 =
+  `apps/sooth`.
+- **Current template:** `apps/sooth` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 131 — `apps/zenith`)
+## Last gates (measured 2026-12-20, iteration 132 — `apps/sooth`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 133 passed, 0 failed (all previous specs + `template-sooth`)                                                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; sooth = 36 files) | 0 errors / 0 warnings / 0 hints ×133 apps + `packages/ui` `tsc --noEmit` exit 0; sooth standalone re-run = 0/0/0 (`Result (36 files)`)                                                                                                  |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                                            |
+| Tests + coverage | `npx vitest run`                                          | 500 test files, 2670/2670 passed; coverage statements 100% (4744/4744), branches 100% (2081/2081), functions 100% (2336/2336), lines 100% (4317/4317) — "No files with missing coverage", 382 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                           | exit 0; all 133 apps built; `apps/sooth` 1 page → `dist/index.html` (66,178 B) + CSS 41,953 B                                                                                                                                           |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 06:57:18` → `GATE_END 07:44:15` ≈ 47.0 min — the lockfile
+change re-triggered Vite's dependency re-optimization per app, which
+stretched the check phase). The FIRST gate attempt passed — no gate was
+ever weakened or re-run. Bookkeeping markdown (TEMPLATES.md `[~]` →
+`[x]`, README status, the spec's checklist, this file) was edited after
+the gate; none of the four gates reads those files. Standalone re-runs
+after the gate: sooth `npx astro check` = 0/0/0 (36 files),
+`npx eslint .` = exit 0, `npx openspec validate --specs` = 133 passed /
+0 failed, `npx prettier --check` on apps/sooth + spec + TEMPLATES.md +
+README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+= 133, the lockfile registers the workspace (`grep -c
+'free-astro-templates/sooth' package-lock.json` = 2), provenance sweeps
+`grep -ri -e colorlib -e serenite apps/sooth` (excl.
+node_modules/dist/.astro) = **0 hits** (exit 1) / filename sweep for
+`colorlib`/`serenite` = **0 files**.
+
+Sooth's thirteen test files (55 tests): the twelve island files (Glyph 4
+
+- Reveal 4 + Navbar 5 + Hero 4 + StatsBand 3 + Gallery 4 + Results 3 +
+  Testimonials 5 + Faq 4 + NewsletterForm 3 + CookieConsent 4 + BackToTop
+  4 = **47 island tests**) ran **47/47 on the first execution**. The
+  build-output test (**8 tests**) ran **5/8 on its first execution** —
+  three assertion measurement bugs corrected against the real `dist/`
+  before the gate: (a) the services h2 shipped a raw `&` (Astro passes
+  raw ampersands through in text nodes; the repo's convention is to author
+  `&amp;`, which also matches the reference's SSR), so the entity census
+  went 9 → 10 and the h2 text needle followed; (b) the Sparkles circle
+  needle must include its `fill="none"` attribute (Icon/Glyph always emit
+  it); (c) a gallery caption appears three times (aria-label + alt +
+  overlay span), not twice. **8/8 after Prettier + rebuild**, then once
+  more inside the gate (500 files / 2670 tests). Sooth-only coverage
+  (`--coverage.include='apps/sooth/src/**'`): 100% ×4 (statements 182/182,
+  branches 73/73, functions 76/76, lines 160/160), "No files with missing
+  coverage", 12 files fully covered — measured before the gate; one
+  VideoModal branch (a non-Escape keypress while the modal is open) was
+  closed by extending the Hero test. Disclosure: the spec
+  (`openspec/specs/template-sooth`, commit `0b542f8`) was committed before
+  any component; the island tests were written BEFORE their components
+  (TDD order held this run); the build-output test necessarily follows the
+  first build.
+
+En-route fixes BEFORE any gate (all root causes, nothing weakened):
+(1) the first `astro check` reported 1 error — `SubmitEvent` was used
+without importing it from React, so it resolved to the DOM's
+non-generic interface (`ts(2315)`); the `type SubmitEvent` import was
+added (the dealflow pattern). (2) The first `astro build` failed during
+prerender — the Navbar and CookieConsent `useState` initializers read
+`window.localStorage` on the server (`window is not defined`); both are
+now guarded with `typeof window` so light ships (the established
+zenith/dealflow SSR guard, and both island suites still pass 47/47).
+(3) The Sparkles brand tiles initially shipped without lucide's small
+`cx=4 cy=20 r=2` circle — added to the Navbar Glyph and the Footer Icon.
+(4) The services h2 raw `&` (above).
+
+Iteration 132 build-output facts (assertions vs the real `dist/`):
+
+- Exactly **TEN `client:load` islands** ship (Navbar, Hero, StatsBand,
+  Gallery, Results, Testimonials, Faq, NewsletterForm, CookieConsent,
+  BackToTop) — `astro-island` = `client="load"` = `props="{}"` =
+  `component-export="default"` = 10; each island's named chunk appears
+  **1×** (`/_astro/client.` = 10); `&quot;` = **60** = ten opts JSONs ×
+  6 (no authored entity).
+- SSR states: `aria-expanded="false"` = **5** (hamburger + 4 closed FAQ
+  triggers) / `"true"` = 1 (the first FAQ ships open, as in the
+  reference); closed hamburger `d="M4 5h16"` = 1 / X `d="M18 6 6 18"` =
+  0; Moon = 1 / Sun `<circle cx="12" cy="12" r="4"` = 0;
+  `aria-current="true"` = 1 / `"false"` = 5 (the carousel SSRs slide 1:
+  Victoria Ellis = 1, Jonathan P. / Amelia Hart / `Michael & Sarah` = 0)
+  with `“<!-- -->The Indulgence` = 1 (React's text-node separator) and
+  `5 out of 5 stars` = 1; the comparison sliders ship `type="range"` ×2
+  at `value="50"` with `clip-path` ×2 and the `⇄` handle ×2; the cookie
+  dialog ships visible (`role="dialog"` = 1, `aria-label="Cookie
+consent"` = 1, Decline / Accept All = 1 each) while `Back to top`,
+  `Demo video` / `Close video` / `Close photo` / `aria-modal` /
+  `dQw4w9WgXcQ` and `Thank you for subscribing!` / `role="status"` are
+  all client-only (= 0); `required=""` = 1 (newsletter) alongside the
+  packages blurb prose "no memberships required" = 1; the hero ships its
+  first rotating phrase (`Peace &amp; Harmony` = 1, `aria-live="polite"`
+  = 1); `class="dark` = **0** (light until the toggle); `>Book Now<` = 1
+  (desktop only — the drawer is not rendered until opened, as in the
+  reference).
+- Landmarks/headings: section tags = **10** with ids in document order
+  = `home`, `services`, `specialists`, `gallery`, `results`, `packages`,
+  `testimonials`, `faq`, `contact` (9 — the stats band carries no id,
+  as in the reference), `<header>`/`<main>`/`<footer>`/`<nav>` = 1 each,
+  h1 = 1, h2 = **8**, h3 = **19** (6 services + 4 specialists + 2
+  results + 3 packages + 4 footer columns).
+- Reveal wiring: `data-reveal` = **18** (17 static Reveal.astro blocks —
+  services 7 + specialists 5 + packages 4 + cta 1 — + the `[data-reveal]`
+  selector inside the inlined page script),
+  `translate-y-6 opacity-0` = **41** (17 static + 24 island React
+  Reveals: hero 2 + stats 4 + gallery 7 + results 3 + testimonials 2 +
+  faq 6), `translate-y-0 opacity-100` = 0; `transition-delay:` = **25**
+  (10 static authored — services 5 + specialists 3 + packages 2, index 0
+  renders none — + 15 React-SSR island styles, no-space `:100ms` = 3 =
+  stats + results + testimonials, space `100ms` = 0).
+- Images: **14 `<img>`, all `loading="lazy"`, 0 eager, 0 preloads** — 4
+  portraits (`sooth-team-1…4/600/720`), 6 gallery
+  (`sooth-gallery-1…6`), 4 comparison (`sooth-before/after-1…2/800/600`).
+- Anchor census: `href="#"` = **0**, `#home` = 13 (nav brand + About +
+  footer brand + 3 socials + 4 Connect + 3 legal), `#services` = 6 (nav
+  - footer ×4 + hero), `#contact` = 14 (nav + Book Now + hero + 6 Learn
+    More + 3 Book Package + 2 CTA), `#specialists`/`#gallery`/
+    `#packages`/`#main` = 1 each, `#results`/`#testimonials`/`#faq` =
+    **0** (nothing links them, as in the reference), `target="_blank"` /
+    `mailto:` / `tel:` = 0; `href="https://www.componentdock.com/"` = 1
+    (the only external href).
+- Entity census: exactly **10 `&amp;`** — the services h2 (authored
+  entity), the meta description, React-SSR `Peace &amp; Harmony`,
+  `Hair Stylist &amp; Colorist` and six package features;
+  `&ldquo;`/`&rdquo;` = **0** with raw `“`/`”` = **2** each (the slide-1
+  testimonial quote and the cookie copy decode the JSX entities);
+  `&#39;` / `&#x27;` / raw `'` = 0; the fonts href keeps its raw
+  `&family=` (= 1) with 2 preconnects.
+- Copy: `Sooth home` = 2, `>Sooth<` = 2, `Book Your Treatment` /
+  `View Services` / `Watch Demo` = 1 each, stats `>15+<` = 2 (hero dd +
+  the band counter) while `>20K+<`/`>10+<`/`>4.9<` = 1 each (the rAF
+  guard is undefined at prerender time, so the counters ship their
+  final figures — disclosed below), `Learn More` = 6, `Book Package` =
+  3, `Most Popular` = 1, `$149`/`$249`/`$449` = 1 each, `One-time
+package price` = 3, `© 2026 Sooth Spa. All rights reserved.` = 1,
+  `More templates at <a` = 1 / `More templates at<a` = 0 (inline space
+  authored), `>Component Dock</a>` = 1, `Portrait of ` = 4, the four
+  specialist names = 2 each (h3 + alt).
+- Geometry: **39 `<svg>` / 58 `<path>` / 6 `<circle>` / 2 `<rect>`** —
+  Sparkles circle ×2 (navbar + footer), Flower2 1, Scissors ×2,
+  Pinterest 1; Gift rect + Instagram rect; star path = 5 (slide 1),
+  Check = 12 (3×4), ChevronDown = 5, Play / Gift / Flower2 / Hand /
+  Droplets / Leaf / Heart = 1 each, ChevronLeft / ChevronRight = 1 each,
+  ArrowUp = **0** (BackToTop ships hidden), Moon = 1, Menu = 1, X path =
+  0 — all inlined via `Glyph`/`Icon.astro`, no icon package.
+- CSS (41,953 B): the rose ramp ships (`#e11d48` ×3, `#be123c`,
+  `#fff1f2`, `#4c0519`), the gold accent (`#fbbf24`, `#f59e0b` ×2,
+  `#f43f5e` ×3), `Playfair` + `Lora` present with the shared `Inter`
+  **absent**, `0 4px 16px` shadow-soft ×2, `.text-gradient` present,
+  class-based `.dark` rules = 126.
+
+Iteration 132 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/sooth`: Navbar / Hero / StatsBand /
+  Services / Specialists / Gallery / Results / Packages / Testimonials /
+  Faq / ContactCta / Footer / VideoModal / CookieConsent / BackToTop /
+  Reveal): **exactly TEN `client:load` islands** ship, each with genuine
+  behaviour — `Navbar` (Sparkles tile + "Sooth" wordmark → `#home`, six
+  desktop links — About → `#home`, Services → `#services`, Specialists →
+  `#specialists`, Gallery → `#gallery`, Packages → `#packages`, Contact
+  → `#contact` — the Moon/Sun dark flip persisting `sooth-theme` as the
+  reference's `'dark'`/`'light'` strings, SSR-guarded so light ships,
+  the rose "Book Now" pill (`sm:inline-flex`) → `#contact`, the
+  hamburger + conditional drawer closing on link / CTA click),
+  `Hero` (the gold `h-px w-16 bg-accent-400` hairline, the H1's
+  italic `text-gradient` accent rotating [Peace & Harmony, Rest &
+  Renewal, Calm & Balance] every 3500ms with wrap-around and
+  `aria-live="polite"`, both pill CTAs, the three-stat `dl`, and the
+  hero-owned Watch Demo YouTube modal — Escape, backdrop press and the
+  close button each dismiss it), `StatsBand` (four 1200ms eased
+  count-ups, each inside the React `Reveal` with `index * 100` delay),
+  `Gallery` (six seeded photos + lightbox dialog: close button,
+  backdrop press — not the inner image — and Escape), `Results` (two
+  before/after `type="range"` comparisons driving `clip-path: inset`,
+  Before / After chips and the `⇄` handle), `Testimonials` (6-slide
+  carousel, wrap-around arrows, six `aria-current` dots, SSR slide 1),
+  `Faq` (five-question single-open accordion, first answer open on
+  load), `NewsletterForm` (footer submit → "Thank you for
+  subscribing!"), `CookieConsent` (Decline / Accept All persisting
+  `sooth-cookie-consent`) and `BackToTop` (appears past scrollY > 300,
+  smooth scroll up). Static `.astro` bands: **services** (`#services`:
+  eyebrow + "Treatments &amp; Services" + 6 icon cards — Flower2 / Hand
+  / Droplets / Scissors / Heart / Leaf via `Icon.astro`, "from $45–$150"
+  lines, Learn More → `#contact`), **specialists** (`#specialists`: 4
+  seeded lazy portraits + name / role / specialties / years),
+  **packages** (`#packages`: Refresher $149, Indulgence $249 on the rose
+  `bg-primary-600` card with the gold "Most Popular" badge, Ultimate
+  Retreat $449, 4 Check features each, Book Package → `#contact`),
+  **cta** (`#contact`: `from-primary-600 to-primary-800` gradient, Gift
+  tile, "Give the Gift of Relaxation", white pill + white outline CTAs)
+  and **footer** (`bg-gray-900`: brand → `#home`, 3 inline-SVG socials,
+  SERVICES / VISIT US / CONNECT columns, the "Stay Updated" shell around
+  the island, the bordered © bar with Privacy / Terms / Style Guide →
+  `#home`, `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`).
+- **Stats prerender disclosure:** the reference's rAF guard
+  (`typeof requestAnimationFrame === 'undefined' → item.value`) is true
+  while Astro prerenders, so the SSR HTML ships each counter's final
+  figure (`20K+` / `15+` / `10+` / `4.9`, `>0+<` = 0); hydration resets
+  to zero and animates exactly like the reference. The spec's stats
+  scenario records this; the island suite covers both the animated and
+  the rAF-unavailable paths (47/47 first execution).
+- Tokens (from the React reference's `index.css`): rose primary `#fff1f2`
+  → `#4c0519` (600 `#e11d48` button fill, 700 `#be123c` hover) + gold
+  accent (`#fbbf24` hairline/stars, `#f59e0b`/`#f43f5e` the
+  `text-gradient` rose → gold stop) re-declared 1:1 over the shared
+  indigo in an `@theme static` block, `--shadow-soft` /
+  `--shadow-soft-lg`, `@custom-variant dark` active, **Playfair Display
+  400–800 + Lora 400–700** in one Google Fonts link; lucide geometry via
+  `Glyph`/`Icon.astro` (19 icons extracted from the reference's
+  lucide-react modules) + the three authored footer brand SVGs.
+- Spec `openspec/specs/template-sooth` (17 requirements / 28 scenarios /
+  13-item checklist, all `[x]`); TEMPLATES.md — "Serenite" appears 3×,
+  line 161 → `[x]`, duplicates 231 / 3013 stay `[ ]`; README → 2928
+  total · done 169 · wip 0 · todo 2759; PIPELINE.md → iteration 132.
+
+## Previous gates (measured 2026-12-20, iteration 131 — `apps/zenith`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                            |
 | ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
