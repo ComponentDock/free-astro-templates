@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 136 (2026-12-20). Iteration 0 = bootstrap (reference port
+- **Iteration:** 138 (2026-12-20). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -68,11 +68,138 @@
   `apps/dealflow`; iteration 131 = `apps/zenith`; iteration 132 =
   `apps/sooth`; iteration 133 = `apps/hush`; iteration 134 =
   `apps/coverly`; iteration 135 = `apps/aegis`; iteration 136 =
-  `apps/moda`; iteration 137 = `apps/helios`.
-- **Current template:** `apps/helios` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/moda`; iteration 137 = `apps/helios`; iteration 138 =
+  `apps/treadly`.
+- **Current template:** `apps/treadly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 137 — `apps/helios`)
+## Last gates (measured 2026-12-20, iteration 138 — `apps/treadly`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 139 passed, 0 failed (all previous specs + `template-treadly`)                                                                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; treadly = 25 files) | Gate phase passed inside `npm run gate` (GATE_EXIT=0); standalone re-run `CHECK_EXIT=0` → 0 errors / 0 warnings / 0 hints ×139 apps, treadly's line = `Result (25 files)` 0/0/0 at 22:48:18                                                                                |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate + standalone re-run on the final tree                                                                                                                                                                                                               |
+| Tests + coverage | `npx vitest run`                                            | 546 test files, 2875/2875 passed; coverage statements 100% (5562/5562), branches 100% (2459/2459), functions 100% (2632/2632), lines 100% (5068/5068) — "No files with missing coverage", 422 files fully covered, 1 empty file skipped, Duration 424.56s (Start 22:15:23) |
+| Build            | `npm run build`                                             | exit 0; all 139 apps built (`find apps -path '*/dist/index.html'` = 139); `apps/treadly` 1 page → `dist/index.html` (111,660 B) + CSS 34,031 B                                                                                                                             |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 21:40:09` → `GATE_END 22:22:28` ≈ 42.3 min; vitest
+`Start 22:15:23`, `Duration 424.56s`). The FIRST gate attempt passed —
+no gate was ever weakened or re-run. The gate's stdout was piped
+through `tail -60`, so only the vitest tail and the chain's exit status
+survived in the transcript; the per-app check counts above come from a
+full standalone `npm run check` re-run afterwards (22:24:41 → ≈22:56,
+`CHECK_EXIT=0`, 139 × 0/0/0 — no line in the log reports anything but
+zero). Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status,
+this file) was edited after the gate; none of the four gates reads
+those files. Standalone re-runs after the gate: `npx eslint .` = exit
+0, `npx openspec validate --specs` = 139 passed / 0 failed,
+`npx prettier --check` on apps/treadly + the spec + TEMPLATES.md +
+README.md = clean, `find apps -path '*/dist/index.html'` = 139, the
+lockfile registers the workspace (`grep -c
+'free-astro-templates/treadly' package-lock.json` = 2), provenance
+sweeps `grep -ri colorlib apps/treadly` (excl. node_modules/dist/.astro)
+= **0 hits** / filename sweep for `colorlib` / `solestyle` = **0
+files**; the slug sweep `grep -rin solestyle apps/treadly/src` = **0
+hits** (this port carries no reference fixture with the source slug).
+
+Treadly's five test files (28 tests): the four island files (Glyph 4 +
+Navbar 9 + Reveal 5 + Newsletter 3 = **21 tests**) plus the
+build-output test (**7 tests**) ran **28/28 on the first execution** —
+every build-output assertion was pre-measured with scratch census
+scripts against the real `dist/` (`treadly-census.mjs` landmark /
+heading / island / SSR-state / copy / anchor / entity / reveal / CSS /
+geometry censuses, `treadly-revealprobe.mjs` per-occurrence reveal
+probe, `treadly-needles.mjs` needle probe) before the file was written.
+Treadly-only coverage (`--coverage.include='apps/treadly/src/**'`):
+100% ×4 (statements 75/75, branches 41/41, functions 25/25, lines
+72/72), "No files with missing coverage", 4 files fully covered —
+measured before the gate and re-confirmed after the Prettier pass.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1)
+the first `astro check` reported 3 errors — `Navbar.tsx` and
+`Newsletter.tsx` had no default export for index.astro's default
+imports (added `export default`, the iteration-137 Glyph precedent) and
+`Footer.astro` passed `key` to a `.astro` component (Astro's
+`HTMLAttributes` accepts no `key`) → removed; → 0/0/0; (2) Prettier
+reformatted the app before the feature commit, so the app was rebuilt
+and its tests re-run (28/28, 100% ×4) before the gate; (3) one
+build-output needle corrected while measuring, not weakened —
+`products` ships ×7 (six category count pills + the meta description's
+"featured products"), asserted at the measured value; (4) `FormEvent`
+was avoided up front by authoring the newsletter handler on
+`SubmitEvent<HTMLFormElement>` (iteration-136/137 deprecation fix), so
+`astro check` shipped 0 hints from the start.
+
+Iteration 138 build-output facts (assertions vs the real `dist/`,
+measured with scratch census scripts before the test was written):
+
+- Exactly **TWO `client:load` islands** ship (Navbar, Newsletter) —
+  `astro-island` = `client="load"` = `props="{}"` =
+  `component-export="default"` = 2; each island's named chunk appears
+  **1×** (`/_astro/Navbar.`, `/_astro/Newsletter.` plus the shared
+  `Glyph.`/`client.`/`react.` chunks); `&quot;` = **12** = two opts
+  JSONs × 6 (no authored entity inside any island's props).
+- SSR states: `role="status"` / `role="alert"` = **0** (client-only);
+  `aria-expanded="false"` = 1 (the hamburger) / `"true"` = 0; the
+  hamburger ships as Menu (`d="M4 5h16"` = 1), X (`d="M18 6 6 18"`) =
+  0; Moon ships (`M20.985 12.486a9 9 0` = 1) and Sun does not (`M12
+2v2` = 0) — light ships; `id="mobile-menu"` = 1 (drawer hidden in
+  the DOM); footprints (`M4 16v-2.38`) = 2 (navbar + footer brand);
+  the newsletter form ships its unvalidated shell (`noValidate` = 1,
+  `newsletter-email` = 2 = label + input, `you@example.com` = 1,
+  `>Subscribe<` = 1).
+- Landmarks/headings: **8 `<section>`** tags, six carry ids in
+  document order = `home`, `shop`, `featured`, `new-arrivals`,
+  `testimonials`, `newsletter` (the service bar carries
+  `aria-label="Services"` and the app CTA neither, as in the
+  reference), `<header>`/`<main>`/`<footer>` = 1 each, `<nav>` = **4**
+  (navbar island + the footer's three column navs), `aria-label="Main"`
+  = 1, **no skip link** (the reference ships none), h1 = 1 ("Step Into
+  Your Best"), h2 = **6** (Shop by Category, Featured Collection, New
+  Arrivals, What Our Customers Say, Ready to Step Up Your Game?, Join
+  the Treadly Club), h3 = **24** (6 categories + 11 products + 4
+  services + 3 footer columns).
+- Anchor census: `href="#"` = **0**, `target="_blank"` = 0; the map is
+  `home` 24 (2 brand + 4 socials + 16 column links + 2 legal), `shop`
+  13, `featured` 7, `new-arrivals` 3, `testimonials` 2, `newsletter` 2
+  (both app-CTA buttons).
+- Entity profile: exactly **1 `&amp;`** (footer "Shipping & Returns");
+  the fonts href keeps its two-family URL raw (`&display=swap` = 1,
+  `&amp;display=swap` = 0, 2 preconnects); the testimonial quotes ship
+  as authored entities (`&ldquo;` = `&rdquo;` = 3); `&apos;` /
+  `&#39;` / `&#x27;` / raw `'` = **0** (the newsletter confirmation's
+  apostrophe is client-only state).
+- Images: **22 `<img>`, all `picsum.photos/seed/treadly-…`** (hero 1 +
+  categories 6 + products 11 + avatars 3 + app screenshot 1), all with
+  width/height, **`loading="lazy"` = 0** (the reference authors none).
+- Reveal: `data-reveal` = **34** (33 `Reveal.astro` blocks — hero 2 +
+  categories 7 + featured 8 + services 4 + arrivals 5 + testimonials 5
+  - app cta 2 — plus the selector inside the page script);
+    `translate-y-6 opacity-0` = **34** (33 static + the Newsletter
+    island's SSR'd React `Reveal` wrapper); `translate-y-0 opacity-100` =
+    0; `transition-delay:` = **21** authored static delays (categories 5,
+    featured 5, services 3, arrivals 3, testimonials 3, hero 1, app cta
+  1. — delay-0 blocks render no style; the island's reveal block carries
+     no `data-reveal` (the page script never touches hydrated DOM).
+- Copy counts (flat): `Shop Now` = 7 (hero CTA + 6 category cards),
+  `Add to Cart` = 11 with 11 `aria-label="Add …"` labels, `Best
+Seller` = 1, `>New<` = 4, `Marcus Chen` / `Emily Rodriguez` / `David
+Kim` = 2 each (name + avatar alt), `Treadly home` = `>Treadly<` = 2,
+  `TREAD20` = 1, `products` = 7.
+- Built CSS: the orange ramp ships `static` (`#ea580c` ×2, `#f97316`
+  ×5, `#fff7ed`, `#431407`, `#fb923c`), the shared indigo primary is
+  fully re-declared away (`#6366f1`/`#4f46e5`/`#4338ca` = 0), `Outfit`
+  and `Inter` both present, `--font-display` declared, class-based
+  dark variant active (`.dark` ×96).
+- Geometry census: **116 `<svg>`, 151 `<path>`, 32 `<circle>`, 3
+  `<rect>`** (smartphone, mail, instagram); `fill-amber-400` = **70**
+  (11 products + 3 quotes × 5 stars — the smallest rating, 4.5, rounds
+  up, so every star fills) and `fill-gray-200` = 0.
+
+## Previous gates (measured 2026-12-20, iteration 137 — `apps/helios`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                                    |
 | ---------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -8837,13 +8964,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Solestyle** → `apps/treadly` (react demo: componentdock-demo-treadly.surge.sh)
-2. **Sparkleclean** → `apps/gleam` (react demo: componentdock-demo-gleam.surge.sh)
-3. **Swiftmove** → `apps/movere` (react demo: componentdock-demo-movere.surge.sh)
+1. **Sparkleclean** → `apps/gleam` (react demo: componentdock-demo-gleam.surge.sh)
+2. **Swiftmove** → `apps/movere` (react demo: componentdock-demo-movere.surge.sh)
+3. **The Grand Azure** → `apps/seacliff` (react demo: componentdock-demo-seacliff.surge.sh)
 
-2,754 entries not started (README status: total 2928 · done 174 ·
-wip 0 · todo 2754 — measured from `node scripts/readme-status.mjs`
-after marking Solarshift done). Duplicate source lines stay
+2,753 entries not started (README status: total 2928 · done 175 ·
+wip 0 · todo 2753 — measured from `node scripts/readme-status.mjs`
+after marking Solestyle done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Serenity's duplicates at lines 3014/3079 still await their turn;
