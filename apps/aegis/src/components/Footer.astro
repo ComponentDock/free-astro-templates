@@ -1,0 +1,181 @@
+---
+/**
+ * Footer — static `bg-gray-900` chrome: brand → #home, blurb, the three
+ * inline-SVG socials, the Solutions / Resources / Company columns + Contact
+ * Us, the © bar with legal links, and the Component Dock credit (inline
+ * space authored — Astro trims newline-only whitespace between tags).
+ */
+import Icon from './Icon.astro'
+
+const solutionsLinks = [
+  'Endpoint Protection',
+  'Cloud Security',
+  'Identity Protection',
+  'Threat Intelligence',
+] as const
+
+const resourcesLinks = ['Documentation', 'Security Blog', 'Threat Reports', 'Webinars'] as const
+const companyLinks = ['About', 'Careers', 'Contact', 'Partners'] as const
+const legalLinks = ['Privacy Policy', 'Terms of Service', 'Style Guide'] as const
+
+/* Inline brand SVG paths (the reference's BrandIcon module) */
+const twitterPath =
+  'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'
+const linkedinPath =
+  'M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z'
+const githubPath =
+  'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'
+
+const socials = [
+  { name: 'Twitter', path: twitterPath },
+  { name: 'LinkedIn', path: linkedinPath },
+  { name: 'GitHub', path: githubPath },
+] as const
+
+/* lucide geometry, extracted from the reference's icon modules */
+const shieldPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  'm9 12 2 2 4-4',
+]
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+const mailPaths = ['m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7']
+const mailRects = [{ x: '2', y: '4', width: '20', height: '16', rx: '2' }]
+const mapPinPaths = [
+  'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+]
+const mapPinCircles = [{ cx: '12', cy: '10', r: '3' }]
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-gray-900 text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 pt-16 pb-8 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-12">
+      {/* Brand */}
+      <div class="lg:col-span-4">
+        <a href="#home" class="flex items-center gap-2" aria-label="Aegis home">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600 text-white">
+            <Icon paths={shieldPaths} class="h-5 w-5" />
+          </span>
+          <span class="text-lg font-bold tracking-tight text-white">Aegis</span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-gray-400">
+          Advanced threat protection platform for modern teams. Detect, prevent, and respond to
+          cyber threats in real time.
+        </p>
+        <ul class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <li>
+              <a
+                href="#home"
+                aria-label={social.name}
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-800 text-gray-400 transition-colors hover:bg-primary-600 hover:text-white"
+              >
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+                  <path d={social.path}></path>
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Link columns */}
+      <div class="grid gap-8 sm:grid-cols-3 lg:col-span-5">
+        <div>
+          <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Solutions</h3>
+          <ul class="mt-4 space-y-3">
+            {solutionsLinks.map((link) => (
+              <li>
+                <a
+                  href="#solutions"
+                  class="text-sm text-gray-400 transition-colors hover:text-white"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Resources</h3>
+          <ul class="mt-4 space-y-3">
+            {resourcesLinks.map((link) => (
+              <li>
+                <a href="#faq" class="text-sm text-gray-400 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Company</h3>
+          <ul class="mt-4 space-y-3">
+            {companyLinks.map((link) => (
+              <li>
+                <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Contact */}
+      <div class="lg:col-span-3">
+        <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Contact Us</h3>
+        <ul class="mt-4 space-y-3 text-sm text-gray-400">
+          <li>
+            <a
+              href="tel:+155****8901"
+              class="inline-flex items-center gap-2 transition-colors hover:text-white"
+            >
+              <Icon paths={phonePaths} class="h-4 w-4" />
+              (555) 567-8901
+            </a>
+          </li>
+          <li>
+            <a
+              href="mailto:security@aegis.io"
+              class="inline-flex items-center gap-2 transition-colors hover:text-white"
+            >
+              <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4" />
+              security@aegis.io
+            </a>
+          </li>
+          <li class="inline-flex items-start gap-2">
+            <Icon paths={mapPinPaths} circles={mapPinCircles} class="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              1200 Cyber Defense Blvd
+              <span class="block">Washington, DC 20001</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    {/* Bottom bar */}
+    <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-8 sm:flex-row">
+      <p class="text-sm text-gray-500">© {year} Aegis. All rights reserved.</p>
+      <ul class="flex items-center gap-6">
+        {legalLinks.map((link) => (
+          <li>
+            <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

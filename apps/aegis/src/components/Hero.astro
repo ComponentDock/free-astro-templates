@@ -1,0 +1,168 @@
+---
+/**
+ * Hero — static `#home` band with the embedded Typewriter island in the
+ * H1. The right column's dark "Threat Dashboard" mockup is real DOM
+ * (cards + recent-detections feed), hidden below `lg`, exactly like the
+ * reference. The typewriter island ships the first word fully rendered
+ * so the heading reads complete on first paint.
+ */
+import Icon from './Icon.astro'
+import Typewriter from './Typewriter'
+
+const heroStats = [
+  { value: '10M+', label: 'Endpoints Protected' },
+  { value: '500B+', label: 'Events Analyzed' },
+  { value: '0.001%', label: 'False Positive Rate' },
+  { value: '24/7', label: 'SOC Coverage' },
+] as const
+
+const detections = [
+  {
+    title: 'Ransomware attempt blocked',
+    detail: 'endpoint-ws042 · 2 min ago',
+    severity: 'Critical',
+    tone: 'bg-red-500',
+  },
+  {
+    title: 'Suspicious login from new location',
+    detail: 'user: j.smith · 8 min ago',
+    severity: 'Medium',
+    tone: 'bg-amber-500',
+  },
+  {
+    title: 'Vulnerability patched automatically',
+    detail: 'CVE-2026-1847 · 23 min ago',
+    severity: 'Resolved',
+    tone: 'bg-green-500',
+  },
+] as const
+
+/* lucide geometry, extracted from the reference's icon modules */
+const shieldPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  'm9 12 2 2 4-4',
+]
+const arrowUpRightPaths = ['M7 7h10v10', 'M7 17 17 7']
+const playCirclePaths = [
+  'M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z',
+]
+const playCircleCircles = [{ cx: '12', cy: '12', r: '10' }]
+---
+
+<section
+  id="home"
+  class="bg-gradient-to-b from-gray-50 via-primary-50/40 to-white py-20 lg:py-28 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950"
+>
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 lg:grid-cols-2 lg:px-8">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-primary-600" aria-hidden="true"></span>
+        Trusted by 2,000+ Security Teams Worldwide
+      </span>
+
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
+        Stop Threats Before They{' '}
+        <Typewriter client:load words={['Strike', 'Spread', 'Escalate', 'Damage']} />
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-300">
+        Aegis delivers AI-powered threat detection, automated response, and continuous monitoring to
+        protect your endpoints, cloud workloads, and identities — all from a single unified
+        platform.
+      </p>
+
+      <div class="mt-10 flex flex-col items-start gap-4 sm:flex-row">
+        <a
+          href="#contact"
+          class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary-600 px-6 text-base font-medium text-white shadow-lg shadow-primary-600/25 transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 focus-visible:ring-offset-2 dark:shadow-primary-900/40"
+        >
+          Start Free Trial
+        </a>
+        <a
+          href="#solutions"
+          class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-6 text-base font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 focus-visible:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+        >
+          <Icon paths={playCirclePaths} circles={playCircleCircles} class="h-5 w-5" />
+          Watch Demo
+        </a>
+      </div>
+
+      <dl class="mt-14 grid grid-cols-2 gap-8 sm:grid-cols-4">
+        {heroStats.map((stat) => (
+          <div>
+            <dt class="sr-only">{stat.label}</dt>
+            <dd class="text-2xl font-bold text-primary-600 lg:text-3xl dark:text-primary-400">
+              {stat.value}
+            </dd>
+            <dd class="mt-1 text-sm font-medium text-gray-600 dark:text-gray-400">{stat.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="relative hidden lg:block">
+      <div class="rounded-2xl border border-gray-200 bg-gray-900 p-6 shadow-2xl shadow-primary-900/10 dark:border-gray-800 dark:bg-gray-900/80">
+        {/* Dashboard header */}
+        <div class="flex items-center justify-between border-b border-gray-800 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600/20">
+              <Icon paths={shieldPaths} class="h-4 w-4 text-primary-400" />
+            </span>
+            <span class="text-sm font-semibold text-white">Threat Dashboard</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="flex h-2 w-2 rounded-full bg-green-500" aria-hidden="true"></span>
+            <span class="text-xs text-green-400">All Systems Protected</span>
+          </div>
+        </div>
+
+        {/* Stat tiles */}
+        <div class="mt-4 grid grid-cols-3 gap-4">
+          <div class="rounded-lg bg-gray-800/50 p-3">
+            <div class="text-xs text-gray-500">Threats Blocked</div>
+            <div class="mt-1 text-xl font-bold text-white">2,847</div>
+            <div class="mt-1 flex items-center gap-1 text-xs text-green-400">
+              <Icon paths={arrowUpRightPaths} class="h-3 w-3" />
+              12% today
+            </div>
+          </div>
+          <div class="rounded-lg bg-gray-800/50 p-3">
+            <div class="text-xs text-gray-500">Active Endpoints</div>
+            <div class="mt-1 text-xl font-bold text-white">14,329</div>
+            <div class="mt-1 flex items-center gap-1 text-xs text-primary-400">
+              <span class="flex h-1.5 w-1.5 rounded-full bg-primary-400" aria-hidden="true"></span>
+              All healthy
+            </div>
+          </div>
+          <div class="rounded-lg bg-gray-800/50 p-3">
+            <div class="text-xs text-gray-500">Risk Score</div>
+            <div class="mt-1 text-xl font-bold text-green-400">Low</div>
+            <div class="mt-1 text-xs text-gray-500">Score: 12/100</div>
+          </div>
+        </div>
+
+        {/* Recent detections feed */}
+        <div class="mt-4">
+          <div class="text-xs font-medium text-gray-500">Recent Detections</div>
+          <ul class="mt-2 space-y-2">
+            {detections.map((item) => (
+              <li class="flex items-center justify-between rounded-lg bg-gray-800/50 px-3 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span
+                    class={`h-1.5 w-1.5 shrink-0 rounded-full ${item.tone}`}
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <div class="text-xs font-medium text-white">{item.title}</div>
+                    <div class="text-[11px] text-gray-500">{item.detail}</div>
+                  </div>
+                </div>
+                <span class="shrink-0 text-[11px] font-medium text-gray-400">{item.severity}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

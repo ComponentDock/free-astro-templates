@@ -1,0 +1,67 @@
+---
+/**
+ * Page shell — Inter (the reference's typeface, via one Google Fonts
+ * link), the static document title and the section composition. The page
+ * ships LIGHT by default (no `dark` class) — the Navbar island restores
+ * a persisted `aegis-theme` choice. EIGHT React islands ship:
+ * Navbar (drawer + dark flip), Typewriter (the hero headline tail),
+ * StatsBand (the animated counters), Testimonials (the paged quotes),
+ * Contact (form validation), Faq (the accordion), CookieBanner
+ * (consent region) and BackToTop (scroll button). Hero, Defense, CTA and
+ * Footer are static `.astro`. The reference carries no scroll-reveal, so
+ * no page script ships.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import StatsBand from '../components/StatsBand'
+import Defense from '../components/Defense.astro'
+import Testimonials from '../components/Testimonials'
+import Contact from '../components/Contact'
+import Faq from '../components/Faq'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+import CookieBanner from '../components/CookieBanner'
+import BackToTop from '../components/BackToTop'
+
+const title = 'Aegis — Security Template'
+const description =
+  'Aegis — a cybersecurity threat-protection platform landing template. AI-powered threat detection, automated response, and continuous monitoring.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <Navbar client:load />
+    <main id="main">
+      <Hero />
+      <StatsBand client:load />
+      <Defense />
+      <Testimonials client:load />
+      <Contact client:load />
+      <Faq client:load />
+      <Cta />
+    </main>
+    <Footer />
+    <CookieBanner client:load />
+    <BackToTop client:load />
+  </body>
+</html>
