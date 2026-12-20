@@ -444,33 +444,33 @@ wordmark and is not provenance.)
 
 ## Verification checklist
 
-- [ ] Spec written before implementation (this file)
-- [ ] Island tests at 100% coverage (Glyph, Navbar, Countdown,
+- [x] Spec written before implementation (this file)
+- [x] Island tests at 100% coverage (Glyph, Navbar, Countdown,
       Newsletter, Reveal, FooterSignup, CookieBanner, BackToTop)
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections and the Component Dock footer link
-- [ ] Section order matches the reference 1:1 (announcement bar →
+- [x] Section order matches the reference 1:1 (announcement bar →
       navbar → hero → trust bar → featured → categories → new arrivals
       → sale → testimonials → newsletter → footer → cookie consent →
       back to top)
-- [ ] Brand tokens in `@theme static`: fuchsia primary `#fdf4ff` →
+- [x] Brand tokens in `@theme static`: fuchsia primary `#fdf4ff` →
       `#4a044e` (600 `#c026d3`, 700 `#a21caf`), orange accent
       `#f97316`, Outfit + Inter fonts, rounded-lg CTAs
-- [ ] Photographic hero + product/category/arrival/sale/testimonial
+- [x] Photographic hero + product/category/arrival/sale/testimonial
       imagery via seeded picsum placeholders (lazy where the reference
       authors `loading="lazy"`)
-- [ ] Featured 8-card grid with badges + hover cart; 6-card category
+- [x] Featured 8-card grid with badges + hover cart; 6-card category
       grid; 4-card new arrivals; sale band with the live countdown;
       3 testimonials + trust row
-- [ ] Exactly SIX `client:load` islands (Navbar, Countdown, Newsletter,
+- [x] Exactly SIX `client:load` islands (Navbar, Countdown, Newsletter,
       FooterSignup, CookieBanner, BackToTop); AnnouncementBar, Hero,
       TrustBar, FeaturedProducts, Categories, NewArrivals, SeasonSale,
       Testimonials and Footer are static `.astro`
-- [ ] Static bands' scroll reveal via `Reveal.astro` + one bundled page
+- [x] Static bands' scroll reveal via `Reveal.astro` + one bundled page
       script; the Newsletter island keeps the React `Reveal`
-- [ ] Dark-mode toggle + `dark:` variants; light ships by default
-- [ ] Footer credits Component Dock with a link to
+- [x] Dark-mode toggle + `dark:` variants; light ships by default
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] `npx openspec validate --specs` passes for `template-moda`
+- [x] `npx openspec validate --specs` passes for `template-moda`

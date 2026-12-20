@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 134 (2026-12-20). Iteration 0 = bootstrap (reference port
+- **Iteration:** 136 (2026-12-20). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -67,11 +67,264 @@
   `apps/freightly`; iteration 129 = `apps/sentient`; iteration 130 =
   `apps/dealflow`; iteration 131 = `apps/zenith`; iteration 132 =
   `apps/sooth`; iteration 133 = `apps/hush`; iteration 134 =
-  `apps/coverly`; iteration 135 = `apps/aegis`.
-- **Current template:** `apps/aegis` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/coverly`; iteration 135 = `apps/aegis`; iteration 136 =
+  `apps/moda`.
+- **Current template:** `apps/moda` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 135 — `apps/aegis`)
+## Last gates (measured 2026-12-20, iteration 136 — `apps/moda`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                                                                                    |
+| ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 137 passed, 0 failed (all previous specs + `template-moda`)                                                                                                                                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; moda = 23 files) | 0 errors / 0 warnings / 0 hints ×137 apps + `packages/ui` `tsc --noEmit` exit 0; moda's own line = `Result (23 files)` 0/0/0 (diagnostics started 17:05:24)                                                                                               |
+| Lint             | `npx eslint .`                                           | exit 0 inside the gate (`> eslint .` at ~17:16) + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                                     |
+| Tests + coverage | `npx vitest run`                                         | 531 test files, 2801/2801 passed; coverage statements 100% (5276/5276), branches 100% (2329/2329), functions 100% (2534/2534), lines 100% (4799/4799) — "No files with missing coverage", 409 files fully covered, 1 empty file skipped, Duration 439.03s |
+| Build            | `npm run build`                                          | exit 0; all 137 apps built (`page(s) built` = 137); `apps/moda` 1 page → `dist/index.html` (89,554 B) + CSS 38,373 B                                                                                                                                      |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 16:51:58` → `GATE_END 17:33:57` ≈ 42.0 min — check phase
+16:51:58 → 17:16:25 ≈ 24.5 min for the 137 apps, lint ~1 min, build
+17:17:36 → 17:26:35 ≈ 9 min, vitest `Start 17:26:37`, `Duration
+439.03s`). The FIRST gate attempt passed — no gate was ever weakened or
+re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status,
+this file, the spec's checklist) was edited during / after the gate;
+none of the four gates reads those files. Standalone re-runs after the
+gate: `npx eslint .` = exit 0, `npx openspec validate --specs` = 137
+passed / 0 failed, `npx prettier --check` on apps/moda + the spec +
+TEMPLATES.md + README.md + PIPELINE.md = clean, `find apps -path
+'*/dist/index.html'` = 137, the lockfile registers the workspace
+(`grep -c 'free-astro-templates/moda' package-lock.json` = 2),
+provenance sweeps `grep -ri colorlib apps/moda` (excl.
+node_modules/dist/.astro) = **0 hits** / filename sweep for `colorlib`
+/ `shopper` = **0 files**; the slug sweep `grep -rin shopper
+apps/moda/src` = **1 hit** — the React test's own valid-email fixture
+`shopper@example.com` in `Newsletter.test.tsx`, ported verbatim from
+the reference test (a generic word with no provenance value; disclosed
+rather than rewritten post-gate). One post-gate edit is on record: a
+COMMENT-ONLY correction in `build-output.test.ts` (two census
+attribution comments — the 12th `translate-y-6 opacity-0` needle is the
+Newsletter island's React `Reveal` wrapper, not a script comment, and
+there are six authored `transition-delay:` styles, not five); no
+assertion changed, and the moda suite was re-run standalone afterwards
+(9 files / 41 tests passed, `npx eslint .` exit 0, prettier clean).
+
+Moda's nine test files (41 tests): the eight island files (Glyph 4 +
+Navbar 8 + Countdown 3 + Newsletter 4 + Reveal 5 + FooterSignup 2 +
+CookieBanner 4 + BackToTop 3 = **34 island tests**) ran **33/34 on the
+first execution** — the one failure a genuine port fidelity bug caught
+by the suite: `FooterSignup`'s form had been authored without the
+reference's `noValidate`, so jsdom's native email validation blocked
+submit and the handler never ran; the attribute was restored (root
+cause, nothing weakened) → **34/34**. The build-output test (**7
+tests**) ran **7/7 on its first execution** — every assertion was
+pre-measured with scratch census scripts against the real `dist/`
+(landmark/heading/id/anchor/entity/SSR-state/copy/geometry/CSS-token
+censuses: `moda-census.mjs` + two probe scripts) before the file was
+written, and every needle was verified against the post-Prettier rebuild
+before the gate. **41/41 after the Prettier pass + rebuild**, then once
+more inside the gate (531 files / 2801 tests) and once more standalone
+after the comment-only correction. Moda-only coverage
+(`--coverage.include='apps/moda/src/**'`): 100% ×4 (statements 139/139,
+branches 62/62, functions 45/45, lines 131/131), "No files with
+missing coverage", 8 files fully covered — measured before the gate and
+re-confirmed after Prettier.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-moda`,
+commit `51235e8`) was committed before any component — spec-first held;
+the island tests were written AFTER their components this run (the
+port followed the React reference's already-proven component shapes),
+which is a deviation from the usual test-before-component order; the
+build-output test necessarily follows the first build.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1)
+the spec directory was first created with a Cyrillic `а`
+(`template-modа`) — caught by the filename byte check before the spec
+commit, renamed to `template-moda` and re-validated (137 passed); (2)
+the first `astro check` reported 4 hints — `FormEvent` is deprecated in
+the React 19 types in `Newsletter.tsx` and `FooterSignup.tsx`, fixed by
+the established `SubmitEvent<HTMLFormElement>` pattern → 0/0/0; (3) the
+FooterSignup `noValidate` fidelity bug above (found by the first test
+execution, before the gate); (4) `npx eslint .` reported 2 errors —
+`_element` unused parameters in `Reveal.test.tsx`'s mock observer —
+fixed with the zenith pattern (parameterless `observe() {}` /
+`unobserve() {}`) → exit 0; (5) Prettier reformatted 12 moda files, the
+app was rebuilt and every build-output needle re-verified against the
+fresh `dist/` before committing.
+
+Iteration 136 build-output facts (assertions vs the real `dist/`,
+measured with scratch census scripts before the test was written):
+
+- Exactly **SIX `client:load` islands** ship (Navbar, Countdown,
+  Newsletter, FooterSignup, CookieBanner, BackToTop) — `astro-island` =
+  `client="load"` = `props="{}"` = `component-export="default"` = 6;
+  each island's named chunk appears **1×** (`/_astro/Navbar.` …
+  `/_astro/BackToTop.`, plus the shared `/_astro/client.` runtime ×6);
+  `&quot;` = **36** = six opts JSONs × 6 (no authored entity inside any
+  island's props).
+- SSR states: `aria-expanded="false"` = **1** (the closed hamburger) /
+  `"true"` = 0; closed hamburger `d="M4 5h16"` = 1 / X
+  `d="M18 6 6 18"` = 0; Moon = 1 / Sun `cx="12" cy="12" r="4"` = 0
+  (light ships); `class="dark` = **0**; `role="status"` /
+  `role="alert"` / "You're on the list" / "Thanks for subscribing" = 0
+  (client-only states); "Back to top" = 0 (appears past scrollY > 400);
+  the cookie dialog ships visible (`role="region"` = 1, Decline /
+  Accept All = 1 each — localStorage guarded during prerender); both
+  forms ship unvalidated shells (`noValidate` = 2, `newsletter-email` =
+  1, `footer-email` = 1, `>Subscribe<` = 2); the drawer ships hidden in
+  the DOM (`id="mobile-menu"` = 1, `My Account` = 1); the countdown
+  island ships its prerendered rolling window **02 / 14 / 36 / 47**
+  (one `tabular-nums text-white">NN</span>` each + `>Days<`/`>Hours<`/
+  `>Minutes<`/`>Seconds<` = 1 each).
+- Landmarks/headings: **8 `<section>`** tags with ids in document order
+  = `featured`, `categories`, `new-arrivals`, `sale`, `about` (the hero,
+  trust bar and newsletter band carry no id, as in the reference),
+  `<header>`/`<main>`/`<footer>` = 1 each, `<nav>` = 1 (navbar island),
+  `aria-label="Main"` = 1, skip link = 1, h1 = 1 ("Elevate Your
+  Everyday Style"), h2 = **6** (Featured Products, Shop by Category,
+  Just Dropped, Season Sale, What Our Customers Say, Get 20% Off Your
+  First Order — the reference's exact order), h3 = **30** (4 trust bar +
+  8 products + 6 categories + 4 arrivals + 4 sale + Join Our Newsletter
+  - 3 footer columns).
+- Anchor census: `href="#"` = **26** (View All Products + 6 category
+  cards + See All New + Shop All Sale + 15 footer column links + Privacy
+  - Terms — the reference's dead anchors), `#featured` = 3 (nav + drawer
+  - hero CTA), `#categories` = 3 (nav + drawer + hero CTA),
+    `#new-arrivals`/`#sale`/`#about` = 2 each (nav + drawer), `#home` = 2
+    (navbar + footer brand), `#account` = 1 (drawer), `#main` = 1 (skip),
+    `target="_blank"` = 0; `href="https://www.componentdock.com/"` = 1
+    and `<a href="https://` = 1 (the credit is the only external anchor).
+- Entity census: exactly **3 `&amp;`** — the `<title>` "Moda — Fashion
+  & Lifestyle", the meta description ("fashion & lifestyle") and the
+  footer's `Shipping & Returns` link (all Astro-escaped); `&ldquo;` /
+  `&rdquo;` = **3 each** (the static testimonials author their own
+  entities — no island SSR decodes them) with raw `“`/`”` = 0;
+  `&#39;` / `&#x27;` / raw `'` = **0** (the page script is minified
+  without comments and no apostrophe-bearing copy ships in the static
+  bands or SSR'd islands); the fonts href keeps TWO raw family params —
+  `&family=` = **1** (Inter … & Outfit) with `&display=swap` = 1 and 2
+  preconnects (`&amp;family=` = 0).
+- Images: **26 `<img>`, all `picsum.photos/seed/…`, 25
+  `loading="lazy"`** — 1 hero (`moda-hero/1920/1080`, no `loading`
+  attribute, exactly as the reference authors it) + 8 products + 6
+  categories + 4 arrivals + 4 sale + 3 testimonial avatars; seeds ship
+  in the reference's order (moda-2…9, moda-cat-1…6, moda-3/5/10/11,
+  moda-2/12/13/8, moda-t-alexandra/marcus/sophie).
+- Copy (measured): `Free shipping on orders over $100` = 1 /
+  `<strong>LUXE20</strong>` = 1, `Moda home` = 2 / `>Moda<` = 2,
+  `Spring/Summer 2032 Collection` = 1, `>Shop Collection<` = 1,
+  `Browse Categories` = 1, `Free Shipping` = 2 (hero chip + trust bar),
+  `Secure Checkout` = 1, `>Scroll<` = 1, `Shop Now` = 6, `>New<` = 7
+  (4 arrival badges + 3 featured), `>Add to Cart<` = 8,
+  `aria-label="rating:` = 8, `data-swatch="true"` = **24** (8 × 3;
+  authored with the value React renders for the bare JSX attribute),
+  `aria-label="5 out of 5 stars"` = 3, `>Verified<` = 3, the three
+  testimonial names = 2 each (figcaption + img alt), `Trustpilot` /
+  `SSL Secured` / `Verified Reviews` = 1 each, `Exclusive Offers` = 1,
+  `Join Our Newsletter` = 1, `Moda. All rights reserved.` = 1,
+  `>VISA<` / `>AMEX<` / `>Mastercard<` = 1 each, `More templates at` =
+  1 / `>Component Dock</a>` = 1.
+- Geometry: **64 `<svg>` / 103 `<path>` / 29 `<circle>` / 3 `<rect>`**
+  — the 3 rect bodies are the hero chip Lock, the trust-bar Lock and
+  the newsletter Gift; `fill-amber-400` = **23** (8 product stars + 15
+  testimonial stars); all icons inlined via `Glyph` (islands) /
+  `Icon.astro` (static), no icon package.
+- Reveal wiring: `data-reveal` = **12** (11 static Reveal.astro blocks
+  — featured 2 + categories 2 + arrivals 2 + sale 2 + testimonials 3 —
+  - the selector inside the minified page script), `translate-y-6
+opacity-0` = **12** (the 11 blocks + the Newsletter island's React
+    `Reveal` wrapper SSR-hidden), `translate-y-0 opacity-100` = 0,
+    `transition-delay:` = **6** (the six authored static delays — blocks
+    with `delay={0}` render no style), `[data-reveal]` = 1.
+- CSS (38,373 B): the fuchsia ramp ships (`#c026d3` ×3, `#a21caf`,
+  `#86198f`, `#701a75` ×2, `#4a044e`, `#fdf4ff`, `#e879f9`), the
+  orange accent (`#f97316`, `#fb923c`, `#fed7aa`, `#7c2d12`), the
+  shared indigo (`#6366f1` / `#4f46e5` / `#4338ca`) **absent** (the
+  app's `@theme static` block re-declares every shared primary key with
+  the fuchsia values, exactly like the React port), `Outfit` + `Inter`
+  present with the exact two-family fonts href, class-based `.dark`
+  rules = **90**.
+
+Iteration 136 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/moda`: AnnouncementBar / Navbar / Hero /
+  TrustBar / FeaturedProducts / Categories / NewArrivals / SeasonSale /
+  Testimonials / Newsletter / Footer / CookieBanner / BackToTop /
+  Reveal): **exactly SIX `client:load` islands** ship, each with genuine
+  behaviour — `Navbar` (ShoppingBag tile + "Moda" wordmark → `#home`,
+  five desktop links `lg:flex` — Shop → `#featured`, Categories →
+  `#categories`, New Arrivals → `#new-arrivals`, Sale → `#sale`, About
+  → `#about` — Search / Account / Cart (badge 2) no-op buttons, the
+  Moon/Sun dark flip persisting `moda-dark` as the reference's `'1'` /
+  `'0'` strings, SSR-guarded so light ships, the `lg:hidden` hamburger +
+  `#mobile-menu` drawer closing on link click and on Escape), the
+  `Countdown` island (four `h-16 w-16` boxes from a module-scope rolling
+  deadline ~2 d 14 h 36 m 48 s out, `padStart(2, '0')`, 1 s interval
+  cleared on unmount, clamped to zeros past the deadline), `Newsletter`
+  (the whole `bg-gray-900` band as an island — `noValidate` email form
+  with `role="alert"` → `role="status"` "You're on the list!…", the
+  consent line and the 4-feature icon row, wrapped in the React
+  `Reveal`), `FooterSignup` (the footer card's interactive interior —
+  blurb + `role="alert"` error + `role="status"` "Thanks for
+  subscribing!" + `noValidate` form, one island spanning the card's two
+  columns because the reference's state swaps across them),
+  `CookieBanner` (`role="region"` consent dialog SSR-shipped via guarded
+  localStorage, Decline / Accept All → `moda-cookie-consent`) and
+  `BackToTop` (scrollY > 400). Static `.astro`: **AnnouncementBar**
+  (fuchsia strip), **Hero** (seeded full-bleed photo + gray scrim,
+  Spring/Summer badge, the H1 with the `text-primary-400` "Everyday",
+  both CTAs, the 3-stat row, the `lg`-only Free Shipping / Secure
+  Checkout chips, the `animate-bounce` Scroll cue), **TrustBar**
+  (4 features), **FeaturedProducts** (`#featured`: heading + View All
+  dead anchor + 8 cards — badge New / Bestseller / -25% / -19%, CSS-only
+  hover "Add to Cart", rating, price + strikethrough, 3 swatches),
+  **Categories** (`#categories`: 6 scrimmed photo cards with counts +
+  Shop Now), **NewArrivals** (`#new-arrivals`: 4 cards with the
+  emerald New badge), **SeasonSale** (`#sale`: fuchsia gradient, kicker,
+  subtext, the embedded Countdown island, white Shop All Sale CTA + 4
+  sale cards with orange badges), **Testimonials** (`#about`: 3 quote
+  cards with authored `&ldquo;…&rdquo;`, seeded avatars, Verified chips
+  - the trust row — the reference has no carousel, so no island) and
+    **Footer** (`bg-gray-50`: the mini-newsletter card shell around the
+    island, brand → `#home` + blurb, Shop / Help / About columns with the
+    reference's 15 dead anchors, © 2026 Moda + Privacy / Terms + VISA /
+    AMEX / Mastercard chips, `More templates at{' '}` Component Dock
+    credit → `https://www.componentdock.com/`).
+- **Countdown prerender disclosure:** the deadline and the initial `now`
+  are both anchored at module scope, so the prerender and the
+  browser-side hydration compute the same window from their own anchors
+  and floor to the same displayed figures — the built HTML ships
+  **02:14:36:47** (the reference's rolling 02:14:36:48 window minus the
+  sub-second module-eval→render delta; the reference SPA shows the same
+  value once its own first render lands after module eval). The island
+  test covers the tick, the zero clamp and the interval cleanup with
+  fake timers.
+- **Cookie-consent SSR disclosure:** the reference reads localStorage in
+  its `useState` initializer; the port guards it
+  (`typeof window === 'undefined' || …`) so prerender ships the dialog
+  (as measured: `role="region"` = 1) and the browser-side initializer
+  hides it when a stored choice exists — the established pattern.
+- **Newsletter island reveal:** the reference's `Reveal` starts hidden
+  and fades up on intersect; the port keeps it inside the island, so the
+  band ships SSR-hidden (`translate-y-6 opacity-0` inside the
+  `astro-island`) and reveals on scroll exactly like the SPA.
+- Tokens (from the React reference's `index.css`): fuchsia primary
+  `#fdf4ff` → `#4a044e` (600 `#c026d3` announcement bar / CTAs / sale
+  gradient / brand tiles, 700 `#a21caf` hover, 400 `#e879f9` the H1
+  accent word) + orange accent (`#f97316` sale badges, `#fb923c`,
+  `#fed7aa`, `#7c2d12`) re-declared `@theme static` over the shared
+  indigo, `@custom-variant dark` active, **Outfit 400–700 (display) +
+  Inter 400–700 (body)** in ONE Google Fonts link (two family params);
+  21 lucide geometries extracted from the reference's lucide-react
+  modules via `Glyph`/`Icon.astro`, 26 seeded picsum photos.
+- Spec `openspec/specs/template-moda` (17 requirements / 24 scenarios /
+  13-item checklist, all `[x]`); TEMPLATES.md — "Shopper" appears 3×,
+  line 165 → `[x]`, duplicates 1681 / 3017 stay `[ ]`; README → 2928
+  total · done 173 · wip 0 · todo 2755; PIPELINE.md → iteration 136.
+
+## Previous gates (measured 2026-12-20, iteration 135 — `apps/aegis`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

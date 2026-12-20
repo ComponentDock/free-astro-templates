@@ -281,10 +281,12 @@ describe('build output (dist/index.html)', () => {
     // 11 Reveal.astro blocks (featured 2 + categories 2 + arrivals 2 +
     // sale 2 + testimonials 3) + the selector inside the page script.
     expect(count(html, 'data-reveal')).toBe(12)
-    expect(count(flat, 'translate-y-6 opacity-0')).toBe(12) // 11 + the script comment
+    // 11 static blocks + the Newsletter island's React Reveal wrapper
+    // (the page script is minified without comments, so no prose ships).
+    expect(count(flat, 'translate-y-6 opacity-0')).toBe(12)
     expect(count(flat, 'translate-y-0 opacity-100')).toBe(0)
-    // The five authored static delays (index 0 renders none) + the script
-    // comment's own prose does not carry the `transition-delay:` needle.
+    // The six authored static delays (blocks with delay 0 render no
+    // style); the page script is minified and carries no delay prose.
     expect(count(flat, 'transition-delay:')).toBe(6)
     expect(count(flat, '[data-reveal]')).toBe(1)
   })
