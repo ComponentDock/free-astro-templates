@@ -1,0 +1,176 @@
+---
+/**
+ * Hero — `#home`: the pale-violet wash band (from-primary-50 → white) with
+ * its two aria-hidden blur orbs, the pulsing badge "New with AI-powered
+ * automation", the two-line H1 whose second line clips to the violet→cyan
+ * gradient, the 18px blurb, the "Start free trial" / "Watch demo" CTAs,
+ * the four-stat `dl` under a top hairline, and the `role="img"` dashboard
+ * mockup (dark sidebar + the $24,563 / 1,234 / 98.5% metric tiles + the
+ * "Monthly growth" bar row). Static `.astro` markup; every block rides
+ * `Reveal.astro` for the scroll-reveal.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+
+const stats = [
+  { value: '10k+', label: 'Active users' },
+  { value: '99.9%', label: 'Uptime SLA' },
+  { value: '50+', label: 'Integrations' },
+  { value: '4.9★', label: 'User rating' },
+] as const
+
+const sidebarItems = ['Overview', 'Analytics', 'Customers', 'Billing', 'Settings'] as const
+
+const tiles = [
+  { label: 'Total Revenue', value: '$24,563', note: '+18.2% this month' },
+  { label: 'Active Users', value: '1,234', note: '+6.4% this month' },
+  { label: 'Uptime', value: '98.5%', note: '99.9% SLA target' },
+] as const
+
+const growthBars = [40, 65, 50, 80, 60, 90, 75] as const
+
+const arrowRightPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+const playPaths = [
+  'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+]
+const barChartPaths = ['M3 3v16a2 2 0 0 0 2 2h16', 'M18 17V9', 'M13 17V5', 'M8 17v-3']
+const usersPaths = [
+  'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+  'M16 3.128a4 4 0 0 1 0 7.744',
+  'M22 21v-2a4 4 0 0 0-3-3.87',
+]
+const usersCircles = [{ cx: '9', cy: '7', r: '4' }]
+
+const primaryCta =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 px-6 py-3 text-base shadow-lg shadow-primary-600/30'
+const secondaryCta =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border h-10 border-gray-300 bg-white px-6 py-3 text-base text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800'
+---
+
+<section
+  id="home"
+  class="relative overflow-hidden bg-gradient-to-b from-primary-50 to-white px-4 pb-20 pt-16 lg:pb-28 lg:pt-24 dark:from-gray-900 dark:to-gray-950"
+>
+  {/* Soft violet glow orbs */}
+  <div
+    class="absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary-200/50 blur-3xl dark:bg-primary-900/30"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute right-0 top-40 h-72 w-72 rounded-full bg-primary-100/60 blur-[100px] dark:bg-primary-900/20"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl">
+    <div class="mx-auto max-w-3xl text-center">
+      <Reveal>
+        <span class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-sm font-medium text-primary-700 dark:border-primary-800 dark:bg-primary-900/50 dark:text-primary-300">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-primary-500"></span>
+          </span>
+          New with AI-powered automation
+        </span>
+      </Reveal>
+
+      <Reveal delay={100}>
+        <h1 class="mt-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
+          Build better products,
+          <br />
+          <span class="text-gradient">faster than ever</span>
+        </h1>
+      </Reveal>
+
+      <Reveal delay={200}>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-600 sm:text-xl dark:text-gray-400">
+          The all-in-one platform that helps teams ship quality software. Automate workflows,
+          collaborate seamlessly, and scale with confidence.
+        </p>
+      </Reveal>
+
+      <Reveal delay={300}>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="#pricing" class={primaryCta}>
+            Start free trial
+            <Icon paths={arrowRightPaths} class="h-5 w-5" />
+          </a>
+          <a href="#demo" class={secondaryCta}>
+            <Icon paths={playPaths} class="h-5 w-5 fill-primary-600 text-primary-600" />
+            Watch demo
+          </a>
+        </div>
+      </Reveal>
+
+      <Reveal delay={400}>
+        <dl class="mt-16 grid grid-cols-2 gap-8 border-t border-gray-200 pt-10 sm:grid-cols-4 dark:border-gray-800">
+          {stats.map((stat) => (
+            <div class="text-center">
+              <dt class="sr-only">{stat.label}</dt>
+              <dd class="text-3xl font-bold text-gray-900 lg:text-4xl dark:text-white">
+                {stat.value}
+              </dd>
+              <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{stat.label}</p>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </div>
+
+    {/* Dashboard preview — static mock panel (dark sidebar + metric cards) */}
+    <Reveal delay={500}>
+      <div
+        role="img"
+        aria-label="Product dashboard preview"
+        class="relative mx-auto mt-16 max-w-5xl overflow-hidden rounded-2xl shadow-2xl ring-1 ring-gray-200 lg:mt-24 dark:ring-gray-800"
+      >
+        <div class="flex bg-gray-900">
+          {/* Sidebar */}
+          <div class="hidden w-48 shrink-0 flex-col gap-1 border-r border-gray-800 p-4 sm:flex">
+            <div class="mb-4 flex items-center gap-2">
+              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-primary-600 text-xs font-bold text-white">
+                Z
+              </span>
+              <span class="text-sm font-semibold text-white">Zenith</span>
+            </div>
+            {sidebarItems.map((item, index) => (
+              <span
+                class={`rounded-md px-3 py-2 text-sm ${index === 0 ? 'bg-primary-600 text-white' : 'text-gray-400'}`}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+          {/* Main panel */}
+          <div class="flex-1 bg-gray-100 p-6">
+            <div class="grid gap-4 sm:grid-cols-3">
+              {tiles.map((tile) => (
+                <div class="rounded-xl bg-white p-4 shadow-sm">
+                  <p class="text-xs font-medium text-gray-500">{tile.label}</p>
+                  <p class="mt-1 text-2xl font-bold text-gray-900">{tile.value}</p>
+                  <p class="mt-1 text-xs text-emerald-600">{tile.note}</p>
+                </div>
+              ))}
+            </div>
+            <div class="mt-4 hidden items-center gap-3 rounded-xl bg-white p-4 shadow-sm sm:flex">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-100 text-primary-600">
+                <Icon paths={barChartPaths} class="h-5 w-5" />
+              </span>
+              <div class="flex-1">
+                <p class="text-sm font-semibold text-gray-900">Monthly growth</p>
+                <div class="mt-2 flex h-2 gap-1">
+                  {growthBars.map((height) => (
+                    <span
+                      class="flex-1 rounded-full bg-primary-500"
+                      style={`height: ${height}%`}
+                    ></span>
+                  ))}
+                </div>
+              </div>
+              <Icon paths={usersPaths} circles={usersCircles} class="h-5 w-5 text-gray-300" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  </div>
+</section>

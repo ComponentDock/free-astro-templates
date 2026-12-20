@@ -1,0 +1,46 @@
+---
+/**
+ * CtaBanner — `#cta`: the violet gradient band (from-primary-600 →
+ * from-primary-800) with two aria-hidden white blur orbs, the "Ready to
+ * transform your workflow?" heading, the supporting line and both CTAs as
+ * plain anchors (the reference's resolved ButtonLink class sets). Static
+ * `.astro` markup; the band rides `Reveal.astro`.
+ */
+import Reveal from './Reveal.astro'
+
+const primaryCta =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 bg-white px-6 py-3 text-base text-primary-700 hover:bg-gray-100'
+const secondaryCta =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border bg-transparent dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 border-white/40 px-6 py-3 text-base text-white hover:bg-white/10'
+---
+
+<section
+  id="cta"
+  class="relative overflow-hidden bg-gradient-to-br from-primary-600 to-primary-800 px-4 py-20 lg:py-28"
+>
+  {/* Glow orbs */}
+  <div
+    class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-white/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <Reveal class="relative z-10 mx-auto max-w-3xl text-center">
+    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+      Ready to transform your workflow?
+    </h2>
+    <p class="mx-auto mt-6 max-w-xl text-lg text-primary-100">
+      Join thousands of teams already using Zenith to build better products, faster.
+    </p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a href="#pricing" class={primaryCta}>
+        Start free trial
+      </a>
+      <a href="#contact" class={secondaryCta}>
+        Contact sales
+      </a>
+    </div>
+  </Reveal>
+</section>

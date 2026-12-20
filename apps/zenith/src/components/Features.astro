@@ -1,0 +1,119 @@
+---
+/**
+ * Features — `#features`: the gray-50 band with the "Everything you need
+ * to ship faster" heading and six white cards (icon tile + h3 + blurb).
+ * Static `.astro` markup; every block rides `Reveal.astro`. lucide
+ * geometry is inlined via `Icon.astro` (Workflow carries the rect bodies).
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+
+const workflowPaths = ['M7 11v4a2 2 0 0 0 2 2h4']
+const workflowRects = [
+  { x: '3', y: '3', width: '8', height: '8', rx: '2' },
+  { x: '13', y: '13', width: '8', height: '8', rx: '2' },
+]
+const usersPaths = [
+  'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+  'M16 3.128a4 4 0 0 1 0 7.744',
+  'M22 21v-2a4 4 0 0 0-3-3.87',
+]
+const usersCircles = [{ cx: '9', cy: '7', r: '4' }]
+const barChartPaths = ['M3 3v16a2 2 0 0 0 2 2h16', 'M18 17V9', 'M13 17V5', 'M8 17v-3']
+const shieldPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  'm9 12 2 2 4-4',
+]
+const plugPaths = [
+  'M12 22v-5',
+  'M15 8V2',
+  'M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z',
+  'M9 8V2',
+]
+const headphonesPaths = [
+  'M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3',
+]
+
+interface Feature {
+  title: string
+  blurb: string
+  paths: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string }[]
+  rects?: readonly { x: string; y: string; width: string; height: string; rx: string }[]
+}
+
+const features: Feature[] = [
+  {
+    title: 'Workflow Automation',
+    blurb:
+      'Automate repetitive tasks and keep every process moving with powerful, no-code workflow builders.',
+    paths: workflowPaths,
+    rects: workflowRects,
+  },
+  {
+    title: 'Real-time Collaboration',
+    blurb:
+      'Work together in real time with shared boards, comments and instant updates across your team.',
+    paths: usersPaths,
+    circles: usersCircles,
+  },
+  {
+    title: 'Advanced Analytics',
+    blurb:
+      'Deep insights into performance, usage and team velocity with customizable dashboards and reports.',
+    paths: barChartPaths,
+  },
+  {
+    title: 'Enterprise Security',
+    blurb:
+      'Bank-grade encryption, SSO, audit logs and compliance certifications for complete peace of mind.',
+    paths: shieldPaths,
+  },
+  {
+    title: 'API & Integrations',
+    blurb: 'Connect with 50+ tools you already use. REST API and webhooks for custom integrations.',
+    paths: plugPaths,
+  },
+  {
+    title: '24/7 Support',
+    blurb:
+      'Get help when you need it with our dedicated support team and comprehensive documentation.',
+    paths: headphonesPaths,
+  },
+]
+---
+
+<section id="features" class="bg-gray-50 py-20 lg:py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal class="mx-auto max-w-3xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        Everything you need to ship faster
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        Powerful tools that help your team move from idea to launch without the busywork.
+      </p>
+    </Reveal>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature, index) => (
+        <Reveal
+          delay={index * 100}
+          class="group rounded-2xl bg-white p-8 shadow-soft transition-all hover:shadow-soft-lg dark:bg-gray-950"
+        >
+          <span class="flex h-14 w-14 items-center justify-center rounded-xl bg-primary-100 text-primary-600 transition-colors group-hover:bg-primary-600 group-hover:text-white">
+            <Icon
+              paths={feature.paths}
+              circles={feature.circles}
+              rects={feature.rects}
+              class="h-7 w-7"
+            />
+          </span>
+          <h3 class="mt-6 text-lg font-semibold text-gray-900 dark:text-white">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {feature.blurb}
+          </p>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
