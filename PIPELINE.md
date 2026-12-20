@@ -67,11 +67,223 @@
   `apps/freightly`; iteration 129 = `apps/sentient`; iteration 130 =
   `apps/dealflow`; iteration 131 = `apps/zenith`; iteration 132 =
   `apps/sooth`; iteration 133 = `apps/hush`; iteration 134 =
-  `apps/coverly`.
-- **Current template:** `apps/coverly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/coverly`; iteration 135 = `apps/aegis`.
+- **Current template:** `apps/aegis` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 134 — `apps/coverly`)
+## Last gates (measured 2026-12-20, iteration 135 — `apps/aegis`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 136 passed, 0 failed (all previous specs + `template-aegis`)                                                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; aegis = 28 files) | 0 errors / 0 warnings / 0 hints ×136 apps + `packages/ui` `tsc --noEmit` exit 0; aegis standalone re-run = 0/0/0 (`Result (28 files)`)                                                                                                  |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                                            |
+| Tests + coverage | `npx vitest run`                                          | 522 test files, 2760/2760 passed; coverage statements 100% (5137/5137), branches 100% (2267/2267), functions 100% (2489/2489), lines 100% (4668/4668) — "No files with missing coverage", 401 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                           | exit 0; all 136 apps built (`find apps -path '*/dist/index.html'` = 136); `apps/aegis` 1 page → `dist/index.html` (62,702 B) + CSS 35,919 B                                                                                             |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 14:11:23` → `GATE_END 14:56:08` ≈ 44.8 min — the lockfile
+change (the new workspace registration) re-triggered Vite's dependency
+re-optimization per app, so the check phase alone took ~32 min for the
+136 apps). The FIRST gate attempt passed — no gate was ever weakened or
+re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status,
+this file) was edited during the gate window; none of the four gates
+reads those files. Standalone re-runs after the gate: `npx eslint .` =
+exit 0, `npx openspec validate --specs` = 136 passed / 0 failed,
+`npx prettier --check` on apps/aegis + spec + TEMPLATES.md + README.md +
+PIPELINE.md = clean, `find apps -path '*/dist/index.html'` = 136, the
+lockfile registers the workspace (`grep -c 'free-astro-templates/aegis'
+package-lock.json` = 2), provenance sweeps `grep -ri -e colorlib -e
+shieldnet apps/aegis` (excl. node_modules/dist/.astro) = **0 hits** /
+filename sweep for `colorlib`/`shieldnet` = **0 files**.
+
+Aegis's ten test files (39 tests): the nine island files (Glyph 4 +
+Navbar 5 + Typewriter 3 + StatsBand 3 + Testimonials 4 + Contact 3 +
+Faq 3 + CookieBanner 4 + BackToTop 3 = **32 island tests**) ran
+**32/32 on the first execution**; the build-output test (**7 tests**)
+ran **7/7 on its first execution** — every assertion was pre-measured
+with a scratch census script against the real `dist/`
+(landmark/heading/id/anchor/entity/SSR-state/copy/geometry/CSS-token
+censuses) before the file was written, and two needles were corrected
+_during_ pre-measurement, before the test's first run (the hero dl
+labels: `Endpoints Protected` / `False Positive Rate` / `SOC Coverage`
+ship 4× each — `counter-<label>` id + sr-only dt + visible dd + band
+label — not 2; `zero-day attacks` = 1, the FAQ question only — its
+answer copy never repeats the phrase). **39/39 after Prettier**, then
+once more inside the gate (522 files / 2760 tests). Aegis-only coverage
+(`--coverage.include='apps/aegis/src/**'`): 100% ×4 (statements
+183/183, branches 79/79, functions 71/71, lines 163/163), "No files
+with missing coverage", 9 files fully covered — measured before the
+gate and re-confirmed after Prettier. Disclosure: the spec
+(`openspec/specs/template-aegis`, commit `02737c8`) was committed
+before any component; the island tests were written BEFORE their
+components (TDD order held this run — 32/32 first execution); the
+build-output test necessarily follows the first build. `astro check` was
+0/0/0 from the first run (28 files), `eslint` exit 0 from the first
+run, and the app built on the first try.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): two
+frontmatter TDZ ordering bugs caught while authoring — `Defense.astro`
+and `Footer.astro` initially declared their data arrays (which embed
+the lucide geometry consts) BEFORE the consts themselves, which would
+have thrown at build time; the geometry consts were moved above the
+arrays. The Testimonials star Glyph was briefly authored with explicit
+`fill="currentColor" stroke="none"` props, which would have deviated
+from lucide's rendered output (the reference relies on the
+`fill-amber-400` class overriding the default `fill="none"`); the props
+were removed so the Glyph matches lucide's defaults. No test, assertion
+or gate was ever weakened.
+
+Iteration 135 build-output facts (assertions vs the real `dist/`,
+measured with a scratch census script before the test was written):
+
+- Exactly **EIGHT `client:load` islands** ship (Navbar, Typewriter,
+  StatsBand, Testimonials, Contact, Faq, CookieBanner, BackToTop) —
+  `astro-island` = `client="load"` = `component-export="default"` = 8,
+  `props="{}"` = 7 (the Typewriter carries its words prop), each
+  island's named chunk appears **1×**, `&quot;` = **58** = eight ×
+  (opts name JSON 4 + empty props 2) = 48 + the Typewriter's words prop
+  (`{&quot;words&quot;` + four quoted phrases = 10).
+- SSR states: `aria-expanded="false"` = **5** (hamburger + 4 closed
+  FAQ triggers) / `"true"` = **1** (the first FAQ ships open, as in the
+  reference); closed hamburger `d="M4 5h16"` = 1 / X `d="M18 6 6 18"`
+  = 0; Moon path = 1 / Sun `cx="12" cy="12" r="4"` = 0 (light ships);
+  `class="dark` = **0**; `role="status"` / `role="alert"` /
+  "Message sent!" = 0 (client-only states); the cookie region ships
+  visible (`role="region"` = 1, Decline / Accept All = 1 each —
+  localStorage is guarded during prerender) while "Back to top" = 0
+  (client-only, appears past scrollY > 400); the stats band ships the
+  reference's **final figures** — `10<!-- -->M+` / `500<!-- -->B+` /
+  `0.001<!-- -->%` / `24<!-- -->/7` with React's text-node separators
+  (the `IntersectionObserver` guard is true while Astro prerenders —
+  disclosed below) inside four `id="counter-…"` wrappers; the typewriter
+  ships `Strike` = 2 (heading + words prop) with `Spread` / `Escalate` /
+  `Damage` = 1 each (words prop only) + `{&quot;words&quot;` = 1;
+  testimonials ship page 1 of 4 (`Marcus Chen` / `Sarah Blackwell` /
+  `James Okafor` = 1, `Elena Petrova` = 0, `aria-current="true"` = 1 /
+  `"false"` = 3, four dots, three 5-star rows); forms ship
+  `noValidate` = 1, `<select>` = 1, `<textarea>` = 1, `rows="4"` = 1;
+  the map iframe = 1 with `loading="lazy"` = 1.
+- Landmarks/headings: **7 sections** with ids in document order =
+  `home`, `solutions`, `testimonials`, `contact`, `faq` (5 — the stats
+  band carries `aria-label="Key numbers"` and the CTA
+  `aria-label="Get started"`, neither with an id, as in the reference),
+  `<header>`/`<main>`/`<footer>`/`<nav>` = 1 each, h1 = 1 (text
+  "Stop Threats Before They Strike|"), h2 = **5**, h3 = **16** (6
+  defense + Contact Information + 5 faq questions + 3 footer columns +
+  Contact Us), skip link = 1.
+- Anchor census: `href="#"` = **0**, `#home` = **13** (navbar brand +
+  About + footer brand + 3 socials + 4 company + 3 legal),
+  `#solutions` = **6** (navbar + hero Watch Demo + 4 footer),
+  `#contact` = **6** (navbar Pricing + Contact + Get Protected + hero
+  Start Free Trial + 2 CTA anchors), `#faq` = **5** (navbar Blog + 4
+  footer Resources), `#main` = 1 (skip link), `tel:` = 2, `mailto:` = 2
+  (contact card + footer each), `target="_blank"` = 0;
+  `href="https://www.componentdock.com/"` = 1 and `<a href="https://`
+  = 1 (the credit is the only external anchor).
+- Entity census: exactly **3 `&amp;`** — the static Defense card title
+  "Endpoint Detection & Response" (Astro-escaped) + the map iframe's
+  two `&amp;layer` / `&amp;marker` separators (React-escaped), the meta
+  description carries none; `&ldquo;`/`&rdquo;` = **0** with raw `“`/`”`
+  = **3** each (the island's React SSR decodes the authored entities
+  for the three page-1 quotes); `&#39;` / `&#x27;` / raw `'` = **0**
+  (no apostrophe-bearing copy ships), the fonts href keeps its raw
+  `&display=swap` (= 1; single `family=Inter:…` param so `&family=` = 0) with 2 preconnects.
+- Copy: `Aegis home` = 2 (navbar + footer brand), `>Aegis<` = 2,
+  `Get Protected` = 1 (desktop pill only — the drawer does not ship),
+  `Trusted by 2,000+ Security Teams Worldwide` = 1, `Start Free Trial`
+  = 2 (hero + CTA), `Watch Demo` = 1, `Threat Dashboard` = 1,
+  `security@aegis.io` = 4 (2 links × href + text), `(555) 567-8901` =
+  2, `1200 Cyber Defense Blvd` = 2, `Endpoints Protected` /
+  `False Positive Rate` / `SOC Coverage` = **4 each** (counter id +
+  hero sr-only dt + hero dd + band label), `Aegis. All rights reserved.`
+  = 1, `More templates at` = 1 / `>More templates at <a` = 1 (inline
+  space authored) / `>Component Dock</a>` = 1.
+- Images/geometry: **0 `<img>`, 0 picsum** — the reference is
+  icon-driven and its hero mockup is real DOM, so no photography ships;
+  the single `loading="lazy"` is the map iframe; **46 `<svg>` / 85
+  `<path>` / 5 `<circle>` / 2 `<rect>`** — the two Mail rect bodies
+  ship with different attribute orders (React island vs `Icon.astro`),
+  the circles are MapPin ×2 + PlayCircle + Clock (r=10 ×2) + Radar hub
+  (r=2) — all inlined via `Glyph` (islands) / `Icon.astro` (static) +
+  the three authored footer brand SVGs, no icon package;
+  `fill-amber-400` = 15 (3 figures × 5 stars).
+- CSS (35,919 B): the rose ramp ships (`#e11d48` ×6, `#be123c`,
+  `#9f1239`, `#881337` ×4, `#4c0519`, `#fff1f2` ×2), the shared indigo
+  (`#6366f1` / `#4f46e5` / `#4338ca`) **absent** (the app's
+  `@theme static` block re-declares every shared primary key with the
+  rose values, exactly like the React port), `Inter` present,
+  class-based `.dark` rules = **129**.
+
+Iteration 135 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/aegis`: Navbar / Hero / Typewriter /
+  StatsBand / Defense / Testimonials / Contact / Faq / Cta / Footer /
+  CookieBanner / BackToTop / BrandIcon): **exactly EIGHT `client:load`
+  islands** ship, each with genuine behaviour — `Navbar` (ShieldCheck
+  tile + "Aegis" wordmark → `#home`, five desktop links `xl:flex` —
+  Solutions → `#solutions`, Pricing → `#contact`, About → `#home`, Blog
+  → `#faq`, Contact → `#contact` — the Moon/Sun dark flip persisting
+  `aegis-theme` as the reference's `'dark'` / `'light'` strings,
+  SSR-guarded so light ships, the rose "Get Protected" pill
+  (`sm:inline-flex`) → `#contact`, the hamburger `xl:hidden` +
+  conditional drawer closing on link / CTA click), `Typewriter` (the H1
+  tail cycling [Strike, Spread, Escalate, Damage] character-by-
+  character with the `text-primary-600` span and `|` caret, mounted
+  inside the static H1), `StatsBand` (four IO + rAF count-ups over
+  1200ms in `counter-<label>` wrappers), `Testimonials` (6 quotes paged
+  3 at a time, 4 pages with wrap-around arrows, four indicator dots with
+  `aria-current`, authored `&ldquo;…&rdquo;` blockquotes, initials
+  avatars), `Contact` (per-field `role="alert"` validation →
+  `role="status"` "Message sent!" naming the visitor, beside the tel /
+  mailto / address / hours info card and the OpenStreetMap iframe),
+  `Faq` (single-open accordion, first answer open on load),
+  `CookieBanner` (`role="region"` consent dialog — guarded so it ships
+  in the SSR HTML and hides when a stored choice exists — Decline /
+  Accept All persisting `aegis-cookie-consent`) and `BackToTop`
+  (appears past scrollY > 400, smooth scroll up). Static `.astro`:
+  **hero** (`#home`: gradient wash, trust pill, the H1 with the island
+  tail, both pill CTAs — "Start Free Trial" → `#contact`, "Watch Demo"
+  (PlayCircle) → `#solutions` — the 4-stat `dl` with `sr-only` labels
+  and the right column's dark "Threat Dashboard" mockup: header +
+  "All Systems Protected", 3 stat tiles — Threats Blocked 2,847 ↑12%
+  today / Active Endpoints 14,329 / Risk Score Low 12/100 — and the
+  Recent Detections feed, `lg:`-only), **defense** (`#solutions`:
+  kicker "Solutions", 6 cards — ShieldCheck / Cloud / Fingerprint /
+  Radar / Bug / Siren tiles), **cta** (`aria-label="Get started"`:
+  `from-primary-600 to-primary-800` gradient, both CTAs → `#contact`)
+  and **footer** (`bg-gray-900`: brand → `#home`, blurb, 3 socials
+  (Twitter / LinkedIn / GitHub) as inline brand SVG, Solutions /
+  Resources / Company columns + Contact Us (tel + mailto + address),
+  `© {year} Aegis. All rights reserved.` with the three legal links →
+  `#home`, `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`). No reveal script ships — the
+  reference has none.
+- **Stats prerender disclosure:** the reference's guard
+  (`typeof IntersectionObserver === 'undefined' → value`) is true while
+  Astro prerenders, so the SSR HTML ships each counter's final figure
+  with React's `<!-- -->` text-node separators; hydration in the
+  browser resets to zero and counts up on intersect exactly like the
+  reference (same disclosure as iterations 132/134).
+- **Cookie-consent SSR disclosure:** the reference reads localStorage
+  in its `useState` initializer; the port guards it
+  (`typeof window === 'undefined' || …`) so prerender ships the dialog
+  (as measured: `role="region"` = 1) and the browser-side initializer
+  hides it when a stored choice exists — the established sooth pattern.
+- Tokens (from the React reference's `index.css`): rose primary
+  `#fff1f2` → `#4c0519` (600 `#e11d48` button fill, 700 `#be123c`
+  hover) re-declared `@theme static` over the shared indigo, **Inter
+  300–800** one Fonts link, 23 lucide geometries via `Glyph`/`Icon.astro`
+  - the three footer brand SVGs, zero `<img>` (the design is
+    icon-driven; the hero mockup is real DOM).
+- Spec `openspec/specs/template-aegis` (14 requirements / 22 scenarios
+  / 12-item checklist, all `[x]`); TEMPLATES.md — "Shieldnet" appears
+  3×, line 164 → `[x]`, duplicates 1239 / 3016 stay `[ ]`; README → 2928
+  total · done 172 · wip 0 · todo 2756; PIPELINE.md → iteration 135.
+
+## Previous gates (measured 2026-12-20, iteration 134 — `apps/coverly`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                  |
 | ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
