@@ -442,27 +442,27 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Spec written before implementation (this file)
-- [ ] Island tests at 100% coverage (Glyph, Navbar, SavingsCalculator,
+- [x] Spec written before implementation (this file)
+- [x] Island tests at 100% coverage (Glyph, Navbar, SavingsCalculator,
       Impact, Testimonials, Faq, QuoteForm, Reveal, BackToTop)
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections and the Component Dock footer link
-- [ ] Section order matches the reference 1:1 (navbar → hero +
+- [x] Section order matches the reference 1:1 (navbar → hero +
       calculator → stats → services → products → impact → financing →
       process → testimonials → cta → faq → quote form → footer)
-- [ ] Brand tokens in `@theme static`: green primary `#f0fdf4` →
+- [x] Brand tokens in `@theme static`: green primary `#f0fdf4` →
       `#052e16` (600 `#16a34a`), amber accent `#f59e0b`, Manrope font,
       rounded-lg CTAs
-- [ ] Seeded picsum product photography (3 cards, `loading="lazy"`)
-- [ ] Exactly SEVEN `client:load` islands (Navbar, SavingsCalculator,
+- [x] Seeded picsum product photography (3 cards, `loading="lazy"`)
+- [x] Exactly SEVEN `client:load` islands (Navbar, SavingsCalculator,
       Impact, Testimonials, Faq, QuoteForm, BackToTop); Hero, StatsBar,
       Services, Products, Financing, Process, CtaBanner and Footer are
       static `.astro`
-- [ ] Static bands' scroll reveal via `Reveal.astro` + one bundled page
+- [x] Static bands' scroll reveal via `Reveal.astro` + one bundled page
       script; island-internal reveals keep the React `Reveal`
-- [ ] Dark-mode toggle + `dark:` variants; light ships by default
-- [ ] Footer credits Component Dock with a link to
+- [x] Dark-mode toggle + `dark:` variants; light ships by default
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] `npx openspec validate --specs` passes for `template-helios`
+- [x] `npx openspec validate --specs` passes for `template-helios`

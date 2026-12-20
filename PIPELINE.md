@@ -68,11 +68,154 @@
   `apps/dealflow`; iteration 131 = `apps/zenith`; iteration 132 =
   `apps/sooth`; iteration 133 = `apps/hush`; iteration 134 =
   `apps/coverly`; iteration 135 = `apps/aegis`; iteration 136 =
-  `apps/moda`.
-- **Current template:** `apps/moda` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/moda`; iteration 137 = `apps/helios`.
+- **Current template:** `apps/helios` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 136 — `apps/moda`)
+## Last gates (measured 2026-12-20, iteration 137 — `apps/helios`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                                    |
+| ---------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 138 passed, 0 failed (all previous specs + `template-helios`)                                                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; helios = 33 files) | 0 errors / 0 warnings / 0 hints ×138 apps + `packages/ui` `tsc --noEmit` exit 0; helios's own line = `Result (33 files)` 0/0/0 (diagnostics started 19:30:43)                                                                                             |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .` at ~19:46:25) + standalone re-run on the final tree                                                                                                                                                                  |
+| Tests + coverage | `npx vitest run`                                           | 541 test files, 2847/2847 passed; coverage statements 100% (5487/5487), branches 100% (2418/2418), functions 100% (2607/2607), lines 100% (4996/4996) — "No files with missing coverage", 418 files fully covered, 1 empty file skipped, Duration 437.25s |
+| Build            | `npm run build`                                           | exit 0; all 138 apps built (`page(s) built` = 138); `apps/helios` 1 page → `dist/index.html` (83,374 B) + CSS 38,318 B                                                                                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 19:19:01` → `GATE_END 20:03:53` ≈ 44.9 min — check phase
+19:19:01 → ~19:46:25 ≈ 27.4 min for the 138 apps (helios's diagnostics
+line at 19:30:43), lint ~1 min, build 19:47:33 → 19:56:33 ≈ 9 min,
+vitest `Start 19:56:35`, `Duration 437.25s`). The FIRST gate attempt
+passed — no gate was ever weakened or re-run. Bookkeeping markdown
+(TEMPLATES.md `[~]` → `[x]`, README status, this file, the spec's
+checklist) was edited after the gate; none of the four gates reads
+those files. Standalone re-runs after the gate: `npx eslint .` = exit
+0, `npx openspec validate --specs` = 138 passed / 0 failed, `npx
+prettier --check` on apps/helios + the spec + TEMPLATES.md + README.md +
+PIPELINE.md = clean, `find apps -path '*/dist/index.html'` = 138, the
+lockfile registers the workspace (`grep -c 'free-astro-templates/helios'
+package-lock.json` = 2), provenance sweeps `grep -ri colorlib
+apps/helios` (excl. node_modules/dist/.astro) = **0 hits** / filename
+sweep for `colorlib` / `solarshift` = **0 files**; the slug sweep `grep
+-rin solarshift apps/helios/src` = **0 hits** (this port carries no
+reference fixture with the source slug).
+
+Helios's ten test files (46 tests): the nine island/Glyph/Reveal files
+(Glyph 4 + Reveal 5 + Navbar 10 + SavingsCalculator 3 + Impact 3 +
+Testimonials 5 + Faq 2 + QuoteForm 4 + BackToTop 3 = **39 tests**) ran
+**39/39 on the first execution** (no fix required — the port tracked
+the React reference's already-proven component shapes, including the
+`noValidate` form and the SSR-guarded `helios-dark` localStorage
+initializer). The build-output test (**7 tests**) ran **7/7 on its
+first execution** — every assertion was pre-measured with scratch
+census scripts against the real `dist/` (`helios-census.mjs` landmark /
+heading / island / SSR-state / copy / anchor / entity / reveal / CSS /
+geometry censuses plus three probe scripts) before the file was
+written. Helios-only coverage (`--coverage.include='apps/helios/src/**'`):
+100% ×4 (statements 211/211, branches 89/89, functions 73/73, lines
+197/197), "No files with missing coverage", 9 files fully covered —
+measured before the gate and re-confirmed after the Prettier pass.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+first `astro check` reported 2 hints — `FormEvent` is deprecated in the
+React 19.3.3 types in `QuoteForm.tsx`, fixed by the established
+`SubmitEvent<HTMLFormElement>` pattern (iteration-136 precedent) →
+0/0/0; (2) two whitespace-fidelity bugs found by measuring the real
+`dist/` before the build-output test was written — Astro trimmed the
+newline between "Power Your Home With" and the accent span (the h1
+shipped as `WithClean Energy`) and between "More templates at" and the
+credit link (they ran together) — both fixed by authoring an explicit
+`{' '}` (Prettier normalised them to the same form) and rebuilt, with
+the h1/credit needles re-verified against the fresh `dist/`; (3) `npx
+eslint .` reported 2 errors — `_element` unused parameters in
+`Reveal.test.tsx`'s mock observer — fixed with the parameterless
+`observe() {}` / `unobserve() {}` pattern → exit 0; (4) Prettier
+reformatted the spec + app before the feature commit, and the app was
+rebuilt afterwards (the only post-Prettier build, before any gate).
+
+Iteration 137 build-output facts (assertions vs the real `dist/`,
+measured with scratch census scripts before the test was written):
+
+- Exactly **SEVEN `client:load` islands** ship (Navbar,
+  SavingsCalculator, Impact, Testimonials, Faq, QuoteForm, BackToTop) —
+  `astro-island` = `client="load"` = `props="{}"` =
+  `component-export="default"` = 7; each island's named chunk appears
+  **1×** (`/_astro/Navbar.` … `/_astro/BackToTop.`, plus the shared
+  React runtime chunks); `&quot;` = **42** = seven opts JSONs × 6 (no
+  authored entity inside any island's props).
+- SSR states: `role="status"` / `role="alert"` = **0** (client-only);
+  "Back to top" = 0 (appears past scrollY > 400); `class="dark` = **0**
+  (light ships); `aria-expanded="false"` = **6** (navbar services
+  control + hamburger + four closed FAQ items) / `"true"` = **1** (the
+  first FAQ item, expanded exactly as the reference ships it);
+  `aria-current=` = 6 (carousel dots); the FAQ ships all five panels
+  (`id="faq-panel-` = 5) including the hidden answers; the drawer ships
+  hidden in the DOM (`id="mobile-menu"` = 1); the quote form ships its
+  unvalidated shell (`noValidate` = 1, `quote-name` = 1,
+  `>Submit Request<` = 1, `role="status"` absent); Moon ships
+  (`M20.985 12.486a9 9 0` = 1), hamburger `d="M4 5h16"` = 1 / X
+  `d="M18 6 6 18"` = 0, chevron-down `m6 9 6 6 6-6` = 6 (navbar
+  Services control + 5 FAQ headers).
+- Landmarks/headings: **11 `<section>`** tags with ids in document
+  order = `home`, `services`, `products`, `pricing`, `testimonials`,
+  `faq`, `contact` (stats bar, impact, process and the CTA band carry
+  no id, as in the reference), `<header>`/`<main>`/`<footer>` = 1 each,
+  `<nav>` = **4** (navbar island + the footer's three column navs),
+  `aria-label="Main"` = 1, skip link = 1, h1 = 1 ("Power Your Home With
+  Clean Energy"), h2 = **10** (Estimate Your Savings, Complete Solar
+  Solutions, Premium Solar Equipment, Our Environmental Impact,
+  Flexible Payment Options, How It Works, What Our Customers Say, Ready
+  to Go Solar?, Frequently Asked Questions, Get Your Free Quote — the
+  calculator island's h2 SSRs first, then the static bands in
+  reference order), h3 = **26** (6 services + 3 products + 3 financing
+  - 4 process + 5 FAQ + Office Hours + 3 footer columns + Contact Us).
+- Anchor census: `href="#"` = **0** (every link targets a section id —
+  the reference's own anchors), `target="_blank"` = 0; `#main` = 1
+  (skip), `#home` = 20 (2 brand + 4 socials + 12 column links + 2
+  legal), `#about`/`#products`/`#pricing`/`#blog` = 2 each (nav +
+  drawer), `#contact` = 10 (2 nav + 2 navbar CTAs + hero + calculator +
+  3 financing plans + CTA band), `#services` = 4 (drawer nav + 3
+  mobile service links; the desktop dropdown is closed at SSR).
+- Entity census: exactly **3 `&amp;`** (Design & Permits, Activation &
+  Monitoring, Incentives & Rebates — all Astro-escaped); the fonts href
+  keeps its single-family URL raw (`&display=swap` = 1,
+  `&amp;display=swap` = 0, 2 preconnects); the active testimonial's
+  curly quotes ship as literal `“`/`”` = 1 each (React SSR — no
+  entity), with `&ldquo;` = 0; `&apos;` = **1** (the static bands'
+  authored `world&apos;s`), `&#39;` / `&#x27;` / raw `'` = **0**.
+- Images: **3 `<img>`, all `picsum.photos/seed/helios-p-…/600/400`,
+  all `loading="lazy"`** (products only — the reference authors no
+  other photography).
+- Reveal: `data-reveal` = **28** (27 `Reveal.astro` blocks — hero 2 +
+  stats 4 + services 7 + products 4 + financing 4 + process 5 + cta 1 —
+  - the selector inside the page script); `translate-y-6 opacity-0` =
+    **38** (27 static + the islands' 11 React `Reveal` wrappers — impact
+    1 + testimonials 2 + faq 6 + quote form 2);
+    `translate-y-0 opacity-100` = 0; `transition-delay:` = **19** (13
+    authored static delays + 6 island React-Reveal delays); the islands'
+    reveal blocks carry no `data-reveal` (the page script never touches
+    hydrated DOM).
+- Built CSS: the green ramp ships `static` (`#16a34a` ×4, `#052e16` ×2,
+  `#f0fdf4`, `#dcfce7`) with the amber accent (`#f59e0b`,
+  `#fef3c7` ×2); the shared indigo is fully re-declared away
+  (`#6366f1` / `#4f46e5` / `#4338ca` = 0); `Manrope` present; `.dark`
+  variant active ×138; the fonts URL is one family
+  (`family=Manrope:wght@300;400;500;600;700;800`).
+- Geometry census: **67 `<svg>`, 124 `<path>`, 8 `<circle>` (2 brand
+  suns, timer, clock, 2 map pins, 2 Instagram), 8 `<rect>` (calculator,
+  battery, 2 hard hats, calendar, 2 mails, Instagram)**;
+  `fill-amber-400` = 5 (the active slide's stars).
+
+Disclosure (TDD order): the spec (`openspec/specs/template-helios`,
+commit `349d470`) was committed before any component — spec-first held;
+the island tests were written AFTER their components this run (the port
+followed the React reference's already-proven component shapes), which
+is a deviation from the usual test-before-component order; the
+build-output test necessarily follows the first build.
+
+## Previous gates (measured 2026-12-20, iteration 136 — `apps/moda`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                                                                                    |
 | ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -8694,13 +8837,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Shieldnet** → `apps/aegis` (react demo: componentdock-demo-aegis.surge.sh)
-2. **Shopper** → `apps/moda` (react demo: componentdock-demo-moda.surge.sh)
-3. **Solarshift** → `apps/helios` (react demo: componentdock-demo-helios.surge.sh)
+1. **Solestyle** → `apps/treadly` (react demo: componentdock-demo-treadly.surge.sh)
+2. **Sparkleclean** → `apps/gleam` (react demo: componentdock-demo-gleam.surge.sh)
+3. **Swiftmove** → `apps/movere` (react demo: componentdock-demo-movere.surge.sh)
 
-2,757 entries not started (README status: total 2928 · done 171 ·
-wip 0 · todo 2757 — measured from `node scripts/readme-status.mjs`
-after marking Shieldguard/coverly done). Duplicate source lines stay
+2,754 entries not started (README status: total 2928 · done 174 ·
+wip 0 · todo 2754 — measured from `node scripts/readme-status.mjs`
+after marking Solarshift done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Serenity's duplicates at lines 3014/3079 still await their turn;
