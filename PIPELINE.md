@@ -66,11 +66,195 @@
   `apps/coursely`; iteration 127 = `apps/verdict`; iteration 128 =
   `apps/freightly`; iteration 129 = `apps/sentient`; iteration 130 =
   `apps/dealflow`; iteration 131 = `apps/zenith`; iteration 132 =
-  `apps/sooth`.
-- **Current template:** `apps/sooth` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/sooth`; iteration 133 = `apps/hush`.
+- **Current template:** `apps/hush` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 132 — `apps/sooth`)
+## Last gates (measured 2026-12-20, iteration 133 — `apps/hush`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                                                                  |
+| ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 134 passed, 0 failed (all previous specs + `template-hush`)                                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; hush = 21 files) | 0 errors / 0 warnings / 0 hints ×134 apps + `packages/ui` `tsc --noEmit` exit 0; hush standalone re-run = 0/0/0 (`Result (21 files)`)                                                                                                   |
+| Lint             | `npx eslint .`                                           | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                                            |
+| Tests + coverage | `npx vitest run`                                         | 503 test files, 2688/2688 passed; coverage statements 100% (4780/4780), branches 100% (2109/2109), functions 100% (2355/2355), lines 100% (4349/4349) — "No files with missing coverage", 384 files fully covered, 1 empty file skipped |
+| Build            | `npm run build`                                          | exit 0; all 134 apps built (`find apps -path '*/dist/index.html'` = 134); `apps/hush` 1 page → `dist/index.html` (53,586 B) + CSS 32,761 B                                                                                              |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 09:26:07` → `GATE_END 10:12:33` ≈ 46.4 min — the lockfile
+change re-triggered Vite's dependency re-optimization per app, which
+stretched the check phase to ~36 min for the 134 apps). The FIRST gate
+attempt passed — no gate was ever weakened or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file) was
+edited during the gate window; none of the four gates reads those
+files. Standalone re-runs after the gate: hush `npx astro check` =
+0/0/0 (21 files), `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 134 passed / 0 failed, `npx prettier --check` on apps/hush
+
+- spec + TEMPLATES.md + README.md + PIPELINE.md = clean, `find apps
+-path '*/dist/index.html'` = 134, the lockfile registers the workspace
+  (`grep -c 'free-astro-templates/hush' package-lock.json` = 2),
+  provenance sweeps `grep -ri -e colorlib -e serenity apps/hush` (excl.
+  node_modules/dist/.astro) = **0 hits** (exit 1) / filename sweep for
+  `colorlib`/`serenity` = **0 files**.
+
+Hush's three test files (18 tests): the two island files (Glyph 4 +
+Navbar 6 = **10 island tests**) ran **10/10 on the first execution**;
+the build-output test (**8 tests**) ran **8/8 on its first
+execution** — every assertion was pre-measured with three scratch
+census scripts against the real `dist/` (landmark/heading/id/anchor/
+entity/SSR-state/copy/geometry/CSS-token censuses) before the file was
+written. **18/18 after Prettier**, then once more inside the gate (503
+files / 2688 tests). Hush-only coverage
+(`--coverage.include='apps/hush/src/**'`): 100% ×4 (statements 36/36,
+branches 28/28, functions 19/19, lines 32/32), "No files with missing
+coverage", 2 files fully covered — measured before the gate.
+Disclosure: the spec (`openspec/specs/template-hush`, commit `eda5b3b`)
+was committed before any component; the island tests were written
+BEFORE their components (TDD order held this run); the build-output
+test necessarily follows the first build.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): one
+fidelity gap caught by the pre-test census — the Daily Office "Midday
+Prayer" Sun tile had been authored with its eight paths but without
+lucide's center `<circle cx="12" cy="12" r="4">`; the circle was added
+to the office data and the `circles` prop threaded through
+`Icon.astro`, then the page was rebuilt and re-censused (page circles
+10 → 11) before the build-output test was written. `astro check` was
+0/0/0 from the first run, `eslint` exit 0 from the first run, and the
+island suites passed 10/10 on their first execution.
+
+Iteration 133 build-output facts (assertions vs the real `dist/`):
+
+- Exactly ONE `client:load` island ships (Navbar) — `astro-island` =
+  `client="load"` = `props="{}"` = `component-export="default"` = 1,
+  `/_astro/Navbar.` = 1, `/_astro/client.` = 1, `&quot;` = **6** = one
+  opts JSON × 6 (no authored entity).
+- SSR states: `aria-expanded="false"` = 1 (the closed hamburger) /
+  `"true"` = 0; closed hamburger `d="M4 5h16"` = 1 / X
+  `d="M18 6 6 18"` = 0; the Moon path = **2** (navbar + the Compline
+  card) while the Sun center circle = 1 (Midday Prayer only);
+  `bg-white/95` = 0 and `bg-transparent` = 1 (the header ships
+  unscrolled over the hero); `class="dark` = **0**; `role="status"` /
+  `role="alert"` = 0; `hush-theme` = 0 in the HTML (island bundle
+  only); `id="mobile-menu"` = 0 (the drawer does not ship, as in the
+  reference).
+- Landmarks/headings: 9 sections with ids in document order = `home`,
+  `rhythm`, `about`, `practices`, `retreats`, `spaces`, `directors`
+  (7 — testimonials and the closing CTA carry no id, as in the
+  reference), `<header>`/`<main>`/`<footer>`/`<nav>` = 1 each, h1 = 1,
+  h2 = **8**, h3 = **25** (4 offices + 6 practices + 3 retreats +
+  4 spaces + 4 directors + 4 footer columns), `<blockquote>` =
+  `<figcaption>` = 3, `<ul>` = 5, `<li>` = 19, `<a>` = 30,
+  `<button>` = 2 (dark toggle + hamburger).
+- Reveal wiring: `data-reveal` = **38** (37 static Reveal.astro blocks
+  — daily office 5 + about 6 + practices 7 + retreats 4 + spaces 5 +
+  directors 5 + testimonials 4 + cta 1; the hero and footer carry
+  none — + the `[data-reveal]` selector inside the inlined page
+  script), `translate-y-6 opacity-0` = **37**, `translate-y-0
+opacity-100` = 0, `transition-delay:` = **22** (all static, space
+  after the colon; no block lands on a 100ms step), `[data-reveal]` = 1.
+- Images: **7 `<img>`, 0 `loading` attributes, 0 preloads, 0
+  `<picture>`** — the reference authors no lazy attribute, so none
+  ships: 1 hero (`hush-hero/1920/1080`), 1 story
+  (`hush-about/1200/900`), 1 CTA (`hush-cta/1920/800`, `alt=""` +
+  `aria-hidden`), 4 portraits (`hush-director-1…4/400/400`); all 7
+  are `picsum.photos/seed/hush-…`.
+- Anchor census: `href="#"` = **0**, `#retreats` = **8** (nav + nav
+  CTA + hero + CTA band + footer ×4), `#connect` = **9** (nav + 3
+  retreat cards + CTA + footer ×4), `#spaces` = 5 (nav + footer ×4),
+  `#home` = 2, `#directors` = 2, `#rhythm` = 1 (the hero scroll
+  cue), `#resources` = 1 (nav only — nothing carries the id),
+  `#main` = 1, `#about` / `#practices` = **0** (nothing links them,
+  as in the reference), `target="_blank"` / `mailto:` / `tel:` = 0;
+  `href="https://www.componentdock.com/"` = 1 (the only external
+  href).
+- Entity census: exactly **1 `&amp;`** (the meta description),
+  `&ldquo;`/`&rdquo;` = **5** each (hero quote + 3 testimonial quotes
+  - the footer verse, authored in `.astro`), `&rsquo;` = 1 (the CTA's
+    "you're"), `&#39;` = **2** (Astro escapes the two literal
+    apostrophes — God's hands, God's presence) with raw `'` = 0, raw
+    `“`/`”` = 0, the fonts href keeps its raw `&family=` (= 1,
+    `&amp;family=` = 0) with 2 preconnects.
+- Copy: `Hush home` aria-label = 2, `>Hush<` = 2, tagline = 2,
+  `Book a Retreat` = 2 (desktop pill + CTA band), `Find Rest for Your
+Soul` = 1, `© 2026 Hush Retreat. All rights reserved.` = 1,
+  `Book This Retreat` = 3, prices `$795`/`$495`/`$95` = 1 each with
+  `/ person` = 3, prayer times `6:30 AM`…`8:30 PM` = 3 each (card +
+  footer strip + footer schedule), `Portrait of ` = 4,
+  `More templates at` = 1 / `>More templates at <a` = 1 (inline space
+  authored) / `>Component Dock</a>` = 1.
+- Geometry: **33 `<svg>` / 89 `<path>` / 11 `<circle>` / 9 `<rect>`**
+  — Mountain ×2 (navbar + footer), Moon ×2, Sun circle 1, Menu 1,
+  X path 0, arrow-right 1, chevron-down 1, Quote ×3, compass /
+  circle-dot ×2 / eye circles, user ×3, Pause rects ×2, calendar ×3 +
+  calendar-check ×4 rect bodies — all inlined via `Glyph` (island) /
+  `Icon.astro` (static), no icon package.
+- CSS (32,761 B): the sage ramp ships (`#4d5b4a` ×6, `#3f4a3d`,
+  `#2d332c`, `#1d211c` ×2, `#e3e7e2`), the warm stone neutrals
+  (`#f3f1ec`, `#594d44`), the shared indigo
+  (`#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff`) **absent**, Cormorant
+  Garamond + Inter present, `0 10px 15px` shadow-soft ×2, class-based
+  `.dark` rules = 96.
+
+Iteration 133 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/hush`: Navbar / Hero / DailyOffice /
+  About / Practices / Retreats / SacredSpaces / Directors /
+  Testimonials / ClosingCta / Footer / Reveal): **exactly ONE
+  `client:load` island** ships — `Navbar` (Mountain tile + "Hush"
+  wordmark → `#home` with the "A Sanctuary for the Soul" tagline, five
+  desktop links — Retreats → `#retreats`, Spiritual Direction →
+  `#directors`, Sacred Spaces → `#spaces`, Resources → `#resources`,
+  Connect → `#connect` — the Moon/Sun dark flip persisting
+  `hush-theme` as `'dark'`/`'light'` SSR-guarded so light ships, the
+  sage "Book a Retreat" pill (`sm:inline-flex`) → `#retreats`, the
+  hamburger + conditional drawer closing on link / CTA click, and the
+  reference's scroll-driven chrome flip past `scrollY > 24`). The
+  reference's other surfaces are static, so **every other band is
+  `.astro`**: hero (`#home`: seeded full-bleed photo + gradient scrim,
+  the Psalm 46:10 quote, H1 "Find Rest for Your Soul", both pill CTAs,
+  the "Enter the Stillness" `animate-bounce` cue → `#rhythm`), daily
+  office (`#rhythm`: `bg-primary-900` band, 4 glass cards — Lauds /
+  Midday Prayer / Vespers / Compline with Sunrise / Sun / Sunset /
+  Moon tiles), about (`#about`: 4 stat cards + "A Place Set Apart"
+  story + seeded chapel photo), practices (`#practices`: 6 cards),
+  retreats (`#retreats`: 3 cards, the featured `bg-primary-900`
+  Spring Silence Retreat with the "4 spots left" badge and $795 /
+  $495 / $95 prices, "Book This Retreat" → `#connect`), sacred spaces
+  (`#spaces`: 4 cards), directors (`#directors`: 4 seeded portraits —
+  the reference authors no `loading` attribute, so none ships),
+  testimonials (static grid of 3 `&ldquo;…&rdquo;` quotes — the
+  reference has no carousel, so no island), closing CTA (scrimmed
+  seeded photo, "Begin Your Journey Inward") and footer
+  (`bg-stone-900`: "Join Us in Prayer" strip, brand → `#home`,
+  EXPERIENCE / EXPLORE / CONNECT columns, Daily Office schedule, the
+  verse + © bar, `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`).
+- **Scroll reveal architecture:** the static bands wrap their blocks
+  in `Reveal.astro` (`data-reveal`, authored `transition-delay`) driven
+  by ONE bundled page script; the reference's React `Reveal` is used
+  only by static sections in this app, so no island copy ships and the
+  page script owns all 37 blocks (700ms ease-out fade-in-up, immediate
+  reveal without IntersectionObserver).
+- Tokens (from the React reference's `index.css`): sage/forest primary
+  `#e3e7e2` → `#1d211c` (600 `#4d5b4a` brand/button fill, 700
+  `#3f4a3d` hover, 900 `#2d332c` the daily-office band, 950 `#1d211c`
+  the CTA scrim) + the warm stone scale (`#faf9f7` → `#3a322b`,
+  footer `#594d44`) re-declared 1:1 over the shared `packages/ui`
+  scale in an `@theme static` block, `--shadow-soft` /
+  `--shadow-soft-lg`, `@custom-variant dark` active, **Inter** (body)
+  - **Cormorant Garamond** (headings) in one Google Fonts link;
+    lucide geometry via `Glyph` (island: Mountain / Moon / Sun / Menu /
+    X) / `Icon.astro` (21 static instances), no icon package.
+- Spec `openspec/specs/template-hush` (15 requirements / 20 scenarios
+  / 12-item checklist, all `[x]`); TEMPLATES.md — "Serenity" appears
+  3×, line 162 → `[x]`, duplicates 3014 / 3079 stay `[ ]`; README →
+  2928 total · done 170 · wip 0 · todo 2758; PIPELINE.md → iteration 133.
+
+## Previous gates (measured 2026-12-20, iteration 132 — `apps/sooth`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                                  |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -7852,18 +8036,16 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Saasify** → `apps/zenith` (react demo: componentdock-demo-zenith.surge.sh)
-2. **Serenite** → `apps/sooth` (react demo: componentdock-demo-sooth.surge.sh)
-3. **Serenity** → `apps/hush` (react demo: componentdock-demo-hush.surge.sh)
+1. **Shieldguard** → `apps/coverly` (react demo: componentdock-demo-coverly.surge.sh)
+2. **Shieldnet** → `apps/aegis` (react demo: componentdock-demo-aegis.surge.sh)
+3. **Shopper** → `apps/moda` (react demo: componentdock-demo-moda.surge.sh)
 
-2,761 entries not started (README status: total 2928 · done 167 · wip 0 ·
-todo 2761 — measured from `node scripts/readme-status.mjs` after marking
-Pipelineiq/dealflow done; the Pawpal duplicates at lines 158/3010 were
-also marked `[x]` this run — same template as the already-built
-`apps/groomly`, no rebuild). Duplicate source lines stay
+2,758 entries not started (README status: total 2928 · done 170 ·
+wip 0 · todo 2758 — measured from `node scripts/readme-status.mjs`
+after marking Serenity/hush done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
-(Pipelineiq's duplicates at lines 2941/3011 still await their turn).
+(Serenity's duplicates at lines 3014/3079 still await their turn).
 
 ## Open decisions / blockers
 
