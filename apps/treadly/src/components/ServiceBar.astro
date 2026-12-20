@@ -1,0 +1,81 @@
+---
+/**
+ * ServiceBar — the `border-y` services strip: four icon-tile promises
+ * (Free Shipping, 60-Day Returns, Size Guarantee, Secure Checkout).
+ * Static markup; reveal via `Reveal.astro`.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+
+const truckPaths = [
+  'M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2',
+  'M15 18H9',
+  'M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14',
+]
+const truckCircles = [
+  { cx: '17', cy: '18', r: '2' },
+  { cx: '7', cy: '18', r: '2' },
+]
+const rotateCcwPaths = ['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8', 'M3 3v5h5']
+const rulerPaths = [
+  'M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z',
+  'm14.5 12.5 2-2',
+  'm11.5 9.5 2-2',
+  'm8.5 6.5 2-2',
+  'm17.5 15.5 2-2',
+]
+const shieldCheckPaths = [
+  'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  'm9 12 2 2 4-4',
+]
+
+interface Service {
+  paths: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string }[]
+  title: string
+  blurb: string
+}
+
+const services: Service[] = [
+  {
+    paths: truckPaths,
+    circles: truckCircles,
+    title: 'Free Shipping',
+    blurb: 'On all orders over $75, no matter where you are.',
+  },
+  {
+    paths: rotateCcwPaths,
+    title: '60-Day Returns',
+    blurb: 'Changed your mind? Send them back within 60 days.',
+  },
+  {
+    paths: rulerPaths,
+    title: 'Size Guarantee',
+    blurb: 'Free size exchanges until the fit is just right.',
+  },
+  {
+    paths: shieldCheckPaths,
+    title: 'Secure Checkout',
+    blurb: '256-bit encrypted payments, every single time.',
+  },
+]
+---
+
+<section
+  aria-label="Services"
+  class="border-y border-gray-200 bg-white py-14 dark:border-gray-800 dark:bg-gray-950"
+>
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    {services.map(({ paths, circles, title, blurb }, index) => (
+      <Reveal delay={index * 60} class="flex items-start gap-4">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-100 text-primary-600 dark:bg-primary-900/40 dark:text-primary-400">
+          <Icon paths={paths} circles={circles} class="h-6 w-6" />
+        </span>
+        <div>
+          <h3 class="font-display font-bold text-gray-900 dark:text-white">{title}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{blurb}</p>
+        </div>
+      </Reveal>
+    ))}
+  </div>
+</section>

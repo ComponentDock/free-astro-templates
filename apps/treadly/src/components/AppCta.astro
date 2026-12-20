@@ -1,0 +1,71 @@
+---
+/**
+ * AppCta — the solid brand-orange band: "Ready to Step Up Your Game?",
+ * two store buttons → `#newsletter`, and the phone mockup with a seeded
+ * screenshot. Static markup; reveal via `Reveal.astro`.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+
+const applePaths = [
+  'M12 6.528V3a1 1 0 0 1 1-1h0',
+  'M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21',
+]
+const playPaths = [
+  'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z',
+]
+const smartphonePaths = ['M12 18h.01']
+const smartphoneRects = [{ width: '14', height: '20', x: '5', y: '2', rx: '2' }]
+---
+
+<section class="bg-primary-600 text-white">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 lg:grid-cols-2 lg:px-8 lg:py-24">
+    <Reveal>
+      <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Ready to Step Up Your Game?
+      </h2>
+      <p class="mt-4 max-w-lg text-lg leading-relaxed text-primary-100">
+        Join the Treadly community and get 15% off your first order. Plus, early access to new
+        releases and exclusive member-only deals.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="#newsletter"
+          class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-primary-700 transition-colors hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/40"
+        >
+          <Icon paths={applePaths} class="h-5 w-5" />
+          Get 15% Off
+        </a>
+        <a
+          href="#newsletter"
+          class="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/40"
+        >
+          <Icon paths={playPaths} class="h-5 w-5 fill-current" />
+          Google Play
+        </a>
+      </div>
+    </Reveal>
+
+    <Reveal delay={120} class="relative">
+      <div class="absolute inset-0 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
+      <div class="relative mx-auto flex max-w-xs items-center justify-center rounded-[2.5rem] border-8 border-gray-950 bg-gray-950 shadow-2xl">
+        <div
+          class="absolute top-2 left-1/2 h-5 w-24 -translate-x-1/2 rounded-full bg-gray-950"
+          aria-hidden="true"
+        ></div>
+        <img
+          src="https://picsum.photos/seed/treadly-app/360/720"
+          alt="Treadly mobile app preview"
+          class="aspect-[9/19] w-full rounded-[2rem] object-cover"
+          width="360"
+          height="720"
+        />
+      </div>
+      <Icon
+        paths={smartphonePaths}
+        rects={smartphoneRects}
+        class="absolute -right-2 -top-4 h-16 w-16 text-primary-200"
+      />
+    </Reveal>
+  </div>
+</section>

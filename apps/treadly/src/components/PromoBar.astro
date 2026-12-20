@@ -1,0 +1,31 @@
+---
+/**
+ * PromoBar — the dark strip above the navbar: free-shipping notice and the
+ * TREAD20 discount code (brand orange). Static markup, no JS.
+ */
+import Icon from './Icon.astro'
+
+const sparklesPaths = [
+  'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
+  'M20 2v4',
+  'M22 4h-4',
+]
+const sparklesCircles = [{ cx: '4', cy: '20', r: '2' }]
+---
+
+<div class="bg-gray-950 px-4 py-2 text-center text-xs font-medium text-gray-200 sm:text-sm">
+  <p class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-1">
+    <Icon
+      paths={sparklesPaths}
+      circles={sparklesCircles}
+      class="hidden h-3.5 w-3.5 text-primary-400 sm:block"
+    />
+    <span>Free shipping on orders over $75</span>
+    <span class="text-gray-500" aria-hidden="true">
+      |
+    </span>
+    <span>
+      Use code <span class="font-bold text-primary-400">TREAD20</span> for 20% off your first order
+    </span>
+  </p>
+</div>

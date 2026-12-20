@@ -1,0 +1,91 @@
+---
+/**
+ * Hero — the dark `#home` band: badge, headline with the orange accent,
+ * two pill CTAs, trust list, and the circular product photo over a blurred
+ * brand gradient. Static markup; reveal via `Reveal.astro`.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+
+const starPaths = [
+  'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z',
+]
+const arrowRightPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+const truckPaths = [
+  'M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2',
+  'M15 18H9',
+  'M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14',
+]
+const truckCircles = [
+  { cx: '17', cy: '18', r: '2' },
+  { cx: '7', cy: '18', r: '2' },
+]
+const rotateCcwPaths = ['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8', 'M3 3v5h5']
+
+interface TrustItem {
+  paths: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string }[]
+  text: string
+}
+
+const trust: TrustItem[] = [
+  { paths: starPaths, text: '4.9 Average Rating' },
+  { paths: truckPaths, circles: truckCircles, text: 'Free Shipping over $75' },
+  { paths: rotateCcwPaths, text: '60-Day Easy Returns' },
+]
+---
+
+<section id="home" class="bg-gray-950 text-white">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
+    <Reveal>
+      <span class="inline-flex items-center gap-2 rounded-full bg-primary-500/15 px-4 py-1.5 text-sm font-semibold text-primary-400">
+        <Icon paths={starPaths} class="h-4 w-4 fill-current" />
+        Up to 40% Off
+      </span>
+      <h1 class="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+        Step Into <span class="text-primary-500">Your Best</span>
+      </h1>
+      <p class="mt-5 max-w-lg text-lg leading-relaxed text-gray-400">
+        Premium footwear for every step of your journey. From athletic performance to everyday
+        comfort.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="#shop"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40"
+        >
+          Shop Now
+          <Icon paths={arrowRightPaths} class="h-4 w-4" />
+        </a>
+        <a
+          href="#featured"
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-gray-700 bg-transparent px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-gray-500 hover:bg-gray-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40"
+        >
+          Browse Categories
+        </a>
+      </div>
+      <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-gray-300">
+        {trust.map(({ paths, circles, text }) => (
+          <li class="flex items-center gap-2">
+            <Icon paths={paths} circles={circles} class="h-4 w-4 text-primary-400" />
+            {text}
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+
+    <Reveal delay={120} class="relative">
+      <div
+        class="absolute inset-0 rounded-full bg-gradient-to-tr from-primary-600/40 via-primary-500/20 to-transparent blur-2xl"
+        aria-hidden="true"
+      ></div>
+      <img
+        src="https://picsum.photos/seed/treadly-hero/800/800"
+        alt="Featured orange running sneaker"
+        class="relative aspect-square w-full rounded-full object-cover shadow-2xl ring-1 ring-white/10"
+        width="800"
+        height="800"
+      />
+    </Reveal>
+  </div>
+</section>
