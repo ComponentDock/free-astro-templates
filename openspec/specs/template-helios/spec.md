@@ -8,8 +8,9 @@ free "Solarshift" website template design
 (source: https://colorlib.com/wp/template/solarshift/), built under a
 DIFFERENT name (Helios — the Greek sun god) per the monorepo naming
 mandate, with the monorepo stack: Astro (static output) + Tailwind CSS 4
-+ TypeScript (strict), with React islands only where the design needs
-behaviour, 100% coverage on shared packages and island code.
+
+- TypeScript (strict), with React islands only where the design needs
+  behaviour, 100% coverage on shared packages and island code.
 
 Source mapping: `apps/helios` recreates
 https://colorlib.com/wp/template/solarshift/ (ColorLib "Solarshift" —
@@ -56,7 +57,7 @@ solar energy company landing template).
      Satisfaction, 50 States Served.
   4. Services (`id="services"`, static): badge "Services", H2
      "Complete Solar Solutions" — 6 cards (icon tile `h-12 w-12
-     rounded-xl bg-primary-100 text-primary-600` + title + blurb):
+rounded-xl bg-primary-100 text-primary-600` + title + blurb):
      Residential Solar, Commercial Solar, Battery Storage, Solar
      Maintenance, Energy Audit, Roof Assessment.
   5. Products (`id="products"`, static): badge "Products", H2 "Premium
@@ -86,7 +87,7 @@ solar energy company landing template).
      `aria-live="polite"` figure.
   10. CTA banner (static): `bg-primary-600` band, H2 "Ready to Go
       Solar?" + subtext + white "Get Free Quote" button → `#contact`
-      + phone link.
+      - phone link.
   11. FAQ (island): badge "FAQ", H2 "Frequently Asked Questions" — 5
       accordion items (first expanded on load): cost, installation
       time, cloudy-day performance, power outages, maintenance.
@@ -104,9 +105,9 @@ solar energy company landing template).
       All rights reserved." + Privacy Policy / Terms of Service, and
       the Component Dock credit line.
   - Extras: scroll-reveal animations (static bands via `Reveal.astro`
-    + one bundled page script; islands via the React `Reveal`),
-    dark-mode support (class-based `.dark` toggled in the navbar),
-    BackToTop island (appears past `scrollY > 400`).
+    - one bundled page script; islands via the React `Reveal`),
+      dark-mode support (class-based `.dark` toggled in the navbar),
+      BackToTop island (appears past `scrollY > 400`).
 - **Design tokens extracted from the React reference's `@theme`:**
   - Brand color: **green** — primary-600 #16a34a (buttons, links,
     headline accent, badges, the impact/CTA bands), scale 50 #f0fdf4,
@@ -124,7 +125,7 @@ solar energy company landing template).
     with `border-gray-300`; impact section solid `bg-primary-600` with
     `bg-white/10` tiles.
   - Dark mode: class-based `.dark` on `<html>` — `@custom-variant
-    dark`, toggle in the navbar persisted to `helios-dark`.
+dark`, toggle in the navbar persisted to `helios-dark`.
   - Section backgrounds: white, gray-50 (stats, products, process,
     testimonials, contact), solid primary-600 (impact, CTA), dark
     gray-900 (footer).

@@ -1,0 +1,37 @@
+---
+/**
+ * StatsBar — `border-y` gray-50 strip with four centered metrics, each in
+ * its own Reveal block (delays 0, exactly like the reference's per-stat
+ * reveal wrappers).
+ */
+import Reveal from './Reveal.astro'
+
+const stats = [
+  { value: '10K+', label: 'Installations' },
+  { value: '$50M+', label: 'Saved for Customers' },
+  { value: '98%', label: 'Customer Satisfaction' },
+  { value: '50', label: 'States Served' },
+] as const
+---
+
+<section
+  aria-label="Key numbers"
+  class="border-y border-gray-200 bg-gray-50 py-14 lg:py-16 dark:border-gray-800 dark:bg-gray-900"
+>
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+      {stats.map((stat) => (
+        <Reveal>
+          <div class="text-center">
+            <div class="text-3xl font-extrabold text-primary-600 lg:text-4xl dark:text-primary-400">
+              {stat.value}
+            </div>
+            <div class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400">
+              {stat.label}
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>

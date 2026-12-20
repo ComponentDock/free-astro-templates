@@ -1,0 +1,81 @@
+---
+/**
+ * Hero — light green-tinted gradient with two blurred blobs, the "Go Solar
+ * Today" badge, the H1 with the green accent word, both CTAs, the
+ * social-proof line, and the SavingsCalculator island in the right column.
+ * Icons inline via Icon.astro; the calculator is the only hydrated part.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+import SavingsCalculator from './SavingsCalculator'
+
+const leafPaths = [
+  'M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20',
+  'M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13',
+]
+const phonePaths = [
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+]
+const zapPaths = [
+  'M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z',
+]
+
+const primaryButton =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 px-8 py-3.5 text-base font-semibold shadow-lg shadow-primary-600/25'
+---
+
+<section
+  id="home"
+  class="relative overflow-hidden bg-gradient-to-b from-primary-50 via-white to-white py-20 lg:py-28 dark:from-primary-950/40 dark:via-gray-950 dark:to-gray-950"
+>
+  {/* Floating blurred blobs — soft green tint matching the demo hero */}
+  <div
+    aria-hidden="true"
+    class="absolute -left-24 top-16 h-72 w-72 rounded-full bg-primary-200/50 blur-3xl dark:bg-primary-800/20"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-accent-100/60 blur-3xl dark:bg-accent-700/10"
+  ></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 lg:grid-cols-2 lg:px-8">
+    <Reveal>
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300">
+          <Icon paths={leafPaths} class="h-4 w-4" />
+          Go Solar Today
+        </span>
+        <h1 class="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
+          Power Your Home With{' '}
+          <span class="text-primary-600 dark:text-primary-400">Clean Energy</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-lg text-gray-600 dark:text-gray-400">
+          Harness the power of the sun to reduce your energy bills and protect the environment. Our
+          expert team designs, installs, and maintains solar systems for homes and businesses across
+          the country.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#contact" class={primaryButton}>
+            Get Free Quote
+          </a>
+          <a
+            href="tel:+155****4567"
+            class="inline-flex items-center gap-2 text-base font-semibold text-gray-700 transition-colors hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400"
+          >
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900/40 dark:text-primary-400">
+              <Icon paths={phonePaths} class="h-5 w-5" />
+            </span>
+            Call (555) 123-4567
+          </a>
+        </div>
+        <p class="mt-8 flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400">
+          <Icon paths={zapPaths} class="h-4 w-4 text-primary-500" />
+          Join 10,000+ homeowners who switched to solar
+        </p>
+      </div>
+    </Reveal>
+    <Reveal delay={150}>
+      <SavingsCalculator client:load />
+    </Reveal>
+  </div>
+</section>

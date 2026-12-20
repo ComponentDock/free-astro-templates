@@ -1,0 +1,108 @@
+---
+/**
+ * Process — 4 numbered steps with a connecting line on `lg`, each step in
+ * a Reveal block (index × 80). Icons inline via Icon.astro.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+
+const calendarCheckPaths = ['M8 2v3', 'M16 2v3', 'M3 9h18', 'm9 15 2 2 4-4']
+const calendarCheckRects = [{ width: '18', height: '18', x: '3', y: '3', rx: '2' }]
+const fileTextPaths = [
+  'M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z',
+  'M14 2v5a1 1 0 0 0 1 1h5',
+  'M10 9H8',
+  'M16 13H8',
+  'M16 17H8',
+]
+const hardHatPaths = [
+  'M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5',
+  'M14 6a6 6 0 0 1 6 6v3',
+  'M4 15v-3a6 6 0 0 1 6-6',
+]
+const hardHatRects = [{ width: '20', height: '4', x: '2', y: '15', rx: '1' }]
+const activityPaths = [
+  'M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2',
+]
+
+const steps = [
+  {
+    number: '01',
+    title: 'Free Consultation',
+    description:
+      'We assess your energy usage, roof, and goals — then design a system tailored to you.',
+    paths: calendarCheckPaths,
+    rects: calendarCheckRects,
+  },
+  {
+    number: '02',
+    title: 'Design & Permits',
+    description: 'Our engineers finalize the layout and handle all permits and utility paperwork.',
+    paths: fileTextPaths,
+  },
+  {
+    number: '03',
+    title: 'Professional Installation',
+    description:
+      'Certified crews install your system in as little as one day — cleanly and safely.',
+    paths: hardHatPaths,
+    rects: hardHatRects,
+  },
+  {
+    number: '04',
+    title: 'Activation & Monitoring',
+    description:
+      'We connect your system, flip the switch, and monitor performance for years to come.',
+    paths: activityPaths,
+  },
+] as const
+---
+
+<section class="bg-gray-50 py-20 lg:py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal>
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="inline-flex items-center rounded-full bg-primary-100 px-4 py-1.5 text-sm font-semibold text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
+          Process
+        </span>
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+          How It Works
+        </h2>
+        <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+          Going solar with Helios is simple — four clear steps from first call to clean power.
+        </p>
+      </div>
+    </Reveal>
+    <div class="relative mt-14">
+      {/* connecting line on large screens */}
+      <div
+        aria-hidden="true"
+        class="absolute left-0 right-0 top-7 hidden h-0.5 bg-primary-200 lg:block dark:bg-primary-900"
+      ></div>
+      <div
+        role="list"
+        aria-label="Installation process steps"
+        class="grid gap-10 md:grid-cols-2 lg:grid-cols-4"
+      >
+        {steps.map((step, index) => (
+          <Reveal delay={index * 80}>
+            <div role="listitem" class="flex flex-col items-center text-center">
+              <span class="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary-600 text-lg font-extrabold text-white shadow-lg shadow-primary-600/30">
+                {step.number}
+              </span>
+              <Icon
+                paths={step.paths}
+                rects={'rects' in step ? step.rects : []}
+                class="mt-4 h-6 w-6 text-primary-600 dark:text-primary-400"
+              />
+              <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">{step.title}</h3>
+              <p class="mt-2 max-w-xs text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                {step.description}
+              </p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
