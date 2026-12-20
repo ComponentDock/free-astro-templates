@@ -65,11 +65,200 @@
   `apps/forgefit`; iteration 125 = `apps/blastoff`; iteration 126 =
   `apps/coursely`; iteration 127 = `apps/verdict`; iteration 128 =
   `apps/freightly`; iteration 129 = `apps/sentient`; iteration 130 =
-  `apps/dealflow`.
-- **Current template:** `apps/dealflow` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/dealflow`; iteration 131 = `apps/zenith`.
+- **Current template:** `apps/zenith` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 130 — `apps/dealflow`)
+## Last gates (measured 2026-12-20, iteration 131 — `apps/zenith`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                            |
+| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 132 passed, 0 failed (all previous specs + `template-zenith`)                                                                                                                                                     |
+| Astro check      | `npm run check` (`astro check` per app; zenith = 22 files) | 0 errors / 0 warnings / 0 hints ×132 apps + `packages/ui` `tsc --noEmit` exit 0; zenith standalone re-run = 0/0/0 (`Result (22 files)`)                                                                           |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`, 0 bytes of output)                                                                                                                   |
+| Tests + coverage | `npx vitest run`                                           | 487 test files, 2615/2615 passed; coverage statements 100% (4562/4562), branches 100% (2008/2008), functions 100% (2260/2260), lines 100% (4157/4157) — "No files with missing coverage", 370 files fully covered |
+| Build            | `npm run build`                                            | exit 0; all 132 apps built (`grep 'page(s) built'` = 132); `apps/zenith` 1 page → `dist/index.html` (58,006 B) + CSS 37,359 B                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 04:27:56` → `GATE_END 05:15:27` ≈ 47.5 min — the lockfile
+change re-triggered Vite's dependency re-optimization per app, which
+stretched the check phase). The FIRST gate attempt passed — no gate was
+ever weakened or re-run. Bookkeeping markdown (TEMPLATES.md `[~]` →
+`[x]`, README status, the spec's checklist, this file) was edited after
+the gate; none of the four gates reads those files. Standalone re-runs
+after the gate: zenith `npx astro check` = 0/0/0 (22 files),
+`npx eslint .` = exit 0, `npx openspec validate --specs` = 132 passed /
+0 failed, `npx prettier --check` on apps/zenith + spec + TEMPLATES.md +
+README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+= 132, the lockfile registers the workspace (`grep -c
+'free-astro-templates/zenith' package-lock.json` = 2), provenance
+sweeps `grep -ri -e colorlib -e saasify apps/zenith` (excl.
+node_modules/dist/.astro) = **0 hits** (exit 1) / filename sweep for
+`colorlib`/`saasify` = **0 files**.
+
+Zenith's six test files (27 tests): the five island files (Glyph 4 +
+Navbar 5 + Pricing 5 + NewsletterForm 2 + Reveal 4 = **20 island
+tests**) ran **19/20 on the first execution** — the one failure a
+measurement bug in the Pricing test itself (`getByText('Custom
+integrations')` matches both the Starter and Pro tiers; corrected to
+`getAllByText(...)` with `toHaveLength(2)`), then **20/20**. The
+build-output test (**7 tests**) ran **7/7 on its first execution**:
+every assertion was pre-measured with a scratch census script against
+the real `dist/` (landmark/heading/island/SSR/anchor/entity/CSS-token
+censuses) before the file was written, and two needles were corrected
+_during_ pre-measurement, before the test's first run — the static
+`transition-delay: 100ms` count (3, not 4: index 0 renders no delay) and
+the page-script selector (minified to backticks, so the needle is the
+bracketed `[data-reveal]`, exactly 1). **27/27 after Prettier +
+rebuild**, then once more inside the gate (487 files / 2615 tests).
+Zenith-only coverage (`--coverage.include='apps/zenith/src/**'`):
+100% ×4 (statements 60/60, branches 49/49, functions 25/25, lines
+58/58), "No files with missing coverage", 5 files fully covered —
+measured before the gate. Disclosure: the spec
+(`openspec/specs/template-zenith`, commit `4f38ca4`) was committed
+before any component; the island tests were written BEFORE their
+components (TDD order held this run); the build-output test necessarily
+follows the first build. Two pre-build authoring corrections (no test
+ever ran against them): the footer credit was authored
+`More templates at{' '}` (Astro trims newline-only whitespace — the
+sentient/dealflow pattern) and a stray bogus assertion was removed from
+the Navbar test before its first run.
+
+Iteration 131 build-output facts (assertions vs the real `dist/`):
+
+- Exactly **THREE `client:load` islands** ship (Navbar, Pricing,
+  NewsletterForm) — `astro-island` = `client="load"` = `props="{}"` =
+  `component-export="default"` = `opts="` = 3; each island's named chunk
+  appears **1×** (`/_astro/client.` = 3, one per island); `&quot;` =
+  **18** = three opts JSONs × 6 (no authored entity).
+- SSR states: `aria-expanded="false"` = **1** (the hamburger) /
+  `"true"` = 0; `role="switch"` = 1 with `aria-checked="false"` = 1 /
+  `"true"` = 0; closed hamburger `d="M4 5h16"` = 1 / X `d="M18 6 6 18"`
+  = 0; light ships the Moon path = 1 and the Sun `<circle cx="12"
+cy="12" r="4"` = 0; `id="mobile-menu"` = 1; `class="dark` = **0**;
+  `Billed monthly` = **3** / `Billed annually` = 0; the prices ship as
+  React-SSR text nodes `$<!-- -->29` / `$<!-- -->79` / `$<!-- -->199` =
+  1 each with `$<!-- -->23|63|159` = 0 (a flat `$29` needle = 0);
+  `Most Popular` = 1, `Save 20%` = 1; `role="alert"` / `role="status"`
+  / `Thanks for subscribing!` = 0 (client-only states); the newsletter
+  SSRs its form (`Enter your email` = 1, `>Subscribe` = 1,
+  `required` = 1); `role="img"` = **4** (the dashboard preview + three
+  "5 out of 5 stars" rows).
+- Landmarks/headings: sections = **5** (`home`, `features`, `pricing`,
+  `testimonials`, `cta` in document order — the CTA band carries the id,
+  the footer is `<footer>`), `<header>`/`<main>`/`<footer>`/`<nav>` =
+  1 each, h1 = 1, h2 = **4** (features, pricing, testimonials, CTA),
+  h3 = **13** (6 features + 3 tiers + Product/Company/Legal/Stay
+  Updated), `<form>` = 1, `<button>` = 4 (dark toggle, hamburger,
+  switch, Subscribe), `<figcaption>` = `<blockquote` = 3, `<ul>` = 6,
+  `<li>` = 32.
+- Reveal wiring: `data-reveal` = **19** (18 static Reveal.astro blocks +
+  the `[data-reveal]` selector inside the inlined page script),
+  `translate-y-6 opacity-0` = **22** (18 static + the Pricing island's
+  4 React Reveal wrappers SSR-hidden), `translate-y-0 opacity-100` = 0,
+  `transition-delay:` = **14** (12 authored static styles — Hero 5 +
+  Features 5 + Testimonials 2, index 0 renders none — plus 2 React-SSR
+  island styles `transition-delay:100ms`/`200ms` with no space).
+- Anchor census: `href="#"` = **0** (the reference generates `#slug`
+  footer anchors instead of dead ones), `#home` = 7 (navbar + footer
+  brand + 3 socials + 2 legal), `#features` = 7 (nav ×3 ×2 + footer
+  Product), `#pricing` = 7 (nav ×2 + nav CTA ×2 + hero + CTA band +
+  footer), `#cta` = 7 (Help Center + Contact ×2 + 3 tier CTAs),
+  `#testimonials` = 4 (Testimonials + Blog ×2), `#contact` = 2,
+  `#demo` = 1 (Watch demo — nothing carries `id="demo"`), `#main` = 1,
+  the eight footer-only slugs (`#integrations`/`#changelog`/`#about`/
+  `#blog`/`#careers`/`#privacy`/`#terms`/`#security`) = 1 each,
+  `target="_blank"` / `mailto:` / `tel:` = 0.
+- Entity census: exactly **1 `&amp;`** (`API &amp; Integrations`),
+  `&ldquo;`/`&rdquo;` = **3** each (authored in the static testimonials,
+  raw `“`/`”` = 0), `&#39;` = **2** (the expression-escaped apostrophes
+  in Sarah Chen's quote) with `&#x27;` = 0 and raw `'` = 0, the fonts
+  href keeps its raw `&family=`/`&display=` (`&amp;family=` = 0) with 2
+  preconnects.
+- Copy: `Zenith home` = 2, `>Zenith<` = 3 (navbar + dashboard sidebar +
+  footer), `>Get Started<` = 2, `Start free trial` = 2, `Watch demo` = 1,
+  stats `10k+`/`4.9★` = 1 each while `99.9%`/`50+` = 2 each (stat +
+  a second use in the copy), `© 2026 Zenith. All rights reserved.` = 1,
+  `More templates at <a` = 1 / `More templates at<a` = 0 (inline space
+  authored), `>Contact sales<` = 2 (Enterprise tier + CTA band).
+- Images: **0 `<img>`, 0 picsum, 0 lazy** — the design carries no
+  photographs. Geometry: 50 `<svg>` / 74 `<path>` / 2 `<rect>` /
+  2 `<circle>`; the Rocket brand tile path = 2 (navbar + footer), the
+  testimonial Star path = **15** (3 cards × 5), the pricing Check path =
+  **17** (6 + 6 + 5), the Send glyph = 1, the Workflow rect bodies = 1
+  (feature card), the Users circle = 2 (hero + features) — all inlined
+  via `Glyph`/`Icon.astro`, no icon package.
+- CSS (37,359 B): the violet ramp ships (`#7c3aed` ×4, `#6d28d9`,
+  `#5b21b6`, `#f5f3ff`, `#ede9fe`, `#06b6d4` for the headline
+  gradient's cyan endpoint), the shared indigo (`#6366f1` / `#4338ca`)
+  is **absent** (the app's `@theme static` block re-declares every
+  shared primary key with the violet values, exactly like the React
+  port), `Inter` present, `--shadow-soft` `0 2px 12px` ×2,
+  `.text-gradient` present, `animate-ping` active, and class-based
+  `.dark` rules = **111** (the toggle flips `.dark`).
+
+Iteration 131 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/zenith`: Navbar / Hero / Features /
+  Pricing / Testimonials / CtaBanner / Footer / Reveal): **exactly
+  THREE `client:load` islands** ship, each with genuine behaviour —
+  `Navbar` (Rocket tile + "Zenith" wordmark → `#home`, eight desktop
+  links — Features → `#features`, Pricing → `#pricing`, Testimonials →
+  `#testimonials`, the flattened Resources group (Resources/
+  Documentation → `#features`, Blog → `#testimonials`, Help Center →
+  `#cta`) and Contact → `#cta` — the Moon/Sun dark flip toggling `.dark`
+  on `<html>` and persisting `zenith-dark` — SSR-guarded so light ships —
+  the filled "Get Started" pill (`lg:inline-flex`) → `#pricing`, the
+  hamburger + `#mobile-menu` drawer closing on link / CTA click),
+  `Pricing` (the whole `#pricing` band: Monthly/Yearly `role="switch"`
+  repricing Starter $29 / Pro $79 / Enterprise $199 to $23 / $63 / $159
+  with the annual `$276` / `$756` / `$1908` notes and the "Save 20%"
+  chip, SSR monthly like the reference's `useState('monthly')`, the Pro
+  "Most Popular" tag and 17 Check features) and `NewsletterForm` (the
+  footer island: submit swaps the form for "Thanks for subscribing!",
+  the input carries `required`). Static `.astro` bands: **hero**
+  (`#home`: `from-primary-50 to-white` wash, two `aria-hidden` blur
+  orbs, the `animate-ping` badge "New with AI-powered automation", the
+  two-line H1 with `text-gradient` "faster than ever", the 18px blurb,
+  "Start free trial" (ArrowRight) → `#pricing` + "Watch demo" (Play) →
+  `#demo`, the four-stat `dl` under a `border-t` rule — 10k+ / 99.9% /
+  50+ / 4.9★ — and the `role="img"` dashboard mockup: dark sidebar
+  (Overview…Settings) + `$24,563` / `1,234` / `98.5%` tiles + the
+  "Monthly growth" 7-bar row), **features** (`#features`: heading +
+  6 cards — Workflow Automation (rect bodies) / Real-time Collaboration
+  / Advanced Analytics / Enterprise Security / API & Integrations /
+  24/7 Support — via `Icon.astro`), **testimonials**
+  (`#testimonials`: 3 static cards — the reference has NO carousel, so
+  no island — five-star `role="img"` rows, authored `&ldquo;`/`&rdquo;`,
+  initial avatars), **cta** (`#cta`: violet gradient + two white orbs,
+  both CTAs as plain anchors with the resolved ButtonLink class sets)
+  and **footer** (`bg-gray-900`: brand → `#home`, 3 social tiles as
+  inline brand SVG, Product/Company/Legal columns with the reference's
+  generated `#slug` hrefs, the "Stay Updated" column around the island,
+  the bordered © bar, `More templates at{' '}` Component Dock credit →
+  `https://www.componentdock.com/`). Tokens: violet primary `#f5f3ff` →
+  `#2e1065` (600 `#7c3aed` button fill, 700 `#6d28d9` hover, 800
+  `#5b21b6` the CTA band end) re-declared 1:1 over the shared indigo in
+  an `@theme static` block, `--shadow-soft`/`--shadow-soft-lg`,
+  `@custom-variant dark` active, **Inter 300–800** one Google Fonts
+  link; lucide geometry via `Glyph`/`Icon.astro` (16 icons extracted
+  from the reference's lucide-react modules); zero `<img>`.
+- **Deliberate delta closure (disclosed):** the headline `text-gradient`
+  ships the reference demo's measured `linear-gradient(to right in oklab,
+#7c3aed, #06b6d4)` (violet → cyan). The React reference ships a
+  violet-only gradient and its own spec records the cyan endpoint as
+  "the cheapest fidelity win" in its Known app delta — this port closes
+  it; every other surface follows the React reference byte-for-byte
+  (including its second hero orb, which the reference demo tints cyan
+  while the React port uses `primary-100/60`).
+- Spec `openspec/specs/template-zenith` (12 requirements / 24 scenarios
+  / 14-item checklist, all `[x]`); TEMPLATES.md — "Saasify" appears 2×,
+  line 160 → `[x]`, duplicate 3012 stays `[ ]`; README → 2928 total ·
+  done 168 · wip 0 · todo 2760; PIPELINE.md → iteration 131.
+
+## Previous gates (measured 2026-12-20, iteration 130 — `apps/dealflow`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                            |
 | ---------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

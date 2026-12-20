@@ -387,27 +387,27 @@ the recreation SHALL credit Component Dock
 ## Verification checklist
 
 - [x] Spec written before implementation (this file)
-- [ ] Island tests at 100% coverage (Navbar, Pricing, NewsletterForm,
+- [x] Island tests at 100% coverage (Navbar, Pricing, NewsletterForm,
       Reveal, Glyph)
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections and the Component Dock footer link
-- [ ] Section order matches the reference 1:1 (navbar → hero → features →
+- [x] Section order matches the reference 1:1 (navbar → hero → features →
       pricing → testimonials → CTA → footer)
-- [ ] Brand tokens in `@theme static`: violet primary `#f5f3ff` →
+- [x] Brand tokens in `@theme static`: violet primary `#f5f3ff` →
       `#2e1065` (600 `#7c3aed`, 700 `#6d28d9`, CTA band end `#5b21b6`);
       `text-gradient` violet → cyan clipped to the headline
-- [ ] Hero dashboard mockup with `$24,563`, `1,234`, `98.5%` tiles and
+- [x] Hero dashboard mockup with `$24,563`, `1,234`, `98.5%` tiles and
       the sidebar nav (role="img", decorative for AT)
-- [ ] Pricing switch reprices all three tiers with the annual totals
+- [x] Pricing switch reprices all three tiers with the annual totals
       `$276` / `$756` / `$1908`; Pro carries "Most Popular"
-- [ ] Testimonials 3 cards with five-star rows and the three named
+- [x] Testimonials 3 cards with five-star rows and the three named
       people; static markup (no carousel in the reference)
-- [ ] Newsletter form confirms in place without a reload
-- [ ] Zero `<img>` elements (the design carries no photographs); lucide
+- [x] Newsletter form confirms in place without a reload
+- [x] Zero `<img>` elements (the design carries no photographs); lucide
       geometry inlined via Glyph/Icon, no icon package
-- [ ] Dark-mode toggle + `dark:` variants; light ships by default
-- [ ] Footer credits Component Dock with a link to
+- [x] Dark-mode toggle + `dark:` variants; light ships by default
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] `npx openspec validate --specs` passes for `template-zenith`
+- [x] `npx openspec validate --specs` passes for `template-zenith`
