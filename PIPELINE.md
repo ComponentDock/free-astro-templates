@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 142 (2026-12-21). Iteration 0 = bootstrap (reference port
+- **Iteration:** 143 (2026-12-21). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -71,11 +71,145 @@
   `apps/moda`; iteration 137 = `apps/helios`; iteration 138 =
   `apps/treadly`; iteration 139 = `apps/gleam`; iteration 140 =
   `apps/movere`; iteration 141 = `apps/seacliff`; iteration 142 =
-  `apps/airwave`.
-- **Current template:** `apps/airwave` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/airwave`; iteration 143 = `apps/cura`.
+- **Current template:** `apps/cura` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-21, iteration 142 — `apps/airwave`)
+## Last gates (measured 2026-12-21, iteration 143 — `apps/cura`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 144 passed, 0 failed (all previous specs + `template-cura`)                                                                                                                                                                                                                |
+| Astro check      | `npm run check` (`astro check` per app; cura = 31 files) | 144 apps × 0 errors / 0 warnings / 0 hints inside the gate; cura's line = `Result (31 files)` 0/0/0 at 13:16:00                                                                                                                                                            |
+| Lint             | `npx eslint .`                                           | exit 0 inside the gate (`> eslint .` at line 1598, no diagnostics; the run continued straight to build)                                                                                                                                                                    |
+| Tests + coverage | `npx vitest run`                                         | 598 test files, 3116/3116 passed; coverage statements 100% (6408/6408), branches 100% (2827/2827), functions 100% (2923/2923), lines 100% (5870/5870) — "No files with missing coverage", 474 files fully covered, 1 empty file skipped, Duration 526.73s (Start 13:53:32) |
+| Build            | `npm run build`                                          | exit 0; all 144 apps built (`find apps -path '*/dist/index.html'` = 144); `apps/cura` 1 page → `dist/index.html` (79,129 B) + CSS 35,372 B                                                                                                                                 |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 13:08:35` → `GATE_END 14:02:19` = **53.7 min** — check ~34
+min for the 144 apps (cura's diagnostics at 13:16:00, the last app at
+~13:43), lint <1 min, build ≈ 10 min (first app complete 13:44:10, last
+13:53:30), vitest `Start 13:53:32`, `Duration 526.73s`).
+
+THREE gate attempts this iteration — nothing was ever disabled, skipped
+or deleted:
+
+1. Attempt 1 (11:08:17 → 11:56:09) — **GATE_EXIT=1**: every test passed
+   but global coverage stopped at 99.98% statements / 99.96% functions,
+   and the single uncovered item was
+   `apps/cura/src/components/Navbar.tsx:144` — the drawer CTA's
+   `onClick={() => setOpen(false)}`, a real gap in my own suite. Root
+   cause fixed by adding the test "closes the mobile menu after pressing
+   the drawer CTA"; the threshold was not touched.
+2. Attempt 2 (12:02:03 → 12:59:28) — **GATE_EXIT=0**.
+3. Between attempts 2 and 3 a standing rule bit: the build-output test
+   asserted the absence of the source site's own name, which made it the
+   ONLY file under `apps/cura/` containing that string (provenance sweep
+   = 1 hit). It was replaced with an external-link allow-list assertion —
+   every absolute `href`/`src` URL ∈ `fonts.googleapis.com` /
+   `fonts.gstatic.com` / `picsum.photos` / `www.componentdock.com` —
+   stronger, and token-free. **Attempt 3 (13:08:35 → 14:02:19) —
+   GATE_EXIT=0 on the final tree** (the tree that was pushed).
+
+Standalone re-runs after the gate: `npx eslint .` = exit 0,
+`npx openspec validate --specs` = 144 passed / 0 failed, `npx prettier
+--check` on apps/cura + the spec + TEMPLATES.md + README.md = clean,
+`find apps -path '*/dist/index.html'` = 144, the lockfile registers the
+workspace (`grep -c 'apps/cura' package-lock.json` = 2), provenance
+sweeps `grep -ri colorlib apps/cura` (excl. node_modules/dist/.astro) =
+**0 hits** / `grep -riE 'vitality' apps/cura` = **0 hits** / the same
+sweep over `apps/cura/dist` = **0 hits** / filename sweep for `colorlib`
+or `vitality` = **0 files**.
+
+Cura's eight test files (**42 tests**): Glyph 4 + Navbar 9 + Slider 4 +
+Booking 5 + Contact 5 + CookieConsent 5 + BackToTop 5 = **37
+island/unit tests** plus the build-output test (**5 tests**). First
+execution: **39/41 passed** — both failures were my own measurement/query
+mistakes, not the port: the build-output needle `24/7` was pre-counted as
+2 but ships 4 (the slider island SSRs slide 1 only, so its "24/7
+Emergency Support" title is not in the exported HTML), and
+`getByRole('link', { name: 'Services' })` matched both the desktop and
+the drawer link (scoped with `within`). Cura-only coverage
+(`npx vitest run apps/cura --coverage.include='apps/cura/src/**'`):
+**100% ×4** (statements 173/173, branches 84/84, functions 51/51, lines
+165/165) across 8 files.
+
+Iteration 143 build-output facts (assertions vs the real `dist/`,
+pre-measured with `cura-census*.mjs` scratch censuses): light-first
+`<html lang="en">` with no `dark` class; title `Cura — Healthcare
+Center`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / 1 `<nav>`; 10
+`<section>` (ids `home, services, doctors, booking, about, contact` plus
+aria-labels `Patient highlights, Emergency care, Patient testimonials,
+Insurance and payments`); 1 h1 `Your Health Is Our Top Priority`, 9 h2 in
+the reference's order, 13 h3 (6 service cards + 4 doctor cards + 3 footer
+columns); **6 `client:load` islands** (`props="{}"` ×6,
+`component-export="default"` ×6, 36 `&quot;`); SSR states = cookie
+`role="dialog"` ×1, `aria-expanded="false"` ×1 (menu closed), slider dots
+`aria-current` true ×1 / false ×3, `aria-invalid` ×6 all false,
+back-to-top ships `pointer-events-none translate-y-4 opacity-0`, the Moon
+glyph ships and the Sun does not (light default), the hamburger lines
+ship and the X does not; all 10 form field ids + `noValidate=""` ×2 + 7
+`<option>`; no validation errors and no success panels in the HTML
+(client-only state); 9 seeded picsum `<img>`s, 8 `tel:` links,
+`data-reveal` ×2, `translate-y-6 opacity-0` ×1, Component Dock credit ×1;
+the built stylesheet carries `#2563eb` / `#3b82f6` / `#1d4ed8` /
+`#1e40af` / `#1e3a8a` / `#172554` / `#eff6ff` / `#dbeafe` (blue primary),
+`#f43f5e` / `#e11d48` (rose accent), `#10b981` / `#059669` (green
+success) and `--font-sans:"Inter"`.
+
+Iteration 143 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/cura`): TopBar, Hero, Services, Doctors,
+  Emergency, Insurance, About, Testimonials and Footer are static
+  `.astro`; **SIX** `client:load` islands (Navbar, Slider, Booking,
+  Contact, CookieConsent, BackToTop).
+- **LIGHT-first document** — the inverse of airwave: the exported HTML
+  ships `<html lang="en">` with NO `dark` class, and the inline head
+  script ADDS `dark` for a stored `cura-dark === '1'`. The Navbar
+  island's dark state starts `false` (SSR-safe — never read `window`
+  during render) and restores the persisted choice from a mount effect,
+  so hydration always matches the emitted HTML.
+- Validation: the React port validates with a zod schema; this port runs
+  the same three rules imperatively with the reference's exact messages
+  (`Please enter your full name` / `Please enter a valid email` /
+  `Please choose a department` / `Please write a message of at least 10
+characters`) so no schema library ships with the island — documented in
+  the component headers and the spec.
+- Icons: 26 lucide geometries extracted from the reference's
+  `lucide-react` v1.48.0 modules into `glyphs.ts` (the credit-card
+  icon's two `line` elements folded into `M … L …` path data), rendered
+  by `Icon.astro` (static bands) and `Glyph.tsx` (islands) — no icon
+  package ships, and every icon keeps its circle/rect bodies (Clock, Sun,
+  Stethoscope, Banknote, Award, Users, MapPin, CircleCheck, Calendar,
+  Credit Card, Mail).
+- Tokens: `@theme static` — primary blue 50–950 (600 `#2563eb`, 500
+  `#3b82f6`, 800/900 `#1e40af`/`#1e3a8a`), accent rose 50–900 (500
+  `#f43f5e`, 600 `#e11d48`), success green 50–900 (500 `#10b981`, 600
+  `#059669`); Inter 400–800 in one Fonts link (the shared `tokens.css`
+  already defaults to Inter).
+- The React `<Reveal>` wrapper around Testimonials became `Reveal.astro`
+  plus one bundled page script (`data-reveal`); the islands own their DOM
+  and are never wrapped.
+- Copy, layout and class strings are 1:1 with the reference — no
+  paraphrases were needed.
+- Bookkeeping: spec `openspec/specs/template-cura` (17 requirements / 29
+  scenarios / 10-item checklist, all `[x]`); TEMPLATES.md — "Vitality"
+  appears 3×, line 172 → `[x]`, duplicates 1964 / 3024 stay `[ ]`;
+  README → 2928 total · done 180 · wip 0 · todo 2748; PIPELINE.md →
+  iteration 143.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-cura`, commit
+`89dc687`) was committed before the first test execution and before the
+first build — but the section/island source files were drafted in the
+same authoring pass BEFORE that commit, so strict spec-before-code
+ordering did not hold this iteration (checklist item 2 records this).
+Tests were then run against the drafted code (37 island tests, 39/41 on
+the first execution), the build-output test was written from measured
+`dist/` censuses, and the final gate attempt was green.
+
+## Previous gates (measured 2026-12-21, iteration 142 — `apps/airwave`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -9652,17 +9786,17 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Vitality** → `apps/cura` (react demo: componentdock-demo-cura.surge.sh)
-2. **Wanderlust** → `apps/roamly` (react demo: componentdock-demo-roamly.surge.sh)
-3. **Wealthwise** → `apps/vaultly` (react demo: componentdock-demo-vaultly.surge.sh)
+1. **Wanderlust** → `apps/roamly` (react demo: componentdock-demo-roamly.surge.sh)
+2. **Wealthwise** → `apps/vaultly` (react demo: componentdock-demo-vaultly.surge.sh)
+3. **Workhub** → `apps/deskly` (react demo: componentdock-demo-deskly.surge.sh)
 
-2,749 entries not started (README status: total 2928 · done 179 ·
-wip 0 · todo 2749 — measured from `node scripts/readme-status.mjs`
-after marking The Hustle Hour done). Duplicate source lines stay
+2,748 entries not started (README status: total 2928 · done 180 ·
+wip 0 · todo 2748 — measured from `node scripts/readme-status.mjs`
+after marking Vitality done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
-(Serenity's duplicates at lines 3014/3079 still await their turn;
-Shieldguard's duplicates at 1844/3015 likewise).
+(Vitality's duplicates at lines 1964/3024 still await their turn;
+Serenity's at 3014/3079 likewise; Shieldguard's at 1844/3015 likewise).
 
 ## Open decisions / blockers
 
@@ -9687,6 +9821,13 @@ Shieldguard's duplicates at 1844/3015 likewise).
   HTML matches the default experience (see `apps/airwave`). The island's
   dark initializer must then default to `true` on the server
   (`typeof window === 'undefined' || …`) so hydration ships the Sun.
+- **LIGHT-first designs ship `<html lang="en">` with NO `dark` class**
+  and the inline head script ADDS it for a stored dark choice
+  (`localStorage.getItem('<app>-dark') === '1'`) — see `apps/cura`. The
+  island's dark state must start `false` (SSR-safe) and restore the
+  persisted choice from a mount effect, so hydration matches the emitted
+  HTML; a `useState` initializer reading `localStorage` would ship the
+  Sun in the client render while the exported HTML ships the Moon.
 - If a build test must assert a declared-but-unused token (`@theme`
   variables no class references are pruned from the built CSS), declare
   the app's `@theme` block as `@theme static` — see `apps/makerly`.
