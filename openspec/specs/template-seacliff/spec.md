@@ -420,33 +420,33 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Spec written before implementation (this file)
-- [ ] Island tests at 100% coverage (Glyph, Preloader, Navbar, Reveal,
+- [x] Spec written before implementation (this file)
+- [x] Island tests at 100% coverage (Glyph, Preloader, Navbar, Reveal,
       RotatingWord, StatsBand, Testimonials, Faq, FooterSignup,
       CookieConsent, BackToTop)
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections and the Component Dock footer link (`.astro`
       files are excluded from coverage and verified this way per
       docs/verification.md)
-- [ ] Section order matches the reference 1:1 (preloader → navbar →
+- [x] Section order matches the reference 1:1 (preloader → navbar →
       hero + booking widget → stats → rooms → amenities → dining →
       gallery → testimonials → FAQ → CTA → footer)
-- [ ] Brand tokens in `@theme static`: navy primary `#eff6ff` →
+- [x] Brand tokens in `@theme static`: navy primary `#eff6ff` →
       `#020617` (600 `#1e40af`, 700 `#1e3a8a`, 900 `#0f172a`) + gold
       accent (500 `#f59e0b`, 400 `#fbbf24`, 600 `#d97706`); Playfair
       Display + Plus Jakarta Sans in one Fonts link
-- [ ] Seeded picsum photography (11 images: hero 1 + rooms 3 + dining
+- [x] Seeded picsum photography (13 images: hero 1 + rooms 3 + dining
       3 + gallery 6)
-- [ ] NINE `client:load` islands (Preloader, Navbar, RotatingWord,
+- [x] NINE `client:load` islands (Preloader, Navbar, RotatingWord,
       StatsBand, Testimonials, Faq, FooterSignup, CookieConsent,
       BackToTop); Hero, Rooms, Amenities, Dining, Gallery, Cta and
       Footer are static `.astro`
-- [ ] Static bands' scroll reveal via `Reveal.astro` + one bundled
+- [x] Static bands' scroll reveal via `Reveal.astro` + one bundled
       page script; the island content keeps the React `Reveal`
-- [ ] Dark-mode toggle + `dark:` variants + prevent-flash inline
+- [x] Dark-mode toggle + `dark:` variants + prevent-flash inline
       script; light ships by default
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] `npx openspec validate --specs` passes for `template-seacliff`
+- [x] `npx openspec validate --specs` passes for `template-seacliff`

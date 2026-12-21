@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 140 (2026-12-21). Iteration 0 = bootstrap (reference port
+- **Iteration:** 141 (2026-12-21). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -70,11 +70,224 @@
   `apps/coverly`; iteration 135 = `apps/aegis`; iteration 136 =
   `apps/moda`; iteration 137 = `apps/helios`; iteration 138 =
   `apps/treadly`; iteration 139 = `apps/gleam`; iteration 140 =
-  `apps/movere`.
-- **Current template:** `apps/movere` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/movere`; iteration 141 = `apps/seacliff`.
+- **Current template:** `apps/seacliff` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-21, iteration 140 — `apps/movere`)
+## Last gates (measured 2026-12-21, iteration 141 — `apps/seacliff`)
+
+| Gate             | Command                                                      | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 142 passed, 0 failed (all previous specs + `template-seacliff`)                                                                                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; seacliff = 38 files) | 142 apps × 0 errors / 0 warnings / 0 hints inside the gate; seacliff's line = `Result (38 files)` 0/0/0 at 06:08:48                                                                                                                                                        |
+| Lint             | `npx eslint .`                                               | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                                                                               |
+| Tests + coverage | `npx vitest run`                                             | 579 test files, 3022/3022 passed; coverage statements 100% (6080/6080), branches 100% (2663/2663), functions 100% (2821/2821), lines 100% (5557/5557) — "No files with missing coverage", 455 files fully covered, 1 empty file skipped, Duration 461.75s (Start 06:30:33) |
+| Build            | `npm run build`                                              | exit 0; all 142 apps built (`find apps -path '*/dist/index.html'` = 142); `apps/seacliff` 1 page → `dist/index.html` (66,613 B) + CSS 36,138 B                                                                                                                             |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 05:42:57` → `GATE_END 06:38:15` ≈ 55.3 min — the lockfile
+change (the new workspace) re-triggered Vite's dependency re-optimization
+per app, so the check phase alone took ~36 min for the 142 apps
+(seacliff's diagnostics at 06:08:48, the last app zenith at 06:18:07),
+lint <1 min, build ≈ 11 min, vitest `Start 06:30:33`, `Duration
+461.75s`). The FIRST gate attempt passed — no gate was ever weakened or
+re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status,
+this file, the spec's checklist) was edited after the gate; none of the
+four gates reads those files. Standalone re-runs after the gate: `npx
+eslint .` = exit 0, `npx openspec validate --specs` = 142 passed / 0
+failed, `npx prettier --check` on apps/seacliff + the spec + TEMPLATES.md
+
+- README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+  = 142, the lockfile registers the workspace (`grep -c 'apps/seacliff'
+package-lock.json` = 2), provenance sweeps `grep -ri colorlib
+apps/seacliff` (excl. node_modules/dist/.astro) = **0 hits** /
+  `grep -riE 'grand.?azure' apps/seacliff` = **0 hits** / filename sweep
+  for `colorlib` / `grand` = **0 files**.
+
+Seacliff's twelve test files (50 tests): the eleven island files (Glyph 4
+
+- Reveal 6 + Preloader 4 + Navbar 8 + RotatingWord 3 + StatsBand 2 +
+  Testimonials 3 + Faq 3 + FooterSignup 2 + CookieConsent 4 + BackToTop 5
+  = **44 island tests**) ran **44/44 on the first execution** (the port
+  tracked the React reference's already-proven component shapes, including
+  the SSR-guarded `seacliff-dark` localStorage initializer and the
+  `SubmitEvent<HTMLFormElement>` newsletter handler); the build-output test
+  (**6 tests**) ran **5/6 on its first execution** — one needle was a
+  measurement gap in my own census (the gallery's first caption ships
+  twice: caption `<p>` + the image's `alt`, not once), corrected to the
+  measured value before the gate → **6/6**. Two other needles were
+  corrected during pre-measurement, before the test's first run (`Fine
+Dining` ships twice — amenity card + the venue's cuisine line; the hero's
+  `Check-in` label also ships inside the FAQ answer, so the form asserts
+  `id="checkin"` instead). Every other assertion was pre-measured with a
+  scratch census script against the real `dist/` (`seacliff-census.mjs`
+  landmark / heading / island / SSR-state / copy / anchor / entity /
+  reveal / CSS / geometry censuses) before the file was written.
+  Seacliff-only coverage (`--coverage.include='apps/seacliff/src/**'`):
+  100% ×4 (statements 157/157, branches 56/56, functions 58/58, lines
+  145/145), "No files with missing coverage", 12 files fully covered —
+  measured before the gate and re-confirmed after the Prettier pass
+  (50/50 on the rebuilt tree).
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+first `astro check` reported 1 error — Hero's guests `<option>` carried
+a `key` prop, which Astro's `HTMLAttributes` rejects (the iteration-136
+`key` precedent) → removed (Astro arrays need no key) → 0/0/0 from then
+on; (2) the build-output needle corrections above; (3) the first `dist/`
+measurement shipped the credit line joined as `More templates at<a`
+(Astro trims the line-break whitespace) while the reference renders a
+space → authored an explicit `{' '}` and rebuilt before the feature
+commit, with the needle re-verified against the fresh `dist/`; (4)
+Prettier reformatted the app before the feature commit, so `astro check`
+(38 files, 0/0/0), `astro build` and the seacliff suite (50/50, 100% ×4)
+were re-run on the formatted tree before the gate.
+
+Iteration 141 build-output facts (assertions vs the real `dist/`,
+measured with a scratch census script before the test was written):
+
+- Exactly **NINE `client:load` islands** ship (Preloader, Navbar,
+  RotatingWord, StatsBand, Testimonials, Faq, FooterSignup,
+  CookieConsent, BackToTop) — `astro-island` = `client="load"` =
+  `props="{}"` = `component-export="default"` = 9, each island's named
+  chunk appears **1×** (`/_astro/Preloader.` … `/_astro/BackToTop.`);
+  `&quot;` = **54** = nine opts JSONs × 6 (no authored entity inside any
+  island's props). Hero, Rooms, Amenities, Dining, Gallery, Cta and
+  Footer are static `.astro`.
+- SSR states: `role="status"` = **1** (the Preloader overlay ships —
+  the port guards the reference's `document.readyState` read with
+  `typeof document !== 'undefined'` so prerender emits the overlay) /
+  `role="alert"` = 0 / `role="dialog"` = 1 (cookie consent, guarded so
+  it ships); `aria-expanded="false"` = **6** (hamburger + 5 closed FAQ
+  panels) / `"true"` = 0 (the reference starts with all closed);
+  `aria-current` = 0 (this design has no carousel dots), `aria-live` =
+  0; `id="mobile-menu"` = 1 (drawer hidden in the DOM); Moon ships
+  (`M20.985 12.486` = 1) with no Sun (`M12 2v2` = 0, `cx="12" cy="12"
+r="4"` = 0); hamburger `d="M4 5h16"` = 1 / X `d="M18 6 6 18"` = 0;
+  booking widget ships its static shell (`type="date"` ×2, 1 `<select>`,
+  5 `<option>`s, `onsubmit="return false"` ×1); the newsletter island
+  ships its unvalidated shell (`type="email"` 1, `footer-email` 2,
+  `required` 1) while "Thanks for subscribing" = 0 (client-only); the
+  counters SSR at zero (`>0<!-- -->+<` ×3, `>0.0<` ×1 — the interval
+  never runs during prerender); the hero ships `Unforgettable Moments`
+  (second phrase = 0); testimonials ship page 1 only (Victoria Hartwell
+  1 / The Patels 0); FAQ panels 1 and 4 ship `class="px-5 hidden"` and
+  panel 0 ships collapsed; the back-to-top button ships hidden
+  (`pointer-events-none translate-y-4 opacity-0` = 1); the inline
+  prevent-flash script references `seacliff-dark` exactly once
+  (`seacliff-cookie-consent` = 0 in the HTML — the key lives in the JS
+  chunk); `aria-label="5 out of 5 stars"` = 1.
+- Landmarks/headings: **9 `<section>`** tags, seven carry ids in
+  document order = `home`, `rooms`, `amenities`, `dining`, `gallery`,
+  `testimonials`, `faq` (the stats band and the CTA band carry none, as
+  in the reference), `<header>`/`<main>`/`<footer>` = 1 each, `<nav>` =
+  **4** (navbar island + the footer's three column navs),
+  `aria-label="Main"` = 1, skip link → `#main`, h1 = 1 ("Experience"
+  - the island's rotating tail, textContent `ExperienceUnforgettable
+Moments` exactly like the reference), h2 = **7** in the reference's
+    order, h3 = **16** (3 rooms + 6 amenities + 3 dining venues + 4 footer
+    columns).
+- Anchor census: `href="#"` = **12** (the reference's six dead navbar
+  links × the desktop + drawer copies), `target="_blank"` = 0, `tel:` =
+  1, `mailto:` = 1 (both footer); the map is `main` 1, `home` 20
+  (navbar brand + footer brand + 3 socials + 12 column links + 3 legal),
+  `rooms` 4 (navbar ×2 + hero scroll + CTA View Offers), `amenities` 2,
+  `dining` 2, `booking` 6 (navbar Book Now ×2 + 3 room cards + CTA);
+  `href="https://www.componentdock.com/"` = 1 (the credit is the only
+  external anchor besides the fonts) with the reference's inline space
+  (`More templates at <a` = 1).
+- Entity profile: exactly **6 `&amp;`** (meta description, the Rooms &
+  Suites h2, two cuisine lines, the guests select's escaped
+  `[&>option]` class, and the island's `James & Olivia Chen` name);
+  the fonts href keeps both raw family params (`&display=swap` = 1,
+  `&amp;display=swap` = 0, 2 preconnects); the active testimonial's
+  curly quotes ship as literal `“`/`”` = 1 each (React SSR decodes the
+  authored entities — `&ldquo;`/`&rdquo;` = 0); `&#39;` / `&#x27;` /
+  `&apos;` = **0** with raw `'` = **6** (the inline head script's four
+  literals + the bundled reveal script's `'[data-reveal]'` pair).
+- Images: **13 `<img>`, all `picsum.photos/seed/seacliff-<n>`** (hero
+  `seacliff-1/1920/1080` eager = 1, rooms 2–4, dining 11–13, gallery
+  5–10), **`loading="lazy"` = 0** (the reference authors none).
+- Reveal: `data-reveal` = **24** (23 `Reveal.astro` blocks — rooms 4 +
+  amenities 7 + dining 4 + gallery 7 + CTA 1 — + the selector inside the
+  page script); `translate-y-6 opacity-0` = **26** (23 static + the
+  islands' 3 React `Reveal` wrappers — testimonials 2 + FAQ 1);
+  `translate-y-0 opacity-100` = 0; `transition-delay:` = **19** (18
+  authored static delays + the testimonial card's React delay — blocks
+  with delay 0 render no style); `[data-reveal]` = 1.
+- CSS (36,138 B): the navy ramp ships `static` (`#1e40af`, `#1e3a8a`,
+  `#0f172a` ×6, `#eff6ff`), the gold accent (`#f59e0b` ×3, `#fbbf24`,
+  `#d97706`), the shared indigo (`#6366f1` / `#4f46e5` / `#4338ca`)
+  **absent**, `Playfair` + `Jakarta` present with `Inter` = 0 (the body
+  font re-declared), class-based `.dark` rules = 81.
+- Geometry census: **46 `<svg>` / 70 `<path>` / 4 `<circle>` (3 dining
+  Clock bodies + the footer MapPin) / 1 `<rect>` (the footer Mail body)
+  / 4 `<title>` (document + the three brand-icon titles)** — all
+  inlined via `Glyph` (islands) / `Icon.astro` + `BrandIcon.astro`
+  (static), no icon package; `fill-accent-500` = 5 (the testimonial
+  stars); the 23 lucide geometries were extracted from the reference
+  repo's `lucide-react` ESM modules (incl. the `palmtree` → `tree-palm`
+  re-export).
+
+Iteration 141 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/seacliff`: Preloader / Navbar / Hero /
+  Stats / Rooms / Amenities / Dining / Gallery / Testimonials / Faq /
+  Cta / Footer / CookieConsent / BackToTop / BrandIcon / Reveal):
+  **exactly NINE `client:load` islands** ship, each with genuine
+  behaviour — `Preloader` (the full-screen `role="status"` overlay that
+  hides on `load`, SSR-guarded as above), `Navbar` (Diamond tile +
+  "Seacliff" → `#home`, nine desktop links `lg:flex` — six of them the
+  reference's dead `#` anchors — the Moon/Sun dark flip persisting
+  `seacliff-dark` as the reference's `'1'`/`'0'` strings, SSR-guarded so
+  light ships, the gold "Book Now" pill (`hidden sm:inline-flex`, the
+  shared `ButtonLink`) → `#booking`, the `lg:hidden` hamburger +
+  `#mobile-menu` drawer closing on link click and on Escape),
+  `RotatingWord` (the H1's second line cycling Unforgettable Moments /
+  Pure Elegance / True Comfort every 2200 ms in `text-accent-400`),
+  `StatsBand` (four 30 ms-interval count-ups exactly like the reference
+  — no IntersectionObserver in this design — SSR-shipping the 0
+  figures), `Testimonials` (5 quotes, wrap-around arrows, the React
+  `Reveal` header + delayed card), `Faq` (single-open accordion, all
+  closed on load with the +/- toggle circles), `FooterSignup` (the
+  "Stay Updated" column interior — `required` email form → `role="status"`
+  thanks), `CookieConsent` (guarded so the dialog ships and hides on a
+  stored choice) and `BackToTop` (scrollY > 300). Static `.astro`:
+  **Hero** (`#home`: seeded full-bleed photo + navy scrim, gold rule,
+  the H1 with the island, blurb, the floating `#booking` widget with
+  Check-in/Check-out/Guests + gold "Check Availability" and
+  `onsubmit="return false"` — the reference only calls preventDefault,
+  the "Scroll" → `#rooms` indicator), **Rooms** (3 cards, $299/$499/
+  $899, Check feature lists, gold CTA), **Amenities** (6 icon cards on
+  navy chips), **Dining** (3 venue cards with Clock hours), **Gallery**
+  (6 captioned tiles with hover zoom), **Cta** (navy gradient band, both
+  CTAs) and **Footer** (`bg-gray-900`: brand → `#home`, blurb, tel /
+  mailto rows, 3 brand-SVG social circles, Hotel / Explore / Guest
+  Services columns with the reference's `href="#home"` links, the island
+  column, the legal row, `© 2026 Seacliff. All rights reserved.` + the
+  Component Dock credit → `https://www.componentdock.com/`) +
+  `Reveal.astro` (23 blocks) and one bundled reveal script; inline
+  prevent-flash head script. Tokens: navy ramp `#eff6ff` → `#020617`
+  (600 `#1e40af`, 700 `#1e3a8a`, 900 `#0f172a`) + gold accent (500
+  `#f59e0b`, 400 `#fbbf24`) re-declared `@theme static` over the shared
+  indigo, **Playfair Display 400–800 + Plus Jakarta Sans 300–800** in
+  one Fonts link, 23 lucide geometries extracted from the reference's
+  `lucide-react` ESM modules via `Glyph`/`Icon.astro`, 13 seeded photos.
+- Spec `openspec/specs/template-seacliff` (15 requirements / 23
+  scenarios / 12-item checklist, all `[x]`); TEMPLATES.md — "The Grand
+  Azure" appears 3×, line 170 → `[x]`, duplicates 2012 / 3022 stay
+  `[ ]`; README → 2928 total · done 178 · wip 0 · todo 2750;
+  PIPELINE.md → iteration 141.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-seacliff`,
+commit `2d3e205`) was committed before any component — spec-first held;
+the island tests were written AFTER their components this run (the port
+followed the React reference's already-proven component shapes), which
+is a deviation from the usual test-before-component order; the
+build-output test necessarily follows the first build.
+
+## Previous gates (measured 2026-12-21, iteration 140 — `apps/movere`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
