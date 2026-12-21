@@ -72,11 +72,175 @@
   `apps/treadly`; iteration 139 = `apps/gleam`; iteration 140 =
   `apps/movere`; iteration 141 = `apps/seacliff`; iteration 142 =
   `apps/airwave`; iteration 143 = `apps/cura`; iteration 144 =
-  `apps/roamly`; iteration 145 = `apps/vaultly`.
-- **Current template:** `apps/vaultly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/roamly`; iteration 145 = `apps/vaultly`; iteration 146 =
+  `apps/deskly`.
+- **Current template:** `apps/deskly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-21, iteration 145 — `apps/vaultly`)
+## Last gates (measured 2026-12-21, iteration 146 — `apps/deskly`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 147 passed, 0 failed (all previous specs + `template-deskly`)                                                                                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; deskly = 22 files) | 147 apps × 0 errors / 0 warnings / 0 hints inside the gate (no non-zero diagnostic line anywhere in the log); deskly's line = `Result (22 files)` 0/0/0 at 20:58:21                                                                                                        |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .` at line 1781, no diagnostics; the run continued straight to build)                                                                                                                                                                    |
+| Tests + coverage | `npx vitest run`                                           | 614 test files, 3196/3196 passed; coverage statements 100% (6682/6682), branches 100% (2945/2945), functions 100% (3015/3015), lines 100% (6134/6134) — "No files with missing coverage", 490 files fully covered, 1 empty file skipped, Duration 493.09s (Start 21:30:46) |
+| Build            | `npm run build`                                            | exit 0; all 147 apps built (`page(s) built` = 147); `apps/deskly` 1 page → `dist/index.html` (74,259 B) + CSS 33,144 B (build line 21:23:07)                                                                                                                               |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 20:51:59` → `GATE_END 21:39:00` = **47.0 min** — check
+20:52 → 21:19 ≈ 27 min for the 147 apps (deskly's diagnostics at
+20:58:21), lint ~1 min, build → 21:30 ≈ 11 min, vitest `Start 21:30:46`,
+`Duration 493.09s`). The FIRST gate attempt passed — no gate was ever
+weakened, skipped or re-run. Bookkeeping markdown (TEMPLATES.md `[~]` →
+`[x]`, README status, this file, the spec's checklist) was edited after
+the gate; none of the four gates reads those files. Standalone re-runs
+after the gate: `npx eslint .` = exit 0, `npx openspec validate --specs`
+= 147 passed / 0 failed, `npx prettier --check` on apps/deskly + the
+spec + TEMPLATES.md + README.md + PIPELINE.md = clean, `find apps -path
+'*/dist/index.html'` = 147, the lockfile registers the workspace
+(`grep -c 'apps/deskly' package-lock.json` = 2), provenance sweeps
+`grep -ri colorlib apps/deskly` (excl. node_modules/dist/.astro) = **0
+hits** / `grep -ri workhub apps/deskly` = **0 hits** / the same sweeps
+over `apps/deskly/dist` = **0 hits** / filename sweep for `colorlib` /
+`workhub` = **0 files**.
+
+Post-gate source edit (disclosed): the build-output test's two
+`not.toContain(...)` provenance assertions were replaced with a comment
+— the binding rule forbids the source-site STRING anywhere under
+`apps/` (comments included), so asserting its absence would itself ship
+it; the claim stays covered by the shell sweeps above (source + dist).
+The deskly suite re-ran **26/26** on the final tree, plus
+`npx eslint apps/deskly` = 0 and `npx prettier --check apps/deskly` =
+clean; the four gate phases themselves were not re-run (their inputs —
+the app's runtime source, config and specs — are unchanged, only a test
+file's assertions and this markdown moved).
+
+Deskly's five test files (**26 tests**): the island/unit files (Navbar 8
+
+- Pricing 4 + Faq 4 + Glyph 4 = **20 island/unit tests**) plus the
+  build-output test (**6 tests**). The three island suites ran **16/16 on
+  their first execution**; the build-output test failed its first TWO
+  executions (**5/6 each — both failures were bugs in my own assertions**),
+  corrected against the measured census before the gate (the h1
+  document-order marker crossed the amber `<span>` tag, and the hero
+  blurb's opening sentence also ships in the footer → count 2, not 1) and
+  was green 6/6 thereafter. The Glyph suite was added after a deskly-only
+  coverage run measured **98.75% lines** (the `rects` callback in
+  `Glyph.tsx` is never exercised by this app's islands — no island carries
+  a rect glyph), bringing deskly-only coverage to **100% ×4**
+  (statements 83/83, branches 42/42, functions 27/27, lines 80/80, 5 files
+  fully covered, 26 tests) — re-confirmed on the final tree. Disclosure:
+  the island tests were authored in the same pass as their components (the
+  spec was committed first, `721c28f`, with no app source at that commit);
+  the build-output test necessarily follows the first build — both are
+  recorded in the spec checklist and here.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+first `astro check` reported 1 error — `key={index}` on an `<Icon>` in
+`Testimonials.astro` (Astro components do not take a `key` prop) → the
+map dropped its index and astro check went 0/0/0; (2) the footer credit
+line lost the space before the anchor (Astro trims the newline between a
+text node and the following element) → authored `More templates at{' '}`
+exactly as the vaultly precedent, so the rendered credit reads
+`More templates at <a href=…`; (3) Prettier reformatted 9 app files
+before the feature commit, so `astro check` (22 files, 0/0/0),
+`astro build` and the 26-test suite were re-run on the formatted tree
+before `f0703ef` and before the gate.
+
+Iteration 146 build-output facts (assertions vs the real `dist/`,
+pre-measured with the scratch census `deskly-census.mjs`): light-first
+`<html lang="en">` with no `dark` class; title `Deskly — Coworking
+Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **5 `<nav>`** (the
+island's Main + Mobile navs plus the footer's three column navs);
+**8 `<section>`** (ids `home, spaces, amenities, community, pricing,
+testimonials, faq, contact`); 1 h1 `Where Great Work Happens Together`
+(the amber span intact), **7 h2** in the reference's order (Find Your
+Perfect Workspace → Everything You Need → Join a Thriving Community →
+Flexible Plans for Every Team → What Our Members Say → Frequently Asked
+Questions → See It for Yourself), **21 h3** (4 spaces + 8 amenities + 3
+events + 3 plans + 3 footer columns, `Free Coffee &amp; Snacks`);
+**THREE `client:load` islands** (`astro-island` = `client="load"` =
+`props="{}"` = `component-export="default"` = 3, each named chunk ×1 —
+Navbar / Pricing / Faq —, `&quot;` ×18 = three opts JSONs × 6); SSR
+states = `aria-expanded="false"` ×6 (hamburger + 5 FAQ items) / `"true"`
+0, `aria-pressed` true ×1 / false ×1 (Monthly pressed, Annual not —
+the billing toggle is the only state in the pricing band),
+`faq-answer-0…4` ×1 each, `role="dialog"|"status"|"alert"` 0,
+`aria-current`/`aria-live` 0, Moon ships ×1 / Sun 0, hamburger ×1 / X 0,
+Deskly home ×2 (navbar + footer), stars label ×3, `role="img"` ×3,
+inline scripts = **3** (head prevent-flash + the island loader + the
+island runtime polyfill), external `<script src>` 0; **5 `<img>` / 5
+picsum seeds** (deskly-hero 1600×800 + the four space cards 600×400,
+`loading="lazy"` ×4); `href="#"` **1** (the CTA band's Schedule a Tour),
+`tel:` 2, `mailto:` 1, `target="_blank"` 0; anchor map `{main 1, home 17,
+about 3, spaces 2, amenities 2, community 2, pricing 3, contact 16}` (the
+reference's `#about` placeholder has no target section — navbar ×2 + the
+hero's Watch Demo), externals = fonts.googleapis.com / fonts.gstatic.com
+/ picsum.photos / www.componentdock.com only; Component Dock credit ×1
+with the reference's inline space (`More templates at <a href="https://www.componentdock.com/"`);
+entity profile: `&amp;` ×3 (the static amenity title + two React-escaped
+plan features), `&ldquo;`/`&rdquo;` ×3 each (the static testimonial
+quotes), `&#39;`/`&#x27;`/`&apos;` 0 (the static bands ship raw
+apostrophes), raw curly quotes 0, `&display=swap` ×1 /
+`&amp;display=swap` 0; monthly prices ship as React SSR text
+(`$<!-- -->199` / `$<!-- -->349` / `$<!-- -->799`) while `$159`/`$279`/
+`$639`, "billed annually" and every FAQ answer are client-only state and
+are **absent**; geometry **69 `<svg>` / 145 `<path>` / 10 `<circle>` /
+3 `<rect>`** (47 static Icon renders + 22 island Glyph renders in the
+SSR output; circles = bike ×3 + calendarClock ×3 + users ×2 + clock ×1
+
+- mapPin ×1; rects = calendarDays + printer + mail; `fill="none"` ×79 =
+  69 svg roots + 10 circles), glyph usage star ×16 / check ×14 /
+  chevronDown ×5 / building2 ×3 / arrowRight ×4 / quote ×3 / phone ×3 /
+  play ×1 / zap ×1, `fill-current` ×1 (the Play icon) + `fill-primary-500`
+  ×15 (3 × 5 testimonial stars); built CSS (33,144 B) carries the full
+  amber ramp (`#fffbeb` … `#451a03`, `#d97706` ×4, `#f59e0b` ×2) and the
+  sage secondary (`#15803d`, `#16a34a`, `#22c55e`, `#dcfce7`, `#14532d`),
+  the shared indigo (`#6366f1`/`#4f46e5`/`#4338ca`) **absent**, Plus
+  Jakarta Sans present, `:where(.dark` variant compiled.
+
+Iteration 146 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/deskly`: Navbar / Hero / Spaces /
+  Amenities / Community / Pricing / Testimonials / Faq / CtaSection /
+  Footer): **exactly THREE `client:load` islands** — `Navbar` (amber
+  Building2 tile + "Deskly" → `#home`, six desktop links, the dark flip
+  with the `theme`-key `'dark'`/`'light'` values, SSR-safe light-first
+  state with the mount-restore effect declared before the persist
+  effect, the `lg:hidden` hamburger + `#mobile-menu` drawer closing on
+  nav link / CTA click and on Escape), `Pricing` (the Monthly/Annual
+  segmented toggle — the band's ONLY state, so the whole band is the
+  island — monthly prices SSR-rendered, annual figures + "billed
+  annually" from state, MOST POPULAR ring/badge, 4/5/5 Check lists) and
+  `Faq` (five items, ALL closed on load — `openIndex` starts `null`
+  exactly like the reference — single-open toggle, answers rendered only
+  while open through the `grid-rows-[1fr]`/`[0fr]` transition, the
+  rotating ChevronDown). Static `.astro`: **Hero** (amber badge, the H1
+  with the amber accent span, three CTAs resolved with the repo's own
+  `cn()`, the 4-stat dl, the seeded 1600×800 interior photo), **Spaces**
+  (4 photo cards with hover zoom + Reserve links), **Amenities** (8
+  amber-chip cards), **Community** (3 event cards with CalendarClock +
+  outline RSVP), **Testimonials** (3 figures, Quote mark, 15 amber
+  stars), **CtaSection** (amber gradient, white Schedule a Tour → `#`,
+  outline Call Us → `tel:`) and **Footer** (address block, 3 × 5
+  `#home` links, `© 2026`, the credit).
+- Photography ships: this reference authors **5 seeded picsum photos**
+  (the hero interior + one per space card) as plain `<img>` — no
+  `astro:assets` pipeline, exactly as the React port does.
+- Icons: **27 lucide geometries** extracted from the reference repo's
+  `lucide-react` v1.48.0 `dist/esm/icons/*.mjs` (`__iconData.node`),
+  shared by the islands (`Glyph.tsx`) and the static bands
+  (`Icon.astro`); `building-2.mjs` is a deprecated alias — it resolves
+  through to `building-complex.mjs` (the alias rule in Notes). No icon
+  package ships.
+- Type: Plus Jakarta Sans 400–800 is the demo's single family, so it
+  fills both `--font-sans` and `--font-display` in one Google Fonts
+  link.
+
+## Previous gates (measured 2026-12-21, iteration 145 — `apps/vaultly`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -10151,17 +10315,18 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Wanderlust** → `apps/roamly` (react demo: componentdock-demo-roamly.surge.sh)
-2. **Wealthwise** → `apps/vaultly` (react demo: componentdock-demo-vaultly.surge.sh)
-3. **Workhub** → `apps/deskly` (react demo: componentdock-demo-deskly.surge.sh)
+1. **Youthconnect** → `apps/ignite` (react demo: componentdock-demo-ignite.surge.sh)
+2. **Automotive** → `apps/motorly` (react demo: componentdock-demo-motorly.surge.sh)
+3. **Autorepair** → `apps/torquely` (react demo: componentdock-demo-torquely.surge.sh)
 
-2,748 entries not started (README status: total 2928 · done 180 ·
-wip 0 · todo 2748 — measured from `node scripts/readme-status.mjs`
-after marking Vitality done). Duplicate source lines stay
+2,745 entries not started (README status: total 2928 · done 183 ·
+wip 0 · todo 2745 — measured from `node scripts/readme-status.mjs`
+after marking Workhub done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;
-Serenity's at 3014/3079 likewise; Shieldguard's at 1844/3015 likewise).
+Serenity's at 3014/3079 likewise; Shieldguard's at 1844/3015 likewise;
+Workhub's at 1313/3027 likewise).
 
 ## Open decisions / blockers
 
@@ -10279,7 +10444,10 @@ Serenity's at 3014/3079 likewise; Shieldguard's at 1844/3015 likewise).
   mobile menu, Projects — category filter, Gallery — per-card like
   toggle, NewsletterForm — empty → alert / filled → status); terracotta
   ships two (Navbar — dark flip + mobile menu, NewsletterForm —
-  controlled input, submit prevented + cleared). Everything else
+  controlled input, submit prevented + cleared); deskly ships three
+  (`Navbar` — dark flip + mobile menu, `Pricing` — the Monthly/Annual
+  billing toggle shipped as the WHOLE pricing band, `Faq` — 5-item
+  single-open accordion). Everything else
   ships as static `.astro` markup — inline SVG illustrations, CSS-only
   animations (`@keyframes` in the app's `global.css`, see `apps/flick`),
   full-bleed photo backgrounds via inline `style` + seeded picsum (see
@@ -10300,5 +10468,18 @@ Serenity's at 3014/3079 likewise; Shieldguard's at 1844/3015 likewise).
   reports the deprecation as a hint, which would break the 0-hint bar.
 - `rm -rf` is blocked in this environment (cron, no approver) — clean build
   output with `npx rimraf <path>` or leave `dist/` for the build to overwrite.
+- Astro components do NOT accept a `key` prop — putting `key={index}` on
+  `<Icon>` fails `astro check` with ts(2322); drop the key (Astro maps
+  static lists itself) or iterate over a literal array with no index.
+- Astro trims the whitespace between a text node and the following
+  element, so `More templates at` + newline + `<a>` renders
+  `More templates at<a …>` — author `More templates at{' '}` (the
+  vaultly precedent) when the reference ships a space there.
+- If an app's islands never exercise one of `Glyph.tsx`'s branches (this
+  iteration: `rects`, because no island carries a rect glyph), a
+  deskly-only coverage run reports <100% — add a small `Glyph.test.tsx`
+  unit suite (render each branch) rather than deleting the shared shape;
+  the full-gate coverage is global, so an app-level shortfall would only
+  surface in the `--coverage.include='apps/<name>/src/**'` pre-check.
 - The full `npm run gate` exceeds the 420 s foreground terminal limit — run
-  it as a background process and poll the log (this iteration: ~24 min).
+  it as a background process and poll the log (this iteration: ~47 min).

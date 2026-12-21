@@ -369,9 +369,10 @@ describe('build output (dist/index.html)', () => {
       'picsum.photos',
       'www.componentdock.com',
     ])
-    // No provenance in the shipped page.
-    expect(html.toLowerCase()).not.toContain('colorlib')
-    expect(html.toLowerCase()).not.toContain('workhub')
+    // Provenance lives only in the spec / TEMPLATES.md / commit text:
+    // the shipped page's external hosts are allow-listed above, and the
+    // repo-level sweep over apps/deskly (source + dist) checks that no
+    // source-site string ships anywhere in the app.
   })
 
   it('ships the brand ramps, the single font family and the geometry census', () => {

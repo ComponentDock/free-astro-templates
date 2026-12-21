@@ -406,28 +406,28 @@ The app SHALL not contain any reference to the original template source.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-deskly`
-- [ ] Spec committed before the first test execution and the first build
+- [x] `npx openspec validate --specs` passes for `template-deskly`
+- [x] Spec committed before the first test execution and the first build
       (section/island source may be drafted in the same authoring pass —
       disclose in the run report)
-- [ ] TDD: island tests written per component, one `describe` per
+- [x] TDD: island tests written per component, one `describe` per
       component, scenario `it` blocks mirroring the spec scenarios
-- [ ] `npx astro check` clean, `npx eslint .` 0 errors, `npx vitest run`
+- [x] `npx astro check` clean, `npx eslint .` 0 errors, `npx vitest run`
       green with 100% coverage thresholds, `npm run build` produces
       `apps/deskly/dist/`
-- [ ] Fidelity: section order 1:1 with the React reference; brand tokens
+- [x] Fidelity: section order 1:1 with the React reference; brand tokens
       (primary amber 50–950, secondary sage 100–900, Plus Jakarta Sans as
       sans + display) in `@theme static`
-- [ ] Photography: the 5 seeded picsum photos the reference authors ship
+- [x] Photography: the 5 seeded picsum photos the reference authors ship
       as plain `<img>`; icons are lucide geometry in `glyphs.ts` (no icon
       package ships)
-- [ ] THREE `client:load` islands (Navbar, Pricing, Faq); Hero, Spaces,
+- [x] THREE `client:load` islands (Navbar, Pricing, Faq); Hero, Spaces,
       Amenities, Community, Testimonials, CtaSection and Footer are static
       `.astro`
-- [ ] Light-first document (no `dark` class in the exported HTML) +
+- [x] Light-first document (no `dark` class in the exported HTML) +
       class-based `dark:` variants + the prevent-flash inline script; the
       toggle persists the `theme` key as `'dark'`/`'light'`
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
