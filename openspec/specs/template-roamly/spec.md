@@ -35,11 +35,11 @@ section-for-section.
   the live demo's stylesheet.
 - **Section order (1:1, from the React reference):**
   1. Header (island): sticky translucent `header` (`top-0 z-50 border-b
-     bg-white/80 backdrop-blur-lg`) — layered-mountain mark + "Roamly"
+bg-white/80 backdrop-blur-lg`) — layered-mountain mark + "Roamly"
      wordmark → `#home`; four desktop links (`hidden lg:flex`):
      Destinations / Tours / About / Contact plus a Resources dropdown
      (button with a chevron that rotates on hover; panel `min-w-48
-     rounded-xl border shadow-lg` with Travel Blog, Travel Guides, FAQ —
+rounded-xl border shadow-lg` with Travel Blog, Travel Guides, FAQ —
      all `href="#"`); right cluster: dark-mode toggle
      (`aria-label="Toggle dark mode"`, LIGHT by default — the stored value
      `'dark'` opts into dark mode, persisted under the `theme` key), the
@@ -52,7 +52,7 @@ section-for-section.
      overlay; left column: pill badge "Top-Rated Travel Agency 2025" with a
      map-pin icon, H1 "Discover Your Next **Adventure**" where "Adventure"
      is a `bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text
-     text-transparent` span, the curated-tours blurb, two CTAs (solid teal
+text-transparent` span, the curated-tours blurb, two CTAs (solid teal
      "Explore Tours" + arrow / glassy "Watch Our Story" + play icon), and
      the 4-stat row (50+ Destinations, 200+ Tour Packages, 15k+ Happy
      Travelers, 98% Satisfaction Rate); below it the floating white search

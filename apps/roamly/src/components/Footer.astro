@@ -1,0 +1,123 @@
+---
+/**
+ * Footer — dark `bg-gray-900` footer: brand column, Destinations /
+ * Company / Support link columns, the Travel Inspiration column whose
+ * newsletter form is the Newsletter island, the bottom bar (© line +
+ * legal links) and the Component Dock credit. Static, no JS.
+ */
+import Icon from './Icon.astro'
+import Newsletter from './Newsletter'
+import {
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  mountainPaths,
+  phonePaths,
+} from './glyphs'
+
+const destinationLinks = ['Bali', 'Greece', 'Japan', 'Peru'] as const
+const companyLinks = ['About Us', 'Our Team', 'Careers', 'Contact'] as const
+
+const companyHref = (label: string) =>
+  label === 'About Us' ? '#about' : label === 'Contact' ? '#contact' : '#'
+---
+
+<footer class="bg-gray-900 pt-16 text-gray-300 lg:pt-24 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+      <div>
+        <a href="#home" class="flex items-center gap-2.5" aria-label="Roamly home">
+          <Icon paths={mountainPaths} class="h-8 w-8 text-primary-400" />
+          <span class="text-xl font-bold tracking-tight text-white">Roamly</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed">
+          Discover extraordinary destinations and create unforgettable memories with our curated
+          travel experiences.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Destinations</h3>
+        <ul class="mt-4 space-y-2.5">
+          {destinationLinks.map((label) => (
+            <li>
+              <a href="#destinations" class="text-sm transition-colors hover:text-primary-400">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Company</h3>
+        <ul class="mt-4 space-y-2.5">
+          {companyLinks.map((label) => (
+            <li>
+              <a href={companyHref(label)} class="text-sm transition-colors hover:text-primary-400">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Support</h3>
+        <p class="mt-4 text-sm leading-relaxed">
+          Our travel experts are always just a call away, wherever you are in the world.
+        </p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-center gap-2.5">
+            <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-primary-400" />
+            <a href="tel:+155****4567" class="transition-colors hover:text-primary-400">
+              (555) 123-4567
+            </a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-primary-400" />
+            <a href="mailto:hello@roamly.example" class="transition-colors hover:text-primary-400">
+              hello@roamly.example
+            </a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="h-4 w-4 shrink-0 text-primary-400"
+            />
+            123 Explorer Avenue, Springfield
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Travel Inspiration</h3>
+        <p class="mt-4 text-sm leading-relaxed">
+          Subscribe for exclusive deals, travel tips, and destination guides.
+        </p>
+        <Newsletter client:load />
+      </div>
+    </div>
+  </div>
+  <div class="mt-14 border-t border-gray-800">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs sm:flex-row lg:px-8">
+      <p>© 2026 Roamly. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="#" class="transition-colors hover:text-primary-400">
+          Privacy Policy
+        </a>
+        <a href="#" class="transition-colors hover:text-primary-400">
+          Terms of Service
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
