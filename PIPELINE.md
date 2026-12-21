@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 141 (2026-12-21). Iteration 0 = bootstrap (reference port
+- **Iteration:** 142 (2026-12-21). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -70,11 +70,243 @@
   `apps/coverly`; iteration 135 = `apps/aegis`; iteration 136 =
   `apps/moda`; iteration 137 = `apps/helios`; iteration 138 =
   `apps/treadly`; iteration 139 = `apps/gleam`; iteration 140 =
-  `apps/movere`; iteration 141 = `apps/seacliff`.
-- **Current template:** `apps/seacliff` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/movere`; iteration 141 = `apps/seacliff`; iteration 142 =
+  `apps/airwave`.
+- **Current template:** `apps/airwave` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-21, iteration 141 — `apps/seacliff`)
+## Last gates (measured 2026-12-21, iteration 142 — `apps/airwave`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 143 passed, 0 failed (all previous specs + `template-airwave`)                                                                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; airwave = 35 files) | 143 apps × 0 errors / 0 warnings / 0 hints inside the gate; airwave's line = `Result (35 files)` 0/0/0 at 08:29:36 (first app in the run)                                                                                                                                  |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate (`> eslint .` at line 1731, no diagnostics; the run continued straight to build)                                                                                                                                                                    |
+| Tests + coverage | `npx vitest run`                                            | 590 test files, 3074/3074 passed; coverage statements 100% (6235/6235), branches 100% (2743/2743), functions 100% (2872/2872), lines 100% (5705/5705) — "No files with missing coverage", 466 files fully covered, 1 empty file skipped, Duration 459.70s (Start 09:08:22) |
+| Build            | `npm run build`                                             | exit 0; all 143 apps built (`find apps -path '*/dist/index.html'` = 143); `apps/airwave` 1 page → `dist/index.html` (57,794 B) + CSS 36,457 B                                                                                                                              |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 08:29:03` → `GATE_END 09:16:02` = **47.0 min** — the
+lockfile change (the new workspace) re-triggered Vite's dependency
+re-optimization per app, so the check phase took ~30 min for the 143
+apps (airwave's diagnostics at 08:29:36, the last app at ~08:59:30),
+lint <1 min, build ≈ 9 min, vitest `Start 09:08:22`, `Duration
+459.70s`). The FIRST gate attempt passed — no gate was ever weakened or
+re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README
+status, this file, the spec's checklist) was edited after the gate;
+none of the four gates reads those files. Standalone re-runs after the
+gate: `npx eslint .` = exit 0, `npx openspec validate --specs` = 143
+passed / 0 failed, `npx prettier --check` on apps/airwave + the spec +
+TEMPLATES.md = clean, `find apps -path '*/dist/index.html'` = 143, the
+lockfile registers the workspace (`grep -c 'apps/airwave' package-lock.json`
+= 2), provenance sweeps `grep -ri colorlib apps/airwave` (excl.
+node_modules/dist/.astro) = **0 hits** / `grep -riE 'hustle' apps/airwave`
+= **0 hits** / filename sweep for `colorlib` / `hustle` = **0 files**.
+
+Airwave's twelve test files (**52 tests**): the ten island/unit files
+(Glyph 4 + Reveal 5 + Preloader 4 + Navbar 7 + Testimonials 3 +
+Newsletter 4 + Faq 4 + Contact 5 + CookieConsent 4 + BackToTop 5 =
+**46 tests**) plus the build-output test (**6 tests**) all pass; the
+island suite ran **44/46 on its first execution** — two of my own
+assertions were wrong, not the code (the FAQ panel stays in the DOM
+hidden by the `hidden` class, so `queryByText` cannot see its absence;
+the Navbar keydown listener only exists while the drawer is open), both
+corrected before the gate. The build-output test ran **3/6 on its first
+execution** — three needles were corrected against the measured
+`dist/` before the gate: the featured eyebrow `Latest Episode` also
+ships inside "Listen Latest Episode" (so the assertion targets
+`>Latest Episode<`), the sixth testimonial's tag is client-only (the
+island SSRs page 1, so `Listener since Season 1` = 0), and every
+`>text</tag>` needle had to run against the whitespace-collapsed
+`tight` copy instead of `flat` (the `.astro` bands author their text
+on its own source line). Every other assertion was pre-measured with
+scratch census scripts against the real `dist/`
+(`airwave-census.mjs` landmark / heading / island / SSR-state / copy /
+anchor / entity / reveal / CSS / geometry censuses + `airwave-svgs.mjs`
+which classified all 35 inline `<svg>`s) before the file was written.
+Airwave-only coverage (`--coverage.include='apps/airwave/src/**'`):
+**100% ×4** (statements 155/155, branches 80/80, functions 51/51,
+lines 148/148), "No files with missing coverage", 11 files fully
+covered — measured before the gate and re-confirmed on the final tree.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+first `astro check` reported 1 error — the Navbar island used
+`radioPaths` without importing it from `glyphs.ts` → import added,
+0/0/0 from then on; (2) `npx eslint .` reported 2 errors — the
+Reveal test's mock `observe(_element)` / `unobserve(_element)` params
+are unused (`@typescript-eslint/no-unused-vars`) → parameterless methods
+(the precedent in `apps/seacliff`) → exit 0; (3) the build-output
+needle corrections above; (4) Prettier reformatted six `.astro` files,
+`Newsletter.tsx` and the spec before the feature commit, so `astro
+build` + the 52-test suite were re-run on the formatted tree (52/52)
+and `npx prettier --check` is clean.
+
+Iteration 142 build-output facts (assertions vs the real `dist/`,
+measured with scratch census scripts before the test was written):
+
+- Exactly **EIGHT `client:load` islands** ship (Preloader, Navbar,
+  Testimonials, Newsletter, Faq, Contact, CookieConsent, BackToTop) —
+  `astro-island` = `client="load"` = `props="{}"` =
+  `component-export="default"` = 8, each island's named chunk appears
+  **1×** (`/_astro/Preloader.` … `/_astro/BackToTop.`); `&quot;` = **48**
+  = eight opts JSONs × 6 (no authored entity inside any island's
+  props). Hero, FeaturedEpisode, Episodes, Host, Sponsors and Footer
+  are static `.astro`.
+- **Dark-first document:** `<html lang="en" class="dark">` ships (the
+  only `class="dark` in the HTML); the inline head script REMOVES the
+  class when `localStorage.getItem('airwave-dark') === '0'` (the React
+  SPA adds it from an effect instead — the port must ship it so the
+  first paint is dark). `airwave-dark` appears **1×** in the HTML (the
+  head script) and `airwave-cookie-consent` **0×** (it lives in the JS
+  chunk).
+- SSR states: `role="status"` = **1** (the Preloader overlay ships —
+  the port guards the reference's `document.readyState` read with
+  `typeof document !== 'undefined'`) / `role="alert"` = 0 / `role="dialog"`
+  = **1** (the cookie consent bar, guarded so it ships);
+  `aria-expanded="false"` = **5** (hamburger + the four closed FAQ
+  panels) / `"true"` = **1** (panel 0 starts OPEN, as in the
+  reference); `aria-current` = **1** (the active testimonial dot),
+  `aria-live` = 0; `id="mobile-menu"` = 1 (drawer hidden in the DOM);
+  **Sun ships** (`M12 2v2` = 1 with its `cx="12" cy="12" r="4"` body —
+  dark is the default) and **no Moon** (`M20.985 12.486` = 0);
+  hamburger `M4 5h16` = 1 / X `M18 6 6 18` = 0; `Toggle dark mode` =
+  1, `Toggle mobile menu` = 1. The newsletter island ships its
+  unvalidated shell (`id="newsletter-email"` 1, `for=` 1,
+  `type="email"` 2 across both forms, React SSR's camel-cased
+  `noValidate=""` **2×**) while `on the list` / `Please enter a valid
+email address.` / `Message sent!` are all 0 (client-only); the four
+  contact field ids ship 1× each; FAQ panels ship
+  `id="faq-panel-0" class="px-5 pb-5"` ×1 and `…-1` / `…-4`
+  `class="px-5 hidden"` ×1; the back-to-top button ships hidden
+  (`pointer-events-none translate-y-4 opacity-0` = 1);
+  `aria-label="5 out of 5 stars"` = 1, `aria-label="Play episode"` =
+  **7** (featured band + 6 cards), `Go to testimonial` = 6 dots,
+  `Rachel Kim` 1 / `Marcus Thompson` 0 / `Jordan Blake` 0 (page 1 of 6
+  only), the first FAQ answer ships open (`We respond to every pitch
+within two weeks` = 1).
+- Landmarks/headings: **9 `<section>` tags, seven carry ids in
+  document order = `home`, `episodes`, `about`, `sponsors`,
+  `newsletter`, `faq`, `contact` (the featured band and the
+  testimonials band carry none, as in the reference),
+  `<header>`/`<main>`/`<footer>` = 1 each, `<nav>` = **4** (navbar
+  island + the footer's three column navs), `aria-label="Main"` = 1,
+  skip link → `#main`, h1 = 1 (`Stories That Inspire Action`), h2 =
+  **8** in the reference's order (featured title, Recent Episodes,
+  Meet Your Host, Proudly Supported By, What Listeners Say, Never Miss
+  an Episode, Frequently Asked Questions, Let’s Connect), h3 =
+  **13** (6 episode cards + 4 sponsors + 3 footer columns).
+- Anchor census: `href="#"` = **0** (every in-page link resolves — no
+  dangling anchors in this design), `target="_blank"` = 0;
+  `main` 1 (skip link), `home` 10 (navbar brand + footer brand + 5
+  column links + 3 legal), `episodes` 13 (navbar Episodes + Blog ×2
+  copies + Listen Now ×2 + hero CTA + 4 platform pills + View All +
+  footer pill), `about` 2, `sponsors` 8 (navbar Sponsors +
+  Sponsorships ×2 copies + 4 "Learn More"), `newsletter` 5 (navbar
+  Newsletter + Release Notes ×2 copies + hero Subscribe), `contact` 3
+  (navbar desktop + drawer + "Get in touch"); the credit is the only
+  external anchor besides the fonts
+  (`href="https://www.componentdock.com/"` = 1 with the reference's
+  inline space `More templates at <a` = 1).
+- Entity profile: exactly **0 `&amp;`** (the source copy carries no
+  ampersand at all); the fonts href keeps the raw `&display=swap` = 1
+  with `&amp;display=swap` = 0 and 2 preconnects; `&ldquo;`/`&rdquo;`
+  = 1 each (the static Host blockquote ships the authored entity) while
+  the island's testimonial ships the literal `“`/`”` = 1 each (React
+  SSR decodes it); `&#39;` = 0 with **`&#x27;` = 1** (the contact
+  textarea's `what&#x27;s` placeholder, escaped by React SSR) and raw
+  `'` = **6** (all six literals of the inline head script).
+- Images: **1 `<img>`, `picsum.photos/seed/airwave-host/600/750`**,
+  `loading="lazy"` = 1 (the reference authors exactly one photo).
+- Reveal: `data-reveal` = **16** (15 `Reveal.astro` blocks — episodes
+  7 + host 2 + sponsors 6 — + the selector inside the page script);
+  `translate-y-6 opacity-0` = **22** (15 static + the islands' 7 SSR'd
+  React `Reveal` wrappers — testimonials 2 + newsletter 1 + FAQ 1 +
+  contact 3); `translate-y-0 opacity-100` = 0; `transition-delay:` =
+  **11** (9 authored static delays — episodes 5 + host 1 + sponsors 3,
+  blocks with delay 0 render no style — + the two island delays);
+  `[data-reveal]` = 1.
+- CSS (36,457 B): the red ramp ships (`#dc2626` ×2, `#ef4444` ×2,
+  `#7f1d1d` ×5) with the purple accent (`#a855f7`, `#9333ea`), the
+  shared indigo (`#4f46e5` / `#6366f1` / `#4338ca` / `#eef2ff`)
+  **absent**, `Outfit` present with `Inter` = 0, class-based `.dark`
+  rules = 60.
+- Geometry census: **35 `<svg>` / 65 `<path>` / 5 `<circle>` (Radio ×3
+  - Sun body + Users body) / 5 `<rect>` (Mic, Blocks, Mail, Google,
+    YouTube)** — 14 static `Icon.astro` renders + 4 platform marks in
+    `BrandIcon.astro` + 17 island `Glyph` renders (the FAQ renders one
+    chevron per item: 5), all inlined, no icon package;
+    `fill-primary-500` = 5 (the testimonial stars); the 17 lucide
+    geometries were extracted from the reference repo's `lucide-react`
+    ESM modules (`bar-chart-3` resolves through the deprecated alias to
+    `chart-column`).
+
+Iteration 142 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/airwave`: Preloader / Navbar / Hero /
+  FeaturedEpisode / Episodes / Host / Sponsors / Testimonials /
+  Newsletter / Faq / Contact / Footer / CookieConsent / BackToTop /
+  BrandIcon / Reveal): **exactly EIGHT `client:load` islands** ship,
+  each with genuine behaviour — `Preloader` (the full-screen
+  `role="status"` overlay that hides on `load`, SSR-guarded as above),
+  `Navbar` (Radio tile + "Airwave" → `#home`, eight desktop links
+  `lg:flex`, the DARK-default flip persisting `airwave-dark` as the
+  reference's `'1'`/`'0'` strings with a guarded initializer so the
+  server render ships the Sun, the red "Listen Now" pill
+  (`hidden sm:inline-block`) → `#episodes`, the `lg:hidden`
+  hamburger + `#mobile-menu` drawer closing on link click and on
+  Escape), `Testimonials` (6 quotes, dot navigation with
+  `aria-current`, the React `Reveal` header + delayed card),
+  `Newsletter` (gradient card, `noValidate` email → `role="status"`
+  success / `role="alert"` error), `Faq` (five items, first open with
+  the rotating ChevronDown, `aria-controls="faq-panel-N"`), `Contact`
+  (Name/Email/Subject/Message validation → per-field `role="alert"` +
+  `role="status"` confirmation, then the Mail line), `CookieConsent`
+  (guarded so the dialog ships and hides on a stored choice) and
+  `BackToTop` (scrollY > 300). Static `.astro`: **Hero** (`#home`:
+  two blurred blobs, the red release pill, the H1 with the
+  red→purple gradient span, the blurb, both pill CTAs, the four
+  platform pills with the reference's inline brand SVGs and the `dl`
+  stats row), **FeaturedEpisode** (the one light band with the EP meta,
+  $100M title, guest line, description, three tags and the round red
+  play button), **Episodes** (`#episodes`: six alternating-fill cards
+  with EP number / meta / title / guest / blurb / play button + "View
+  All Episodes"), **Host** (`#about`: the seeded portrait with the
+  overlapping Mic disc, bio and pull quote), **Sponsors**
+  (`#sponsors`: four icon cards + the "Want to sponsor the show?" row)
+  and **Footer** (brand block + Apple Podcasts pill, Podcast / Follow /
+  More columns, the legal row, `© 2026 Airwave. All rights reserved.` +
+  the Component Dock credit → `https://www.componentdock.com/`) +
+  `Reveal.astro` (15 blocks) and one bundled reveal script; inline
+  dark-first head script. Tokens: red primary 50–950 (`600 #dc2626`,
+  `500 #ef4444`, `900 #7f1d1d`) + purple accent (400 `#c084fc`, 500
+  `#a855f7`, 600 `#9333ea`) re-declared `@theme static` over the
+  shared indigo, **Outfit 300–800** in one Fonts link, 17 lucide
+  geometries extracted from the reference's `lucide-react` ESM modules
+  via `Glyph`/`Icon.astro`, 1 seeded photo.
+- **Dark-first deviation documented:** the React SPA ships a light
+  `<body>` and adds `.dark` from an effect; the static port ships
+  `<html class="dark">` so the prerendered HTML matches the default
+  dark experience (the head script removes it for a stored light
+  choice). Copy, layout and class strings are otherwise 1:1.
+- Spec `openspec/specs/template-airwave` (15 requirements / 28
+  scenarios / 11-item checklist, all `[x]`); TEMPLATES.md — "The
+  Hustle Hour" appears 3×, line 171 → `[x]`, duplicates 2299 / 3023
+  stay `[ ]`; README → 2928 total · done 179 · wip 0 · todo 2749;
+  PIPELINE.md → iteration 142.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-airwave`,
+commit `c31d4d7`) was committed before the first test execution and
+before the first build — but the section/island source files were
+drafted in the same authoring pass BEFORE that commit, so strict
+spec-before-code ordering did not hold this iteration (checklist item 1
+records this). Tests were then run against the drafted code (46 island
+tests, 44 first-pass), the build-output test was written from measured
+`dist/` censuses (3/6 first-pass, needles corrected pre-gate), and the
+first full gate attempt was green.
+
+## Previous gates (measured 2026-12-21, iteration 141 — `apps/seacliff`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -9420,13 +9652,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Swiftmove** → `apps/movere` (react demo: componentdock-demo-movere.surge.sh)
-2. **The Grand Azure** → `apps/seacliff` (react demo: componentdock-demo-seacliff.surge.sh)
-3. **The Hustle Hour** → `apps/airwave` (react demo: componentdock-demo-airwave.surge.sh)
+1. **Vitality** → `apps/cura` (react demo: componentdock-demo-cura.surge.sh)
+2. **Wanderlust** → `apps/roamly` (react demo: componentdock-demo-roamly.surge.sh)
+3. **Wealthwise** → `apps/vaultly` (react demo: componentdock-demo-vaultly.surge.sh)
 
-2,752 entries not started (README status: total 2928 · done 176 ·
-wip 0 · todo 2752 — measured from `node scripts/readme-status.mjs`
-after marking Sparkleclean done). Duplicate source lines stay
+2,749 entries not started (README status: total 2928 · done 179 ·
+wip 0 · todo 2749 — measured from `node scripts/readme-status.mjs`
+after marking The Hustle Hour done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Serenity's duplicates at lines 3014/3079 still await their turn;
@@ -9448,6 +9680,13 @@ Shieldguard's duplicates at 1844/3015 likewise).
 
 - Orient: `git pull --rebase origin main`, read this file, then claim the
   first `- [ ]` in `TEMPLATES.md` (commit the `[~]` mark early).
+- **Dark-first designs ship `<html lang="en" class="dark">`** and the
+  inline head script REMOVES the class for a stored light choice
+  (`localStorage.getItem('<app>-dark') === '0'`) — the React SPA adds the
+  class from an effect, but a static port must ship it so the prerendered
+  HTML matches the default experience (see `apps/airwave`). The island's
+  dark initializer must then default to `true` on the server
+  (`typeof window === 'undefined' || …`) so hydration ships the Sun.
 - If a build test must assert a declared-but-unused token (`@theme`
   variables no class references are pruned from the built CSS), declare
   the app's `@theme` block as `@theme static` — see `apps/makerly`.

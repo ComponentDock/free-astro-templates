@@ -496,34 +496,34 @@ the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Spec committed before the first test execution and the first
+- [x] Spec committed before the first test execution and the first
       build (this file); section source was drafted in the same authoring
       pass — disclosed in the run report
-- [ ] Island tests at 100% coverage (Glyph, Reveal, Preloader, Navbar,
+- [x] Island tests at 100% coverage (Glyph, Reveal, Preloader, Navbar,
       Testimonials, Newsletter, Faq, Contact, CookieConsent, BackToTop)
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections and the Component Dock footer link (`.astro`
       files are excluded from coverage and verified this way per
       docs/verification.md)
-- [ ] Section order matches the reference 1:1 (preloader → navbar →
+- [x] Section order matches the reference 1:1 (preloader → navbar →
       hero → featured episode → episodes → host → sponsors →
       testimonials → newsletter → FAQ → contact → footer)
-- [ ] Brand tokens in `@theme static`: red primary `#fef2f2` →
+- [x] Brand tokens in `@theme static`: red primary `#fef2f2` →
       `#450a0a` (500 `#ef4444`, 600 `#dc2626`, 900 `#7f1d1d`) + purple
       accent (500 `#a855f7`, 600 `#9333ea`); Outfit 300–800 in one
       Fonts link
-- [ ] Seeded picsum photography (1 image: the host portrait)
-- [ ] EIGHT `client:load` islands (Preloader, Navbar, Testimonials,
+- [x] Seeded picsum photography (1 image: the host portrait)
+- [x] EIGHT `client:load` islands (Preloader, Navbar, Testimonials,
       Newsletter, Faq, Contact, CookieConsent, BackToTop); Hero,
       FeaturedEpisode, Episodes, Host, Sponsors and Footer are static
       `.astro`
-- [ ] Static bands' scroll reveal via `Reveal.astro` + one bundled
+- [x] Static bands' scroll reveal via `Reveal.astro` + one bundled
       page script; the island content keeps the React `Reveal`
-- [ ] Dark-first document (`<html class="dark">`) + class-based
+- [x] Dark-first document (`<html class="dark">`) + class-based
       `dark:` variants + the prevent-flash inline script; the toggle
       persists `airwave-dark`
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file
+- [x] No references to ColorLib (name, domain or URL) in any app file
       or filename — provenance stays in this spec, TEMPLATES.md and the
       PR
