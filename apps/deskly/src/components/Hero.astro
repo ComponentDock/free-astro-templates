@@ -1,0 +1,93 @@
+---
+/**
+ * Hero — static `#home` band: amber badge, the H1 with the amber accent
+ * span, the blurb, three CTAs, the 4-stat row and the seeded interior
+ * photo. ButtonLink class sets resolved with the repo's own `cn()` (the
+ * real tailwind-merge), exactly as React's ButtonLink renders them. No
+ * behaviour here — nothing islands.
+ */
+import { cn } from '@free-astro-templates/ui'
+import Icon from './Icon.astro'
+import { playPaths, starPaths } from './glyphs'
+
+const stats = [
+  { value: '500+', label: 'Members' },
+  { value: '3', label: 'Locations' },
+  { value: '95%', label: 'Occupancy' },
+  { value: '4.9', label: 'Google Rating' },
+] as const
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const sizeMd = 'h-10 px-4 text-sm'
+const primary = 'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+
+const bookTour = cn(
+  buttonBase,
+  sizeMd,
+  primary,
+  'rounded-full bg-primary-600 px-7 py-3 text-base font-semibold text-white shadow-lg shadow-primary-600/30 transition-colors hover:bg-primary-700',
+)
+const viewPlans = cn(
+  buttonBase,
+  sizeMd,
+  primary,
+  'rounded-full border-2 border-secondary-700 bg-transparent px-7 py-3 text-base font-semibold text-secondary-700 transition-colors hover:bg-secondary-700 hover:text-white dark:border-secondary-500 dark:text-secondary-500 dark:hover:bg-secondary-500 dark:hover:text-gray-950',
+)
+const watchDemo = cn(
+  buttonBase,
+  sizeMd,
+  primary,
+  'gap-2 rounded-full bg-transparent px-5 py-3 text-base font-semibold text-gray-700 transition-colors hover:text-primary-600 dark:text-gray-300',
+)
+---
+
+<section
+  id="home"
+  class="bg-gradient-to-b from-primary-50 to-white pb-16 pt-28 lg:pb-24 lg:pt-40 dark:from-gray-900 dark:to-gray-950"
+>
+  <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+    <span class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-100 px-4 py-1.5 text-sm font-semibold text-primary-800 dark:border-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
+      <Icon paths={starPaths} class="h-4 w-4 text-primary-600" />
+      Austin's Premier Coworking Space
+    </span>
+    <h1 class="mx-auto mt-6 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
+      Where Great Work <span class="text-primary-600 dark:text-primary-400">Happens Together</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
+      Premium coworking spaces designed for productivity, creativity, and community. Flexible desks,
+      private offices, and meeting rooms in the heart of the city.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <a href="#contact" class={bookTour}>
+        Book a Free Tour
+      </a>
+      <a href="#pricing" class={viewPlans}>
+        View Plans
+      </a>
+      <a href="#about" class={watchDemo}>
+        <Icon paths={playPaths} class="h-5 w-5 fill-current" />
+        Watch Demo
+      </a>
+    </div>
+
+    <dl class="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
+      {stats.map((stat) => (
+        <div class="text-center">
+          <dd class="font-display text-3xl font-extrabold text-gray-900 sm:text-4xl dark:text-white">
+            {stat.value}
+          </dd>
+          <dt class="mt-1 text-sm font-medium text-gray-500 dark:text-gray-400">{stat.label}</dt>
+        </div>
+      ))}
+    </dl>
+
+    <img
+      src="https://picsum.photos/seed/deskly-hero/1600/800"
+      alt="Bright coworking interior with desks and lounge seating"
+      width="1600"
+      height="800"
+      class="mt-14 w-full rounded-2xl object-cover shadow-2xl ring-1 ring-gray-200 dark:ring-gray-800"
+    />
+  </div>
+</section>

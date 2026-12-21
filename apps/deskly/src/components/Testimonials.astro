@@ -1,0 +1,72 @@
+---
+/**
+ * Testimonials — static `#testimonials` band: three figure cards with a
+ * Quote mark, five amber stars labelled "5 out of 5 stars" (fill via CSS
+ * class, exactly as the reference's lucide Star) and the curly-quoted
+ * quote. No behaviour — nothing islands.
+ */
+import Icon from './Icon.astro'
+import { quotePaths, starPaths } from './glyphs'
+
+interface Testimonial {
+  quote: string
+  name: string
+  role: string
+}
+
+const testimonials: Testimonial[] = [
+  {
+    quote:
+      'Deskly changed how our startup works. The private office gave us room to grow, and the community events helped us find our first three clients.',
+    name: 'Maya Chen',
+    role: 'Co-founder, Loopcraft',
+  },
+  {
+    quote:
+      'I bounced between coffee shops for two years. A dedicated desk here costs less than my latte habit and the WiFi has never dropped once.',
+    name: 'Diego Alvarez',
+    role: 'Freelance Developer',
+  },
+  {
+    quote:
+      'The amenities list is not marketing fluff — the showers, bike storage, and 24/7 access genuinely make this the easiest place to work in Austin.',
+    name: 'Sarah Kim',
+    role: 'Product Designer',
+  },
+]
+---
+
+<section id="testimonials" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+        Testimonials
+      </p>
+      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        What Our Members Say
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        Hundreds of members call Deskly home. Here is why they stay.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-6 lg:grid-cols-3">
+      {testimonials.map((testimonial) => (
+        <figure class="flex flex-col rounded-2xl border border-gray-200 bg-gray-50 p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <Icon paths={quotePaths} class="h-8 w-8 text-primary-600" />
+          <div class="mt-4 flex gap-1" role="img" aria-label="5 out of 5 stars">
+            {[0, 1, 2, 3, 4].map(() => (
+              <Icon paths={starPaths} class="h-4 w-4 fill-primary-500 text-primary-500" />
+            ))}
+          </div>
+          <blockquote class="mt-4 flex-1 text-base leading-relaxed text-gray-700 dark:text-gray-300">
+            &ldquo;{testimonial.quote}&rdquo;
+          </blockquote>
+          <figcaption class="mt-6 border-t border-gray-200 pt-5 dark:border-gray-800">
+            <p class="font-display font-bold text-gray-900 dark:text-white">{testimonial.name}</p>
+            <p class="text-sm text-gray-500">{testimonial.role}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

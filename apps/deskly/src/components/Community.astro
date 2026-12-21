@@ -1,0 +1,103 @@
+---
+/**
+ * Community — static `#community` band: three event cards (icon chip +
+ * CalendarClock mark, title, date line, description, outline RSVP link →
+ * #contact). The RSVP `ButtonLink` class set is the reference's
+ * `variant="outline"` merge resolved with the repo's own `cn()`.
+ */
+import { cn } from '@free-astro-templates/ui'
+import Icon from './Icon.astro'
+import {
+  calendarClockCircles,
+  calendarClockPaths,
+  partyPopperPaths,
+  usersCircles,
+  usersPaths,
+  zapPaths,
+} from './glyphs'
+
+interface Event {
+  title: string
+  date: string
+  time: string
+  description: string
+  icon: { paths: readonly string[]; circles?: readonly { cx: string; cy: string; r: string }[] }
+}
+
+const events: Event[] = [
+  {
+    title: 'Startup Pitch Night',
+    date: 'Thu, Aug 21',
+    time: '6:00 PM',
+    description:
+      'Five founders pitch their ideas to a room of investors and peers. Free pizza included.',
+    icon: { paths: zapPaths },
+  },
+  {
+    title: 'Web Dev Meetup',
+    date: 'Sat, Aug 30',
+    time: '10:00 AM',
+    description: 'Hands-on workshops on the latest frontend tooling with the local dev community.',
+    icon: { paths: usersPaths, circles: usersCircles },
+  },
+  {
+    title: 'Networking Lunch',
+    date: 'Fri, Sep 5',
+    time: '12:30 PM',
+    description: 'A casual catered lunch to meet fellow members and swap war stories.',
+    icon: { paths: partyPopperPaths },
+  },
+]
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const sizeMd = 'h-10 px-4 text-sm'
+const outline =
+  'border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800'
+
+const rsvp = cn(buttonBase, sizeMd, outline, 'mt-6 rounded-full')
+---
+
+<section id="community" class="bg-white py-20 lg:py-28 dark:bg-gray-950">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+        Community
+      </p>
+      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        Join a Thriving Community
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        Events, workshops, and happy hours that bring members together every single week.
+      </p>
+    </div>
+    <div class="mx-auto mt-14 grid max-w-5xl gap-6 lg:grid-cols-3">
+      {events.map((event) => (
+        <article class="flex flex-col rounded-2xl border border-gray-200 bg-gray-50 p-7 shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+          <div class="flex items-center justify-between">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-600 text-white shadow-lg shadow-primary-600/25">
+              <Icon {...event.icon} class="h-6 w-6" />
+            </span>
+            <Icon
+              paths={calendarClockPaths}
+              circles={calendarClockCircles}
+              class="h-5 w-5 text-gray-400"
+            />
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold text-gray-900 dark:text-white">
+            {event.title}
+          </h3>
+          <p class="mt-1 text-sm font-medium text-primary-600 dark:text-primary-400">
+            {event.date} · {event.time}
+          </p>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {event.description}
+          </p>
+          <a href="#contact" class={rsvp}>
+            RSVP
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
