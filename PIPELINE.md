@@ -73,11 +73,178 @@
   `apps/movere`; iteration 141 = `apps/seacliff`; iteration 142 =
   `apps/airwave`; iteration 143 = `apps/cura`; iteration 144 =
   `apps/roamly`; iteration 145 = `apps/vaultly`; iteration 146 =
-  `apps/deskly`.
-- **Current template:** `apps/deskly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/deskly`; iteration 147 = `apps/ignite`.
+- **Current template:** `apps/ignite` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-21, iteration 146 — `apps/deskly`)
+## Last gates (measured 2026-12-21/22, iteration 147 — `apps/ignite`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 148 passed, 0 failed (all previous specs + `template-ignite`)                                                                                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; ignite = 20 files) | 148 apps × 0 errors / 0 warnings / 0 hints inside the gate (no non-zero diagnostic line anywhere in the log); ignite's line = `Result (20 files)` 0/0/0 at 23:40:11                                                                                                        |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .` at line 1771, no diagnostics; the run continued straight to build)                                                                                                                                                                    |
+| Tests + coverage | `npx vitest run`                                           | 618 test files, 3216/3216 passed; coverage statements 100% (6758/6758), branches 100% (2981/2981), functions 100% (3042/3042), lines 100% (6204/6204) — "No files with missing coverage", 494 files fully covered, 1 empty file skipped, Duration 625.16s (Start 00:14:16) |
+| Build            | `npm run build`                                            | exit 0; 148 apps built (148 `page(s) built`); `apps/ignite` 1 page → `dist/index.html` (67,979 B) + CSS 39,163 B (build line 00:07:40)                                                                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 23:26:06` → `GATE_END 00:24:42` = **58.6 min** — check
+23:26:32 → 00:01 ≈ 34 min for the 148 apps, the lockfile change
+re-triggering Vite's dependency re-optimization per app (recorded at
+00:00:54), ignite's diagnostics at 23:40:11, lint ≈ 1.5 min, build
+00:02:45 → 00:14:14 ≈ 11.5 min, vitest `Start 00:14:16`, `Duration
+625.16s`). The FIRST COMPLETED gate attempt passed — no gate was ever
+weakened, skipped or re-run. One earlier launch of the same command was
+deliberately killed at 23:26:06, 3.5 min into the check phase and before
+any phase had produced output, to relaunch it with completion polling;
+no phase result from that launch was consumed. Bookkeeping markdown
+(TEMPLATES.md `[~]` → `[x]`, README status, this file, the spec's
+checklist) was edited after the gate; none of the four gates reads those
+files. Standalone re-runs after the gate: `npx eslint .` = exit 0,
+`npx openspec validate --specs` = 148 passed / 0 failed, `npx prettier
+--check` on apps/ignite + the spec + TEMPLATES.md + README.md + PIPELINE.md
+= clean, `find apps -path '*/dist/index.html'` = 148, the lockfile
+registers the workspace (`grep -c 'apps/ignite' package-lock.json` = 2),
+provenance sweeps `grep -ri colorlib apps/ignite` (excl. node_modules) =
+**0 hits** / `grep -ri youthconnect apps/ignite` = **0 hits** / the same
+sweeps over `apps/ignite/dist` = **0 hits** / filename sweep for `colorlib`
+/ `youthconnect` = **0 files**.
+
+Ignite's four test files (**20 tests**): Glyph 4 + Navbar 5 + Groups 5 =
+**14 island/unit tests** plus the build-output test (**6 tests**). First
+execution: **20/20 passed** — every assertion (including all six
+build-output tests, each pre-measured against the real `dist/` with
+scratch censuses `ignite-census-147.mjs` + three locate scripts before the
+file was written) — but the coverage threshold failed at **97.22%
+branches**: `Navbar.tsx:60`, the Escape handler's `event.key === 'Escape'`
+falsy path was never exercised. Fixed by extending the drawer test with a
+non-Escape keydown (a real behaviour: other keys leave the drawer open) →
+**100% ×4** (statements 76/76, branches 36/36, functions 27/27, lines
+70/70) across 4 files, "No files with missing coverage" — re-confirmed
+after the Prettier pass and before the gate. The threshold itself was
+never touched.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+first post-test `astro check` reported 1 error and `npx eslint` 1 error —
+an unused `usersCircles` import in `Glyph.test.tsx` → removed → 0/0/0 and
+exit 0 from then on; (2) the coverage branch above; (3) Prettier
+reformatted 20 app files + the spec before the feature commit, so
+`astro check` (20 files, 0/0/0), `astro build` and the 20-test suite were
+re-run on the formatted tree before `94a2b51`; (4) `npx prettier --check`
+flagged `Glyph.test.tsx` AFTER that commit (the check's exit code was
+masked by a pipe in the commit chain) → formatted in the follow-up
+`style:` commit `abfbbce`, with eslint + the ignite suite (20/20, 100% ×4)
+re-verified on that tree before the gate.
+
+Iteration 147 build-output facts (assertions vs the real `dist/`,
+pre-measured with the scratch census before the test was written):
+light-first `<html lang="en">` with no `dark` class; title `Ignite —
+Youth Ministry Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **5
+`<nav>`** (the island's Main + Mobile navs plus the footer's three column
+navs); **7 `<section>`** with ids `events, groups, media, leaders` (hero,
+testimonials and the CTA band carry none, as in the reference); 1 h1
+`Rise Higher` (gradient span intact), **6 h2** in the reference's order
+(Upcoming Events → Small Groups → Latest Content → Our Leaders → What
+Students Say → Don't Miss Out), **19 h3** (2 featured events + 3 small
+events + 4 groups + the featured message + 4 leaders + the volunteer CTA +
+3 footer columns + Location, `Dating, Relationships &amp; Red Flags` as
+h4 #2), **4 h4** (the media cards); **TWO `client:load` islands**
+(`astro-island` = `client="load"` = `props="{}"` = `component-export="default"`
+= 2, `Navbar` / `Groups` chunks ×1 each, `&quot;` ×12 = two opts JSONs ×
+6); SSR states = `aria-expanded="false"` ×1 (the hamburger) / `"true"` 0,
+`aria-pressed="false"` ×3 (the three unpressed chips) / `"true"` 0,
+`role="dialog"|"status"|"alert"` 0, `aria-current`/`aria-live` 0, Moon
+ships / Sun 0, hamburger ×1 / X 0, `id="mobile-menu"` 1 + `aria-controls`
+1, "Ignite Youth home" ×2 (navbar + footer), "Call Ignite Youth" ×1,
+"5 out of 5 stars" ×3, "Filter groups" ×1; inline scripts = **3** (head
+prevent-flash + island loader + island runtime polyfill), external
+`<script src>` 0; **16 `<img>` / 16 picsum srcs** (hero 1920×1080, 2
+featured events 800×500, 4 groups 600×400, the featured message
+1600×700, 4 media cards 600×400, 4 leader portraits 400×400) + **4
+`<link rel="preload" as="image">`** (Astro preloads the island-authored
+group photos → `picsum.photos` ×20), `loading="lazy"` **0** (the
+reference authors none); `href="#"` **0**, `target="_blank"` 0, `mailto:`
+1, `tel:` 2; anchor map `{main 1, home 14, events 11, groups 2, media 4,
+about 6, parents 2, leaders 4}` — `#about` / `#parents` / `#home` resolve
+to nothing because the reference ships those dangling placeholders (no
+such sections exist), exactly as shipped; externals = fonts.googleapis.com
+/ fonts.gstatic.com / picsum.photos / www.componentdock.com only;
+Component Dock credit ×1 with the reference's inline space (`More
+templates at <a href="https://www.componentdock.com/"`); entity profile:
+`&amp;` ×2 (both the "Dating, Relationships & Red Flags" media title — in
+its `alt` and its `h4` — Astro escapes expression text) while the
+literal-text eyebrow ships `Watch & Listen` raw, `&display=swap` ×1 /
+`&amp;display=swap` 0, `&#39;` ×4 (Astro-escaped expression apostrophes:
+the Summer Camp and media blurbs + two in Emma's quote), `&#x27;` ×2 (the
+two React-escaped "I'm New" buttons), `&apos;`/`&ldquo;`/`&rdquo;` 0,
+raw `“`/`”` ×3 each (the static blockquotes) and raw `’` ×3 (the two
+Leader blurbs' "He's" + Jordan's "don't"); geometry **51 `<svg>` / 86
+`<path>` / 11 `<circle>` / 4 `<rect>`** (43 static renders — 39 lucide
+icons + the four inline Instagram marks with `fill="currentColor"` — plus
+8 island Glyph renders in the SSR output), `fill="none"` ×58 (47 lucide
+roots + 7 static circles + 4 island circles), glyph usage star ×15 /
+clock ×6 / arrowRight ×4 / play ×3 / users ×4 / quote ×3 /
+calendarDays ×2 / flame ×2 / phone ×2 / mic ×1 / bookOpen ×1 / mail ×1 /
+mapPin ×1, `fill-accent-400` ×15 (3 × 5 testimonial stars) +
+`fill-current` ×0 (the reference fills nothing); built CSS (39,163 B)
+carries the full cyan ramp (`#ecfeff` … `#083344`, `#06b6d4`, `#0891b2`),
+the navy dark backgrounds (`#312e81`/`#1e1b4b`/`#0f0d24`/`#080716`) and
+the orange accent (`#fb923c`/`#f97316`/`#ea580c`), the shared indigo
+(`#6366f1`/`#4f46e5`/`#4338ca`) **absent**, `Inter` absent, Bebas +
+Jakarta present, `:where(.dark` variant compiled.
+
+Iteration 147 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/ignite`: Navbar / Hero / Events / Groups /
+  Content / Leaders / Testimonials / CtaSection / Footer): **exactly TWO
+  `client:load` islands** — `Navbar` (Flame tile + "Ignite Youth" →
+  `#home`, five desktop links, the `tel:` phone action, the scroll listener
+  driving the translucent-bar state (`scrollY > 8`, SSR ships the
+  transparent state), the `theme`-key dark flip with SSR-safe light-first
+  state and the mount-restore effect declared before the persist effect,
+  the `lg:hidden` hamburger + `#mobile-menu` drawer closing on link / CTA
+  click and on Escape) and `Groups` (the band's ONLY state — the three
+  `aria-pressed` filter chips with single-select toggle-off, so the whole
+  band ships as the island; all four cards SSR). Static `.astro`: **Hero**
+  (badge with the orange dot, gradient H1, both merged-ButtonLink CTAs,
+  the 4-stat dl, the seeded 1920×1080 photo), **Events** (2
+  featured photo cards with Badge overrides + CalendarDays lines, 3 small
+  cards with Clock times and merged "Register Now" pills), **Content**
+  (featured message + 4 media cards with type/duration pills), **Leaders**
+  (4 profile cards with the reference's own inline Instagram SVG +
+  merged volunteer CTA), **Testimonials** (3 figures, Quote mark, 15
+  stars), **CtaSection** (gradient wash, both merged CTAs) and **Footer**
+  (service-times card, 3 `#home` columns, Location address, `© 2026`, the
+  credit). **16 seeded picsum photos ship as plain `<img>`** (the
+  reference authors them).
+- Tokens `@theme static`: primary cyan 50–950 (500 `#06b6d4`, 600
+  `#0891b2`, 700 `#0e7490`) + navy 700–950 + accent orange (500
+  `#f97316`, 400 `#fb923c`, 600 `#ea580c`); **Bebas Neue as display +
+  Plus Jakarta Sans as body** in one Fonts link (the shared `tokens.css`
+  Inter default is re-declared away).
+- **17 lucide geometries** extracted from `lucide-react` v1.48.0
+  (`__iconData.node`) — Flame, Menu, Moon, Sun, X, Phone, Users,
+  ArrowRight, CalendarDays, Clock, Play, Mic, BookOpen, Quote, Star, Mail,
+  MapPin — shared by `Glyph.tsx` (islands) + `Icon.astro` (static), plus
+  the reference's inline Instagram path in Leaders; no icon package ships.
+- Bookkeeping: spec `openspec/specs/template-ignite` (14 requirements /
+  22 scenarios / 10-item checklist, all `[x]`); TEMPLATES.md —
+  "Youthconnect" appears 3×, line 176 → `[x]`, duplicates 1319 / 3028
+  stay `[ ]`; README → 2928 total · done 184 · wip 0 · todo 2744;
+  PIPELINE.md → iteration 147.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-ignite`,
+commit `e009f44`) was committed BEFORE any source file existed — strict
+spec-before-code HELD this iteration. The island tests were authored in
+the same pass as their components (after the spec commit), a deviation
+from the usual test-before-component order disclosed per precedent; the
+build-output test necessarily follows the first build, with every
+assertion pre-measured against the real `dist/` via scratch census
+scripts.
+
+## Previous gates (measured 2026-12-21, iteration 146 — `apps/deskly`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
