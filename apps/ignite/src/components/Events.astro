@@ -1,0 +1,171 @@
+---
+/**
+ * Events — static band: the two featured photo cards (Badge with the
+ * reference's accent/emerald class overrides, CalendarDays schedule line,
+ * H3, blurb, ArrowRight link) and the three smaller cards (date, badge,
+ * H3, Clock time line, the merged ButtonLink "Register Now" pill).
+ * No behaviour — ships as plain markup.
+ */
+import Icon from './Icon.astro'
+import {
+  arrowRightPaths,
+  calendarDaysPaths,
+  calendarDaysRects,
+  clockCircles,
+  clockPaths,
+} from './glyphs'
+
+interface FeaturedEvent {
+  name: string
+  badge: string
+  badgeClass: string
+  schedule: string
+  blurb: string
+  linkLabel: string
+  image: string
+  alt: string
+}
+
+const featuredEvents: FeaturedEvent[] = [
+  {
+    name: 'Elevate Night',
+    badge: 'Featured',
+    badgeClass: 'absolute left-4 top-4 bg-accent-500 text-white',
+    schedule: 'Every Wednesday · 6:30 PM - 8:30 PM',
+    blurb:
+      'Our weekly gathering! Expect high-energy worship, real talk, and your crew. Doors open at 6:00 PM.',
+    linkLabel: 'Learn More',
+    image: 'https://picsum.photos/seed/ignite-2/800/500',
+    alt: 'Elevate Night worship gathering',
+  },
+  {
+    name: 'Summer Camp 2025',
+    badge: 'Featured',
+    badgeClass: 'absolute left-4 top-4 bg-emerald-500 text-white',
+    schedule: 'July 14-19, 2025 · All Week',
+    blurb:
+      "A week you'll never forget. 5 days of adventure, worship, and life-changing moments in the mountains.",
+    linkLabel: 'Register Now',
+    image: 'https://picsum.photos/seed/ignite-3/800/500',
+    alt: 'Summer camp group photo',
+  },
+]
+
+interface SmallEvent {
+  name: string
+  date: string
+  time: string
+  badge: string
+  badgeClass: string
+}
+
+const moreEvents: SmallEvent[] = [
+  {
+    name: 'City Serve Day',
+    date: 'March 15, 2025',
+    time: '8:00 AM - 2:00 PM',
+    badge: 'Service',
+    badgeClass: 'bg-purple-500 text-white',
+  },
+  {
+    name: 'Spring Retreat',
+    date: 'April 4-6, 2025',
+    time: 'Friday 5 PM - Sunday 12 PM',
+    badge: 'Retreat',
+    badgeClass: 'bg-accent-500 text-white',
+  },
+  {
+    name: 'Worship Night',
+    date: 'First Friday Monthly',
+    time: '7:00 PM - 9:00 PM',
+    badge: 'Worship',
+    badgeClass: 'bg-emerald-500 text-white',
+  },
+]
+
+/* Badge base + default variant + the class override, merged with the repo's
+   cn() — byte-identical to what the reference's Badge renders. */
+const badgeBase =
+  'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium dark:bg-gray-800 dark:text-gray-300'
+const badgeClass = (override: string) => `${badgeBase} ${override}`
+
+const registerCta =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-auto w-full rounded-full bg-primary-500 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-600'
+---
+
+<section id="events" class="bg-gray-50 py-20 dark:bg-navy-900 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-14 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-accent-500">What's Happening</p>
+        <h2 class="mt-2 font-display text-4xl tracking-wide text-gray-900 dark:text-white md:text-5xl">
+          Upcoming Events
+        </h2>
+      </div>
+      <a
+        href="#events"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400"
+      >
+        View All Events
+        <Icon paths={arrowRightPaths} class="h-4 w-4" />
+      </a>
+    </div>
+
+    {/* Featured events */}
+    <div class="grid gap-6 lg:grid-cols-2">
+      {featuredEvents.map((event) => (
+        <article class="group relative overflow-hidden rounded-2xl bg-navy-900">
+          <img
+            src={event.image}
+            alt={event.alt}
+            class="h-64 w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105 lg:h-72"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent"
+            aria-hidden="true"
+          />
+          <span class={badgeClass(event.badgeClass)}>{event.badge}</span>
+          <div class="absolute inset-x-0 bottom-0 p-6">
+            <p class="flex items-center gap-2 text-sm font-medium text-primary-300">
+              <Icon paths={calendarDaysPaths} rects={calendarDaysRects} class="h-4 w-4" />
+              {event.schedule}
+            </p>
+            <h3 class="mt-2 font-display text-3xl tracking-wide text-white">{event.name}</h3>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-white/80">{event.blurb}</p>
+            <a
+              href="#events"
+              class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-primary-300"
+            >
+              {event.linkLabel}
+              <Icon paths={arrowRightPaths} class="h-4 w-4" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    {/* More events */}
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {moreEvents.map((event) => (
+        <article class="group flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-5 transition-all hover:border-primary-200 hover:shadow-lg dark:border-navy-700 dark:bg-navy-800 dark:hover:border-primary-800">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-sm font-semibold text-gray-500 dark:text-gray-400">{event.date}</p>
+            <span class={badgeClass(event.badgeClass)}>{event.badge}</span>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl tracking-wide text-gray-900 dark:text-white">
+              {event.name}
+            </h3>
+            <p class="mt-1 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+              <Icon paths={clockPaths} circles={clockCircles} class="h-4 w-4" />
+              {event.time}
+            </p>
+          </div>
+          <a href="#events" class={registerCta}>
+            Register Now
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

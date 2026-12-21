@@ -1,0 +1,136 @@
+---
+/**
+ * Footer — static chrome: the brand block (Flame tile + "Ignite Youth" →
+ * #home), the ministry blurb, the service-times card (3 Clock rows), the
+ * three nav columns (Get Involved / Resources / Connect — four #home links
+ * each), the Location address (MapPin / Mail / Phone), the © line and the
+ * Component Dock credit. No behaviour — ships as plain markup.
+ */
+import Icon from './Icon.astro'
+import {
+  clockCircles,
+  clockPaths,
+  flamePaths,
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+} from './glyphs'
+
+const serviceTimes = [
+  { day: 'Wednesdays', name: 'Elevate Night', time: '6:30 PM' },
+  { day: 'Sundays', name: 'MS Hangout', time: '9:00 AM' },
+  { day: 'Sundays', name: 'HS Connect', time: '11:00 AM' },
+] as const
+
+const columns = [
+  {
+    title: 'Get Involved',
+    links: ['Upcoming Events', 'Find a Group', 'Volunteer', 'Give'],
+  },
+  {
+    title: 'Resources',
+    links: ['Watch Messages', 'Podcast', 'Devotionals', 'Parent Info'],
+  },
+  {
+    title: 'Connect',
+    links: ['Contact Us', 'Instagram', 'YouTube', 'TikTok'],
+  },
+] as const
+---
+
+<footer class="bg-navy-950 py-16 text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      {/* Brand + service times */}
+      <div class="lg:col-span-2">
+        <a href="#home" class="flex items-center gap-2" aria-label="Ignite Youth home">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-500">
+            <Icon paths={flamePaths} class="h-6 w-6 text-white" />
+          </span>
+          <span class="font-display text-xl font-bold tracking-wide text-white">Ignite Youth</span>
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-gray-400">
+          A Christ-centered youth ministry helping students rise higher together through authentic
+          community and relevant faith.
+        </p>
+
+        <div class="mt-6 space-y-3 rounded-2xl border border-white/10 bg-white/5 p-5">
+          {serviceTimes.map((service) => (
+            <p class="flex items-center gap-3 text-sm">
+              <Icon
+                paths={clockPaths}
+                circles={clockCircles}
+                class="h-4 w-4 shrink-0 text-primary-400"
+              />
+              <span class="w-24 font-semibold text-white">{service.day}</span>
+              <span class="text-gray-400">{service.name}</span>
+              <span class="ml-auto font-semibold text-white">{service.time}</span>
+            </p>
+          ))}
+        </div>
+      </div>
+
+      {columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">
+            {column.title}
+          </h3>
+          <ul class="mt-5 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="text-sm text-gray-400 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+
+      {/* Location */}
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">Location</h3>
+        <address class="mt-5 space-y-3 text-sm not-italic">
+          <p class="flex items-center gap-3">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="h-5 w-5 shrink-0 text-primary-400"
+            />
+            <span>
+              2500 Faith Avenue
+              <br />
+              Riverside, CA 92501
+            </span>
+          </p>
+          <p class="flex items-center gap-3">
+            <Icon paths={mailPaths} rects={mailRects} class="h-5 w-5 shrink-0 text-primary-400" />
+            <a href="mailto:youth@igniteyouth.church" class="transition-colors hover:text-white">
+              youth@igniteyouth.church
+            </a>
+          </p>
+          <p class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-5 w-5 shrink-0 text-primary-400" />
+            <a href="tel:+155****0123" class="transition-colors hover:text-white">
+              (555) 789-0123
+            </a>
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <div class="mt-14 border-t border-white/10 pt-8">
+      <p class="text-sm text-gray-500">
+        © {new Date().getFullYear()} Ignite Youth. All rights reserved.
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

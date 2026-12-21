@@ -1,0 +1,78 @@
+---
+/**
+ * Page shell — two Google Fonts families (Bebas Neue fills --font-display,
+ * Plus Jakarta Sans fills --font-sans), the static document title, and the
+ * section composition. The page ships LIGHT by default (the design is
+ * light-first, so the exported HTML carries no `dark` class); an inline
+ * head script adds the class when the persisted `theme` choice is "dark",
+ * and the Navbar island keeps the class and the stored value in sync.
+ * TWO React islands ship, both client:load: Navbar (drawer + scrolled
+ * state + dark flip) and Groups (filter chips — the band's only state, so
+ * the whole band is the island). Hero, Events, Content, Leaders,
+ * Testimonials, CtaSection and Footer are static `.astro` — the
+ * reference's cards, quotes and stats carry no behaviour, so islanding
+ * them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Events from '../components/Events.astro'
+import Groups from '../components/Groups'
+import Content from '../components/Content.astro'
+import Leaders from '../components/Leaders.astro'
+import Testimonials from '../components/Testimonials.astro'
+import CtaSection from '../components/CtaSection.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Ignite — Youth Ministry Template'
+const description =
+  'Ignite — a free youth ministry landing template with a dark hero, upcoming events, small groups, media content, leaders, testimonials, and CTA band, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      /* Prevent dark-mode flash: light is the DEFAULT experience (the
+         exported document ships no `dark` class); add it only when the
+         persisted choice is "dark" (the reference persists under the
+         `theme` key). */
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors dark:bg-navy-950 dark:text-white">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to content
+    </a>
+    <Navbar client:load />
+    <main id="main" class="flex-1">
+      <Hero />
+      <Events />
+      <Groups client:load />
+      <Content />
+      <Leaders />
+      <Testimonials />
+      <CtaSection />
+    </main>
+    <Footer />
+  </body>
+</html>

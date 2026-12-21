@@ -1,0 +1,125 @@
+---
+/**
+ * Content — static band: the featured message article (seeded 1600×700
+ * photo, white "Featured Message" badge, H3, cyan Play disc, byline) and
+ * the four media cards (type pill with the media icon, duration pill, H4,
+ * blurb). No behaviour — ships as plain markup.
+ */
+import Icon from './Icon.astro'
+import { arrowRightPaths, bookOpenPaths, micPaths, micRects, playPaths } from './glyphs'
+
+const mediaItems = [
+  {
+    title: 'Anxious for Nothing',
+    blurb: 'How to handle stress, worry, and the pressure to be perfect.',
+    type: 'Video',
+    duration: '28:42',
+    icon: 'play',
+    image: 'https://picsum.photos/seed/ignite-8/600/400',
+  },
+  {
+    title: 'Dating, Relationships & Red Flags',
+    blurb: 'Leaders answer your questions about relationships.',
+    type: 'Podcast',
+    duration: '45:00',
+    icon: 'mic',
+    image: 'https://picsum.photos/seed/ignite-9/600/400',
+  },
+  {
+    title: 'Morning Devotional',
+    blurb: 'Start your day right with 5 minutes in the Word.',
+    type: 'Devotional',
+    duration: '5-Day',
+    icon: 'bookOpen',
+    image: 'https://picsum.photos/seed/ignite-10/600/400',
+  },
+  {
+    title: 'Made for More',
+    blurb: "You're not an accident. Discover your God-given purpose.",
+    type: 'Video',
+    duration: '35:20',
+    icon: 'play',
+    image: 'https://picsum.photos/seed/ignite-11/600/400',
+  },
+] as const
+
+/* Badge base + default variant + the class override, merged with the repo's
+   cn() — byte-identical to what the reference's Badge renders. */
+const featuredBadge =
+  'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium dark:bg-gray-800 dark:text-gray-300 w-fit bg-white/15 text-white backdrop-blur'
+---
+
+<section id="media" class="bg-navy-950 py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-14 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-primary-400">Watch & Listen</p>
+        <h2 class="mt-2 font-display text-4xl tracking-wide text-white md:text-5xl">
+          Latest Content
+        </h2>
+      </div>
+      <a
+        href="#media"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-primary-400 transition-colors hover:text-primary-300"
+      >
+        View All
+        <Icon paths={arrowRightPaths} class="h-4 w-4" />
+      </a>
+    </div>
+
+    {/* Featured message */}
+    <article class="group relative mb-6 overflow-hidden rounded-2xl">
+      <img
+        src="https://picsum.photos/seed/ignite-12/1600/700"
+        alt=""
+        class="h-72 w-full object-cover opacity-80 transition-transform duration-300 group-hover:scale-105 lg:h-96"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/60 to-transparent"
+        aria-hidden="true"
+      ></div>
+      <div class="absolute inset-0 flex flex-col justify-end p-6 lg:p-10">
+        <span class={featuredBadge}>Featured Message</span>
+        <h3 class="mt-3 font-display text-4xl tracking-wide text-white lg:text-5xl">
+          Who You Really Are
+        </h3>
+        <p class="mt-2 flex items-center gap-3 text-sm text-white/80">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-500 shadow-lg shadow-primary-500/40">
+            <Icon paths={playPaths} class="h-5 w-5 text-white" />
+          </span>
+          Pastor Tyler · 32:15
+        </p>
+      </div>
+    </article>
+
+    {/* Media grid */}
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {mediaItems.map((item) => (
+        <article class="group overflow-hidden rounded-2xl bg-navy-900 transition-colors hover:bg-navy-800">
+          <div class="relative">
+            <img
+              src={item.image}
+              alt={item.title}
+              class="h-40 w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105"
+            />
+            <span class="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-navy-950/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+              {item.icon === 'play' && <Icon paths={playPaths} class="h-3.5 w-3.5" />}
+              {item.icon === 'mic' && (
+                <Icon paths={micPaths} rects={micRects} class="h-3.5 w-3.5" />
+              )}
+              {item.icon === 'bookOpen' && <Icon paths={bookOpenPaths} class="h-3.5 w-3.5" />}
+              {item.type}
+            </span>
+            <span class="absolute bottom-3 right-3 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur">
+              {item.duration}
+            </span>
+          </div>
+          <div class="p-5">
+            <h4 class="font-display text-xl tracking-wide text-white">{item.title}</h4>
+            <p class="mt-1.5 text-sm leading-relaxed text-white/70">{item.blurb}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

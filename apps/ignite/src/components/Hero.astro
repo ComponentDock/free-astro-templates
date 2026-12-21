@@ -1,0 +1,65 @@
+---
+/**
+ * Hero — static band: seeded 1920×1080 photo under the navy scrim, the
+ * "Wednesdays at 6:30 PM" badge with the orange dot, the gradient H1, the
+ * blurb, the two CTAs (merged ButtonLink class strings, byte-identical to
+ * what the reference's cn() composes) and the translucent stats dl.
+ * No behaviour — ships as plain markup.
+ */
+const stats = [
+  { value: '300+', label: 'Students Weekly' },
+  { value: '25', label: 'Small Groups' },
+  { value: '12', label: 'Leaders' },
+] as const
+
+const primaryCta =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-full bg-primary-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition-colors hover:bg-primary-600'
+const outlineCta =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-transparent dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10'
+---
+
+<section class="relative flex min-h-screen flex-col overflow-hidden bg-navy-950">
+  <img
+    src="https://picsum.photos/seed/ignite-1/1920/1080"
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover opacity-40"
+  />
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-navy-950/60 to-navy-950"
+    aria-hidden="true"
+  ></div>
+  <div class="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+    <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur">
+      <span class="h-2 w-2 rounded-full bg-accent-500" aria-hidden="true"></span>
+      Wednesdays at 6:30 PM
+    </p>
+    <h1 class="max-w-4xl font-display text-7xl leading-none tracking-wide text-white md:text-8xl lg:text-9xl">
+      <span class="bg-gradient-to-r from-primary-400 via-primary-300 to-accent-400 bg-clip-text text-transparent">
+        Rise Higher
+      </span>
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+      You weren't made to do life alone. Find your people, grow your faith, and make an impact.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a href="#events" class={primaryCta}>
+        Join Us Wednesday
+      </a>
+      <a href="#media" class={outlineCta}>
+        Watch Latest Message
+      </a>
+    </div>
+  </div>
+
+  {/* Stats band */}
+  <div class="relative mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <dl class="grid grid-cols-1 gap-6 rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur sm:grid-cols-3">
+      {stats.map((stat) => (
+        <div class="flex flex-col text-center sm:text-left">
+          <dt class="order-2 text-sm font-medium text-white/70">{stat.label}</dt>
+          <dd class="font-display text-5xl tracking-wide text-white">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

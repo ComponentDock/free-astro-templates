@@ -1,0 +1,58 @@
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import Glyph from './Glyph'
+import {
+  calendarDaysPaths,
+  calendarDaysRects,
+  sunCircles,
+  sunPaths,
+  usersPaths,
+} from './glyphs'
+
+describe('Glyph', () => {
+  it('renders a paths-only glyph with the default size', () => {
+    const { container } = render(<Glyph paths={usersPaths} />)
+
+    const svg = container.querySelector('svg')!
+    expect(svg).toHaveClass('h-5 w-5')
+    expect(svg).toHaveAttribute('fill', 'none')
+    expect(svg).toHaveAttribute('stroke', 'currentColor')
+    expect(svg).toHaveAttribute('aria-hidden', 'true')
+    expect(svg.querySelectorAll('path')).toHaveLength(usersPaths.length)
+    expect(svg.querySelectorAll('circle')).toHaveLength(0)
+    expect(svg.querySelectorAll('rect')).toHaveLength(0)
+  })
+
+  it('renders circle bodies with the default and an explicit fill', () => {
+    const { container, rerender } = render(<Glyph paths={sunPaths} circles={sunCircles} />)
+
+    let circles = container.querySelectorAll('circle')
+    expect(circles).toHaveLength(sunCircles.length)
+    expect(circles[0]).toHaveAttribute('fill', 'none')
+
+    rerender(<Glyph circles={[{ cx: '12', cy: '12', r: '4', fill: 'currentColor' }]} paths={[]} />)
+    circles = container.querySelectorAll('circle')
+    expect(circles).toHaveLength(1)
+    expect(circles[0]).toHaveAttribute('fill', 'currentColor')
+    expect(container.querySelectorAll('path')).toHaveLength(0)
+  })
+
+  it('renders rect bodies and honors an explicit className', () => {
+    const { container } = render(
+      <Glyph paths={calendarDaysPaths} rects={calendarDaysRects} className="h-4 w-4" />,
+    )
+
+    const svg = container.querySelector('svg')!
+    expect(svg).toHaveClass('h-4 w-4')
+    expect(svg).not.toHaveClass('h-5 w-5')
+    expect(svg.querySelectorAll('rect')).toHaveLength(calendarDaysRects.length)
+    expect(svg.querySelectorAll('rect')[0]).toHaveAttribute('width', '18')
+  })
+
+  it('passes extra SVG props through to the root element', () => {
+    const { container } = render(<Glyph paths={usersPaths} data-testid="glyph" />)
+
+    expect(screen.getByTestId('glyph')).toBe(container.querySelector('svg'))
+    expect(screen.getByTestId('glyph')).toHaveAttribute('viewBox', '0 0 24 24')
+  })
+})
