@@ -1,0 +1,78 @@
+---
+/**
+ * Page shell — three Google Fonts families via one link, the static document
+ * title, and the section composition. The page ships LIGHT by default (the
+ * design is light-first, so the exported HTML carries no `dark` class); an
+ * inline head script adds the class when the persisted `theme` choice is
+ * "dark", and the Navbar island keeps the class and the stored value in sync.
+ * TWO React islands ship, both client:load: Navbar (drawer + dark flip) and
+ * Faq (single-open accordion). Hero, Features, HowItWorks, Dashboard,
+ * Testimonials, Pricing, CtaSection and Footer are static `.astro` — the
+ * reference's chat input, dashboard tabs and pricing CTAs carry no behaviour,
+ * so islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Features from '../components/Features.astro'
+import HowItWorks from '../components/HowItWorks.astro'
+import Dashboard from '../components/Dashboard.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Pricing from '../components/Pricing.astro'
+import Faq from '../components/Faq'
+import CtaSection from '../components/CtaSection.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Vaultly — AI Financial Advisor'
+const description =
+  'Vaultly — a free AI financial advisor landing template with an AI chat mockup, features grid, how-it-works steps, dashboard preview, testimonials, pricing, FAQ, and CTA band, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      /* Prevent dark-mode flash: light is the DEFAULT experience (the
+         exported document ships no `dark` class); add it only when the
+         persisted choice is "dark" (the reference persists under the
+         `theme` key). */
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors dark:bg-gray-950 dark:text-white">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to content
+    </a>
+    <Navbar client:load />
+    <main id="main" class="flex-1">
+      <Hero />
+      <Features />
+      <HowItWorks />
+      <Dashboard />
+      <Testimonials />
+      <Pricing />
+      <Faq client:load />
+      <CtaSection />
+    </main>
+    <Footer />
+  </body>
+</html>

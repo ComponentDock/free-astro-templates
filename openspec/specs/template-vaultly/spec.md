@@ -37,7 +37,7 @@ section-for-section.
   testimonial avatars are gradient initials. No seeded photos ship.
 - **Section order (1:1, from the React reference):**
   1. Header (island): fixed translucent `header` (`fixed left-0 right-0
-     top-0 z-50 border-b bg-white/80 backdrop-blur-lg`) — Bot mark in a
+top-0 z-50 border-b bg-white/80 backdrop-blur-lg`) — Bot mark in a
      purple→teal gradient tile + "Finley" wordmark → `#home`; four desktop
      links (`hidden lg:flex`): Features / How It Works / Pricing / About;
      right cluster: dark-mode toggle (`aria-label="Toggle dark mode"`,
@@ -83,7 +83,7 @@ section-for-section.
      Dividend +$128.40).
   6. Testimonials (`#testimonials`, static): H2 "Loved by 150,000+
      Users", sub; 3 cards (5 amber stars with `aria-label="5 out of 5
-     stars"`, quote with curly quotes, gradient initials avatar) — Sarah
+stars"`, quote with curly quotes, gradient initials avatar) — Sarah
      Chen (Small Business Owner), Marcus Johnson (Software Engineer),
      Emily Rodriguez (First-Time Homebuyer).
   7. Pricing (`#pricing`, static): H2 "Simple, Transparent Pricing", sub;

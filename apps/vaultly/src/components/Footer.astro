@@ -1,0 +1,82 @@
+---
+/**
+ * Footer — static `.astro`: the brand block with the SEC-registration risk
+ * note, four link columns of dead `href="#"` placeholders (exactly as in
+ * the reference), the copyright line and the Component Dock credit. No
+ * behaviour in the reference, so no island ships here.
+ */
+import Icon from './Icon.astro'
+import { botPaths, botRects } from './glyphs'
+
+const columns = [
+  {
+    title: 'Product',
+    links: ['Features', 'How It Works', 'Pricing', 'FAQ'],
+  },
+  {
+    title: 'Company',
+    links: ['About Us', 'Our Team', 'Careers', 'Contact'],
+  },
+  {
+    title: 'Resources',
+    links: ['Blog', 'Help Center', 'API Docs', 'Community'],
+  },
+  {
+    title: 'Legal',
+    links: ['Privacy Policy', 'Terms of Service', 'Disclosures', 'Security'],
+  },
+] as const
+---
+
+<footer class="border-t border-gray-200 bg-gray-50 py-16 dark:border-gray-800 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-6">
+      <div class="lg:col-span-2">
+        <a href="#home" class="flex items-center gap-2" aria-label="Finley home">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-secondary-500">
+            <Icon paths={botPaths} rects={botRects} class="h-5 w-5 text-white" />
+          </span>
+          <span class="font-display text-xl font-bold text-gray-900 dark:text-white">Finley</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+          Your personal AI financial advisor. Smart, secure, and always on — helping you build
+          wealth one goal at a time.
+        </p>
+        <p class="mt-4 text-xs leading-relaxed text-gray-500 dark:text-gray-500">
+          Finley Advisors LLC, an SEC-registered investment advisor. Investing involves risk,
+          including the possible loss of principal.
+        </p>
+      </div>
+
+      {columns.map((column) => (
+        <div>
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
+            {column.title}
+          </h3>
+          <ul class="mt-4 space-y-2.5">
+            {column.links.map((label) => (
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-gray-600 transition-colors hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14 border-t border-gray-200 pt-6 dark:border-gray-800">
+      <p class="text-xs text-gray-500 dark:text-gray-500">© 2026 Finley. All rights reserved.</p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

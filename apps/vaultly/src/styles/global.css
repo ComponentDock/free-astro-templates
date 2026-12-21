@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand ramps.
+
+   This design's brand IS the primary purple ramp (600 #6d49f4 buttons, logo
+   tile, gradient start, 700 #5b3ee0 hover, 800/900/950 the deep navy-purple
+   dark-mode backgrounds) with a secondary teal ramp (500 #00978a accents and
+   success figures, 700 #00756a hover text, 100 #ccf2ef pill backgrounds) —
+   all re-declared 1:1 over the shared packages/ui scale in the app block,
+   exactly like the reference's `@theme` block. Type: Inter (body),
+   Plus Jakarta Sans (display) and JetBrains Mono (numeric/dashboard
+   figures) in the page's one Google Fonts link. */
+@theme static {
+  --color-primary-50: #f5f3fe;
+  --color-primary-100: #ebe7fd;
+  --color-primary-200: #d9d1fb;
+  --color-primary-300: #bcadf8;
+  --color-primary-400: #9a85f6;
+  --color-primary-500: #7a5cf5;
+  --color-primary-600: #6d49f4;
+  --color-primary-700: #5b3ee0;
+  --color-primary-800: #260c66;
+  --color-primary-900: #11023a;
+  --color-primary-950: #0b0324;
+
+  --color-secondary-100: #ccf2ef;
+  --color-secondary-300: #33b3a9;
+  --color-secondary-500: #00978a;
+  --color-secondary-700: #00756a;
+  --color-secondary-900: #00322d;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
