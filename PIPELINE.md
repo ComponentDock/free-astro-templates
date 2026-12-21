@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 139 (2026-12-21). Iteration 0 = bootstrap (reference port
+- **Iteration:** 140 (2026-12-21). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -69,11 +69,151 @@
   `apps/sooth`; iteration 133 = `apps/hush`; iteration 134 =
   `apps/coverly`; iteration 135 = `apps/aegis`; iteration 136 =
   `apps/moda`; iteration 137 = `apps/helios`; iteration 138 =
-  `apps/treadly`; iteration 139 = `apps/gleam`.
-- **Current template:** `apps/gleam` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/treadly`; iteration 139 = `apps/gleam`; iteration 140 =
+  `apps/movere`.
+- **Current template:** `apps/movere` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-21, iteration 139 — `apps/gleam`)
+## Last gates (measured 2026-12-21, iteration 140 — `apps/movere`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 141 passed, 0 failed (all previous specs + `template-movere`)                                                                                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; movere = 31 files) | 141 apps × 0 errors / 0 warnings / 0 hints inside the gate; movere's line = `Result (31 files)` 0/0/0 at 03:15:01                                                                                                                                                          |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate + standalone re-run on the final tree (`LINT_EXIT=0`)                                                                                                                                                                                               |
+| Tests + coverage | `npx vitest run`                                           | 567 test files, 2972/2972 passed; coverage statements 100% (5923/5923), branches 100% (2607/2607), functions 100% (2763/2763), lines 100% (5412/5412) — "No files with missing coverage", 443 files fully covered, 1 empty file skipped, Duration 671.66s (Start 03:46:14) |
+| Build            | `npm run build`                                            | exit 0; all 141 apps built (`find apps -path '*/dist/index.html'` = 141); `apps/movere` 1 page → `dist/index.html` (76,643 B) + CSS 38,083 B                                                                                                                               |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 02:58:30` → `GATE_END 03:57:26` ≈ 58.9 min — the lockfile
+change (the new workspace + zod) re-triggered Vite's dependency
+re-optimization per app, so the check phase alone took ~30 min for the
+141 apps; vitest `Start 03:46:14`, `Duration 671.66s`). The FIRST gate
+attempt passed — no gate was ever weakened or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file, the
+spec's checklist) was edited during / after the gate; none of the four
+gates reads those files. Standalone re-runs after the gate: `npx
+eslint .` = exit 0, `npx openspec validate --specs` = 141 passed / 0
+failed, `npx prettier --check` on apps/movere + the spec + TEMPLATES.md
+
+- README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+  = 141, the lockfile registers the workspace (`grep -c 'apps/movere'
+package-lock.json` = 2), provenance sweeps `grep -ri colorlib
+apps/movere` (excl. node_modules/dist/.astro) = **0 hits** / `grep -rin
+swiftmove apps/movere` = **0 hits** / filename sweep for `colorlib` /
+  `swiftmove` = **0 files**.
+
+Movere's nine test files (40 tests): the eight island files (Glyph 4 +
+Navbar 6 + Reveal 5 + RotatingWord 3 + StatsBand 4 + Testimonials 4 +
+QuoteForm 6 + Faq 2 = **34 island tests**) ran **34/34 on the first
+execution** (the port tracked the React reference's already-proven
+component shapes, including the SSR-guarded `movere-dark` localStorage
+initializer and the `SubmitEvent<HTMLFormElement>` form handler); the
+build-output test (**6 tests**) ran **5/6 on its first execution** —
+one needle was a measurement gap in my own census (`Years Experience`
+ships twice: the hero stat + the stats-band label, not once), corrected
+to the measured value before the gate → **6/6**. Every other assertion
+was pre-measured with scratch census scripts against the real `dist/`
+(`movere-census.mjs` landmark / heading / island / SSR-state / copy /
+anchor / entity / reveal / CSS / geometry censuses plus a probe script)
+before the file was written. Movere-only coverage
+(`--coverage.include='apps/movere/src/**'`): 100% ×4 (statements
+179/179, branches 81/81, functions 64/64, lines 168/168), "No files
+with missing coverage", 9 files fully covered — measured before the
+gate and re-confirmed after the Prettier pass (40/40 on the rebuilt
+tree).
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+build-output `Years Experience` needle above — corrected to the
+measured 2, never asserted at the predicted 1; (2) `Footer.astro`
+initially used `mailRects` without importing it — caught by inspection
+before the first `astro check` run; (3) `Services.astro`'s card data
+array needed an explicit `Service` interface (the truck/route entries
+carry `circles`, the others do not) or `service.circles` would not have
+type-checked — authored before the first check; (4) Prettier reformatted
+`ServiceAreas.astro`, `Services.astro` and the spec before the feature
+commit, so the app was rebuilt and its tests re-run (40/40, 100% ×4)
+before the gate; (5) the quote form was authored directly on zod v4's
+`z.email({ message })` + `result.error.issues` mapping instead of the
+reference's deprecated `z.string().email(...)` / `error.flatten()`, so
+`astro check` shipped 0 hints from the first run (the messages are
+identical).
+
+Iteration 140 build-output facts (assertions vs the real `dist/`,
+measured with scratch census scripts before the test was written):
+
+- Exactly **SIX `client:load` islands** ship (Navbar, RotatingWord,
+  StatsBand, Testimonials, QuoteForm, Faq) — `astro-island` =
+  `client="load"` = `props="{}"` = `component-export="default"` = 6,
+  each island's named chunk appears **1×** (`/_astro/Navbar.` …
+  `/_astro/Faq.` + the shared `/_astro/client.` ×6); `&quot;` = **36**
+  = six opts JSONs × 6 (no authored entity inside any island's props).
+- SSR states: `role="status"` / `role="alert"` = **0** (client-only
+  confirmation); `aria-expanded="false"` = 5 (hamburger + 4 closed FAQ
+  panels) / `"true"` = 1 (FAQ panel 0 ships open); `aria-current`
+  "true" = 1 / "false" = 5 (six testimonial dots); `aria-live="polite"`
+  = 1 (the quote blockquote); closed hamburger `d="M4 5h16"` = 1 / X
+  `d="M18 6 6 18"` = 0; Moon ships (`M20.985 12.486` = 1) with no Sun
+  (`M12 2v2` = 0, `cx="12" cy="12" r="4"` = 0); `id="mobile-menu"` = 1;
+  the quote form ships its unvalidated shell (`noValidate` = 1, 4
+  `<option>`s, `rows="4"`, 3 unchecked checkboxes); the counters SSR at
+  zero (`>0<!-- -->+<` ×3, `>0<!-- -->%<` ×1 — the ref callback never
+  runs during prerender); the hero ships `Fast &amp; Reliable`; the
+  carousel ships page 1 only (Jennifer Martinez 1 / David Hoffman 0,
+  `>JM<` 1); FAQ panels 1 and 4 ship `class="px-5 hidden"`; the inline
+  prevent-flash script references `movere-dark` exactly once.
+- Landmarks/headings: **10 `<section>`** tags with ids in document order
+  = `home`, `about`, `services`, `how-it-works`, `areas`, `pricing`,
+  `testimonials`, `quote`, `faq` (the CTA band carries none; the footer
+  carries `id="contact"` on `<footer>`), `<header>`/`<main>`/`<footer>`
+  = 1 each, `<nav>` = **4** (navbar island + the footer's three column
+  navs), `aria-label="Main"` = 1, skip link → `#main`, h1 = 1
+  ("Moving Made Fast &amp; Reliable"), h2 = **8** in the reference's
+  order, h3 = **21** (6 services + 4 steps + 2 area cards + 3 pricing
+  tiers + 3 quote sidebar cards + 3 footer columns).
+- Anchor census: `href="#"` = **0**, `target="_blank"` = 0, `mailto:` =
+  0, `tel:` = 3 (hero + CTA band + quote sidebar); the map is `main` 1,
+  `home` 13, `about` 3, `services` 5, `how-it-works` 3, `areas` 2,
+  `pricing` 3, `testimonials` 3, `quote` 12, `contact` 2, `faq` 1;
+  `href="https://www.componentdock.com/"` = 1 (the credit is the only
+  external anchor besides the fonts).
+- Entity profile: exactly **7 `&amp;`** (meta description, hero badge,
+  footer blurb, "Trucks & Vehicles", the rotating word, and two in the
+  quote form — "Packing & Unpacking", "Licensed & insured"); the fonts
+  href keeps its raw `&display=swap` (= 1, `&amp;display=swap` = 0, 2
+  preconnects); the active testimonial's curly quotes ship as literal
+  `“`/`”` = 1 each (React SSR decodes the authored entities —
+  `&ldquo;`/`&rdquo;` = 0); `&#39;` / `&#x27;` / `&rsquo;` = **0** with
+  raw `'` = **6** (the inline head script's four literals + the bundled
+  reveal script's `'[data-reveal]'` pair).
+- Images: **1 `<img>`, all `picsum.photos/seed/movere-1/640/560`,
+  `loading="lazy"` = 1** — the reference authors one hero photo.
+- Reveal: `data-reveal` = **20** (19 `Reveal.astro` blocks — services 7
+  - how-it-works 5 + areas 3 + pricing 4 — + the selector inside the
+    page script); `translate-y-6 opacity-0` = **22** (19 static + the
+    islands' 3 React `Reveal` wrappers — testimonials 2 + FAQ 1);
+    `translate-y-0 opacity-100` = 0; `transition-delay:` = **12** (11
+    authored static delays + the testimonial card's React delay — blocks
+    with delay 0 render no style); `[data-reveal]` = 1.
+- Copy (measured): `Movere home` = `>Movere<` = 2 each, `Free Quote` =
+  6 (navbar ×2 + quote kicker + three "Get Free Quote"s), `Get Free
+Quote` = 3, `Get Exact Quote` = 3, `Most Popular` = 1, `$299` /
+  `$599` / `$999` = 1 each, `Specialty Items` = 2, `Years Experience`
+  = 2, `© 2026 Movere. All rights reserved.` = 1, `Privacy Policy` /
+  `Terms of Service` / `Style Guide` = 2 each (column + bottom bar),
+  `More templates at` joined as `More templates at<a` = 1 /
+  `>Component Dock</a>` = 1.
+- Geometry: **59 `<svg>` / 95 `<path>` / 18 `<circle>` / 1 `<rect>`**
+  (the footer Mail body) — all inlined via `Glyph` (islands) /
+  `Icon.astro` (static), no icon package; the 22 lucide geometries were
+  extracted from the reference repo's `lucide-react` ESM modules.
+- CSS (38,083 B): the blue ramp ships `static` (`#2563eb` ×3,
+  `#eff6ff`), the orange accent (`#f97316` ×3, `#ea580c`), the shared
+  indigo (`#6366f1` / `#4f46e5` / `#4338ca`) **absent**, `Outfit`
+  present, `.text-gradient` present, class-based `.dark` rules = 114.
+
+## Previous gates (measured 2026-12-21, iteration 139 — `apps/gleam`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

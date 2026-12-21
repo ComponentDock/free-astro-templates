@@ -398,27 +398,27 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Spec written before implementation (this file)
-- [ ] Island tests at 100% coverage (Glyph, Navbar, Reveal,
+- [x] Spec written before implementation (this file)
+- [x] Island tests at 100% coverage (Glyph, Navbar, Reveal,
       RotatingWord, StatsBand, Testimonials, QuoteForm, Faq)
-- [ ] Build-output test asserts the exported `dist/index.html` contains
+- [x] Build-output test asserts the exported `dist/index.html` contains
       the required sections and the Component Dock footer link
-- [ ] Section order matches the reference 1:1 (navbar → hero → stats →
+- [x] Section order matches the reference 1:1 (navbar → hero → stats →
       services → how it works → areas → pricing → testimonials → quote
       → FAQ → CTA → footer)
-- [ ] Brand tokens in `@theme static`: blue primary `#eff6ff` →
+- [x] Brand tokens in `@theme static`: blue primary `#eff6ff` →
       `#172554` (600 `#2563eb`) + orange accent (500 `#f97316`),
       Outfit 300–800, pill CTAs, `text-gradient` utility
-- [ ] Seeded picsum photography (1 image: hero)
-- [ ] SIX `client:load` islands (Navbar, RotatingWord, StatsBand,
+- [x] Seeded picsum photography (1 image: hero)
+- [x] SIX `client:load` islands (Navbar, RotatingWord, StatsBand,
       Testimonials, QuoteForm, Faq); Hero, Services, HowItWorks,
       ServiceAreas, Pricing, CtaBand and Footer are static `.astro`
-- [ ] Static bands' scroll reveal via `Reveal.astro` + one bundled page
+- [x] Static bands' scroll reveal via `Reveal.astro` + one bundled page
       script; the island content keeps the React `Reveal`
-- [ ] Dark-mode toggle + `dark:` variants + prevent-flash inline script;
+- [x] Dark-mode toggle + `dark:` variants + prevent-flash inline script;
       light ships by default
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] `npx openspec validate --specs` passes for `template-movere`
+- [x] `npx openspec validate --specs` passes for `template-movere`
