@@ -1,0 +1,33 @@
+---
+/**
+ * TopBar — the dark blue utility strip above the navbar: phone + opening
+ * hours on the left, the emergency hotline on the right. Static, no JS.
+ */
+import Icon from './Icon.astro'
+import { clockCircles, clockPaths, phonePaths, triangleAlertPaths } from './glyphs'
+---
+
+<div class="bg-primary-900 text-white">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 text-xs font-medium sm:text-sm lg:px-8">
+    <div class="flex items-center gap-4 sm:gap-6">
+      <a
+        href="tel:+155****4567"
+        class="flex items-center gap-1.5 transition-colors hover:text-primary-200"
+      >
+        <Icon paths={phonePaths} class="h-3.5 w-3.5" />
+        (555) 123-4567
+      </a>
+      <span class="hidden items-center gap-1.5 text-primary-200 md:flex">
+        <Icon paths={clockPaths} circles={clockCircles} class="h-3.5 w-3.5" />
+        Mon-Fri: 8:00 AM - 6:00 PM
+      </span>
+    </div>
+    <a
+      href="tel:+155****0000"
+      class="flex items-center gap-1.5 font-semibold transition-colors hover:text-accent-300"
+    >
+      <Icon paths={triangleAlertPaths} class="h-3.5 w-3.5 text-accent-400" />
+      Emergency: (555) 911-0000
+    </a>
+  </div>
+</div>

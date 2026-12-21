@@ -1,0 +1,117 @@
+---
+/**
+ * Page shell — Inter via one Google Fonts link, the static document title,
+ * and the section composition. The page ships LIGHT by default (the design
+ * is light-first, so the exported HTML carries no `dark` class); an inline
+ * head script adds the class when a persisted `cura-dark` choice opted into
+ * dark mode, and the Navbar island keeps the class and the stored value in
+ * sync. SIX React islands ship, all client:load: Navbar (drawer + dark
+ * flip), Slider (dot carousel), Booking (form validation), Contact (form
+ * validation), CookieConsent and BackToTop. TopBar, Hero, Services,
+ * Doctors, Emergency, Testimonials, Insurance, About and Footer are static
+ * `.astro`. The bundled script at the end of `<body>` drives the scroll
+ * reveal of the Testimonials band (`Reveal.astro` → `data-reveal`); the
+ * islands own their DOM and the script never touches them.
+ */
+import '../styles/global.css'
+import TopBar from '../components/TopBar.astro'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Slider from '../components/Slider'
+import Services from '../components/Services.astro'
+import Doctors from '../components/Doctors.astro'
+import Booking from '../components/Booking'
+import Emergency from '../components/Emergency.astro'
+import Reveal from '../components/Reveal.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Insurance from '../components/Insurance.astro'
+import About from '../components/About.astro'
+import Contact from '../components/Contact'
+import Footer from '../components/Footer.astro'
+import CookieConsent from '../components/CookieConsent'
+import BackToTop from '../components/BackToTop'
+
+const title = 'Cura — Healthcare Center'
+const description =
+  'Cura — a free healthcare center landing template with appointment booking, doctor profiles, emergency hotline, patient testimonials, insurance info, and contact form, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      /* Prevent dark-mode flash: light is the DEFAULT experience (the
+         exported document ships no `dark` class); add it only when the
+         persisted choice opted into dark mode. */
+      try {
+        if (localStorage.getItem('cura-dark') === '1') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-gray-900 transition-colors dark:bg-gray-950 dark:text-white">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to content
+    </a>
+    <TopBar />
+    <Navbar client:load />
+    <main id="main" class="flex-1">
+      <Hero />
+      <Slider client:load />
+      <Services />
+      <Doctors />
+      <Booking client:load />
+      <Emergency />
+      <Reveal>
+        <Testimonials />
+      </Reveal>
+      <Insurance />
+      <About />
+      <Contact client:load />
+    </main>
+    <Footer />
+    <CookieConsent client:load />
+    <BackToTop client:load />
+    <script>
+      // Scroll-reveal for the static bands: every [data-reveal] block starts
+      // hidden (translate-y-6 opacity-0) and fades up the first time it
+      // intersects the viewport. With no IntersectionObserver the content is
+      // revealed immediately, matching the reference. The islands' DOM is
+      // never tagged data-reveal, so the script never touches hydration.
+      const revealables = document.querySelectorAll<HTMLElement>('[data-reveal]')
+      const reveal = (element: HTMLElement) => {
+        element.classList.remove('translate-y-6', 'opacity-0')
+        element.classList.add('translate-y-0', 'opacity-100')
+      }
+      if (typeof IntersectionObserver === 'undefined') {
+        revealables.forEach(reveal)
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              reveal(entry.target as HTMLElement)
+              observer.unobserve(entry.target)
+            }
+          }
+        })
+        revealables.forEach((element) => observer.observe(element))
+      }
+    </script>
+  </body>
+</html>

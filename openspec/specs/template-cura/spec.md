@@ -38,7 +38,7 @@ section-for-section.
      hours "Mon-Fri: 8:00 AM - 6:00 PM" left, "Emergency: (555)
      911-0000" with warning icon right.
   2. Navbar (island): sticky white `header` (`top-0 z-40 border-b
-     bg-white/90 backdrop-blur-lg`) — Cross tile + "Cura" wordmark with
+bg-white/90 backdrop-blur-lg`) — Cross tile + "Cura" wordmark with
      the "HEALTHCARE CENTER" tagline → `#home`; five desktop links
      (`lg:flex`): Home (`aria-current="page"`) / Services / Doctors /
      About / Contact; right cluster: dark-mode toggle
@@ -100,8 +100,8 @@ section-for-section.
       "HEALTHCARE CENTER" + blurb), Quick Links (Services / Doctors /
       About / Contact), Contact (phone / address / hours), Emergency
       Hotline (rose CTA), bottom bar "© 2026 Cura. All rights reserved."
-      + Privacy Policy / Terms of Service, then the Component Dock credit
-      line.
+      - Privacy Policy / Terms of Service, then the Component Dock credit
+        line.
   - Extras: skip-to-content link (first focusable element), back-to-top
     floating button (island), cookie banner (island, repo standard),
     class-based dark mode persisted to `cura-dark`, scroll-reveal of the

@@ -1,0 +1,122 @@
+---
+/**
+ * Footer — dark grey footer: brand column (Cross tile + "Cura" +
+ * "HEALTHCARE CENTER" tagline + blurb), Quick Links, Contact (phone /
+ * address / hours), Emergency Hotline (rose CTA), the bottom bar
+ * (copyright + Privacy Policy / Terms of Service) and the Component Dock
+ * credit line. Static, no JS.
+ */
+import Icon from './Icon.astro'
+import {
+  clockCircles,
+  clockPaths,
+  crossPaths,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+} from './glyphs'
+
+const quickLinks = [
+  { label: 'Services', href: '#services' },
+  { label: 'Doctors', href: '#doctors' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+] as const
+---
+
+<footer class="bg-gray-950 text-gray-400">
+  <div class="mx-auto max-w-7xl px-4 py-14 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="#home" class="flex items-center gap-2.5" aria-label="Cura home">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600 text-white">
+            <Icon paths={crossPaths} class="h-5 w-5" />
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="text-xl font-extrabold tracking-tight text-white">Cura</span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-500">
+              Healthcare Center
+            </span>
+          </span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed">
+          Compassionate, patient-centered healthcare delivered by board-certified physicians at
+          state-of-the-art facilities — for over 25 years.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Quick Links</h3>
+        <ul class="mt-4 space-y-2.5">
+          {quickLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm transition-colors hover:text-primary-400">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Contact</h3>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-center gap-2.5">
+            <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-primary-400" />
+            <a href="tel:+155****4567" class="transition-colors hover:text-primary-400">
+              (555) 123-4567
+            </a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="h-4 w-4 shrink-0 text-primary-400"
+            />
+            123 Wellness Avenue, Springfield
+          </li>
+          <li class="flex items-center gap-2.5">
+            <Icon
+              paths={clockPaths}
+              circles={clockCircles}
+              class="h-4 w-4 shrink-0 text-primary-400"
+            />
+            Mon-Fri: 8:00 AM - 6:00 PM
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Emergency Hotline</h3>
+        <p class="mt-4 text-sm leading-relaxed">
+          Need urgent help outside office hours? Our emergency line is available 24/7.
+        </p>
+        <a
+          href="tel:+155****0000"
+          class="mt-4 inline-block rounded-xl bg-accent-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-accent-600"
+        >
+          (555) 911-0000
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-800">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs sm:flex-row lg:px-8">
+      <p>© 2026 Cura. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="#home" class="transition-colors hover:text-primary-400">
+          Privacy Policy
+        </a>
+        <a href="#home" class="transition-colors hover:text-primary-400">
+          Terms of Service
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

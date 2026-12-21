@@ -1,0 +1,66 @@
+---
+/**
+ * Doctors — `#doctors`, grey band: pill badge, H2, description and the
+ * four doctor cards (photo, name, specialty, credentials pill).
+ * Static, no JS.
+ */
+const doctors = [
+  {
+    name: 'Dr. Sarah Mitchell',
+    specialty: 'Cardiologist',
+    credentials: 'Board Certified · 15+ Years',
+    src: 'https://picsum.photos/seed/cura-doc-1/400/480',
+  },
+  {
+    name: 'Dr. James Okafor',
+    specialty: 'Neurologist',
+    credentials: 'Board Certified · 12+ Years',
+    src: 'https://picsum.photos/seed/cura-doc-2/400/480',
+  },
+  {
+    name: 'Dr. Emily Chen',
+    specialty: 'Pediatrician',
+    credentials: 'Board Certified · 10+ Years',
+    src: 'https://picsum.photos/seed/cura-doc-3/400/480',
+  },
+  {
+    name: 'Dr. David Alvarez',
+    specialty: 'Orthopedic Surgeon',
+    credentials: 'Fellowship Trained · 18+ Years',
+    src: 'https://picsum.photos/seed/cura-doc-4/400/480',
+  },
+] as const
+---
+
+<section id="doctors" class="bg-gray-50 py-16 lg:py-24 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="inline-flex items-center rounded-full bg-primary-100 px-4 py-1.5 text-sm font-semibold text-primary-800 dark:bg-primary-900/50 dark:text-primary-200">
+        Our Team
+      </span>
+      <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+        Meet Our Doctors
+      </h2>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        A team of board-certified specialists dedicated to providing compassionate, evidence-based
+        care.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {doctors.map((doctor) => (
+        <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+          <img src={doctor.src} alt={doctor.name} class="aspect-[5/6] w-full object-cover" />
+          <div class="p-5">
+            <h3 class="text-base font-bold text-gray-900 dark:text-white">{doctor.name}</h3>
+            <p class="mt-0.5 text-sm font-semibold text-accent-600 dark:text-accent-400">
+              {doctor.specialty}
+            </p>
+            <span class="mt-3 inline-flex items-center rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
+              {doctor.credentials}
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

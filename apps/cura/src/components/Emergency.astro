@@ -1,0 +1,41 @@
+---
+/**
+ * Emergency — the dark blue band between booking and testimonials: rose
+ * siren tile, "24/7 Emergency Care" heading, blurb, the hotline as a big
+ * link, and the rose "Call Emergency Line" CTA. Static, no JS.
+ */
+import Icon from './Icon.astro'
+import { phonePaths, sirenPaths } from './glyphs'
+---
+
+<section aria-label="Emergency care" class="bg-primary-900 py-16 lg:py-20 dark:bg-primary-950">
+  <div class="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 text-center lg:flex-row lg:justify-between lg:px-8 lg:text-left">
+    <div class="flex flex-col items-center gap-5 sm:flex-row lg:items-start">
+      <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent-500/20 text-accent-400">
+        <Icon paths={sirenPaths} class="h-7 w-7" />
+      </span>
+      <div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          24/7 Emergency Care
+        </h2>
+        <p class="mt-2 max-w-xl text-gray-300">
+          Immediate medical attention when you need it most. Call our hotline any time — a trained
+          coordinator answers around the clock.
+        </p>
+        <a
+          href="tel:+155****0000"
+          class="mt-4 inline-block text-3xl font-extrabold tracking-tight text-white transition-colors hover:text-accent-300"
+        >
+          (555) 911-0000
+        </a>
+      </div>
+    </div>
+    <a
+      href="tel:+155****0000"
+      class="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 text-sm font-medium text-white shadow-lg shadow-accent-500/30 transition-colors hover:bg-accent-600"
+    >
+      <Icon paths={phonePaths} class="h-4 w-4" />
+      Call Emergency Line
+    </a>
+  </div>
+</section>
