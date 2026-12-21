@@ -71,11 +71,193 @@
   `apps/moda`; iteration 137 = `apps/helios`; iteration 138 =
   `apps/treadly`; iteration 139 = `apps/gleam`; iteration 140 =
   `apps/movere`; iteration 141 = `apps/seacliff`; iteration 142 =
-  `apps/airwave`; iteration 143 = `apps/cura`.
-- **Current template:** `apps/cura` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/airwave`; iteration 143 = `apps/cura`; iteration 144 =
+  `apps/roamly`.
+- **Current template:** `apps/roamly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-21, iteration 143 — `apps/cura`)
+## Last gates (measured 2026-12-21, iteration 144 — `apps/roamly`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 145 passed, 0 failed (all previous specs + `template-roamly`)                                                                                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; roamly = 27 files) | 145 apps × 0 errors / 0 warnings / 0 hints inside the gate (no non-zero diagnostic line anywhere in the log); roamly's line = `Result (27 files)` 0/0/0 at 16:22:29                                                                                                        |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .` at line 1758, no diagnostics; the run continued straight to build)                                                                                                                                                                    |
+| Tests + coverage | `npx vitest run`                                           | 605 test files, 3149/3149 passed; coverage statements 100% (6534/6534), branches 100% (2875/2875), functions 100% (2965/2965), lines 100% (5992/5992) — "No files with missing coverage", 481 files fully covered, 1 empty file skipped, Duration 583.81s (Start 16:46:23) |
+| Build            | `npm run build`                                            | exit 0; all 145 apps built (`page(s) built` = 145, `find apps -path '*/dist/index.html'` = 145); `apps/roamly` 1 page → `dist/index.html` (69,887 B) + CSS 37,047 B (build line 16:42:48)                                                                                  |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 16:00:18` → `GATE_END 16:56:08` = **55.8 min** — check
+16:00:18 → 16:33:58 (roamly's diagnostics at 16:22:29, the last app
+zest at 16:33:58), lint ~1.5 min, build 16:35:35 → 16:46:21 (roamly
+built 16:42:48), vitest `Start 16:46:23`, `Duration 583.81s`). The
+FIRST gate attempt passed — no gate was ever weakened, skipped or
+re-run. The lockfile change (the new workspace) re-triggered Vite's
+dependency re-optimization per app, which is why check took ~34 min.
+Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status,
+this file, the spec's checklist) was edited after the gate; none of
+the four gates reads those files. Standalone re-runs after the gate:
+`npx eslint .` = exit 0, `npx openspec validate --specs` = 145 passed
+/ 0 failed, `npx prettier --check` on apps/roamly + the spec +
+TEMPLATES.md + README.md = clean, `find apps -path '*/dist/index.html'`
+= 145, the lockfile registers the workspace (`grep -c 'apps/roamly'
+package-lock.json` = 2), provenance sweeps `grep -ri colorlib
+apps/roamly` (excl. node_modules/dist/.astro) = **0 hits** /
+`grep -riE 'wanderlust' apps/roamly` = **0 hits** / the same sweep over
+`apps/roamly/dist` = **0 hits** / filename sweep for `colorlib` /
+`wanderlust` = **0 files**.
+
+Roamly's seven test files (**33 tests**): the six island files (Glyph 4 +
+Navbar 9 + SearchWidget 4 + Newsletter 3 + CookieConsent 5 + BackToTop 2
+= **27 island tests**) ran **27/27 on the first execution** (the port
+tracked the React reference's already-proven component shapes), plus the
+build-output test (**6 tests**) which ran **5/6 on its first execution**
+— the one failure was a bug in my own test code (`html.match(...)` returns
+`null` for zero matches, which `toHaveLength` rejects), fixed with `?? []`
+before the gate, with every assertion itself pre-measured against the
+real `dist/` → **6/6**. Roamly-only coverage
+(`npx vitest run apps/roamly --coverage.include='apps/roamly/src/**'`):
+**100% ×4** (statements 126/126, branches 48/48, functions 42/42, lines
+122/122) across 7 files (glyphs.ts + 6 island modules), "No files with
+missing coverage" — measured before the gate and re-confirmed on the
+final tree.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+first `astro check` reported 4 hints — `FormEvent` is deprecated in the
+React 19 types in `SearchWidget.tsx` and `Newsletter.tsx`; the first fix
+attempt used the DOM global `SubmitEvent` (2 errors: "not generic"),
+corrected to React's generic `SubmitEvent<HTMLFormElement>` imported from
+`react` (the iteration-136/137 pattern) → 0/0/0; (2) a census-driven
+fidelity bug: the Calendar icons in the search widget (×2) and the tour
+cards (×1) shipped without their `<rect>` bodies (lucide's Calendar has
+one) — `calendarRects` added to those renders, geometry census corrected
+to 8 rects before the first build-output run; (3) the build-output
+null-match bug above; (4) Prettier reformatted the spec (8 lines) and the
+app before the feature commit, so `astro check` (27 files, 0/0/0), `astro
+build` and the 33-test suite were re-run on the formatted tree before
+`ed7f833` and before the gate.
+
+Iteration 144 build-output facts (assertions vs the real `dist/`,
+pre-measured with scratch censuses `roamly-census.mjs` /
+`roamly-probe.mjs` / `roamly-needles.mjs`): light-first `<html
+lang="en">` with no `dark` class; title `Roamly — Travel Agency`; 1
+`<header>` / 1 `<main>` / 1 `<footer>` / 1 `<nav>`; **6 `<section>`**
+(ids `home, destinations, tours, about, testimonials, contact` — the
+testimonials band also carries `aria-label="Traveler testimonials"`); 1
+h1 `Discover Your Next Adventure` (gradient span intact), 5 h2 in the
+reference's order (Explore the World, Unforgettable Experiences, Travel
+with Confidence, What Our Travelers Say, Ready for Your Next Adventure?),
+20 h3 (6 destinations + 4 tours + 6 features + 4 footer columns); **5
+`client:load` islands** (`props="{}"` ×5, `component-export="default"`
+×5, `&quot;` ×30 = five opts JSONs × 6), each named chunk exactly ×1
+(Navbar / SearchWidget / Newsletter / CookieConsent / BackToTop); SSR
+states = cookie `role="dialog"` ×1, `aria-expanded="false"` ×1 / `"true"`
+0, `aria-invalid="false"` ×2 (search + newsletter shells) with `"true"` 0,
+`noValidate=""` ×2, `type="date"` ×2, 4 `<option>` (first `selected=""`),
+`id="mobile-menu"` ×1 + `aria-controls` ×1, `role="status"` 0,
+`aria-current` 0, `aria-live` 0; light default = Moon ships (`M20.985…` ×1)
+/ Sun 0, hamburger `M4 5h16` ×1 / X 0, mountain mark ×2 (navbar +
+footer); the five form field ids ship ×1 each; no validation errors and
+no success panels in the HTML (client-only); `localStorage.getItem('theme')`
+×1 inline (the cookie key `roamly-cookie-consent` = 0 in the HTML), four
+inline scripts and zero external `<script src>`; 12 seeded picsum `<img>`
+(hero + 6 destinations + 4 tours + CTA), `loading="lazy"` 0, 15 inert
+`href="#"`, 2 `mailto:`, 1 `tel:`, `target="_blank"` 0; `data-reveal` ×2
+(1 Reveal block + the page script selector), `translate-y-6 opacity-0`
+×1, no `transition-delay:`; Component Dock credit ×1 with the reference's
+inline space (`More templates at <a href="https://www.componentdock.com/"`),
+external hosts = fonts.googleapis.com / fonts.gstatic.com / picsum.photos
+/ www.componentdock.com only; entity profile: `&amp;` ×1 (the "Safe &
+amp; Secure Travel" h3), raw `&display=swap` ×1 / `&amp;display=swap` 0,
+curly `“`/`”` ×3 each, `&apos;`/`&ldquo;` 0, `&#39;` ×1 (`We&#39;ll`),
+raw `'` ×6 (head script ×4 + reveal script `'[data-reveal]'` ×2);
+geometry **52 `<svg>` / 80 `<path>` / 6 `<circle>` / 8 `<rect>`** (map
+pins ×3, users, compass, sparkles; search calendars ×2, tour calendars
+×4, the feature calendar-check, the footer mail), `fill-amber-400` ×10 +
+`fill-current` ×15; built CSS (37,047 B) carries the teal ramp
+(`#0d9488` ×2, `#14b8a6` ×2, `#0f766e`, `#2dd4bf`, `#ccfbf1`, `#f0fdfa`,
+`#042f2e`) and the yellow accent (`#eab308` ×2, `#facc15`, `#ca8a04`),
+the shared indigo (`#6366f1`/`#4f46e5`/`#4338ca`) **absent**, `Inter`
+present, `:where(.dark` variant compiled.
+
+Iteration 144 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/roamly`: Navbar / Hero / Destinations /
+  Tours / Features / Testimonials / CtaSection / Footer / Reveal /
+  CookieConsent / BackToTop): **FIVE `client:load` islands** — `Navbar`
+  (Mountain logo + four desktop links + the CSS-only Resources dropdown,
+  the `theme`-key dark flip with `'dark'`/`'light'` values, the teal
+  "Book Now" (`hidden sm:inline-flex` → `#tours`), the `lg:hidden`
+  hamburger + `#mobile-menu` drawer closing on link / resource link / CTA
+  click and on Escape), `SearchWidget` (the hero's floating white card —
+  Destination / Check In / Check Out / Travelers + "Search Tours", the
+  reference's exact error `Please enter a destination`, typing clears it,
+  valid submit → `role="status"` "Thanks! We will find the perfect tours
+  for you."), `Newsletter` (footer form; the React port's zod schema ran
+  as one imperative email rule with the reference's exact message — no
+  schema library ships), `CookieConsent` (`roamly-cookie-consent`;
+  `accepted` persists, `declined` session-only; SSR-guarded so the dialog
+  ships) and `BackToTop` (scrollY > 300). Static `.astro`: **Hero**
+  (badge pill, gradient H1, blurb, both CTAs, 4-stat row — the search
+  card island is rendered inside it), **Destinations** (6 cards + view-all),
+  **Tours** (4 priced cards with strikethrough originals), **Features**
+  (6 icon cards), **Testimonials** (3 cards, wrapped in `Reveal.astro`),
+  **CtaSection** (photo band + glow blobs + mailto CTA) and **Footer**
+  (brand / Destinations / Company / Support columns + the newsletter
+  island, bottom bar, Component Dock credit) + `Reveal.astro` and one
+  bundled reveal script; inline light-first head script.
+- **Light-first document (like cura, unlike airwave/seacliff):** the
+  exported HTML ships `<html lang="en">` with NO `dark` class; the inline
+  head script ADDS `dark` for `localStorage.getItem('theme') === 'dark'`.
+  The Navbar island's dark state starts `false` (SSR-safe — the reference
+  reads `window.localStorage` directly in `useState`, which would crash
+  prerender) and restores the persisted choice from a mount effect
+  DECLARED BEFORE the persist effect, so the stored `'dark'` is read
+  before the mount write can clobber it — hydration always matches the
+  emitted HTML.
+- Split decisions: the React `Hero` component owns the search form →
+  static `Hero.astro` + the `SearchWidget` island (the card wrapper ships
+  with the island so the SSR'd HTML still shows the floating white card);
+  the React `Footer` owns the newsletter → static `Footer.astro` + the
+  `Newsletter` island (form interior only, the column heading/blurb stay
+  static).
+- Icons: **21 lucide geometries** (v1.48.0) extracted from the
+  reference's `lucide-react` modules into `glyphs.ts` — Mountain,
+  ChevronDown, Moon, Sun, Menu, X, ArrowRight, MapPin, Calendar, Users,
+  Play, Star, ShieldCheck, Compass, Sparkles, BadgePercent,
+  CalendarCheck, Headphones, ArrowUp, Phone, Mail — rendered by
+  `Icon.astro` (static bands) and `Glyph.tsx` (islands); no icon package
+  ships.
+- Tokens: `@theme static` — teal primary 50–950 (600 `#0d9488`,
+  500 `#14b8a6`, 700 `#0f766e` hover, 400 `#2dd4bf` dark accents) +
+  yellow accent (400 `#facc15`, 500 `#eab308` gradient end + glow blobs,
+  600 `#ca8a04`); **Inter 300–800** in one Fonts link (the shared
+  `tokens.css` default is re-declared with the reference's weights).
+- Static `.astro` bands inline the merged Button/ButtonLink class strings
+  (twMerge-resolved by hand, byte-identical to what the React reference's
+  `cn(...)` composes); the islands use the real `Button` / `ButtonLink` /
+  `cn` from `packages/ui`.
+- Copy, layout and class strings are 1:1 with the reference — no
+  paraphrases were needed; the census caught the three missing Calendar
+  rects before any gate.
+- Bookkeeping: spec `openspec/specs/template-roamly` (12 requirements /
+  24 scenarios / 10-item checklist, all `[x]`); TEMPLATES.md — "Wanderlust"
+  appears 3×, line 173 → `[x]`, duplicates 3025 / 3099 stay `[ ]`;
+  README → 2928 total · done 181 · wip 0 · todo 2747; PIPELINE.md →
+  iteration 144.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-roamly`,
+commit `e9b88f5`) was committed BEFORE any source file existed — strict
+spec-before-code HELD this iteration (unlike 142/143). The island tests
+were written AFTER their components (the port followed the React
+reference's already-proven component shapes), a deviation from the usual
+test-before-component order, disclosed per precedent; the build-output
+test necessarily follows the first build, with every assertion
+pre-measured against the real `dist/` via scratch census scripts.
+
+## Previous gates (measured 2026-12-21, iteration 143 — `apps/cura`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

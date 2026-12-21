@@ -453,28 +453,28 @@ credit Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-roamly`
-- [ ] Spec committed before the first test execution and the first build
+- [x] `npx openspec validate --specs` passes for `template-roamly`
+- [x] Spec committed before the first test execution and the first build
       (section/island source may be drafted in the same authoring pass —
       disclose in the run report)
-- [ ] TDD: island tests written per component, one `describe` per
+- [x] TDD: island tests written per component, one `describe` per
       component, scenario `it` blocks mirroring the spec scenarios
-- [ ] `npx astro check` clean, `npx eslint .` 0 errors, `npx vitest run`
+- [x] `npx astro check` clean, `npx eslint .` 0 errors, `npx vitest run`
       green with 100% coverage thresholds, `npm run build` produces
       `apps/roamly/dist/`
-- [ ] Fidelity: section order 1:1 with the React reference; brand tokens
+- [x] Fidelity: section order 1:1 with the React reference; brand tokens
       (primary teal scale, accent yellow 400–600, Inter 300–800,
       `rounded-lg`–`rounded-2xl` shapes, `aspect-[4/3]` destination images)
       in `@theme static`
-- [ ] Images are seeded picsum placeholders (never copied assets); icons
+- [x] Images are seeded picsum placeholders (never copied assets); icons
       are lucide geometry in `glyphs.ts` (no icon package ships)
-- [ ] FIVE `client:load` islands (Navbar, SearchWidget, Newsletter,
+- [x] FIVE `client:load` islands (Navbar, SearchWidget, Newsletter,
       CookieConsent, BackToTop); Hero, Destinations, Tours, Features,
       Testimonials, CtaSection and Footer are static `.astro`
-- [ ] Light-first document (no `dark` class in the exported HTML) +
+- [x] Light-first document (no `dark` class in the exported HTML) +
       class-based `dark:` variants + the prevent-flash inline script; the
       toggle persists the `theme` key as `'dark'`/`'light'`
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the PR
