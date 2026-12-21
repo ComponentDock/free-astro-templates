@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design ships a
+   header dark toggle, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those).
+
+   This design's brand IS the navy ramp (primary 600 #1e40af links/focus, 700
+   #1e3a8a CTA gradient start, 900 #0f172a gradient end + hero overlay) with
+   the gold accent ramp (500 #f59e0b buttons, 400 #fbbf24 rotating headline
+   word) — both re-declared 1:1 over the shared packages/ui scale in the app
+   block, exactly like the React reference's `@theme` block. Body font Plus
+   Jakarta Sans, headings Playfair Display, weights as in the reference's one
+   Google Fonts link. */
+@theme static {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #1e40af;
+  --color-primary-700: #1e3a8a;
+  --color-primary-800: #172554;
+  --color-primary-900: #0f172a;
+  --color-primary-950: #020617;
+
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+  --color-accent-800: #92400e;
+  --color-accent-900: #78350f;
+
+  /* Type: two families in one Fonts link — Playfair Display for headings
+     (`font-display`), Plus Jakarta Sans for body (`font-sans`). */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

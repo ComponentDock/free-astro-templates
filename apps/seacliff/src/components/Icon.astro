@@ -1,0 +1,62 @@
+---
+/**
+ * Icon — renders a lucide geometry (paths + optional circles + optional
+ * rects) as an inline SVG. Static `.astro` markup; no JS. Geometries are
+ * extracted from the reference repo's lucide-react modules; this app's
+ * static surfaces need the circle bodies (Clock, MapPin) and the rect body
+ * (Mail) plus plain paths.
+ */
+interface Props {
+  paths?: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string; fill?: string }[]
+  rects?: readonly {
+    width: string
+    height: string
+    x: string
+    y: string
+    rx?: string
+    ry?: string
+  }[]
+  fill?: string
+  strokeWidth?: number
+  class?: string
+}
+
+const {
+  paths = [],
+  circles = [],
+  rects = [],
+  fill = 'none',
+  strokeWidth = 2,
+  class: className = 'h-6 w-6',
+} = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill={fill}
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d}></path>
+  ))}
+  {circles.map((circle) => (
+    <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={circle.fill ?? 'none'}></circle>
+  ))}
+  {rects.map((rect) => (
+    <rect
+      width={rect.width}
+      height={rect.height}
+      x={rect.x}
+      y={rect.y}
+      rx={rect.rx}
+      ry={rect.ry}
+    ></rect>
+  ))}
+</svg>

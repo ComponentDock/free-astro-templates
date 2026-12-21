@@ -1,0 +1,95 @@
+---
+/**
+ * Rooms — the `#rooms` band: H2 "Rooms & Suites" + blurb and three
+ * accommodation cards (seeded photo, blurb, price/night, four-feature Check
+ * list, gold "Book This Room" button → `#booking`). Static `.astro` with
+ * Reveal.astro wrappers driven by the page's bundled reveal script.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+import { checkPaths } from './glyphs'
+
+interface Room {
+  name: string
+  price: string
+  blurb: string
+  features: string[]
+  image: string
+}
+
+const rooms: Room[] = [
+  {
+    name: 'Deluxe Ocean Room',
+    price: '$299',
+    blurb: 'Elegant comfort with sweeping ocean views, a king bed, and a private balcony.',
+    features: ['King Bed', 'Ocean View', '45 sqm', 'Balcony'],
+    image: 'https://picsum.photos/seed/seacliff-2/800/600',
+  },
+  {
+    name: 'Premium Suite',
+    price: '$499',
+    blurb: 'A spacious retreat with panoramic views, a jacuzzi, and curated amenities.',
+    features: ['King Bed', 'Panoramic View', '75 sqm', 'Jacuzzi'],
+    image: 'https://picsum.photos/seed/seacliff-3/800/600',
+  },
+  {
+    name: 'Presidential Villa',
+    price: '$899',
+    blurb: 'The ultimate Seacliff experience — two bedrooms, a private pool, and butler service.',
+    features: ['2 Bedrooms', 'Private Pool', '150 sqm', 'Butler Service'],
+    image: 'https://picsum.photos/seed/seacliff-4/800/600',
+  },
+]
+---
+
+<section id="rooms" class="py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal>
+      <h2 class="text-center font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+        Rooms &amp; Suites
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-center text-gray-600 dark:text-gray-400">
+        Hand-crafted accommodations designed for rest, romance, and unforgettable ocean views.
+      </p>
+    </Reveal>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {rooms.map((room) => (
+        <Reveal
+          delay={100}
+          class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900"
+        >
+          <img src={room.image} alt={room.name} class="h-56 w-full object-cover" />
+          <div class="p-6">
+            <h3 class="font-display text-xl font-bold text-gray-900 dark:text-white">
+              {room.name}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              {room.blurb}
+            </p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="font-display text-2xl font-bold text-primary-900 dark:text-white">
+                {room.price}
+              </span>
+              <span class="text-sm text-gray-500 dark:text-gray-400">/ night</span>
+            </div>
+            <ul class="mt-4 grid grid-cols-2 gap-2">
+              {room.features.map((feature) => (
+                <li class="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400">
+                  <Icon paths={checkPaths} class="h-4 w-4 shrink-0 text-accent-500" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#booking"
+              class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-500 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-accent-500/25 transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent-500/40"
+            >
+              Book This Room
+            </a>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>

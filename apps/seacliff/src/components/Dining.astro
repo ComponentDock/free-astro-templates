@@ -1,0 +1,81 @@
+---
+/**
+ * Dining — the `#dining` band: H2 "Culinary Excellence" + blurb and three
+ * venue cards (seeded photo, name, cuisine line, blurb, Clock hours row).
+ * Static `.astro` with Reveal.astro wrappers.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+import { clockCircles, clockPaths } from './glyphs'
+
+interface Venue {
+  name: string
+  cuisine: string
+  hours: string
+  blurb: string
+  image: string
+}
+
+const venues: Venue[] = [
+  {
+    name: 'The Azure',
+    cuisine: 'Contemporary Fine Dining',
+    hours: 'Dinner 6:00 PM – 11:00 PM',
+    blurb: 'Seasonal tasting menus and an extensive wine cellar with ocean views.',
+    image: 'https://picsum.photos/seed/seacliff-11/800/600',
+  },
+  {
+    name: 'Coral Bar',
+    cuisine: 'Craft Cocktails & Small Plates',
+    hours: 'Open 4:00 PM – 1:00 AM',
+    blurb: 'Live music, signature cocktails, and light bites as the sun goes down.',
+    image: 'https://picsum.photos/seed/seacliff-12/800/600',
+  },
+  {
+    name: 'Sunrise Cafe',
+    cuisine: 'International Breakfast & Brunch',
+    hours: 'Breakfast 6:30 AM – 11:00 AM',
+    blurb: 'Bakery-fresh pastries, tropical fruit, and specialty coffee every morning.',
+    image: 'https://picsum.photos/seed/seacliff-13/800/600',
+  },
+]
+---
+
+<section id="dining" class="py-20 dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal>
+      <h2 class="text-center font-display text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+        Culinary Excellence
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-center text-gray-600 dark:text-gray-400">
+        Three distinct venues, one shared obsession with flavor and hospitality.
+      </p>
+    </Reveal>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {venues.map((venue) => (
+        <Reveal
+          delay={100}
+          class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900"
+        >
+          <img src={venue.image} alt={venue.name} class="h-48 w-full object-cover" />
+          <div class="p-6">
+            <h3 class="font-display text-xl font-bold text-gray-900 dark:text-white">
+              {venue.name}
+            </h3>
+            <p class="mt-1 text-sm font-semibold text-accent-600 dark:text-accent-400">
+              {venue.cuisine}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              {venue.blurb}
+            </p>
+            <p class="mt-4 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+              <Icon paths={clockPaths} circles={clockCircles} class="h-4 w-4 text-accent-500" />
+              {venue.hours}
+            </p>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
