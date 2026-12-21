@@ -1,0 +1,99 @@
+---
+/**
+ * Sponsors — `#sponsors`: the four sponsor cards (LinearB, Notion,
+ * Vercel, Lemon.io — icon chip, tagline, "Learn More") and the "Want to
+ * sponsor the show?" CTA row. Static markup inside Reveal.astro blocks
+ * (header, one per card with index × 60 delay, then the CTA).
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+import {
+  barChart3Paths,
+  blocksPaths,
+  blocksRects,
+  cloudPaths,
+  handshakePaths,
+  usersCircles,
+  usersPaths,
+} from './glyphs'
+
+const sponsors = [
+  {
+    name: 'LinearB',
+    tagline: 'Engineering management platform',
+    icon: { paths: barChart3Paths },
+  },
+  {
+    name: 'Notion',
+    tagline: 'All-in-one workspace',
+    icon: { paths: blocksPaths, rects: blocksRects },
+  },
+  {
+    name: 'Vercel',
+    tagline: 'Frontend cloud platform',
+    icon: { paths: cloudPaths },
+  },
+  {
+    name: 'Lemon.io',
+    tagline: 'Hire vetted developers',
+    icon: { paths: usersPaths, circles: usersCircles },
+  },
+] as const
+---
+
+<section id="sponsors" class="bg-gray-950 py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <Reveal>
+      <p class="text-center text-sm font-bold uppercase tracking-wider text-primary-500">
+        Sponsors
+      </p>
+      <h2 class="mt-2 text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Proudly Supported By
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center text-base text-gray-400">
+        These amazing companies make the show possible.
+      </p>
+    </Reveal>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {sponsors.map((sponsor, index) => (
+        <Reveal delay={index * 60}>
+          <div
+            data-testid="sponsor-card"
+            class="rounded-2xl border border-gray-800 bg-gray-900/50 p-6 text-center"
+          >
+            <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary-900/60 text-primary-400">
+              <Icon
+                paths={sponsor.icon.paths}
+                rects={'rects' in sponsor.icon ? sponsor.icon.rects : undefined}
+                circles={'circles' in sponsor.icon ? sponsor.icon.circles : undefined}
+                class="h-6 w-6"
+              />
+            </span>
+            <h3 class="mt-4 text-lg font-bold text-white">{sponsor.name}</h3>
+            <p class="mt-1.5 text-sm text-gray-400">{sponsor.tagline}</p>
+            <a
+              href="#sponsors"
+              class="mt-4 inline-block text-sm font-semibold text-primary-500 transition-colors hover:text-primary-400"
+            >
+              Learn More
+            </a>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+    <Reveal class="mt-12 text-center">
+      <div class="inline-flex flex-col items-center gap-3 rounded-2xl border border-gray-800 bg-gray-900/50 px-8 py-6 sm:flex-row">
+        <Icon paths={handshakePaths} class="h-6 w-6 text-primary-500" />
+        <p class="text-base font-semibold text-white">Want to sponsor the show?</p>
+        <a
+          href="#contact"
+          class="text-sm font-semibold text-primary-500 transition-colors hover:text-primary-400"
+        >
+          Get in touch
+        </a>
+      </div>
+    </Reveal>
+  </div>
+</section>

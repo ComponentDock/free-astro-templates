@@ -38,7 +38,7 @@ implementation reference is the finished React port
      pulsing Radio tile, hidden once `window` `load` fires (or
      immediately when `document.readyState` is already `complete`).
   2. Navbar (island): sticky `header` (`top-0 z-40 border-b
-     border-gray-800 bg-gray-950/80 backdrop-blur-lg`) — Radio tile +
+border-gray-800 bg-gray-950/80 backdrop-blur-lg`) — Radio tile +
      "Airwave" wordmark → `#home`; eight desktop links (`lg:flex`):
      Episodes → `#episodes`, About → `#about`, Sponsors → `#sponsors`,
      Newsletter → `#newsletter`, Sponsorships → `#sponsors`, Blog →
@@ -53,7 +53,7 @@ implementation reference is the finished React port
      pill badge "New Episode Every Tuesday", the H1 "Stories That" +
      the red→purple gradient "Inspire Action" span
      (`bg-gradient-to-r from-primary-500 to-accent-500
-     bg-clip-text text-transparent`), the founder-interviews blurb, the
+bg-clip-text text-transparent`), the founder-interviews blurb, the
      red pill "Listen Latest Episode" → `#episodes` + the outline
      "Subscribe" → `#newsletter`, "Available on:" with four platform
      pills (Spotify / Apple Podcasts / Google Podcasts / YouTube, each
@@ -62,7 +62,7 @@ implementation reference is the finished React port
      Average Rating) with red values.
   4. Featured episode band (static, `aria-label="Latest episode"`): the
      one LIGHT contrast band (`border-y border-gray-200 bg-gray-50 …
-     dark:border-gray-800 dark:bg-gray-900`, `py-16 lg:py-20`) —
+dark:border-gray-800 dark:bg-gray-900`, `py-16 lg:py-20`) —
      eyebrow "Latest Episode", meta "EP. 247 · Feb 18, 2026 · 58 min",
      title "Building a $100M Company with No Funding", "with Sarah
      Chen, Founder of TechFlow", the description paragraph, the tags
@@ -94,18 +94,18 @@ implementation reference is the finished React port
      CEO, BuildRight; Ryan Mitchell — Daily Listener; Dr. Sarah Lin —
      Episode 142 Guest; Jordan Blake — Listener since Season 1) shown
      one at a time with dot navigation (`aria-label="Go to testimonial
-     N"`, `aria-current` on the active dot) — the source demo's
+N"`, `aria-current` on the active dot) — the source demo's
      leftover "EchoWave" brand mentions are paraphrased to Airwave in
      the reference and travel as-is.
   9. Newsletter (island, `id="newsletter"`): the big rounded
      red→purple gradient card (`rounded-3xl bg-gradient-to-r
-     from-primary-600 to-accent-600`) with the decorative white blur
+from-primary-600 to-accent-600`) with the decorative white blur
      circles, eyebrow "Newsletter", H2 "Never Miss an Episode", the
      weekly-digest copy, the email input + Subscribe button
      (`noValidate`), the success `role="status"` / error `role="alert"`
      messages and "Join 50,000+ subscribers. Unsubscribe anytime."
   10. FAQ (island, `id="faq"`): the second light band (`bg-white
-      dark:bg-gray-950`), eyebrow "FAQ", H2 "Frequently Asked
+dark:bg-gray-950`), eyebrow "FAQ", H2 "Frequently Asked
       Questions", five accordion items (`aria-expanded`,
       `aria-controls="faq-panel-N"`, ChevronDown rotating when open)
       — guest booking, release frequency, listening platforms,
@@ -150,7 +150,7 @@ implementation reference is the finished React port
     light bands), white.
   - Font: **Outfit** (300–800, Google Fonts) for everything.
   - Buttons: pill (`rounded-full`); primary `bg-primary-600 text-white
-    px-6 py-3 text-sm font-medium`, hover `bg-primary-500` +
+px-6 py-3 text-sm font-medium`, hover `bg-primary-500` +
     `shadow-primary-600/25`; the outline CTA is the dark bordered
     button (`border-gray-700 bg-gray-800/50`).
   - Cards: `rounded-2xl` (episodes, sponsors, testimonials),

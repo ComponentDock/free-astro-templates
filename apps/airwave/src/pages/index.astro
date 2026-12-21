@@ -1,0 +1,114 @@
+---
+/**
+ * Page shell — Outfit via one Google Fonts link, the static document title,
+ * and the section composition. The page ships DARK by default (the root
+ * element carries `class="dark"` — this design is dark-first); an inline
+ * head script removes it when a persisted `airwave-dark` choice opted into
+ * light mode, and the Navbar island keeps the class and the stored value
+ * in sync. EIGHT React islands ship, all client:load: Preloader (loading
+ * overlay), Navbar (drawer + dark flip), Testimonials (the quote
+ * carousel), Newsletter (email validation), Faq (the accordion), Contact
+ * (form validation), CookieConsent and BackToTop. Hero, FeaturedEpisode,
+ * Episodes, Host, Sponsors and Footer are static `.astro`. The bundled
+ * script at the end of `<body>` drives the static bands' scroll-reveal
+ * (`data-reveal` blocks); the four stateful islands reveal themselves with
+ * the React `Reveal` component and the script never touches them.
+ */
+import '../styles/global.css'
+import Preloader from '../components/Preloader'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import FeaturedEpisode from '../components/FeaturedEpisode.astro'
+import Episodes from '../components/Episodes.astro'
+import Host from '../components/Host.astro'
+import Sponsors from '../components/Sponsors.astro'
+import Testimonials from '../components/Testimonials'
+import Newsletter from '../components/Newsletter'
+import Faq from '../components/Faq'
+import Contact from '../components/Contact'
+import Footer from '../components/Footer.astro'
+import CookieConsent from '../components/CookieConsent'
+import BackToTop from '../components/BackToTop'
+
+const title = 'Airwave — Podcast'
+const description =
+  'Airwave — a free podcast landing template with featured and recent episodes, host bio, sponsors, listener testimonials, newsletter, FAQ, and contact form, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      /* Prevent dark-mode flash: dark is the DEFAULT experience (the demo
+         ships dark-first, and the root element already carries the class);
+         drop it only when the persisted choice opted into light mode. */
+      try {
+        if (localStorage.getItem('airwave-dark') === '0') {
+          document.documentElement.classList.remove('dark')
+        }
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-gray-950 font-sans text-white transition-colors">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to content
+    </a>
+    <Preloader client:load />
+    <Navbar client:load />
+    <main id="main" class="flex-1">
+      <Hero />
+      <FeaturedEpisode />
+      <Episodes />
+      <Host />
+      <Sponsors />
+      <Testimonials client:load />
+      <Newsletter client:load />
+      <Faq client:load />
+      <Contact client:load />
+    </main>
+    <Footer />
+    <CookieConsent client:load />
+    <BackToTop client:load />
+    <script>
+      // Scroll-reveal for the static bands: every [data-reveal] block starts
+      // hidden (translate-y-6 opacity-0) and fades up the first time it
+      // intersects the viewport. With no IntersectionObserver the content is
+      // revealed immediately, matching the reference's fallback. The islands'
+      // reveal blocks carry no data-reveal — the React `Reveal` owns them and
+      // the page script never touches hydrated DOM.
+      const revealables = document.querySelectorAll<HTMLElement>('[data-reveal]')
+      const reveal = (element: HTMLElement) => {
+        element.classList.remove('translate-y-6', 'opacity-0')
+        element.classList.add('translate-y-0', 'opacity-100')
+      }
+      if (typeof IntersectionObserver === 'undefined') {
+        revealables.forEach(reveal)
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              reveal(entry.target as HTMLElement)
+              observer.unobserve(entry.target)
+            }
+          }
+        })
+        revealables.forEach((element) => observer.observe(element))
+      }
+    </script>
+  </body>
+</html>

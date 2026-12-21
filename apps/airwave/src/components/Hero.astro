@@ -1,0 +1,96 @@
+---
+/**
+ * Hero — `#home`: the near-black band with two decorative blurred blobs, the
+ * release pill, the H1 whose second line is the red→purple gradient text,
+ * the founder-interviews blurb, the two pill CTAs, the four platform pills
+ * (BrandIcon marks) and the red-number stats row. Static markup, no JS.
+ */
+import BrandIcon from './BrandIcon.astro'
+
+const platforms = [
+  { name: 'Spotify', brand: 'spotify' },
+  { name: 'Apple Podcasts', brand: 'apple' },
+  { name: 'Google Podcasts', brand: 'google' },
+  { name: 'YouTube', brand: 'youtube' },
+] as const
+
+const stats = [
+  { value: '500+', label: 'Episodes Published' },
+  { value: '2M+', label: 'Total Downloads' },
+  { value: 'Top 50', label: 'Countries Reached' },
+  { value: '4.8', label: 'Average Rating' },
+] as const
+---
+
+<section id="home" class="relative overflow-hidden bg-gray-950">
+  {/* Decorative blurred blobs (from the demo's hero background). */}
+  <div
+    aria-hidden="true"
+    class="absolute -top-40 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-primary-900/30 blur-3xl"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute -left-20 bottom-20 h-[300px] w-[300px] rounded-full bg-primary-900/15 blur-3xl"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-20 text-center lg:px-8 lg:py-28">
+    <p class="mx-auto inline-flex items-center gap-2 rounded-full border border-primary-800 bg-primary-900/50 px-4 py-1.5 text-sm font-medium text-primary-300">
+      <span class="h-2 w-2 rounded-full bg-primary-500" aria-hidden="true"></span>
+      New Episode Every Tuesday
+    </p>
+
+    <h1 class="mx-auto mt-6 max-w-4xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+      Stories That{' '}
+      <span class="bg-gradient-to-r from-primary-500 to-accent-500 bg-clip-text text-transparent">
+        Inspire Action
+      </span>
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-gray-400 sm:text-lg">
+      Join us as we dive deep into the journeys of founders, creators, and innovators who are
+      building the future — one conversation at a time.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a
+        href="#episodes"
+        class="rounded-full bg-primary-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-primary-600/25 transition-colors hover:bg-primary-500"
+      >
+        Listen Latest Episode
+      </a>
+      <a
+        href="#newsletter"
+        class="rounded-full border border-gray-700 bg-gray-800/50 px-6 py-3 text-sm font-medium text-gray-200 transition-colors hover:bg-gray-800"
+      >
+        Subscribe
+      </a>
+    </div>
+
+    <div class="mt-12">
+      <p class="text-sm font-medium text-gray-500">Available on:</p>
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-3">
+        {platforms.map((platform) => (
+          <a
+            href="#episodes"
+            class="inline-flex items-center gap-2 rounded-full border border-gray-800 bg-gray-900/60 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-gray-700 hover:text-white"
+          >
+            <BrandIcon name={platform.brand} />
+            {platform.name}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <dl
+      data-testid="hero-stats"
+      class="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4"
+    >
+      {stats.map((stat) => (
+        <div>
+          <dd class="text-3xl font-extrabold text-primary-500 lg:text-4xl">{stat.value}</dd>
+          <dt class="mt-1 text-xs font-medium text-gray-500">{stat.label}</dt>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
