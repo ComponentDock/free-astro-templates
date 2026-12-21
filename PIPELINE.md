@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 143 (2026-12-21). Iteration 0 = bootstrap (reference port
+- **Iteration:** 145 (2026-12-21). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -72,11 +72,194 @@
   `apps/treadly`; iteration 139 = `apps/gleam`; iteration 140 =
   `apps/movere`; iteration 141 = `apps/seacliff`; iteration 142 =
   `apps/airwave`; iteration 143 = `apps/cura`; iteration 144 =
-  `apps/roamly`.
-- **Current template:** `apps/roamly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/roamly`; iteration 145 = `apps/vaultly`.
+- **Current template:** `apps/vaultly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-21, iteration 144 — `apps/roamly`)
+## Last gates (measured 2026-12-21, iteration 145 — `apps/vaultly`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 146 passed, 0 failed (all previous specs + `template-vaultly`)                                                                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; vaultly = 21 files) | 146 apps × 0 errors / 0 warnings / 0 hints inside the gate (no non-zero diagnostic line anywhere in the log); vaultly's line = `Result (21 files)` 0/0/0 at 18:56:38                                                                                                       |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate (`> eslint .` at line 1767, no diagnostics; the run continued straight to build) + standalone re-run after the gate = exit 0                                                                                                                        |
+| Tests + coverage | `npx vitest run`                                            | 609 test files, 3170/3170 passed; coverage statements 100% (6599/6599), branches 100% (2903/2903), functions 100% (2988/2988), lines 100% (6054/6054) — "No files with missing coverage", 485 files fully covered, 1 empty file skipped, Duration 453.97s (Start 19:08:27) |
+| Build            | `npm run build`                                             | exit 0; all 146 apps built (`page(s) built` = 146, `find apps -path '*/dist/index.html'` = 146); `apps/vaultly` 1 page → `dist/index.html` (71,093 B) + CSS 38,199 B (build line 19:07:39)                                                                                 |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 18:32:05` → `GATE_END 19:16:02` = **43.9 min** — check
+18:32:09 → 18:59:06 ≈ 27.5 min for the 146 apps (vaultly's diagnostics
+at 18:56:38, the last app zest at 18:59:06), lint ~1 min, build →
+19:08:26 ≈ 8 min, vitest `Start 19:08:27`, `Duration 453.97s`). The
+FIRST gate attempt passed — no gate was ever weakened, skipped or
+re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status,
+this file, the spec's checklist) was edited after the gate; none of the
+four gates reads those files. Standalone re-runs after the gate:
+`npx eslint .` = exit 0, `npx openspec validate --specs` = 146 passed
+/ 0 failed, `npx prettier --check` on apps/vaultly + the spec +
+TEMPLATES.md + README.md + PIPELINE.md = clean, `find apps -path
+'*/dist/index.html'` = 146, the lockfile registers the workspace
+(`grep -c 'apps/vaultly' package-lock.json` = 2), provenance sweeps
+`grep -ri colorlib apps/vaultly` (excl. node_modules/dist/.astro) =
+**0 hits** / `grep -ri wealthwise apps/vaultly` = **0 hits** / the same
+sweeps over `apps/vaultly/dist` = **0 hits** / filename sweep for
+`colorlib` / `wealthwise` = **0 files**.
+
+Vaultly's four test files (**21 tests**): the three island files (Glyph
+4 + Navbar 7 + Faq 4 = **15 island tests**) plus the build-output test
+(**6 tests**). First execution: **20/21 passed** — the one failure was a
+bug in my own test (the Navbar desktop-links assertion indexed from the
+brand link, `slice(0, 4)` instead of `slice(1, 5)`), corrected before
+the gate; the build-output test ran **6/6 on its first execution** —
+every assertion was pre-measured against the real `dist/` with a scratch
+census (`vaultly-census.mjs`: landmark / heading / island / SSR-state /
+copy / anchor / entity / geometry / CSS censuses) before the file was
+written. Vaultly-only coverage
+(`npx vitest run apps/vaultly --coverage.include='apps/vaultly/src/**'`):
+**100% ×4** (statements 65/65, branches 28/28, functions 23/23, lines
+62/62) across 4 files (glyphs.ts + Glyph/Navbar/Faq), "No files with
+missing coverage" — measured before the gate and re-confirmed on the
+final tree.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+first `astro check` reported 33 errors, all in `Icon.astro` — the file
+was authored without its opening `---` frontmatter delimiter, so the
+whole component parsed as template text; the delimiter was added →
+0/0/0 from then on; (2) the Navbar test's own index bug above; (3) the
+hero chat reply ships `whitespace-pre-line`, so it is authored on ONE
+source line (Astro preserves newlines in text nodes — multi-line
+authoring would have rendered literal line breaks the React reference
+does not have); (4) Prettier reformatted 10 app files + the spec before
+the feature commit, so `astro check` (21 files, 0/0/0), `astro build`
+and the 21-test suite were re-run on the formatted tree before
+`1ae3499` and before the gate.
+
+Iteration 145 build-output facts (assertions vs the real `dist/`,
+pre-measured with the scratch census): light-first `<html lang="en">`
+with no `dark` class; title `Vaultly — AI Financial Advisor`; 1
+`<header>` / 1 `<main>` / 1 `<footer>` / **2 `<nav>`** (the island's
+Main + Mobile navs — the reference's footer carries none);
+**8 `<section>`** (ids `home, features, how-it-works, dashboard,
+testimonials, pricing, faq, contact`); 1 h1 `Your Personal AI Financial
+Advisor` (gradient span intact), **7 h2** in the reference's order
+(Everything You Need to Build Wealth → Get Started in Minutes → Your
+Complete Financial Picture → Loved by 150,000+ Users → Simple,
+Transparent Pricing → Frequently Asked Questions → Ready to Take
+Control of Your Finances?), **17 h3** (6 features + 4 steps + 3 plans +
+4 footer columns, `Automate &amp; Grow`); **TWO `client:load` islands**
+(`astro-island` = `client="load"` = `props="{}"` =
+`component-export="default"` = 2, each named chunk ×1 — Navbar / Faq —,
+`&quot;` ×12 = two opts JSONs × 6); SSR states = `aria-expanded="false"`
+×7 (hamburger + 6 FAQ items) / `"true"` 0, `aria-pressed` true ×1 /
+false ×2 (the static dashboard tabs), `faq-answer-0…5` ×1 each,
+`role="dialog"|"status"|"alert"` 0, `aria-current`/`aria-live` 0, Moon
+ships (`M20.985…` ×1) / Sun 0, hamburger `M4 5h16` ×1 / X 0, Finley
+home ×2 (navbar + footer), stars label ×3, send/message labels ×1, the
+chat placeholder ×1, `noValidate` 0 (no form anywhere); inline scripts
+= **3** (head prevent-flash + the island loader + the island runtime
+polyfill), external `<script src>` 0; **no `<img>` and no picsum at
+all** (this reference authors zero photography); **22 `href="#"`** dead
+placeholders (navbar 2 + pricing CTAs 3 + footer 16 + CTA band 1), 0
+`mailto:`/`tel:`/`target="_blank"`, anchor map `{main 1, home 2,
+features 2, how-it-works 3, pricing 7, about 2, contact 1}`, externals
+= fonts.googleapis.com / fonts.gstatic.com / www.componentdock.com
+only; Component Dock credit ×1 with the reference's inline space (`More
+templates at <a href="https://www.componentdock.com/"`); entity profile:
+`&amp;` ×1 (the Automate & Grow step title), raw `&display=swap` ×1 /
+`&amp;display=swap` 0, `&#39;` ×5 (the static bands' straight
+apostrophes) + `&#x27;` ×1 (the FAQ island's React-escaped "What's"),
+`&apos;`/`&ldquo;` 0, curly `“`/`”` ×3 each + `’` ×1 (Marcus Johnson's
+quote), raw `'` ×6 (the head script's literals); geometry **58 `<svg>` /
+90 `<path>` / 7 `<circle>` / 8 `<rect>`** (Bot bodies ×4 + the
+dashboard's LayoutDashboard ×4; circles = Target ×2 ×3 + the Sparkles
+dot), glyph usage bot ×4 / chevron ×6 / star ×15 / check ×14 /
+arrowRight ×2, `fill-current` ×15 (3 × 5 testimonial stars) +
+`fill-amber-400` ×0; built CSS (38,199 B) carries the full purple ramp
+(`#6d49f4` ×3, `#7a5cf5`, `#5b3ee0`, `#260c66`, `#11023a`, `#0b0324`,
+`#f5f3fe`…) and the secondary teal (`#00978a`, `#00756a`, `#ccf2ef`,
+`#00322d`), the shared indigo (`#6366f1`/`#4f46e5`/`#4338ca`)
+**absent**, Inter + Plus Jakarta Sans + JetBrains Mono present,
+`:where(.dark` variant compiled. Copy markers all measured: every
+spec marker ships exactly 1 except the six documented multiples
+(`Start Free Trial` 3, `$12` 3 = the plan + the two dashboard figures,
+`Talk to Sales` 2, `Your Personal` 2 = the h1 + the step title,
+`AI Financial Advisor` 2 = the title + the h1, `Security` 2).
+
+Iteration 145 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/vaultly`: Navbar / Hero / Features /
+  HowItWorks / Dashboard / Testimonials / Pricing / Faq / CtaSection /
+  Footer): **exactly TWO `client:load` islands** — `Navbar` (Bot tile +
+  "Finley" → `#home`, four desktop links, the Log In `href="#"`, the
+  purple "Get Started Free" `ButtonLink` → `#pricing`, the `theme`-key
+  dark flip with `'dark'`/`'light'` values, SSR-safe light-first state
+  with the mount-restore effect declared before the persist effect, the
+  `lg:hidden` hamburger + `#mobile-menu` drawer closing on nav link /
+  Log In / CTA click and on Escape) and `Faq` (six items, ALL closed on
+  load — `openIndex` starts `null` exactly like the reference —
+  single-open toggle, answers rendered only while open through the
+  `grid-rows-[1fr]`/`[0fr]` transition, the rotating ChevronDown).
+  Static `.astro`: **Hero** (`#home`: glow blob, ping badge, the H1 with
+  the purple→teal gradient line, both CTAs, the 3 mono stats, and the
+  AI chat preview card — header with the online dot, both bubbles on
+  single source lines because of `whitespace-pre-line`, the two
+  suggestion chips, and the static message input + Send button), the
+  static **Features** (6 icon cards), **HowItWorks** (4 steps + CTA),
+  **Dashboard** (`#dashboard`: the "Finley Dashboard" card, three STATIC
+  tab buttons with `aria-pressed` — the reference ships no handler, so
+  no island — the $127,450.32 net-worth panel with the 12-bar chart and
+  the two activity rows), **Testimonials** (3 cards, 5 amber-star
+  rows), **Pricing** (3 plans + Most Popular badge), **CtaSection**
+  (`#contact`, both CTAs) and **Footer** (brand + SEC risk note, four
+  `href="#"` columns, © line, Component Dock credit).
+- **Split decisions:** nothing needed splitting — the reference's
+  interactivity is exactly the navbar and the accordion. The hero chat
+  input, the dashboard tabs and every pricing/CTA button are decoration
+  in the reference, so they ship as static markup (documented in the
+  spec's interactivity split).
+- **ButtonLink fidelity:** the static bands inline the merged
+  ButtonLink class strings computed with the repo's own `cn()`
+  (`tailwind-merge` + `clsx` via a scratch script), byte-identical to
+  what the React reference's `cn(...)` composes — seven merges (hero ×2,
+  how-it-works, pricing ×2, CTA ×2); the islands import the real
+  `ButtonLink`/`cn` from `packages/ui`.
+- Icons: **21 lucide geometries** (v1.48.0) extracted from the
+  reference's `lucide-react` modules into `glyphs.ts` — Bot, Menu, Moon,
+  Sun, X, ArrowRight, Send, TrendingUp, Target, ShieldCheck, Receipt,
+  Bell, Link2, Sparkles, LineChart, ArrowUpRight, LayoutDashboard,
+  Wallet, Star, Check, ChevronDown — rendered by `Icon.astro` (static
+  bands) and `Glyph.tsx` (islands); Lucide's `line` node folded into
+  `M8 12h8` (Link2), circles-only Target and rects-only LayoutDashboard
+  ship through the `circles`/`rects` branches; no icon package ships.
+- Tokens: `@theme static` — primary purple 50–950 (600 `#6d49f4`
+  buttons/logo/gradient start, 700 `#5b3ee0` hover, 800/900/950 the deep
+  navy-purple dark-mode backgrounds) + secondary teal (500 `#00978a`,
+  700 `#00756a`, 100 `#ccf2ef`); **Inter 400–700 + Plus Jakarta Sans
+  500–800 + JetBrains Mono 400–500** in one Fonts link.
+- **Light-first document** (like roamly/cura): the exported HTML ships
+  `<html lang="en">` with NO `dark` class; the inline head script ADDS
+  `dark` for `localStorage.getItem('theme') === 'dark'`.
+- Copy, layout and class strings are 1:1 with the reference — no
+  paraphrases were needed; the census caught the multi-line
+  `whitespace-pre-line` hazard before the build-output test was written.
+- Bookkeeping: spec `openspec/specs/template-vaultly` (14 requirements
+  / 21 scenarios / 10-item checklist, all `[x]`); TEMPLATES.md —
+  "Wealthwise" appears 3×, line 174 → `[x]`, duplicates 1846 / 3026
+  stay `[ ]`; README → 2928 total · done 182 · wip 0 · todo 2746;
+  PIPELINE.md → iteration 145.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-vaultly`,
+commit `947070b`) was committed BEFORE any source file existed — strict
+spec-before-code HELD this iteration. The island tests were written
+AFTER their components (the port followed the React reference's
+already-proven component shapes), a deviation from the usual
+test-before-component order disclosed per precedent; the build-output
+test necessarily follows the first build, with every assertion
+pre-measured against the real `dist/` via the scratch census.
+
+## Previous gates (measured 2026-12-21, iteration 144 — `apps/roamly`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
