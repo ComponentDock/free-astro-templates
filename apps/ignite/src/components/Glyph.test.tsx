@@ -1,13 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import Glyph from './Glyph'
-import {
-  calendarDaysPaths,
-  calendarDaysRects,
-  sunCircles,
-  sunPaths,
-  usersPaths,
-} from './glyphs'
+import { calendarDaysPaths, calendarDaysRects, sunCircles, sunPaths, usersPaths } from './glyphs'
 
 describe('Glyph', () => {
   it('renders a paths-only glyph with the default size', () => {
