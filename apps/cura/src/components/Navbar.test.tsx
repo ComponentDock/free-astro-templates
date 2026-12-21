@@ -110,4 +110,16 @@ describe('Navbar', () => {
     await user.click(drawerLink)
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
   })
+
+  it('closes the mobile menu after pressing the drawer CTA', async () => {
+    const user = userEvent.setup()
+    render(<Navbar />)
+
+    const toggle = screen.getByRole('button', { name: 'Toggle mobile menu' })
+    await user.click(toggle)
+    const drawer = document.getElementById('mobile-menu') as HTMLElement
+    const drawerCta = within(drawer).getByRole('link', { name: 'Book Appointment' })
+    await user.click(drawerCta)
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
 })
