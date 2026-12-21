@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 138 (2026-12-20). Iteration 0 = bootstrap (reference port
+- **Iteration:** 139 (2026-12-21). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -69,11 +69,114 @@
   `apps/sooth`; iteration 133 = `apps/hush`; iteration 134 =
   `apps/coverly`; iteration 135 = `apps/aegis`; iteration 136 =
   `apps/moda`; iteration 137 = `apps/helios`; iteration 138 =
-  `apps/treadly`.
-- **Current template:** `apps/treadly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/treadly`; iteration 139 = `apps/gleam`.
+- **Current template:** `apps/gleam` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-20, iteration 138 — `apps/treadly`)
+## Last gates (measured 2026-12-21, iteration 139 — `apps/gleam`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                                                                     |
+| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 140 passed, 0 failed (all previous specs + `template-gleam`)                                                                                                                                                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; gleam = 36 files) | Gate phase passed inside `npm run gate` (GATE_EXIT=0); standalone re-run on the final app tree → `Result (36 files)` 0 errors / 0 warnings / 0 hints (immediately before the gate)                                                                                         |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate + standalone re-run on the final tree (0 problems)                                                                                                                                                                                                  |
+| Tests + coverage | `npx vitest run`                                          | 558 test files, 2932/2932 passed; coverage statements 100% (5744/5744), branches 100% (2526/2526), functions 100% (2699/2699), lines 100% (5244/5244) — "No files with missing coverage", 434 files fully covered, 1 empty file skipped, Duration 665.58s (Start 01:12:51) |
+| Build            | `npm run build`                                           | exit 0; all 140 apps built (`find apps -path '*/dist/index.html'` = 140); `apps/gleam` 1 page → `dist/index.html` (83,909 B) + CSS 33,247 B                                                                                                                                |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 00:31:29` → `GATE_END 01:23:58` ≈ 52.5 min; vitest
+`Start 01:12:51`, `Duration 665.58s`). The FIRST gate attempt passed —
+no gate was ever weakened or re-run. Bookkeeping markdown
+(TEMPLATES.md `[~]` → `[x]`, README status, this file) was edited
+after the gate; none of the four gates reads those files. Standalone
+re-runs after the gate: `npx eslint .` = exit 0,
+`npx openspec validate --specs` = 140 passed / 0 failed,
+`npx prettier --check` on apps/gleam + the spec + TEMPLATES.md = clean,
+`find apps -path '*/dist/index.html'` = 140, the lockfile registers the
+workspace (`grep -c 'apps/gleam' package-lock.json` = 2), provenance
+sweeps `grep -ri colorlib apps/gleam` = **0 hits** / filename sweep for
+`colorlib` / `sparkleclean` = **0 files** / `grep -ri sparkleclean
+apps/gleam` = **0 hits**.
+
+Gleam's twelve test files (57 tests): the eleven island files (Glyph 4 +
+Navbar 6 + Reveal 5 + QuoteCalculator 10 + StatsBand 4 + Pricing 3 +
+BeforeAfter 3 + Faq 3 + Contact 3 + CookieConsent 4 + BackToTop 5 =
+**50 tests**) ran **50/50 on the first execution**; the build-output
+test (7 tests) passed 6/7 first — one needle
+(`More templates at <a`) was corrected to the value that actually
+ships (Astro trims the line-break whitespace, so the credit line
+renders joined) and re-run 7/7 before the gate. Every build assertion
+was pre-measured with scratch census scripts against the real `dist/`
+(landmark / heading / island / SSR-state / copy / anchor / entity /
+reveal / CSS / geometry censuses) before the file was written.
+Gleam-only coverage (measured from `coverage/coverage-summary.json`
+after a subset run): **100% ×4 on all 12 island files** (glyphs.ts +
+the 11 component modules), "No files with missing coverage".
+
+En-route fixes BEFORE the gate (root causes, nothing weakened): (1)
+the first `astro check` reported 10 errors — all nine island modules
+lacked the default export index.astro's default imports need (added
+`export default`, the treadly precedent) and `Testimonials.astro`
+passed `key` to a `.astro` component (Astro's `HTMLAttributes` accepts
+no `key`) → removed; (2) two `FormEvent` deprecation warnings → the
+contact handler was re-typed `SubmitEvent<HTMLFormElement>` (the
+iteration-136/137 fix) → 0/0/0; (3) the first `astro build` crashed
+during prerender — `Navbar` and `CookieConsent` read `window.localStorage`
+inside `useState` initializers, which run on the server for islands →
+SSR guards added (`typeof window !== 'undefined' &&` for the dark flag,
+`typeof window === 'undefined' ||` for the consent banner so the dialog
+still ships visible, matching `apps/sooth`); (4) eslint reported 5
+errors — the ported mock observers' unused `_element` parameters
+(parameterless `observe() {}`/`unobserve() {}`, the treadly pattern) and
+the head script's `catch (e)` → `catch` → 0 problems; (5) Prettier
+reformatted the app before the commits, so `astro check` (36 files,
+0/0/0) and the gleam tests (57/57) were re-run on the formatted tree
+before the gate.
+
+Iteration 139 build-output facts (assertions vs the real `dist/`,
+measured with scratch census scripts before the test was written):
+
+- Exactly **NINE `client:load` islands** ship (Navbar,
+  QuoteCalculator, StatsBand, Pricing, BeforeAfter, Faq, Contact,
+  CookieConsent, BackToTop) — `astro-island` = `client="load"` =
+  `props="{}"` = `component-export="default"` = 9, one named chunk
+  each, `&quot;` = 54 (9 × 6). Hero, TrustRow, Services, Testimonials,
+  CtaBand and Footer are static `.astro`.
+- SSR states: `role="status"` = 0 and `role="alert"` = 0 (the contact
+  confirmation is client-only state), `aria-expanded` false = 5 (menu
+  button + 4 closed FAQ panels) / true = 1 (FAQ panel 0 ships open),
+  `aria-pressed` true = 2 (both frequency toggles ship One-Time) /
+  false = 6, Moon ships (`M20.985…` = 1) with no Sun, hamburger lines
+  = 1 with no X, `$<!-- -->315` and
+  `Showing <!-- -->One-Time<!-- --> pricing` (React SSR text-node
+  separators), the cookie dialog and back-to-top button ship visible,
+  and the prevent-flash head script references `gleam-dark` exactly
+  once inline.
+- 10 `<section>` tags (6 ids: home, services, pricing, testimonials,
+  faq, contact + `id="quote"` on the calculator card), 1 h1
+  ("Professional Cleaning, Guaranteed Spotless"), 8 h2s in the
+  reference's order, 23 h3s in order, 4 `<nav>`s, skip link → `#main`.
+- Reveal: 21 `data-reveal` (20 static blocks + the page-script
+  selector), 32 `translate-y-6 opacity-0` (20 static + the islands' 12
+  SSR'd React Reveal wrappers), 18 authored `transition-delay`s, zero
+  revealed blocks in the HTML.
+- Photography: 4 `<img>` (two before/after pairs), 8 `picsum.photos`
+  references (each seed ×2 — img src + island props JSON), no lazy
+  loading; anchors census `{main 1, about 2, services 2, pricing 2,
+testimonials 2, contact 2, quote 4, home 17}` with no bare `#`.
+- Entities: `&amp;` = 7 (all in the Pricing feature lists), raw
+  `&display=swap` = 1, `&ldquo;`/`&rdquo;` = 6 (static testimonial
+  quotes), `&#39;` = 1 (trust row), the six plain apostrophes are the
+  inline head script's literals; fonts URL = Inter 300–800, 2
+  preconnects; `tel:` = 2.
+- CSS: teal ramp present (`#0d9488`, `#14b8a6`, `#f0fdfa`, `#134e4a`,
+  `#042f2e`, `#ccfbf1`), shared indigo fully re-declared away
+  (`#6366f1`/`#4f46e5`/`#4338ca` = 0), Inter in the sheet, `.dark`
+  variant active; geometry census 63 `<svg>` / 104 `<path>` / 5
+  `<circle>` / 1 `<rect>` (the Contact Mail body), all from glyphs.ts.
+
+## Previous gates (measured 2026-12-20, iteration 138 — `apps/treadly`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -8964,13 +9067,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Sparkleclean** → `apps/gleam` (react demo: componentdock-demo-gleam.surge.sh)
-2. **Swiftmove** → `apps/movere` (react demo: componentdock-demo-movere.surge.sh)
-3. **The Grand Azure** → `apps/seacliff` (react demo: componentdock-demo-seacliff.surge.sh)
+1. **Swiftmove** → `apps/movere` (react demo: componentdock-demo-movere.surge.sh)
+2. **The Grand Azure** → `apps/seacliff` (react demo: componentdock-demo-seacliff.surge.sh)
+3. **The Hustle Hour** → `apps/airwave` (react demo: componentdock-demo-airwave.surge.sh)
 
-2,753 entries not started (README status: total 2928 · done 175 ·
-wip 0 · todo 2753 — measured from `node scripts/readme-status.mjs`
-after marking Solestyle done). Duplicate source lines stay
+2,752 entries not started (README status: total 2928 · done 176 ·
+wip 0 · todo 2752 — measured from `node scripts/readme-status.mjs`
+after marking Sparkleclean done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Serenity's duplicates at lines 3014/3079 still await their turn;
