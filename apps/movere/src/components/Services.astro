@@ -1,0 +1,94 @@
+---
+/**
+ * Services — the `#services` band: kicker, H2, blurb and six icon cards
+ * (Local Moving, Long Distance, Commercial Moving, Packing Services,
+ * Storage Solutions, Specialty Items). Static markup; reveal via
+ * `Reveal.astro`.
+ */
+import Icon from './Icon.astro'
+import Reveal from './Reveal.astro'
+import {
+  boxesPaths,
+  building2Paths,
+  pianoPaths,
+  routeCircles,
+  routePaths,
+  truckCircles,
+  truckPaths,
+  warehousePaths,
+} from './glyphs'
+
+interface Service {
+  paths: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string; fill?: string }[]
+  title: string
+  blurb: string
+}
+
+const services: readonly Service[] = [
+  {
+    paths: truckPaths,
+    circles: truckCircles,
+    title: 'Local Moving',
+    blurb: 'Same-day and next-day moves across your metro area with crews that know the shortcuts.',
+  },
+  {
+    paths: routePaths,
+    circles: routeCircles,
+    title: 'Long Distance',
+    blurb: 'Cross-country relocations tracked end-to-end, with guaranteed delivery windows.',
+  },
+  {
+    paths: building2Paths,
+    title: 'Commercial Moving',
+    blurb: 'Office and retail relocations planned around your business hours, downtime minimized.',
+  },
+  {
+    paths: boxesPaths,
+    title: 'Packing Services',
+    blurb: 'Professional packing and unpacking with premium materials for every room.',
+  },
+  {
+    paths: warehousePaths,
+    title: 'Storage Solutions',
+    blurb: 'Climate-controlled short- and long-term storage with 24/7 access options.',
+  },
+  {
+    paths: pianoPaths,
+    title: 'Specialty Items',
+    blurb: 'Pianos, safes, artwork, and antiques moved with custom crating and white-glove care.',
+  },
+] as const
+---
+
+<section id="services" class="bg-gray-50 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8 lg:py-28">
+    <Reveal>
+      <p class="text-center text-sm font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
+        Services
+      </p>
+      <h2 class="mt-2 text-center text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+        Moving Solutions for Every Need
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center text-base text-gray-600 dark:text-gray-400">
+        From a single couch to a whole household, Movere has the right crew, truck, and plan for
+        your move.
+      </p>
+    </Reveal>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service, index) => (
+        <Reveal delay={index * 100}>
+          <div class="h-full rounded-2xl border border-gray-200 bg-white p-6 transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-950">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-600 dark:bg-primary-900/40 dark:text-primary-400">
+              <Icon paths={service.paths} circles={service.circles} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-4 text-lg font-bold text-gray-900 dark:text-white">{service.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              {service.blurb}
+            </p>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>

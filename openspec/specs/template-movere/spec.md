@@ -37,8 +37,8 @@ moving company landing template).
      `movere-dark` (`'1'`/`'0'` strings), orange "Free Quote" pill →
      `#quote` (`hidden sm:inline-block`), and the hamburger
      (`lg:hidden`) with the `#mobile-menu` drawer (the same eight links
-     + CTA, closing on link click or Escape, `aria-expanded` on the
-     button).
+     - CTA, closing on link click or Escape, `aria-expanded` on the
+       button).
   2. Hero (`id="home"`, static): `from-primary-50` gradient band —
      BadgeCheck pill "Licensed & Insured in All 50 States", H1
      "Moving Made" + the rotating-word island (Fast & Reliable / Safe
@@ -63,9 +63,9 @@ moving company landing template).
      Easy Steps" + blurb; 4 numbered steps 01–04 (Request a Quote,
      Schedule Your Move, We Handle Everything, Welcome Home).
   6. Service Areas (`id="areas"`, static): H2 "We Move You Anywhere"
-     + blurb; two cards — Local Moves (6 Midwest cities with drive
-     times, MapPin + Clock) and Long Distance (6 Chicago routes with
-     mileages, accent MapPin).
+     - blurb; two cards — Local Moves (6 Midwest cities with drive
+       times, MapPin + Clock) and Long Distance (6 Chicago routes with
+       mileages, accent MapPin).
   7. Pricing (`id="pricing"`, static): H2 "Transparent, Honest
      Pricing" + blurb; 3 tiers — Studio / 1BR $299, 2-3 Bedrooms $599
      ("Most Popular" badge, ring + orange CTA), 4+ Bedrooms $999 —
@@ -87,7 +87,7 @@ moving company landing template).
       blurb; 5-item single-open accordion (ChevronDown rotates,
       `aria-expanded` + `aria-controls`, first item open).
   11. CTA band (static, no id): blue gradient (`from-primary-600
-      to-primary-800`) — H2 "Ready to Make Your Move?" + copy; white
+to-primary-800`) — H2 "Ready to Make Your Move?" + copy; white
       "Get Free Quote" → `#quote` + outlined "Call Now" (Phone,
       `tel:`).
   12. Footer (static, `id="contact"`, `bg-gray-900`): Truck tile +
@@ -121,7 +121,7 @@ moving company landing template).
     `rounded-xl`/`rounded-2xl`, inputs `rounded-lg` with gray-300
     border + blue focus ring, section padding `py-16`/`py-28` rhythm.
   - Dark mode: class-based `.dark` on `<html>` — `@custom-variant
-    dark`, toggle in the navbar persisted to `movere-dark`, inline
+dark`, toggle in the navbar persisted to `movere-dark`, inline
     head script prevents the flash.
   - Section backgrounds: white (how-it-works, pricing, quote, faq),
     gray-50 (stats, services, areas, testimonials), primary gradient

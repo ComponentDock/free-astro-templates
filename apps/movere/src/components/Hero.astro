@@ -1,0 +1,92 @@
+---
+/**
+ * Hero — the `#home` band: primary-50 gradient, the BadgeCheck trust pill,
+ * the H1 whose tail is the RotatingWord island (gradient span cycling
+ * Fast & Reliable / Safe & Secure / Smooth & Easy), blurb, both pill CTAs,
+ * the 4-stat row, and the seeded crew photo with the floating "Fully
+ * Insured" card plus two blurred brand blobs. Static `.astro`; the only JS
+ * in the band is the embedded RotatingWord island.
+ */
+import Icon from './Icon.astro'
+import RotatingWord from './RotatingWord'
+import { arrowRightPaths, badgeCheckPaths, phonePaths, shieldCheckPaths } from './glyphs'
+
+const heroStats = [
+  { value: '25,000+', label: 'Moves Completed' },
+  { value: '98%', label: 'Satisfaction Rate' },
+  { value: '15+', label: 'Years Experience' },
+  { value: 'Same-Day', label: 'Available' },
+] as const
+---
+
+<section
+  id="home"
+  class="bg-gradient-to-b from-primary-50 to-white dark:from-gray-900 dark:to-gray-950"
+>
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-sm font-semibold text-primary-700 dark:border-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
+        <Icon paths={badgeCheckPaths} class="h-4 w-4" />
+        Licensed &amp; Insured in All 50 States
+      </span>
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl">
+        Moving Made <RotatingWord client:load />
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-gray-600 dark:text-gray-400">
+        From local moves to cross-country relocations, our professional team handles every detail
+        with care — so you can focus on your new beginning.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="#quote"
+          class="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-primary-600/20 transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40"
+        >
+          Get Free Quote
+          <Icon paths={arrowRightPaths} class="h-4 w-4" />
+        </a>
+        <a
+          href="tel:+155****1234"
+          class="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-gray-300 bg-transparent px-6 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+        >
+          <Icon paths={phonePaths} class="h-4 w-4" />
+          Call (555) 890-1234
+        </a>
+      </div>
+      <div class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {heroStats.map((stat) => (
+          <div>
+            <p class="text-2xl font-extrabold text-gray-900 dark:text-white">{stat.value}</p>
+            <p class="mt-1 text-sm font-medium text-gray-500 dark:text-gray-400">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/movere-1/640/560"
+        alt="Movere moving crew loading a truck"
+        class="w-full rounded-2xl object-cover shadow-xl shadow-primary-900/10"
+        width="640"
+        height="560"
+        loading="lazy"
+      />
+      <div class="absolute -bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-gray-700">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900/40 dark:text-primary-400">
+          <Icon paths={shieldCheckPaths} class="h-5 w-5" />
+        </span>
+        <div>
+          <p class="text-sm font-bold text-gray-900 dark:text-white">Fully Insured</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">All belongings protected</p>
+        </div>
+      </div>
+      <div
+        class="absolute -right-6 -top-6 -z-10 h-40 w-40 rounded-full bg-primary-200/50 blur-3xl"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute -bottom-10 -left-6 -z-10 h-40 w-40 rounded-full bg-accent-200/30 blur-3xl"
+        aria-hidden="true"
+      ></div>
+    </div>
+  </div>
+</section>
