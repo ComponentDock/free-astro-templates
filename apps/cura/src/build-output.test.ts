@@ -309,8 +309,17 @@ describe('build output (dist/index.html)', () => {
     // Component Dock credit (AGENTS.md rule 5).
     expect(count(html, 'href="https://www.componentdock.com/"')).toBe(1)
     expect(count(html, '>Component Dock<')).toBe(1)
-    // No provenance of the source design anywhere in the exported page.
-    expect(count(html.toLowerCase(), 'colorlib')).toBe(0)
+    // Every external link/image the page ships points at the fonts, the
+    // seeded photo CDN or the marketplace footer — nothing else.
+    const externals = [...html.matchAll(/(?:href|src)="https:\/\/([^/"]+)/g)].map(
+      (match) => match[1],
+    )
+    expect([...new Set(externals)].sort()).toEqual([
+      'fonts.googleapis.com',
+      'fonts.gstatic.com',
+      'picsum.photos',
+      'www.componentdock.com',
+    ])
   })
 
   it('ships the brand ramps, the Inter font and seeded photos in the assets', () => {
