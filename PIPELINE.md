@@ -82,13 +82,13 @@
 
 ## Last gates (measured 2026-12-22, iteration 152 — `apps/fixly`)
 
-| Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
-| ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                            | 153 passed, 0 failed (all previous specs + `template-fixly`)                                                                                                                                                                |
-| Astro check      | `npm run check` (`astro check` per app; fixly = 25 files)  | 153 apps × 0 errors / 0 warnings / 0 hints inside the gate (no `error ts`/`error astro` line anywhere in the log); fixly's line = `Result (25 files)` 0/0/0 at 12:20:09                                                    |
-| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .`, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                                        |
-| Tests + coverage | `npx vitest run`                                           | 641 test files, 3322/3322 passed; coverage statements 100% (7057/7057), branches 100% (3055/3055), functions 100% (3157/3157), lines 100% (6490/6490), "No files with missing coverage", Duration 427.33s (Start 12:48:32) |
-| Build            | `npm run build`                                            | exit 0; 153 apps built (153 `page(s) built`); `apps/fixly` 1 page → `dist/index.html` (63,072 B) + CSS 26,182 B (build line 12:42:39)                                                                                       |
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                     |
+| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 153 passed, 0 failed (all previous specs + `template-fixly`)                                                                                                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; fixly = 25 files) | 153 apps × 0 errors / 0 warnings / 0 hints inside the gate (no `error ts`/`error astro` line anywhere in the log); fixly's line = `Result (25 files)` 0/0/0 at 12:20:09                                                    |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate (`> eslint .`, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                                      |
+| Tests + coverage | `npx vitest run`                                          | 641 test files, 3322/3322 passed; coverage statements 100% (7057/7057), branches 100% (3055/3055), functions 100% (3157/3157), lines 100% (6490/6490), "No files with missing coverage", Duration 427.33s (Start 12:48:32) |
+| Build            | `npm run build`                                           | exit 0; 153 apps built (153 `page(s) built`); `apps/fixly` 1 page → `dist/index.html` (63,072 B) + CSS 26,182 B (build line 12:42:39)                                                                                      |
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (**GATE_EXIT=0**,
@@ -197,21 +197,21 @@ Iteration 152 fidelity notes:
   tiles + the about block with three merged ButtonLinks), **WhyChooseUs**
   (`#gallery`: 4 cards Users/MapPin/Cog/Zap in brand discs),
   **AppointmentBand** (`#appointment`: seeded 1920×600 under `bg-brand/80`
-  + the white-override ButtonLink), **Services** (`#services`: the
-  reference's own long heading + 12 cards with Wrench/Car/Thermometer/
-  Gauge/Droplet/Cpu/Battery tiles), **Steps** (3 numbered cards + two
-  merged ButtonLinks), **Stats** (seeded 1920×600 under `bg-coal/80`, 4
-  counter cards — values pre-formatted at build time: 20 / 3,200+ / 98% /
-  100%, no count-up behaviour in the reference), **Mechanics** (2 cards
-  with seeded 400×400 photos), **Testimonials** (`#testimonials`: Quote
-  glyph, 5 accent stars, seeded 200×200 avatars, Roger Scott ×3 with
-  distinct roles), **Blog** (`#blog`: 3 cards with seeded 600×400 photos,
-  "Aug. 5, 2026" meta, Read more + ChevronRight) and **Footer**
-  (`#contact`: seeded 1920×800 under `bg-coal/95`, shop blurb + 3 brand
-  roundels, Services / Recent Posts lists, contact rows, "© 2026 Fixly.
-  All rights reserved.", Component Dock credit). **13 seeded picsum
-  backgrounds in source (12 in dist), 0 `<img>`**; **no forms anywhere**
-  in this design.
+  - the white-override ButtonLink), **Services** (`#services`: the
+    reference's own long heading + 12 cards with Wrench/Car/Thermometer/
+    Gauge/Droplet/Cpu/Battery tiles), **Steps** (3 numbered cards + two
+    merged ButtonLinks), **Stats** (seeded 1920×600 under `bg-coal/80`, 4
+    counter cards — values pre-formatted at build time: 20 / 3,200+ / 98% /
+    100%, no count-up behaviour in the reference), **Mechanics** (2 cards
+    with seeded 400×400 photos), **Testimonials** (`#testimonials`: Quote
+    glyph, 5 accent stars, seeded 200×200 avatars, Roger Scott ×3 with
+    distinct roles), **Blog** (`#blog`: 3 cards with seeded 600×400 photos,
+    "Aug. 5, 2026" meta, Read more + ChevronRight) and **Footer**
+    (`#contact`: seeded 1920×800 under `bg-coal/95`, shop blurb + 3 brand
+    roundels, Services / Recent Posts lists, contact rows, "© 2026 Fixly.
+    All rights reserved.", Component Dock credit). **13 seeded picsum
+    backgrounds in source (12 in dist), 0 `<img>`**; **no forms anywhere**
+    in this design.
 - Tokens `@theme static`: red brand `#e02f33` / brand-dark `#b81f23`,
   navy accent `#1a508b`, ink `#212529`, mist `#6c757d`, paper `#f8f9fa`,
   coal `#111111`, the `--color-primary-50…900` red scale; **Roboto fills
@@ -233,7 +233,7 @@ Iteration 152 fidelity notes:
 - Gotchas found/fixed: the shared `ButtonLink` outline + the hero's
   `border-white/40` override resolve through twMerge to
   `border bg-transparent … h-12 border-white/40 px-6 text-base text-white
-  hover:bg-white/10` (gray border/text/bg dropped) — asserted verbatim;
+hover:bg-white/10` (gray border/text/bg dropped) — asserted verbatim;
   the build-output test's regex captures needed `m[1]!` under
   `noUncheckedIndexedAccess` (the only `astro check` failures of the
   iteration, fixed before the gate).
