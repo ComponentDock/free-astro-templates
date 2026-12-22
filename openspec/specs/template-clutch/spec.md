@@ -372,42 +372,42 @@ instead.
 
 ## Verification checklist
 
-- [ ] Spec committed before the first test execution and the first build
+- [x] Spec committed before the first test execution and the first build
       (strict spec-first: this file lands in its own commit with no app
       source at that commit)
-- [ ] TDD: island tests written per component, one `describe` per
+- [x] TDD: island tests written per component, one `describe` per
       component, scenario `it` blocks mirroring the spec scenarios
-- [ ] `npx astro check` clean for `apps/clutch`
-- [ ] `npx eslint .` exits 0
-- [ ] `npx vitest run` all green with 100% coverage thresholds met
+- [x] `npx astro check` clean for `apps/clutch`
+- [x] `npx eslint .` exits 0
+- [x] `npx vitest run` all green with 100% coverage thresholds met
       (`.astro` files excluded per docs/verification.md, verified via
       `astro check` + the build-output test)
-- [ ] `npm run build` succeeds (`apps/clutch/dist/` produced)
-- [ ] Build-output test asserts the exported HTML: landmarks, headings,
+- [x] `npm run build` succeeds (`apps/clutch/dist/` produced)
+- [x] Build-output test asserts the exported HTML: landmarks, headings,
       island budget, SSR states, copy, anchors, entities, geometry, and
       the Component Dock footer link (every assertion pre-measured against
       the real `dist/` with a scratch census script)
-- [ ] Provenance sweeps: no source-site name/URL anywhere under
+- [x] Provenance sweeps: no source-site name/URL anywhere under
       `apps/clutch/` (source and dist), and no source slug in filenames
-- [ ] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
+- [x] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
       PIPELINE.md updated
-- [ ] Navbar — site name "Clutch", Home link to `#home`, section links,
+- [x] Navbar — site name "Clutch", Home link to `#home`, section links,
       dark toggle, mobile drawer
-- [ ] Hero — overline "Find Your Dream Car", level-1 headline "Porsche
+- [x] Hero — overline "Find Your Dream Car", level-1 headline "Porsche
       Cayenne S", "Model 2019", "$399/Month", "Test Drive" + "Learn More"
-- [ ] Car search form — four labeled selects, tabs, validation and
+- [x] Car search form — four labeled selects, tabs, validation and
       confirmation
-- [ ] Services — "What We Offers" with four service cards
-- [ ] Feature section — "We Are a Trusted Name In Auto", two buttons and
+- [x] Services — "What We Offers" with four service cards
+- [x] Feature section — "We Are a Trusted Name In Auto", two buttons and
       the six-item list
-- [ ] Car offers — "Best Vehicle Offers" with the filter strip and six
+- [x] Car offers — "Best Vehicle Offers" with the filter strip and six
       vehicle cards
-- [ ] Why choose us — checklist, "About Us" and the video play link
-- [ ] Blog — "Latest News Updates" with three post cards
-- [ ] Footer — "Contact Us Now!", contact rows, three link columns,
+- [x] Why choose us — checklist, "About Us" and the video play link
+- [x] Blog — "Latest News Updates" with three post cards
+- [x] Footer — "Contact Us Now!", contact rows, three link columns,
       socials, copyright
-- [ ] Page composition — banner/main/contentinfo landmarks and the
+- [x] Page composition — banner/main/contentinfo landmarks and the
       document title
-- [ ] Exactly three client:load islands (Navbar, CarSearch, CarOffers)
-- [ ] Footer credits Component Dock with a link to
+- [x] Exactly three client:load islands (Navbar, CarSearch, CarOffers)
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/

@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 154 (2026-12-22). Iteration 0 = bootstrap (reference port
+- **Iteration:** 155 (2026-12-22). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -77,11 +77,205 @@
   `apps/motorly`; iteration 149 = `apps/torquely`; iteration 150 =
   `apps/roadly`; iteration 151 = `apps/rently`; iteration 152 =
   `apps/fixly`; iteration 153 = `apps/drively`; iteration 154 =
-  `apps/gearly`.
-- **Current template:** `apps/gearly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/gearly`; iteration 155 = `apps/clutch`.
+- **Current template:** `apps/clutch` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-22, iteration 154 — `apps/gearly`)
+## Last gates (measured 2026-12-22, iteration 155 — `apps/clutch`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 156 passed, 0 failed (all previous specs + `template-clutch`)                                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; clutch = 22 files) | 156 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`error astro` lines in the whole log); clutch's line = `Result (22 files)` 0/0/0 at 19:28:40                                                   |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .` at log line 1886, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                           | 655 test files, 3404/3404 passed; coverage statements 100% (7301/7301), branches 100% (3135/3135), functions 100% (3240/3240), lines 100% (6718/6718), "No files with missing coverage", Duration 703.15s (Start 20:07:56) |
+| Build            | `npm run build`                                            | exit 0; 156 apps built (156 `page(s) built`); `apps/clutch` 1 page → `dist/index.html` (46,345 B) + CSS 27,949 B (build line 19:58:15)                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 19:23:36` → `GATE_END 20:19:40` = **56.1 min** — check
+19:23 → 19:54 for the 156 apps (clutch's diagnostics at 19:28:40, the
+lockfile change re-triggering Vite re-optimization per app as usual),
+lint ~1 min → build 19:54 → 20:07:55 ≈ 13.5 min (clutch at 19:58:15),
+vitest `Start 20:07:56`, `Duration 703.15s`). The FIRST COMPLETED gate
+attempt passed — no gate was ever weakened, skipped or re-run.
+Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status, this
+file, the spec's checklist) was edited after the gate; none of the four
+gates reads those files. Standalone re-runs after the gate: `npx eslint .`
+= exit 0, `npx openspec validate --specs` = 156 passed / 0 failed,
+`npx prettier --check` on apps/clutch + the spec + TEMPLATES.md +
+README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+= 156, the lockfile registers the workspace (`grep -c 'apps/clutch'
+package-lock.json` = 2), provenance sweeps `grep -riE 'colorlib|hvac'
+apps/clutch` (excl. node_modules/dist/.astro) = **0 hits** / the same
+sweep over `apps/clutch/dist` = **0 hits** / filename sweep for
+`colorlib` / `hvac` = **0 files**.
+
+Clutch's five test files (**30 tests**): Glyph 4 + Navbar 4 +
+CarSearch 7 + CarOffers 2 = **17 island/unit tests** plus the
+build-output test (**13 tests**). The island suite ran **17/17 on its
+first execution** with a clutch-scoped coverage pre-check
+(`--coverage.include='apps/clutch/src/**'`) at **100% ×4** (statements
+92/92, branches 30/30, functions 29/29, lines 88/88, 5 files fully
+covered, "No files with missing coverage"). The build-output test ran
+**11/13 on its first execution** — the two failures were bugs in my own
+needles, corrected against the measured dist before the gate: `>2020<`
+occurs **twice** (the year option AND the Audi e-tron year chip), and
+React SSR renders the monthly price with text-node separators
+(`or <!-- -->$700<!-- -->/Month`) — each fixed to the census-measured
+value, never to a looser assertion → **13/13**.
+
+En-route fixes BEFORE the gate (root causes, nothing weakened): the
+first `astro check` reported **1 error + 3 hints** — (1) an unused
+`carPaths` import in `Glyph.test.tsx` (ts6133, removed); (2) two ts6385
+hints: React's `FormEvent` type is deprecated → the search submit is
+typed `SubmitEvent<HTMLFormElement>` per repo convention (the 0-hint bar
+holds); (3) one ts6387 warning: zod v4 deprecates the `.flatten()` string
+chain → replaced with the v4-idiomatic `z.flattenError(result.error)`
+whose `fieldErrors` was probed against the real zod build with a scratch
+script BEFORE the change (same keys, same messages, same `['year']` /
+`['brand']` issue shape) — after which `astro check` was 0/0/0 (22
+files). Prettier reformatted 9 app files + the spec before the feature
+commit, so check, build and the 30-test suite were re-run on the
+formatted tree before `38f08f9` and before the gate.
+
+Iteration 155 build-output facts (assertions vs the real `dist/`,
+pre-measured with `clutch-census.mjs`): light-first `<html lang="en">`
+with no `dark` class; title `Clutch — Car Dealership Template`; 1
+`<header>` / 1 `<main>` / 1 `<footer>` / **1 `<nav>`** (the island's
+desktop Primary nav — the drawer is client-only, so
+`aria-label="Mobile"` = 0 in the exported HTML); **6 `<section>`** with
+**5 ids** in document order (`home, services, cars, about, blog` — the
+feature band carries NO id in the reference; the footer's `#contact` id
+lives on the `<footer>`); 1 h1 "Porsche Cayenne S", **7 h2** in the
+reference's order (Find Your Dream Car → What We Offers → We Are a
+Trusted Name In Auto → Best Vehicle Offers → Why People Choose Us →
+Latest News Updates → Contact Us Now!), **16 h3** (4 services + 6 cars +
+3 blog + 3 footer columns; the blog title ships Astro-escaped as
+`Benjamin Franklin&#39;s …`); **THREE `client:load` islands**
+(`astro-island` ×3 = Navbar / CarSearch / CarOffers, `client="load"` ×3,
+`component-export="default"` ×3, `props="{}"` ×3, opts ×1 each,
+component-url `/_astro/Navbar.` + `/_astro/CarSearch.` +
+`/_astro/CarOffers.`); SSR states = `aria-expanded="false"` ×1,
+`>☾<` ×1 / `☀` 0 (LIGHT default), `Toggle dark mode` ×1, `Open menu` ×1
+/ `Close menu` 0 (drawer client-only), `<form noValidate>` ×1 with
+**4 `<select>`** (27 `<option>`: 4 placeholders + 6 years + 5 brands +
+6 models + 6 mileages) and **0 `<input>` / 0 `<textarea>`**, 4 `<label>`s
+(Select Year · Select Brand · Select Model · Select Mileage),
+`aria-invalid="false"` ×4 / `"true"` 0, `>Search<` ×1,
+`aria-pressed="true"` ×2 / `"false"` ×2 (rental tab + Most Researched
+pill pressed in SSR), `Thanks! We` 0 / `Please select a year` 0
+(validation is client-only state); inline scripts = **2** (island loader
+
+- island runtime polyfill — NO head theme script: `localStorage` = 0),
+  external `<script src>` 0; anchor map `{home 2, services 1, cars 3,
+about 3, blog 4, contact 27}` + `href="/"` **0** (the reference's brand
+  links to `#home`), `href="#"` 0, `tel:` 0, `mailto:` 0,
+  `target="_blank"` ×1 (the video roundel → youtube); photography **9
+  `<img>`** (6 island card photos 600×400 + 3 blog photos 600×360, all
+  `alt=""`, none `loading="lazy"`) + **2 CSS `background-image`** (hero
+  1920×900 `url('`, video plate 800×600) = **10 authored seeds**, and
+  **6 `<link rel="preload" as="image">`** (Astro preloads the island's
+  card photos → `picsum.photos` ×17 references in the built HTML);
+  geometry **25 `<svg>` / 66 `<path>` / 14 `<circle>` / 2 `<rect>`** (3
+  island renders — navbar Car + Menu, search Search — plus 22 static:
+  services 4, features 6, why-choose-us 5, footer 7), `fill="none"` ×36
+  (22 glyph roots + 14 unfilled circles), `fill="currentColor"` ×3 (3
+  footer social marks), `fill-current` 0; entity profile: `&amp;` **0**
+  (no authored ampersand anywhere in the copy), `&#39;` ×1 (the blog
+  title), `&#x27;` 0, `&display=swap` ×1 raw / `&amp;display=swap` 0;
+  credit `More templates at <a href="https://www.componentdock.com/"` ×1
+  with the reference's space; copyright `Copyright © 2026 All rights
+reserved | Clutch` (year resolved at build time); built CSS (27,949 B)
+  carries the red brand (`#db2d2e` ×4, `#c22426`, primary-700 `#b91c1d`),
+  coal `#323232`, ink `#353535`, mist `#727171`, paper `#f7f7f7`, the
+  shared indigo (`#6366f1`/`#4f46e5`) **absent**, `Lato` ×2, `Inter`
+  absent, `:where(.dark` ×25 compiled.
+
+Iteration 155 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/clutch`:
+  static `.astro` **Hero** (`#home`: seeded 1920×900 under `bg-black/65`,
+  brand overline "Find Your Dream Car", the level-1 "Porsche Cayenne S",
+  "Model 2019", the `$399/Month` line, "Test Drive" primary red →
+  `#cars` + "Learn More" outline white-override → `#about`) with the
+  **CarSearch ISLAND** in its right column, **Services** (`#services`:
+  "Our Services" / "What We Offers", four `bg-paper` cards — Rental A
+  Cars / Car, Buying A Cars / CreditCard, Car Maintenance / Wrench,
+  Support 24/7 / Headphones in `bg-brand` tiles), **Feature** (no id:
+  "Our Feature" / "We Are a Trusted Name In Auto", two lorem paragraphs,
+  "About Us" primary → `#about` + "Our Partners" outline → `#cars`, and
+  the `sm:grid-cols-2` list of SIX items — Engine / Cog, Turbo / Wind,
+  Cooling / Snowflake, Suspension / SlidersHorizontal, Electrical /
+  Plug, Brakes / Shield in `bg-brand/10` discs), **ChooseUs** (`#about`:
+  "Why People Choose Us" + FOUR CheckCircle2 reasons + "About Us" →
+  `#contact`, and the seeded 800×600 video plate under `bg-black/40`
+  with the `Play` roundel → youtube `target="_blank" rel="noreferrer"`
+  `aria-label="Play video"`), **Blog** (`#blog`: "Our Blog" / "Latest
+  News Updates", three cards with seeded 600×360 `<img>`, "By Admin ·
+  02/05/09 Jan 2020" meta, "View More →" → `#blog`) and **Footer**
+  (`#contact`: "Contact Us Now!" + the address blurb, Car tile +
+  "Clutch." wordmark, Phone / Mail / MapPin rows ((+12) 345 678 910 ·
+  webmaster@free-templates.cc · 625 Gloria Union…), 3 social roundels →
+  `#contact`, the THREE columns **Infomation** (reference's own
+  spelling) / Cars / Top Brand (8 brands), `Copyright © 2026 All rights
+reserved | Clutch`, Component Dock credit). **ISLANDS (3):**
+  **Navbar** (sticky `bg-coal` bar, Car glyph tile + "Clutch." +
+  "Car Dealership" sub-line → `#home`, 6 links Home/Services/Cars/About/
+  Blog/Contact, TEXT dark toggle `☾`/`☀` with
+  `aria-label="Toggle dark mode"` — reference persists nothing → no
+  localStorage/head script — `lg:hidden` drawer `aria-label="Mobile"`
+  closing on link click, `aria-expanded`, no Escape), **CarSearch**
+  (the whole white search card: Car Rental / Buy Car tabs with
+  `aria-pressed`, `noValidate` form, level-2 heading following the tab,
+  4 zod-validated selects — year + brand required via `z.flattenError`
+  — per-field errors with `aria-invalid`, valid submit → "Thanks! We'll
+  show you {brand} {rental|for-sale} cars from {year}." + reset,
+  tab switch clears confirmation and errors) and **CarOffers** (the
+  whole `#cars` band: "Our Car" / "Best Vehicle Offers", the Most
+  Researched / Latest on sale pill strip with `aria-pressed`, and SIX
+  cards — 600×400 `<img>`, `Badge` "For Rent"/"For Sale" top-left,
+  year chip top-right, price + "or $N/Month", "Rent Now" → `#contact`).
+  **9 `<img>` + 2 CSS backgrounds = 10 authored picsum seeds** (6 island
+  preloads make 17 references in the built HTML), all as the reference
+  authors them.
+- Tokens `@theme static`: brand red `#db2d2e` / `--color-brand-dark`
+  `#c22426`, ink `#353535`, mist `#727171` + `--color-mist-light`
+  `#8d8d8d`, paper `#f7f7f7`, coal `#323232`, the
+  `--color-primary-50…900` red scale; **Lato fills both `--font-sans`
+  and `--font-display`** in one Google Fonts link (400;700;900). The
+  five static ButtonLink class strings (hero ×2, feature ×2, why-us ×1,
+  computed with the repo's own `cn()` in the components' frontmatter)
+  are byte-identical to the React reference's `cn(...)` results by
+  construction; the islands import the real `Button` / `ButtonLink` /
+  `Badge` / `cn` from `packages/ui`.
+- **18 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays; the
+  `CheckCircle2` alias resolved to `circle-check.mjs`): islands render
+  Car / Menu / X (Navbar) and Search (CarSearch) through `Glyph.tsx`;
+  static bands render Car / CreditCard / Wrench / Headphones (services),
+  Cog / Wind / Snowflake / SlidersHorizontal / Plug / Shield (features),
+  CheckCircle2 / Play (why-us) and Car / Mail / MapPin / Phone (footer)
+  through `Icon.astro`; the 3 social marks are the reference's inline
+  brand paths in `BrandIcon.astro`. Circles AND rects are live in real
+  markup (Car wheels ×3, Search lens, Cog hubs, CheckCircle2 faces,
+  MapPin dot, CreditCard body, Mail envelope).
+- Bookkeeping: spec `openspec/specs/template-clutch` (14 requirements /
+  20 scenarios / 21-item checklist, all `[x]`); TEMPLATES.md — "Hvac"
+  line 187 → `[x]` (its duplicate at 1116 stays `[ ]` per the duplicate
+  rule); README → 2928 total · done 192 · wip 0 · todo 2736;
+  PIPELINE.md → iteration 155.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-clutch`,
+commit `b178350`) was committed BEFORE any source file existed — strict
+spec-first held this iteration. The island tests were authored in the same
+pass as their components (after the spec commit), a deviation from the
+usual test-before-component order disclosed per precedent; the
+build-output test necessarily follows the first build, with every
+assertion pre-measured against the real `dist/` via a scratch census
+script.
+
+## Previous gates (measured 2026-12-22, iteration 154 — `apps/gearly`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
