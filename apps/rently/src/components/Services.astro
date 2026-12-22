@@ -1,0 +1,61 @@
+---
+/**
+ * Services — static band (`#services`): "Our Services" kicker + "Our
+ * Latest Services" heading, four icon cards (Wedding Ceremony / City
+ * Transfer / Airport Transfer / Whole City Tour) with Gift / Building2 /
+ * Plane / Map glyphs in brand/10 discs.
+ */
+import Icon from './Icon.astro'
+import { building2Paths, giftPaths, giftRects, mapPaths, planePaths } from './glyphs'
+
+const none = [] as const
+
+const services = [
+  {
+    title: 'Wedding Ceremony',
+    paths: giftPaths,
+    rects: giftRects,
+    blurb: 'Arrive in style on your big day with our elegant chauffeured fleet.',
+  },
+  {
+    title: 'City Transfer',
+    paths: building2Paths,
+    rects: none,
+    blurb: 'Reliable door-to-door transfers across the city, day and night.',
+  },
+  {
+    title: 'Airport Transfer',
+    paths: planePaths,
+    rects: none,
+    blurb: 'On-time pickups and drop-offs at every major airport terminal.',
+  },
+  {
+    title: 'Whole City Tour',
+    paths: mapPaths,
+    rects: none,
+    blurb: 'Explore the city at your own pace with a car and driver for the day.',
+  },
+] as const
+---
+
+<section id="services" class="bg-white py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand">Our Services</span>
+      <h2 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+        Our Latest Services
+      </h2>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((service) => (
+        <article class="rounded-2xl border border-gray-100 bg-paper p-6 text-center transition-shadow hover:shadow-md">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
+            <Icon paths={service.paths} rects={service.rects} class="h-8 w-8" />
+          </span>
+          <h3 class="mt-5 font-display text-lg font-bold text-ink">{service.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist">{service.blurb}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

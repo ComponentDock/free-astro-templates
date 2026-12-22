@@ -1,0 +1,64 @@
+---
+/**
+ * Vehicles — static band (`#vehicles`): "What we offer" kicker + the
+ * reference's own "Feeatured Vehicles" heading, four cards, each with a
+ * seeded 600×400 photo carrying the coal price strip ($500 / From /Day),
+ * the H3 model link and the outline "Book now" / "Details" links — all
+ * → `#vehicles`. The merged ButtonLink classes (variant `outline`, size
+ * `sm` + the coal override) were computed with the repo's own cn(), so
+ * they are byte-identical to the React reference's cn(...) result.
+ */
+const vehicles = [
+  { model: 'Mercedes Grand Sedan', type: 'Sedan' },
+  { model: 'Mercedes Grand Sedan', type: 'Convertible' },
+  { model: 'Mercedes Grand Sedan', type: 'SUV' },
+  { model: 'Mercedes Grand Sedan', type: 'Coupe' },
+] as const
+
+const linkClass =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border bg-transparent dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-8 px-3 text-sm border-coal/20 text-coal hover:bg-coal hover:text-white'
+---
+
+<section id="vehicles" class="bg-white py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand">What we offer</span>
+      <h2 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+        Feeatured Vehicles
+      </h2>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {vehicles.map((vehicle, index) => (
+        <article class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
+          <div
+            class="relative h-44 bg-cover bg-center"
+            style={`background-image: url('https://picsum.photos/seed/rently-car-${index + 1}/600/400')`}
+          >
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between bg-coal/70 px-4 py-3 text-white">
+              <span class="text-2xl font-extrabold text-accent">$500</span>
+              <p class="text-sm text-white/80">From /Day</p>
+            </div>
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="font-display text-lg font-bold text-ink">
+              <a href="#vehicles" class="transition-colors hover:text-brand">
+                {vehicle.model}
+              </a>
+            </h3>
+            <span class="mt-1 block text-xs font-semibold uppercase tracking-wide text-mist">
+              {vehicle.type}
+            </span>
+            <div class="mt-4 flex justify-center gap-2">
+              <a href="#vehicles" class={linkClass}>
+                Book now
+              </a>
+              <a href="#vehicles" class={linkClass}>
+                Details
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

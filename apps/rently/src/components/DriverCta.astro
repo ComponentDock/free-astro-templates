@@ -1,0 +1,28 @@
+---
+/**
+ * DriverCta — static band (`#earn`): the brand gradient wash, the "Earn
+ * with Rently" kicker, the earn headline, and the white override Button
+ * "Become A Driver" — the reference wires no handler, so the merged
+ * Button classes (computed with the repo's own cn(): bg-white /
+ * text-brand / hover:bg-white/90 winning over the primary variant) ship
+ * inline.
+ */
+const buttonClass =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-12 px-6 text-base shrink-0 border border-white/40 bg-white text-brand hover:bg-white/90'
+---
+
+<section id="earn" class="bg-gradient-to-r from-brand to-brand-dark py-16 text-white">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-4 text-center sm:px-6 lg:flex-row lg:text-left">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-widest text-white/80">
+        Earn with Rently
+      </span>
+      <h2 class="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
+        Do You Want To Earn With Us? So Don't Be Late.
+      </h2>
+    </div>
+    <button type="button" class={buttonClass}>
+      Become A Driver
+    </button>
+  </div>
+</section>
