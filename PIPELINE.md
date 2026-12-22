@@ -75,11 +75,183 @@
   `apps/roamly`; iteration 145 = `apps/vaultly`; iteration 146 =
   `apps/deskly`; iteration 147 = `apps/ignite`; iteration 148 =
   `apps/motorly`; iteration 149 = `apps/torquely`; iteration 150 =
-  `apps/roadly`; iteration 151 = `apps/rently`.
-- **Current template:** `apps/rently` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/roadly`; iteration 151 = `apps/rently`; iteration 152 =
+  `apps/fixly`.
+- **Current template:** `apps/fixly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-22, iteration 151 — `apps/rently`)
+## Last gates (measured 2026-12-22, iteration 152 — `apps/fixly`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 153 passed, 0 failed (all previous specs + `template-fixly`)                                                                                                                                                                |
+| Astro check      | `npm run check` (`astro check` per app; fixly = 25 files)  | 153 apps × 0 errors / 0 warnings / 0 hints inside the gate (no `error ts`/`error astro` line anywhere in the log); fixly's line = `Result (25 files)` 0/0/0 at 12:20:09                                                    |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .`, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                                        |
+| Tests + coverage | `npx vitest run`                                           | 641 test files, 3322/3322 passed; coverage statements 100% (7057/7057), branches 100% (3055/3055), functions 100% (3157/3157), lines 100% (6490/6490), "No files with missing coverage", Duration 427.33s (Start 12:48:32) |
+| Build            | `npm run build`                                            | exit 0; 153 apps built (153 `page(s) built`); `apps/fixly` 1 page → `dist/index.html` (63,072 B) + CSS 26,182 B (build line 12:42:39)                                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 12:11:37` → `GATE_END 12:55:40` = **44.1 min** — check
+12:11:37 → 12:38:50 for the 153 apps (fixly's diagnostics at 12:20:09),
+lint ~1 min → build 12:39:58 → 12:48:31 ≈ 8.5 min (fixly at 12:42:38),
+vitest `Start 12:48:32`, `Duration 427.33s`). The FIRST COMPLETED gate
+attempt passed — no gate was ever weakened, skipped or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file) was edited
+after the gate; none of the four gates reads those files. Standalone
+re-runs after the gate: `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 153 passed / 0 failed, `npx prettier --check` on apps/fixly +
+the spec + TEMPLATES.md + README.md + PIPELINE.md = clean,
+`find apps -path '*/dist/index.html'` = 153, the lockfile registers the
+workspace (`grep -c 'apps/fixly' package-lock.json` = 2), provenance
+sweeps `grep -riE 'colorlib|carepair' apps/fixly` (excl.
+node_modules/dist/.astro) = **0 hits** / the same sweep over
+`apps/fixly/dist` = **0 hits** / filename sweep for `colorlib` /
+`carepair` = **0 files**.
+
+Fixly's test files (**26 tests**): Glyph 4 + Navbar 5 + Hero 5 = **14
+island/unit tests** plus the build-output test (**12 tests**). The island
+suite ran **14/14 on its first execution** with a fixly-scoped coverage
+pre-check (`--coverage.include='apps/fixly/src/**'`) at **100% ×4**
+(statements 63/63, branches 12/12, functions 20/20, lines 60/60, 4 files
+fully covered, "No files with missing coverage"). The build-output test's
+assertions were pre-measured against the real `dist/` with the scratch
+census `fixly-census.mjs` before the file was written; during development
+(both before the feature commit and before the gate) it needed two
+assertion corrections — the hero Button's merged size-lg string counted 2
+for the md string, and the hero outline ButtonLink resolves (via twMerge)
+to `border bg-transparent … h-12 border-white/40 …` because the white
+border override wins over the gray one — each corrected to the
+census-measured value, never to a looser assertion.
+
+En-route fixes BEFORE the gate: `npx astro check` reported 3
+`noUncheckedIndexedAccess` errors (ts 2538 ×2, ts 2532) in
+`build-output.test.ts`'s regex-capture indexing — fixed with non-null
+assertions (`m[1]!`), after which `astro check` was 0/0/0 (25 files),
+`npx eslint .` exit 0 and the 26-test suite green; Prettier had reformatted
+the app files before the feature commit, so check/build/tests were re-run on
+the formatted tree (the first post-format check surfaced exactly those 3
+type errors) before `164aa56` and before the gate.
+
+Iteration 152 build-output facts (assertions vs the real `dist/`,
+pre-measured with `fixly-census.mjs`): light-first `<html lang="en">`
+with no `dark` class; title `Fixly — Auto Repair Template`; 1 `<header>` /
+1 `<main>` / 1 `<footer>` / **1 `<nav>`** (the island's desktop Primary
+nav — the drawer is client-only, so `id="mobile-menu"` = 0 and the
+Mobile-menu / Close-menu labels = 0); **10 `<section>`**, seven with ids
+in document order (`home, about, gallery, appointment, services,
+testimonials, blog` — Steps / Stats / Mechanics carry none in the
+reference; the footer's `#contact` lives on the `<footer>`); 1 h1
+"Looking for the Right Vehicle Repair Service?", **14 h2** in the
+reference's order (Contact Details → Your Trusted Auto Repair &
+Maintenance Experts → Why Choose Us? → Schedule Your Appointment Today! →
+This is our some of the many auto repair services we offer → Get Car Repair
+In Easy Steps → Technical Statistics → Expert Mechanics → Happy Customers →
+Recent From Blog → Fixly Auto Repair Shop → Services → Recent Posts →
+Have a Questions?), **24 h3** (4 why-us + 12 services + 3 steps + 2
+mechanics + 3 blog); **TWO `client:load` islands** (`astro-island` ×2 =
+Navbar `opts="{&quot;name&quot;:&quot;Navbar&quot;…}"` ×1 + Hero
+`opts="{&quot;name&quot;:&quot;Hero&quot;…}"` ×1, both `props="{}"`,
+`component-export="default"` ×2), inline scripts = **2** (island loader +
+island runtime polyfill — NO head theme script: the reference persists
+nothing, `localStorage` = 0), external `<script src>` = 0; SSR states =
+`>Dark mode<` ×1 / `>Light mode<` 0, `aria-label="Open menu"` ×1 / Close
+menu 0, `aria-expanded` 0, prev/next-slide labels ×1 each, **no `<form>` /
+`<input>` / `<select>` / `<textarea>` anywhere**; anchor map `{home 2,
+about 2, services 9, gallery 1, blog 13, contact 5, appointment 3}`,
+`href="#"` 0, `target="_blank"` 0, `tel:` ×1 (`tel:+239****9210`), `mailto:`
+0; photography **`<img>` = 0** and **12 `picsum.photos` references** (11
+static CSS backgrounds + the island's SSR'd `fixly-hero-1` style attribute
+— `fixly-hero-2` only exists client-side), geometry **61 `<svg>` / 102
+`<path>` / 19 `<circle>` / 5 `<rect>`** (2 island renders + 59 static),
+`fill="none"` ×77, `fill="currentColor"` ×3 (the three footer brand
+marks), `fill-accent` ×15 (3 cards × 5 stars), `aria-label="5 out of 5
+stars"` ×3; entity profile: `&amp;` ×5, `&#x27;` ×2 (the island's
+`url('…')` hero style attr), `&display=swap` ×1 raw / `&amp;display=swap`
+0; credit `More templates at <a href=…` ×1 on the whitespace-normalised
+copy; built CSS (26,182 B) carries the red brand (`#e02f33`,
+`#b81f23`), the navy accent `#1a508b`, ink `#212529`, mist `#6c757d`,
+paper `#f8f9fa`, coal `#111111`, the shared indigo
+(`#6366f1`/`#4f46e5`/`#4338ca`) **absent**, `Roboto` present, `Inter`
+absent, `:where(.dark` ×18 compiled.
+
+Iteration 152 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/fixly`: TopBar / Navbar / Hero / Intro /
+  WhyChooseUs / AppointmentBand / Services / Steps / Stats / Mechanics /
+  Testimonials / Blog / Footer): **exactly TWO `client:load` islands** —
+  `Navbar` (sticky `bg-coal` bar with `border-b border-white/10`, the
+  wrench brand tile + "Fixly" wordmark with brand dot and the "Auto Repair
+  Shop" sub-line → `#home`, six desktop links Home/About/Services/Gallery/
+  Blog/Contact, the brand "Make An Appointment" pill with the CalendarCheck
+  glyph → `#appointment` (`hidden sm:inline-flex`), the TEXT dark-mode
+  toggle — the reference persists NOTHING, so no localStorage and no head
+  theme script — plus the `lg:hidden` full-screen drawer closing on link/X
+  click, no Escape) and `Hero` (the two-slide prev/next carousel — slide 1
+  "Looking for the Right Vehicle Repair Service?" ships in the SSR, slide 2
+  "Best Auto Repair Shop and Maintenance Services" is client state; the
+  round ChevronLeft/ChevronRight buttons wrap around). Static `.astro`:
+  **TopBar** (navy strip: Clock hours, `tel:` phone link, MapPin
+  location), **Intro** (`#about`: "Contact Details" card with brand icon
+  tiles + the about block with three merged ButtonLinks), **WhyChooseUs**
+  (`#gallery`: 4 cards Users/MapPin/Cog/Zap in brand discs),
+  **AppointmentBand** (`#appointment`: seeded 1920×600 under `bg-brand/80`
+  + the white-override ButtonLink), **Services** (`#services`: the
+  reference's own long heading + 12 cards with Wrench/Car/Thermometer/
+  Gauge/Droplet/Cpu/Battery tiles), **Steps** (3 numbered cards + two
+  merged ButtonLinks), **Stats** (seeded 1920×600 under `bg-coal/80`, 4
+  counter cards — values pre-formatted at build time: 20 / 3,200+ / 98% /
+  100%, no count-up behaviour in the reference), **Mechanics** (2 cards
+  with seeded 400×400 photos), **Testimonials** (`#testimonials`: Quote
+  glyph, 5 accent stars, seeded 200×200 avatars, Roger Scott ×3 with
+  distinct roles), **Blog** (`#blog`: 3 cards with seeded 600×400 photos,
+  "Aug. 5, 2026" meta, Read more + ChevronRight) and **Footer**
+  (`#contact`: seeded 1920×800 under `bg-coal/95`, shop blurb + 3 brand
+  roundels, Services / Recent Posts lists, contact rows, "© 2026 Fixly.
+  All rights reserved.", Component Dock credit). **13 seeded picsum
+  backgrounds in source (12 in dist), 0 `<img>`**; **no forms anywhere**
+  in this design.
+- Tokens `@theme static`: red brand `#e02f33` / brand-dark `#b81f23`,
+  navy accent `#1a508b`, ink `#212529`, mist `#6c757d`, paper `#f8f9fa`,
+  coal `#111111`, the `--color-primary-50…900` red scale; **Roboto fills
+  both fonts** in one Google Fonts link (400;500;700;900). The three
+  distinct static button/link class strings (Intro's primary + the shared
+  outline, Steps' pair, the band's white override) were computed with the
+  repo's own `cn()` (scratch `fixly-merge.mjs`) so they are byte-identical
+  to the React reference's `cn(...)` results; the Hero island uses the real
+  shared `Button`/`ButtonLink` components (it is React).
+- **24 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (single-line `node:` arrays and the `smile` → `face-slightly-smiling`
+  alias resolved by the extraction script): islands render Wrench / Menu /
+  X / CalendarCheck (Navbar) and ChevronLeft / ChevronRight (Hero) through
+  `Glyph.tsx`; static bands render Clock / MapPin / Phone / Users / Cog /
+  Zap / Wrench / Car / Thermometer / Gauge / Droplet / Cpu / Battery /
+  Smile / Percent / Quote / Star / MessageCircle / ChevronRight / Mail
+  through `Icon.astro`; the 3 footer social marks are the reference's
+  inline brand paths in `BrandIcon.astro`.
+- Gotchas found/fixed: the shared `ButtonLink` outline + the hero's
+  `border-white/40` override resolve through twMerge to
+  `border bg-transparent … h-12 border-white/40 px-6 text-base text-white
+  hover:bg-white/10` (gray border/text/bg dropped) — asserted verbatim;
+  the build-output test's regex captures needed `m[1]!` under
+  `noUncheckedIndexedAccess` (the only `astro check` failures of the
+  iteration, fixed before the gate).
+- Bookkeeping: spec `openspec/specs/template-fixly` (17 requirements /
+  20 scenarios / 25-item checklist, all `[x]`); TEMPLATES.md — "Carepair"
+  line 184 → `[x]` (its duplicate at line 560 stays `[ ]` per the
+  duplicate rule); README → 2928 total · done 189 · wip 0 · todo 2739;
+  PIPELINE.md → iteration 152.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-fixly`,
+commit `6617393`) was committed BEFORE any source file existed — strict
+spec-first held this iteration. The island tests were authored in the same
+pass as their components (after the spec commit), a deviation from the
+usual test-before-component order disclosed per precedent; the build-output
+test necessarily follows the first build, with every assertion pre-measured
+against the real `dist/` via `fixly-census.mjs`.
+
+## Previous gates (measured 2026-12-22, iteration 151 — `apps/rently`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -11135,13 +11307,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Carepair** → `apps/fixly` (react demo: componentdock-demo-fixly.surge.sh)
-2. **Carrent** → `apps/drively` (react demo: componentdock-demo-drively.surge.sh)
-3. **Dreams** → `apps/gearly` (react demo: componentdock-demo-gearly.surge.sh)
+1. **Carrent** → `apps/drively` (react demo: componentdock-demo-drively.surge.sh)
+2. **Dreams** → `apps/gearly` (react demo: componentdock-demo-gearly.surge.sh)
+3. **Hvac** → `apps/clutch` (react demo: componentdock-demo-clutch.surge.sh)
 
-2,740 entries not started (README status: total 2928 · done 188 ·
-wip 0 · todo 2740 — measured from `node scripts/readme-status.mjs`
-after marking Carbook done). Duplicate source lines stay
+2,739 entries not started (README status: total 2928 · done 189 ·
+wip 0 · todo 2739 — measured from `node scripts/readme-status.mjs`
+after marking Carepair done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;
