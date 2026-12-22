@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 148 (2026-12-22). Iteration 0 = bootstrap (reference port
+- **Iteration:** 149 (2026-12-22). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -74,11 +74,183 @@
   `apps/airwave`; iteration 143 = `apps/cura`; iteration 144 =
   `apps/roamly`; iteration 145 = `apps/vaultly`; iteration 146 =
   `apps/deskly`; iteration 147 = `apps/ignite`; iteration 148 =
-  `apps/motorly`.
-- **Current template:** `apps/motorly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/motorly`; iteration 149 = `apps/torquely`.
+- **Current template:** `apps/torquely` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-22, iteration 148 — `apps/motorly`)
+## Last gates (measured 2026-12-22, iteration 149 — `apps/torquely`)
+
+| Gate             | Command                                                      | Result                                                                                                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                              | 150 passed, 0 failed (all previous specs + `template-torquely`)                                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; torquely = 28 files) | 150 apps × 0 errors / 0 warnings / 0 hints inside the gate (no `error ts`/`error astro` line anywhere in the log); torquely's line = `Result (28 files)` 0/0/0 at 05:22:08                                                 |
+| Lint             | `npx eslint .`                                               | exit 0 inside the gate (`> eslint .`, no diagnostics; the run continued straight to build) + standalone re-run exit 0 (empty log)                                                                                          |
+| Tests + coverage | `npx vitest run`                                             | 630 test files, 3260/3260 passed; coverage statements 100% (6901/6901), branches 100% (3023/3023), functions 100% (3105/3105), lines 100% (6339/6339), "No files with missing coverage", Duration 407.90s (Start 05:37:02) |
+| Build            | `npm run build`                                              | exit 0; 150 apps built (150 `page(s) built`); `apps/torquely` 1 page → `dist/index.html` (49,047 B) + CSS 32,137 B (build line 05:35:43)                                                                                   |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 04:53:26` → `GATE_END 05:43:51` = **50.4 min** — check
+04:53 → ~05:28 for the 150 apps (torquely's diagnostics at 05:22:08,
+the lockfile change re-triggering Vite re-optimization per app as usual),
+lint ~1 min, build → 05:37 ≈ 8 min (torquely at 05:35:43), vitest
+`Start 05:37:02`, `Duration 407.90s`). The FIRST COMPLETED gate attempt
+passed — no gate was ever weakened, skipped or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file, the
+spec's checklist) was edited after the gate; none of the four gates
+reads those files. Standalone re-runs after the gate: `npx eslint .` =
+exit 0, `npx openspec validate --specs` = 150 passed / 0 failed,
+`npx prettier --check` on apps/torquely + the spec + TEMPLATES.md +
+README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+= 150, the lockfile registers the workspace (`grep -c 'apps/torquely'
+package-lock.json` = 2), provenance sweeps `grep -ri colorlib
+apps/torquely` (excl. node_modules/dist/.astro) = **0 hits** /
+`grep -riE 'autorepair' apps/torquely` = **0 hits** / the same sweeps
+over `apps/torquely/dist` = **0 hits** / filename sweep for `colorlib` /
+`autorepair` = **0 files**.
+
+Torquely's seven test files (**25 tests**): Glyph 4 + BrandIcon 2 +
+Navbar 4 + Hero 3 + Testimonials 3 + Appointment 3 = **19 island/unit
+tests** plus the build-output test (**6 tests**). The island suite ran
+**19/19 on its first execution** with torquely-scoped coverage **100% ×4**
+(statements 88/88, branches 24/24, functions 40/40, lines 81/81, 7 files
+fully covered, "No files with missing coverage"); the build-output test
+ran **5/6 on its first execution** — the one failure was a bug in my own
+assertion (the Quote glyph needle was expected ×2 when the census had
+measured ×1), corrected against the measured census before the gate →
+**6/6**. Prettier changed 11 app files + the spec before the feature
+commit, so `astro check` (28 files, 0/0/0), `astro build` and the
+25-test suite were re-run on the formatted tree before `366fb6f` and
+before the gate.
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+spec's photography/glyph counts were corrected post-commit by the
+measured census (12→13 picsum URLs, 14→15 distinct lucide icons) — no
+app source existed at either edit; (2) the build-output quote needle
+above; (3) two of my own needles were pre-empted by measuring first
+(`>Send message` ships as `</svg> Send message`, and the stats counters
+were asserted as `>45<` etc. after the first `count(flat, '45')` draft
+proved too weak).
+
+Iteration 149 build-output facts (assertions vs the real `dist/`,
+pre-measured with `torquely-census.mjs` + `torquely-probe2.mjs` +
+`torquely-probe3.mjs`): light-first `<html lang="en">` with no `dark`
+class; title `Torquely — Car Repair Template`; 1 `<header>` / 1 `<main>`
+/ 1 `<footer>` / **1 `<nav>`** (the island's Primary nav — the drawer is
+client-only conditional so `id="mobile-menu"` = 0 and the Mobile-menu /
+Close-menu labels = 0, and the footer carries no navs); **10
+`<section>`** with ids `home, services, about, stats, appointment,
+testimonials, blog, pricing, projects` in document order (the intro strip
+carries only `aria-label="Ready to repair"`, the footer's `#contact` id
+lives on the `<footer>`); 1 h1 `Make your car last longer`, **11 h2** in
+the reference's order (Are you ready? Let's repair it now! → Our car
+services → We help more than 45 years serving customer car → Free
+Consultation → Happy Clients &amp; Feedbacks → Latest news from our blog →
+Pricing → Done Projects → Services → Contact information → Business
+Hours), **18 h3** (6 services + 3 values + 3 blog titles + 4 plans +
+Opening Days/Vacations); **FOUR `client:load` islands** (`astro-island` =
+`client="load"` = `props="{}"` = `component-export="default"` = 4,
+Navbar / Hero / Testimonials / Appointment chunks ×1 each, `&quot;` ×24 =
+four opts JSONs × 6); SSR states = no `aria-expanded` (the reference
+wires none), no `aria-pressed`, `role="dialog"|"status"|"alert"` 0,
+`aria-current="true"` ×2 / `"false"` ×3 (2 hero + 3 testimonial dots),
+`aria-live` 0, `>Dark mode<` ×1 / `>Light mode<` 0, `aria-label="Open
+menu"` ×1 / Close menu 0, the four social `aria-label`s ×2 each (navbar +
+footer), `noValidate` ×1, `<select>` ×1 with 4 `<option>` (first
+`selected=`), `type="date"` ×1, `type="time"` ×1, `<textarea>` ×1, field
+ids ×1 each, `placeholder="John Smith"` / `"ABC-1234"` / `"Tell us about
+the issue"` ×1 each, `Booking confirmed` 0 (client-only); inline scripts
+= **2** (island loader + island runtime polyfill — NO head theme script:
+the reference persists nothing, `localStorage` = 0), external `<script
+src>` 0; **9 `<img>` / 13 picsum references** (9 `<img>` all
+`loading="lazy"` + 4 CSS `background-image` bands — hero slide layers ×2,
+stats 1600×500, appointment 1600×600), `rel="preload"` 0; `href="#"`
+**0**, `tel:` 0, `mailto:` 0, `target="_blank"` 0; anchor map `{home 2,
+about 1, services 13, projects 5, blog 4, contact 9, appointment 1}`;
+externals = fonts.googleapis.com / fonts.gstatic.com / picsum.photos /
+www.componentdock.com / www.w3.org (SVG namespace); Component Dock credit
+×1 with the reference's space (`More templates at <a href=...`); entity
+profile: `&amp;` ×6 (the island-escaped "Happy Clients & Feedbacks" +
+five authored static entities: News & Blog, three blog titles, Price &
+Plans), `&display=swap` ×1 raw / `&amp;display=swap` 0, `&#x27;` ×6
+(React SSR escaping the islands' inline-style `url('…')` quotes: hero ×2
+
+- appointment ×1), `&#39;`/`&apos;`/`&ldquo;` 0, raw `'` ×3 (the intro
+  strip's "Let's repair it now!" + the static stats `url('…')` pair);
+  geometry **31 `<svg>` / 50 `<path>` / 10 `<circle>` / 1 `<rect>`** (9
+  island renders — navbar mapPin + phone + menu + 4 brand marks + quote +
+  send — plus 22 static renders: services 12 (6 icons + 6 chevrons),
+  intro-strip wrench, footer 9), `fill="none"` ×33 (23 lucide roots + 10
+  circles), `fill="currentColor"` ×8 (the brand marks); glyph usage menu ×1
+  / X ×0 (drawer client-only) / mapPin ×2 / phone ×2 / wrench ×2 / droplet
+  ×1 / battery ×1 / cog ×1 / truck ×1 / chevron ×6 / quote ×1 / send ×1 /
+  mail ×1 / clock ×2, `r="10"` ×3 (disc + two clock bodies), mail rect
+  `width="20"` ×1; built CSS (32,137 B) carries the orange brand
+  (`#f79f24` ×4, `#d97f0d`, the primary scale), the blue accent `#064acb`
+  ×2, ink/coal `#212529` ×6, mist `#6c757d`, paper `#f8f9fa`, the shared
+  indigo (`#6366f1`/`#4f46e5`/`#4338ca`) **absent**, `Inter` absent,
+  Poppins present ×2, `:where(.dark` ×31 compiled.
+
+Iteration 149 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/torquely`: Navbar / Hero / IntroStrip /
+  Services / About / Stats / Appointment / Testimonials / Blog / Pricing /
+  Projects / Footer): **exactly FOUR `client:load` islands** — `Navbar`
+  (coal top bar with the address / phone / four social roundels →
+  `#contact`, white main bar with the "Torquely." wordmark → `#home`, six
+  desktop links, the orange-outlined TEXT dark-mode toggle — the reference
+  persists NOTHING, so no localStorage and no head theme script — plus the
+  `lg:hidden` full-screen drawer closing on link/X click, no Escape
+  handler as in the reference), `Hero` (the two-slide carousel: both
+  seeded 1600×900 background layers with the inactive one
+  `aria-hidden="true"`, kicker + H1 of the current slide, the plain "Book
+  an appointment" button, the `Go to slide N` dots, 6000 ms auto-advance
+  wrapping), `Testimonials` (single visible quote, seeded 96×96 portrait,
+  `Go to testimonial N` dots, 7000 ms auto-advance wrapping) and
+  `Appointment` (the band's only state: Select services / Your Name /
+  Vehicle number / Date / Time / Message, `noValidate`, confirm only when
+  name + vehicle + date are all non-empty — valid submit replaces the form
+  with "Booking confirmed — see you on {date}, {name}!"). Static `.astro`:
+  **IntroStrip** (blue band, Wrench disc, "Are you ready? Let's repair
+  it now!", "Book an Appointment" → `#appointment`), **Services** (6 icon
+  cards incl. the circles-only Disc), **About** (seeded 4:3 photo + H2 +
+  3 values), **Stats** (seeded 1600×500 background, 4 counters), **Blog**
+  (3 cards with the indexed blurb), **Pricing** (4 plans + the merged
+  `Get Started` button class), **Projects** (4 square gradient-overlay
+  cards) and **Footer** (`#contact`: brand + 4 social roundels, Services
+  list → `#services`, contact info, business hours, `© 2026 Torquely`,
+  the credit). **9 seeded picsum `<img>` (all lazy) + 4 CSS background
+  bands = 13 references**, exactly as the reference authors them.
+- Tokens `@theme static`: brand orange `#f79f24`/`#d97f0d`, accent blue
+  `#064acb`, ink `#212529`, mist `#6c757d`, paper `#f8f9fa`, coal
+  `#212529`, primary-50…900 orange scale, **Poppins fills both
+  `--font-sans` and `--font-display`** in one Fonts link; the static
+  Pricing button class was computed with the repo's own `cn()`
+  (`torquely-merge.mjs` scratch) so it is byte-identical to the React
+  reference's `cn(...)` result.
+- **15 lucide geometries** from `lucide-react` v1.48.0 shared by
+  `Glyph.tsx` + `Icon.astro` (Menu, X, MapPin, Phone, Wrench, Droplet,
+  Disc (circles-only), BatteryCharging, Cog, Truck, ChevronRight, Quote,
+  Send, Mail (rect body), Clock); the 4 social marks are the reference's
+  inline brand paths in `BrandIcon.tsx` (island) + `BrandIcon.astro`
+  (static footer).
+- Bookkeeping: spec `openspec/specs/template-torquely` (14 requirements /
+  19 scenarios / 10-item checklist, all `[x]`); TEMPLATES.md —
+  "Autorepair" line 181 → `[x]`; README → 2928 total · done 186 · wip 0
+  · todo 2742; PIPELINE.md → iteration 149.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-torquely`,
+commit `06b89df`) was committed BEFORE any source file existed — strict
+spec-first HELD this iteration (the only post-commit spec edit was the
+census-driven photo/glyph count correction, made before any app source).
+The island tests were authored in the same pass as their components (after
+the spec commit), a deviation from the usual test-before-component order
+disclosed per precedent; the build-output test necessarily follows the
+first build, with every assertion pre-measured against the real `dist/`
+via scratch census scripts.
+
+## Previous gates (measured 2026-12-22, iteration 148 — `apps/motorly`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                               |
 | ---------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

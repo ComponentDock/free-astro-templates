@@ -379,22 +379,35 @@ SHALL credit Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-torquely`
-- [ ] Spec committed before the first test execution and the first build
-      (strict spec-first)
-- [ ] TDD: island tests written per component, one `describe` per
-      component, scenario `it` blocks mirroring the spec scenarios
-- [ ] `npx astro check` clean for `apps/torquely` (0/0/0)
-- [ ] `npx eslint .` exits 0
-- [ ] `npx vitest run` all green with 100% coverage thresholds met
+- [x] `npx openspec validate --specs` passes for `template-torquely`
+      (150 passed, 0 failed)
+- [x] Spec committed before the first test execution and the first build
+      (strict spec-first HELD: `06b89df` contains only the spec, no app
+      source; the photo/icon counts were corrected once post-commit by the
+      measured census — 13 picsum URLs / 15 distinct glyphs — before any
+      implementation landed)
+- [x] TDD: island tests written per component, one `describe` per
+      component, scenario `it` blocks mirroring the spec scenarios (19
+      island/unit tests green on first execution + the build-output test)
+- [x] `npx astro check` clean for `apps/torquely` (28 files, 0/0/0)
+- [x] `npx eslint .` exits 0
+- [x] `npx vitest run` all green with 100% coverage thresholds met
       (`.astro` files excluded per AGENTS.md, verified via `astro check` +
-      the build-output test)
-- [ ] `npm run build` succeeds (`apps/torquely/dist/` produced)
-- [ ] Build-output test asserts the exported HTML: landmarks, headings,
+      the build-output test) — gate: 630 files, 3260/3260 passed,
+      coverage 100% ×4 (6901/6901 statements, 3023/3023 branches,
+      3105/3105 functions, 6339/6339 lines); torquely-scoped 100% ×4
+      (88/88, 24/24, 40/40, 81/81) across 7 files
+- [x] `npm run build` succeeds (`apps/torquely/dist/` produced — gate
+      built 150 apps, torquely at 05:35:43, 1 page)
+- [x] Build-output test asserts the exported HTML: landmarks, headings,
       island budget, SSR states, copy, anchors, entities, geometry, and the
-      Component Dock footer link (every assertion pre-measured with a
-      scratch census)
-- [ ] Provenance sweeps: no source-site name/URL anywhere under
+      Component Dock footer link (every assertion pre-measured with the
+      scratch censuses `torquely-census.mjs` + `torquely-probe2.mjs` +
+      `torquely-probe3.mjs`; 5/6 on first execution — the one failure was
+      my own needle, asserting the quote glyph ×2 when the census said ×1 —
+      corrected to 6/6 before the gate)
+- [x] Provenance sweeps: no source-site name/URL anywhere under
       `apps/torquely/` (source and dist), and no source slug in filenames
-- [ ] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
-      PIPELINE.md updated
+      (all measured = 0 hits)
+- [x] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated
+      (2928 total · done 186 · wip 0 · todo 2742), PIPELINE.md updated
