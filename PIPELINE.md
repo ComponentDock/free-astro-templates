@@ -10813,13 +10813,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Youthconnect** → `apps/ignite` (react demo: componentdock-demo-ignite.surge.sh)
-2. **Automotive** → `apps/motorly` (react demo: componentdock-demo-motorly.surge.sh)
-3. **Autorepair** → `apps/torquely` (react demo: componentdock-demo-torquely.surge.sh)
+1. **Autoroad** → `apps/roadly` (react demo: componentdock-demo-roadly.surge.sh)
+2. **Carbook** → `apps/rently` (react demo: componentdock-demo-rently.surge.sh)
+3. **Carepair** → `apps/fixly` (react demo: componentdock-demo-fixly.surge.sh)
 
-2,745 entries not started (README status: total 2928 · done 183 ·
-wip 0 · todo 2745 — measured from `node scripts/readme-status.mjs`
-after marking Workhub done). Duplicate source lines stay
+2,742 entries not started (README status: total 2928 · done 186 ·
+wip 0 · todo 2742 — measured from `node scripts/readme-status.mjs`
+after marking Autorepair done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;
