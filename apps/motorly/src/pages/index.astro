@@ -1,0 +1,55 @@
+---
+/**
+ * Page shell — one Google Fonts family (Public Sans fills BOTH
+ * --font-sans and --font-display, as in the reference), the static document
+ * title, and the section composition. The page ships LIGHT by default (the
+ * design is light-first, so the exported HTML carries no `dark` class) and
+ * the Navbar island toggles the class on click — the reference persists
+ * NO preference, so no inline head theme script ships. TWO React islands
+ * ship, both client:load: Navbar (drawer + dark flip) and Footer (the
+ * booking form). Hero, Services, ChooseUs, Products, Stats and News are
+ * static `.astro` — the reference's cards, stats and buttons carry no
+ * behaviour, so islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import ChooseUs from '../components/ChooseUs.astro'
+import Products from '../components/Products.astro'
+import Stats from '../components/Stats.astro'
+import News from '../components/News.astro'
+import Footer from '../components/Footer'
+
+const title = 'Motorly — Garage Template'
+const description =
+  'Motorly — a free auto garage and car service template with a hero, services grid, products, statistics, latest news, and an appointment booking section, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Services />
+      <ChooseUs />
+      <Products />
+      <Stats />
+      <News />
+    </main>
+    <Footer client:load />
+  </body>
+</html>

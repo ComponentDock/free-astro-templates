@@ -1,0 +1,56 @@
+---
+/**
+ * Products — static shop band (#shop): the "Our Products" H2, blurb and
+ * four seeded photo cards (High Flow Fuel / Revolution Wheels / Tone
+ * Interior Kit / Matte Gunmetal) each with $800.00 and a full-width "Add
+ * To Cart" button with the ShoppingCart glyph. The reference wires no
+ * cart behaviour — plain markup, no JS. The button class string is the
+ * merged `cn(Button base, primary, md size, className)` result.
+ */
+import Icon from './Icon.astro'
+import { shoppingCartCircles, shoppingCartPaths } from './glyphs'
+
+const products = [
+  { name: 'High Flow Fuel', seed: 'motorly-3' },
+  { name: 'Revolution Wheels', seed: 'motorly-4' },
+  { name: 'Tone Interior Kit', seed: 'motorly-5' },
+  { name: 'Matte Gunmetal', seed: 'motorly-6' },
+] as const
+
+const cartButton =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-10 px-4 mt-4 w-full rounded bg-brand text-sm font-bold uppercase text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="shop" class="bg-white py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mb-12 text-center">
+      <h2 class="font-display text-3xl font-extrabold text-ink dark:text-white sm:text-4xl">
+        Our Products
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-mist dark:text-white/60">
+        Lorem ipsum dolor sit amet sed do eiusmod tempor incididunt ut labore et dolore.
+      </p>
+    </div>
+
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {products.map((product) => (
+        <article class="overflow-hidden rounded-2xl bg-paper transition-shadow hover:shadow-lg dark:bg-gray-900">
+          <img
+            src={`https://picsum.photos/seed/${product.seed}/480/360`}
+            alt={product.name}
+            class="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+          />
+          <div class="p-6">
+            <h3 class="font-display text-lg font-bold text-ink dark:text-white">{product.name}</h3>
+            <p class="mt-2 text-xl font-bold text-brand">$800.00</p>
+            <button type="button" class={cartButton}>
+              <Icon paths={shoppingCartPaths} circles={shoppingCartCircles} class="h-4 w-4" /> +Add
+              To Cart
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

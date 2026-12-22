@@ -1,0 +1,33 @@
+---
+/**
+ * ChooseUs — static about band (#about): the seeded 4:3 workshop photo
+ * beside the "We Have 20 Years Of Experience In Auto Car" H2, the blurb and
+ * the "About Us" button (merged Button classes as in Hero — the reference
+ * wires no behaviour to it). No JS.
+ */
+const aboutButton =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-12 mt-8 rounded bg-brand px-8 text-sm font-bold uppercase text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="about" class="bg-paper py-20 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <img
+      src="https://picsum.photos/seed/motorly-2/720/540"
+      alt="Motorly garage workshop"
+      class="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl"
+      loading="lazy"
+    />
+    <div>
+      <h2 class="font-display text-3xl font-extrabold leading-tight text-ink dark:text-white sm:text-4xl">
+        We Have 20 Years Of Experience In Auto Car
+      </h2>
+      <p class="mt-6 leading-relaxed text-mist dark:text-white/60">
+        Duis aute irure dolor in reprehenderits volupta velit dolore fugia. Lorem ipsum dolor sit
+        amet, consectetur adipiscing elit. Integer et nisl et massa tempor ornare vel id orci.
+      </p>
+      <button type="button" class={aboutButton}>
+        About Us
+      </button>
+    </div>
+  </div>
+</section>

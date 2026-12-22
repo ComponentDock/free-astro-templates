@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's brand IS the indigo (`--color-brand` #5f67ff for buttons,
+   links and the wordmark dot, `--color-brand-dark` #454dd6 hover) with the
+   ink headings (#353535), the mist body text (#727171), the paper section
+   backgrounds (#f7f7f7) and the coal top bar/footer (#000000) — all
+   re-declared 1:1 from the reference's `@theme` block, plus the
+   `--color-primary-50…900` indigo scale so the shared ui Button primary
+   variant resolves to the brand. Type: Public Sans fills BOTH `--font-sans`
+   and `--font-display`, in one Google Fonts link (the shared `tokens.css`
+   Inter default is re-declared away). */
+@theme static {
+  --color-brand: #5f67ff;
+  --color-brand-dark: #454dd6;
+
+  --color-ink: #353535;
+  --color-mist: #727171;
+  --color-paper: #f7f7f7;
+  --color-coal: #000000;
+
+  --color-primary-50: #eef0ff;
+  --color-primary-100: #dfe2ff;
+  --color-primary-200: #c4c9ff;
+  --color-primary-300: #a0a8ff;
+  --color-primary-400: #7d86ff;
+  --color-primary-500: #5f67ff;
+  --color-primary-600: #454dd6;
+  --color-primary-700: #3a41b8;
+  --color-primary-800: #31379a;
+  --color-primary-900: #2a2f80;
+
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

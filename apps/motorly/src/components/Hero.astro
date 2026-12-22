@@ -1,0 +1,35 @@
+---
+/**
+ * Hero — static band: the seeded 1600×900 background photo, the H1
+ * "Welcome To Motorly Garage", the blurb and the "Our Services" button
+ * (the reference wires no behaviour to it — a plain button). No JS.
+ *
+ * The button class string is the merged result of the reference's
+ * `cn(Button base, primary variant, lg size, className)` — computed with
+ * the repo's own `cn()` so it is byte-identical to what the React
+ * reference renders.
+ */
+const servicesButton =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-12 mt-8 rounded bg-brand px-8 text-sm font-bold uppercase text-white transition-colors hover:bg-brand-dark'
+---
+
+<section
+  id="home"
+  class="bg-cover bg-center py-28 text-white sm:py-40"
+  style="background-image: url('https://picsum.photos/seed/motorly-1/1600/900')"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h1 class="font-display text-4xl font-extrabold leading-tight sm:text-6xl">
+        Welcome To Motorly Garage
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+        It is a long established fact that a reader will be distracted by the readable content of a
+        page when looking at its layout.
+      </p>
+      <button type="button" class={servicesButton}>
+        Our Services
+      </button>
+    </div>
+  </div>
+</section>

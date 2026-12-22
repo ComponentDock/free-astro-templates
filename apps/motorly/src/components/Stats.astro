@@ -1,0 +1,41 @@
+---
+/**
+ * Stats — static statistics band (#stats): the seeded 1600×500 background
+ * photo, the "About Our Statistics" H2, blurb, and the four 560+ counters
+ * (All Project / Project Completed / Customers Action / Awards Winner).
+ * No behaviour — plain markup.
+ */
+const stats = [
+  { value: '560', label: 'All Project' },
+  { value: '560', label: 'Project Completed' },
+  { value: '560', label: 'Customers Action' },
+  { value: '560', label: 'Awards Winner' },
+] as const
+---
+
+<section
+  id="stats"
+  class="bg-cover bg-center py-20 text-white"
+  style="background-image: url('https://picsum.photos/seed/motorly-7/1600/500')"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mb-12 text-center">
+      <h2 class="font-display text-3xl font-extrabold sm:text-4xl">About Our Statistics</h2>
+      <p class="mx-auto mt-4 max-w-xl text-white/80">
+        Lorem ipsum dolor sit amet sed do eiusmod tempor incididunt ut labore et dolore.
+      </p>
+    </div>
+
+    <div class="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div>
+          <p class="font-display text-5xl font-extrabold">
+            {stat.value}
+            <span class="text-brand">+</span>
+          </p>
+          <p class="mt-2 font-semibold uppercase tracking-wide text-white/80">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
