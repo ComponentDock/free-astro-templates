@@ -1,0 +1,58 @@
+---
+/**
+ * Page shell — one Google Fonts request (Roboto fills BOTH `--font-sans`
+ * and `--font-display`; Dancing Script fills `--font-script` for the hero
+ * wordmark), the static document title, and the section composition. The
+ * page ships LIGHT by default (the design is light-first, so the exported
+ * HTML carries no `dark` class) and the Navbar island toggles the class on
+ * click — the reference persists NO preference, so no inline head theme
+ * script ships. Exactly ONE React island ships, client:load: Navbar
+ * (dark flip + drawer). Hero, QuickInfo, Services, Features, Cta,
+ * StyleSection and Footer are static `.astro` — the reference wires no
+ * behaviour to any of them (the services Previous/Next buttons and the
+ * video Play roundel are plain buttons with no handler, every other
+ * control is an anchor), so islanding them would ship JS the design does
+ * not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import QuickInfo from '../components/QuickInfo.astro'
+import Services from '../components/Services.astro'
+import Features from '../components/Features.astro'
+import Cta from '../components/Cta.astro'
+import StyleSection from '../components/StyleSection.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Clipper — Barber Shop Template'
+const description =
+  'Clipper — a free barber shop template with a photo hero, quick info strip, services, barber features, appointment CTA, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <QuickInfo />
+      <Services />
+      <Features />
+      <Cta />
+      <StyleSection />
+    </main>
+    <Footer />
+  </body>
+</html>

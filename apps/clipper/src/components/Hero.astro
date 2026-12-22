@@ -1,0 +1,21 @@
+---
+/**
+ * Hero — static `#home` band: the full-bleed seeded 1920×1080 photo under
+ * the `bg-black/50` overlay with the centred script wordmark (level-1
+ * "Clipper" + the "Barber Shop" caption). The reference wires no behaviour
+ * here, so no island ships.
+ */
+---
+
+<section id="home" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+  <img
+    src="https://picsum.photos/seed/clipper-hero/1920/1080"
+    alt="Barber at work trimming a client's hair"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
+  <div class="relative z-10 px-4 text-center">
+    <h1 class="font-script text-7xl text-white md:text-9xl">Clipper</h1>
+    <p class="mt-4 font-script text-3xl text-white/90 md:text-4xl">Barber Shop</p>
+  </div>
+</section>

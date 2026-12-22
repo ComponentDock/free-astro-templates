@@ -1,0 +1,61 @@
+---
+/**
+ * Features — static `#features` band: the centred heading + blurb and the
+ * six feature cards, each glyph in a `bg-brand/10 text-brand` disc. No
+ * behaviour in the reference.
+ */
+import Icon from './Icon.astro'
+import {
+  brushPaths,
+  dropletsPaths,
+  scissorsCircles,
+  scissorsPaths,
+  sparklesCircles,
+  sparklesPaths,
+  sprayCanPaths,
+  sprayCanRects,
+  wavesPaths,
+} from './glyphs'
+
+const features = [
+  { paths: scissorsPaths, circles: scissorsCircles, rects: [], title: 'Shave & Haircut' },
+  { paths: dropletsPaths, circles: [], rects: [], title: 'Cream & Shampoo' },
+  { paths: sparklesPaths, circles: sparklesCircles, rects: [], title: 'Mustache Expert' },
+  { paths: brushPaths, circles: [], rects: [], title: 'Haircut Styler' },
+  { paths: sprayCanPaths, circles: [], rects: sprayCanRects, title: 'Razor For Beards' },
+  { paths: wavesPaths, circles: [], rects: [], title: 'Haircomb' },
+] as const
+---
+
+<section id="features" class="bg-paper py-20 transition-colors dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-white">Barber Features</h2>
+      <p class="mt-4 leading-relaxed text-mist dark:text-gray-400">
+        We craft every cut with precision, care, and an eye for detail — from classic fades to full
+        beard styling.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <div class="rounded-lg border border-gray-200 bg-white p-8 text-center transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-950">
+          <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand/10 text-brand">
+            <Icon
+              paths={feature.paths}
+              circles={feature.circles}
+              rects={feature.rects}
+              class="h-7 w-7"
+            />
+          </span>
+          <h3 class="mt-5 font-display text-lg font-bold text-ink dark:text-white">
+            {feature.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-mist dark:text-gray-400">
+            Expert hands, sharp tools, and a clean finish every single time.
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

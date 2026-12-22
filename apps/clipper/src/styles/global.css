@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's brand IS the orange (`--color-brand` #ff6d24 for the
+   quick-info strip, icon roundels and links, `--color-brand-dark` #e65a14
+   hover — measured from the reference stylesheet), with the ink headings
+   (#343a40), the mist body text (#6c757d) and the paper section/footer
+   backgrounds (#f9f9f9) — all re-declared 1:1 from the React reference's
+   `@theme` block, plus the `--color-primary-50…900` orange scale so the
+   shared ui Button/ButtonLink primary variant resolves to the brand. Type:
+   Roboto fills BOTH `--font-sans` and `--font-display`, and
+   `--font-script` is Dancing Script (the hero wordmark), in one Google
+   Fonts link (Roboto 400;500;700;900 + Dancing Script 700). */
+@theme static {
+  --color-brand: #ff6d24;
+  --color-brand-dark: #e65a14;
+
+  --color-ink: #343a40;
+  --color-mist: #6c757d;
+  --color-paper: #f9f9f9;
+
+  --color-primary-50: #fff3ec;
+  --color-primary-100: #ffe3d1;
+  --color-primary-200: #ffc4a3;
+  --color-primary-300: #ff9d6b;
+  --color-primary-400: #ff8f57;
+  --color-primary-500: #ff7a38;
+  --color-primary-600: #ff6d24;
+  --color-primary-700: #e65a14;
+  --color-primary-800: #c24a0f;
+  --color-primary-900: #9c3d10;
+
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Dancing Script', cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

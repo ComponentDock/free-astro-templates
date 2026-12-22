@@ -1,0 +1,139 @@
+---
+/**
+ * Footer — static `#contact` band: the brand column (Scissors tile +
+ * "Clipper." → `#home`, tagline, MapPin / Phone / Mail contact rows), the
+ * Links / Latest Blog / Connect columns (three social roundels →
+ * `#contact`), the copyright bar (year resolved at build time, exactly as
+ * the reference resolves it at render time) and the Component Dock credit.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import {
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+  scissorsCircles,
+  scissorsPaths,
+} from './glyphs'
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const links = [
+  { label: 'About', href: '#about' },
+  { label: 'Hairstyle', href: '#services' },
+  { label: 'Contact', href: '#contact' },
+] as const
+
+const posts = [
+  { date: 'March 20, 2018', title: '7 Best Haircuts for Summer' },
+  { date: 'March 20, 2018', title: '4 Grooming Habits Every Man Should Own' },
+  { date: 'March 20, 2018', title: 'Why You Should Visit the Barbershop Today' },
+] as const
+
+const contacts = [
+  {
+    paths: mapPinPaths,
+    circles: mapPinCircles,
+    rects: [],
+    text: '34 Street Name, City Name Here, United States',
+  },
+  { paths: phonePaths, circles: [], rects: [], text: '+1 242 4942 290' },
+  { paths: mailPaths, circles: [], rects: mailRects, text: 'webmaster@free-templates.cc' },
+] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-paper transition-colors dark:bg-gray-900">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-4">
+    <div>
+      <a href="#home" class="flex items-center gap-2">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-white">
+          <Icon paths={scissorsPaths} circles={scissorsCircles} class="h-5 w-5" />
+        </span>
+        <span class="font-display text-xl font-black uppercase tracking-tight text-ink dark:text-white">
+          Clipper<span class="text-brand">.</span>
+        </span>
+      </a>
+      <p class="mt-5 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Your neighborhood barbershop for classic cuts, modern styles, and honest advice.
+      </p>
+      <ul class="mt-6 space-y-3 text-sm text-mist dark:text-gray-400">
+        {contacts.map((contact) => (
+          <li class="flex items-center gap-3">
+            <Icon
+              paths={contact.paths}
+              circles={contact.circles}
+              rects={contact.rects}
+              class="h-4 w-4 shrink-0 text-brand"
+            />
+            {contact.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold uppercase tracking-wide text-ink dark:text-white">
+        Links
+      </h3>
+      <ul class="mt-5 space-y-2 text-sm text-mist dark:text-gray-400">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-brand">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold uppercase tracking-wide text-ink dark:text-white">
+        Latest Blog
+      </h3>
+      <ul class="mt-5 space-y-4 text-sm">
+        {posts.map((post) => (
+          <li>
+            <a href="#about" class="block transition-colors hover:text-brand">
+              <span class="text-mist dark:text-gray-500">{post.date}</span>
+              <span class="mt-1 block font-medium text-ink dark:text-white">{post.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold uppercase tracking-wide text-ink dark:text-white">
+        Connect
+      </h3>
+      <div class="mt-5 flex items-center gap-3">
+        {socials.map((social) => (
+          <a
+            href="#contact"
+            aria-label={social.label}
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-mist transition-colors hover:border-brand hover:bg-brand hover:text-white dark:border-gray-700 dark:text-gray-400"
+          >
+            <BrandIcon name={social.name} class="h-4 w-4" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-200 py-5 text-center text-sm text-mist dark:border-gray-800 dark:text-gray-500">
+    Copyright © {year} All rights reserved | Clipper
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

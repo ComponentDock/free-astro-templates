@@ -1,0 +1,39 @@
+---
+/**
+ * Cta — static photo band (no id in the reference): the seeded 1920×800
+ * photo under `bg-black/40`, the discount headline and the black "Make an
+ * Appointment" ButtonLink → `#contact`. The ButtonLink class set is
+ * resolved with the repo's own `cn()`, exactly as React renders it.
+ */
+import { cn } from '@free-astro-templates/ui'
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const variantPrimary =
+  'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+const sizeMd = 'h-10 px-4 text-sm'
+
+const appointment = cn(
+  buttonBase,
+  variantPrimary,
+  sizeMd,
+  'mt-8 bg-black hover:bg-gray-800 focus-visible:ring-black/40',
+)
+---
+
+<section class="relative overflow-hidden py-24">
+  <img
+    src="https://picsum.photos/seed/clipper-cta/1920/800"
+    alt="Barber's hands at work"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <h2 class="font-display text-3xl font-bold text-white md:text-4xl">
+      Appoint a Haircut Today and Get 25% discount
+    </h2>
+    <a href="#contact" class={appointment}>
+      Make an Appointment
+    </a>
+  </div>
+</section>

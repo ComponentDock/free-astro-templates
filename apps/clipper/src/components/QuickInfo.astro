@@ -1,0 +1,46 @@
+---
+/**
+ * QuickInfo — static `bg-brand` strip (no id — the reference labels it
+ * "Quick info"): three items — phone, location, hours — each glyph in a
+ * `bg-white/20` roundel. No behaviour in the reference.
+ */
+import Icon from './Icon.astro'
+import { clockCircles, clockPaths, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+
+const items = [
+  {
+    paths: phonePaths,
+    circles: [],
+    title: '+1 234 5633 342',
+    subtitle: 'Call us 24/7 we will get back to you ASAP',
+  },
+  {
+    paths: mapPinPaths,
+    circles: mapPinCircles,
+    title: '249 Division Rad',
+    subtitle: 'Fake st. New York, New York City, PO 2923 USA',
+  },
+  {
+    paths: clockPaths,
+    circles: clockCircles,
+    title: 'Daily: 8 am - 10 pm',
+    subtitle: 'Mon-Fri, Sunday · Saturday: Closed',
+  },
+] as const
+---
+
+<section aria-label="Quick info" class="bg-brand">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+    {items.map((item) => (
+      <div class="flex items-center gap-4">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
+          <Icon paths={item.paths} circles={item.circles} class="h-6 w-6" />
+        </span>
+        <div>
+          <p class="font-bold text-white">{item.title}</p>
+          <p class="mt-1 text-sm text-white/85">{item.subtitle}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,102 @@
+---
+/**
+ * Services — static `#services` band: the heading + blurb column with the
+ * plain Previous/Next square buttons (the reference wires NO behaviour to
+ * them — they are plain buttons, so no island ships), and the three photo
+ * cards (seeded 600×400 `<img>` with the white roundel icon top-left,
+ * level-3 title, "Read More" → `#contact`).
+ */
+import Icon from './Icon.astro'
+import {
+  arrowLeftPaths,
+  arrowRightPaths,
+  dropletsPaths,
+  scissorsCircles,
+  scissorsPaths,
+  sprayCanPaths,
+  sprayCanRects,
+} from './glyphs'
+
+const services = [
+  {
+    paths: scissorsPaths,
+    circles: scissorsCircles,
+    rects: [],
+    title: 'Haircuting',
+    image: 'clipper-svc-1',
+  },
+  {
+    paths: sprayCanPaths,
+    circles: [],
+    rects: sprayCanRects,
+    title: 'Beard Shaving',
+    image: 'clipper-svc-2',
+  },
+  {
+    paths: dropletsPaths,
+    circles: [],
+    rects: [],
+    title: 'Cream & Shampoo',
+    image: 'clipper-svc-3',
+  },
+] as const
+---
+
+<section id="services" class="bg-white py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-3">
+    <div>
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-white">Services</h2>
+      <p class="mt-4 leading-relaxed text-mist dark:text-gray-400">
+        Far away, behind the word mountains, far from the countries Vokalia and Consonantia, there
+        live the blind texts.
+      </p>
+      <div class="mt-6 flex gap-3">
+        <button
+          type="button"
+          aria-label="Previous services"
+          class="flex h-12 w-12 items-center justify-center rounded bg-brand text-white transition-colors hover:bg-brand-dark"
+        >
+          <Icon paths={arrowLeftPaths} class="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          aria-label="Next services"
+          class="flex h-12 w-12 items-center justify-center rounded bg-brand text-white transition-colors hover:bg-brand-dark"
+        >
+          <Icon paths={arrowRightPaths} class="h-5 w-5" />
+        </button>
+      </div>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-3 lg:col-span-2">
+      {services.map((service) => (
+        <div class="overflow-hidden rounded-lg border border-gray-100 shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800">
+          <div class="relative">
+            <img
+              src={`https://picsum.photos/seed/${service.image}/600/400`}
+              alt={service.title}
+              class="h-52 w-full object-cover"
+            />
+            <span class="absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand shadow">
+              <Icon
+                paths={service.paths}
+                circles={service.circles}
+                rects={service.rects}
+                class="h-6 w-6"
+              />
+            </span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-lg font-bold text-ink dark:text-white">{service.title}</h3>
+            <a
+              href="#contact"
+              class="mt-2 inline-block text-sm font-semibold uppercase tracking-wide text-brand transition-colors hover:text-brand-dark"
+            >
+              Read More
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

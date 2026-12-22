@@ -43,7 +43,7 @@ React port `free-react-templates/apps/clipper`, ported section-for-section.
 - **Section order (1:1, from the React reference):**
   1. Navbar (ISLAND): `absolute inset-x-0 top-0 z-50` bar over the hero —
      "Clipper" wordmark with the brand dot (`font-display uppercase
-     tracking-widest text-white`) → `#home`, four desktop links
+tracking-widest text-white`) → `#home`, four desktop links
      (`hidden lg:flex`): Home → `#home`, Haircut → `#services`, About →
      `#about`, Contact → `#contact`, a TEXT dark-mode toggle button showing
      `☾` / `☀` with `aria-label="Toggle dark mode"` (LIGHT by default — the
@@ -51,7 +51,7 @@ React port `free-react-templates/apps/clipper`, ported section-for-section.
      `<html>`), and the `lg:hidden` hamburger (`aria-label` "Open menu" /
      "Close menu", `aria-expanded` reflecting state, Menu ↔ X glyph)
      opening a drawer nav (`aria-label="Mobile"`, `border-t
-     border-white/10 bg-black/80 backdrop-blur`) whose links close it — no
+border-white/10 bg-black/80 backdrop-blur`) whose links close it — no
      X button inside the drawer and no Escape handler in the reference.
   2. Hero (`#home`, static band): `<img>` 1920×1080 full-bleed under a
      `bg-black/50` overlay, centred script wordmark — level-1 "Clipper" in
