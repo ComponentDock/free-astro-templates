@@ -1,0 +1,53 @@
+---
+/**
+ * Services — static `#services` band: the seeded 1920×700 background
+ * under the black/70 overlay, the centred heading and three service
+ * columns with white glyphs in brand discs. No behaviour — nothing
+ * islands.
+ */
+import Icon from './Icon.astro'
+import { keyRoundCircles, keyRoundPaths, shoppingBagPaths, wrenchPaths } from './glyphs'
+
+const services = [
+  {
+    title: 'Repair',
+    blurb: 'Far far away, behind the word mountains, far from the countries Vokalia.',
+    paths: wrenchPaths,
+    circles: [],
+  },
+  {
+    title: 'Car Accessories',
+    blurb: 'Far far away, behind the word mountains, far from the countries Vokalia.',
+    paths: shoppingBagPaths,
+    circles: [],
+  },
+  {
+    title: 'Own a Car',
+    blurb: 'Far far away, behind the word mountains, far from the countries Vokalia.',
+    paths: keyRoundPaths,
+    circles: keyRoundCircles,
+  },
+] as const
+---
+
+<section
+  id="services"
+  class="relative bg-cover bg-center py-20 text-white"
+  style="background-image: url('https://picsum.photos/seed/drively-services/1920/700')"
+>
+  <div class="absolute inset-0 bg-black/70" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-display text-3xl font-black">Our services</h2>
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {services.map((service) => (
+        <div class="text-center">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white">
+            <Icon paths={service.paths} circles={service.circles} class="h-7 w-7" />
+          </span>
+          <h3 class="mt-5 font-display text-xl font-bold">{service.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-white/70">{service.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's brand IS the blue (`--color-brand` #007bff for buttons, links
+   and the icon discs, `--color-brand-dark` #0062cc hover — measured from the
+   reference stylesheet), with the ink headings (#212529), the mist body text
+   (#6c757d), the paper section backgrounds (#f8f9fa) and the coal navbar /
+   footer overlay (#1b1b1b) — all re-declared 1:1 from the React reference's
+   `@theme` block, plus the `--color-primary-50…900` blue scale so the shared
+   ui Button/ButtonLink primary variant resolves to the brand. Type: DM Sans
+   fills BOTH `--font-sans` and `--font-display`, in one Google Fonts link
+   (the shared `tokens.css` Inter default is re-declared away). */
+@theme static {
+  --color-brand: #007bff;
+  --color-brand-dark: #0062cc;
+
+  --color-ink: #212529;
+  --color-mist: #6c757d;
+  --color-paper: #f8f9fa;
+  --color-coal: #1b1b1b;
+
+  --color-primary-50: #eef6ff;
+  --color-primary-100: #d9ebff;
+  --color-primary-200: #b8dbff;
+  --color-primary-300: #8ac5ff;
+  --color-primary-400: #54a8ff;
+  --color-primary-500: #2d8bff;
+  --color-primary-600: #007bff;
+  --color-primary-700: #0062cc;
+  --color-primary-800: #0753a3;
+  --color-primary-900: #0c4681;
+
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

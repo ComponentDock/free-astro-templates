@@ -1,0 +1,58 @@
+---
+/**
+ * Hero — static `#home` band: the seeded 1920×900 background under the
+ * black/60 overlay, and the white featured-car card with the brand top
+ * strip, the five-row spec list and the price strip. The "Rent Now"
+ * ButtonLink class set is resolved with the repo's own `cn()` (the real
+ * tailwind-merge), exactly as React's ButtonLink renders it. No behaviour
+ * here — nothing islands.
+ */
+import { cn } from '@free-astro-templates/ui'
+
+const specs = [
+  { label: 'Doors', value: '4' },
+  { label: 'Seats', value: '6' },
+  { label: 'Luggage', value: '2 Suitcase/2 Bags' },
+  { label: 'Transmission', value: 'Automatic' },
+  { label: 'Minimum age', value: '21' },
+] as const
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const sizeMd = 'h-10 px-4 text-sm'
+const primary = 'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+
+const rentNow = cn(buttonBase, sizeMd, primary)
+---
+
+<section
+  id="home"
+  class="relative bg-cover bg-center"
+  style="background-image: url('https://picsum.photos/seed/drively-hero/1920/900')"
+>
+  <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+  <div class="relative mx-auto flex max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+    <div class="w-full max-w-md overflow-hidden rounded-xl bg-white shadow-2xl">
+      <div class="h-2 bg-brand" aria-hidden="true"></div>
+      <div class="p-6 sm:p-8">
+        <h2 class="font-display text-2xl font-black text-ink sm:text-3xl">Range Rover S7</h2>
+        <ul class="mt-5 space-y-3">
+          {specs.map((spec) => (
+            <li class="flex items-center justify-between gap-4 text-sm">
+              <span class="text-mist">{spec.label}</span>
+              <span class="font-bold text-ink">{spec.value}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 flex items-center justify-between gap-4 rounded-lg bg-paper p-3">
+          <span class="text-lg font-black text-ink">
+            $150<span class="text-sm font-semibold text-mist">/day</span>
+          </span>
+          <a href="#cars" class={rentNow}>
+            Rent Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
