@@ -1,0 +1,66 @@
+---
+/**
+ * Services — static (`#services`): the "What we offer" kicker, the
+ * reference's own long heading and the twelve service cards, each with a
+ * white-on-brand rounded-square icon tile.
+ */
+import Icon from './Icon.astro'
+import {
+  batteryPaths,
+  batteryRects,
+  carCircles,
+  carPaths,
+  cpuPaths,
+  cpuRects,
+  dropletPaths,
+  gaugePaths,
+  thermometerPaths,
+  wrenchPaths,
+} from './glyphs'
+
+const services = [
+  { title: 'General Auto Repair & Maintenance', paths: wrenchPaths, circles: [], rects: [] },
+  { title: 'Brake Repair and Replacement', paths: carPaths, circles: carCircles, rects: [] },
+  { title: 'Air Conditioning A/C Repair', paths: thermometerPaths, circles: [], rects: [] },
+  { title: 'Tire Repair and Replacement', paths: gaugePaths, circles: [], rects: [] },
+  { title: 'Fuel System Repair', paths: dropletPaths, circles: [], rects: [] },
+  { title: 'Exhaust System Repair', paths: carPaths, circles: carCircles, rects: [] },
+  {
+    title: 'Engine Cooling System Maintenance',
+    paths: thermometerPaths,
+    circles: [],
+    rects: [],
+  },
+  { title: 'Electrical Diagnostics', paths: cpuPaths, circles: [], rects: cpuRects },
+  { title: 'Oil Change', paths: dropletPaths, circles: [], rects: [] },
+  { title: 'Tune Up', paths: gaugePaths, circles: [], rects: [] },
+  { title: 'Wheel Alignment', paths: wrenchPaths, circles: [], rects: [] },
+  { title: 'Computer Diagnostic Testing', paths: batteryPaths, circles: [], rects: batteryRects },
+] as const
+---
+
+<section id="services" class="bg-white py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand">What we offer</span>
+      <h2 class="mt-2 font-display text-3xl font-black text-ink sm:text-4xl">
+        This is our some of the many auto repair services we offer
+      </h2>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <article class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-paper p-5 transition-shadow hover:shadow-md">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
+            <Icon
+              paths={service.paths}
+              circles={service.circles}
+              rects={service.rects}
+              class="h-6 w-6"
+            />
+          </span>
+          <h3 class="font-display text-base font-bold leading-snug text-ink">{service.title}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

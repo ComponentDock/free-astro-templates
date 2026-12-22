@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's brand IS the red (`--color-brand` #e02f33 for buttons, links
+   and the icon tiles, `--color-brand-dark` #b81f23 hover) with the navy
+   accent (#1a508b — the top bar), the ink headings (#212529), the mist body
+   text (#6c757d), the paper section backgrounds (#f8f9fa) and the coal
+   navbar/footer overlay (#111111) — all re-declared 1:1 from the reference's
+   `@theme` block, plus the `--color-primary-50…900` red scale so the shared
+   ui Button primary variant resolves to the brand. Type: Roboto fills BOTH
+   `--font-sans` and `--font-display`, in one Google Fonts link (the shared
+   `tokens.css` Inter default is re-declared away). */
+@theme static {
+  --color-brand: #e02f33;
+  --color-brand-dark: #b81f23;
+
+  --color-accent: #1a508b;
+
+  --color-ink: #212529;
+  --color-mist: #6c757d;
+  --color-paper: #f8f9fa;
+  --color-coal: #111111;
+
+  --color-primary-50: #fef2f2;
+  --color-primary-100: #fde3e3;
+  --color-primary-200: #fbcccc;
+  --color-primary-300: #f7a5a5;
+  --color-primary-400: #f17070;
+  --color-primary-500: #e02f33;
+  --color-primary-600: #cf2226;
+  --color-primary-700: #ad1a1e;
+  --color-primary-800: #8f1a1d;
+  --color-primary-900: #771b1e;
+
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

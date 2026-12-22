@@ -1,0 +1,29 @@
+---
+/**
+ * AppointmentBand — static (`#appointment`): seeded 1920×600 background
+ * under the brand/80 overlay, the "Book your visit" kicker, the heading
+ * and the white override ButtonLink (shared ButtonLink classes merged
+ * with the reference's overrides via the repo's own cn()).
+ */
+const bandLink =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-12 shrink-0 bg-white px-6 text-base text-brand hover:bg-white/90'
+---
+
+<section
+  id="appointment"
+  class="relative bg-cover bg-center"
+  style="background-image: url('https://picsum.photos/seed/fixly-band/1920/600')"
+>
+  <div class="absolute inset-0 bg-brand/80" aria-hidden="true"></div>
+  <div class="relative mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-4 py-16 text-center sm:px-6 lg:flex-row lg:text-left">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-widest text-white/80">Book your visit</span>
+      <h2 class="mt-2 font-display text-2xl font-black text-white sm:text-3xl">
+        Schedule Your Appointment Today!
+      </h2>
+    </div>
+    <a href="#contact" class={bandLink}>
+      Make An Appointment
+    </a>
+  </div>
+</section>

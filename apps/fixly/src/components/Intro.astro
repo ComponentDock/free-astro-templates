@@ -1,0 +1,85 @@
+---
+/**
+ * Intro — static (`#about`): the "Contact Details" card (phone / location
+ * / opening-hours rows in brand icon tiles) beside the about block with
+ * the three CTA links. The ButtonLink class strings are the shared
+ * `ButtonLink` base merged with the reference's overrides (computed with
+ * the repo's own cn() — byte-identical to the React reference's cn(...)
+ * results), shipped as plain `<a>` markup: static bands do not carry
+ * React components.
+ */
+import Icon from './Icon.astro'
+import { clockCircles, clockPaths, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+
+const details = [
+  {
+    title: 'Call us now',
+    value: '+2 392 3929 210',
+    paths: phonePaths,
+    circles: [],
+  },
+  {
+    title: 'Location',
+    value: '203 Fake St. Mountain View, San Francisco',
+    paths: mapPinPaths,
+    circles: mapPinCircles,
+  },
+  {
+    title: 'Open hours',
+    value: 'Mon – Fri: 8:00AM – 8:00PM',
+    paths: clockPaths,
+    circles: clockCircles,
+  },
+] as const
+
+const primaryLink =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-10 px-4 text-sm bg-brand text-white hover:bg-brand-dark'
+const outlineLink =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 px-4 text-sm'
+---
+
+<section id="about" class="bg-white py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div class="rounded-2xl bg-paper p-8 shadow-sm">
+        <h2 class="font-display text-2xl font-black text-ink">Contact Details</h2>
+        <ul class="mt-6 space-y-4 text-sm text-mist">
+          {details.map((detail) => (
+            <li class="flex items-start gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
+                <Icon paths={detail.paths} circles={detail.circles} class="h-5 w-5" />
+              </span>
+              <div>
+                <p class="font-bold text-ink">{detail.title}</p>
+                <p>{detail.value}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-brand">About our shop</span>
+        <h2 class="mt-2 font-display text-3xl font-black text-ink sm:text-4xl">
+          Your Trusted Auto Repair &amp; Maintenance Experts
+        </h2>
+        <p class="mt-6 leading-relaxed text-mist">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts. Separated they live in Bookmarksgrove right at the coast of
+          the Semantics.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#appointment" class={primaryLink}>
+            Make An Appointment
+          </a>
+          <a href="#services" class={outlineLink}>
+            Maintenance Services
+          </a>
+          <a href="#services" class={outlineLink}>
+            More Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+/**
+ * TopBar — static navy strip above the navbar: opening hours, the phone
+ * link (`tel:` exactly as the reference wires it) and the location label.
+ */
+import Icon from './Icon.astro'
+import { clockCircles, clockPaths, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+---
+
+<div class="bg-accent text-white">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
+    <p class="inline-flex items-center gap-2">
+      <Icon paths={clockPaths} circles={clockCircles} class="h-3.5 w-3.5" />
+      <span>Monday - Friday 8:00AM-8:00PM</span>
+    </p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+      <a
+        href="tel:+239****9210"
+        class="inline-flex items-center gap-2 transition-colors hover:text-white/70"
+      >
+        <Icon paths={phonePaths} class="h-3.5 w-3.5" />
+        <span>Call Us: +2 392 3929 210</span>
+      </a>
+      <span class="inline-flex items-center gap-2">
+        <Icon paths={mapPinPaths} circles={mapPinCircles} class="h-3.5 w-3.5" />
+        <span>Location</span>
+      </span>
+    </div>
+  </div>
+</div>
