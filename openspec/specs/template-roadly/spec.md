@@ -353,42 +353,42 @@ instead.
 
 ## Verification checklist
 
-- [ ] Spec committed before the first test execution and the first build
+- [x] Spec committed before the first test execution and the first build
       (strict spec-first: this file lands in its own commit with no app
       source at that commit)
-- [ ] TDD: island tests written per component, one `describe` per
+- [x] TDD: island tests written per component, one `describe` per
       component, scenario `it` blocks mirroring the spec scenarios
-- [ ] `npx astro check` clean for `apps/roadly`
-- [ ] `npx eslint .` exits 0
-- [ ] `npx vitest run` all green with 100% coverage thresholds met
+- [x] `npx astro check` clean for `apps/roadly`
+- [x] `npx eslint .` exits 0
+- [x] `npx vitest run` all green with 100% coverage thresholds met
       (`.astro` files excluded per docs/verification.md, verified via
       `astro check` + the build-output test)
-- [ ] `npm run build` succeeds (`apps/roadly/dist/` produced)
-- [ ] Build-output test asserts the exported HTML: landmarks, headings,
+- [x] `npm run build` succeeds (`apps/roadly/dist/` produced)
+- [x] Build-output test asserts the exported HTML: landmarks, headings,
       island budget, SSR states, copy, anchors, entities, geometry, and
       the Component Dock footer link (every assertion pre-measured against
       the real `dist/` with a scratch census script)
-- [ ] Provenance sweeps: no source-site name/URL anywhere under
+- [x] Provenance sweeps: no source-site name/URL anywhere under
       `apps/roadly/` (source and dist), and no source slug in filenames
-- [ ] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
+- [x] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
       PIPELINE.md updated
-- [ ] Navbar credits the site name and six section links
-- [ ] Hero — level-1 heading "Now It's easy for you rent a car" and the
+- [x] Navbar credits the site name and six section links
+- [x] Hero — level-1 heading "Now It's easy for you rent a car" and the
       "Play intro video" button
-- [ ] Booking form — "Make your trip" with all five fields and the
+- [x] Booking form — "Make your trip" with all five fields and the
       "Search Vehicle" button; submit does not navigate
-- [ ] Search strip — "Choose A Perfect Car" with four labelled selects
-- [ ] Services section — "Our Services" with four cards
-- [ ] Cars section — "Choose Your Car" with eight cards
-- [ ] How it works section — "Work flow" + "How it works" with four steps
-- [ ] Testimonials section — "Testimonial" + "Happy Clients" with four
+- [x] Search strip — "Choose A Perfect Car" with four labelled selects
+- [x] Services section — "Our Services" with four cards
+- [x] Cars section — "Choose Your Car" with eight cards
+- [x] How it works section — "Work flow" + "How it works" with four steps
+- [x] Testimonials section — "Testimonial" + "Happy Clients" with four
       Roger Scott quotes
-- [ ] Search CTA section — "About us" + "Choose A Perfect Car" + button
-- [ ] Blog section — "Blog" + "Recent Blog" with three dated cards
-- [ ] Footer — About Roadly, three link columns, contact details,
+- [x] Search CTA section — "About us" + "Choose A Perfect Car" + button
+- [x] Blog section — "Blog" + "Recent Blog" with three dated cards
+- [x] Footer — About Roadly, three link columns, contact details,
       copyright line
-- [ ] Page composition — banner/main/contentinfo landmarks and the
+- [x] Page composition — banner/main/contentinfo landmarks and the
       document title
-- [ ] Exactly two client:load islands (Navbar + Booking)
-- [ ] Footer credits Component Dock with a link to
+- [x] Exactly two client:load islands (Navbar + Booking)
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/

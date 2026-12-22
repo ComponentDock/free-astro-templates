@@ -74,11 +74,169 @@
   `apps/airwave`; iteration 143 = `apps/cura`; iteration 144 =
   `apps/roamly`; iteration 145 = `apps/vaultly`; iteration 146 =
   `apps/deskly`; iteration 147 = `apps/ignite`; iteration 148 =
-  `apps/motorly`; iteration 149 = `apps/torquely`.
-- **Current template:** `apps/torquely` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/motorly`; iteration 149 = `apps/torquely`; iteration 150 = `apps/roadly`.
+- **Current template:** `apps/roadly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-22, iteration 149 — `apps/torquely`)
+## Last gates (measured 2026-12-22, iteration 150 — `apps/roadly`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 151 passed, 0 failed (all previous specs + `template-roadly`)                                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; roadly = 23 files) | 151 apps × 0 errors / 0 warnings / 0 hints inside the gate (no `error ts`/`error astro` line anywhere in the log); roadly's line = `Result (23 files)` 0/0/0 at 07:47:08                                                   |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .`, no diagnostics; the run continued straight to build) + standalone re-run exit 0 (empty log)                                                                                          |
+| Tests + coverage | `npx vitest run`                                           | 634 test files, 3279/3279 passed; coverage statements 100% (6953/6953), branches 100% (3033/3033), functions 100% (3123/3123), lines 100% (6390/6390), "No files with missing coverage", Duration 391.80s (Start 08:04:01) |
+| Build            | `npm run build`                                            | exit 0; 151 apps built (151 `page(s) built`); `apps/roadly` 1 page → `dist/index.html` (66,726 B) + CSS 26,579 B (build line 08:01:38)                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 07:28:36` → `GATE_END 08:10:33` = **41.9 min** — check
+07:28 → ~07:56 for the 151 apps (roadly's diagnostics at 07:47:08, the
+lockfile change re-triggering Vite re-optimization per app as usual),
+lint ~1 min, build → 08:04 ≈ 7.5 min (roadly at 08:01:38), vitest
+`Start 08:04:01`, `Duration 391.80s`). The FIRST COMPLETED gate attempt
+passed — no gate was ever weakened, skipped or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file, the
+spec's checklist) was edited after the gate; none of the four gates
+reads those files. Standalone re-runs after the gate: `npx eslint .` =
+exit 0, `npx openspec validate --specs` = 151 passed / 0 failed,
+`npx prettier --check` on apps/roadly + the spec + TEMPLATES.md +
+README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+= 151, the lockfile registers the workspace (`grep -c 'apps/roadly'
+package-lock.json` = 2), provenance sweeps `grep -riE 'colorlib|autoroad|
+autoraod' apps/roadly` (excl. node_modules/dist/.astro) = **0 hits** /
+the same sweep over `apps/roadly/dist` = **0 hits** / filename sweep for
+`colorlib` / `autoroad` = **0 files**.
+
+Roadly's four test files (**19 tests**): Glyph 4 + Navbar 4 + Booking 2
+= **10 island/unit tests** plus the build-output test (**9 tests**). The
+island suite ran **10/10 on its first execution** with roadly-scoped
+coverage **100% ×4** (statements 52/52, branches 10/10, functions 18/18,
+lines 51/51, 4 files fully covered, "No files with missing coverage");
+the build-output test ran **8/9 on its first execution** — the one
+failure was a bug in my own assertion (the section-id array was asserted
+`toHaveLength(8)` when the census measured **7 ids** — the search strip
+carries no id), corrected against the measured census before the gate →
+**9/9**. Prettier reformatted 13 app files before the feature commit, so
+`astro check` (23 files, 0/0/0), the build and the 19-test suite ran on
+the formatted tree (the build-output test's own Prettier + `m[1]` fix
+landed after the first build — test-only files, re-verified by the gate).
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1)
+`astro check` error ts(2322) — the static strip's `<form noValidate>`
+used React's spelling; Astro's HTML types require `novalidate` (the
+island's React SSR still ships `noValidate` — both spellings ship in the
+built HTML and the build test asserts each ×1); (2) two hints ts(6385) —
+`FormEvent` is deprecated → the booking submit is typed
+`SubmitEvent<HTMLFormElement>` per repo convention (the 0-hint bar holds);
+(3) `astro check` error ts(2532) in the build-output test (`m[1]`
+possibly undefined) → `m[1] ?? ''`; (4) my own build-output needle above.
+
+Iteration 150 build-output facts (assertions vs the real `dist/`,
+pre-measured with `roadly-census.mjs`): light-first `<html lang="en">`
+with no `dark` class; title `Roadly — Car Rental Template`; 1
+`<header>` / 1 `<main>` / 1 `<footer>` / **1 `<nav>`** (the island's
+Primary nav — the drawer is client-only so `id="mobile-menu"` = 0 and
+the Mobile-menu / Close-menu labels = 0); **8 `<section>`** with 7 ids
+in document order (`home, services, cars, how-it-works, testimonials,
+about, blog` — the search strip carries only
+`aria-label="Vehicle search filters"`; the footer's `#contact` id lives
+on the `<footer>`); 1 h1 `Now <span class="text-brand">It's easy for
+you</span> <span>rent a car</span>`, **12 h2** in the reference's order
+(Make your trip → Choose A Perfect Car → Our Services → Choose Your Car
+→ How it works → Happy Clients → Choose A Perfect Car → Recent Blog →
+About Roadly → Information → Customer Support → Have a Questions?),
+**19 h3** (4 services + 8 cars + 4 steps + 3 blog); **TWO `client:load`
+islands** (`astro-island` = `client="load"` = `props="{}"` =
+`component-export="default"` = 2, Navbar / Booking chunks ×1 each,
+`&quot;` ×12 = two opts JSONs × 6); SSR states = no `aria-expanded`
+(the reference wires none), no `aria-pressed`, no `aria-current`,
+`role="dialog"|"status"|"alert"` 0, `>Dark mode<` ×1 / `>Light mode<`
+0, `aria-label="Open menu"` ×1 / Close menu 0, `noValidate` ×1 (island)
+
+- `novalidate` ×1 (static strip), 5 `<input>` (2 text / 2 date / 1
+  time), 4 `<select>` / 25 `<option>`, `<textarea>` 0,
+  `placeholder="City, Airport, Station, etc"` ×2, `type="date"` ×2,
+  `type="time"` ×1; inline scripts = **2** (island loader + island runtime
+  polyfill — NO head theme script: the reference persists nothing,
+  `localStorage` = 0), external `<script src>` 0; anchor map `{home 12,
+about 1, cars 26, blog 7, contact 4}` (navbar brand + Home + footer
+  lists; navbar Pricing/Our Car + 8 cards ×3; navbar Blog + 3 cards ×2;
+  navbar Contact + 3 socials), `href="#"` 0, `tel:` 0, `mailto:` 0,
+  `target="_blank"` 0; photography **`<img>` = 0** and **17
+  `picsum.photos` references, all CSS `background-image`** (hero 1920×1080,
+  steps 1920×800, 8 car cards 600×400, 4 avatars 200×200, 3 blog cards
+  600×400), raw `url('` ×17 (static `.astro` style attributes ship raw
+  single quotes — no React SSR on these bands, so no `&#x27;`); geometry
+  **49 `<svg>` / 82 `<path>` / 10 `<circle>` / 5 `<rect>`** (6 island
+  renders — hamburger + booking card's 2×MapPin, 2×CalendarDays, Clock —
+  plus 43 static renders: hero Play, strip Search, services 4, steps 4,
+  testimonials 4×(Quote+5 Stars)=24, blog 3, footer MapPin/Phone/Mail +
+  3 brand marks), `fill="none"` ×55 (46 lucide roots + 9 unfilled
+  circles), `fill="currentColor"` ×4 (3 brand marks + KeyRound's dot),
+  `fill-accent` ×20 (4 cards × 5 stars), `aria-label="5 out of 5 stars"`
+  ×4; entity profile: `&amp;` ×1 (Privacy & Cookies Policy),
+  `&#x27;`/`&#39;`/`&ldquo;` 0, `&display=swap` ×1 raw /
+  `&amp;display=swap` 0; credit `More templates at <a href=...` ×1 on the
+  whitespace-normalised copy (0 without the space); built CSS (26,579 B)
+  carries the orange brand (`#fc983c` ×5, `#e07f1f` ×2, primary scale),
+  the yellow accent `#f7b71d` ×1, ink/coal `#212529` ×5, the shared indigo
+  (`#6366f1`/`#4f46e5`/`#4338ca`) **absent**, `Inter` absent, Poppins
+  ×2, `:where(.dark` ×18 compiled.
+
+Iteration 150 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/roadly`: Navbar / Hero / SearchBar /
+  Services / Cars / HowItWorks / Testimonials / About / Blog / Footer):
+  **exactly TWO `client:load` islands** — `Navbar` (sticky coal bar,
+  six desktop links, the orange-outlined TEXT dark-mode toggle — the
+  reference persists NOTHING, so no localStorage and no head theme
+  script — plus the `lg:hidden` full-screen drawer closing on link/X
+  click, no Escape handler), and `Booking` (the hero's white "Make your
+  trip" card — the band's only state: submit must not navigate, fields
+  `noValidate`). The hero BAND (H1 + plain "Play intro video" button —
+  the reference wires no behaviour) is static `.astro`; the **search
+  strip is static BECAUSE the reference wires no submit handler there**
+  (its native GET submit is reproduced exactly — no island would change
+  behaviour, only ship JS). Static `.astro`: SearchBar (4 labelled
+  selects + Search button), Services (4 icon cards), Cars (8 cards with
+  the coal price strip), HowItWorks (4 steps), Testimonials (4 quote
+  cards), About (2 paragraphs + button), Blog (3 cards), Footer
+  (`#contact`, 3 social roundels, Information/Support lists → `#home`,
+  contact rows, `© 2026 Roadly. All rights reserved.`, credit).
+  **17 seeded picsum CSS backgrounds + 0 `<img>`** — exactly as the
+  reference authors them.
+- Tokens `@theme static`: brand orange `#fc983c`/`#e07f1f`, accent
+  yellow `#f7b71d`, ink `#212529`, mist `#6c757d`, paper `#f8f9fa`,
+  coal `#212529`, primary-50…900 orange scale; **Poppins fills both
+  fonts** in one Fonts link. The three static button/link class strings
+  (Search strip's Search, About's Search Vehicle, 8×2 car links) were
+  computed with the repo's own `cn()` (scratch `roadly-merge.mjs`) so
+  they are byte-identical to the React reference's `cn(...)` results.
+- **18 lucide geometries** from `lucide-react` v1.48.0 shared by
+  `glyphs.ts`: islands render Menu / X (Navbar) and MapPin /
+  CalendarDays / Clock (Booking) through `Glyph.tsx` — paths, circles
+  AND rects all live in real island markup (CalendarDays' rect rides in
+  the booking card) — while the static bands render Play, Search,
+  Headphones, MapPin, CalendarCheck, Car, Map, ClipboardList, KeyRound,
+  Quote, Star, MessageCircle, Mail, Phone through `Icon.astro`; the 3
+  footer social marks are the reference's inline brand paths in
+  `BrandIcon.astro` (static only — the navbar island carries no socials).
+- Bookkeeping: spec `openspec/specs/template-roadly` (14 requirements /
+  25 scenarios / 23-item checklist, all `[x]`); TEMPLATES.md —
+  "Autoroad" line 182 → `[x]`; README → 2928 total · done 187 · wip 0
+  · todo 2741; PIPELINE.md → iteration 150.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-roadly`,
+commit `fcec2fc`) was committed BEFORE any source file existed — strict
+spec-first HELD this iteration. The island tests were authored in the
+same pass as their components (after the spec commit), a deviation from
+the usual test-before-component order disclosed per precedent; the
+build-output test necessarily follows the first build, with every
+assertion pre-measured against the real `dist/` via `roadly-census.mjs`.
+
+## Previous gates (measured 2026-12-22, iteration 149 — `apps/torquely`)
 
 | Gate             | Command                                                      | Result                                                                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -10813,13 +10971,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Autoroad** → `apps/roadly` (react demo: componentdock-demo-roadly.surge.sh)
-2. **Carbook** → `apps/rently` (react demo: componentdock-demo-rently.surge.sh)
-3. **Carepair** → `apps/fixly` (react demo: componentdock-demo-fixly.surge.sh)
+1. **Carbook** → `apps/rently` (react demo: componentdock-demo-rently.surge.sh)
+2. **Carepair** → `apps/fixly` (react demo: componentdock-demo-fixly.surge.sh)
+3. **Carrent** → `apps/drively` (react demo: componentdock-demo-drively.surge.sh)
 
-2,742 entries not started (README status: total 2928 · done 186 ·
-wip 0 · todo 2742 — measured from `node scripts/readme-status.mjs`
-after marking Autorepair done). Duplicate source lines stay
+2,741 entries not started (README status: total 2928 · done 187 ·
+wip 0 · todo 2741 — measured from `node scripts/readme-status.mjs`
+after marking Autoroad done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;
