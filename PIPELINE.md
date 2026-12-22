@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 155 (2026-12-22). Iteration 0 = bootstrap (reference port
+- **Iteration:** 156 (2026-12-23). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -77,11 +77,107 @@
   `apps/motorly`; iteration 149 = `apps/torquely`; iteration 150 =
   `apps/roadly`; iteration 151 = `apps/rently`; iteration 152 =
   `apps/fixly`; iteration 153 = `apps/drively`; iteration 154 =
-  `apps/gearly`; iteration 155 = `apps/clutch`.
-- **Current template:** `apps/clutch` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/gearly`; iteration 155 = `apps/clutch`; iteration 156 =
+  `apps/clipper`.
+- **Current template:** `apps/clipper` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-22, iteration 155 — `apps/clutch`)
+## Last gates (measured 2026-12-22→23, iteration 156 — `apps/clipper`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 157 passed, 0 failed (all previous specs + `template-clipper`)                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; clipper = 19 files) | 157 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`error astro` lines in the whole log); clipper's line = `Result (19 files)` 0/0/0 at 23:23:20                                                  |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate (`> eslint .` at log line 1772, no diagnostics; the run continued straight to build) + standalone re-run exit 0, empty output                                                                       |
+| Tests + coverage | `npx vitest run`                                            | 658 test files, 3425/3425 passed; coverage statements 100% (7341/7341), branches 100% (3149/3149), functions 100% (3254/3254), lines 100% (6756/6756), "No files with missing coverage", Duration 436.90s (Start 23:54:57) |
+| Build            | `npm run build`                                             | exit 0; 157 apps built (157 `page(s) built`); `apps/clipper` 1 page → `dist/index.html` (30,535 B) at 23:47:54                                                                                                             |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 23:19:35` (2026-12-22) → `GATE_END 00:02:15` (2026-12-23) =
+**42.7 min** — check 23:19 → 23:54 for the 157 apps (clipper's
+diagnostics at 23:23:20, the lockfile change re-triggering Vite
+re-optimization per app as usual), lint ~1 min → build 23:54 → vitest
+`Start 23:54:57`, `Duration 436.90s`). The FIRST COMPLETED gate attempt
+passed — no gate was ever weakened, skipped or re-run. Disclosure: the
+claim (`2feaa30`), spec (`8fea218`) and implementation+tests (`722b864`)
+commits were authored by the interrupted iteration-156 run (which ended
+blocked on a tool-call failure before gates); this resumed run executed
+the gates for the first time on that tree. Bookkeeping markdown
+(TEMPLATES.md `[~]` → `[x]`, README status, this file, the spec's
+verification checklist) was edited after the gate; none of the four
+gates reads those files. Standalone re-runs after the gate:
+`npx eslint .` = exit 0 (empty output), `npx openspec validate --specs`
+= 157 passed / 0 failed, `npx prettier --check` on apps/clipper + the
+spec + TEMPLATES.md + README.md + PIPELINE.md = clean, `find apps -path
+'*/dist/index.html'` = 157, the lockfile registers the workspace
+(`grep -c 'apps/clipper' package-lock.json` = 2), provenance sweeps
+`grep -riE 'colorlib|alotan' apps/clipper` (excl.
+node_modules/dist/.astro) = **0 hits** / the same sweep over
+`apps/clipper/dist` = **0 hits** / filename sweep for `colorlib` /
+`alotan` = **0 files**.
+
+Clipper's three test files (**21 tests**): Glyph 4 + Navbar 5 = **9
+island/unit tests** plus the build-output test (**12 tests**). The whole
+clipper-scoped suite ran **21/21** with a coverage pre-check
+(`--coverage.include='apps/clipper/src/**'`) at **100% ×4** (statements
+40/40, branches 14/14, functions 14/14, lines 38/38, 3 files fully
+covered, "No files with missing coverage"). The build-output test's 12
+assertions are pre-measured needles against the real `dist/` (title,
+landmarks, section ids, heading structure, copy, footer columns, anchor
+map, 6 photography seeds, SVG geometry, compiled tokens, island chrome
+states) — all passed on the first execution. Spec-first held: the spec
+commit precedes the implementation commit; the island tests and the
+build-output test were committed together with the implementation (the
+build-output test necessarily follows the first build).
+
+Iteration 156 build-output facts (assertions vs the real `dist/`):
+light-first `<html lang="en">` with no `dark` class; title `Clipper —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop bar — the drawer is client-only, so
+its `aria-label="Mobile"` markup exists only after hydration, exactly
+like clutch); section ids `home`, `services`, `features`, `about` plus
+the footer `contact`, alongside the aria-labelled Quick info strip and
+the CTA band; 6 authored `picsum.photos/seed/clipper-*` `<img>`
+elements (hero 1920×1080, svc-1..3 600×400, cta 1920×800, video
+800×1000) with authored alt text, **0** `background-image` bands; ONE
+Google Fonts request (Roboto 400/500/700/900 + Dancing Script 700);
+**0** `<form>` elements (the reference wires no form behaviour);
+footer credit links `https://www.componentdock.com/` branded "Component
+Dock"; compiled stylesheet `dist/_astro/index.BwoBjJue.css` carries the
+tokens (`#ff6d24` ×3, `#343a40`, `#6c757d`, `#f9f9f9`, `dancing`) with
+no shared-package defaults inlined.
+
+Iteration 156 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/clipper`:
+  static `.astro` **Hero** (`#home` full-bleed seeded photo, level-1
+  "Clipper" wordmark + "Barber Shop" caption), **QuickInfo** (phone /
+  location / hours roundel strip on the brand band), **Services**
+  ("Services" heading, plain Previous/Next buttons with NO handler in
+  the reference → shipped as inert buttons, three cards Haircuting /
+  Beard Shaving / Cream &amp; Shampoo, Read More → `#contact`),
+  **Features** ("Barber Features", six cards), **Cta** ("Get 25%
+  discount" + "Make an Appointment" → `#contact`), **StyleSection**
+  ("Good Looking Style", "Start with us today", play roundel over the
+  video image), **Footer** (Links column, three Latest Blog posts,
+  socials, copyright). Exactly ONE React island ships, `Navbar.tsx`
+  `client:load` (dark flip toggling `.dark` on `<html>` with NO
+  persistence, matching the reference + mobile drawer).
+- Interactivity policy applied: the services Previous/Next buttons and
+  the video Play roundel are plain controls with no reference
+  behaviour, so they stay static markup — islanding them would ship JS
+  the design does not need.
+- `Glyph.tsx`'s `rects` branch IS exercised this iteration
+  (`Glyph.test.tsx` renders rect bodies), so the deskly-style
+  app-scoped coverage gap does not arise; glyphs.ts holds the lucide
+  geometry as plain strings (21 path/circle/rect exports for the 15
+  icon profiles) and NO icon package ships (`grep lucide package.json` = 0).
+- React 19 deprecation trap avoided again: no `FormEvent` anywhere
+  (the reference wires no forms at all), keeping `astro check` at
+  0/0/0 including hints.
+
+## Previous gates (measured 2026-12-22, iteration 155 — `apps/clutch`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

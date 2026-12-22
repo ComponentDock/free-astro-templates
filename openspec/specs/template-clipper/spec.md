@@ -300,23 +300,23 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Clipper", a Home link to `#home`, Haircut/About/Contact links, and a dark-mode toggle
-- [ ] Dark mode toggle — toggles `.dark` on the document root and persists nothing
-- [ ] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
-- [ ] Hero — full-bleed photo, level-1 "Clipper" wordmark, "Barber Shop" caption
-- [ ] Quick info strip — phone item, location item, hours item with roundel glyphs
-- [ ] Services — heading "Services", Previous/Next buttons, three cards (Haircuting, Beard Shaving, Cream & Shampoo), Read More → `#contact`
-- [ ] Barber features — heading "Barber Features", six feature cards
-- [ ] CTA band — "Get 25% discount" message, "Make an Appointment" button → `#contact`
-- [ ] Good Looking Style — heading, "Start with us today" lead, play button over the video image
-- [ ] Footer — site name, Links column, three Latest Blog posts, three social links, copyright line
-- [ ] Page composition — navbar in banner, sections in main, footer in contentinfo, title "Clipper — Barber Shop Template"
-- [ ] Single island — exactly one `client="load"` island (Navbar); every other band static `.astro`
-- [ ] Photography — six seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
-- [ ] Tokens — orange brand `#ff6d24`, ink `#343a40`, mist `#6c757d`, paper `#f9f9f9`, Roboto sans/display, Dancing Script `--font-script`
-- [ ] Icons — 15 lucide geometries in `glyphs.ts`, no icon package ships
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/clipper` in package-lock.json)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Clipper", a Home link to `#home`, Haircut/About/Contact links, and a dark-mode toggle
+- [x] Dark mode toggle — toggles `.dark` on the document root and persists nothing
+- [x] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
+- [x] Hero — full-bleed photo, level-1 "Clipper" wordmark, "Barber Shop" caption
+- [x] Quick info strip — phone item, location item, hours item with roundel glyphs
+- [x] Services — heading "Services", Previous/Next buttons, three cards (Haircuting, Beard Shaving, Cream & Shampoo), Read More → `#contact`
+- [x] Barber features — heading "Barber Features", six feature cards
+- [x] CTA band — "Get 25% discount" message, "Make an Appointment" button → `#contact`
+- [x] Good Looking Style — heading, "Start with us today" lead, play button over the video image
+- [x] Footer — site name, Links column, three Latest Blog posts, three social links, copyright line
+- [x] Page composition — navbar in banner, sections in main, footer in contentinfo, title "Clipper — Barber Shop Template"
+- [x] Single island — exactly one `client="load"` island (Navbar); every other band static `.astro`
+- [x] Photography — six seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
+- [x] Tokens — orange brand `#ff6d24`, ink `#343a40`, mist `#6c757d`, paper `#f9f9f9`, Roboto sans/display, Dancing Script `--font-script`
+- [x] Icons — 15 lucide geometries in `glyphs.ts`, no icon package ships
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/clipper` in package-lock.json)
