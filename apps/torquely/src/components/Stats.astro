@@ -1,0 +1,29 @@
+---
+/**
+ * Stats — static band: the seeded 1600×500 background with four counters.
+ * No JS — the reference ships plain numbers, no count-up behaviour.
+ */
+const stats = [
+  { value: 45, label: 'Years of Experienced' },
+  { value: 8500, label: 'Project completed' },
+  { value: 2342, label: 'Happy Customers' },
+  { value: 30, label: 'Award Winning' },
+] as const
+---
+
+<section
+  id="stats"
+  class="bg-cover bg-center py-20 text-white"
+  style="background-image: url('https://picsum.photos/seed/torquely-4/1600/500')"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 text-center sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div>
+          <p class="font-display text-5xl font-extrabold">{stat.value}</p>
+          <p class="mt-2 font-semibold uppercase tracking-wide text-white/85">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

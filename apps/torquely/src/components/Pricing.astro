@@ -1,0 +1,51 @@
+---
+/**
+ * Pricing — static band (#pricing): the "Price & Plans" eyebrow, the H2 and
+ * four plan cards, each with an orange "Get Started" button — a plain
+ * `<button>` because the reference wires no behaviour to it.
+ *
+ * The button class string is the merged result of the reference's
+ * `cn(Button base, primary variant, md size, className)` — computed with
+ * the repo's own `cn()` so it is byte-identical to what the React
+ * reference renders.
+ */
+const plans = [
+  { name: 'First PMS', price: '78.98' },
+  { name: 'Engine Diagnostics', price: '83.75' },
+  { name: 'Tow Truck', price: '85.00' },
+  { name: 'Car Wash', price: '30.50' },
+] as const
+
+const getStartedButton =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-10 px-4 mt-6 w-full rounded bg-brand text-sm font-bold uppercase text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="pricing" class="bg-paper py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mb-12 text-center">
+      <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent">Price &amp; Plans</p>
+      <h2 class="mt-2 font-display text-3xl font-extrabold text-ink dark:text-white sm:text-4xl">
+        Pricing
+      </h2>
+    </div>
+
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {plans.map((plan) => (
+        <article class="rounded-2xl bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:bg-gray-900">
+          <h3 class="font-display text-lg font-bold text-ink dark:text-white">{plan.name}</h3>
+          <p class="mt-4 font-display text-4xl font-extrabold text-ink dark:text-white">
+            <span class="align-top text-xl text-brand">$</span>
+            {plan.price}
+          </p>
+          <p class="mt-4 text-sm leading-relaxed text-mist dark:text-white/60">
+            A small river named Duden flows by their place and supplies it with the necessary
+            regelialia.
+          </p>
+          <button type="button" class={getStartedButton}>
+            Get Started
+          </button>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

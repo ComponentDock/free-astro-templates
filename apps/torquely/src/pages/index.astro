@@ -1,0 +1,64 @@
+---
+/**
+ * Page shell — one Google Fonts family (Poppins fills BOTH `--font-sans` and
+ * `--font-display`, as in the reference), the static document title, and the
+ * section composition. The page ships LIGHT by default (the design is
+ * light-first, so the exported HTML carries no `dark` class) and the Navbar
+ * island toggles the class on click — the reference persists NO preference,
+ * so no inline head theme script ships. FOUR React islands ship, all
+ * client:load: Navbar (drawer + dark flip), Hero (two-slide carousel),
+ * Testimonials (quote carousel) and Appointment (booking form). IntroStrip,
+ * Services, About, Stats, Blog, Pricing, Projects and Footer are static
+ * `.astro` — the reference's cards, stats, links and buttons carry no
+ * behaviour, so islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import IntroStrip from '../components/IntroStrip.astro'
+import Services from '../components/Services.astro'
+import About from '../components/About.astro'
+import Stats from '../components/Stats.astro'
+import Appointment from '../components/Appointment'
+import Testimonials from '../components/Testimonials'
+import Blog from '../components/Blog.astro'
+import Pricing from '../components/Pricing.astro'
+import Projects from '../components/Projects.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Torquely — Car Repair Template'
+const description =
+  'Torquely — a free car repair service template with a hero carousel, services grid, about section, statistics, appointment booking, testimonials, blog, pricing, and projects, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero client:load />
+      <IntroStrip />
+      <Services />
+      <About />
+      <Stats />
+      <Appointment client:load />
+      <Testimonials client:load />
+      <Blog />
+      <Pricing />
+      <Projects />
+    </main>
+    <Footer />
+  </body>
+</html>

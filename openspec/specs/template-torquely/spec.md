@@ -35,12 +35,12 @@ section-for-section.
   carousel backgrounds (two 1600×900), the about photo (720×540), the stats
   band background (1600×500), the appointment band background (1600×600),
   three blog cards (640×400), four project cards (480×480) and one
-  testimonial portrait (96×96) — 12 `picsum.photos` seeded URLs (three as
+  testimonial portrait (96×96) — 13 `picsum.photos` seeded URLs (four as
   CSS `background-image`, nine as plain `<img>`; no local assets, no
   `astro:assets` pipeline).
 - **Section order (1:1, from the React reference):**
   1. Header (island): sticky header with a coal top bar (address `721 New
-     York NY 10016`, phone `(+01) 123 456 7890` — both `hidden sm:flex` —
+York NY 10016`, phone `(+01) 123 456 7890` — both `hidden sm:flex` —
      and four social roundels: Facebook / Twitter / Instagram / Dribbble,
      each → `#contact`) over the white main bar — "Torquely." wordmark with
      an orange dot → `#home`, six desktop links (`hidden lg:flex`): Home /
@@ -112,7 +112,7 @@ section-for-section.
   Button primary variant resolves to the brand.
 - **Type:** **Poppins** 400–800 (Google Fonts, one link); both
   `--font-sans` and `--font-display` = Poppins.
-- **Photography / assets:** 12 seeded picsum photos (three CSS backgrounds,
+- **Photography / assets:** 13 seeded picsum photos (four CSS backgrounds,
   nine `<img>`); lucide geometry (15 distinct icons: Menu / X / MapPin /
   Phone in the navbar island, Wrench in the intro strip, Droplet / Disc /
   BatteryCharging / Cog / Truck / Wrench / ChevronRight in the services
@@ -299,7 +299,7 @@ image, the meta line, the h3 title → `#blog` and the indexed blurb.
 - **GIVEN** the page renders
 - **WHEN** `#blog` is inspected
 - **THEN** three cards SHALL render with `Posted by John doe · 24 February
-  2020` and the blurb suffixes 1 / 2 / 3
+2020` and the blurb suffixes 1 / 2 / 3
 
 ### Requirement: Pricing
 

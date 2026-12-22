@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's brand IS the orange (`--color-brand` #f79f24 for buttons,
+   links and the wordmark dot, `--color-brand-dark` #d97f0d hover) with the
+   blue accent (#064acb — intro strip, service icons, eyebrows), the ink
+   headings (#212529), the mist body text (#6c757d), the paper section
+   backgrounds (#f8f9fa) and the coal top bar/footer (#212529) — all
+   re-declared 1:1 from the reference's `@theme` block, plus the
+   `--color-primary-50…900` orange scale so the shared ui Button primary
+   variant resolves to the brand. Type: Poppins fills BOTH `--font-sans`
+   and `--font-display`, in one Google Fonts link (the shared `tokens.css`
+   Inter default is re-declared away). */
+@theme static {
+  --color-brand: #f79f24;
+  --color-brand-dark: #d97f0d;
+
+  --color-accent: #064acb;
+
+  --color-ink: #212529;
+  --color-mist: #6c757d;
+  --color-paper: #f8f9fa;
+  --color-coal: #212529;
+
+  --color-primary-50: #fff8eb;
+  --color-primary-100: #ffedd0;
+  --color-primary-200: #ffd79e;
+  --color-primary-300: #ffbb66;
+  --color-primary-400: #ff9d33;
+  --color-primary-500: #f79f24;
+  --color-primary-600: #e0820d;
+  --color-primary-700: #b9680a;
+  --color-primary-800: #93530d;
+  --color-primary-900: #78440f;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
