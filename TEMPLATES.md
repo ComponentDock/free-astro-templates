@@ -188,7 +188,7 @@
 
 ## Barber (17)
 
-- [ ] **Alotan** — [colorlib](https://colorlib.com/wp/template/alotan/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/alotan-free-template.jpg) · [react demo](https://componentdock-demo-clipper.surge.sh)
+- [~] **Alotan** — [colorlib](https://colorlib.com/wp/template/alotan/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/alotan-free-template.jpg) · [react demo](https://componentdock-demo-clipper.surge.sh)
 - [ ] **Barber** — [colorlib](https://colorlib.com/wp/template/barber/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/barber-free-barber-website-template.jpg) · [react demo](https://componentdock-demo-crewcut.surge.sh)
 - [ ] **Barbero** — [colorlib](https://colorlib.com/wp/template/barbero/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/barbero-colorlib-template.jpg) · [react demo](https://componentdock-demo-razor.surge.sh)
 - [ ] **Barberz** — [colorlib](https://colorlib.com/wp/template/barberz/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/barberz-free-template.jpg) · [react demo](https://componentdock-demo-shear.surge.sh)
