@@ -76,11 +76,204 @@
   `apps/deskly`; iteration 147 = `apps/ignite`; iteration 148 =
   `apps/motorly`; iteration 149 = `apps/torquely`; iteration 150 =
   `apps/roadly`; iteration 151 = `apps/rently`; iteration 152 =
-  `apps/fixly`.
-- **Current template:** `apps/fixly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/fixly`; iteration 153 = `apps/drively`.
+- **Current template:** `apps/drively` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-22, iteration 152 — `apps/fixly`)
+## Last gates (measured 2026-12-22, iteration 153 — `apps/drively`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 154 passed, 0 failed (all previous specs + `template-drively`)                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; drively = 22 files) | 154 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`error astro` lines in the whole log); drively's line = `Result (22 files)` 0/0/0 at 14:40:33                                                  |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate (`> eslint .` at log line 1863, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                            | 646 test files, 3349/3349 passed; coverage statements 100% (7137/7137), branches 100% (3079/3079), functions 100% (3186/3186), lines 100% (6562/6562), "No files with missing coverage", Duration 382.18s (Start 15:09:44) |
+| Build            | `npm run build`                                             | exit 0; 154 apps built (154 `page(s) built`); `apps/drively` 1 page → `dist/index.html` (49,679 B) + CSS 23,370 B (build line 15:03:17)                                                                                    |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 14:34:12` → `GATE_END 15:16:07` = **41.9 min** — check
+14:34 → ~15:01 for the 154 apps (drively's diagnostics at 14:40:33, the
+lockfile change re-triggering Vite re-optimization per app as usual),
+lint ~1 min → build 15:01:16 → 15:09:42 ≈ 8.5 min (drively at 15:03:17),
+vitest `Start 15:09:44`, `Duration 382.18s`). The FIRST COMPLETED gate
+attempt passed — no gate was ever weakened, skipped or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file, the
+spec's checklist) was edited after the gate; none of the four gates reads
+those files. Standalone re-runs after the gate: `npx eslint .` = exit 0,
+`npx openspec validate --specs` = 154 passed / 0 failed, `npx prettier
+--check` on apps/drively + the spec + TEMPLATES.md + README.md +
+PIPELINE.md = clean, `find apps -path '*/dist/index.html'` = 154, the
+lockfile registers the workspace (`grep -c 'apps/drively'
+package-lock.json` = 2), provenance sweeps `grep -riE 'colorlib|carrent'
+apps/drively` (excl. node_modules/dist/.astro) = **0 hits** / the same
+sweep over `apps/drively/dist` = **0 hits** / filename sweep for
+`colorlib` / `carrent` = **0 files**.
+
+Drively's five test files (**27 tests**): Glyph 4 + Navbar 4 + TripForm 5
+
+- Offer 3 = **16 island/unit tests** plus the build-output test (**11
+  tests**). The island suite ran **16/16 on its first execution** with a
+  drively-scoped coverage pre-check (`--coverage.include='apps/drively/src/**'`)
+  at **100% ×4** (statements 80/80, branches 24/24, functions 29/29, lines
+  72/72, 5 files fully covered, "No files with missing coverage"). The
+  build-output test ran **11/11 on its first execution** — every assertion
+  was pre-measured against the real `dist/` with the scratch census
+  `drively-census.mjs` (+ `drively-census2.mjs` / `drively-census3.mjs`)
+  before the file was written; the only mid-flight correction was factual
+  discovery, not a loosened assertion: React SSR emits the offer prices as
+  `$<!-- -->250` (the `$` text node and the price expression are separate
+  nodes), so those three needles were written in that measured form from
+  the start.
+
+En-route fixes BEFORE the gate (root causes, nothing weakened): (1) the
+first `astro check` reported **34 errors**, all in `Icon.astro` — the
+file was written without its opening `---` frontmatter delimiter (the
+iteration-145/148 vaultly–motorly precedent; the component parsed as
+template text) → delimiter restored → `Result (21 files)` 0/0/0 from then
+on; (2) an unused `gaugePaths` import in `TripForm.tsx` (caught by the
+same check run's sibling `noUnusedLocals` pass / eslint) → removed; (3)
+the Offer island's spec-icon plumbing was reworked while authoring — a
+`Record<string, { paths; circles }>` lookup with a plain `specIcons[spec.label]`
+index so `noUncheckedIndexedAccess` gives the `?? Gauge` fallback a
+genuinely-undefined left side (the React reference's cast-to-keyof form
+would trip TS2869 under `astro check`) — and the Seats glyph now carries
+its `usersCircles` disc exactly as lucide renders it. After those, `astro
+check` 0/0/0, `npx eslint .` exit 0 and the 27-test suite were green;
+Prettier reformatted 11 app files before the feature commit, so check,
+build and the tests were re-run on the formatted tree (the reflowed
+`<blockquote>`/copyright/credit lines were re-measured in `dist/` and
+still ship clean — `>“Far…`, `>Copyright © 2026…`, `>More templates at <a`)
+before `adee39e` and before the gate.
+
+Iteration 153 build-output facts (assertions vs the real `dist/`,
+pre-measured with `drively-census.mjs`): light-first `<html lang="en">`
+with no `dark` class; title `Drively — Car Rental Template`; 1 `<header>`
+/ 1 `<main>` / 1 `<footer>` / **1 `<nav>`** (the island's desktop Primary
+nav — the drawer is client-only, so `aria-label="Mobile"` = 0 in the
+exported HTML); **7 `<section>`**, five with ids in document order
+(`home, cars, services, about, blog` — the trip-form and testimonial
+bands carry none, as in the reference; the footer's `#contact` lives on
+the `<footer>`); **0 `<h1>`** (the reference ships no level-1 heading
+anywhere — the hero card heading is a level-2 heading), **8 h2** in the
+reference's order (Range Rover S7 → Our Offer → Our services → How it
+works → Customer Testimony → Our Blog → Quick Links → Quick Links), **15
+h3** (trip-form heading + 3 cars + 3 services + 5 steps + 3 blog, `Time
+&amp; Place`); **THREE `client:load` islands** (`astro-island` ×3 =
+Navbar / TripForm / Offer, `client="load"` ×3, `props="{}"` ×3,
+`component-export="default"` ×3, three opts JSONs); SSR states =
+`aria-expanded="false"` ×1, `>☾<` ×1 / `☀` 0 (LIGHT default),
+`Toggle dark mode` ×1, `Open menu` ×1 / `Close menu` 0 (drawer
+client-only), `Previous cars`/`Next cars` ×1 each, `<form noValidate>`
+×1 with 4 `<input>` (2 text / 2 date) and 4 `<label>`s, `aria-invalid="false"`
+×4 / `"true"` 0, `>Submit<` ×1, `Thanks! Your trip from` 0 (client-only),
+`role="status"|"alert"` 0; inline scripts = **2** (island loader + island
+runtime polyfill — NO head theme script: the reference persists nothing,
+`localStorage` = 0), external `<script src>` 0; anchor map `{services 1,
+cars 2, about 11, blog 1, contact 7}` + `href="/"` ×2 (navbar brand +
+Home), `href="#"` **0**, `tel:` 0, `mailto:` 0, `target="_blank"` 0;
+photography **6 `<img>`** (3 offer cards 600×400 seeded from the car
+name + 3 blog cards 600×360, none `loading="lazy"` — the reference
+authors none) + **2 CSS `background-image` bands** (hero 1920×900, services
+1920×700, raw `url('`) + **3 `<link rel="preload" as="image">`** (Astro
+preloads the island-authored card photos → `picsum.photos` ×11 total);
+geometry **42 `<svg>` / 85 `<path>` / 8 `<circle>` / 0 `<rect>`** (32
+island renders — navbar car + menu, trip-form CalendarCheck2, offer 2×
+chevrons + 3 cards × 4 spec glyphs + 15 stars — plus 10 static: services
+3, testimonials 3, footer car + 3 socials), `fill="none"`
+×46 (39 glyph roots + 7 unfilled circles), `fill="currentColor"` ×4 (3
+social marks + KeyRound's dot), `fill-current` ×15 (3 cards × 5 stars);
+entity profile: `&amp;` ×1 (`Time &amp; Place`), `&#x27;`/`&#39;` 0,
+`&display=swap` ×1 raw / `&amp;display=swap` 0, React SSR price
+separators `$<!-- -->250/190/210` ×1 each while the static hero ships
+raw `$150`; credit `More templates at <a href="https://www.componentdock.com/"`
+×1 on the whitespace-normalised copy; copyright `Copyright © 2026 All
+rights reserved | Drively` (year resolved at build time, exactly as the
+reference resolves it at render time); built CSS (23,370 B) carries the
+bootstrap blue brand (`#007bff` ×5, `#0062cc` ×2, primary scale), coal
+`#1b1b1b`, ink `#212529`, paper `#f8f9fa`, mist `#6c757d`, the shared
+indigo (`#6366f1`/`#4f46e5`) **absent**, `DM Sans` ×2, `Inter` absent,
+`:where(.dark` ×18 compiled.
+
+Iteration 153 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/drively`: Navbar / Hero / TripForm / Offer /
+  Services / Steps / Testimonials / Blog / Footer): **exactly THREE
+  `client:load` islands** — `Navbar` (sticky `bg-coal` bar with
+  `border-b border-white/10`, the Car-glyph brand tile + "Drively"
+  wordmark with the brand dot and the "Car Rental" sub-line → `/`, six
+  desktop links Home `/` · Services `#services` · Cars `#cars` · About
+  `#about` · Blog `#blog` · Contact `#contact`, the TEXT dark-mode toggle
+  showing `☾`/`☀` with `aria-label="Toggle dark mode"` — the reference
+  persists NOTHING, so no localStorage and no head script — and the
+  `lg:hidden` hamburger with `aria-expanded` whose drawer nav
+  (`aria-label="Mobile"`) closes on link click or the hamburger's own
+  Close state; no X button inside the drawer, no Escape), `TripForm` (the
+  whole "Begin your trip here" band — heading + "32 cars available for
+  rent" + the `bg-brand/10` CalendarCheck2 pill SSR above the `noValidate`
+  form; 4 controlled fields zod-validated: per-field errors with
+  `aria-invalid`, a valid submit shows "Thanks! Your trip from {pickup} to
+  {dropOff} has been requested." and resets, a later invalid submit clears
+  the confirmation) and `Offer` (the whole `#cars` band — "Our Offer" +
+  blurb + the outline Previous/Next buttons rotating the 3-card grid with
+  wrapping; each card: seeded 600×400 photo, 5 `fill-current` amber stars
+  - "5.0", level-3 name, 4 spec rows with per-label glyphs (Doors →
+    DoorOpen, Seats → Users + its disc, Transmission → Gauge, Minimum age →
+    the Gauge fallback), `$N`/day and the "Rent Now" ButtonLink →
+    `#contact`). Static `.astro`: **Hero** (`#home`: seeded 1920×900 under
+    `bg-black/60`, the white card with the `h-2 bg-brand` strip, "Range
+    Rover S7", the 5-row spec list incl. "2 Suitcase/2 Bags", the `bg-paper`
+    `$150/day` strip + "Rent Now" → `#cars`), **Services** (`#services`:
+    seeded 1920×700 under `bg-black/70`, 3 columns Repair / Car
+    Accessories / Own a Car with Wrench / ShoppingBag / KeyRound in
+    `bg-brand` discs), **Steps** (`#about`: "How it works" + the five
+    `border-2 border-brand` circles 01–05), **Testimonials** (3 figures:
+    Quote glyph in `text-brand/40`, curly-quoted blockquote, `bg-brand`
+    initials discs MF / JS / KR), **Blog** (`#blog`: 3 cards with seeded
+    600×360 photos, brand meta lines "July 17/12/5, 2019 by Admin") and
+    **Footer** (`#contact`: Car tile + "Drively." wordmark, blurb, 3 social
+    roundels with the reference's inline GitHub / X / LinkedIn paths →
+    `#contact`, the TWO identical "Quick Links" columns (5 links each →
+    `#about`, heading really ships twice), `Copyright © 2026 All rights
+reserved | Drively`, Component Dock credit). **6 `<img>` + 2 CSS
+    background bands = 8 authored picsum URLs** (3 island preloads make 11
+    references in the built HTML); no forms outside the trip form.
+- Tokens `@theme static`: brand blue `#007bff` / `--color-brand-dark`
+  `#0062cc`, ink `#212529`, mist `#6c757d`, paper `#f8f9fa`, coal
+  `#1b1b1b`, the `--color-primary-50…900` blue scale; **DM Sans fills
+  both `--font-sans` and `--font-display`** in one Google Fonts link
+  (400;500;700). The two static button class strings (Hero's and Offer's
+  "Rent Now" ButtonLink) were computed with the repo's own `cn()` in the
+  components' frontmatter, byte-identical to the React reference's
+  `cn(...)` results by construction; the islands import the real
+  `Button`/`ButtonLink` from `packages/ui`.
+- **14 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (single-line `node:` arrays, `line` nodes folded to `M…L…`): islands
+  render Car / Menu / X (Navbar), CalendarCheck2 (TripForm) and
+  ChevronLeft / ChevronRight / DoorOpen / Users / Gauge / Star (Offer)
+  through `Glyph.tsx`; static bands render Wrench / ShoppingBag /
+  KeyRound (services), Quote (testimonials) and Car (footer) through
+  `Icon.astro`; the 3 footer social marks are the reference's inline
+  brand paths in `BrandIcon.astro`. No rect-carrying glyph exists in this
+  design — the `rects` branch is covered by the Glyph suite with a
+  literal geometry (disclosed in the test).
+- Bookkeeping: spec `openspec/specs/template-drively` (15 requirements /
+  16 scenarios / 21-item checklist, all `[x]`); TEMPLATES.md — "Carrent"
+  line 185 → `[x]` (its duplicates at 985 / 3039 stay `[ ]` per the
+  duplicate rule); README → 2928 total · done 190 · wip 0 · todo 2738;
+  PIPELINE.md → iteration 153.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-drively`,
+commit `2fe2bb2`) was committed BEFORE any source file existed — strict
+spec-first held this iteration. The island tests were authored in the same
+pass as their components (after the spec commit), a deviation from the
+usual test-before-component order disclosed per precedent; the
+build-output test necessarily follows the first build, with every
+assertion pre-measured against the real `dist/` via scratch census
+scripts.
+
+## Previous gates (measured 2026-12-22, iteration 152 — `apps/fixly`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                     |
 | ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

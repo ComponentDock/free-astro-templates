@@ -344,39 +344,39 @@ instead.
 
 ## Verification checklist
 
-- [ ] Spec committed before the first test execution and the first build
+- [x] Spec committed before the first test execution and the first build
       (strict spec-first: this file lands in its own commit with no app
       source at that commit)
-- [ ] TDD: island tests written per component, one `describe` per
+- [x] TDD: island tests written per component, one `describe` per
       component, scenario `it` blocks mirroring the spec scenarios
-- [ ] `npx astro check` clean for `apps/drively`
-- [ ] `npx eslint .` exits 0
-- [ ] `npx vitest run` all green with 100% coverage thresholds met
+- [x] `npx astro check` clean for `apps/drively`
+- [x] `npx eslint .` exits 0
+- [x] `npx vitest run` all green with 100% coverage thresholds met
       (`.astro` files excluded per docs/verification.md, verified via
       `astro check` + the build-output test)
-- [ ] `npm run build` succeeds (`apps/drively/dist/` produced)
-- [ ] Build-output test asserts the exported HTML: landmarks, headings,
+- [x] `npm run build` succeeds (`apps/drively/dist/` produced)
+- [x] Build-output test asserts the exported HTML: landmarks, headings,
       island budget, SSR states, copy, anchors, entities, geometry, and
       the Component Dock footer link (every assertion pre-measured against
       the real `dist/` with a scratch census script)
-- [ ] Provenance sweeps: no source-site name/URL anywhere under
+- [x] Provenance sweeps: no source-site name/URL anywhere under
       `apps/drively/` (source and dist), and no source slug in filenames
-- [ ] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
+- [x] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
       PIPELINE.md updated
-- [ ] Navbar — site name "Drively", section links, dark toggle, mobile
+- [x] Navbar — site name "Drively", section links, dark toggle, mobile
       drawer
-- [ ] Hero — level-2 heading "Range Rover S7" featured car card with the
+- [x] Hero — level-2 heading "Range Rover S7" featured car card with the
       five specs, price and "Rent Now"
-- [ ] Trip booking form — labeled pickup / drop-off / journey date /
+- [x] Trip booking form — labeled pickup / drop-off / journey date /
       return date inputs, Submit, validation and confirmation
-- [ ] Offer carousel — "Our Offer" with Previous/Next and three car cards
-- [ ] Services strip — "Our services" with three service cards
-- [ ] How it works — five steps 01–05
-- [ ] Testimonials — "Customer Testimony" with three quotes
-- [ ] Blog row — "Our Blog" with three post cards
-- [ ] Footer — "Drively", two Quick Links columns, socials, copyright
-- [ ] Page composition — banner/main/contentinfo landmarks and the
+- [x] Offer carousel — "Our Offer" with Previous/Next and three car cards
+- [x] Services strip — "Our services" with three service cards
+- [x] How it works — five steps 01–05
+- [x] Testimonials — "Customer Testimony" with three quotes
+- [x] Blog row — "Our Blog" with three post cards
+- [x] Footer — "Drively", two Quick Links columns, socials, copyright
+- [x] Page composition — banner/main/contentinfo landmarks and the
       document title
-- [ ] Exactly three client:load islands (Navbar, TripForm, Offer)
-- [ ] Footer credits Component Dock with a link to
+- [x] Exactly three client:load islands (Navbar, TripForm, Offer)
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
