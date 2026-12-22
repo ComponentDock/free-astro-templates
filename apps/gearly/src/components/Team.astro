@@ -1,0 +1,110 @@
+---
+/**
+ * Team — static `#instructors` band: heading row with the outline "View
+ * all" CTA (ButtonLink class set via `cn()`) and four instructor cards —
+ * seeded 400×300 plate, initials disc in `bg-navy/70`, name, brand role
+ * line, blurb and three social roundels (the reference's inline brand
+ * paths). No behaviour — every anchor is a plain link.
+ */
+import BrandIcon from './BrandIcon.astro'
+import { cn } from '@free-astro-templates/ui'
+
+const instructors = [
+  {
+    name: 'David Warner',
+    role: 'Instructor',
+    blurb: 'Morbi accumsan ipsum velit. Nam nec tellus a odio tincidunt auctor.',
+  },
+  {
+    name: 'Sarah Mitchell',
+    role: 'Instructor',
+    blurb: 'Praesent commodo cursus magna, vel scelerisque nisl consectetur et.',
+  },
+  {
+    name: 'James Carter',
+    role: 'Instructor',
+    blurb: 'Nulla vitae elit libero, a pharetra augue. Donec id elit non mi porta.',
+  },
+  {
+    name: 'Emma Wilson',
+    role: 'Instructor',
+    blurb: 'Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur.',
+  },
+] as const
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const sizeMd = 'h-10 px-4 text-sm'
+const outline =
+  'border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800'
+
+const viewAll = cn(buttonBase, sizeMd, outline, 'uppercase')
+
+function initials(name: string) {
+  return name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+}
+
+function plateSeed(name: string) {
+  return `https://picsum.photos/seed/gearly-${name.toLowerCase().replace(/\s+/g, '-')}/400/300`
+}
+---
+
+<section id="instructors" class="bg-paper py-16 transition-colors dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">Our Great Team</p>
+        <h2 class="mt-3 font-display text-3xl font-black uppercase text-ink dark:text-white">
+          Our Instructors
+        </h2>
+      </div>
+      <a href="#instructors" class={viewAll}>
+        View all
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {instructors.map((instructor) => (
+        <article class="overflow-hidden rounded-2xl bg-white text-center shadow-sm transition-transform hover:-translate-y-1 dark:bg-gray-800">
+          <div
+            class="flex h-48 items-center justify-center bg-cover bg-center"
+            style={`background-image: url('${plateSeed(instructor.name)}')`}
+          >
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-navy/70 font-display text-xl font-black text-white">
+              {initials(instructor.name)}
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-lg font-bold uppercase text-ink dark:text-white">
+              {instructor.name}
+            </h3>
+            <p class="mt-1 text-sm font-semibold text-brand">{instructor.role}</p>
+            <p class="mt-3 text-sm leading-relaxed text-mist dark:text-gray-300">
+              {instructor.blurb}
+            </p>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              {socials.map((social) => (
+                <a
+                  href="#instructors"
+                  aria-label={`${instructor.name} on ${social.label}`}
+                  class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-mist transition-colors hover:border-brand hover:bg-brand hover:text-white dark:border-gray-700"
+                >
+                  <BrandIcon name={social.name} class="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's brand IS the gold (`--color-brand` #f3bd00 for buttons, links
+   and the icon discs, `--color-brand-dark` #d9a800 hover — measured from the
+   reference stylesheet), with the navy chrome (#0c2b4b navbar/footer/secondary
+   buttons), the ink headings (#111111), the mist body text (#444444) and the
+   paper section backgrounds (#f5f5f5) — all re-declared 1:1 from the React
+   reference's `@theme` block, plus the `--color-primary-50…900` gold scale so
+   the shared ui Button/ButtonLink primary variant resolves to the brand. Type:
+   Open Sans fills BOTH `--font-sans` and `--font-display`, in one Google
+   Fonts link (the shared `tokens.css` Inter default is re-declared away). */
+@theme static {
+  --color-brand: #f3bd00;
+  --color-brand-dark: #d9a800;
+
+  --color-navy: #0c2b4b;
+
+  --color-ink: #111111;
+  --color-mist: #444444;
+  --color-paper: #f5f5f5;
+
+  --color-primary-50: #fffbe6;
+  --color-primary-100: #fff4bf;
+  --color-primary-200: #ffe980;
+  --color-primary-300: #ffdb40;
+  --color-primary-400: #fccc00;
+  --color-primary-500: #f3bd00;
+  --color-primary-600: #e0a800;
+  --color-primary-700: #c99300;
+  --color-primary-800: #a87a00;
+  --color-primary-900: #8a6500;
+
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

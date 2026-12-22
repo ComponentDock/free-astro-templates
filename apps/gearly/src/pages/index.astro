@@ -1,0 +1,56 @@
+---
+/**
+ * Page shell — one Google Fonts family (Open Sans fills BOTH `--font-sans`
+ * and `--font-display`, as in the reference), the static document title,
+ * and the section composition. The page ships LIGHT by default (the design
+ * is light-first, so the exported HTML carries no `dark` class) and the
+ * Navbar island toggles the class on click — the reference persists NO
+ * preference, so no inline head theme script ships. TWO React islands
+ * ship, client:load: Navbar (drawer + dark flip) and ApplicationForm (zod
+ * validation + confirmation). Hero, Features, About, Pricing, Team and
+ * Footer are static `.astro` — the reference wires no behaviour to any of
+ * them (every other button is a plain link, the play button does
+ * nothing), so islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import ApplicationForm from '../components/ApplicationForm'
+import Hero from '../components/Hero.astro'
+import Features from '../components/Features.astro'
+import About from '../components/About.astro'
+import Pricing from '../components/Pricing.astro'
+import Team from '../components/Team.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Gearly — Driving School Template'
+const description =
+  'Gearly — a free driving school template with a photo hero, features, application inquiry form, pricing plans, instructors, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Features />
+      <About />
+      <ApplicationForm client:load />
+      <Pricing />
+      <Team />
+    </main>
+    <Footer />
+  </body>
+</html>

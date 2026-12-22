@@ -1,0 +1,142 @@
+---
+/**
+ * Footer — static `bg-navy` band: brand tile + wordmark, the Vokalia
+ * blurb, three social roundels (the reference's inline brand paths), the
+ * three link columns (Company / Courses / Useful Links) with the MapPin /
+ * Phone / Mail contact block, the copyright bar (year resolved at build
+ * time, exactly as the reference resolves it at render time) and the
+ * Component Dock credit. No behaviour — every anchor is a plain link.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import {
+  graduationCapPaths,
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+} from './glyphs'
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const companyLinks = ['About Us', 'Company', 'Press & Blog', 'Privacy Policy', 'Faq'] as const
+const courseLinks = [
+  'Winter driving',
+  'Program for seniors',
+  'Adult in car lessons',
+  'Defensive driving',
+  'Stick shift lessons',
+] as const
+const usefulLinks = ['Home', 'Drupal Themes', 'WordPress Themes', 'Support', 'Services'] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-navy text-white">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-4">
+      <div>
+        <a href="/" class="flex items-center gap-2">
+          <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-white">
+            <Icon paths={graduationCapPaths} class="h-5 w-5" />
+          </span>
+          <span class="font-display text-xl font-black uppercase tracking-tight">
+            Gearly<span class="text-brand">.</span>
+          </span>
+        </a>
+        <p class="mt-5 text-sm leading-relaxed text-white/60">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#contact"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-brand hover:bg-brand hover:text-white"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-display text-lg font-bold uppercase tracking-wide text-white/80">
+          Company
+        </h2>
+        <ul class="mt-5 space-y-2 text-sm text-white/60">
+          {companyLinks.map((link) => (
+            <li>
+              <a href="#about" class="transition-colors hover:text-brand">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-lg font-bold uppercase tracking-wide text-white/80">
+          Courses
+        </h2>
+        <ul class="mt-5 space-y-2 text-sm text-white/60">
+          {courseLinks.map((link) => (
+            <li>
+              <a href="#courses" class="transition-colors hover:text-brand">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-lg font-bold uppercase tracking-wide text-white/80">
+          Useful Links
+        </h2>
+        <ul class="mt-5 space-y-2 text-sm text-white/60">
+          {usefulLinks.map((link) => (
+            <li>
+              <a href="#about" class="transition-colors hover:text-brand">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 space-y-3 text-sm text-white/60">
+          <p class="flex items-start gap-2">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            />
+            Address : 15 Division Street, New York, NY 12032, United States of America
+          </p>
+          <p class="flex items-center gap-2">
+            <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-brand" />
+            Phone : +0 (123) 456789
+          </p>
+          <p class="flex items-center gap-2">
+            <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-brand" />
+            Kaseo@gmail.com
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 text-center text-sm text-white/50">
+    Copyright © {year} All rights reserved | Gearly
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

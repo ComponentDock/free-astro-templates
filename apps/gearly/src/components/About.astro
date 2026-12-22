@@ -1,0 +1,51 @@
+---
+/**
+ * About — static `#courses` band: the seeded 800×450 video plate under the
+ * navy/50 overlay with the gold CirclePlay button (a plain button — the
+ * reference wires NO behaviour to it), and the heading column with the
+ * navy Learn more CTA (ButtonLink class set via the repo's `cn()`).
+ * No behaviour — nothing islands.
+ */
+import Icon from './Icon.astro'
+import { cn } from '@free-astro-templates/ui'
+import { circlePlayCircles, circlePlayPaths } from './glyphs'
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const sizeMd = 'h-10 px-4 text-sm'
+const primary = 'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+
+const learnMore = cn(buttonBase, sizeMd, primary, 'mt-6 bg-navy uppercase hover:bg-navy/90')
+---
+
+<section id="courses" class="bg-paper py-16 transition-colors dark:bg-gray-900">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div
+      class="relative flex aspect-video items-center justify-center rounded-2xl bg-cover bg-center"
+      style="background-image: url('https://picsum.photos/seed/gearly-about/800/450')"
+    >
+      <div class="absolute inset-0 rounded-2xl bg-navy/50" aria-hidden="true"></div>
+      <button
+        type="button"
+        aria-label="Play introduction video"
+        class="relative flex h-20 w-20 items-center justify-center rounded-full bg-brand text-navy transition-transform hover:scale-105"
+      >
+        <Icon paths={circlePlayPaths} circles={circlePlayCircles} class="h-10 w-10" />
+      </button>
+    </div>
+
+    <div>
+      <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">Welcome to Gearly</p>
+      <h2 class="mt-3 font-display text-3xl font-black uppercase text-ink dark:text-white">
+        Looking for lessons?
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-mist dark:text-gray-300">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+        labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.
+      </p>
+      <a href="#courses" class={learnMore}>
+        Learn more
+      </a>
+    </div>
+  </div>
+</section>

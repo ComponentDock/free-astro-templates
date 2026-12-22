@@ -1,0 +1,51 @@
+---
+/**
+ * Hero — static `#home` band: the seeded 1920×900 background under the
+ * navy/70 overlay, the brand overline, the level-1 headline and the two
+ * CTAs. Both ButtonLink class sets are resolved with the repo's own `cn()`
+ * (the real tailwind-merge), exactly as React's ButtonLink renders them.
+ * No behaviour here — nothing islands.
+ */
+import { cn } from '@free-astro-templates/ui'
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const sizeMd = 'h-10 px-4 text-sm'
+const primary = 'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+const outline =
+  'border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800'
+
+const contactUs = cn(buttonBase, sizeMd, primary, 'px-8 uppercase')
+const seeCourses = cn(
+  buttonBase,
+  sizeMd,
+  outline,
+  'border-white/60 bg-transparent px-8 text-white hover:bg-white/10 dark:border-white/60 dark:text-white dark:hover:bg-white/10',
+)
+---
+
+<section
+  id="home"
+  class="relative bg-cover bg-center"
+  style="background-image: url('https://picsum.photos/seed/gearly-hero/1920/900')"
+>
+  <div class="absolute inset-0 bg-navy/70" aria-hidden="true"></div>
+  <div class="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-24 text-center sm:px-6 lg:py-32">
+    <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">Best options for you</p>
+    <h1 class="mt-4 font-display text-4xl font-black uppercase text-white sm:text-5xl lg:text-6xl">
+      Drive safe &amp; get license
+    </h1>
+    <p class="mt-6 max-w-2xl text-base leading-relaxed text-white/80">
+      Join our driving school and learn to drive with certified instructors, flexible schedules, and
+      modern cars built for every level.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="#contact" class={contactUs}>
+        Contact us
+      </a>
+      <a href="#courses" class={seeCourses}>
+        See Courses
+      </a>
+    </div>
+  </div>
+</section>
