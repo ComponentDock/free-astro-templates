@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 149 (2026-12-22). Iteration 0 = bootstrap (reference port
+- **Iteration:** 154 (2026-12-22). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -76,11 +76,193 @@
   `apps/deskly`; iteration 147 = `apps/ignite`; iteration 148 =
   `apps/motorly`; iteration 149 = `apps/torquely`; iteration 150 =
   `apps/roadly`; iteration 151 = `apps/rently`; iteration 152 =
-  `apps/fixly`; iteration 153 = `apps/drively`.
-- **Current template:** `apps/drively` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/fixly`; iteration 153 = `apps/drively`; iteration 154 =
+  `apps/gearly`.
+- **Current template:** `apps/gearly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-22, iteration 153 — `apps/drively`)
+## Last gates (measured 2026-12-22, iteration 154 — `apps/gearly`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 155 passed, 0 failed (all previous specs + `template-gearly`)                                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; gearly = 20 files) | 155 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`error astro` lines in the whole log); gearly's line = `Result (20 files)` 0/0/0 at 17:01:20                                                   |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .` at log line 1875, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                           | 650 test files, 3374/3374 passed; coverage statements 100% (7209/7209), branches 100% (3105/3105), functions 100% (3211/3211), lines 100% (6630/6630), "No files with missing coverage", Duration 500.12s (Start 17:29:25) |
+| Build            | `npm run build`                                            | exit 0; 155 apps built (155 `page(s) built`); `apps/gearly` 1 page → `dist/index.html` (44,253 B) + CSS 25,628 B (build line 17:22:55)                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 16:51:24` → `GATE_END 17:37:45` = **46.4 min** — check
+16:51 → 17:19 for the 155 apps (gearly's diagnostics at 17:01:20, the
+lockfile change re-triggering Vite re-optimization per app as usual),
+lint ~1 min → build 17:19:20 → 17:29:22 ≈ 10 min (gearly at 17:22:55),
+vitest `Start 17:29:25`, `Duration 500.12s`). The FIRST COMPLETED gate
+attempt passed — no gate was ever weakened, skipped or re-run.
+Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`, README status, this
+file, the spec's checklist) was edited after the gate; none of the four
+gates reads those files. Standalone re-runs after the gate: `npx eslint .`
+= exit 0, `npx openspec validate --specs` = 155 passed / 0 failed,
+`npx prettier --check` on apps/gearly + the spec + TEMPLATES.md +
+README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'` =
+155, the lockfile registers the workspace (`grep -c 'apps/gearly'
+package-lock.json` = 2), provenance sweeps `grep -riE 'colorlib|dreams'
+apps/gearly` (excl. node_modules/dist/.astro) = **0 hits** / the same
+sweep over `apps/gearly/dist` = **0 hits** / filename sweep for
+`colorlib` / `dreams` = **0 files**.
+
+Gearly's four test files (**25 tests**): Glyph 4 + Navbar 4 +
+ApplicationForm 5 = **13 island/unit tests** plus the build-output test
+(**12 tests**). The island suite ran **13/13 on its first execution**
+with a gearly-scoped coverage pre-check
+(`--coverage.include='apps/gearly/src/**'`) at **100% ×4** (statements
+72/72, branches 26/26, functions 25/25, lines 68/68, 4 files fully
+covered, "No files with missing coverage"). The build-output test ran
+**12/12 on its first execution** — every assertion was pre-measured
+against the real `dist/` with the scratch census `gearly-census.mjs`
+(+ `gearly-census2.mjs`) before the file was written; the only
+mid-flight corrections were factual discovery, not loosened assertions:
+two footer counts were re-measured against the exported HTML
+(`>Company<` = 2 — the footer h2 plus the "Company" list link, and
+`>Courses<` = 2 — the navbar link plus the footer h2).
+
+En-route fixes BEFORE the gate (root causes, nothing weakened): (1) the
+first `astro check` reported **1 hint** — zod v4's deprecation of the
+`.email()` string-method chain (ts6385) on the inquiry schema; replaced
+with the v4-idiomatic `z.string().min(1, …).pipe(z.email({ message: … }))`,
+which preserves BOTH messages ("Please enter your email" for empty,
+"Please enter a valid email" for malformed) and the `['email']` issue
+path — probed against the real zod build with a scratch script BEFORE the
+change — after which the check was 0/0/0 (the in-gate run counts 20
+files vs the first run's 19 because `astro sync` had generated
+`.astro/types.d.ts` + `.astro/content.d.ts` by then). (2) Prettier
+reformatted gearly's files before the feature commit, so check, build and
+the 25-test suite were re-run on the formatted tree (the rebuilt
+`dist/index.html` re-measured identically for every assertion) before
+`83ff202` and before the gate.
+
+Iteration 154 build-output facts (assertions vs the real `dist/`,
+pre-measured with `gearly-census.mjs`): light-first `<html lang="en">`
+with no `dark` class; title `Gearly — Driving School Template`; 1
+`<header>` / 1 `<main>` / 1 `<footer>` / **1 `<nav>`** (the island's
+desktop Primary nav — the drawer is client-only, so
+`aria-label="Mobile"` = 0 in the exported HTML); **6 `<section>`** with
+ids in document order (`home, about, courses, contact, pricing,
+instructors` — `#about` is the features band and `#courses` the about
+band, as in the reference; the footer carries no id); **1 `<h1>`**
+("Drive safe &amp; get license" — this design DOES ship a level-1
+headline, unlike Drively), **8 h2** in the reference's order (Our
+feature → Looking for lessons? → Application Form → Our Pricing → Our
+Instructors → Company → Courses → Useful Links), **10 h3** (3 feature
+items + 3 plan names + 4 instructors); **TWO `client:load` islands**
+(`astro-island` ×2 = Navbar / ApplicationForm, `client="load"` ×2,
+`component-export="default"` ×2, `props="{}"` ×2, opts Navbar +
+ApplicationForm, component-url `/_astro/Navbar.` + `/_astro/ApplicationForm.`);
+SSR states = `aria-expanded="false"` ×1, `>☾<` ×1 / `☀` 0 (LIGHT
+default), `Toggle dark mode` ×1, `Open menu` ×1 / `Close menu` 0 (drawer
+client-only), `<form noValidate>` ×1 with 4 `<input>` (text / email / tel
+/ datetime-local) + 2 `<select>` (option sets Safe Driving Courses /
+Motorhome Drivers / Hatchback / Sedan present), 6 `<label>`s (Your name ·
+Your Email · Your Phone · Date &amp; time · Courses type · Car type),
+`aria-invalid="false"` ×6 / `"true"` 0, `>Send inquiry<` ×1,
+`Thanks, ` 0 / `Please enter your` 0 (validation is client-only state);
+inline scripts = **2** (island loader + island runtime polyfill — NO head
+theme script: `localStorage` = 0), external `<script src>` 0; anchor map
+`{#about 11, #courses 9, #pricing 1, #contact 8, #instructors 13}` +
+`href="/"` ×3 (navbar brand + Home + footer brand), `href="#"` **0**,
+`tel:` 0, `mailto:` 0, `target="_blank"` 0; photography **0 `<img>`** —
+**7 CSS `background-image` bands** (hero 1920×900, about plate 800×450,
+pricing 1920×900, four instructor plates 400×300 seeded from the name,
+raw `url('`) = **7 `picsum.photos` references total**, `rel="preload"` 0,
+`loading="lazy"` 0; geometry **26 `<svg>` / 41 `<path>` / 3 `<circle>` /
+3 `<rect>`** (glyph roots: island GraduationCap + Menu + ClipboardList,
+feature CarFront + ShieldCheck + Clock3, about CirclePlay, footer
+GraduationCap + MapPin + Phone + Mail, plus the 15 social marks),
+`fill="none"` ×14, `fill="currentColor"` ×15 (15 social marks: 4
+instructors × 3 + 3 footer), `fill-current` 0 (no star rows in this
+design); entity profile: `&amp;` ×3 (hero headline, `Date &amp; time`
+label, `Press &amp; Blog` link), `&#x27;`/`&#39;` 0, `&display=swap` ×1
+raw / `&amp;display=swap` 0; built CSS (25,628 B) carries the gold brand
+(`#f3bd00` ×5, `#d9a800`, primary scale `#e0a800`/`#c99300`), navy
+`#0c2b4b` ×5, ink `--color-ink:#111`, mist `--color-mist:#444` (the
+lightningcss minifier shortens both six-digit grays), paper `#f5f5f5`,
+`Open Sans` ×2, `Inter` absent, the shared indigo
+(`#6366f1`/`#4f46e5`) **absent**, `:where(.dark` ×22 compiled.
+
+Iteration 154 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/gearly`:
+  static `.astro` **Hero** (`#home`: seeded 1920×900 under `bg-navy/70`,
+  brand overline "Best options for you", the level-1 "Drive safe &amp;
+  get license", blurb, "Contact us" primary + "See Courses" outline
+  white CTAs), **Features** (`#about`: "Why choose us?" / "Our feature"
+  column with the gold See Courses CTA, three cards — Unlimited Car
+  Support / CarFront, Driving School Insures / ShieldCheck, Any Time Any
+  Location / Clock3 in `bg-brand/15` discs), **About** (`#courses`:
+  seeded 800×450 plate under `bg-navy/50` with the gold CirclePlay
+  button `aria-label="Play introduction video"` — a plain button, the
+  reference wires no behaviour — plus "Welcome to Gearly" / "Looking for
+  lessons?" / navy Learn more), **Pricing** (`#pricing`: seeded
+  1920×900 under `bg-navy/85`, "Get Special Offer" / "Our Pricing",
+  three white cards with the gold "20% off" ribbon, `$199`/`$379`/`$259`,
+  Personal Driving / Power Booster / Freight Driving, 5 bullets each,
+  navy "Get started" → `#contact`), **Team** (`#instructors`: "Our Great
+  Team" / "Our Instructors" + outline View all, four instructor cards —
+  seeded 400×300 plate, `bg-navy/70` initials discs DW / SM / JC / EW,
+  brand role line, blurb, 3 social roundels → `#instructors` with
+  "{name} on GitHub" labels) and **Footer** (`bg-navy`: GraduationCap
+  tile + "Gearly." → `/`, Vokalia blurb, 3 social roundels → `#contact`,
+  Company / Courses / Useful Links columns with the MapPin · Phone ·
+  Mail contact block (15 Division Street … Kaseo@gmail.com),
+  `Copyright © 2026 All rights reserved | Gearly`, Component Dock
+  credit). **ISLANDS (2):** **Navbar** (sticky `bg-navy`, GraduationCap
+  tile + "Gearly." + "Driving School" sub-line → `/`, 5 links Home /
+  About / Courses / Pricing / Contact, TEXT `☾`/`☀` toggle with
+  `aria-label="Toggle dark mode"` — persists nothing — and the
+  `lg:hidden` hamburger drawer `aria-label="Mobile"` closing on link
+  click, `aria-expanded`, no Escape) and **ApplicationForm** (the whole
+  `#contact` band: "Giving Best Options For You" / "Application Form",
+  `noValidate` form, 4 zod-validated inputs + 2 selects → per-field
+  errors with `aria-invalid`, valid submit → "Thanks, {name}! Your
+  {courseType} inquiry for a {carType} has been received." + reset,
+  typing clears the field's error). **7 authored picsum URLs, 0 `<img>`
+  elements** (all CSS `background-image`, as in the reference).
+- Tokens `@theme static`: brand gold `#f3bd00` / `--color-brand-dark`
+  `#d9a800`, navy `#0c2b4b`, ink `#111111`, mist `#444444`, paper
+  `#f5f5f5`, the `--color-primary-50…900` gold scale; **Open Sans fills
+  both `--font-sans` and `--font-display`** in one Google Fonts link
+  (400;600;700;800). All six static ButtonLink/Badge class strings
+  (hero ×2, features, about, pricing ribbon + Get started, team View
+  all) were computed with the repo's own `cn()` in the components'
+  frontmatter, byte-identical to the React reference's `cn(...)` results
+  by construction; the islands import the real `Button` from
+  `packages/ui`.
+- **11 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays): islands
+  render GraduationCap / Menu / X (Navbar) and ClipboardList (form
+  submit) through `Glyph.tsx`; static bands render CarFront / ShieldCheck
+  / Clock3 (features), CirclePlay (about) and GraduationCap / MapPin /
+  Phone / Mail (footer) through `Icon.astro`; the 6 social marks (4×3
+  team + 3 footer) are the reference's inline brand paths in
+  `BrandIcon.astro`. Rect-carrying glyphs are LIVE in this design
+  (CarFront body, Mail envelope, ClipboardList clip), so both the
+  `circles` and `rects` branches ship in real markup.
+- Bookkeeping: spec `openspec/specs/template-gearly` (12 requirements /
+  15 scenarios / 20-item checklist, all `[x]`); TEMPLATES.md — "Dreams"
+  line 186 → `[x]` (its duplicates at 379 / 1043 stay `[ ]` per the
+  duplicate rule); README → 2928 total · done 191 · wip 0 · todo 2737;
+  PIPELINE.md → iteration 154.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-gearly`,
+commit `2a5a7f9`) was committed BEFORE any source file existed — strict
+spec-first held this iteration. The island tests were authored in the same
+pass as their components (after the spec commit), a deviation from the
+usual test-before-component order disclosed per precedent; the
+build-output test necessarily follows the first build, with every
+assertion pre-measured against the real `dist/` via scratch census
+scripts.
+
+## Previous gates (measured 2026-12-22, iteration 153 — `apps/drively`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                     |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -11502,18 +11684,18 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Carrent** → `apps/drively` (react demo: componentdock-demo-drively.surge.sh)
-2. **Dreams** → `apps/gearly` (react demo: componentdock-demo-gearly.surge.sh)
-3. **Hvac** → `apps/clutch` (react demo: componentdock-demo-clutch.surge.sh)
+1. **Hvac** → `apps/clutch` (react demo: componentdock-demo-clutch.surge.sh)
+2. **Alotan** → `apps/clipper` (react demo: componentdock-demo-clipper.surge.sh)
+3. **Barber** → `apps/crewcut` (react demo: componentdock-demo-crewcut.surge.sh)
 
-2,739 entries not started (README status: total 2928 · done 189 ·
-wip 0 · todo 2739 — measured from `node scripts/readme-status.mjs`
-after marking Carepair done). Duplicate source lines stay
+2,737 entries not started (README status: total 2928 · done 191 ·
+wip 0 · todo 2737 — measured from `node scripts/readme-status.mjs`
+after marking Dreams done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;
 Serenity's at 3014/3079 likewise; Shieldguard's at 1844/3015 likewise;
-Workhub's at 1313/3027 likewise).
+Workhub's at 1313/3027 likewise; Dreams' at 379/1043 likewise).
 
 ## Open decisions / blockers
 

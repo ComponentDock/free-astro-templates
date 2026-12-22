@@ -330,40 +330,40 @@ instead.
 
 ## Verification checklist
 
-- [ ] Spec committed before the first test execution and the first build
+- [x] Spec committed before the first test execution and the first build
       (strict spec-first: this file lands in its own commit with no app
       source at that commit)
-- [ ] TDD: island tests written per component, one `describe` per
+- [x] TDD: island tests written per component, one `describe` per
       component, scenario `it` blocks mirroring the spec scenarios
-- [ ] `npx astro check` clean for `apps/gearly`
-- [ ] `npx eslint .` exits 0
-- [ ] `npx vitest run` all green with 100% coverage thresholds met
+- [x] `npx astro check` clean for `apps/gearly`
+- [x] `npx eslint .` exits 0
+- [x] `npx vitest run` all green with 100% coverage thresholds met
       (`.astro` files excluded per docs/verification.md, verified via
       `astro check` + the build-output test)
-- [ ] `npm run build` succeeds (`apps/gearly/dist/` produced)
-- [ ] Build-output test asserts the exported HTML: landmarks, headings,
+- [x] `npm run build` succeeds (`apps/gearly/dist/` produced)
+- [x] Build-output test asserts the exported HTML: landmarks, headings,
       island budget, SSR states, copy, anchors, entities, geometry, and
       the Component Dock footer link (every assertion pre-measured against
       the real `dist/` with a scratch census script)
-- [ ] Provenance sweeps: no source-site name/URL anywhere under
+- [x] Provenance sweeps: no source-site name/URL anywhere under
       `apps/gearly/` (source and dist), and no source slug in filenames
-- [ ] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
+- [x] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
       PIPELINE.md updated
-- [ ] Navbar — site name "Gearly", Home link to `/`, section links, dark
+- [x] Navbar — site name "Gearly", Home link to `/`, section links, dark
       toggle, mobile drawer
-- [ ] Hero — overline "Best options for you", level-1 headline "Drive
+- [x] Hero — overline "Best options for you", level-1 headline "Drive
       safe & get license", "Contact us" + "See Courses"
-- [ ] Feature section — "Our feature" with three feature items
-- [ ] About strip — play plate, "Looking for lessons?", "Learn more"
-- [ ] Application form — labeled name / email / phone / date-time inputs,
+- [x] Feature section — "Our feature" with three feature items
+- [x] About strip — play plate, "Looking for lessons?", "Learn more"
+- [x] Application form — labeled name / email / phone / date-time inputs,
       two selects, "Send inquiry", validation and confirmation
-- [ ] Pricing — "Our Pricing" with three cards, ribbons and "Get
+- [x] Pricing — "Our Pricing" with three cards, ribbons and "Get
       started"
-- [ ] Team — "Our Instructors" with four instructor cards
-- [ ] Footer — "Gearly", three link columns, contact block, socials,
+- [x] Team — "Our Instructors" with four instructor cards
+- [x] Footer — "Gearly", three link columns, contact block, socials,
       copyright
-- [ ] Page composition — banner/main/contentinfo landmarks and the
+- [x] Page composition — banner/main/contentinfo landmarks and the
       document title
-- [ ] Exactly two client:load islands (Navbar, ApplicationForm)
-- [ ] Footer credits Component Dock with a link to
+- [x] Exactly two client:load islands (Navbar, ApplicationForm)
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
