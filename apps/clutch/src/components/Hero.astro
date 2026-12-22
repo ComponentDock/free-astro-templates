@@ -1,0 +1,57 @@
+---
+/**
+ * Hero — static `#home` band: the seeded 1920×900 background under the
+ * black/65 overlay, the brand overline, the level-1 headline, the model
+ * line, the price and the two CTAs, with the CarSearch ISLAND in the right
+ * column (the reference wires the search card's behaviour client-side).
+ * Both ButtonLink class sets are resolved with the repo's own `cn()` (the
+ * real tailwind-merge), exactly as React's ButtonLink renders them.
+ */
+import { cn } from '@free-astro-templates/ui'
+import CarSearch from './CarSearch'
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const sizeMd = 'h-10 px-4 text-sm'
+const primary = 'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+const outline =
+  'border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800'
+
+const testDrive = cn(buttonBase, sizeMd, primary, 'px-8 uppercase')
+const learnMore = cn(
+  buttonBase,
+  sizeMd,
+  outline,
+  'border-white/60 bg-transparent px-8 text-white hover:bg-white/10 dark:border-white/60 dark:text-white dark:hover:bg-white/10',
+)
+---
+
+<section
+  id="home"
+  class="relative bg-cover bg-center"
+  style="background-image: url('https://picsum.photos/seed/clutch-hero/1920/900')"
+>
+  <div class="absolute inset-0 bg-black/65" aria-hidden="true"></div>
+  <div class="relative mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-28">
+    <div class="text-white">
+      <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">Find Your Dream Car</p>
+      <h1 class="mt-3 font-display text-4xl font-black uppercase leading-tight sm:text-5xl">
+        Porsche Cayenne S
+      </h1>
+      <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-white/70">Model 2019</p>
+      <p class="mt-4 font-display text-3xl font-black">
+        $399<span class="text-base font-semibold text-white/70">/Month</span>
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#cars" class={testDrive}>
+          Test Drive
+        </a>
+        <a href="#about" class={learnMore}>
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <CarSearch client:load />
+  </div>
+</section>

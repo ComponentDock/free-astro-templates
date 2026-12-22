@@ -1,0 +1,69 @@
+---
+/**
+ * ChooseUs — static `#about` band: the checklist column with the "About Us"
+ * CTA and the video plate (seeded 800×600 background under black/40) with
+ * the plain Play roundel → an external video URL in a new tab (the
+ * reference wires no JS to it). The ButtonLink class set is resolved with
+ * the repo's own `cn()`, exactly as React renders it.
+ */
+import { cn } from '@free-astro-templates/ui'
+import Icon from './Icon.astro'
+import { checkCircle2Paths, checkCircle2Circles, playPaths } from './glyphs'
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const sizeMd = 'h-10 px-4 text-sm'
+const primary = 'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+
+const aboutUs = cn(buttonBase, sizeMd, primary, 'uppercase')
+
+const reasons = [
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+  'Integer et nisl et massa tempor ornare vel id orci.',
+  'Nunc consectetur ligula vitae nisl placerat tempus.',
+  'Curabitur quis ante vitae lacus varius pretium.',
+]
+---
+
+<section id="about" class="bg-paper py-16 dark:bg-gray-900">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
+    <div>
+      <h2 class="font-display text-3xl font-black leading-tight text-ink dark:text-white">
+        Why People Choose Us
+      </h2>
+      <ul class="mt-8 space-y-4">
+        {reasons.map((reason) => (
+          <li class="flex items-start gap-3 text-sm text-mist">
+            <Icon
+              paths={checkCircle2Paths}
+              circles={checkCircle2Circles}
+              class="mt-0.5 h-5 w-5 shrink-0 text-brand"
+            />
+            <span class="text-ink dark:text-white">{reason}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-8">
+        <a href="#contact" class={aboutUs}>
+          About Us
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="relative flex min-h-72 items-center justify-center rounded-xl bg-cover bg-center"
+      style="background-image: url('https://picsum.photos/seed/clutch-video/800/600')"
+    >
+      <div class="absolute inset-0 rounded-xl bg-black/40" aria-hidden="true"></div>
+      <a
+        href="https://www.youtube.com/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Play video"
+        class="relative flex h-20 w-20 items-center justify-center rounded-full bg-brand text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        <Icon paths={playPaths} class="ml-1 h-8 w-8" />
+      </a>
+    </div>
+  </div>
+</section>

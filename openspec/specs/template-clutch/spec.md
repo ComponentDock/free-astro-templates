@@ -100,8 +100,8 @@ React port `free-react-templates/apps/clutch`, ported section-for-section.
      the year chip top-right, the level-3 car name (Porsche Cayenne
      Turbo S / Audi e-tron / BMW M5 / Mercedes-AMG C63 / Range Rover
      Sport / Ford Mustang GT), the price line (`$35,000` etc. in brand
-     + "or $700/Month") and a full-width "Rent Now" ButtonLink →
-     `#contact`.
+     - "or $700/Month") and a full-width "Rent Now" ButtonLink →
+       `#contact`.
   7. Choose us (`#about`, static): `bg-paper` band, two-column grid —
      left: level-2 heading "Why People Choose Us", FOUR check-list
      reasons (CheckCircle2 glyph in brand) and an "About Us" ButtonLink →
@@ -117,16 +117,16 @@ React port `free-react-templates/apps/clutch`, ported section-for-section.
   9. Footer (static, `id="contact"`): `bg-coal` — level-2 heading
      "Contact Us Now!", the address blurb (625 Gloria Union, California,
      United States, (+1) 96 123 8888), then a 4-column grid: brand tile
-     + "Clutch." with the Phone / Mail / MapPin contact rows
-     ((+12) 345 678 910 · webmaster@free-templates.cc · 625 Gloria
-     Union…) and THREE social roundels (GitHub / X / LinkedIn brand
-     marks → `#contact`), plus the THREE link columns — Infomation
-     (Purchase / Payment / Shipping / Return), Cars (Hatchback / Sedan /
-     SUV / Crossover), Top Brand (Abarth / Acura / Alfa Romeo / Audi /
-     BMW / Chevrolet / Ferrari / Honda), all → `#contact` — the copyright
-     bar "Copyright © 2026 All rights reserved | Clutch" (year resolved
-     at build time, exactly as the reference resolves it at render time)
-     and the Component Dock credit.
+     - "Clutch." with the Phone / Mail / MapPin contact rows
+       ((+12) 345 678 910 · webmaster@free-templates.cc · 625 Gloria
+       Union…) and THREE social roundels (GitHub / X / LinkedIn brand
+       marks → `#contact`), plus the THREE link columns — Infomation
+       (Purchase / Payment / Shipping / Return), Cars (Hatchback / Sedan /
+       SUV / Crossover), Top Brand (Abarth / Acura / Alfa Romeo / Audi /
+       BMW / Chevrolet / Ferrari / Honda), all → `#contact` — the copyright
+       bar "Copyright © 2026 All rights reserved | Clutch" (year resolved
+       at build time, exactly as the reference resolves it at render time)
+       and the Component Dock credit.
 - **Design tokens:** `@theme static` — brand red `#db2d2e` /
   `--color-brand-dark` `#c22426`, ink `#353535`, mist `#727171` +
   `--color-mist-light` `#8d8d8d`, paper `#f7f7f7`, coal `#323232`, plus
@@ -323,11 +323,12 @@ and a document title.
 
 The page SHALL ship client JavaScript ONLY where the reference has
 behaviour: exactly three `client:load` React islands (`Navbar` — dark flip
-+ drawer, `CarSearch` — tabs + zod validation, `CarOffers` — filter-pill
-state). Every other band SHALL be static `.astro` markup, and the `.astro`
-files SHALL be verified by `npx astro check` plus the build-output test
-(they are excluded from coverage instrumentation — see
-docs/verification.md).
+
+- drawer, `CarSearch` — tabs + zod validation, `CarOffers` — filter-pill
+  state). Every other band SHALL be static `.astro` markup, and the `.astro`
+  files SHALL be verified by `npx astro check` plus the build-output test
+  (they are excluded from coverage instrumentation — see
+  docs/verification.md).
 
 #### Scenario: Exactly three islands
 

@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's brand IS the red (`--color-brand` #db2d2e for buttons, links
+   and the icon tiles, `--color-brand-dark` #c22426 hover — measured from the
+   reference stylesheet), with the coal chrome (#323232 navbar/footer), the ink
+   headings (#353535), the mist body text (#727171 / #8d8d8d) and the paper
+   section backgrounds (#f7f7f7) — all re-declared 1:1 from the React
+   reference's `@theme` block, plus the `--color-primary-50…900` red scale so
+   the shared ui Button/ButtonLink primary variant resolves to the brand. Type:
+   Lato fills BOTH `--font-sans` and `--font-display`, in one Google Fonts link
+   (the shared `tokens.css` Inter default is re-declared away). */
+@theme static {
+  --color-brand: #db2d2e;
+  --color-brand-dark: #c22426;
+
+  --color-ink: #353535;
+  --color-mist: #727171;
+  --color-mist-light: #8d8d8d;
+
+  --color-paper: #f7f7f7;
+
+  --color-coal: #323232;
+
+  --color-primary-50: #fdf0f0;
+  --color-primary-100: #fbdede;
+  --color-primary-200: #f7bcbd;
+  --color-primary-300: #f09192;
+  --color-primary-400: #e85f61;
+  --color-primary-500: #e03c3e;
+  --color-primary-600: #db2d2e;
+  --color-primary-700: #b91c1d;
+  --color-primary-800: #9a1b1c;
+  --color-primary-900: #7f1c1d;
+
+  --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Lato', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

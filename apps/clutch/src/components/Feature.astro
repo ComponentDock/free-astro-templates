@@ -1,0 +1,84 @@
+---
+/**
+ * Feature — static band (NO id — the reference maps `#about` to the
+ * why-choose-us band): the heading column with two CTAs and the six-item
+ * feature list with the glyphs in brand/10 discs. Both ButtonLink class
+ * sets are resolved with the repo's own `cn()`, exactly as React renders
+ * them. No behaviour.
+ */
+import { cn } from '@free-astro-templates/ui'
+import Icon from './Icon.astro'
+import {
+  cogPaths,
+  cogCircles,
+  windPaths,
+  snowflakePaths,
+  slidersHorizontalPaths,
+  plugPaths,
+  shieldPaths,
+} from './glyphs'
+
+const buttonBase =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const sizeMd = 'h-10 px-4 text-sm'
+const primary = 'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40'
+const outline =
+  'border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800'
+
+const aboutUs = cn(buttonBase, sizeMd, primary, 'uppercase')
+const ourPartners = cn(buttonBase, sizeMd, outline, 'uppercase')
+
+const features = [
+  { label: 'Engine', paths: cogPaths, circles: cogCircles, rects: [] },
+  { label: 'Turbo', paths: windPaths, circles: [], rects: [] },
+  { label: 'Cooling', paths: snowflakePaths, circles: [], rects: [] },
+  { label: 'Suspension', paths: slidersHorizontalPaths, circles: [], rects: [] },
+  { label: 'Electrical', paths: plugPaths, circles: [], rects: [] },
+  { label: 'Brakes', paths: shieldPaths, circles: [], rects: [] },
+]
+---
+
+<section class="bg-paper py-16 dark:bg-gray-900">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
+    <div>
+      <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">Our Feature</p>
+      <h2 class="mt-2 font-display text-3xl font-black leading-tight text-ink dark:text-white">
+        We Are a Trusted Name In Auto
+      </h2>
+      <p class="mt-5 text-sm leading-relaxed text-mist">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+        labore et dolore magna aliqua.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-mist">
+        Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel
+        facilisis.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#about" class={aboutUs}>
+          About Us
+        </a>
+        <a href="#cars" class={ourPartners}>
+          Our Partners
+        </a>
+      </div>
+    </div>
+
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {features.map((feature) => (
+        <li class="flex items-center gap-4 rounded-xl bg-white p-5 shadow-sm dark:bg-gray-950">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+            <Icon
+              paths={feature.paths}
+              circles={feature.circles}
+              rects={feature.rects}
+              class="h-6 w-6"
+            />
+          </span>
+          <span class="font-display text-base font-bold uppercase text-ink dark:text-white">
+            {feature.label}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
