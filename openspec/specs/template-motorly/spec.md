@@ -319,20 +319,23 @@ credit Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-motorly`
-- [ ] Spec committed before the first test execution and the first build
-- [ ] TDD: island tests written per component, one `describe` per
+- [x] `npx openspec validate --specs` passes for `template-motorly`
+      (149 passed, 0 failed)
+- [x] Spec committed before the first test execution and the first build
+      (strict spec-first HELD: `d75e55f` has no app source)
+- [x] TDD: island tests written per component, one `describe` per
       component, scenario `it` blocks mirroring the spec scenarios
-- [ ] `npx astro check` clean for `apps/motorly`
-- [ ] `npx eslint .` exits 0
-- [ ] `npx vitest run` all green with 100% coverage thresholds met
+- [x] `npx astro check` clean for `apps/motorly` (20 files, 0/0/0)
+- [x] `npx eslint .` exits 0
+- [x] `npx vitest run` all green with 100% coverage thresholds met
       (`.astro` files excluded per AGENTS.md, verified via `astro check` +
       the build-output test)
-- [ ] `npm run build` succeeds (`apps/motorly/dist/` produced)
-- [ ] Build-output test asserts the exported HTML: landmarks, headings,
+- [x] `npm run build` succeeds (`apps/motorly/dist/` produced)
+- [x] Build-output test asserts the exported HTML: landmarks, headings,
       island budget, SSR states, copy, anchors, entities, geometry, and
-      the Component Dock footer link
-- [ ] Provenance sweeps: no source-site name/URL anywhere under
+      the Component Dock footer link (6/6 on first execution, every
+      assertion pre-measured with the `motorly-census.mjs` scratch census)
+- [x] Provenance sweeps: no source-site name/URL anywhere under
       `apps/motorly/` (source and dist), and no source slug in filenames
-- [ ] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
+- [x] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
       PIPELINE.md updated

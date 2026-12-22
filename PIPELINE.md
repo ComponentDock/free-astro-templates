@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 145 (2026-12-21). Iteration 0 = bootstrap (reference port
+- **Iteration:** 148 (2026-12-22). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -73,11 +73,170 @@
   `apps/movere`; iteration 141 = `apps/seacliff`; iteration 142 =
   `apps/airwave`; iteration 143 = `apps/cura`; iteration 144 =
   `apps/roamly`; iteration 145 = `apps/vaultly`; iteration 146 =
-  `apps/deskly`; iteration 147 = `apps/ignite`.
-- **Current template:** `apps/ignite` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/deskly`; iteration 147 = `apps/ignite`; iteration 148 =
+  `apps/motorly`.
+- **Current template:** `apps/motorly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-21/22, iteration 147 — `apps/ignite`)
+## Last gates (measured 2026-12-22, iteration 148 — `apps/motorly`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                               |
+| ---------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 149 passed, 0 failed (all previous specs + `template-motorly`)                                                                                                                                                                                       |
+| Astro check      | `npm run check` (`astro check` per app; motorly = 20 files) | 149 apps × 0 errors / 0 warnings / 0 hints inside the gate (no `error ts`/`error astro` line anywhere in the log); motorly's line = `Result (20 files)` 0/0/0 at 02:31:02                                                                            |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate (`> eslint .`, no diagnostics; the run continued straight to build) + standalone re-run exit 0 (empty log)                                                                                                                    |
+| Tests + coverage | `npx vitest run`                                            | 623 test files, 3235/3235 passed; coverage statements 100% (6813/6813), branches 100% (2999/2999), functions 100% (3065/3065), lines 100% (6258/6258) — "No files with missing coverage", 499 files fully covered, Duration 482.63s (Start 03:00:35) |
+| Build            | `npm run build`                                             | exit 0; 149 apps built (149 `page(s) built`); `apps/motorly` 1 page → `dist/index.html` (33,534 B) + CSS 26,092 B (build line 02:56:19)                                                                                                              |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 02:11:20` → `GATE_END 03:08:38` = **57.3 min** — check
+02:11 → ~02:53 for the 149 apps (motorly's diagnostics at 02:31:02, the
+lockfile change re-triggering Vite re-optimization per app as before),
+lint ~1 min, build → 03:00:33 ≈ 7 min (motorly at 02:56:19), vitest
+`Start 03:00:35`, `Duration 482.63s`). The FIRST COMPLETED gate attempt
+passed — no gate was ever weakened, skipped or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file, the
+spec's checklist) was edited after the gate; none of the four gates
+reads those files. Standalone re-runs after the gate: `npx eslint .` =
+exit 0, `npx openspec validate --specs` = 149 passed / 0 failed,
+`npx prettier --check` on apps/motorly + the spec + TEMPLATES.md +
+README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+= 149, the lockfile registers the workspace (`grep -c 'apps/motorly'
+package-lock.json` = 2), provenance sweeps `grep -ri colorlib
+apps/motorly` (excl. node_modules/dist/.astro) = **0 hits** /
+`grep -riE 'automotive' apps/motorly` = **0 hits** / the same sweep over
+`apps/motorly/dist` = **0 hits** / filename sweep for `colorlib` /
+`automotive` = **0 files**.
+
+Motorly's five test files (**19 tests**): Glyph 4 + BrandIcon 2 +
+Navbar 4 + Footer 5 = **15 island/unit tests** plus the build-output
+test (**6 tests**). The island suite ran **13/13 on its first
+execution** with motorly-scoped coverage **100% ×4** (statements 55/55,
+branches 18/18, functions 23/23, lines 54/54, 5 files fully covered,
+"No files with missing coverage"); the build-output test ran **6/6 on
+its first execution** — every assertion pre-measured against the real
+`dist/` with the scratch census `motorly-census.mjs` before the file was
+written. Re-confirmed on the final tree after the Prettier pass (Prettier
+changed nothing: `--check` clean, files unchanged).
+
+En-route fixes BEFORE any gate (root causes, nothing weakened): (1) the
+first `astro check` reported 34 errors — `Icon.astro` was authored
+without its opening `---` frontmatter delimiter (the iteration-145
+vaultly precedent; the whole component parsed as template text) →
+delimiter added → 0/0/0 from then on; plus one unused `clockCircles`
+import in `Glyph.test.tsx` (removed after a brief mis-edit that also
+dropped the used `clockPaths`, restored immediately) → `astro check`
+20 files 0/0/0 and `npx eslint .` exit 0 from then on. No other fix was
+needed: the island tests and the build-output test were green on their
+first executions.
+
+Iteration 148 build-output facts (assertions vs the real `dist/`,
+pre-measured with `motorly-census.mjs`): light-first `<html lang="en">`
+with no `dark` class; title `Motorly — Garage Template`; 1 `<header>` /
+1 `<main>` / 1 `<footer>` / **1 `<nav>`** (the island's Primary nav —
+the drawer is a client-only conditional so `id="mobile-menu"` = 0 and the
+Mobile-menu/Close-menu labels = 0 in the exported HTML, and the footer
+ships no navs); **6 `<section>`** with ids `home, services, about, shop,
+stats, news` in document order (the footer's `#contact` id lives on the
+`<footer>`); 1 h1 `Welcome To Motorly Garage`, **7 h2** in the
+reference's order (What We Do? → We Have 20 Years Of Experience In Auto
+Car → Our Products → About Our Statistics → Latest News → Booking Repair
+→ Contact Us Now!), **16 h3** (4 services + 4 products + 3 news posts +
+Location/Contact Us/Quick Link/News/My Office); **TWO `client:load`
+islands** (`astro-island` = `client="load"` = `props="{}"` =
+`component-export="default"` = 2, `Navbar` / `Footer` chunks ×1 each,
+`&quot;` ×12 = two opts JSONs × 6); SSR states = no `aria-expanded` at
+all (the reference wires none), no `aria-pressed`, `role="dialog" |
+"status" | "alert"` 0, `aria-current`/`aria-live` 0, `>Dark mode<` ×1 /
+`>Light mode<` 0, `aria-label="Open menu"` ×1 / Close menu 0, the four
+social `aria-label`s ×1 each, `noValidate` ×1, `type="date"` ×1,
+`type="tel"` ×1, field ids ×1 each, `placeholder="John Smith"` /
+`"555-1234"` ×1 each, `Booking confirmed` 0 (client-only); inline
+scripts = **2** (island loader + island runtime polyfill — NO head
+theme script: the reference persists nothing, `localStorage` = 0 in the
+HTML), external `<script src>` 0; **8 `<img>` / 10 picsum references**
+(8 `<img>` all `loading="lazy"` + 2 CSS `background-image` bands — hero
+1600×900 and stats 1600×500); `href="#"` **0**, `tel:` 0, `mailto:` 0,
+`target="_blank"` 0; anchor map `{home 2, services 1, shop 1, about 1,
+news 4, contact 15, stats 0}` (no nav link targets `#stats`, exactly as
+the reference ships it); externals = fonts.googleapis.com /
+fonts.gstatic.com / picsum.photos / www.componentdock.com /
+www.w3.org (SVG namespace); Component Dock credit ×1 with React SSR's
+text-separator comment (`More templates at<!-- --> <a href=...` — the
+`{' '}` renders as a separate text node, so the needle carries
+`<!-- -->`; the rendered text still reads "More templates at <a…");
+entity profile: `&amp;` 0 (no ampersand in any copy), `&display=swap` ×1
+raw / `&amp;display=swap` 0, `&#x27;` ×1 (the footer island's React-
+escaped "it&#x27;s a great type of yoga"), `&#39;`/`&apos;`/`&ldquo;` 0,
+raw `'` ×4 (the two `background-image: url('…')` pairs); geometry **20
+`<svg>` / 30 `<path>` / 11 `<circle>` / 1 `<rect>`** (9 island renders —
+menu + the footer's 4 lucide + 4 brand marks — plus 11 static Icon
+renders: services 4 + products 4 + news 3), `fill="none"` ×27 (16 lucide
+svg roots + 11 circles), `fill="currentColor"` ×4 (the brand marks);
+glyph usage menu ×1 / X ×0 (drawer client-only) / wrench 1 / settings 1
+/ droplet 1 / gauge 1 / cart ×4 / chevron ×3 / phone 1 / mapPin 1 /
+clock 1 / calendarCheck 1; built CSS (26,092 B) carries `#5f67ff` ×5,
+`#454dd6` ×2, `#353535` ×3, `#727171`, `#f7f7f7`, `#000000` ×8, the
+shared indigo (`#6366f1`/`#4f46e5`/`#4338ca`) **absent**, `Inter`
+absent, Public Sans present, `:where(.dark` ×31 compiled.
+
+Iteration 148 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/motorly`: Navbar / Hero / Services /
+  ChooseUs / Products / Stats / News / Footer): **exactly TWO
+  `client:load` islands** — `Navbar` (black top bar with phone / hours /
+  "Find us on map" → `#contact`, white main bar with the "Motorly."
+  wordmark → `#home`, six desktop links, the TEXT dark-mode toggle
+  ("Dark mode"/"Light mode" — the reference persists NOTHING, so no
+  localStorage, no head script, the effect only toggles the `.dark`
+  class), the `lg:hidden` hamburger opening the fixed full-screen drawer
+  closing on link click or the X button — no Escape handler, as in the
+  reference) and `Footer` (the band's only state: the "Booking Repair"
+  form — name / phone / date all required (`noValidate` + an all-three
+  trim check) or the submit does nothing, valid submit replaces the form
+  with "Booking confirmed — see you on {date}, {name}!", so the whole
+  footer is the island). Static `.astro`: **Hero** (seeded 1600×900
+  background, H1, blurb, "Our Services" button), **Services** (4 icon
+  cards), **ChooseUs** (seeded 4:3 workshop photo + H2 + blurb + "About
+  Us"), **Products** (4 photo cards, `$800.00`, "Add To Cart" with the
+  ShoppingCart glyph), **Stats** (seeded 1600×500 background, four 560+
+  counters) and **News** (3 photo cards with "Continue Reading" →
+  `#news`). **8 seeded picsum photos ship as plain `<img>`** (all
+  `loading="lazy"`) plus 2 CSS background bands — 10 picsum references,
+  exactly as the React reference authors them.
+- Tokens `@theme static`: brand indigo (`--color-brand` `#5f67ff`,
+  `--color-brand-dark` `#454dd6`), ink `#353535`, mist `#727171`, paper
+  `#f7f7f7`, coal `#000000`, primary-50…900 indigo scale (so the shared
+  ui Button primary variant resolves to the brand), **Public Sans
+  filling BOTH `--font-sans` and `--font-display`** in one Fonts link.
+- **12 lucide geometries** extracted from `lucide-react` v1.48.0
+  (`__iconData.node`) — Menu, X, Wrench, Settings (+circle), Droplet,
+  Gauge, ShoppingCart (+2 circles), ChevronRight, Phone, MapPin
+  (+circle), Clock (+circle), CalendarCheck (+rect) — shared by
+  `Glyph.tsx` (islands) + `Icon.astro` (static); the four social marks
+  are the reference's own inline brand SVG paths in `BrandIcon.tsx`
+  (fill-based, island-only); no icon package ships.
+- Static bands inline the merged Button class strings computed with the
+  repo's own `cn()` (tailwind-merge + clsx via a scratch script),
+  byte-identical to what the React reference's `cn(...)` composes —
+  hero/about (`size lg` + override) and products (`size md` + override);
+  the islands import the real `Button`/`cn` from `packages/ui`.
+- Bookkeeping: spec `openspec/specs/template-motorly` (13 requirements /
+  16 scenarios / 10-item checklist, all `[x]`); TEMPLATES.md —
+  "Automotive" line 180 → `[x]`; README → 2928 total · done 185 · wip 0
+  · todo 2743; PIPELINE.md → iteration 148.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-motorly`,
+commit `d75e55f`) was committed BEFORE any source file existed — strict
+spec-first HELD this iteration. The island tests were authored in the
+same pass as their components (after the spec commit), a deviation from
+the usual test-before-component order disclosed per precedent; the
+build-output test necessarily follows the first build, with every
+assertion pre-measured against the real `dist/` via the scratch census.
+
+## Previous gates (measured 2026-12-21/22, iteration 147 — `apps/ignite`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                                                                     |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
