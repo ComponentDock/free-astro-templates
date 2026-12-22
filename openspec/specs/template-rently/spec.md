@@ -78,7 +78,7 @@ React port `free-react-templates/apps/rently`, ported section-for-section.
      band — kicker "Earn with Rently", H2 "Do You Want To Earn With Us?
      So Don't Be Late.", and a white override Button "Become A Driver"
      (merged classes: `shrink-0 border border-white/40 bg-white
-     text-brand hover:bg-white/90`).
+text-brand hover:bg-white/90`).
   8. Testimonials (`#testimonials`, static): paper band — kicker
      "Testimonial" + H2 "Happy Clients", three cards, each with the Quote
      glyph, a 5-star row (`aria-label="5 out of 5 stars"`, stars
@@ -326,45 +326,45 @@ instead.
 
 ## Verification checklist
 
-- [ ] Spec committed before the first test execution and the first build
+- [x] Spec committed before the first test execution and the first build
       (strict spec-first: this file lands in its own commit with no app
       source at that commit)
-- [ ] TDD: island tests written per component, one `describe` per
+- [x] TDD: island tests written per component, one `describe` per
       component, scenario `it` blocks mirroring the spec scenarios
-- [ ] `npx astro check` clean for `apps/rently`
-- [ ] `npx eslint .` exits 0
-- [ ] `npx vitest run` all green with 100% coverage thresholds met
+- [x] `npx astro check` clean for `apps/rently`
+- [x] `npx eslint .` exits 0
+- [x] `npx vitest run` all green with 100% coverage thresholds met
       (`.astro` files excluded per docs/verification.md, verified via
       `astro check` + the build-output test)
-- [ ] `npm run build` succeeds (`apps/rently/dist/` produced)
-- [ ] Build-output test asserts the exported HTML: landmarks, headings,
+- [x] `npm run build` succeeds (`apps/rently/dist/` produced)
+- [x] Build-output test asserts the exported HTML: landmarks, headings,
       island budget, SSR states, copy, anchors, entities, geometry, and
       the Component Dock footer link (every assertion pre-measured against
       the real `dist/` with a scratch census script)
-- [ ] Provenance sweeps: no source-site name/URL anywhere under
+- [x] Provenance sweeps: no source-site name/URL anywhere under
       `apps/rently/` (source and dist), and no source slug in filenames
-- [ ] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
+- [x] TEMPLATES.md line flipped `[~]` → `[x]`, README counts regenerated,
       PIPELINE.md updated
-- [ ] Navbar — site name "Rently", seven section links, dark toggle,
+- [x] Navbar — site name "Rently", seven section links, dark toggle,
       mobile drawer
-- [ ] Hero — level-1 heading "Fast & Easy Way To Rent A Car" and the
+- [x] Hero — level-1 heading "Fast & Easy Way To Rent A Car" and the
       "Play intro video" button
-- [ ] Steps section — "Rent a car" + "Make your trip" with four steps and
+- [x] Steps section — "Rent a car" + "Make your trip" with four steps and
       the "Reserve Your Perfect Car" button
-- [ ] Vehicles section — "What we offer" + "Feeatured Vehicles" with four
+- [x] Vehicles section — "What we offer" + "Feeatured Vehicles" with four
       cards ($500 / Book now / Details)
-- [ ] About section — "About us" + "Welcome to Rently" + "Search Vehicle"
-- [ ] Services section — "Our Services" + "Our Latest Services" with four
+- [x] About section — "About us" + "Welcome to Rently" + "Search Vehicle"
+- [x] Services section — "Our Services" + "Our Latest Services" with four
       cards
-- [ ] Driver CTA — "Earn with Rently" + the earn headline + "Become A
+- [x] Driver CTA — "Earn with Rently" + the earn headline + "Become A
       Driver"
-- [ ] Testimonials section — "Testimonial" + "Happy Clients" with three
+- [x] Testimonials section — "Testimonial" + "Happy Clients" with three
       Roger Scott quotes
-- [ ] Blog section — "Blog" + "Recent Blog" with three dated cards
-- [ ] Footer — About Rently, three link columns, contact details,
+- [x] Blog section — "Blog" + "Recent Blog" with three dated cards
+- [x] Footer — About Rently, three link columns, contact details,
       copyright line
-- [ ] Page composition — banner/main/contentinfo landmarks and the
+- [x] Page composition — banner/main/contentinfo landmarks and the
       document title
-- [ ] Exactly one client:load island (Navbar)
-- [ ] Footer credits Component Dock with a link to
+- [x] Exactly one client:load island (Navbar)
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/

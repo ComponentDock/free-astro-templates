@@ -74,11 +74,175 @@
   `apps/airwave`; iteration 143 = `apps/cura`; iteration 144 =
   `apps/roamly`; iteration 145 = `apps/vaultly`; iteration 146 =
   `apps/deskly`; iteration 147 = `apps/ignite`; iteration 148 =
-  `apps/motorly`; iteration 149 = `apps/torquely`; iteration 150 = `apps/roadly`.
-- **Current template:** `apps/roadly` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/motorly`; iteration 149 = `apps/torquely`; iteration 150 =
+  `apps/roadly`; iteration 151 = `apps/rently`.
+- **Current template:** `apps/rently` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-22, iteration 150 — `apps/roadly`)
+## Last gates (measured 2026-12-22, iteration 151 — `apps/rently`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 152 passed, 0 failed (all previous specs + `template-rently`)                                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; rently = 21 files) | 152 apps × 0 errors / 0 warnings / 0 hints inside the gate (no `error ts`/`error astro` line anywhere in the log); rently's line = `Result (21 files)` 0/0/0 at 10:02:42                                                   |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .` at line 1839, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                         |
+| Tests + coverage | `npx vitest run`                                           | 637 test files, 3296/3296 passed; coverage statements 100% (6994/6994), branches 100% (3043/3043), functions 100% (3137/3137), lines 100% (6430/6430), "No files with missing coverage", Duration 436.96s (Start 10:20:33) |
+| Build            | `npm run build`                                            | exit 0; 152 apps built (152 `page(s) built`); `apps/rently` 1 page → `dist/index.html` (50,860 B) + CSS 25,771 B (build line 10:17:34)                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 09:44:30` → `GATE_END 10:27:50` = **43.3 min** — check
+09:44 → ~10:10 for the 152 apps (rently's diagnostics at 10:02:42, the
+lockfile change re-triggering Vite re-optimization per app as usual),
+lint ~1 min, build → 10:20:31 ≈ 10 min (rently at 10:17:34), vitest
+`Start 10:20:33`, `Duration 436.96s`). The FIRST COMPLETED gate attempt
+passed — no gate was ever weakened, skipped or re-run. Bookkeeping
+markdown (TEMPLATES.md `[~]` → `[x]`, README status, this file, the
+spec's checklist) was edited after the gate; none of the four gates
+reads those files. Standalone re-runs after the gate: `npx eslint .` =
+exit 0, `npx openspec validate --specs` = 152 passed / 0 failed,
+`npx prettier --check` on apps/rently + the spec + TEMPLATES.md +
+README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+= 152, the lockfile registers the workspace (`grep -c 'apps/rently'
+package-lock.json` = 2), provenance sweeps `grep -riE 'colorlib|carbook'
+apps/rently` (excl. node_modules/dist/.astro) = **0 hits** / the same
+sweep over `apps/rently/dist` = **0 hits** / filename sweep for
+`colorlib` / `carbook` = **0 files**.
+
+Rently's three test files (**17 tests**): Glyph 4 + Navbar 4 =
+**8 island/unit tests** plus the build-output test (**9 tests**). The
+island suite ran **8/8 on its first execution** with rently-scoped
+coverage **100% ×4** (statements 41/41, branches 10/10, functions 14/14,
+lines 40/40, 3 files fully covered, "No files with missing coverage");
+the build-output test ran **9/9 on its first execution** — every
+assertion was pre-measured against the real `dist/` with the scratch
+census `rently-census.mjs` before the file was written. Prettier
+reformatted 11 app files before the feature commit, so `astro check`
+(21 files, 0/0/0), `astro build` (1 page) and the 17-test suite were
+re-run on the formatted tree before `04ce2d7` and before the gate.
+
+En-route fixes BEFORE any gate: none needed — the first `astro check`
+(after `npm install` registered the workspace) was already 0/0/0 and
+`npx eslint .` exit 0. Two structural rewrites happened while AUTHORING,
+before that first check: the Steps and Services icon plumbing was
+reworked (per-entry `circles`/`rects` arrays instead of an `in`-narrowed
+union) so no diagnostic was ever produced, and the short label texts
+were authored on single lines (Astro keeps text-node whitespace, so
+multi-line authoring would have shipped leading/trailing spaces the
+React reference does not have — the footer credit keeps its single
+space by being authored inline).
+
+Iteration 151 build-output facts (assertions vs the real `dist/`,
+pre-measured with `rently-census.mjs`): light-first `<html lang="en">`
+with no `dark` class; title `Rently — Car Rental Template`; 1 `<header>`
+/ 1 `<main>` / 1 `<footer>` / **1 `<nav>`** (the island's Primary nav —
+the drawer is client-only so `id="mobile-menu"` = 0 and the Mobile-menu /
+Close-menu labels = 0); **8 `<section>`**, every one with an id in
+document order (`home, steps, vehicles, about, services, earn,
+testimonials, blog`; the footer's `#contact` id lives on the `<footer>`);
+1 h1 `Fast &amp; Easy Way To <span class="text-brand">Rent A
+Car</span>`, **11 h2** in the reference's order (Make your trip →
+Feeatured Vehicles → Welcome to Rently → Our Latest Services → Do You
+Want To Earn With Us? So Don't Be Late. → Happy Clients → Recent Blog →
+About Rently → Information → Customer Support → Have a Questions?),
+**15 h3** (4 steps + 4 vehicles + 4 services + 3 blog); **ONE
+`client:load` island** (`astro-island` = `client="load"` =
+`props="{}"` = `component-export="default"` = 1, Navbar chunk ×1,
+`&quot;` ×6 = one opts JSON × 6); SSR states = no `aria-expanded` (the
+reference wires none), no `aria-pressed`, `role="dialog"|"status"|"alert"`
+0, `aria-current`/`aria-live` 0, `>Dark mode<` ×1 / `>Light mode<` 0,
+`aria-label="Open menu"` ×1 / Close menu 0, **no `<form>` / `<input>` /
+`<select>` / `<textarea>` anywhere** (the reference ships no forms);
+inline scripts = **2** (island loader + island runtime polyfill — NO
+head theme script: the reference persists nothing, `localStorage` = 0),
+external `<script src>` 0; anchor map `{home 12, about 1, services 1,
+vehicles 14, blog 10, contact 4}` (navbar brand + Home + footer
+Information/Support → `#home`; navbar Pricing + Cars + 4 cards ×3;
+navbar Blog + 3 cards ×3; navbar Contact + 3 socials), `href="#"` 0,
+`tel:` 0, `mailto:` 0, `target="_blank"` 0; photography **`<img>` = 0**
+and **11 `picsum.photos` references, all CSS `background-image`** (hero
+1920×1080, 4 car cards 600×400, 3 avatars 200×200, 3 blog cards
+600×400), raw `url('` ×11 (static `.astro` style attributes ship raw
+single quotes); geometry **40 `<svg>` / 58 `<path>` / 3 `<circle>` / 3
+`<rect>`** (1 island render — the hamburger, the X lives in the
+client-only drawer — plus 39 static renders: hero Play, steps 4, services
+4, testimonials 3×(Quote+5 Stars)=18, blog 6, footer MapPin/Phone/Mail +
+3 brand marks), `fill="none"` ×39 (37 lucide roots + 2 unfilled circles),
+`fill="currentColor"` ×4 (3 brand marks + KeyRound's dot), `fill-accent`
+×15 (3 cards × 5 stars), `aria-label="5 out of 5 stars"` ×3; entity
+profile: `&amp;` ×2 (the H1 + Privacy & Cookies Policy), `&#x27;` /
+`&#39;` / `&ldquo;` 0 (the static bands' literal apostrophes ship raw),
+`&display=swap` ×1 raw / `&amp;display=swap` 0; credit `More templates
+at <a href=...` ×1 on the whitespace-normalised copy (0 without the
+space); built CSS (25,771 B) carries the blue brand (`#1089ff` ×4,
+`#0b6fd6` ×2, primary scale), the green accent `#01d28e` ×1, coal
+`#343a40` ×3, ink `#212529` ×1, paper `#f8f9fa` ×1, mist `#6c757d` ×1,
+the shared indigo (`#6366f1`/`#4f46e5`/`#4338ca`) **absent**, `Inter`
+absent, Poppins ×2, `:where(.dark` ×18 compiled.
+
+Iteration 151 fidelity notes:
+
+- Ported section-for-section from the React reference
+  (`free-react-templates/apps/rently`: Navbar / Hero / Steps / Vehicles /
+  About / Services / DriverCta / Testimonials / Blog / Footer):
+  **exactly ONE `client:load` island** — `Navbar` (sticky `bg-coal` bar,
+  "Rently" wordmark with the blue dot → `#home`, seven desktop links
+  (Home / About / Services / Pricing → `#vehicles` / Cars →
+  `#vehicles` / Blog / Contact), the blue-outlined TEXT dark-mode toggle
+  — the reference persists NOTHING, so no localStorage and no head
+  theme script — plus the `lg:hidden` full-screen drawer closing on
+  link/X click, no Escape handler). Static `.astro`: **Hero** (seeded
+  1920×1080 background under `bg-coal/70`, kicker, H1 with the
+  brand-coloured final phrase, Duden paragraph, the plain "Play intro
+  video" button — the reference wires no behaviour), **Steps** (4 step
+  cards with KeyRound / MapPin / BadgeDollarSign / CalendarCheck glyphs
+  in brand discs + the plain "Reserve Your Perfect Car" Button),
+  **Vehicles** (4 cards with seeded 600×400 photos under the `bg-coal/70`
+  price strip `$500` / From /Day, the H3 model link and the outline
+  "Book now" / "Details" links), **About** (2 paragraphs + the "Search
+  Vehicle" Button), **Services** (4 icon cards with Gift / Building2 /
+  Plane / Map in `bg-brand/10` discs), **DriverCta** (`from-brand
+to-brand-dark` gradient + the white override "Become A Driver"
+  Button), **Testimonials** (3 cards: Quote glyph, 5 accent stars,
+  seeded 200×200 avatar, Roger Scott + 3 distinct roles), **Blog**
+  (3 cards with seeded 600×400 photos, dated meta, "Read more") and
+  **Footer** (`#contact`: About Rently + 3 social roundels, Information
+  / Customer Support → `#home`, contact rows, `© 2026 Rently. All rights
+reserved.`, credit). **11 seeded picsum CSS backgrounds + 0 `<img>`** —
+  exactly as the reference authors them; **no forms at all** in this
+  design.
+- Tokens `@theme static`: brand blue `#1089ff`/`#0b6fd6`, accent green
+  `#01d28e`, ink `#212529`, mist `#6c757d`, paper `#f8f9fa`, coal
+  `#343a40`, primary-50…900 blue scale; **Poppins fills both fonts** in
+  one Fonts link (400–800). The three static button/link class strings
+  (Steps' Button, About's Button, DriverCta's white-override Button and
+  the vehicles' outline-sm ButtonLink ×2 — four distinct merges) were
+  computed with the repo's own `cn()` (scratch `rently-merge.mjs`) so
+  they are byte-identical to the React reference's `cn(...)` results.
+- **17 lucide geometries** from `lucide-react` v1.48.0 shared by
+  `glyphs.ts`: islands render Menu / X (Navbar) through `Glyph.tsx`
+  (paths-only in this design — the SSR ships only the hamburger; the
+  rects/circles branches are exercised by the Glyph suite), static bands
+  render Play, KeyRound (dot circle), MapPin (circle), BadgeDollarSign,
+  CalendarCheck (rect), Gift (rect), Building2, Plane, Map, Quote, Star,
+  MessageCircle, ChevronRight, MapPin, Phone, Mail (rect) through
+  `Icon.astro`; the 3 footer social marks are the reference's inline
+  brand paths in `BrandIcon.astro`. Building2 resolves through lucide's
+  deprecated `building-2` alias to the building-complex geometry.
+- Bookkeeping: spec `openspec/specs/template-rently` (14 requirements /
+  16 scenarios / 22-item checklist, all `[x]`); TEMPLATES.md —
+  "Carbook" line 183 → `[x]`; README → 2928 total · done 188 · wip 0 ·
+  todo 2740; PIPELINE.md → iteration 151.
+
+Disclosure (TDD order): the spec (`openspec/specs/template-rently`,
+commit `46f5d65`) was committed BEFORE any source file existed — strict
+spec-first held this iteration. The island tests were authored in the
+same pass as their components (after the spec commit), a deviation from
+the usual test-before-component order disclosed per precedent; the
+build-output test necessarily follows the first build, with every
+assertion pre-measured against the real `dist/` via `rently-census.mjs`.
+
+## Previous gates (measured 2026-12-22, iteration 150 — `apps/roadly`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -10971,13 +11135,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Carbook** → `apps/rently` (react demo: componentdock-demo-rently.surge.sh)
-2. **Carepair** → `apps/fixly` (react demo: componentdock-demo-fixly.surge.sh)
-3. **Carrent** → `apps/drively` (react demo: componentdock-demo-drively.surge.sh)
+1. **Carepair** → `apps/fixly` (react demo: componentdock-demo-fixly.surge.sh)
+2. **Carrent** → `apps/drively` (react demo: componentdock-demo-drively.surge.sh)
+3. **Dreams** → `apps/gearly` (react demo: componentdock-demo-gearly.surge.sh)
 
-2,741 entries not started (README status: total 2928 · done 187 ·
-wip 0 · todo 2741 — measured from `node scripts/readme-status.mjs`
-after marking Autoroad done). Duplicate source lines stay
+2,740 entries not started (README status: total 2928 · done 188 ·
+wip 0 · todo 2740 — measured from `node scripts/readme-status.mjs`
+after marking Carbook done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;
