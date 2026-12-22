@@ -1,0 +1,66 @@
+---
+/**
+ * Services — static band (#services): the "Our Services" kicker + H2 and
+ * four icon cards (Headphones / MapPin / CalendarCheck / Car in brand
+ * discs). The reference wires no behaviour.
+ */
+import Icon from './Icon.astro'
+import {
+  calendarCheckPaths,
+  calendarCheckRects,
+  carCircles,
+  carPaths,
+  headphonesPaths,
+  mapPinCircles,
+  mapPinPaths,
+  type GlyphData,
+} from './glyphs'
+
+const services: { title: string; blurb: string; icon: GlyphData }[] = [
+  {
+    title: '24/7 Car Support',
+    icon: { paths: headphonesPaths },
+    blurb: 'Round-the-clock roadside assistance and phone support for every rental.',
+  },
+  {
+    title: 'Lots of location',
+    icon: { paths: mapPinPaths, circles: mapPinCircles },
+    blurb: 'Pick-up and drop-off points across hundreds of cities and airports.',
+  },
+  {
+    title: 'Reservation',
+    icon: { paths: calendarCheckPaths, rects: calendarCheckRects },
+    blurb: 'Lock in your preferred car in seconds with instant booking confirmation.',
+  },
+  {
+    title: 'Rental Cars',
+    icon: { paths: carPaths, circles: carCircles },
+    blurb: 'A modern fleet of sedans, SUVs and vans at transparent daily rates.',
+  },
+]
+---
+
+<section id="services" class="bg-white py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand">Our Services</span>
+      <h2 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">Our Services</h2>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((service) => (
+        <article class="rounded-2xl border border-gray-100 bg-paper p-6 text-center transition-shadow hover:shadow-md">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
+            <Icon
+              paths={service.icon.paths}
+              circles={service.icon.circles}
+              rects={service.icon.rects}
+              class="h-8 w-8"
+            />
+          </span>
+          <h3 class="mt-5 font-display text-lg font-bold text-ink">{service.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist">{service.blurb}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+/**
+ * Testimonials — static band (#testimonials): the "Testimonial" kicker +
+ * H2 and four quote cards — Quote glyph, five accent stars under
+ * `aria-label="5 out of 5 stars"`, the blind-text quote, a seeded 200×200
+ * avatar, "Roger Scott" and a distinct role. The reference wires no
+ * behaviour (no carousel).
+ */
+import Icon from './Icon.astro'
+import { quotePaths, starPaths } from './glyphs'
+
+const testimonials = ['Marketing Manager', 'Interface Designer', 'UI Designer', 'Web Developer']
+---
+
+<section id="testimonials" class="bg-white py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand">Testimonial</span>
+      <h2 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">Happy Clients</h2>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {testimonials.map((role, index) => (
+        <article class="rounded-2xl border border-gray-100 bg-paper p-6 text-center">
+          <Icon paths={quotePaths} class="mx-auto h-8 w-8 text-brand/40" />
+          <div class="mt-4 flex justify-center gap-1" aria-label="5 out of 5 stars">
+            {[1, 2, 3, 4, 5].map(() => (
+              <Icon paths={starPaths} class="h-4 w-4 fill-accent text-accent" />
+            ))}
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-mist">
+            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+            there live the blind texts.
+          </p>
+          <div
+            class="mx-auto mt-5 h-14 w-14 rounded-full bg-cover bg-center"
+            style={`background-image: url('https://picsum.photos/seed/roadly-person-${index + 1}/200/200')`}
+            aria-hidden="true"
+          />
+          <p class="mt-3 font-display text-base font-bold text-ink">Roger Scott</p>
+          <span class="mt-1 block text-xs font-semibold uppercase tracking-wide text-brand">
+            {role}
+          </span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

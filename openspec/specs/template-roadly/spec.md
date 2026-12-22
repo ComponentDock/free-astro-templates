@@ -97,7 +97,7 @@ React port `free-react-templates/apps/roadly`, ported section-for-section.
       Support" ×5 link lists → `#home`, "Have a Questions?" with MapPin /
       Phone / Mail glyphs (203 Fake St. Mountain View / +2 392 3929 210 /
       info@yourdomain.com), and the bottom row `© 2026 Roadly. All rights
-      reserved.` + `More templates at{' '}` Component Dock credit.
+reserved.` + `More templates at{' '}` Component Dock credit.
 - **Design tokens (`@theme static` in the app's `global.css`, after the
   shared `tokens.css` import so the later `@theme` wins):** brand orange
   `--color-brand #fc983c` / `--color-brand-dark #e07f1f`, accent yellow

@@ -1,0 +1,52 @@
+---
+/**
+ * Blog — static band (#blog): the "Blog" kicker + H2 "Recent Blog" and
+ * three post cards — seeded 600×400 photo, meta row (dated link, Admin,
+ * MessageCircle + comment count), the H3 link and the blurb. The reference
+ * wires no behaviour.
+ */
+import Icon from './Icon.astro'
+import { messageCirclePaths } from './glyphs'
+
+const posts = ['roadly-blog-1', 'roadly-blog-2', 'roadly-blog-3']
+---
+
+<section id="blog" class="bg-paper py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand">Blog</span>
+      <h2 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">Recent Blog</h2>
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {posts.map((image) => (
+        <article class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
+          <div
+            class="h-48 bg-cover bg-center"
+            style={`background-image: url('https://picsum.photos/seed/${image}/600/400')`}
+            aria-hidden="true"
+          />
+          <div class="p-6">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wide text-mist">
+              <a href="#blog" class="text-brand transition-colors hover:text-brand-dark">
+                July. 24, 2019
+              </a>
+              <span>Admin</span>
+              <span class="inline-flex items-center gap-1">
+                <Icon paths={messageCirclePaths} class="h-3.5 w-3.5" /> 3
+              </span>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold leading-snug text-ink">
+              <a href="#blog" class="transition-colors hover:text-brand">
+                Why Lead Generation is Key for Business Growth
+              </a>
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-mist">
+              A small river named Duden flows by their place and supplies it with the necessary
+              regelialia.
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

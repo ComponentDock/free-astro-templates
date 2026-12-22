@@ -1,0 +1,41 @@
+---
+/**
+ * Hero — static band (#home): the seeded 1920×1080 background under the
+ * coal overlay, the H1 with the brand-coloured middle phrase, and the plain
+ * "Play intro video" button (the reference wires no behaviour to it, so it
+ * ships as static markup). The booking card on the right is the ONE piece
+ * of state in this band — the `Booking` island, whose submit must not
+ * navigate away.
+ */
+import Icon from './Icon.astro'
+import Booking from './Booking'
+import { playPaths } from './glyphs'
+---
+
+<section
+  id="home"
+  class="relative bg-cover bg-center"
+  style="background-image: url('https://picsum.photos/seed/roadly-hero/1920/1080')"
+>
+  <div class="absolute inset-0 bg-coal/70" aria-hidden="true"></div>
+  <div class="relative mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:py-32">
+    <div class="text-white">
+      <h1 class="font-display text-4xl font-extrabold leading-tight sm:text-5xl">
+        Now <span class="text-brand">It's easy for you</span> <span>rent a car</span>
+      </h1>
+      <button
+        type="button"
+        aria-label="Play intro video"
+        class="mt-10 inline-flex items-center gap-4 text-left"
+      >
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-lg transition-transform hover:scale-105">
+          <Icon paths={playPaths} class="ml-0.5 h-6 w-6" />
+        </span>
+        <span class="text-sm font-semibold uppercase tracking-wide text-white/90">
+          Easy steps for renting a car
+        </span>
+      </button>
+    </div>
+    <Booking client:load />
+  </div>
+</section>

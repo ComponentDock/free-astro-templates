@@ -1,0 +1,66 @@
+---
+/**
+ * SearchBar — static strip (`aria-label="Vehicle search filters"`, no id):
+ * the "Choose A Perfect Car" card with four labelled selects and the
+ * full-width "Search" button. The reference wires NO submit handler here,
+ * so the static form reproduces its native-submit behaviour exactly — no
+ * island is justified.
+ *
+ * The button class string is the merged result of the reference's
+ * `cn(Button base, primary variant, lg size, className)` — computed with
+ * the repo's own `cn()` (scratch `roadly-merge.mjs`) so it is byte-identical
+ * to what the React reference renders.
+ */
+import Icon from './Icon.astro'
+import { searchCircles, searchPaths } from './glyphs'
+
+const models = ['Model 1', 'Model 2', 'Model 3', 'Model 4', 'Model 5']
+const brands = ['Audi', 'Mercedes', 'BMW', 'Ford', 'Toyota']
+const years = ['2019', '2018', '2017', '2016', '2015', '2014']
+const prices = ['$50', '$100', '$150', '$200', '$250']
+
+const filters = [
+  { id: 'select-model', label: 'Select Model', options: models },
+  { id: 'select-brand', label: 'Select Brand', options: brands },
+  { id: 'year-model', label: 'Year Model', options: years },
+  { id: 'price-limit', label: 'Price Limit', options: prices },
+]
+
+const searchButton =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-12 px-6 text-base w-full'
+---
+
+<section aria-label="Vehicle search filters" class="bg-paper py-12">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
+      <h2 class="font-display text-2xl font-extrabold text-ink">Choose A Perfect Car</h2>
+      <form class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" novalidate>
+        {filters.map((filter) => (
+          <div>
+            <label
+              for={filter.id}
+              class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-mist"
+            >
+              {filter.label}
+            </label>
+            <select
+              id={filter.id}
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-ink outline-none transition-colors focus:border-brand"
+            >
+              <option value="">{filter.label}</option>
+              {filter.options.map((option) => (
+                <option value={option}>{option}</option>
+              ))}
+            </select>
+          </div>
+        ))}
+        <div class="flex items-end">
+          <button type="submit" class={searchButton}>
+            <Icon paths={searchPaths} circles={searchCircles} class="h-4 w-4" />
+            Search
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

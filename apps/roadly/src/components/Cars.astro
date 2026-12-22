@@ -1,0 +1,59 @@
+---
+/**
+ * Cars — static band (#cars): the "What we offer" kicker + H2 and eight
+ * car cards, each with a seeded 600×400 photo under a coal price strip,
+ * the "Mercedes Grand Sedan" H3 and the outline "Book now" / "Details"
+ * links. The button class strings are the merged results of the
+ * reference's `cn(ButtonLink base, outline variant, sm size, className)` —
+ * computed with the repo's own `cn()` (scratch `roadly-merge.mjs`) so they
+ * are byte-identical to what the React reference renders.
+ */
+const cars = ['Audi', 'Ford', 'Mercedes', 'BMW', 'Toyota', 'Honda', 'Chevrolet', 'Nissan']
+
+const carLink =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border bg-transparent dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-8 px-3 text-sm border-coal/20 text-coal hover:bg-coal hover:text-white'
+---
+
+<section id="cars" class="bg-paper py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand">What we offer</span>
+      <h2 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+        Choose Your Car
+      </h2>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {cars.map((brand, index) => (
+        <article class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-shadow hover:shadow-md">
+          <div
+            class="relative h-44 bg-cover bg-center"
+            style={`background-image: url('https://picsum.photos/seed/roadly-car-${index + 1}/600/400')`}
+          >
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between bg-coal/70 px-4 py-3 text-white">
+              <span class="text-2xl font-extrabold text-brand">$25</span>
+              <p class="text-sm text-white/80">From /Day</p>
+            </div>
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="font-display text-lg font-bold text-ink">
+              <a href="#cars" class="transition-colors hover:text-brand">
+                Mercedes Grand Sedan
+              </a>
+            </h3>
+            <span class="mt-1 block text-xs font-semibold uppercase tracking-wide text-mist">
+              {brand}
+            </span>
+            <div class="mt-4 flex justify-center gap-2">
+              <a href="#cars" class={carLink}>
+                Book now
+              </a>
+              <a href="#cars" class={carLink}>
+                Details
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
