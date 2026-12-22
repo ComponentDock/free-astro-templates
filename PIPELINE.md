@@ -127,20 +127,22 @@ Drively's five test files (**27 tests**): Glyph 4 + Navbar 4 + TripForm 5
   the start.
 
 En-route fixes BEFORE the gate (root causes, nothing weakened): (1) the
-first `astro check` reported **34 errors**, all in `Icon.astro` — the
-file was written without its opening `---` frontmatter delimiter (the
+first `astro check` reported **34 errors** — 33 in `Icon.astro` (the
+file was written without its opening `---` frontmatter delimiter, the
 iteration-145/148 vaultly–motorly precedent; the component parsed as
-template text) → delimiter restored → `Result (21 files)` 0/0/0 from then
-on; (2) an unused `gaugePaths` import in `TripForm.tsx` (caught by the
-same check run's sibling `noUnusedLocals` pass / eslint) → removed; (3)
-the Offer island's spec-icon plumbing was reworked while authoring — a
-`Record<string, { paths; circles }>` lookup with a plain `specIcons[spec.label]`
-index so `noUncheckedIndexedAccess` gives the `?? Gauge` fallback a
-genuinely-undefined left side (the React reference's cast-to-keyof form
-would trip TS2869 under `astro check`) — and the Seats glyph now carries
-its `usersCircles` disc exactly as lucide renders it. After those, `astro
+template text → delimiter restored → `Result (21 files)` 0/0/0 from then
+on) plus one ts(6133), an unused `usersCircles` import in `Offer.tsx`;
+(2) that unused import was resolved by the Offer island's spec-icon
+rework, so the disc the import was for now rides on the Seats glyph
+exactly as lucide renders it, via a
+`Record<string, { paths; circles }>` lookup with a plain
+`specIcons[spec.label]` index that gives the `?? Gauge` fallback a
+genuinely-undefined left side under `noUncheckedIndexedAccess` (the
+React reference's cast-to-keyof form would trip TS2869 under `astro
+check`), and an unused `gaugePaths` import in `TripForm.tsx` was dropped
+in the same pass. After those, `astro
 check` 0/0/0, `npx eslint .` exit 0 and the 27-test suite were green;
-Prettier reformatted 11 app files before the feature commit, so check,
+Prettier reformatted 9 app files before the feature commit, so check,
 build and the tests were re-run on the formatted tree (the reflowed
 `<blockquote>`/copyright/credit lines were re-measured in `dist/` and
 still ship clean — `>“Far…`, `>Copyright © 2026…`, `>More templates at <a`)
