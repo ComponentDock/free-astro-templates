@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 158 (2026-12-23). Iteration 0 = bootstrap (reference port
+- **Iteration:** 162 (2026-12-23). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -80,11 +80,172 @@
   `apps/gearly`; iteration 155 = `apps/clutch`; iteration 156 =
   `apps/clipper`; iteration 157 = `apps/crewcut`; iteration 158 =
   `apps/razor`; iteration 159 = `apps/shear`; iteration 160 =
-  `apps/dapper`; iteration 161 = `apps/buzz`.
-- **Current template:** `apps/buzz` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/dapper`; iteration 161 = `apps/buzz`; iteration 162 =
+  `apps/taper`.
+- **Current template:** `apps/taper` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-23, iteration 161 — `apps/buzz`)
+## Last gates (measured 2026-12-23, iteration 162 — `apps/taper`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                     |
+| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 163 passed, 0 failed (all previous specs + `template-taper`)                                                                                                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; taper = 23 files) | 163 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro` lines in the whole log); taper's line = `Result (23 files)` 0/0/0 at 13:22:09                                       |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate (`> eslint .` at log line 1971, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                          | 686 test files, 3539/3539 passed; coverage statements 100% (7653/7653), branches 100% (3279/3279), functions 100% (3384/3384), lines 100% (7051/7051), "No files with missing coverage", Duration 482.50s (Start 13:37:44) |
+| Build            | `npm run build`                                           | exit 0; 163 apps built (163 `page(s) built`); `apps/taper` 1 page → `dist/index.html` (37,390 B) at 13:36:08→13:36:09                                                                                                      |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 12:56:34` → `GATE_END 13:45:47` (2026-12-23) = **49.2 min**
+— check 12:56:34 → 13:30 for the 163 apps (taper's diagnostics at
+13:22:09, the lockfile change re-triggering Vite re-optimization per app
+as usual; 163 `Result (` lines), lint ~1 min (`> eslint .` at log line
+1971, no diagnostics) → build 13:30 → 13:37:43 (163 `page(s) built`,
+taper at 13:36:08→13:36:09), vitest `Start 13:37:44`, `Duration
+482.50s` ending 13:45:47). The FIRST COMPLETED gate attempt passed — no
+gate was ever weakened, skipped or re-run. Bookkeeping markdown
+(TEMPLATES.md `[~]` → `[x]`, README status, this file, the spec's
+verification checklist) was edited after the gate; none of the four
+gates reads those files. Standalone re-runs after the gate:
+`npx eslint .` = exit 0, `npx openspec validate --specs` = 163 passed /
+0 failed, `npx prettier --check` on apps/taper + the spec + TEMPLATES.md
+
+- README.md + PIPELINE.md = clean, `find apps -path '*/dist/index.html'`
+  = 163, the lockfile registers the workspace (`grep -c 'apps/taper'
+package-lock.json` = 2), provenance sweeps
+  `grep -riE 'colorlib|brber' apps/taper` (excl.
+  node_modules/dist/.astro) = **0 hits** / the same sweep over
+  `apps/taper/dist` = **0 hits** / filename sweep for `colorlib`/`brber` =
+  **0 files**.
+
+Taper's four test files (**16 tests**): Navbar 4 + NewsletterForm 2 +
+Glyph 4 = **10 island/unit tests** plus the build-output test (**6
+tests**). The whole taper-scoped suite ran **16/16 on its first
+execution** with a coverage pre-check
+(`--coverage.include='apps/taper/src/**'`) at **100% ×4** (statements
+36/36, branches 16/16, functions 16/16, lines 34/34, 4 files fully
+covered, "No files with missing coverage"), and again after Prettier
+reformatted nine app files + the spec (rebuild + re-census on the
+formatted tree, same numbers). The build-output test's assertions are
+pre-measured needles against the real `dist/` (a scratch
+`taper-census.mjs` census ran first: title, landmarks, section ids,
+heading structure, content counts, island chrome states, 10 photography
+seeds, entity profile, compiled tokens, both `cn()`-merged pill strings)
+— all passed on the first execution. Spec-first held: the spec
+(`cb11eea`) was written and committed before any implementation file
+existed; the island tests and the build-output test were committed
+together with the implementation (`6998893`) (the build-output test
+necessarily follows the first build).
+
+Iteration 162 build-output facts (assertions vs the real `dist/`):
+light-first `<html lang="en">` with no `dark` class; title `Taper —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop bar — the drawer is client-only, so its
+`aria-label="Mobile"` markup exists only after hydration); **8
+`<section>`s** with ids in document order `home`, `about`, `services`,
+`team`, `pricing`, `gallery`, `testimonial`, `blog` (the footer's
+`#contact` id lives on the `<footer>`); 1 `<h1>` + 7 `<h2>` + 13 `<h3>`;
+**2 islands** (Navbar / NewsletterForm, `client:load`, `props="{}"`, one
+named chunk each) with the closed-drawer / light-default / untouched-form
+SSR states (`aria-expanded="false"` ×1, `>☾<` ×1 / `>☀<` 0, `Open menu`
+×1 / `Close menu` 0, 1 `<form>` / 1 `<input>` / 0 `<label>`, `required`
+×1, `noValidate` 0, `aria-invalid` 0, `>Send<` ×1,
+`aria-label="Subscribe"` ×1; "Thank you for subscribing" ships **0**,
+client-only); **2 inline scripts** (island loader + island runtime
+polyfill — NO head theme script: `localStorage` = 0); **10 `<img>`
+elements** + **10 `picsum.photos/seed/taper-*` references** (hero, about,
+gallery ×4, testimonial, blog ×2, footer), `loading="lazy"` ×6 (gallery +
+blog exactly), 0 `rel="preload"`, 0 local `src="/` assets; geometry **15
+`<svg>` / 27 `<path>` / 5 `<circle>` / 1 `<rect>`** (14 static + the
+island hamburger; `fill="currentColor"` ×3 — the social marks;
+`fill-current` ×5 — the star rows; the Scissors ×4 and Sparkles ×1
+circles ship through the `circles` branch, the Mail envelope through the
+`rects` branch — BOTH branches live in real markup); ONE Google Fonts
+request (Oswald 300–700 + Poppins 300–600); anchor map {`#contact` 6,
+`#home` 4, `#blog` 4, `#about` 2, `#services` 2, `#team` 2, `#pricing`
+2, `#gallery` 2, `#testimonial` 1} + `href="/"` 0, `href="#"` 0, `tel:`
+0, `mailto:` 0, `target="_blank"` 0; footer credit `More templates at
+<a href="https://www.componentdock.com/"` ×1 with the reference's space
+(the first build measured `at <a` = 1, `at<a` = 0); copyright
+`Copyright © … All rights reserved | Taper` (year resolved at build
+time); entities `&amp;` 0 / `&#x27;` 0 / `&#39;` 0 (static `.astro` text
+ships the authored `&` in "layouts & elements" and the apostrophe in
+"city's sharpest styles" RAW — measured, both ×1), `&display=swap` raw
+×1; built CSS (28,505 B) carries the tan brand (`#d19f68`,
+`#af804d`, `#e0bb8f`), paper `#f9f9ff`, the minified
+`--color-ink:#1d2434` / `--color-mist:#999`, `--font-display:"Oswald"`
+and `--font-sans:"Poppins"`, the shared indigo (`#6366f1`/`#4f46e5`)
+**absent**, `Inter` absent, `:where(.dark` ×26 compiled; the hero pill
+ships the static `cn()` merge result verbatim ×1 and the navbar's own
+pill the real ButtonLink `h-8`/`sm` SSR merge ×1.
+
+Iteration 162 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/taper`: static
+  `.astro` **Hero** (`#home` full-screen photo under `bg-black/60`, the
+  brand-light eyebrow "Welcome to Taper Barber Shop", h1 "Our Hair Style
+  make your look elegance", blurb, the brand "make an appointment now"
+  pill → `#contact`), **About** (`#about` white split — seeded 640×720
+  photo with the `bg-brand` "52 / Years" square at `-bottom-6 -right-4`,
+  eyebrow "About Our Barbershop", h2 "52 Years Of Experience In Hair
+  cut!", two paragraphs), **Services** (`#services`, `bg-paper`, "Professional Services" + THREE white cards — Stylish Hair Cut/Scissors ·
+  Body Massege/Sparkles · Breard Style/Ruler in `bg-brand/10` roundels),
+  **Team** (`#team`, FOUR `bg-paper` cards GP/SN/EM/EM with the
+  `from-brand to-brand-light` gradient initials discs — the reference's
+  verbatim duplicate member reproduced), **Pricing** (`#pricing`,
+  `bg-paper`, "Our Best Pricing" + the two-column list — seven left rows
+  `$25…$100`, six right rows `$25…$100` with the dotted spacers),
+  **Gallery** (`#gallery`, four seeded 600×700 tiles with authored alt +
+  `loading="lazy"` + CSS `hover:scale-105`), **Testimonials**
+  (`#testimonial`, seeded 1920×900 under `bg-black/70`, five
+  `fill-current` stars in the `aria-label="5 out of 5 stars"` row, the
+  blockquote, "JONT NICOLIN KOOK") and **Footer** (`#contact` photo band
+  under `bg-black/85`: Scissors tile + "Taper." → `#home`, blurb, Phone +
+  Mail rows, Information, Explore, the Newsletter island + Follow Us with
+  3 inline brand roundels → `#contact`, © bar, Component Dock credit).
+  Exactly TWO React islands ship, both `client:load`: `Navbar.tsx`
+  (sticky white bar with `border-b`, 7 links + the shared ButtonLink
+  "Appointment" CTA → `#contact`, dark flip toggling `.dark` on `<html>`
+  with NO persistence, `lg:hidden` drawer) and `NewsletterForm.tsx`
+  (footer email + Send, submit → `role="status"` thank-you swap) — the
+  footer shell around it stays static `.astro`.
+- Interactivity policy applied: the reference wires behaviour only to the
+  navbar and the newsletter — the pricing list, card hovers, gallery zoom
+  and "became a member" links are inert, so islanding them would ship JS
+  the design does not need.
+- Tokens `@theme static`: brand tan `#d19f68` / `--color-brand-dark`
+  `#af804d` / `--color-brand-light` `#e0bb8f`, paper `#f9f9ff`, ink
+  `#1d2434`, mist `#999999`, the `--color-primary-50…900` tan scale;
+  **Oswald fills `--font-display`, Poppins fills `--font-sans`** in one
+  Google Fonts link
+  (`Oswald:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600`).
+  The static hero pill class string was computed with the repo's own
+  `cn()` (scratch `taper-merge.mjs`) so it is byte-identical to the React
+  reference's `cn(...)` result by construction; the Navbar island imports
+  the real `ButtonLink` from `packages/ui`.
+- **8 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays): islands
+  render Menu / X (Navbar) through `Glyph.tsx`; static bands render
+  Scissors (services card + footer tile), Sparkles / Ruler (services
+  cards), Star (testimonial row ×5) and Phone / Mail (footer contact
+  rows) through `Icon.astro`; the 3 social marks are the reference's
+  inline brand paths in `BrandIcon.astro`. Circles AND rects are live in
+  real markup (Scissors ×4 handles, Sparkles dot, the Mail envelope
+  rect); no icon package ships (`grep lucide apps/taper/package.json` =
+  0).
+- Whitespace fidelity: the reference authors `{' '}` in the credit line
+  (`More templates at{' '}`) and it was reproduced in `.astro`; measured
+  `at <a` ×1 / `at<a` ×0. Multi-line paragraph text renders with spaces
+  (measured "select your", "master barbers craft", "consultation and
+  ends").
+- Bookkeeping: spec `openspec/specs/template-taper` (17 requirements /
+  20 scenarios / 23-item checklist all `[x]`); TEMPLATES.md — "Brber"
+  line 197 → `[x]` (its duplicate rule not needed — no other Brber line);
+  README → 2928 total · done 199 · wip 0 · todo 2729; PIPELINE.md →
+  iteration 162.
+
+## Previous gates (measured 2026-12-23, iteration 161 — `apps/buzz`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                                                     |
 | ---------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

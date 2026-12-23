@@ -387,26 +387,26 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Taper", a Home link to `#home`, the six other section links, the Appointment CTA and a dark-mode toggle
-- [ ] Dark mode toggle — toggles `.dark` on the document root and persists nothing
-- [ ] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
-- [ ] Photo hero — eyebrow "Welcome to Taper Barber Shop", level-1 headline "Our Hair Style make your look elegance", "make an appointment now" → `#contact`, seeded photo under `bg-black/60`
-- [ ] About split — heading "52 Years Of Experience In Hair cut!", two paragraphs, the "52 / Years" overhanging badge
-- [ ] Services — heading "Professional Services", three cards (Stylish Hair Cut, Body Massege, Breard Style) with Scissors/Sparkles/Ruler roundels
-- [ ] Team — heading "Professional Teams", four cards (Guy C. Pulido, Steve L. Nolan, Edgar P. Mathis ×2) with gradient initials discs
-- [ ] Pricing — heading "Our Best Pricing", seven left rows and six right rows with the reference's prices
-- [ ] Gallery — heading "our image gellary", four seeded tiles with authored alt and `loading="lazy"`
-- [ ] Testimonials — five stars "5 out of 5 stars", the blockquote, "JONT NICOLIN KOOK"
-- [ ] Blog — heading "our recent news", two posts with meta lines and "became a member »" links
-- [ ] Footer — photo band under `bg-black/85`, brand/Information/Explore/Newsletter columns, phone + mail rows, inline brand socials, © bar with the year
-- [ ] Newsletter island — submit prevented, form replaced by the thank-you status
-- [ ] Page composition — navbar, all bands in main, footer in contentinfo, title "Taper — Barber Shop Template"
-- [ ] Two islands — exactly two `client="load"` islands (Navbar, NewsletterForm); every other band static `.astro`
-- [ ] Photography — ten seeded `picsum.photos` `<img>` elements, authored alt text, `loading="lazy"` on gallery + blog only
-- [ ] Tokens — brand `#d19f68` / `#af804d` / `#e0bb8f`, paper `#f9f9ff`, ink `#1d2434`, mist `#999999`, Oswald + Poppins
-- [ ] Icons — 8 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/taper` in package-lock.json)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Taper", a Home link to `#home`, the six other section links, the Appointment CTA and a dark-mode toggle
+- [x] Dark mode toggle — toggles `.dark` on the document root and persists nothing
+- [x] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
+- [x] Photo hero — eyebrow "Welcome to Taper Barber Shop", level-1 headline "Our Hair Style make your look elegance", "make an appointment now" → `#contact`, seeded photo under `bg-black/60`
+- [x] About split — heading "52 Years Of Experience In Hair cut!", two paragraphs, the "52 / Years" overhanging badge
+- [x] Services — heading "Professional Services", three cards (Stylish Hair Cut, Body Massege, Breard Style) with Scissors/Sparkles/Ruler roundels
+- [x] Team — heading "Professional Teams", four cards (Guy C. Pulido, Steve L. Nolan, Edgar P. Mathis ×2) with gradient initials discs
+- [x] Pricing — heading "Our Best Pricing", seven left rows and six right rows with the reference's prices
+- [x] Gallery — heading "our image gellary", four seeded tiles with authored alt and `loading="lazy"`
+- [x] Testimonials — five stars "5 out of 5 stars", the blockquote, "JONT NICOLIN KOOK"
+- [x] Blog — heading "our recent news", two posts with meta lines and "became a member »" links
+- [x] Footer — photo band under `bg-black/85`, brand/Information/Explore/Newsletter columns, phone + mail rows, inline brand socials, © bar with the year
+- [x] Newsletter island — submit prevented, form replaced by the thank-you status
+- [x] Page composition — navbar, all bands in main, footer in contentinfo, title "Taper — Barber Shop Template"
+- [x] Two islands — exactly two `client="load"` islands (Navbar, NewsletterForm); every other band static `.astro`
+- [x] Photography — ten seeded `picsum.photos` `<img>` elements, authored alt text, `loading="lazy"` on gallery + blog only
+- [x] Tokens — brand `#d19f68` / `#af804d` / `#e0bb8f`, paper `#f9f9ff`, ink `#1d2434`, mist `#999999`, Oswald + Poppins
+- [x] Icons — 8 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/taper` in package-lock.json)
