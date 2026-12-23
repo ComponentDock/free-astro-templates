@@ -1,0 +1,139 @@
+---
+/**
+ * Footer (`#contact`, static band): the dark-plum four-column grid — brand
+ * block (Scissors roundel + "Mane." wordmark → `#home`, blurb),
+ * Information, Links, and the "Have a Questions?" contact column with the
+ * MapPin / Phone / Mail rows plus the three aria-labelled social roundels
+ * (the reference's inline brand paths) → `#contact`. Then the © bar (year
+ * resolved at build time, exactly as the reference resolves it at render
+ * time) and the Component Dock credit, authored with its space.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import {
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+  scissorsCircles,
+  scissorsPaths,
+} from './glyphs'
+
+const year = new Date().getFullYear()
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const informationLinks = [
+  { label: 'FAQs', href: '#home' },
+  { label: 'Privacy', href: '#home' },
+  { label: 'Terms Condition', href: '#home' },
+] as const
+
+const exploreLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'Services', href: '#services' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Contact', href: '#contact' },
+] as const
+---
+
+<footer id="contact" class="bg-plum text-white transition-colors dark:bg-plum-dark">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-4">
+      <div>
+        <a href="#home" class="flex items-center gap-2">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand">
+            <Icon paths={scissorsPaths} circles={scissorsCircles} class="h-5 w-5 text-white" />
+          </span>
+          <span class="font-display text-xl font-semibold uppercase tracking-[0.2em]">
+            Mane<span class="text-brand-light">.</span>
+          </span>
+        </a>
+        <p class="mt-6 text-sm leading-relaxed text-gray-300">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts. Our stylists have kept the city beautiful for over a decade.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-semibold uppercase tracking-wide text-brand-light">
+          Information
+        </h3>
+        <ul class="mt-5 space-y-2 text-sm text-gray-300">
+          {informationLinks.map((link) => (
+            <li>
+              <a href={link.href} class="transition-colors hover:text-brand-light">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-semibold uppercase tracking-wide text-brand-light">
+          Links
+        </h3>
+        <ul class="mt-5 space-y-2 text-sm text-gray-300">
+          {exploreLinks.map((link) => (
+            <li>
+              <a href={link.href} class="transition-colors hover:text-brand-light">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-semibold uppercase tracking-wide text-brand-light">
+          Have a Questions?
+        </h3>
+        <ul class="mt-5 space-y-4 text-sm text-gray-300">
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand-light"
+            />
+            203 Fake St. Mountain View, San Francisco, California, USA
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-brand-light" />
+            +2 392 3929 210
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-brand-light" />
+            info@mane.example
+          </li>
+        </ul>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#contact"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-500 text-gray-300 transition-colors hover:border-brand-light hover:bg-brand-light hover:text-black"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-700 py-5 text-center text-sm text-gray-400">
+    Copyright © {year} All rights reserved | Mane
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

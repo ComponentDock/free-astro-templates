@@ -1,0 +1,86 @@
+---
+/**
+ * Pricing (`#pricing`, static band): `bg-paper` section — the centered
+ * heading + eyebrow and the four priced tiers (the "Makeup" tier is the
+ * active one in `bg-plum`), each with its feature list (Check glyphs) and a
+ * "Get Offer" anchor → `#booking`. The anchor's class string is the shared
+ * ui ButtonLink cn() merge result, computed with the repo's own cn().
+ */
+import Icon from './Icon.astro'
+import { checkPaths } from './glyphs'
+
+const getOffer =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm mt-8 rounded-full border border-brand bg-brand px-8 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+
+const tiers = [
+  {
+    name: 'Hair Style',
+    price: '$50.00',
+    features: ['Hair Dryer', 'Hair Coloring', 'Hair Cut'],
+    active: false,
+  },
+  {
+    name: 'Manicure Pedicure',
+    price: '$34.50',
+    features: ['Manicure', 'Pedicure', 'Coloring'],
+    active: false,
+  },
+  {
+    name: 'Makeup',
+    price: '$54.50',
+    features: ['Makeup', 'Professional Makeup', 'Blush On'],
+    active: true,
+  },
+  {
+    name: 'Body Treatment',
+    price: '$89.50',
+    features: ['Massage', 'Spa', 'Foot Spa', 'Body Spa'],
+    active: false,
+  },
+] as const
+---
+
+<section id="pricing" class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-bold uppercase text-ink dark:text-white sm:text-4xl">
+        Our Prices
+      </h2>
+      <p class="mt-4 text-sm font-medium uppercase tracking-[0.25em] text-brand">
+        Transparent pricing for every treatment
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {tiers.map((tier) => (
+        <article
+          class={
+            tier.active
+              ? 'flex flex-col bg-plum p-8 text-center text-white shadow-lg dark:bg-plum-dark'
+              : 'flex flex-col bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:bg-gray-950'
+          }
+        >
+          <h3 class="font-display text-xl font-semibold uppercase text-ink dark:text-white">
+            {tier.name}
+          </h3>
+          <p class="mt-4 font-display text-4xl font-bold text-brand">
+            {tier.price}
+            <span class="ml-1 text-sm font-medium uppercase tracking-wide text-mist">
+              / session
+            </span>
+          </p>
+          <ul class="mt-6 flex-1 space-y-3 text-sm text-mist dark:text-gray-400">
+            {tier.features.map((feature) => (
+              <li class="flex items-center justify-center gap-2">
+                <Icon paths={checkPaths} class="h-4 w-4 text-brand" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <a href="#booking" class={getOffer}>
+            Get Offer
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -56,7 +56,7 @@ implementation reference is the finished React port
      Salon", the level-1 headline "We are professional care for your hair",
      the blurb, and TWO anchors to `#booking`: "For Men" (shared ui
      ButtonLink primary, pill `rounded-full border border-brand bg-brand
-     px-10 …`, computed with the repo's own `cn()`) and "For Women"
+px-10 …`, computed with the repo's own `cn()`) and "For Women"
      (outline, `border border-white bg-transparent px-10 …`, likewise
      computed).
   3. Services (`#services`, static): `bg-paper` band — centered h2 "Services
@@ -68,7 +68,7 @@ implementation reference is the finished React port
   4. Booking (`#booking`, static shell + ONE island): `bg-paper` band — left
      column h2 "Make an Appointment" + blurb + the Phone row "Call Us:
      012-3456-7890"; right column the white card (`rounded-2xl border
-     border-gray-200 bg-white p-8 shadow-sm`) wrapping the island:
+border-gray-200 bg-white p-8 shadow-sm`) wrapping the island:
      three-field form (Name / Email / Phone, `noValidate`, `aria-invalid`
      per field) with the reference's validation → `role="alert"` per-field
      errors ("Name is required." / "A valid email address is required." /
@@ -86,10 +86,10 @@ implementation reference is the finished React port
      gallery" + eyebrow, EIGHT seeded 600×700 tiles (`aspect-[6/7]`,
      `loading="lazy"`, CSS `hover:scale-105`), each with authored alt text.
   7. Pricing (`#pricing`, static): `bg-paper` band — centered h2 "Our Prices"
-     + eyebrow, FOUR tiers (Hair Style $50.00 · Manicure Pedicure $34.50 ·
-     Makeup $54.50 ACTIVE in `bg-plum` · Body Treatment $89.50), each with
-     `/ session`, feature list with Check glyphs, and a "Get Offer" anchor →
-     `#booking` (shared ui ButtonLink classes, computed with `cn()`).
+     - eyebrow, FOUR tiers (Hair Style $50.00 · Manicure Pedicure $34.50 ·
+       Makeup $54.50 ACTIVE in `bg-plum` · Body Treatment $89.50), each with
+       `/ session`, feature list with Check glyphs, and a "Get Offer" anchor →
+       `#booking` (shared ui ButtonLink classes, computed with `cn()`).
   8. Testimonials (static, `id="testimonial"`): full-bleed seeded 1920×900
      photo (`alt=""`) under a `bg-plum/90` scrim — centered h2 "Happy
      Customer", a 5-star row (`aria-label="5 out of 5 stars"`, Star glyphs
@@ -128,11 +128,11 @@ implementation reference is the finished React port
   package ships; the three social marks are the reference's inline brand
   paths.
 - **Interactivity split:** exactly TWO React islands — `Navbar` (dark flip
-  + mobile drawer) and `BookingForm` (the appointment form with validation +
-  confirmation swap). Hero, Services, Booking shell, Team, Gallery, Pricing,
-  Testimonials and the Footer are static `.astro`: the reference wires no
-  behaviour to any of them (the card hovers, star row and tier highlights
-  are CSS), so islanding them would ship JS the design does not need.
+  - mobile drawer) and `BookingForm` (the appointment form with validation +
+    confirmation swap). Hero, Services, Booking shell, Team, Gallery, Pricing,
+    Testimonials and the Footer are static `.astro`: the reference wires no
+    behaviour to any of them (the card hovers, star row and tier highlights
+    are CSS), so islanding them would ship JS the design does not need.
 
 ## Requirements
 
@@ -311,7 +311,7 @@ authored alt text — no copied assets and no local asset pipeline.
 - **GIVEN** the built page
 - **WHEN** the image references are inspected
 - **THEN** there SHALL be exactly fourteen `picsum.photos/seed/mane-*` references (hero, 4 services, 8 gallery tiles, testimonial background)
-- **AND** the service, gallery and testimonial images SHALL carry `loading="lazy"` while the hero ships no lazy attribute (as the reference authors it)
+- **AND** the service and gallery images SHALL carry `loading="lazy"` while the hero and the testimonial background ship no lazy attribute (as the reference authors them)
 - **AND** no local `src="/..."` assets and no CSS `background-image` bands SHALL ship
 
 ### Requirement: Design tokens
@@ -388,7 +388,7 @@ Dock (`https://www.componentdock.com/`) instead.
 - [x] Footer — `id="contact"`, brand/Information/Links/questions columns, address + phone + mail rows, inline brand socials, © bar with the year
 - [x] Page composition — navbar in banner, all bands in main, footer in contentinfo, title "Mane — Hair Salon Template", section ids home → testimonial in order
 - [x] Two islands — exactly two `client="load"` islands (Navbar, BookingForm); every other band static `.astro`
-- [x] Photography — fourteen seeded `picsum.photos` `<img>` elements, authored alt text (testimonial background `alt=""`), lazy services/gallery/testimonial
+- [x] Photography — fourteen seeded `picsum.photos` `<img>` elements, authored alt text (testimonial background `alt=""`), lazy services/gallery tiles
 - [x] Tokens — brand `#bf925b` / plum `#563b4c` / paper `#f8f9fa` / ink `#1a1a1a` / mist `#999999`, Poppins + Barlow Condensed, shared indigo absent
 - [x] Icons — 11 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
 - [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test

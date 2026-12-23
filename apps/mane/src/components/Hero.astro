@@ -1,0 +1,43 @@
+---
+/**
+ * Hero (`#home`, static band): full-screen seeded photo under `bg-black/60`,
+ * the eyebrow, the level-1 headline and the For Men / For Women split — the
+ * two anchors point at `#booking`; their class strings are the shared ui
+ * ButtonLink cn() merge results, computed with the repo's own cn() so they
+ * are byte-identical to the reference's.
+ */
+const heroMen =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full border border-brand bg-brand px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+
+const heroWomen =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full border border-white bg-transparent px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black'
+---
+
+<section id="home" class="relative flex min-h-screen items-center overflow-hidden">
+  <img
+    src="https://picsum.photos/seed/mane-hero/1920/1080"
+    alt="Hair salon styling station with warm lighting"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-4 py-32 text-center sm:px-6">
+    <span class="font-display text-lg font-medium uppercase tracking-[0.25em] text-brand-light">
+      Welcome to our Salon
+    </span>
+    <h1 class="mx-auto mt-4 max-w-3xl font-display text-4xl font-bold uppercase leading-tight text-white sm:text-5xl lg:text-6xl">
+      We are professional care for your hair
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+      From precision cuts to luxurious treatments, our stylists craft a look that celebrates you —
+      every visit leaves you feeling renewed.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <a href="#booking" class={heroMen}>
+        For Men
+      </a>
+      <a href="#booking" class={heroWomen}>
+        For Women
+      </a>
+    </div>
+  </div>
+</section>

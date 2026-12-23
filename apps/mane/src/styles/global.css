@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): tan/gold accents
+   (brand #bf925b, hover #a3773f, light #d4b183) on light section bands
+   (paper #f8f9fa), a dark plum footer (#563b4c / dark #3d2b37), ink
+   #1a1a1a headings and mist #999999 muted text — all re-declared 1:1, plus
+   the identical `--color-primary-50…900` tan scale so the shared ui
+   Button/ButtonLink primary variant resolves to the brand. Type: Poppins
+   fills `--font-sans` with Barlow Condensed as `--font-display`, in one
+   Google Fonts link
+   (Barlow+Condensed:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600). */
+@theme static {
+  /* Mane brand palette — measured from the reference design
+     (css/style.css): tan/gold #bf925b accents, dark plum #563b4c footer,
+     light section bg #f8f9fa, dark heading #1a1a1a. */
+  --color-brand: #bf925b;
+  --color-brand-dark: #a3773f;
+  --color-brand-light: #d4b183;
+
+  /* Plum — dark footer (#563b4c from the original). */
+  --color-plum: #563b4c;
+  --color-plum-dark: #3d2b37;
+
+  /* Paper — light section backgrounds (#f8f9fa from the original). */
+  --color-paper: #f8f9fa;
+
+  /* Ink — headings (near-black from the original). */
+  --color-ink: #1a1a1a;
+
+  /* Mist — muted body text (#999999 from the original). */
+  --color-mist: #999999;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand tan (redeclared AFTER the shared tokens.css
+     import — later @theme wins over the shared indigo). */
+  --color-primary-50: #faf4ec;
+  --color-primary-100: #f3e6d3;
+  --color-primary-200: #e8cfa9;
+  --color-primary-300: #dcb67c;
+  --color-primary-400: #d0a45f;
+  --color-primary-500: #bf925b;
+  --color-primary-600: #a3773f;
+  --color-primary-700: #865e33;
+  --color-primary-800: #6b4b2a;
+  --color-primary-900: #4f3820;
+
+  /* Original fonts: "Barlow Condensed" (condensed display) for headings +
+     "Poppins" (sans-serif) for body (Google Fonts in the page head). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

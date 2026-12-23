@@ -1,0 +1,59 @@
+---
+/**
+ * Page shell — one Google Fonts link (Barlow Condensed display + Poppins
+ * body, exactly the reference's families and weights), the static document
+ * title, and the section composition. The page ships the reference's
+ * default state (no `dark` class) and the Navbar island toggles the class
+ * on click — the reference persists NO preference, so no inline head theme
+ * script ships. Exactly TWO React islands ship, both client:load: Navbar
+ * (dark flip + mobile drawer) and BookingForm (the appointment form with
+ * validation + confirmation swap). Hero, Services, the Booking shell, Team,
+ * Gallery, Pricing, Testimonials and the Footer are static `.astro` — the
+ * reference wires no behaviour to any of them (card hovers, the star row
+ * and tier highlights are CSS), so islanding them would ship JS the design
+ * does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import Booking from '../components/Booking.astro'
+import Team from '../components/Team.astro'
+import Gallery from '../components/Gallery.astro'
+import Pricing from '../components/Pricing.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Mane — Hair Salon Template'
+const description =
+  'Mane — a free hair salon template with a photo hero, service cards, appointment booking form, team, gallery, pricing, testimonials, and a plum footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Services />
+      <Booking />
+      <Team />
+      <Gallery />
+      <Pricing />
+      <Testimonials />
+    </main>
+    <Footer />
+  </body>
+</html>
