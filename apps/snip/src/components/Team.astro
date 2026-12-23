@@ -1,0 +1,62 @@
+---
+/**
+ * Team (`#team`, static band): centered h2 "Expert Team" + the pink
+ * uppercase eyebrow, then TWO member cards (Marvin Gardens / Tara Zona —
+ * "Cutting Master"), each with a lazy seeded 400×400 portrait, the h3
+ * name, the pink role line and three aria-labelled social roundels
+ * (GitHub / X / LinkedIn) → `#team` carrying the reference's inline brand
+ * paths. Card hover is CSS; no behaviour ships here.
+ */
+import BrandIcon from './BrandIcon.astro'
+
+const members = [
+  { name: 'Marvin Gardens', role: 'Cutting Master', initials: 'MG', seed: 'snip-team-1' },
+  { name: 'Tara Zona', role: 'Cutting Master', initials: 'TZ', seed: 'snip-team-2' },
+] as const
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+---
+
+<section id="team" class="py-20 transition-colors lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-bold uppercase text-navy dark:text-white sm:text-4xl">
+        Expert Team
+      </h2>
+      <p class="mt-4 text-sm font-medium uppercase tracking-[0.25em] text-brand">
+        The barbers behind the chairs
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2">
+      {members.map((member) => (
+        <article class="rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-950">
+          <img
+            src={`https://picsum.photos/seed/${member.seed}/400/400`}
+            alt={`${member.name} portrait`}
+            loading="lazy"
+            class="mx-auto h-32 w-32 rounded-full object-cover"
+          />
+          <h3 class="mt-6 font-display text-xl font-semibold uppercase text-navy dark:text-white">
+            {member.name}
+          </h3>
+          <p class="mt-1 text-sm font-medium uppercase tracking-wide text-brand">{member.role}</p>
+          <div class="mt-5 flex items-center justify-center gap-3">
+            {socials.map((social) => (
+              <a
+                href="#team"
+                aria-label={`${member.name} ${social.label}`}
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-mist transition-colors hover:border-brand hover:bg-brand hover:text-white dark:border-gray-700"
+              >
+                <BrandIcon name={social.name} class="h-4 w-4" />
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

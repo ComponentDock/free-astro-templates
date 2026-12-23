@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): hot pink #ff4495
+   accents (brand / primary scale), navy headings and footer (#140c40 /
+   #0a0630), light section bands (paper #f9f9ff, lavender #f0e9ff) and muted
+   body text (#999999) — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` pink scale so the shared ui
+   Button/ButtonLink primary variant resolves to the brand. Type: Karla fills
+   `--font-sans` with Rufina as `--font-display`, in one Google Fonts link
+   (Rufina:wght@400;700&family=Karla:wght@300;400;500;600;700). */
+@theme static {
+  /* Snip brand palette — measured from the reference design
+     (hot pink #FF4495 accents, navy #00044A/#140C40 headings,
+     light section bgs #f9f9ff + lavender #f0e9ff, dark navy footer). */
+  --color-brand: #ff4495;
+  --color-brand-dark: #d92d7d;
+  --color-brand-light: #ff7cb3;
+
+  /* Navy — headings + dark footer (#00044A / #140C40 from the original). */
+  --color-navy: #140c40;
+  --color-navy-dark: #0a0630;
+
+  /* Paper — light section backgrounds (#f9f9ff from the original). */
+  --color-paper: #f9f9ff;
+
+  /* Lavender — alternating light section background (#f0e9ff original). */
+  --color-lavender: #f0e9ff;
+
+  /* Mist — muted body text (#999999 from the original). */
+  --color-mist: #999999;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand pink — redeclared AFTER the shared tokens.css
+     import so the pink wins over the shared indigo. */
+  --color-primary-50: #fff0f7;
+  --color-primary-100: #ffdceb;
+  --color-primary-200: #ffb8d6;
+  --color-primary-300: #ff8fbe;
+  --color-primary-400: #ff66a5;
+  --color-primary-500: #ff4495;
+  --color-primary-600: #d92d7d;
+  --color-primary-700: #b02064;
+  --color-primary-800: #871a4d;
+  --color-primary-900: #5e1336;
+
+  /* Original fonts: "Rufina" (serif headings) + "Karla" (sans body). */
+  --font-sans: 'Karla', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Rufina', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
