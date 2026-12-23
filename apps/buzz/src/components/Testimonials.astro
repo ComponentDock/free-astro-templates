@@ -1,0 +1,39 @@
+---
+/**
+ * Testimonial (`#testimonial`) — photo band: seeded 1920×900 under
+ * `bg-black/70`, the display heading, five `fill-current` Star glyphs in
+ * the `aria-label="5 out of 5 stars"` row, the blockquote and the brand
+ * attribution. Static `.astro`.
+ */
+import Icon from './Icon.astro'
+import { starPaths } from './glyphs'
+---
+
+<section id="testimonial" class="relative overflow-hidden py-20 lg:py-[120px]">
+  <img
+    src="https://picsum.photos/seed/buzz-testimonial/1920/900"
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/70" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <h2 class="font-display text-3xl font-bold uppercase tracking-wide text-white sm:text-4xl">
+      Testimonial
+    </h2>
+    <div
+      class="mt-8 flex items-center justify-center gap-1 text-brand-light"
+      aria-label="5 out of 5 stars"
+    >
+      {[1, 2, 3, 4, 5].map(() => (
+        <Icon paths={starPaths} class="h-5 w-5 fill-current" />
+      ))}
+    </div>
+    <blockquote class="mt-6 font-display text-xl leading-relaxed text-white sm:text-2xl">
+      I have been a client of Buzz for over two years and every visit leaves me looking and feeling
+      my best. The team is professional, friendly, and incredibly skilled.
+    </blockquote>
+    <p class="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-brand-light">
+      Watson, web developer
+    </p>
+  </div>
+</section>

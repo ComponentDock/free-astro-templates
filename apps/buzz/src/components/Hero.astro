@@ -1,0 +1,35 @@
+---
+/**
+ * Hero (`#home`) — full-screen seeded photo under `bg-black/60`, the
+ * level-1 headline, the lorem blurb and the white/brand-border "Appointment"
+ * pill → `#appointment`. Static `.astro`: the reference wires no behaviour.
+ * The pill's class string is the shared ui ButtonLink primary/md `cn()`
+ * merge result (computed with the repo's own `cn()` before this file was
+ * written), so it ships byte-identical to the React reference's markup.
+ */
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-none border border-brand bg-white px-10 uppercase tracking-[0.2em] text-brand transition-colors hover:bg-brand hover:text-white'
+---
+
+<section id="home" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+  <img
+    src="https://picsum.photos/seed/buzz-hero/1920/1080"
+    alt="Barber shaving a client's beard"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+  <div class="relative z-10 max-w-3xl px-4 py-32 text-center sm:px-6">
+    <h1 class="font-display text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl lg:text-6xl">
+      Modern barber shop in center of the city
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim
+      id est laborum. Sed ut perspiciatis unde omnis iste natus error.
+    </p>
+    <div class="mt-10">
+      <a href="#appointment" class={ctaClass}>
+        Appointment
+      </a>
+    </div>
+  </div>
+</section>

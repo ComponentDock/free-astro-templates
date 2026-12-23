@@ -1,0 +1,48 @@
+---
+/**
+ * About (`#about`) — `bg-paper` split: left the seeded 640×720 photo with
+ * the overhanging brand-bordered square (decorative), right the display h2
+ * "About Us", two paragraphs and the `border-l-4 border-brand` opening-hours
+ * strip with the Clock glyph. Static `.astro` — the reference wires no
+ * behaviour.
+ */
+import Icon from './Icon.astro'
+import { clockPaths, clockCircles } from './glyphs'
+---
+
+<section id="about" class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-2">
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/buzz-about/640/720"
+        alt="Barber styling a client in the studio"
+        class="aspect-[8/9] w-full rounded-md object-cover"
+      />
+      <div
+        class="absolute -bottom-4 -left-4 h-24 w-24 rounded-md border-4 border-brand/40 bg-white"
+        aria-hidden="true"
+      ></div>
+    </div>
+    <div>
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">About Us</h2>
+      <p class="mt-6 leading-relaxed text-mist dark:text-gray-400">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+        laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+      <p class="mt-6 leading-relaxed text-mist dark:text-gray-400">
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+        pariatur. Quis ipsum suspendisse ultrices gravida.
+      </p>
+      <div class="mt-8 flex items-center gap-4 border-l-4 border-brand bg-white px-6 py-4 shadow-sm dark:bg-gray-950">
+        <Icon paths={clockPaths} circles={clockCircles} class="h-6 w-6 shrink-0 text-brand" />
+        <p class="text-sm font-bold uppercase tracking-widest text-ink dark:text-white">
+          Opening Hour:{' '}
+          <span class="font-normal normal-case text-mist dark:text-gray-400">
+            10:00 am - 10:00 pm
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

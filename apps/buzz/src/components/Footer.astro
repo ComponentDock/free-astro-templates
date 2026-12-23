@@ -1,0 +1,121 @@
+---
+/**
+ * Footer (`#contact`) — near-black four-column grid: brand block (Scissors
+ * tile in `bg-brand` + "Buzz." wordmark → `#home`, blurb, Clock + hours),
+ * Information and Services link columns, and the fourth column with the
+ * Newsletter island + Follow Us roundels (the reference's inline brand
+ * paths → `#contact`). Then the © bar (year resolved at build time, exactly
+ * as the reference resolves it at render time) and the Component Dock
+ * credit.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from './NewsletterForm'
+import { scissorsPaths, scissorsCircles, clockPaths, clockCircles } from './glyphs'
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const informationLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Contact', href: '#contact' },
+] as const
+
+const serviceLinks = [
+  { label: 'Smooth Shave', href: '#services' },
+  { label: 'Beard Triming', href: '#services' },
+  { label: 'Haircut Styles', href: '#services' },
+] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-[#0d0e0f] text-white">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-4">
+    <div>
+      <a href="#home" class="flex items-center gap-2">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand">
+          <Icon paths={scissorsPaths} circles={scissorsCircles} class="h-5 w-5 text-white" />
+        </span>
+        <span class="font-display text-xl font-bold uppercase tracking-widest">
+          Buzz<span class="text-brand-light">.</span>
+        </span>
+      </a>
+      <p class="mt-6 text-sm leading-relaxed text-gray-400">
+        A modern barber shop in the center of the city. Great cuts, classic shaves, and a chair that
+        always has your name on it.
+      </p>
+      <p class="mt-5 flex items-center gap-2 text-sm text-gray-400">
+        <Icon paths={clockPaths} circles={clockCircles} class="h-4 w-4 text-brand-light" />
+        10:00 am - 10:00 pm
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold uppercase tracking-wide text-brand-light">
+        Information
+      </h3>
+      <ul class="mt-5 space-y-2 text-sm text-gray-400">
+        {informationLinks.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-brand-light">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold uppercase tracking-wide text-brand-light">
+        Services
+      </h3>
+      <ul class="mt-5 space-y-2 text-sm text-gray-400">
+        {serviceLinks.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-brand-light">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold uppercase tracking-wide text-brand-light">
+        Newsletter
+      </h3>
+      <p class="mt-5 text-sm text-gray-400">Stay updated with our latest trends</p>
+      <NewsletterForm client:load />
+      <h3 class="mt-8 font-display text-lg font-bold uppercase tracking-wide text-brand-light">
+        Follow Us
+      </h3>
+      <div class="mt-4 flex items-center gap-3">
+        {socials.map((social) => (
+          <a
+            href="#contact"
+            aria-label={social.label}
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-700 text-gray-400 transition-colors hover:border-brand-light hover:bg-brand-light hover:text-black"
+          >
+            <BrandIcon name={social.name} class="h-4 w-4" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-800 py-5 text-center text-sm text-gray-500">
+    Copyright © {year} All rights reserved | Buzz
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
