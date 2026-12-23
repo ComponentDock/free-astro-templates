@@ -81,11 +81,195 @@
   `apps/clipper`; iteration 157 = `apps/crewcut`; iteration 158 =
   `apps/razor`; iteration 159 = `apps/shear`; iteration 160 =
   `apps/dapper`; iteration 161 = `apps/buzz`; iteration 162 =
-  `apps/taper`; iteration 163 = `apps/rouge`.
-- **Current template:** `apps/rouge` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/taper`; iteration 163 = `apps/rouge`; iteration 164 = `apps/mane`.
+- **Current template:** `apps/mane` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-23, iteration 163 — `apps/rouge`)
+## Last gates (measured 2026-12-23, iteration 164 — `apps/mane`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                                                                  |
+| ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 165 passed, 0 failed (all previous specs + `template-mane`)                                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; mane = 22 files) | 165 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro`/`warning astro` lines in the whole log; 165 `Result (` lines); mane's line `Result (22 files)` 0/0/0 at 18:00:50 (log line 1035) |
+| Lint             | `npx eslint .`                                           | exit 0 inside the gate (`> eslint .` at log line 1995, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                                  |
+| Tests + coverage | `npx vitest run`                                         | 694 test files, 3573/3573 passed; coverage statements 100% (7774/7774), branches 100% (3329/3329), functions 100% (3423/3423), lines 100% (7168/7168), "No files with missing coverage", Duration 512.06s (Start 18:25:12)              |
+| Build            | `npm run build`                                          | exit 0; 165 apps built (165 `page(s) built`); `apps/mane` 1 page → `dist/index.html` (42,274 B) at 18:20:41→18:20:43                                                                                                                    |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 17:44:43` → `GATE_END 18:33:45` (2026-12-23) = **49.0 min**
+— check 17:44:43 → 18:01 for the 165 apps (mane's diagnostics at
+18:00:50; 165 `Result (` lines), lint ~1 min (`> eslint .` at log line
+1995, no diagnostics) → build → 18:20:43 (165 `page(s) built`, mane at
+18:20:41), vitest `Start 18:25:12`, `Duration 512.06s` ending
+18:33:45). The FIRST COMPLETED gate attempt passed — no gate was ever
+weakened, skipped or re-run. Bookkeeping markdown (TEMPLATES.md `[~]` →
+`[x]`, README status, this file) was edited before/during the gate; none
+of the four gates reads those files (the checklist items were already
+`[x]` when the spec was committed and are backed by the measured runs
+below). Standalone re-runs after the gate: `npx eslint .` = exit 0,
+`npx openspec validate --specs` = 165 passed / 0 failed, `npx prettier
+--check` on apps/mane + the spec + TEMPLATES.md + README.md + PIPELINE.md
+= clean, `find apps -path '*/dist/index.html'` = 165, the lockfile
+registers the workspace (`grep -c 'apps/mane' package-lock.json` = 2),
+provenance sweeps `grep -riE 'colorlib|haircare' apps/mane` (excl.
+node_modules/dist/.astro) = **0 hits** / the same sweep over
+`apps/mane/dist` = **0 hits** / filename sweep for `colorlib`/`haircare`
+= **0 files**.
+
+Mane's four test files (**17 tests**): Navbar 4 + BookingForm 3 +
+Glyph 4 = **11 island/unit tests** plus the build-output test (**6
+tests**). The whole mane-scoped suite ran **17/17** with a coverage
+pre-check (`--coverage.include='apps/mane/src/**'`) at **100% ×4**
+(statements 59/59, branches 30/30, functions 19/19, lines 57/57, 4 files
+fully covered, "No files with missing coverage"), re-run clean after
+Prettier reformatted the app (dist rebuilt first — the needles
+unchanged). The build-output test's assertions are pre-measured needles
+against the real `dist/` (a scratch `mane-census.mjs` census ran first:
+title, landmarks, section ids, heading structure, copy counts, island
+chrome states, all fourteen seeds, entity profile, compiled tokens, all
+three static `cn()`-merged button strings) — **16/17 on the first
+execution; the single failure was my own needle corrected against the
+measured dist, never loosened**: the "Get Offer" ButtonLink merge string
+ships **4×** (one identical class string per pricing tier), not 1 →
+**17/17**. Spec-first held: the spec (`69a2d99`) was validated (165
+passed) and committed before any implementation file existed; the island
+tests and the build-output test were committed together with the
+implementation (the build-output test necessarily follows the first
+build). No en-route gate fixes were needed: `astro check` was 0/0/0 on
+the first run (21 files, before the build-output test was added → 22 in
+the gate) and `eslint .` was exit 0 from the start.
+
+Iteration 164 build-output facts (assertions vs. the real `dist/`):
+default-state `<html lang="en">` with no `dark` class (the reference
+persists nothing); title `Mane — Hair Salon Template`; 1 `<header>` /
+1 `<main>` / 1 `<footer>` / **1 `<nav>`** (the island's desktop bar —
+the drawer is client-only, so `aria-label="Mobile"` ships 0); **7
+`<section>`s** with ids `home`, `services`, `booking`, `team`,
+`gallery`, `pricing`, `testimonial` in document order (the footer's
+`#contact` lives on the `<footer>`); 1 `<h1>` ("We are professional care
+for your hair") + 6 `<h2>` (Services Menu · Make an Appointment · Makeup
+Artist · Our gallery · Our Prices · Happy Customer) + 16 `<h3>` (4
+services + 5 members + 4 tiers + Information / Links / Have a Questions?);
+**2 islands** (Navbar / BookingForm, `client:load`, `props="{}"`, one
+named chunk each) with the closed-drawer / default-mode / untouched-form
+SSR states (`aria-expanded="false"` ×1, `>☾<` ×1 / `>☀<` 0, `Open menu`
+×1 / `Close menu` 0, 1 `<form>` / 3 `<input>` / **3 `<label>`** (Name ·
+Email · Phone, each ×1), `noValidate` ×1, `aria-invalid="false"` ×3 /
+`aria-invalid="true"` 0 — React stringifies the boolean, so the untouched
+fields ship `false`; the errors and confirmation are client-only,
+`role="alert"` 0 / `role="status"` 0, `>Book Appointment<`… measured
+`Book Appointment` ×1, all three placeholders ×1 each); **2 inline
+scripts** (island loader + island runtime polyfill — NO head theme
+script: `localStorage` = 0); **14 `<img>` elements** + **14
+`picsum.photos/seed/mane-*` references** in order (hero, service-1..4,
+gallery-1..8, testimonial), `loading="lazy"` **12** (4 services + 8
+gallery), `loading="eager"` 0, `rel="preload"` 0, 0 local `src="/`
+assets, 0 `background-image`; geometry **32 `<svg>` / 43 `<path>` /
+3 `<circle>` / 2 `<rect>`** (30 static + the two island glyphs; circles
+= Scissors ×2 + MapPin, rects = the Mail envelope AND the CalendarCheck
+body — the rect branch is live in ISLAND markup; `fill="currentColor"` ×3
+= the social marks, `fill-current` ×5 = the stars); ONE Google Fonts
+request (Barlow Condensed 300–700 + Poppins 300–600); anchor map
+{`#home` 7, `#booking` 11, `#contact` 5, `#services` 2, `#gallery` 2,
+`#pricing` 2, `#team` 1} + `href="/"` 0, `href="#"` 0, `tel:` 0,
+`mailto:` 0, `target="_blank"` 0; footer credit `More templates at
+<a href="https://www.componentdock.com/"` ×1 with the reference's space;
+copyright `Copyright © … All rights reserved | Mane` (year resolved at
+build time); entities `&amp;` ×1 (the "Haircut &amp; Styling" card
+heading), `&#x27;` 0, `&#39;` 0, `&display=swap` raw ×1; built CSS
+(28,451 B) carries the tan brand (`#bf925b` ×3, `#a3773f` ×2,
+`#d4b183` ×1), plum (`#563b4c` ×2, `#3d2b37` ×1), paper `#f8f9fa`,
+ink `#1a1a1a`, `--color-mist:#999` (lightningcss shortens `#999999`),
+`--font-sans:"Poppins"`, `--font-display:"Barlow Condensed"`, the shared
+indigo (`#6366f1`) **absent**, `Inter` absent, `:where(.dark` ×26
+compiled; the three static ButtonLink `cn()` merge results (hero For Men
+×1, hero For Women ×1, Get Offer ×4) and both island chrome strings
+(Book now, the pill submit) ship verbatim.
+
+Iteration 164 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/mane`: static
+  `.astro` **Hero** (`#home` full-screen seeded 1920×1080 under
+  `bg-black/60`, eyebrow "Welcome to our Salon", h1 "We are professional
+  care for your hair", the blurb, the two `#booking` anchors — For Men
+  (brand pill) / For Women (white outline), class strings computed with
+  the repo's own `cn()`), **Services** (`#services` `bg-paper` — "Services
+  Menu" + eyebrow + FOUR cards (Haircut & Styling / Beard / Makeup / Body
+  Treatment) each with a seeded 600×450 photo, blurb and a "Read more" +
+  ArrowRight → `#booking`), **Booking shell** (`#booking` `bg-paper` —
+  "Make an Appointment" + blurb + the Phone row "Call Us: 012-3456-7890",
+  the white card wrapping the island), **Team** (`#team` — "Makeup
+  Artist" + FIVE initials-roundel cards: Danica Lewis · Nicole Simon ·
+  Cloe Meyer · Rachel Clinton · Dave Buff), **Gallery** (`#gallery` —
+  "Our gallery" + EIGHT seeded 600×700 tiles, `hover:scale-105`),
+  **Pricing** (`#pricing` — "Our Prices" + FOUR tiers, Makeup $54.50
+  ACTIVE in `bg-plum`, Check-glyph feature lists, "Get Offer" → `#booking`
+  ×4), **Testimonials** (`id="testimonial"` full-bleed seeded 1920×900
+  `alt=""` under `bg-plum/90` — "Happy Customer", the 5-star row
+  `aria-label="5 out of 5 stars"` with `fill-current` Stars, the
+  blockquote, "JONT NICOLIN KOOK") and **Footer** (`#contact` `bg-plum`
+  four-column grid: Scissors-roundel "Mane." wordmark → `#home` + blurb,
+  Information ×3 → `#home`, Links ×5, Have a Questions? with
+  MapPin/Phone/Mail rows + the three inline-brand social roundels →
+  `#contact`; © bar with the year; Component Dock credit).
+- Exactly TWO React islands ship, both `client:load`: `Navbar.tsx`
+  (sticky bar — "Mane." wordmark, six section links, the "Book now"
+  shared ui ButtonLink → `#booking` hidden below `lg`, TEXT dark toggle
+  `☾`/`☀` with NO persistence, `lg:hidden` drawer labelled "Mobile" that
+  closes on link click) and `BookingForm.tsx` (the three-field
+  `noValidate` form — reference EMAIL_PATTERN validation → per-field
+  `role="alert"` errors with `aria-invalid`, valid submit → the
+  confirmation replacing the form, the "Book Appointment" shared ui
+  Button with the CalendarCheck glyph). Interactivity policy applied:
+  hero CTAs, Read more links, Get Offer anchors, card hovers, the star
+  row and tier highlights are inert/CSS in the reference — only the
+  navbar and the wired booking form are islands.
+- **Documented deviation (a11y):** the React reference's confirmation
+  block carries no ARIA role; the spec (committed first) requires
+  `role="status"` on it, so the island ships `role="status"` on the
+  confirmation div — same copy, same swap behaviour. `role="alert"` on
+  the per-field errors matches the reference exactly.
+- One copy adaptation (docs/replication.md permits paraphrase): the meta
+  description says "…built with Astro, Tailwind CSS, and TypeScript"
+  (the React reference names its own stack); measured `built with Astro,
+Tailwind CSS, and TypeScript` ×1 in the built HTML.
+- Tokens `@theme static`: brand `#bf925b` / dark `#a3773f` / light
+  `#d4b183`, plum `#563b4c` / dark `#3d2b37`, paper `#f8f9fa`, ink
+  `#1a1a1a`, mist `#999999` (shipped as `#999` by lightningcss), the
+  identical `--color-primary-50…900` tan scale redeclared AFTER the
+  shared `tokens.css` import (later `@theme` wins — shared indigo
+  absent), **Poppins fills `--font-sans` with `--font-display: 'Barlow
+Condensed'`** in one Google Fonts link
+  (`Barlow+Condensed:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600`).
+  The two hero pills and the Get Offer anchor were computed with the
+  repo's own `cn()` (scratch `mane-merge2.mjs`) so they are
+  byte-identical to the React reference's `cn(...)` results by
+  construction; the islands import the real `Button`/`ButtonLink` from
+  `packages/ui`.
+- **11 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays):
+  islands render Menu / X (Navbar) and CalendarCheck / CircleCheckBig
+  (BookingForm) through `Glyph.tsx`; static bands render
+  ArrowRight (services), Check (pricing), Star (testimonial), Phone
+  (booking shell) and Scissors / MapPin / Mail (footer) through
+  `Icon.astro`; the 3 social marks are
+  the reference's inline brand paths in `BrandIcon.astro`. Circles AND
+  rects are live in real markup (Scissors ×2 + MapPin = 3 circles; Mail
+  envelope + the CalendarCheck body = 2 rects — the latter inside island
+  markup); no icon package ships (`grep lucide apps/mane/package.json` =
+  0).
+- React 19 deprecation trap avoided: submit typed
+  `SubmitEvent<HTMLFormElement>` (no `FormEvent` anywhere) — `astro
+check` stayed at 0/0/0 including hints; the app-local
+  `src/test/setup.ts` imports `@testing-library/jest-dom/vitest` (taper
+  pattern) so jest-dom matcher types resolve.
+- Bookkeeping: spec `openspec/specs/template-mane` (15 requirements /
+  20 scenarios / 21-item checklist all `[x]`); TEMPLATES.md — "Haircare"
+  line 199 → `[x]`; README → 2928 total · done 201 · wip 0 · todo 2727;
+  PIPELINE.md → iteration 164.
+
+## Previous gates (measured 2026-12-23, iteration 163 — `apps/rouge`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                     |
 | ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -12957,13 +13141,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Barcut** → `apps/dapper` (react demo: componentdock-demo-dapper.surge.sh)
-2. **Br** → `apps/buzz` (react demo: componentdock-demo-buzz.surge.sh)
-3. **Brber** → `apps/taper` (react demo: componentdock-demo-taper.surge.sh)
+1. **Hairsal** → `apps/tressly` (react demo: componentdock-demo-tressly.surge.sh)
+2. **Hairsalone** → `apps/snip` (react demo: componentdock-demo-snip.surge.sh)
+3. **Hipstyle** → `apps/stylely` (react demo: componentdock-demo-stylely.surge.sh)
 
-2,732 entries not started (README status: total 2928 · done 196 ·
-wip 0 · todo 2732 — measured from `node scripts/readme-status.mjs`
-after marking Barberz done). Duplicate source lines stay
+2,727 entries not started (README status: total 2928 · done 201 ·
+wip 0 · todo 2727 — measured from `node scripts/readme-status.mjs`
+after marking Haircare done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;
