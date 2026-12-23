@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 156 (2026-12-23). Iteration 0 = bootstrap (reference port
+- **Iteration:** 157 (2026-12-23). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -78,11 +78,113 @@
   `apps/roadly`; iteration 151 = `apps/rently`; iteration 152 =
   `apps/fixly`; iteration 153 = `apps/drively`; iteration 154 =
   `apps/gearly`; iteration 155 = `apps/clutch`; iteration 156 =
-  `apps/clipper`.
-- **Current template:** `apps/clipper` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/clipper`; iteration 157 = `apps/crewcut`.
+- **Current template:** `apps/crewcut` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-22→23, iteration 156 — `apps/clipper`)
+## Last gates (measured 2026-12-23, iteration 157 — `apps/crewcut`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                    |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 158 passed, 0 failed (all previous specs + `template-crewcut`)                                                                                                                                            |
+| Astro check      | `npm run check` (`astro check` per app; crewcut = 23 files) | 158 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts` lines in the whole log); crewcut's line = `Result (23 files)` 0/0/0 at 01:40:32                                  |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate (`> eslint .` at log line 1910, no diagnostics; the run continued straight to build) + standalone re-run exit 0, empty output                                                      |
+| Tests + coverage | `npx vitest run`                                            | 663 test files, 3446/3446 passed; coverage statements 100% (7426/7426), branches 100% (3181/3181), functions 100% (3281/3281), lines 100% (6837/6837), "No files with missing coverage", Duration 477.31s |
+| Build            | `npm run build`                                             | exit 0; 158 apps built (158 `page(s) built`); `apps/crewcut` 1 page → `dist/index.html` (46,446 B) at 02:05:56→02:05:58                                                                                   |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 01:34:32` → `GATE_END 02:20:31` (2026-12-23) = **46.0 min**
+— check 01:34 → 02:03 for the 158 apps (crewcut's diagnostics at
+01:40:32, the lockfile change re-triggering Vite re-optimization per app
+as usual), lint ~1 min → build ~02:03 → 02:12, vitest `Duration
+477.31s` ending ~02:20). The FIRST COMPLETED gate attempt passed — no
+gate was ever weakened, skipped or re-run. Bookkeeping markdown
+(TEMPLATES.md `[~]` → `[x]`, README status, this file, the spec's
+verification checklist) was edited after the gate; none of the four
+gates reads those files. Standalone re-runs after the gate:
+`npx eslint .` = exit 0, `npx openspec validate --specs` = 158 passed /
+0 failed, `npx prettier --check` on apps/crewcut + the spec +
+TEMPLATES.md + README.md + PIPELINE.md = clean, `find apps -path
+'*/dist/index.html'` = 158, the lockfile registers the workspace
+(`grep -c 'apps/crewcut' package-lock.json` = 2), provenance sweeps
+`grep -riE 'colorlib' apps/crewcut` (excl. node_modules/dist/.astro) =
+**0 hits** / the same sweep over `apps/crewcut/dist` = **0 hits** /
+filename sweep for `colorlib`/`barber` = **0 files**.
+
+Crewcut's five test files (**21 tests**): Glyph 4 + Navbar 5 +
+Contact 3 + Newsletter 3 = **15 island/unit tests** plus the
+build-output test (**6 tests**). The whole crewcut-scoped suite ran
+**21/21** with a coverage pre-check
+(`--coverage.include='apps/crewcut/src/**'`) at **100% ×4**
+(statements 85/85, branches 32/32, functions 27/27, lines 81/81, 5
+files fully covered, "No files with missing coverage"). The
+build-output test's assertions are pre-measured needles against the
+real `dist/` (title, landmarks, section ids, heading structure, copy,
+contact columns, footer widgets, island chrome states, 12 photography
+seeds, compiled tokens incl. the minifier-shortened `#222`/`#777`) —
+all passed on the first execution. Spec-first held: the spec commit
+precedes the implementation commit; the island tests and the
+build-output test were committed together with the implementation (the
+build-output test necessarily follows the first build).
+
+Iteration 157 build-output facts (assertions vs the real `dist/`):
+light-first `<html lang="en">` with no `dark` class; title `Crewcut —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop bar — the drawer is client-only, so
+its `aria-label="Mobile"` markup exists only after hydration); **8
+`<section>`s** with ids `home`, `service`, `team`, `price`, `contact`
+(Gallery/Features/About carry none); 1 `<h1>` + 6 `<h2>` + 24 `<h3>`;
+**3 islands** (Navbar/Contact/Newsletter, `client:load`, `props="{}"`,
+one named chunk each) with the closed-drawer/unvalidated-form SSR
+states (`aria-expanded="false"` ×1, `noValidate` ×1,
+`aria-invalid="false"` ×4, zero error/confirmation strings); **12
+`picsum.photos/seed/crewcut-*` `<img>` elements** (hero, gallery ×6,
+about, team ×4) with authored alt text, 0 local `src="/"`; ONE Google
+Fonts request (Poppins 400–900); footer credit links
+`https://www.componentdock.com/` branded "Component Dock"; externals =
+fonts.googleapis.com / fonts.gstatic.com / picsum.photos /
+www.componentdock.com only; compiled stylesheet carries `#f61daf`,
+`#691cff`, `#222`, `#777`, `#f9f9ff`, the four accent hues
+(`#4cd3e3`/`#38a4ff`/`#f4e700`/`#f44a40`) and `:where(.dark`.
+
+Iteration 157 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/crewcut`:
+  static `.astro` **Banner** (`#home` pink→purple gradient, headline
+  "HairStyle is a Must try Fashion for all Occasion", white "View More
+  Changes" pill → `#service`), **Services** (`#service`, 4 cards with
+  the four accent hues), **Gallery** (6-photo strip, "Upper Cutting"
+  hover caption via pure CSS), **Features** (6 cards on paper), **About**
+  (heading + "See Details" + play roundel), **Team** (`#team`, 4
+  members), **Pricing** (`#price`, £199/£399/£499, inert "Purchase
+  Plan" buttons) and **Footer** (About Us / Newsletter / Follow Us +
+  © bar). Exactly THREE React islands ship, all `client:load`:
+  `Navbar.tsx` (dark flip toggling `.dark` on `<html>` with NO
+  persistence + mobile drawer), `Contact.tsx` (zod-validated form) and
+  `Newsletter.tsx` (footer form, embedded in `Footer.astro`).
+- Interactivity policy applied: the About play roundel and the Pricing
+  "Purchase Plan" button are plain controls with no reference
+  behaviour, so they stay static markup; only the footer's newsletter
+  form — not the whole footer — is islanded.
+- zod v4 / React 19 deprecation traps avoided: `z
+.string().min(1,…).pipe(z.email({ message }))` for the two-message
+  email rule, `z.flattenError()` instead of `.flatten()`, and
+  `SubmitEvent` instead of the deprecated `FormEvent` — `astro check`
+  stayed at 0/0/0 **including hints** (an earlier draft measured 6
+  hints and was fixed before the gate, not silenced).
+- `glyphs.ts` holds **19 lucide geometries** (v1.48.0) extracted from
+  the reference's `lucide-react` modules (Menu, X, ArrowRight,
+  Scissors, Droplets, Hand, Sparkles, Award, ShieldCheck,
+  HeartHandshake, Wrench, ThumbsUp, Play, Check, Send, MapPin, Phone,
+  Mail, Headphones) as plain strings; circle/rect nodes (Scissors'
+  handles, Sparkles'/Award's circles, MapPin's dot, Mail's envelope)
+  ship through the `circles`/`rects` branches of `Icon.astro` and
+  `Glyph.tsx`; the three social marks are the reference's INLINE brand
+  paths (lucide ships no brand glyphs); no icon package ships with this
+  app (`grep lucide apps/crewcut/package.json` = 0).
+
+## Previous gates (measured 2026-12-22→23, iteration 156 — `apps/clipper`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                     |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -11974,13 +12076,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Hvac** → `apps/clutch` (react demo: componentdock-demo-clutch.surge.sh)
-2. **Alotan** → `apps/clipper` (react demo: componentdock-demo-clipper.surge.sh)
-3. **Barber** → `apps/crewcut` (react demo: componentdock-demo-crewcut.surge.sh)
+1. **Barbero** → `apps/razor` (react demo: componentdock-demo-razor.surge.sh)
+2. **Barberz** → `apps/shear` (react demo: componentdock-demo-shear.surge.sh)
+3. **Barcut** → `apps/dapper` (react demo: componentdock-demo-dapper.surge.sh)
 
-2,737 entries not started (README status: total 2928 · done 191 ·
-wip 0 · todo 2737 — measured from `node scripts/readme-status.mjs`
-after marking Dreams done). Duplicate source lines stay
+2,734 entries not started (README status: total 2928 · done 194 ·
+wip 0 · todo 2734 — measured from `node scripts/readme-status.mjs`
+after marking Barber done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;
