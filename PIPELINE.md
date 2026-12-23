@@ -79,11 +79,161 @@
   `apps/fixly`; iteration 153 = `apps/drively`; iteration 154 =
   `apps/gearly`; iteration 155 = `apps/clutch`; iteration 156 =
   `apps/clipper`; iteration 157 = `apps/crewcut`; iteration 158 =
-  `apps/razor`; iteration 159 = `apps/shear`.
-- **Current template:** `apps/shear` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/razor`; iteration 159 = `apps/shear`; iteration 160 =
+  `apps/dapper`.
+- **Current template:** `apps/dapper` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-23, iteration 159 — `apps/shear`)
+## Last gates (measured 2026-12-23, iteration 160 — `apps/dapper`)
+
+| Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                            | 161 passed, 0 failed (all previous specs + `template-dapper`)                                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; dapper = 24 files) | 161 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro` lines in the whole log); dapper's line = `Result (24 files)` 0/0/0 at 08:27:46                                      |
+| Lint             | `npx eslint .`                                             | exit 0 inside the gate (`> eslint .` at log line 1947, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                           | 676 test files, 3503/3503 passed; coverage statements 100% (7566/7566), branches 100% (3243/3243), functions 100% (3344/3344), lines 100% (6969/6969), "No files with missing coverage", Duration 482.96s (Start 08:58:42) |
+| Build            | `npm run build`                                            | exit 0; 161 apps built (161 `page(s) built`); `apps/dapper` 1 page → `dist/index.html` (43,417 B) at 08:52:18→08:52:19                                                                                                     |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 08:20:49` → `GATE_END 09:06:46` (2026-12-23) = **46.0 min**
+— check 08:20:49 → 08:49:29 for the 161 apps (dapper's diagnostics at 08:27:46,
+the lockfile change re-triggering Vite re-optimization per app as usual;
+161 `Result (` lines, last at 08:49:29), lint ~1 min (`> eslint .` at log line 1947 at
+08:49:29, no diagnostics) → build 08:50:35 → 08:58:41 (161 `page(s)
+built`, dapper at 08:52:18→08:52:19), vitest `Start 08:58:42`,
+`Duration 482.96s` ending 09:06:46).
+The FIRST COMPLETED gate attempt passed — no gate was ever weakened,
+skipped or re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`,
+README status, this file, the spec's verification checklist) was edited
+after the gate; none of the four gates reads those files. Standalone
+re-runs after the gate: `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 161 passed / 0 failed, `npx prettier --check` on apps/dapper +
+the spec + TEMPLATES.md + README.md + PIPELINE.md = clean, `find apps
+-path '*/dist/index.html'` = 161, the lockfile registers the workspace
+(`grep -c 'apps/dapper' package-lock.json` = 2), provenance sweeps
+`grep -riE 'colorlib|barcut' apps/dapper` (excl. node_modules/dist/.astro)
+= **0 hits** / the same sweep over `apps/dapper/dist` = **0 hits** /
+filename sweep for `colorlib`/`barcut` = **0 files**.
+
+Dapper's five test files (**21 tests**): Navbar 5 + Catalogue 4 +
+NewsletterForm 2 + Glyph 4 = **15 island/unit tests** plus the
+build-output test (**6 tests**). The whole dapper-scoped suite ran
+**21/21 on its first execution** with a coverage pre-check
+(`--coverage.include='apps/dapper/src/**'`) at **100% ×4** (statements
+38/38, branches 16/16, functions 22/22, lines 36/36, 5 files fully
+covered, "No files with missing coverage"). The build-output test's
+assertions are pre-measured needles against the real `dist/` (a scratch
+`dapper-census.mjs` census ran first: title, landmarks, section ids,
+heading structure, copy counts, island chrome states, 12 photography
+seeds, entity profile, compiled tokens) — all passed on the first
+execution. Spec-first held: the spec (`dffeda4`) was written and
+committed before any implementation file existed; the island tests and the
+build-output test were committed together with the implementation
+(`12e6c43`) (the build-output test necessarily follows the first build).
+
+Iteration 160 build-output facts (assertions vs the real `dist/`):
+light-first `<html lang="en">` with no `dark` class; title `Dapper —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop bar — the drawer is client-only, so its
+`aria-label="Mobile"` markup exists only after hydration); **8
+`<section>`s** with ids in document order `home`, `about`, `services`,
+`gallery`, `barbers`, `testimonials`, `pricing`, `blog` (the footer's
+`#contact` id lives on the `<footer>`); 1 `<h1>` + 6 `<h2>` + 18 `<h3>`;
+**3 islands** (Navbar/Catalogue/NewsletterForm, `client:load`,
+`props="{}"`, one named chunk each) with the closed-drawer/light-default
+SSR states (`aria-expanded="false"` ×1, `>☾<` ×1 / `>☀<` 0, `Open menu`
+×1 / `Close menu` 0, `role="tab"` ×4 with `aria-selected="true"` ×1 —
+Shaving — and the four default styles present while `Modern Fade`/
+`Pompadour`/`Grey Blending` = 0, `<form>` ×1 with one `required` `<input>`
+
+- `aria-label="Subscribe"` + `>Send<`, `noValidate` 0, `aria-invalid` 0);
+  **2 inline scripts** (island loader + island runtime polyfill — NO head
+  theme script: `localStorage` = 0); **12 `<img>` elements** + **13
+  `picsum.photos/seed/dapper-*` references** (the extra is Astro's single
+  `<link rel="preload" as="image">` for the island's catalogue plate); 0
+  local `src="/` assets, 0 `loading="lazy"`; geometry **22 `<svg>` / 58
+  `<path>` / 2 `<circle>` / 4 `<rect>`** (21 static + the island
+  hamburger; `fill="currentColor"` ×3 — the social marks; the CalendarDays
+  rect ships ×4 posts, the Scissors circles ×1); ONE Google Fonts request
+  (Playfair Display 400–800 + Roboto 400/500/700); anchor map `{#home 4,
+#about 3, #services 3, #barbers 3, #blog 2, #pricing 2, #contact 4,
+#gallery 1}` + `href="/" 0`, `href="#" 0`, `tel:` 0, `mailto:` 0,
+  `target="_blank"` 0; footer credit `More templates at <a
+href="https://www.componentdock.com/"` ×1 with the reference's space;
+  copyright `Copyright © … All rights reserved | Dapper` (year resolved at
+  build time); entities `&amp;` ×4 (three plan titles + the interpolated
+  `Spa &amp; Makeup Specialist` role), `&#39;` 0, `&display=swap` raw ×1;
+  built CSS (32,035 B) carries the gold brand (`#ba9236` ×3, `#9a7a2e` ×2,
+  `#fdc136`), ink `#222222`, mist `--color-mist:#777` (minified), paper
+  `#f9f9ff`, `--font-sans:"Roboto"` and `--font-display:"Playfair
+Display"`, the shared indigo (`#6366f1`/`#4f46e5`) **absent**, `Inter`
+  absent, `:where(.dark` ×26 compiled; the hero and about static pills ship
+  the shared ButtonLink primary/md `cn()` merge results verbatim (`px-8`
+  string ×2 — hero + the island's own pill, `px-9` string ×1) and
+  `bg-primary-600` loses to the gradient (0 in the HTML).
+
+Iteration 160 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/dapper`: static
+  `.astro` **Hero** (`#home` full-screen photo under `bg-black/50`, gold
+  eyebrow "For All Occasion", h1 "HairStyle is a Must Try Fashion", lorem
+  blurb, gold-gradient pill "Watch Intro Video" → `#about`), **About**
+  (`#about` split — h2 "We Believe that Interior beauty Lasts Long", pill
+  → `#services`, seeded 640×720 photo with `border-4 border-brand/40` and
+  the overhanging `bg-paper` square at `-bottom-4 -left-4`), **Services**
+  (`#services`, `bg-paper`, "What We Can Do for You" + FOUR photo cards —
+  Stylish Hair Cutting / Quality Gel Shave / Beard Trimming / Executive
+  Wash with the `bg-black/60` foot and CSS zoom), **Team** (`#barbers`,
+  three white cards PB / NH / GH with gold-gradient initials discs),
+  **Testimonials** (`#testimonials`, seeded 1920×900 under `bg-black/70`,
+  five `fill-current` stars in the `aria-label="5 out of 5 stars"` row,
+  the blockquote, "Fanny Spencer"), **Pricing** (`#pricing`, "Choose Your
+  Package", three plans $79.00/$89.00/$99.00 × 5 items, the Premium card
+  featured `bg-[#222222]`, inert "Order Now" buttons), **Blog** (`#blog`,
+  four cards 800×500 with the CalendarDays · MessageCircle · Heart meta
+  row "13th Dec · 15 · 04") and **Footer** (`#contact`: Scissors tile +
+  "Dapper." → `#home`, About Me blurb, Quick Links, the Newsletter
+  island, Follow Me with 3 inline brand roundels, © bar, Component Dock
+  credit). Exactly THREE React islands ship, all `client:load`:
+  `Navbar.tsx` (sticky `bg-white/90` bar, 8-link desktop bar, dark flip
+  toggling `.dark` on `<html>` with NO persistence, `lg:hidden` drawer)
+  and `Catalogue.tsx` (the WHOLE `#gallery` band — photo plate, tablist
+  with 4 pills, active style list, the shared ButtonLink "View Gallery..." →
+  `#barbers`) and `NewsletterForm.tsx` (footer email + Send, submit
+  prevented — exactly the reference's wired behaviour).
+- Interactivity policy applied: the tab UI is genuine `useState`
+  behaviour in the reference → islanded whole-band (precedent: drively's
+  Offer / clutch's CarSearch); the pricing buttons, card hovers and every
+  static band are inert — islanding them would ship JS the design does
+  not need.
+- Tokens `@theme static`: brand gold `#ba9236` / `--color-brand-dark`
+  `#9a7a2e` / `--color-brand-light` `#fdc136`, paper `#f9f9ff`, ink
+  `#222222`, mist `#777777`, the `--color-primary-50…900` gold scale;
+  **Playfair Display fills `--font-display`, Roboto fills `--font-sans`**
+  in one Google Fonts link
+  (`Playfair+Display:wght@400;500;600;700;800&family=Roboto:wght@400;500;700`).
+  The two static pill class strings (hero `px-8`, about `px-9`) were
+  computed with the repo's own `cn()` (scratch `dapper-merge.mjs`) so they
+  are byte-identical to the React reference's `cn(...)` results by
+  construction; the Catalogue island imports the real `ButtonLink` from
+  `packages/ui`.
+- **7 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays): islands
+  render Menu / X (Navbar) through `Glyph.tsx`; static bands render Star
+  (testimonial row ×5), CalendarDays / MessageCircle / Heart (blog meta)
+  and Scissors (footer tile) through `Icon.astro`; the 3 social marks are
+  the reference's inline brand paths in `BrandIcon.astro`. Circles AND
+  rects are live in real markup (Scissors' two handles, the CalendarDays
+  18×18 rx=2 body ×4 posts); no icon package ships (`grep lucide
+apps/dapper/package.json` = 0).
+- Bookkeeping: spec `openspec/specs/template-dapper` (15 requirements /
+  19 scenarios / 23-item checklist all `[x]`); TEMPLATES.md — "Barcut"
+  line 195 → `[x]` (its duplicate at 214 stays `[ ]` per the duplicate
+  rule); README → 2928 total · done 197 · wip 0 · todo 2731;
+  PIPELINE.md → iteration 160.
+
+## Previous gates (measured 2026-12-23, iteration 159 — `apps/shear`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                     |
 | ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -384,26 +384,26 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Dapper", a Home link to `#home`, the seven other section links, and a dark-mode toggle
-- [ ] Dark mode toggle — toggles `.dark` on the document root and persists nothing
-- [ ] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
-- [ ] Photo hero — level-1 headline "HairStyle is a Must Try Fashion", eyebrow "For All Occasion", "Watch Intro Video" → `#about`, seeded photo under `bg-black/50`
-- [ ] About split — heading "We Believe that Interior beauty Lasts Long", "Learn More" → `#services`, bordered seeded photo with the overhanging square
-- [ ] Services — heading "What We Can Do for You", four photo cards
-- [ ] Style catalogue — heading "Select Your Style", four tabs with Shaving default, tab switching swaps the list, "View Gallery..." → `#barbers`
-- [ ] Barbers — heading "We Have All Famous Barbers", three cards with initials discs
-- [ ] Testimonials — five stars "5 out of 5 stars", the blockquote, "Fanny Spencer"
-- [ ] Pricing — heading "Choose Your Package", three plans ($79.00/$89.00/$99.00) with the featured dark card, inert "Order Now"
-- [ ] Blog — heading "Latest From Blog", four post cards with meta rows
-- [ ] Footer — black background, brand/Quick Links/Newsletter/Follow Me columns, inline brand socials, © bar with the year
-- [ ] Newsletter island — submit prevented, input keeps its value
-- [ ] Page composition — navbar, all bands in main, footer in contentinfo, title "Dapper — Barber Shop Template"
-- [ ] Three islands — exactly three `client="load"` islands (Navbar, Catalogue, NewsletterForm); every other band static `.astro`
-- [ ] Photography — twelve seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
-- [ ] Tokens — gold brand `#ba9236` / `#9a7a2e` / `#fdc136`, paper `#f9f9ff`, ink `#222222`, mist `#777777`, Playfair Display + Roboto
-- [ ] Icons — 7 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/dapper` in package-lock.json)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Dapper", a Home link to `#home`, the seven other section links, and a dark-mode toggle
+- [x] Dark mode toggle — toggles `.dark` on the document root and persists nothing
+- [x] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
+- [x] Photo hero — level-1 headline "HairStyle is a Must Try Fashion", eyebrow "For All Occasion", "Watch Intro Video" → `#about`, seeded photo under `bg-black/50`
+- [x] About split — heading "We Believe that Interior beauty Lasts Long", "Learn More" → `#services`, bordered seeded photo with the overhanging square
+- [x] Services — heading "What We Can Do for You", four photo cards
+- [x] Style catalogue — heading "Select Your Style", four tabs with Shaving default, tab switching swaps the list, "View Gallery..." → `#barbers`
+- [x] Barbers — heading "We Have All Famous Barbers", three cards with initials discs
+- [x] Testimonials — five stars "5 out of 5 stars", the blockquote, "Fanny Spencer"
+- [x] Pricing — heading "Choose Your Package", three plans ($79.00/$89.00/$99.00) with the featured dark card, inert "Order Now"
+- [x] Blog — heading "Latest From Blog", four post cards with meta rows
+- [x] Footer — black background, brand/Quick Links/Newsletter/Follow Me columns, inline brand socials, © bar with the year
+- [x] Newsletter island — submit prevented, input keeps its value
+- [x] Page composition — navbar, all bands in main, footer in contentinfo, title "Dapper — Barber Shop Template"
+- [x] Three islands — exactly three `client="load"` islands (Navbar, Catalogue, NewsletterForm); every other band static `.astro`
+- [x] Photography — twelve seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
+- [x] Tokens — gold brand `#ba9236` / `#9a7a2e` / `#fdc136`, paper `#f9f9ff`, ink `#222222`, mist `#777777`, Playfair Display + Roboto
+- [x] Icons — 7 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/dapper` in package-lock.json)
