@@ -1,0 +1,72 @@
+---
+/**
+ * Services (`#services`, static band): `bg-gray-950` — the "Our Services"
+ * heading + blurb, then SIX cards, each with its lucide glyph in a
+ * `bg-rouge-600` roundel (Scissors / Flower2 / Sparkles / Brush / Gem /
+ * Waves through Icon.astro), the h3 name and the blurb; the card hover is
+ * CSS (`hover:border-rouge-400/60`).
+ */
+import Icon from './Icon.astro'
+import {
+  brushPaths,
+  flowerCircles,
+  flowerPaths,
+  gemPaths,
+  scissorsCircles,
+  scissorsPaths,
+  sparklesCircles,
+  sparklesPaths,
+  wavesPaths,
+} from './glyphs'
+
+const services = [
+  {
+    name: 'Hair Dressing',
+    blurb: 'Cuts, colors and styling by master stylists.',
+    paths: scissorsPaths,
+    circles: scissorsCircles,
+  },
+  {
+    name: 'Zen Massage',
+    blurb: 'Deep relaxation with pressure-point therapy.',
+    paths: flowerPaths,
+    circles: flowerCircles,
+  },
+  {
+    name: 'Manicure & Pedicure',
+    blurb: 'Nail care that finishes every look.',
+    paths: sparklesPaths,
+    circles: sparklesCircles,
+  },
+  { name: 'Make Up', blurb: 'Event-ready looks for any occasion.', paths: brushPaths, circles: [] },
+  { name: 'Tanning Bed', blurb: 'A sun-kissed glow, year round.', paths: gemPaths, circles: [] },
+  {
+    name: 'Spa Treatments',
+    blurb: 'Rejuvenating rituals for body and mind.',
+    paths: wavesPaths,
+    circles: [],
+  },
+] as const
+---
+
+<section id="services" class="bg-gray-950 py-20 text-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-sans text-4xl font-bold uppercase tracking-wide">Our Services</h2>
+      <p class="mx-auto mt-4 max-w-xl text-white/70">
+        Everything you need to look and feel your best — under one roof.
+      </p>
+    </div>
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <li class="rounded-2xl border border-white/10 bg-white/5 p-8 transition-colors hover:border-rouge-400/60">
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-rouge-600 text-white">
+            <Icon paths={service.paths} circles={service.circles} class="h-6 w-6" />
+          </span>
+          <h3 class="mt-6 font-sans text-xl font-bold uppercase tracking-wide">{service.name}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-white/70">{service.blurb}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

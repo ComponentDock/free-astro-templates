@@ -1,0 +1,54 @@
+---
+/**
+ * Page shell — one Google Fonts link (Jost fills `--font-sans` with
+ * Montserrat as fallback, as the reference does), the static document
+ * title, and the section composition. The page ships the reference's
+ * default state (no `dark` class) and the Navbar island toggles the class
+ * on click — the reference persists NO preference, so no inline head theme
+ * script ships. Exactly TWO React islands ship, both client:load: Navbar
+ * (dark flip + drawer) and AppointmentForm (footer booking form with
+ * validation + thank-you swap). Hero, Intro, Services, Testimonials,
+ * Brands and the Footer shell are static `.astro` — the reference wires no
+ * behaviour to any of them (the card hovers and stat cards are CSS), so
+ * islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Intro from '../components/Intro.astro'
+import Services from '../components/Services.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Brands from '../components/Brands.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Rouge — Beauty Salon Template'
+const description =
+  'Rouge — a bold beauty salon template with photo-driven sections, hot-pink accents and an appointment booking form, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-gray-950 font-sans text-white">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <Intro />
+      <Services />
+      <Testimonials />
+      <Brands />
+    </main>
+    <Footer />
+  </body>
+</html>

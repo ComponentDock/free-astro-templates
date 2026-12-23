@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): hot-pink accents
+   (#e22b63, hover #c11c4f, light #f36d99) on dark section bgs
+   (gray-950 / ink #1e1e1e), all re-declared 1:1, plus the identical
+   `--color-primary-50…900` pink scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: Jost fills `--font-sans`
+   with Montserrat as body fallback, in one Google Fonts link
+   (Jost:wght@400;500;600;700&family=Montserrat:wght@400;500;600). */
+@theme static {
+  --color-rouge-50: #fef2f6;
+  --color-rouge-100: #fde5ee;
+  --color-rouge-200: #fbcbdc;
+  --color-rouge-300: #f8a1bf;
+  --color-rouge-400: #f36d99;
+  --color-rouge-500: #ea4278;
+  --color-rouge-600: #e22b63;
+  --color-rouge-700: #c11c4f;
+  --color-rouge-800: #a11b45;
+  --color-rouge-900: #861b3e;
+
+  --color-primary-50: #fef2f6;
+  --color-primary-100: #fde5ee;
+  --color-primary-200: #fbcbdc;
+  --color-primary-300: #f8a1bf;
+  --color-primary-400: #f36d99;
+  --color-primary-500: #ea4278;
+  --color-primary-600: #e22b63;
+  --color-primary-700: #c11c4f;
+  --color-primary-800: #a11b45;
+  --color-primary-900: #861b3e;
+
+  /* Ink — dark text (#1e1e1e from the original). */
+  --color-ink: #1e1e1e;
+
+  --font-sans: 'Jost', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

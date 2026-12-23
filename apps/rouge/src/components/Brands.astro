@@ -1,0 +1,18 @@
+---
+/**
+ * Brands (static strip, NO id — the reference authors `aria-label="Brands"`
+ * instead): FIVE text marks in `tracking-[0.3em]`, no logo assets (the
+ * reference recreates the logo carousel as styled text too).
+ */
+const brands = ['BELLA', 'VELOUR', 'LUMIÈRE', 'CHIC', 'AURA'] as const
+---
+
+<section aria-label="Brands" class="border-y border-white/10 bg-gray-950 py-10">
+  <ul class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-12 gap-y-6 px-4 sm:px-6">
+    {brands.map((brand) => (
+      <li class="font-sans text-xl font-bold uppercase tracking-[0.3em] text-white/60 transition-colors hover:text-rouge-300">
+        {brand}
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,127 @@
+---
+/**
+ * Footer (`#contact`, static + ONE island): `bg-ink` four-column grid —
+ * brand block ("Rouge." wordmark → `#home`, blurb, MapPin / Phone / Mail
+ * rows), Our Services links, Contact hours with the CalendarDays row, and
+ * the Make an appointment column with the AppointmentForm island. Then the
+ * bottom bar (© year resolved at build time, exactly as the reference
+ * resolves it at render time + the three social roundels with the
+ * reference's inline brand paths → `#contact`) and the Component Dock
+ * credit.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+import AppointmentForm from './AppointmentForm'
+import {
+  calendarPaths,
+  calendarRects,
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+} from './glyphs'
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const services = ['Hair Dressing', 'Spa Treatments', 'Manicure & Pedicure'] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="relative bg-ink text-white">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-4">
+    <div>
+      <a href="#home" class="font-sans text-2xl font-bold uppercase tracking-widest text-white">
+        Rouge<span class="text-rouge-400">.</span>
+      </a>
+      <p class="mt-5 text-sm leading-relaxed text-white/70">
+        In vitae nisi aliquam, scelerisque leo a, volutpat sem — a beauty salon experience crafted
+        around you.
+      </p>
+      <ul class="mt-6 space-y-3 text-sm text-white/70">
+        <li class="flex items-center gap-3">
+          <Icon
+            paths={mapPinPaths}
+            circles={mapPinCircles}
+            class="h-4 w-4 shrink-0 text-rouge-400"
+          />
+          34 Street Name, City Name Here, United States
+        </li>
+        <li class="flex items-center gap-3">
+          <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-rouge-400" />
+          +564 7885 3222
+        </li>
+        <li class="flex items-center gap-3">
+          <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-rouge-400" />
+          webmaster@free-templates.cc
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-sans text-lg font-bold uppercase tracking-wide">Our Services</h3>
+      <ul class="mt-5 space-y-2 text-sm text-white/70">
+        {services.map((serviceName) => (
+          <li>
+            <a
+              href="#services"
+              class="transition-colors hover:text-rouge-300"
+              aria-label={serviceName}
+            >
+              {serviceName}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-sans text-lg font-bold uppercase tracking-wide">Contact</h3>
+      <ul class="mt-5 space-y-2 text-sm text-white/70">
+        <li>Monday – Saturday: 9:00 – 20:00</li>
+        <li>Sunday: 10:00 – 16:00</li>
+        <li class="flex items-center gap-3">
+          <Icon
+            paths={calendarPaths}
+            rects={calendarRects}
+            class="h-4 w-4 shrink-0 text-rouge-400"
+          />
+          Bookings by appointment
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-sans text-lg font-bold uppercase tracking-wide">Make an appointment</h3>
+      <AppointmentForm client:load />
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-5 sm:flex-row sm:px-6">
+      <p class="text-sm text-white/60">Copyright © {year} All rights reserved | Rouge</p>
+      <div class="flex items-center gap-3">
+        {socials.map((social) => (
+          <a
+            href="#contact"
+            aria-label={social.label}
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-rouge-400 hover:bg-rouge-600 hover:text-white"
+          >
+            <BrandIcon name={social.name} class="h-4 w-4" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
