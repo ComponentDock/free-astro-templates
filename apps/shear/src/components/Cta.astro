@@ -1,0 +1,33 @@
+---
+/**
+ * Cta — the photo CTA band (static, NO id in the reference): seeded
+ * 1920×700 under `bg-black/60`, the white "Quality Haircut" heading +
+ * blurb, and the red pill "Contact Us Now" → `#contact` (the shared ui
+ * ButtonLink primary/md `cn()` result). No behaviour.
+ */
+const pill =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full px-8 uppercase tracking-wide'
+---
+
+<section class="relative overflow-hidden py-20 lg:py-[120px]">
+  <img
+    src="https://picsum.photos/seed/shear-cta/1920/700"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <h2 class="font-display text-3xl font-bold uppercase text-white sm:text-4xl">
+      Quality Haircut
+    </h2>
+    <p class="mt-4 text-white/80">
+      Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.
+    </p>
+    <div class="mt-8">
+      <a href="#contact" class={pill}>
+        Contact Us Now
+      </a>
+    </div>
+  </div>
+</section>

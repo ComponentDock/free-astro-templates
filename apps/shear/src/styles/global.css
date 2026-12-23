@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference stylesheet: red
+   accents (#dc3545, hover #b02a37) on white/light paper (#f8f9fa) sections,
+   ink headings (#343a40), mist body text (#6c757d) — all re-declared 1:1
+   from the React reference's `@theme` block, plus the
+   `--color-primary-50…900` red scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: DM Sans fills BOTH
+   `--font-sans` and `--font-display`, in one Google Fonts link
+   (DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700). */
+@theme static {
+  --color-brand: #dc3545;
+  --color-brand-dark: #b02a37;
+
+  --color-paper: #f8f9fa;
+  --color-ink: #343a40;
+  --color-mist: #6c757d;
+
+  --color-primary-50: #fdf2f3;
+  --color-primary-100: #fbe3e5;
+  --color-primary-200: #f6c8cc;
+  --color-primary-300: #ef9aa1;
+  --color-primary-400: #e56871;
+  --color-primary-500: #e04a55;
+  --color-primary-600: #dc3545;
+  --color-primary-700: #b02a37;
+  --color-primary-800: #932430;
+  --color-primary-900: #7b212b;
+
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

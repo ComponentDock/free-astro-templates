@@ -1,0 +1,61 @@
+---
+/**
+ * Page shell — one Google Fonts link (DM Sans fills BOTH `--font-display`
+ * and `--font-sans`, as the reference does), the static document title, and
+ * the section composition. The page ships LIGHT by default (the design is
+ * light-first, so the exported HTML carries no `dark` class) and the Navbar
+ * island toggles the class on click — the reference persists NO preference,
+ * so no inline head theme script ships. Exactly TWO React islands ship, both
+ * client:load: Navbar (dark flip + drawer) and NewsletterForm (footer form,
+ * submit prevented). Hero, Welcome, Pricing, HairStyles, Services,
+ * Testimonials, Blog, Cta and the Footer shell are static `.astro` — the
+ * reference wires no behaviour to any of them (the price grid is a static
+ * three-card render, the card hovers are CSS), so islanding them would ship
+ * JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Welcome from '../components/Welcome.astro'
+import Pricing from '../components/Pricing.astro'
+import HairStyles from '../components/HairStyles.astro'
+import Services from '../components/Services.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Blog from '../components/Blog.astro'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Shear — Barber Shop Template'
+const description =
+  'Shear — a free barber shop template with a photo hero, services and pricing, hair styles, testimonials, blog, and a newsletter footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <Welcome />
+      <Pricing />
+      <HairStyles />
+      <Services />
+      <Testimonials />
+      <Blog />
+      <Cta />
+    </main>
+    <Footer />
+  </body>
+</html>

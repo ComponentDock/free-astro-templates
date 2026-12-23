@@ -1,0 +1,36 @@
+---
+/**
+ * Hero — the `#home` full-screen photo band (static): the seeded 1920×1080
+ * photo under `bg-black/50`, the level-1 headline, the lorem blurb and the
+ * red pill "Learn More" → `#welcome`. The pill class string is the shared
+ * ui ButtonLink primary/md result computed with the repo's own `cn()`, so
+ * it is byte-identical to the React reference's `cn(...)` output by
+ * construction. No behaviour — islanding would ship JS the design does not
+ * need.
+ */
+const pill =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full px-8 uppercase tracking-wide'
+---
+
+<section id="home" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+  <img
+    src="https://picsum.photos/seed/shear-hero/1920/1080"
+    alt="Barber at work trimming a client's hair"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
+  <div class="relative z-10 max-w-3xl px-4 py-32 text-center sm:px-6">
+    <h1 class="font-display text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl lg:text-6xl">
+      More Than Just A Haircut
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+      Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there
+      live the blind texts.
+    </p>
+    <div class="mt-8">
+      <a href="#welcome" class={pill}>
+        Learn More
+      </a>
+    </div>
+  </div>
+</section>

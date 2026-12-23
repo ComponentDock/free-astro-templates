@@ -1,0 +1,42 @@
+---
+/**
+ * Welcome — the `#welcome` split band (static): the seeded 640×720 photo
+ * (`aspect-[8/9] rounded-lg`) with the brand-red years-of-service badge
+ * overhanging at `-bottom-6 left-6`, and the right column with the
+ * brand-red heading, lorem paragraph and the red pill "Learn More" →
+ * `#services` (the shared ui ButtonLink primary/md `cn()` result). No
+ * behaviour.
+ */
+const pill =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full px-8 uppercase tracking-wide'
+---
+
+<section id="welcome" class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/shear-welcome/640/720"
+        alt="Close-up of a barber giving a clean shave"
+        class="aspect-[8/9] w-full rounded-lg object-cover"
+      />
+      <div class="absolute -bottom-6 left-6 rounded-lg bg-brand px-6 py-4 text-white shadow-lg">
+        <span class="block text-4xl font-black leading-none">3</span>
+        <span class="mt-1 block text-sm font-semibold uppercase tracking-wide">
+          years in excellent service
+        </span>
+      </div>
+    </div>
+    <div class="text-center lg:text-left">
+      <h2 class="font-display text-3xl font-bold text-brand sm:text-4xl">Welcome To Shear!</h2>
+      <p class="mt-6 leading-relaxed text-mist dark:text-gray-400">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts.
+      </p>
+      <div class="mt-8">
+        <a href="#services" class={pill}>
+          Learn More
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
