@@ -1,0 +1,107 @@
+---
+/**
+ * Footer — the `#090601` four-column footer (static): brand column (wordmark
+ * + blurb + three social roundels with inline brand paths), Explore, Info,
+ * and Have a Question? (MapPin / Phone / Mail glyphs), then the bottom bar
+ * "Copyright © [year] … ♥ by Component Dock" linking
+ * https://www.componentdock.com/ — the year resolves at build time, exactly
+ * as the reference resolves it at render time. No behaviour: plain links.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+import { mapPinCircles, mapPinPaths, mailPaths, mailRects, phonePaths } from './glyphs'
+
+const socials = [
+  { label: 'X', name: 'x' },
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'Instagram', name: 'instagram' },
+] as const
+
+const exploreLinks = ['About', 'Services', 'Gallery', 'Blog'] as const
+const infoLinks = ['Join us', 'Make Appointment', 'Privacy & Policy', 'Terms & Conditions'] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-ink py-16 text-white dark:bg-black lg:py-[100px]">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href="#home" class="font-display text-2xl font-bold uppercase tracking-widest">
+        Razor<span class="text-brand">.</span>
+      </a>
+      <p class="mt-5 text-sm leading-relaxed text-white/70">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.
+      </p>
+      <div class="mt-6 flex items-center gap-3">
+        {socials.map((social) => (
+          <a
+            href="#home"
+            aria-label={social.label}
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white/75 transition-colors hover:border-brand hover:bg-brand hover:text-ink"
+          >
+            <BrandIcon name={social.name} class="h-4 w-4" />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-semibold uppercase tracking-wide text-brand">Explore</h3>
+      <ul class="mt-5 space-y-2.5 text-sm text-white/70">
+        {exploreLinks.map((link) => (
+          <li>
+            <a href={`#${link.toLowerCase()}`} class="transition-colors hover:text-brand">
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-semibold uppercase tracking-wide text-brand">Info</h3>
+      <ul class="mt-5 space-y-2.5 text-sm text-white/70">
+        {infoLinks.map((link) => (
+          <li>
+            <a href="#contact" class="transition-colors hover:text-brand">
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-semibold uppercase tracking-wide text-brand">
+        Have a Question?
+      </h3>
+      <ul class="mt-5 space-y-3 text-sm text-white/70">
+        <li class="flex items-start gap-2.5">
+          <Icon
+            paths={mapPinPaths}
+            circles={mapPinCircles}
+            class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+          />
+          203 Fake St. Mountain View, San Francisco, California, USA
+        </li>
+        <li class="flex items-center gap-2.5">
+          <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-brand" />
+          +2 392 3929 210
+        </li>
+        <li class="flex items-center gap-2.5">
+          <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-brand" />
+          info@yourdomain.com
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="mt-14 border-t border-white/10 py-6 text-center text-sm text-white/60">
+    Copyright © {year} All rights reserved | This template is made with ♥ by
+    <a
+      class="font-semibold text-brand underline-offset-4 hover:underline"
+      href="https://www.componentdock.com/"
+    >
+      Component Dock
+    </a>
+  </div>
+</footer>

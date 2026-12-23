@@ -1,0 +1,30 @@
+---
+/**
+ * Appointment — the `#contact` ink photo band (static shell): the seeded
+ * 1600×700 photo at opacity-30 under a black/70 scrim, the heading, the
+ * blurb, and the AppointmentForm island inside the white card. The band is
+ * static; only the form needs behaviour.
+ */
+import AppointmentForm from './AppointmentForm'
+---
+
+<section id="contact" class="relative overflow-hidden bg-ink py-20 lg:py-[120px]">
+  <img
+    src="https://picsum.photos/seed/razor-appointment/1600/700"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover opacity-30"
+  />
+  <div class="absolute inset-0 bg-black/70"></div>
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-4xl font-bold uppercase text-white lg:text-5xl">
+        Make An Appointment
+      </h2>
+      <p class="mt-4 text-white/70">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.
+      </p>
+    </div>
+    <AppointmentForm client:load />
+  </div>
+</section>

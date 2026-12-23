@@ -1,0 +1,74 @@
+---
+/**
+ * Pricing — the `#pricing` paper band (static): centered heading + blurb
+ * and the THREE white plan cards (Basic $78 · Standard $88 · Premium $98)
+ * with cumulative service lists and the gold ghost "Get Started" pill →
+ * `#contact`. Plain links — no behaviour in the reference.
+ */
+const plans = [
+  {
+    name: 'Basic',
+    price: '$78',
+    services: ['Hair Cut', 'Beard Trim', 'Moustache Trim', 'Clipper Cut'],
+  },
+  {
+    name: 'Standard',
+    price: '$88',
+    services: [
+      'Hair Cut',
+      'Beard Trim',
+      'Moustache Trim',
+      'Clipper Cut',
+      'Face Shave',
+      'Hair Style',
+    ],
+  },
+  {
+    name: 'Premium',
+    price: '$98',
+    services: [
+      'Hair Cut',
+      'Beard Trim',
+      'Moustache Trim',
+      'Clipper Cut',
+      'Face Shave',
+      'Hair Style',
+      'Hair Shampoo',
+    ],
+  },
+] as const
+---
+
+<section id="pricing" class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-4xl font-bold uppercase text-ink dark:text-white lg:text-5xl">
+        Price &amp; Plans
+      </h2>
+      <p class="mt-4 text-mist dark:text-gray-400">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 lg:grid-cols-3">
+      {plans.map((plan) => (
+        <article class="rounded-2xl bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:bg-gray-950">
+          <h3 class="font-display text-2xl font-semibold uppercase text-ink dark:text-white">
+            {plan.name}
+          </h3>
+          <p class="mt-4 font-display text-5xl font-bold text-brand">{plan.price}</p>
+          <ul class="mt-6 space-y-2 text-sm text-mist dark:text-gray-400">
+            {plan.services.map((service) => (
+              <li>{service}</li>
+            ))}
+          </ul>
+          <a
+            href="#contact"
+            class="mt-8 inline-flex items-center rounded-full border-2 border-brand px-8 py-2.5 text-sm font-semibold uppercase tracking-wide text-brand transition-colors hover:bg-brand hover:text-ink"
+          >
+            Get Started
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

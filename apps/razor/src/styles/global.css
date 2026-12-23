@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference stylesheet: gold
+   accents (#bf925b, hover #9a7340) on the near-black ink (#090601), mist
+   body text (#777777), paper light bands (#ebe8de) — all re-declared 1:1
+   from the React reference's `@theme` block, plus the
+   `--color-primary-50…900` gold scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: Barlow Condensed fills
+   `--font-display` and Poppins fills `--font-sans`, in one Google Fonts
+   link (Barlow+Condensed 500;600;700;800 + Poppins 400;500;600;700). */
+@theme static {
+  --color-brand: #bf925b;
+  --color-brand-dark: #9a7340;
+
+  --color-ink: #090601;
+  --color-mist: #777777;
+  --color-paper: #ebe8de;
+
+  --color-primary-50: #faf5ee;
+  --color-primary-100: #f3e8d6;
+  --color-primary-200: #e6cfab;
+  --color-primary-300: #d8b27a;
+  --color-primary-400: #cc9d57;
+  --color-primary-500: #c08a3f;
+  --color-primary-600: #bf925b;
+  --color-primary-700: #9a7340;
+  --color-primary-800: #7a5a32;
+  --color-primary-900: #5e4527;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

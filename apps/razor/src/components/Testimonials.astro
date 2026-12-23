@@ -1,0 +1,57 @@
+---
+/**
+ * Testimonials — the white quote band (static, NO id): centered heading +
+ * blurb and the THREE `bg-paper` quote cards, each opening with the Quote
+ * glyph (gold) then blockquote + figcaption. Static content.
+ */
+import Icon from './Icon.astro'
+import { quotePaths } from './glyphs'
+
+const testimonials = [
+  {
+    quote:
+      'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.',
+    name: 'Roger Scott',
+    role: 'Customer',
+  },
+  {
+    quote:
+      'Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.',
+    name: 'Emily Watson',
+    role: 'Customer',
+  },
+  {
+    quote:
+      'A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+    name: 'Michael Stone',
+    role: 'Customer',
+  },
+] as const
+---
+
+<section class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-4xl font-bold uppercase text-ink dark:text-white lg:text-5xl">
+        People Say About Our Barber
+      </h2>
+      <p class="mt-4 text-mist dark:text-gray-400">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 lg:grid-cols-3">
+      {testimonials.map((item) => (
+        <figure class="rounded-2xl bg-paper p-8 transition-shadow hover:shadow-lg dark:bg-gray-900">
+          <Icon paths={quotePaths} class="h-8 w-8 text-brand" />
+          <blockquote class="mt-4 text-sm leading-relaxed text-mist dark:text-gray-300">
+            {item.quote}
+          </blockquote>
+          <figcaption class="mt-6 font-display text-lg font-semibold uppercase text-ink dark:text-white">
+            {item.name}
+            <span class="mt-0.5 block text-sm font-normal normal-case text-brand">{item.role}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+/**
+ * Counters — the ink photo counter band (static, NO id): the seeded
+ * 1600×500 photo at opacity-40 under a black/60 scrim, then the FOUR gold
+ * display counters. Static numbers — the reference animates nothing.
+ */
+const counters = [
+  { value: '40', label: 'Places' },
+  { value: '120', label: 'Events' },
+  { value: '500', label: 'Photos' },
+  { value: '12', label: 'Speakers' },
+] as const
+---
+
+<section class="relative overflow-hidden bg-ink py-20 lg:py-[100px]">
+  <img
+    src="https://picsum.photos/seed/razor-counter/1600/500"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover opacity-40"
+  />
+  <div class="absolute inset-0 bg-black/60"></div>
+  <div class="relative mx-auto grid max-w-6xl gap-10 px-4 text-center sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+    {counters.map((counter) => (
+      <div>
+        <p class="font-display text-5xl font-bold text-brand">{counter.value}</p>
+        <p class="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-white/85">
+          {counter.label}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>
