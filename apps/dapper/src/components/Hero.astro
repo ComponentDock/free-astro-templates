@@ -1,0 +1,37 @@
+---
+/**
+ * Hero (`#home`) — full-screen seeded photo under `bg-black/50`, the gold
+ * eyebrow, the level-1 headline, the blurb and the gold-gradient pill →
+ * `#about`. The pill class string is the shared ButtonLink primary/md
+ * `cn()` merge result (computed with the repo's own `cn()`), so it is
+ * byte-identical to the React reference's rendered class.
+ */
+const pillClass =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-gradient-to-r from-brand to-brand-light px-8 uppercase tracking-wide hover:from-brand-dark hover:to-brand'
+---
+
+<section id="home" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+  <img
+    src="https://picsum.photos/seed/dapper-hero/1920/1080"
+    alt="Barber trimming a client's hair"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
+  <div class="relative z-10 max-w-3xl px-4 py-32 text-center sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-brand-light">
+      For All Occasion
+    </p>
+    <h1 class="mt-4 font-display text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl lg:text-6xl">
+      HairStyle is a Must Try Fashion
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut
+      labore et dolore magna aliqua. Ut enim ad minim.
+    </p>
+    <div class="mt-8">
+      <a href="#about" class={pillClass}>
+        Watch Intro Video
+      </a>
+    </div>
+  </div>
+</section>

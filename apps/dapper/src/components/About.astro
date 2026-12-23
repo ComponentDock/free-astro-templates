@@ -1,0 +1,41 @@
+---
+/**
+ * About (`#about`) — white two-column split: display heading, paragraph,
+ * gold-gradient pill → `#services` (the shared ButtonLink primary/md
+ * `cn()` merge result), and the bordered seeded photo with the overhanging
+ * decorative `bg-paper` square.
+ */
+const pillClass =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-gradient-to-r from-brand to-brand-light px-9 uppercase tracking-wide hover:from-brand-dark hover:to-brand'
+---
+
+<section id="about" class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-2">
+    <div>
+      <h2 class="font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+        We Believe that Interior beauty Lasts Long
+      </h2>
+      <p class="mt-6 leading-relaxed text-mist dark:text-gray-400">
+        Inappropriate behavior is often laughed off as "boys will be boys," women face higher
+        conduct standards especially in the workplace. That's why it's crucial that as women we
+        raise the bar for ourselves.
+      </p>
+      <div class="mt-8">
+        <a href="#services" class={pillClass}>
+          Learn More
+        </a>
+      </div>
+    </div>
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/dapper-about/640/720"
+        alt="Barber styling a client's hair"
+        class="aspect-[8/9] w-full rounded-md border-4 border-brand/40 object-cover"
+      />
+      <div
+        class="absolute -bottom-4 -left-4 h-24 w-24 rounded-md border-4 border-brand/40 bg-paper"
+        aria-hidden="true"
+      ></div>
+    </div>
+  </div>
+</section>

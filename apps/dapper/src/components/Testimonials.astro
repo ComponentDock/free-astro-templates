@@ -1,0 +1,38 @@
+---
+/**
+ * Testimonials (`#testimonials`) — photo band: seeded 1920×900 under
+ * `bg-black/70`, five gold star glyphs in an aria-labelled row, the display
+ * blockquote and the gold name line. Static; the reference wires no
+ * behaviour.
+ */
+import Icon from './Icon.astro'
+import { starPaths } from './glyphs'
+
+const stars = [0, 1, 2, 3, 4] as const
+---
+
+<section id="testimonials" class="relative overflow-hidden py-20 lg:py-[120px]">
+  <img
+    src="https://picsum.photos/seed/dapper-testimonial/1920/900"
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/70" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <div
+      class="flex items-center justify-center gap-1 text-brand-light"
+      aria-label="5 out of 5 stars"
+    >
+      {stars.map(() => (
+        <Icon paths={starPaths} class="h-5 w-5 fill-current" />
+      ))}
+    </div>
+    <blockquote class="mt-6 font-display text-xl leading-relaxed text-white sm:text-2xl">
+      As conscious traveling Paupers we must always be concerned about our dear Mother Earth — if
+      you think about it, you travel across her face and she is the host to your journey.
+    </blockquote>
+    <p class="mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-brand-light">
+      Fanny Spencer
+    </p>
+  </div>
+</section>
