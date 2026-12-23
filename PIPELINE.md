@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 162 (2026-12-23). Iteration 0 = bootstrap (reference port
+- **Iteration:** 165 (2026-12-23). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -81,11 +81,128 @@
   `apps/clipper`; iteration 157 = `apps/crewcut`; iteration 158 =
   `apps/razor`; iteration 159 = `apps/shear`; iteration 160 =
   `apps/dapper`; iteration 161 = `apps/buzz`; iteration 162 =
-  `apps/taper`; iteration 163 = `apps/rouge`; iteration 164 = `apps/mane`.
-- **Current template:** `apps/mane` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/taper`; iteration 163 = `apps/rouge`; iteration 164 = `apps/mane`;
+  iteration 165 = `apps/tressly`.
+- **Current template:** `apps/tressly` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-23, iteration 164 — `apps/mane`)
+## Last gates (measured 2026-12-23, iteration 165 — `apps/tressly`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                                              |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 166 passed, 0 failed (all previous specs + `template-tressly`)                                                                                                                                                                                      |
+| Astro check      | `npm run check` (`astro check` per app; tressly = 21 files) | 166 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro`/`warning astro` lines in the whole log; 166 `Result (` lines); tressly's line `Result (21 files)` 0/0/0 at 21:32:23                          |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate (`> eslint .` at log line 1841, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                                              |
+| Tests + coverage | `npx vitest run`                                            | 699 test files, 3596/3596 passed; coverage statements 100% (7838/7838), branches 100% (3356/3356), functions 100% (3447/3447), lines 100% (7229/7229), "No files with missing coverage", 575 files fully covered, Duration 713.90s (Start 21:47:59) |
+| Build            | `npm run build`                                             | exit 0; 166 apps built (166 `page(s) built`); `apps/tressly` 1 page → `dist/index.html` (27,400 B) at 21:46:31→21:46:33                                                                                                                             |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 21:05:50` → `GATE_END 21:59:53` (2026-12-23) = **54.0 min**
+— check 21:05:58 → 21:36 for the 166 apps (tressly's diagnostics at
+21:32:23; 166 `Result (` lines), lint ~1 min (`> eslint .` at log line
+1841, no diagnostics) → build → 21:46:33 (166 `page(s) built`, tressly
+at 21:46:31), vitest `Start 21:47:59`, `Duration 713.90s` ending
+21:59:53). TWO full gates ran this iteration and **both exited 0**: the
+first (20:08:25 → 20:57:35 ≈ 49.2 min) passed on the tree as first
+written; the repo's light-first convention (cura precedent — inline
+prevent-flash head script for a persisted dark choice) then called for
+one more source change, so the ENTIRE gate was re-run on the final tree
+and the second run above is the authoritative one. No gate was ever
+weakened, skipped or re-run-to-green. Bookkeeping markdown (TEMPLATES.md
+`[x]` + the 181-entry duplicate sync, README status, this file, the spec
+checklist) was edited outside the gate window; none of the four gates
+reads those files. Standalone re-runs after the gate: `npx eslint .` =
+exit 0, `npx openspec validate --specs` = 166 passed / 0 failed, `npx
+prettier --check` on apps/tressly + the spec + TEMPLATES.md + README.md
+
+- PIPELINE.md + test/setup.ts = clean, `find apps -path
+'*/dist/index.html'` = 166, the lockfile registers the workspace
+  (`grep -c 'apps/tressly' package-lock.json` = 2), provenance sweeps
+  `grep -riE 'colorlib|hairsal' apps/tressly` (excl.
+  node_modules/dist/.astro) = **0 hits** / the same sweep over
+  `apps/tressly/dist` = **0 hits** / filename sweep for
+  `colorlib`/`hairsal` = **0 files**.
+
+Tressly's five test files (**23 tests**): Navbar 5 + Hero 5 +
+NewsletterForm 3 + Glyph 4 = **17 island/unit tests** plus the
+build-output test (**6 tests**). The whole tressly-scoped suite ran
+**23/23** with a coverage pre-check
+(`--coverage.include='apps/tressly/src/**'`) at **100% ×4**
+(statements 64/64, branches 27/27, functions 24/24, lines 61/61, 5
+files fully covered, "No files with missing coverage"), re-run clean
+after the head script landed. The build-output test's assertions are
+pre-measured needles against the real `dist/` (a scratch
+`tressly-census.mjs` census ran first: title, landmarks, section ids,
+heading structure, copy counts, island chrome states, all five seeds +
+the three island preloads, entity profile, compiled tokens, both static
+`cn()`-merged button strings) — **23/23 on the first execution of the
+final file**; two en-route fixes, neither a loosened needle: (1) the
+root `test/setup.ts` localStorage polyfill needed a
+`typeof window !== 'undefined'` guard because the build-output test
+runs in the node environment (`ReferenceError: window is not defined`),
+(2) after the first full gate passed, the light-first convention called
+for the inline prevent-flash head script — added, its needles measured
+against the rebuilt dist (3 inline `<script>` tags, `localStorage` ×1,
+`tressly-dark` ×1), then the full gate re-run green. Spec-first held:
+the spec was validated (166 passed) and committed before any
+implementation file. No `astro check`/`eslint` fixes were needed on the
+final tree (0/0/0 and exit 0 from the start).
+
+Iteration 165 build-output facts (assertions vs. the real `dist/`):
+default-state `<html lang="en">` with no `dark` class (the inline head
+script only ADDS it in the browser for a stored '1'); title `Tressly —
+Hair Salon Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` /
+**1 `<nav>`** (the island's desktop bar — the mobile menu ships as a
+hidden `#mobile-menu` div); sections home → about → services → story →
+experience in order with `#contact` on the footer; **exactly three
+`client="load"` islands** (Navbar, Hero, NewsletterForm, all
+`props="{}"`, one named chunk each) with SSR states: `aria-expanded`
+`false`×1/`true`×0, Moon glyph ×1 / Sun ×0, Menu glyph ×1, `class="hidden"`
+×2 (slides 2/3), `aria-current="true"` ×1, newsletter form untouched
+(`noValidate`, no `role="alert"`/`role="status"`, no confirmation copy);
+headings 1×h1 ("Welcome to Tressly") + 4×h2 + 6×h3 in reference order;
+five `<img>` (three eager hero slides whose seeds also ship as three
+island image preloads = 8 seed occurrences, one lazy about photo with
+authored alt, decorative experience background), zero `src="/"`, zero
+`background-image`; 15 `<svg>` / 26 `<path>` / 9 `<circle>` /
+**0 `<rect>`** (no icon in this app's set has a rect body), 3
+`fill="currentColor"` (the socials); externals = fonts ×2 + picsum +
+github + x + linkedin + componentdock; credit `More templates at
+<a href="https://www.componentdock.com/"` ×1; tokens `#8bc34a` /
+`#6aa52f` / `#f7fbf0` / `#f4f5f9` / `#edf0f5` / `#25262a` in the CSS,
+`--font-sans:"Poppins"`, `--font-display:"Playfair Display"`, no
+`Inter`, no `#6366f1`, `:where(.dark` ×26; both static `cn()` merges
+verbatim (the hero pill's `font-semibold` displaces the base
+`font-medium` via twMerge — measured, not hand-written); entity
+profile: 0 `&amp;`, 0 numeric apostrophes, 1 raw `&display=swap`.
+
+Iteration 165 fidelity notes:
+
+- Ported section-for-section from React `apps/tressly` (7 React
+  components → 5 static `.astro` bands — About / Services / AboutTressly
+  / Experience / Footer — plus the three islands; the Footer keeps its
+  static brand/Quick Menu columns and wraps only the newsletter island).
+- Dark persistence is the one behavioural port decision: the React SPA
+  reads localStorage in the `useState` initializer (client-only), an
+  Astro island is server-rendered — the port uses the cura pattern
+  (inline prevent-flash head script + mount-effect restore + toggle
+  effect with cleanup) and documents it in the spec's "Port decision"
+  paragraph.
+- The reference's footer © line resolves `new Date().getFullYear()` at
+  render time → resolved at build time (2026), exactly as mane did.
+- Hero ButtonLink pill and newsletter Button class strings were computed
+  with the repo's own `cn()` before the markup was written and asserted
+  verbatim.
+- Root `test/setup.ts` gained a jsdom-30 `MemoryStorage` polyfill
+  (typeof-guarded) — the first shared-infra change since bootstrap.
+- `TEMPLATES.md` duplicate sync: 181 stale `[ ]` entries of
+  already-built apps flipped to `[x]` (grouped by source URL + demo URL;
+  `shave` correctly left `[ ]` — no such app), README status regenerated
+  (done 385 / todo 2543).
+- No deploy target — the open decision in PIPELINE.md is unchanged.
+
+## Previous gates (measured 2026-12-23, iteration 164 — `apps/mane`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                                                                  |
 | ---------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13141,18 +13258,21 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Hairsal** → `apps/tressly` (react demo: componentdock-demo-tressly.surge.sh)
-2. **Hairsalone** → `apps/snip` (react demo: componentdock-demo-snip.surge.sh)
-3. **Hipstyle** → `apps/stylely` (react demo: componentdock-demo-stylely.surge.sh)
+1. **Hairsalone** → `apps/snip` (react demo: componentdock-demo-snip.surge.sh)
+2. **Hipstyle** → `apps/stylely` (react demo: componentdock-demo-stylely.surge.sh)
+3. **Narosundar** → `apps/slick` (react demo: componentdock-demo-slick.surge.sh)
 
-2,727 entries not started (README status: total 2928 · done 201 ·
-wip 0 · todo 2727 — measured from `node scripts/readme-status.mjs`
-after marking Haircare done). Duplicate source lines stay
-`[ ]` until reached — when the pipeline meets a duplicate of an
-already-built app, mark it `[x]` without re-doing the template
-(Vitality's duplicates at lines 1964/3024 still await their turn;
-Serenity's at 3014/3079 likewise; Shieldguard's at 1844/3015 likewise;
-Workhub's at 1313/3027 likewise; Dreams' at 379/1043 likewise).
+2,543 entries not started (README status: total 2928 · done 385 ·
+wip 0 · todo 2543 — measured from `node scripts/readme-status.mjs`
+after marking Hairsal done). Duplicate source entries are synced in
+ONE pass now: entries with the same ColorLib source URL AND the same
+react demo URL are the same app, so a completed app marks every
+duplicate `[x]` immediately (181 stale duplicates were flipped at
+iteration 165 — previously only the first occurrence was marked, which
+made the "first `- [ ]`" point at an already-built template). Caveat:
+one ColorLib source can back TWO different apps, so group by the demo
+URL, never by the name or the source alone (`barber/` → `crewcut` [x]
+AND `shave` [ ] — `apps/shave` does not exist yet).
 
 ## Open decisions / blockers
 
@@ -13180,10 +13300,12 @@ Workhub's at 1313/3027 likewise; Dreams' at 379/1043 likewise).
 - **LIGHT-first designs ship `<html lang="en">` with NO `dark` class**
   and the inline head script ADDS it for a stored dark choice
   (`localStorage.getItem('<app>-dark') === '1'`) — see `apps/cura`. The
-  island's dark state must start `false` (SSR-safe) and restore the
-  persisted choice from a mount effect, so hydration matches the emitted
+  island's dark state must start `false` (SSR-safe) and restore
+  the persisted choice from a mount effect, so hydration matches the emitted
   HTML; a `useState` initializer reading `localStorage` would ship the
   Sun in the client render while the exported HTML ships the Moon.
+  Precedents: `apps/cura`, `apps/tressly` (both persistence + inline
+  prevent-flash head script).
 - If a build test must assert a declared-but-unused token (`@theme`
   variables no class references are pruned from the built CSS), declare
   the app's `@theme` block as `@theme static` — see `apps/makerly`.
@@ -13309,3 +13431,17 @@ Workhub's at 1313/3027 likewise; Dreams' at 379/1043 likewise).
   surface in the `--coverage.include='apps/<name>/src/**'` pre-check.
 - The full `npm run gate` exceeds the 420 s foreground terminal limit — run
   it as a background process and poll the log (this iteration: ~47 min).
+- jsdom 30 ships NO `window.localStorage` — the root `test/setup.ts` now
+  carries an in-memory `MemoryStorage` polyfill guarded by
+  `typeof window !== 'undefined'` (the build-output test runs in the node
+  environment, where an unguarded polyfill crashes the suite with
+  `ReferenceError: window is not defined`). Islands that persist state
+  (tressly's `tressly-dark`) depend on it.
+- Format BEFORE the gate: `npx prettier --write apps/<name>` on the new
+  app (iteration 165 needed 9 files reformatted after the first draft —
+  the gate must only ever run on the final formatted tree).
+- `TEMPLATES.md` duplicate sync (iteration 165): mark every entry with the
+  same source URL AND demo URL at once — 181 stale `[ ]` duplicates of
+  already-built apps were flipped, so the first `- [ ]` is now the true
+  next template; never group by name alone (two apps can share one source,
+  `crewcut` vs `shave`).
