@@ -1,0 +1,36 @@
+---
+/**
+ * Experience (`#experience`, static band): the full-bleed ink band with the
+ * seeded 1920×600 photo at 40% opacity (decorative `alt=""`), the
+ * uppercase display h2 "Experience Our Outstanding Services" and the Play
+ * pill link (Play glyph + "Play" → `#home`, aria-label "Play salon video").
+ * No behaviour ships here.
+ */
+import Icon from './Icon.astro'
+import { playPaths } from './glyphs'
+---
+
+<section
+  id="experience"
+  class="relative overflow-hidden bg-ink-900 py-24 transition-colors lg:py-32"
+>
+  <img
+    src="https://picsum.photos/seed/tressly-experience/1920/600"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover opacity-40"
+  />
+  <div class="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
+    <h2 class="font-display text-3xl font-bold uppercase leading-tight text-white sm:text-4xl lg:text-5xl">
+      Experience Our Outstanding Services
+    </h2>
+    <a
+      href="#home"
+      aria-label="Play salon video"
+      class="mt-10 inline-flex items-center gap-3 rounded-full bg-leaf-500 px-8 py-4 uppercase tracking-[0.2em] text-white transition-colors hover:bg-leaf-600"
+    >
+      <Icon paths={playPaths} class="h-5 w-5" />
+      Play
+    </a>
+  </div>
+</section>

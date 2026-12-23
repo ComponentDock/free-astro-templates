@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): light green
+   #8bc34a accents (leaf/primary scale) on light section bands
+   (mist-100 #f4f5f9 / mist-200 #edf0f5), a near-black footer and hero
+   scrim base (ink-900 #25262a) — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` green scale so the shared ui
+   Button/ButtonLink primary variant resolves to the brand. Type: Poppins
+   fills `--font-sans` with Playfair Display as `--font-display`, in one
+   Google Fonts link
+   (Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700). */
+@theme static {
+  /* Tressly brand palette — measured from the reference design
+     (brand light green #8bc34a, light section bgs #edf0f5/#f4f5f9,
+     footer dark #25262a). */
+  --color-leaf-50: #f7fbf0;
+  --color-leaf-100: #edf7dd;
+  --color-leaf-200: #dbeebd;
+  --color-leaf-300: #c2e294;
+  --color-leaf-400: #a8d76a;
+  --color-leaf-500: #8bc34a;
+  --color-leaf-600: #6aa52f;
+  --color-leaf-700: #527f26;
+  --color-leaf-800: #436522;
+  --color-leaf-900: #385521;
+
+  /* primary = brand green (drives shared Button/ButtonLink defaults) —
+     redeclared AFTER the shared tokens.css import so the green wins over
+     the shared indigo. */
+  --color-primary-50: #f7fbf0;
+  --color-primary-100: #edf7dd;
+  --color-primary-200: #dbeebd;
+  --color-primary-300: #c2e294;
+  --color-primary-400: #a8d76a;
+  --color-primary-500: #8bc34a;
+  --color-primary-600: #6aa52f;
+  --color-primary-700: #527f26;
+  --color-primary-800: #436522;
+  --color-primary-900: #385521;
+
+  /* Light section bands (#f4f5f9 / #edf0f5 from the original). */
+  --color-mist-100: #f4f5f9;
+  --color-mist-200: #edf0f5;
+
+  /* Ink — headings, hero base and the footer (#25262a from the original). */
+  --color-ink-900: #25262a;
+
+  /* Original fonts: "Display Playfair" (recreated with Google Font
+     "Playfair Display") for display headings + "Poppins" (sans-serif) for
+     body (Google Fonts in the page head). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+}

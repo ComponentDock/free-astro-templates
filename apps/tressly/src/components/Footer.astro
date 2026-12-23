@@ -1,0 +1,102 @@
+---
+/**
+ * Footer (`#contact`, static band with ONE island): the ink three-column
+ * grid — brand block (Scissors roundel + "Tressly" wordmark → `#home`,
+ * blurb, the three aria-labelled social roundels with the reference's
+ * inline brand paths → external), Quick Menu (Home / About / Services /
+ * Contact), and the "Subscribe Newsletter" column wrapping the
+ * NewsletterForm island (validation + confirmation swap — the only
+ * behaviour in the footer). Then the © bar (year resolved at build time,
+ * exactly as the reference resolves it at render time) and the Component
+ * Dock credit, authored with its space.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import NewsletterForm from './NewsletterForm'
+import { scissorsCircles, scissorsPaths } from './glyphs'
+
+const year = new Date().getFullYear()
+
+const socials = [
+  { label: 'GitHub', href: 'https://github.com', name: 'github' },
+  { label: 'X', href: 'https://x.com', name: 'x' },
+  { label: 'LinkedIn', href: 'https://linkedin.com', name: 'linkedin' },
+] as const
+
+const quickLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Contact', href: '#contact' },
+] as const
+---
+
+<footer id="contact" class="bg-ink-900 text-white">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-3">
+      <div>
+        <a href="#home" class="flex items-center gap-2" aria-label="Tressly">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-leaf-500 text-white">
+            <Icon paths={scissorsPaths} circles={scissorsCircles} class="h-4 w-4" />
+          </span>
+          <span class="font-display text-xl font-bold">Tressly</span>
+        </a>
+        <p class="mt-4 text-sm text-gray-400">
+          A modern hair salon crafting fresh looks for the whole family — cuts, colours and classic
+          barbering.
+        </p>
+        <ul class="mt-6 flex items-center gap-3">
+          {socials.map(({ label, href, name }) => (
+            <li>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-gray-300 transition-colors hover:bg-leaf-500 hover:text-white"
+              >
+                <BrandIcon name={name} class="h-4 w-4" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-300">Quick Menu</h3>
+        <ul class="mt-5 space-y-3">
+          {quickLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-gray-400 transition-colors hover:text-leaf-400"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-300">
+          Subscribe Newsletter
+        </h3>
+        <p class="mt-4 text-sm text-gray-400">
+          Get the latest offers and hair care tips in your inbox.
+        </p>
+        <NewsletterForm client:load />
+      </div>
+    </div>
+
+    <div class="mt-14 border-t border-white/10 pt-6 text-center text-xs text-gray-500">
+      © {year} Tressly. All rights reserved.
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

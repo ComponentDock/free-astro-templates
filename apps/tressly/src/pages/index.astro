@@ -1,0 +1,69 @@
+---
+/**
+ * Page shell — one Google Fonts link (Playfair Display display + Poppins
+ * body, exactly the reference's families and weights), the static document
+ * title, the prevent-flash inline head script (light is the default the
+ * exported HTML ships; the script adds `dark` only for a stored '1'
+ * choice) and the section composition. The page ships the reference's
+ * default state (no `dark` class) and the Navbar island toggles the class
+ * (and persists `tressly-dark`). Exactly THREE React islands ship, all
+ * client:load: Navbar (dark flip + mobile menu), Hero (the three-slide
+ * photo slider with prev/next/dot controls) and NewsletterForm (the
+ * subscribe form with validation + confirmation swap).
+ * About, Services, AboutTressly, Experience and the Footer are static
+ * `.astro` — the reference wires no behaviour to any of them (the card
+ * hovers and the Play pill are CSS), so islanding them would ship JS the
+ * design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import About from '../components/About.astro'
+import Services from '../components/Services.astro'
+import AboutTressly from '../components/AboutTressly.astro'
+import Experience from '../components/Experience.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Tressly — Hair Salon Template'
+const description =
+  'Tressly — a hair salon template with green accents. Hero slider, opening hours, featured services and a newsletter footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      /* Prevent dark-mode flash: light is the DEFAULT experience (the
+         exported document ships no `dark` class); add it only when the
+         persisted choice opted into dark mode. */
+      try {
+        if (localStorage.getItem('tressly-dark') === '1') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900">
+    <Navbar client:load />
+    <main>
+      <Hero client:load />
+      <About />
+      <Services />
+      <AboutTressly />
+      <Experience />
+    </main>
+    <Footer />
+  </body>
+</html>
