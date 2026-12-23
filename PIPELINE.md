@@ -79,11 +79,145 @@
   `apps/fixly`; iteration 153 = `apps/drively`; iteration 154 =
   `apps/gearly`; iteration 155 = `apps/clutch`; iteration 156 =
   `apps/clipper`; iteration 157 = `apps/crewcut`; iteration 158 =
-  `apps/razor`.
-- **Current template:** `apps/razor` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/razor`; iteration 159 = `apps/shear`.
+- **Current template:** `apps/shear` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-23, iteration 158 — `apps/razor`)
+## Last gates (measured 2026-12-23, iteration 159 — `apps/shear`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                     |
+| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 160 passed, 0 failed (all previous specs + `template-shear`)                                                                                                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; shear = 23 files) | 160 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro` lines in the whole log); shear's line = `Result (23 files)` 0/0/0 at 06:24:20                                       |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate (`> eslint .` at log line 1935, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                          | 671 test files, 3482/3482 passed; coverage statements 100% (7528/7528), branches 100% (3227/3227), functions 100% (3322/3322), lines 100% (6933/6933), "No files with missing coverage", Duration 457.20s (Start 06:41:54) |
+| Build            | `npm run build`                                           | exit 0; 160 apps built (160 `page(s) built`); `apps/shear` 1 page → `dist/index.html` (38,980 B) at 06:39:33→06:39:34                                                                                                      |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 06:03:18` → `GATE_END 06:49:31` (2026-12-23) = **46.2 min**
+— check 06:03 → 06:30 for the 160 apps (shear's diagnostics at 06:24:20,
+the lockfile change re-triggering Vite re-optimization per app as usual;
+160 `Result (` lines), lint ~1 min (`> eslint .` at log line 1935, no
+diagnostics) → build 06:33:06 → 06:41:52 (160 `page(s) built`, shear at
+06:39:33), vitest `Start 06:41:54`, `Duration 457.20s` ending 06:49:31).
+The FIRST COMPLETED gate attempt passed — no gate was ever weakened,
+skipped or re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`,
+README status, this file, the spec's verification checklist) was edited
+after the gate; none of the four gates reads those files. Standalone
+re-runs after the gate: `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 160 passed / 0 failed, `npx prettier --check` on apps/shear +
+the spec + TEMPLATES.md = clean, `find apps -path '*/dist/index.html'`
+= 160, the lockfile registers the workspace (`grep -c 'apps/shear'
+package-lock.json` = 2), provenance sweeps `grep -riE 'colorlib|barberz'
+apps/shear` (excl. node_modules/dist/.astro) = **0 hits** / the same sweep
+over `apps/shear/dist` = **0 hits** / filename sweep for
+`colorlib`/`barberz` = **0 files**.
+
+Shear's four test files (**17 tests**): Navbar 5 + NewsletterForm 2 +
+Glyph 4 = **11 island/unit tests** plus the build-output test (**6
+tests**). The whole shear-scoped suite ran **17/17 on its first
+execution** with a coverage pre-check (`--coverage.include='apps/shear/src/**'`)
+at **100% ×4** (statements 38/38, branches 14/14, functions 16/16, lines
+36/36, 4 files fully covered, "No files with missing coverage"). The
+build-output test's assertions are pre-measured needles against the real
+`dist/` (a scratch `shear-census.mjs` census ran first: title, landmarks,
+section ids, heading structure, copy counts, island chrome states, 10
+photography seeds, entity profile, compiled tokens) — all passed on the
+first execution. Spec-first held: the spec (`77bd139`) was written and
+committed before any implementation file existed; the island tests and the
+build-output test were committed together with the implementation
+(`908b52e`) (the build-output test necessarily follows the first build).
+
+Iteration 159 build-output facts (assertions vs the real `dist/`):
+light-first `<html lang="en">` with no `dark` class; title `Shear —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop bar — the drawer is client-only, so its
+`aria-label="Mobile"` markup exists only after hydration); **8
+`<section>`s** with ids `home`, `welcome`, `services`, `styles`, `about`,
+`testimonials`, `blog` (the CTA band carries none; the footer's `#contact`
+id lives on the `<footer>`); 1 `<h1>` + 7 `<h2>` + 19 `<h3>`; **2
+islands** (Navbar/NewsletterForm, `client:load`, `props="{}"`, one named
+chunk each) with the closed-drawer/light-default SSR states
+(`aria-expanded="false"` ×1, `>☾<` ×1 / `>☀<` 0, `<form>` ×1 with one
+`<input>` + `>Send<`, `noValidate` 0, `aria-invalid` 0 — this design wires
+no validation); **2 inline scripts** (island loader + island runtime
+polyfill — NO head theme script: `localStorage` = 0); **10
+`picsum.photos/seed/shear-*` `<img>` elements** (hero, welcome, styles
+×3, services, blog ×3, cta) with authored alt text, 0 local `src="/"`, 0
+`loading="lazy"`, 0 `rel="preload"`; geometry **17 `<svg>` / 6 `<circle>`
+/ 2 `<rect>`** (16 static + the island hamburger; `fill="currentColor"`
+×3 — the social marks), ONE Google Fonts request (DM Sans
+`opsz,wght@9..40,400;…700`); anchor map `{#contact 6, #home 4, #welcome
+3, #services 3, #blog 2, #about 2}` + `href="/" 0`, `href="#" 0`, `tel:` 0,
+`mailto:` 0, `target="_blank"` 0; footer credit `More templates at <a
+href="https://www.componentdock.com/"` ×1 with the reference's space;
+copyright `Copyright © 2026 All rights reserved | Shear` (year resolved at
+build time); entities `&amp;` ×2, `&#39;` ×3, `&display=swap` raw ×1;
+built CSS (25,344 B) carries the red brand (`#dc3545` ×3, `#b02a37` ×2),
+ink `#343a40`, mist `#6c757d`, paper `#f8f9fa`, `--font-sans:"DM Sans"`
+and `--font-display:"DM Sans"`, the shared indigo (`#6366f1`/`#4f46e5`)
+**absent**, `Inter` absent, `:where(.dark` ×22 compiled; the three static
+CTA pills ship the shared ButtonLink primary/md `cn()` merge result
+verbatim ×3.
+
+Iteration 159 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/shear`: static
+  `.astro` **Hero** (`#home` full-screen photo under `bg-black/50`, h1
+  "More Than Just A Haircut", lorem blurb, red pill "Learn More" →
+  `#welcome`), **Welcome** (`#welcome` split — seeded 640×720 photo with
+  the `-bottom-6 left-6` brand badge "3 / years in excellent service",
+  brand-red "Welcome To Shear!", pill → `#services`), **Pricing**
+  (`#services`, `bg-paper`, "Services &amp; Pricing" + THREE plan cards —
+  Haircut / Hair Styling / Hair Scalp Care × 5 dashed price rows; the
+  reference renders a static three-card grid, so NO carousel controls
+  ship), **HairStyles** (`#styles`, 3 photo cards with the "$50.00 only"
+  pill + CSS zoom), **Services** (`#about` photo band under `bg-black/70`,
+  six glyph cards — Hair Cut/Scissors · Facial & Body Care/SprayCan ·
+  Massages/Sparkles · Shaving/Brush · Shampoo/Droplets · Hair
+  Styling/Feather), **Testimonials** (`#testimonials`, initials discs MF /
+  JS / KR + Quote glyph), **Blog** (`#blog`, 3 posts with meta "July 17,
+  2019 · Admin"), **Cta** (no id, "Quality Haircut" + "Contact Us Now" →
+  `#contact`) and **Footer** (`#contact`: Scissors tile + "Shear." →
+  `#home`, About Us + MapPin/Phone/Mail rows, Quick Links, the
+  Newsletter island, Connect with 3 inline brand roundels, © bar, Component
+  Dock credit). Exactly TWO React islands ship, both `client:load`:
+  `Navbar.tsx` (absolute bar over the hero, dark flip toggling `.dark` on
+  `<html>` with NO persistence, 6-link desktop bar + `lg:hidden` drawer)
+  and `NewsletterForm.tsx` (footer email + Send, `onSubmit` preventDefault
+  — no validation, no state, exactly as the reference wires it).
+- Interactivity policy applied: the price grid, card hovers, and every
+  static band are inert — islanding them would ship JS the design does
+  not need; only the newsletter form (a real submit handler in the
+  reference) and the navbar are islands.
+- Tokens `@theme static`: brand red `#dc3545` / `--color-brand-dark`
+  `#b02a37`, paper `#f8f9fa`, ink `#343a40`, mist `#6c757d`, the
+  `--color-primary-50…900` red scale; **DM Sans fills both `--font-sans`
+  and `--font-display`** in one Google Fonts link
+  (`DM+Sans:opsz,wght@9..40,400;500;600;700`). The three static pill
+  class strings (hero, welcome, CTA) were computed with the repo's own
+  `cn()` (scratch `shear-merge.mjs`) so they are byte-identical to the
+  React reference's `cn(...)` results by construction; the islands import
+  no shared Button (neither reference component uses one — the pills are
+  the only shared-UI styling, rendered statically).
+- **12 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays): islands
+  render Menu / X (Navbar) through `Glyph.tsx`; static bands render
+  Scissors / SprayCan / Sparkles / Brush / Droplets / Feather (service
+  cards), Quote (testimonials) and Scissors / MapPin / Phone / Mail
+  (footer) through `Icon.astro`; the 3 social marks are the reference's
+  inline brand paths in `BrandIcon.astro`. Circles AND rects are live in
+  real markup (Scissors' two handles ×2 cards, the Sparkles dot, the
+  MapPin dot, the SprayCan can, the Mail envelope); no icon package ships
+  (`grep lucide apps/shear/package.json` = 0).
+- Bookkeeping: spec `openspec/specs/template-shear` (14 requirements / 17
+  scenarios / 23-item checklist all `[x]`); TEMPLATES.md — "Barberz"
+  line 194 → `[x]` (its duplicate at 963 stays `[ ]` per the duplicate
+  rule); README → 2928 total · done 196 · wip 0 · todo 2732;
+  PIPELINE.md → iteration 159.
+
+## Previous gates (measured 2026-12-23, iteration 158 — `apps/razor`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                    |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -12181,13 +12315,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Barberz** → `apps/shear` (react demo: componentdock-demo-shear.surge.sh)
-2. **Barcut** → `apps/dapper` (react demo: componentdock-demo-dapper.surge.sh)
-3. **Br** → `apps/buzz` (react demo: componentdock-demo-buzz.surge.sh)
+1. **Barcut** → `apps/dapper` (react demo: componentdock-demo-dapper.surge.sh)
+2. **Br** → `apps/buzz` (react demo: componentdock-demo-buzz.surge.sh)
+3. **Brber** → `apps/taper` (react demo: componentdock-demo-taper.surge.sh)
 
-2,733 entries not started (README status: total 2928 · done 195 ·
-wip 0 · todo 2733 — measured from `node scripts/readme-status.mjs`
-after marking Barbero done). Duplicate source lines stay
+2,732 entries not started (README status: total 2928 · done 196 ·
+wip 0 · todo 2732 — measured from `node scripts/readme-status.mjs`
+after marking Barberz done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;

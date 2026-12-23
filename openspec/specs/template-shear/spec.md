@@ -361,26 +361,26 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Shear", a Home link to `#home`, the five other section links, and a dark-mode toggle
-- [ ] Dark mode toggle — toggles `.dark` on the document root and persists nothing
-- [ ] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
-- [ ] Photo hero — level-1 headline "More Than Just A Haircut", blurb, "Learn More" → `#welcome`, seeded photo under `bg-black/50`
-- [ ] Welcome split — heading "Welcome To Shear!", the "3 / years in excellent service" badge, "Learn More" → `#services`, seeded photo
-- [ ] Services & Pricing — heading "Services & Pricing", three plan cards with five priced rows each
-- [ ] Hair styles — heading "More Hair Styles", three photo cards with "$50.00 only" tags
-- [ ] More services — heading "More Services", six glyph cards on the photo band
-- [ ] Testimonials — heading "Our Top Client Says", three quote cards with initials discs
-- [ ] Blog — heading "Our Blog", three post cards with meta lines
-- [ ] CTA band — heading "Quality Haircut", "Contact Us Now" → `#contact`, no id
-- [ ] Footer — paper background, brand/Quick Links/Newsletter/Connect columns, inline brand socials, © bar with the year
-- [ ] Newsletter island — submit prevented, input keeps its value
-- [ ] Page composition — navbar, all bands in main, footer in contentinfo, title "Shear — Barber Shop Template"
-- [ ] Two islands — exactly two `client="load"` islands (Navbar, NewsletterForm); every other band static `.astro`
-- [ ] Photography — ten seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
-- [ ] Tokens — red brand `#dc3545` / `#b02a37`, paper `#f8f9fa`, ink `#343a40`, mist `#6c757d`, DM Sans for both fonts
-- [ ] Icons — 12 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/shear` in package-lock.json)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Shear", a Home link to `#home`, the five other section links, and a dark-mode toggle
+- [x] Dark mode toggle — toggles `.dark` on the document root and persists nothing
+- [x] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
+- [x] Photo hero — level-1 headline "More Than Just A Haircut", blurb, "Learn More" → `#welcome`, seeded photo under `bg-black/50`
+- [x] Welcome split — heading "Welcome To Shear!", the "3 / years in excellent service" badge, "Learn More" → `#services`, seeded photo
+- [x] Services & Pricing — heading "Services & Pricing", three plan cards with five priced rows each
+- [x] Hair styles — heading "More Hair Styles", three photo cards with "$50.00 only" tags
+- [x] More services — heading "More Services", six glyph cards on the photo band
+- [x] Testimonials — heading "Our Top Client Says", three quote cards with initials discs
+- [x] Blog — heading "Our Blog", three post cards with meta lines
+- [x] CTA band — heading "Quality Haircut", "Contact Us Now" → `#contact`, no id
+- [x] Footer — paper background, brand/Quick Links/Newsletter/Connect columns, inline brand socials, © bar with the year
+- [x] Newsletter island — submit prevented, input keeps its value
+- [x] Page composition — navbar, all bands in main, footer in contentinfo, title "Shear — Barber Shop Template"
+- [x] Two islands — exactly two `client="load"` islands (Navbar, NewsletterForm); every other band static `.astro`
+- [x] Photography — ten seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
+- [x] Tokens — red brand `#dc3545` / `#b02a37`, paper `#f8f9fa`, ink `#343a40`, mist `#6c757d`, DM Sans for both fonts
+- [x] Icons — 12 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/shear` in package-lock.json)
