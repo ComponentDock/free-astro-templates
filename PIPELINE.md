@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 165 (2026-12-23). Iteration 0 = bootstrap (reference port
+- **Iteration:** 166 (2026-12-24). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -82,11 +82,161 @@
   `apps/razor`; iteration 159 = `apps/shear`; iteration 160 =
   `apps/dapper`; iteration 161 = `apps/buzz`; iteration 162 =
   `apps/taper`; iteration 163 = `apps/rouge`; iteration 164 = `apps/mane`;
-  iteration 165 = `apps/tressly`.
-- **Current template:** `apps/tressly` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 165 = `apps/tressly`; iteration 166 = `apps/snip`.
+- **Current template:** `apps/snip` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-23, iteration 165 — `apps/tressly`)
+## Last gates (measured 2026-12-24, iteration 166 — `apps/snip`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                                                     |
+| ---------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 167 passed, 0 failed (all previous specs + `template-snip`)                                                                                                                                                                |
+| Astro check      | `npm run check` (`astro check` per app; snip = 19 files) | 167 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro`/`warning astro` lines in the whole log; 167 `Result (` lines); snip's line `Result (19 files)` 0/0/0 at 23:54:55    |
+| Lint             | `npx eslint .`                                           | exit 0 inside the gate (`> eslint .` at log line 2018, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                         | 703 test files, 3611/3611 passed; coverage statements 100% (7880/7880), branches 100% (3366/3366), functions 100% (3464/3464), lines 100% (7265/7265), "No files with missing coverage", Duration 794.25s (Start 00:18:11) |
+| Build            | `npm run build`                                          | exit 0; 167 apps built (167 `page(s) built`); `apps/snip` 1 page → `dist/index.html` (30,341 B) at 00:14:12→00:14:14                                                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 23:31:33` → `GATE_END 00:31:26` (2026-12-23 → 12-24) =
+**59.9 min** — check 23:31:33 → ~00:01 for the 167 apps (snip's
+diagnostics at 23:54:55; 167 `Result (` lines), lint ~1 min (`> eslint .`
+at log line 2018, no diagnostics) → build → 00:18 (167 `page(s) built`,
+snip at 00:14:12→00:14:14), vitest `Start 00:18:11`, `Duration 794.25s`
+ending 00:31:26). The FIRST COMPLETED gate attempt passed — no gate was
+ever weakened, skipped or re-run. Bookkeeping markdown (TEMPLATES.md
+`[x]`, README status, this file, the spec's verification checklist) was
+edited after the gate; none of the four gates reads those files.
+Standalone re-runs after the gate: `npx eslint .` = exit 0, `npx openspec
+validate --specs` = 167 passed / 0 failed, `npx prettier --check` on
+apps/snip + the spec + TEMPLATES.md + README.md + PIPELINE.md = clean,
+`find apps -path '*/dist/index.html'` = 167, the lockfile registers the
+workspace (`grep -c 'apps/snip' package-lock.json` = 2), provenance
+sweeps `grep -riE 'colorlib|hairsal' apps/snip` (excl.
+node_modules/dist/.astro) = **0 hits** / the same sweep over
+`apps/snip/dist` = **0 hits** / filename sweep for `colorlib`/`hairsal` =
+**0 files**.
+
+Snip's four test files (**15 tests**): Navbar 4 + Hero 3 + Glyph 2 =
+**9 island/unit tests** plus the build-output test (**6 tests**). The
+whole snip-scoped suite ran **15/15 on its first execution** with a
+coverage pre-check (`--coverage.include='apps/snip/src/**'`) at **100% ×4**
+(statements 42/42, branches 10/10, functions 17/17, lines 36/36, 4 files
+fully covered, "No files with missing coverage"), re-run clean after
+Prettier reformatted seven app files (dist rebuilt first — the census was
+byte-identical, 30,341 B, every needle unchanged). The build-output
+test's assertions are pre-measured needles against the real `dist/` (a
+scratch `snip-census.mjs` census ran first: title, description, landmarks,
+section ids, heading structure, copy counts, island chrome states, both
+slide seeds + the island's hero preload, entity profile, compiled tokens,
+the anchor map) — **15/15 on the first execution of the final file**; no
+en-route needle correction was needed. Spec-first held: the spec was
+validated (167 passed) and committed before any implementation file; the
+island tests and the build-output test were committed together with the
+implementation (the build-output test necessarily follows the first
+build). No `astro check`/`eslint` fixes were needed (0/0/0 and exit 0
+from the start; the app-local `src/test/setup.ts` jest-dom import and the
+root `test/setup.ts` storage polyfill both already existed from previous
+iterations).
+
+Iteration 166 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (the reference
+persists NOTHING — `localStorage` = 0 in the HTML, no head script, 2
+inline scripts = island loader + runtime polyfill); title
+`Snip — Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` /
+**1 `<nav>`** (the island's desktop `aria-label="Primary"` bar — the
+mobile nav renders only while open, so `aria-label="Mobile"` ships 0);
+**5 `<section>`s** with ids `home`, `about`, `services`, `pricing`, `team`
+in document order (the footer's `#contact` lives on the `<footer>`); 1
+`<h1>` ("Experienced and traditional stylish barber shop") + 4 `<h2>`
+(About Us · Our Services · Pricing List · Expert Team) + 7 `<h3>` (3
+service cards + 2 team members + Useful Links / Contact us); **2
+islands** (Navbar / Hero, `client:load`, `props="{}"`, one named chunk
+each) with the closed-drawer / first-slide SSR states
+(`aria-expanded="false"` ×1, `>☾<` ×1 / `>☀<` 0, `Open menu` ×1 /
+`Close menu` 0, Menu glyph ×1 / X glyph 0, prev+next chevrons ×1 each,
+slide-2 headline 0); anchor map {`#team` 8, `#contact` 6, `#home` 4,
+`#about` 3, `#services` 2, `#pricing` 2} + `href="/"` 0, `href="#"` 0,
+`target="_blank"` 0 (the reference's socials are in-page); **4 `<img>`**
+
+- **5 `picsum.photos/seed/snip-*` references** in order (the island's
+  hero-1 preload in the head, the active hero-1 img, `snip-about`, the two
+  lazy team portraits), `loading="lazy"` ×2, 0 `loading="eager"`, 0 local
+  `src="/` assets, 0 `background-image`; geometry **19 `<svg>` / 33
+  `<path>` / 9 `<circle>` / 2 `<rect>`** (17 static + the two island
+  glyphs; `fill="currentColor"` ×13 = 9 brand marks + the 4 Palette dots;
+  circles = Scissors ×4 + Palette dots ×4 + MapPin dot, rects = the SprayCan
+  can AND the Mail envelope — both static `Icon.astro` branches live in
+  real markup); ONE Google Fonts request (Rufina 400;700 + Karla
+  300–700); footer credit `More templates at <a
+href="https://www.componentdock.com/"` ×1 with the reference's space;
+  copyright `Copyright © 2026 All rights reserved | Snip` (year resolved at
+  build time); entities `&amp;` ×3 (two service headings + the footer
+  link label), `&#x27;` 0, `&#39;` 0, `&display=swap` raw ×1; built CSS
+  (25,609 B) carries the hot-pink brand (`#ff4495` ×4, `#d92d7d` ×2,
+  `#ff7cb3` ×1), navy (`#140c40` ×2, `#0a0630` ×1), paper `#f9f9ff`,
+  lavender `#f0e9ff`, mist shipped minified (`--color-mist:#999`),
+  `--font-sans:"Karla"`, `--font-display:"Rufina"`, the shared indigo
+  (`#6366f1`) **absent**, `Inter` absent, `:where(.dark` ×27 compiled.
+
+Iteration 166 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/snip`: static
+  `.astro` **About** (`#about` `bg-paper` split — seeded 800×900 photo +
+  h2 "About Us" + two paragraphs), **Services** (`#services`
+  `bg-lavender` — "Our Services" + THREE cards: Stylish hair cut /
+  Scissors · Cut & hair style / SprayCan · Color & hair wash / Palette
+  in `bg-brand/10` roundels), **Pricing** (`#pricing` `bg-paper` —
+  "Pricing List" + eyebrow + the divided four-row list $40/$55/$70/$45),
+  **Team** (`#team` — "Expert Team" + two member cards with lazy seeded
+  portraits and three aria-labelled social roundels → `#team`) and
+  **Footer** (`#contact` `bg-navy` three-column grid: Scissors roundel +
+  "Snip." wordmark → `#home` + blurb + socials, Useful Links ×5, Contact
+  us with MapPin/Mail/Phone rows; © bar with the year; Component Dock
+  credit). Exactly TWO React islands ship, both `client:load`:
+  `Navbar.tsx` (sticky `bg-white/90` bar, six-link desktop bar, the
+  shared ButtonLink "Book now" pill hidden below lg, TEXT dark toggle
+  `☾`/`☀` with NO persistence, `lg:hidden` drawer that closes on link
+  click) and `Hero.tsx` (the two-slide photo slider — active slide's
+  photo/kicker/h1 swap, prev/next roundels wrapping around).
+- Interactivity policy applied: the reference wires behaviour only to the
+  navbar and the hero slider — the card hovers, pricing list and footer
+  are inert, so islanding them would ship JS the design does not need.
+- Dark mode: the reference persists NOTHING (no localStorage, no head
+  script) — the port ships no head script, `localStorage` = 0 in the
+  exported HTML, and the Navbar effect toggles the class with an unmount
+  cleanup, exactly as the reference does.
+- One copy adaptation (docs/replication.md permits paraphrase): the meta
+  description says "…built with Astro, Tailwind CSS, and TypeScript" (the
+  React reference names its own stack); measured `built with Astro,
+Tailwind CSS, and TypeScript` ×1 in the built HTML.
+- Tokens `@theme static`: brand `#ff4495` / dark `#d92d7d` / light
+  `#ff7cb3`, navy `#140c40` / `#0a0630`, paper `#f9f9ff`, lavender
+  `#f0e9ff`, mist `#999999`, the identical `--color-primary-50…900` pink
+  scale redeclared AFTER the shared `tokens.css` import (later `@theme`
+  wins — shared indigo absent), **Karla fills `--font-sans` with
+  `--font-display: 'Rufina'`** in one Google Fonts link
+  (`Rufina:wght@400;700&family=Karla:wght@300;400;500;600;700`). No
+  static `cn()` merge strings ship (every ButtonLink lives inside an
+  island, so the repo's own `cn()` runs at SSR for real).
+- **10 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays): islands
+  render Menu / X (Navbar) and ChevronLeft / ChevronRight (Hero) through
+  `Glyph.tsx` (paths-only — no island glyph has a circle or rect body, so
+  Glyph ships no such branches); static bands render Scissors / SprayCan /
+  Palette (services) and Scissors / MapPin / Mail / Phone (footer)
+  through `Icon.astro`, which carries paths + circles + rects branches —
+  circles AND rects are live in real markup (Scissors ×4 handles,
+  Palette dots ×4, MapPin dot; the SprayCan can and the Mail envelope
+  rects). The 3 social marks are the reference's inline brand paths in
+  `BrandIcon.astro`. No icon package ships (`grep lucide
+apps/snip/package.json` = 0).
+- Bookkeeping: spec `openspec/specs/template-snip` (13 requirements / 17
+  scenarios / 19-item checklist all `[x]`); TEMPLATES.md — "Hairsalone"
+  line 201 → `[x]` (no duplicate entry exists); README → 2928 total ·
+  done 386 · wip 0 · todo 2542; PIPELINE.md → iteration 166.
+
+## Previous gates (measured 2026-12-23, iteration 165 — `apps/tressly`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                                              |
 | ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

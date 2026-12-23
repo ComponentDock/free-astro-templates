@@ -297,22 +297,22 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Snip.", the six section links, the dark-mode toggle (unpersisted), the "Book now" pill and the `aria-label="Mobile"` menu control
-- [ ] Dark mode toggle — toggles `.dark` on the document root with no persistence; exported HTML ships the light default with no head script
-- [ ] Mobile menu — opens on menu press (`aria-expanded` true), closes on link activation
-- [ ] Hero slider — level-1 headline "Experienced and traditional stylish barber shop", kicker, blurb, both CTAs, seeded photo, prev/next wrap-around
-- [ ] About — heading "About Us", seeded photo with authored alt, two paragraphs
-- [ ] Services — heading "Our Services", three cards (Stylish hair cut, Cut & hair style, Color & hair wash) with inline glyphs
-- [ ] Pricing — heading "Pricing List", four priced rows ($40 / $55 / $70 / $45)
-- [ ] Expert team — heading "Expert Team", two member cards with lazy portraits and three social roundels each
-- [ ] Footer — `id="contact"`, brand/Useful Links/Contact us columns, three inline-brand social roundels, "Copyright © [year] All rights reserved | Snip"
-- [ ] Page composition — navbar in banner, all bands in main, footer in contentinfo, title "Snip — Barber Shop Template", section ids home → team in order
-- [ ] Two islands — exactly two `client="load"` islands (Navbar, Hero); every other band static `.astro`
-- [ ] Photography — four seeded `picsum.photos` `<img>` elements (hero slide, about photo, two lazy team portraits)
-- [ ] Tokens — brand `#ff4495` / navy `#140c40`·`#0a0630` / paper `#f9f9ff` / lavender `#f0e9ff` / mist `#999999`, Karla + Rufina, shared indigo absent
-- [ ] Icons — 10 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships, circle and rect branches live in real markup
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/snip` in package-lock.json)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Snip.", the six section links, the dark-mode toggle (unpersisted), the "Book now" pill and the `aria-label="Mobile"` menu control
+- [x] Dark mode toggle — toggles `.dark` on the document root with no persistence; exported HTML ships the light default with no head script
+- [x] Mobile menu — opens on menu press (`aria-expanded` true), closes on link activation
+- [x] Hero slider — level-1 headline "Experienced and traditional stylish barber shop", kicker, blurb, both CTAs, seeded photo, prev/next wrap-around
+- [x] About — heading "About Us", seeded photo with authored alt, two paragraphs
+- [x] Services — heading "Our Services", three cards (Stylish hair cut, Cut & hair style, Color & hair wash) with inline glyphs
+- [x] Pricing — heading "Pricing List", four priced rows ($40 / $55 / $70 / $45)
+- [x] Expert team — heading "Expert Team", two member cards with lazy portraits and three social roundels each
+- [x] Footer — `id="contact"`, brand/Useful Links/Contact us columns, three inline-brand social roundels, "Copyright © [year] All rights reserved | Snip"
+- [x] Page composition — navbar in banner, all bands in main, footer in contentinfo, title "Snip — Barber Shop Template", section ids home → team in order
+- [x] Two islands — exactly two `client="load"` islands (Navbar, Hero); every other band static `.astro`
+- [x] Photography — four seeded `picsum.photos` `<img>` elements (hero slide, about photo, two lazy team portraits)
+- [x] Tokens — brand `#ff4495` / navy `#140c40`·`#0a0630` / paper `#f9f9ff` / lavender `#f0e9ff` / mist `#999999`, Karla + Rufina, shared indigo absent
+- [x] Icons — 10 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships, circle and rect branches live in real markup
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/snip` in package-lock.json)
