@@ -47,7 +47,7 @@ React port `free-react-templates/apps/dapper`, ported section-for-section.
 - **Section order (1:1, from the React reference):**
   1. Navbar (ISLAND): `sticky top-0 z-50` white bar — "Dapper" wordmark
      with the gold dot (`font-display text-xl font-bold uppercase
-     tracking-widest text-ink`) → `#home`, eight desktop links
+tracking-widest text-ink`) → `#home`, eight desktop links
      (`hidden lg:flex`): Home → `#home`, About → `#about`, Services →
      `#services`, Barbers → `#barbers`, Gallery → `#gallery`, Pricing →
      `#pricing`, Blog → `#blog`, Contact → `#contact`, a TEXT dark-mode
