@@ -1,0 +1,67 @@
+---
+/**
+ * Services (`#services`) — `bg-paper` band: centered display h2 + brand
+ * blurb, then THREE white cards (Stylish Hair Cut / Scissors, Body Massege /
+ * Sparkles, Breard Style / Ruler), each glyph in a `bg-brand/10` roundel.
+ * Static `.astro`: the card hovers are CSS; the reference wires no
+ * behaviour.
+ */
+import Icon from './Icon.astro'
+import {
+  rulerPaths,
+  scissorsCircles,
+  scissorsPaths,
+  sparklesCircles,
+  sparklesPaths,
+} from './glyphs'
+
+const services = [
+  {
+    name: 'Stylish Hair Cut',
+    blurb:
+      'Precision cuts tailored to your face shape and lifestyle, finished with premium styling products.',
+    paths: scissorsPaths,
+    circles: scissorsCircles,
+  },
+  {
+    name: 'Body Massege',
+    blurb:
+      'Relaxing chair-side massage that eases tension while you enjoy the full grooming experience.',
+    paths: sparklesPaths,
+    circles: sparklesCircles,
+  },
+  {
+    name: 'Breard Style',
+    blurb:
+      'Expert beard shaping, line-ups, and hot-towel treatment for a sharp, well-groomed look.',
+    paths: rulerPaths,
+    circles: [],
+  },
+] as const
+---
+
+<section id="services" class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-bold uppercase text-ink dark:text-white sm:text-4xl">
+        Professional Services
+      </h2>
+      <p class="mt-4 text-sm font-medium uppercase tracking-[0.25em] text-brand">
+        Our Best services that we offering to you
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {services.map((service) => (
+        <article class="bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:bg-gray-950">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
+            <Icon paths={service.paths} circles={service.circles} class="h-8 w-8" />
+          </div>
+          <h3 class="mt-6 font-display text-xl font-semibold uppercase text-ink dark:text-white">
+            {service.name}
+          </h3>
+          <p class="mt-4 text-sm leading-relaxed text-mist dark:text-gray-400">{service.blurb}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

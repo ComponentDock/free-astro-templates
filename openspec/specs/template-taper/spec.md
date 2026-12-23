@@ -43,9 +43,9 @@ implementation reference is the finished React port
   (the reference authors it there and nowhere else).
 - **Section order (1:1, from the React reference):**
   1. Navbar (ISLAND): `sticky top-0 z-50` white bar (`border-b
-     border-gray-100`) — "Taper" wordmark with the brand dot
+border-gray-100`) — "Taper" wordmark with the brand dot
      (`font-display text-xl font-semibold uppercase tracking-[0.2em]
-     text-ink`) → `#home`, seven desktop links (`hidden lg:flex`): Home →
+text-ink`) → `#home`, seven desktop links (`hidden lg:flex`): Home →
      `#home`, About → `#about`, Services → `#services`, Team → `#team`,
      Pricing → `#pricing`, Gallery → `#gallery`, Blog → `#blog`; the shared
      ui ButtonLink "Appointment" pill (size `sm`, ghost-white over the brand
@@ -61,7 +61,7 @@ implementation reference is the finished React port
      to Taper Barber Shop", the level-1 headline "Our Hair Style make your
      look elegance", the blurb, and the brand pill "make an appointment now"
      (shared ui ButtonLink primary, `rounded-none px-10 uppercase
-     tracking-[0.2em]`, computed with the repo's own `cn()`) → `#contact`.
+tracking-[0.2em]`, computed with the repo's own `cn()`) → `#contact`.
   3. About (`#about`, static): white two-column split — left the seeded
      640×720 photo (`aspect-[8/9]`) with the overhanging `bg-brand`
      "52 / Years" square at `-bottom-6 -right-4` (decorative, `aria-hidden`);

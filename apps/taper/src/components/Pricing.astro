@@ -1,0 +1,58 @@
+---
+/**
+ * Pricing (`#pricing`) — `bg-paper` band: centered display h2 + brand
+ * blurb, then the two-column price list — left column SEVEN rows, right
+ * column SIX rows — each row the display name, the dotted flex spacer and
+ * the brand price. Static `.astro`: the reference wires no behaviour (no
+ * tabs, no carousel controls).
+ */
+const leftColumn = [
+  { name: 'Styling', price: '$25' },
+  { name: 'Styling + Color', price: '$65' },
+  { name: 'Styling + Tint', price: '$65' },
+  { name: 'Semi-permanent wave', price: '$65' },
+  { name: 'Cut + Styling', price: '$63' },
+  { name: 'Cut + Styling + Color', price: '$100' },
+  { name: 'Cut + Styling + Tint', price: '$100' },
+] as const
+
+const rightColumn = [
+  { name: 'Cut', price: '$25' },
+  { name: 'Shave', price: '$65' },
+  { name: 'Beard trim', price: '$65' },
+  { name: 'Cut + beard trim', price: '$65' },
+  { name: 'Cut + shave', price: '$63' },
+  { name: 'Clean up', price: '$100' },
+] as const
+---
+
+<section id="pricing" class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-bold uppercase text-ink dark:text-white sm:text-4xl">
+        Our Best Pricing
+      </h2>
+      <p class="mt-4 text-sm font-medium uppercase tracking-[0.25em] text-brand">
+        We provide best price in the city!
+      </p>
+    </div>
+    <div class="mt-14 grid gap-x-12 gap-y-2 md:grid-cols-2">
+      {[leftColumn, rightColumn].map((column) => (
+        <ul class="divide-y divide-gray-200 dark:divide-gray-800">
+          {column.map((item) => (
+            <li class="flex items-baseline justify-between gap-4 py-3">
+              <span class="font-display text-base font-medium uppercase tracking-wide text-ink dark:text-white">
+                {item.name}
+              </span>
+              <span
+                class="flex-1 border-b border-dotted border-gray-300 dark:border-gray-700"
+                aria-hidden="true"
+              ></span>
+              <span class="font-display text-lg font-semibold text-brand">{item.price}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>

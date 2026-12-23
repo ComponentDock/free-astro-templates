@@ -1,0 +1,61 @@
+---
+/**
+ * Page shell — one Google Fonts link (Oswald fills `--font-display`,
+ * Poppins fills `--font-sans`, as the reference does), the static document
+ * title, and the section composition. The page ships LIGHT by default (the
+ * design is light-first, so the exported HTML carries no `dark` class) and
+ * the Navbar island toggles the class on click — the reference persists NO
+ * preference, so no inline head theme script ships. Exactly TWO React
+ * islands ship, both client:load: Navbar (dark flip + drawer + appointment
+ * CTA) and NewsletterForm (footer subscribe + thank-you swap). Hero, About,
+ * Services, Team, Pricing, Gallery, Testimonials, Blog and the Footer
+ * shell are static `.astro` — the reference wires no behaviour to any of
+ * them (the card hovers and gallery zoom are CSS), so islanding them would
+ * ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Services from '../components/Services.astro'
+import Team from '../components/Team.astro'
+import Pricing from '../components/Pricing.astro'
+import Gallery from '../components/Gallery.astro'
+import Testimonials from '../components/Testimonials.astro'
+import BlogSection from '../components/BlogSection.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Taper — Barber Shop Template'
+const description =
+  'Taper — a free barber shop template with a photo hero, about split with years of experience, services, team, two-column pricing, gallery, testimonials, blog, and a newsletter footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <About />
+      <Services />
+      <Team />
+      <Pricing />
+      <Gallery />
+      <Testimonials />
+      <BlogSection />
+    </main>
+    <Footer />
+  </body>
+</html>

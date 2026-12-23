@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — this design is
+   LIGHT-first (the exported document ships no `dark` class) and the toggle
+   adds it, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference stylesheet: tan/gold
+   accents (#d19f68, hover #af804d, light #e0bb8f) on light section bg
+   (#f9f9ff), dark headings (#1d2434), muted body text (#999999) — all
+   re-declared 1:1 from the React reference's `@theme` block, plus the
+   `--color-primary-50…900` tan scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: Oswald fills
+   `--font-display`, Poppins fills `--font-sans`, in one Google Fonts link
+   (Oswald:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600). */
+@theme static {
+  --color-brand: #d19f68;
+  --color-brand-dark: #af804d;
+  --color-brand-light: #e0bb8f;
+
+  --color-paper: #f9f9ff;
+  --color-ink: #1d2434;
+  --color-mist: #999999;
+
+  --color-primary-50: #faf3ea;
+  --color-primary-100: #f3e3d0;
+  --color-primary-200: #e8cba7;
+  --color-primary-300: #dcb07b;
+  --color-primary-400: #d3a374;
+  --color-primary-500: #d19f68;
+  --color-primary-600: #c08a4e;
+  --color-primary-700: #af804d;
+  --color-primary-800: #8f6638;
+  --color-primary-900: #6f4f2c;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Oswald', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

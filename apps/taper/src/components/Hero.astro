@@ -1,0 +1,39 @@
+---
+/**
+ * Hero (`#home`) — full-screen seeded photo under `bg-black/60`, the brand
+ * eyebrow, the level-1 headline, the blurb and the brand "make an
+ * appointment now" pill → `#contact`. Static `.astro`: the reference wires
+ * no behaviour. The pill's class string is the shared ui ButtonLink
+ * primary/md `cn()` merge result (computed with the repo's own `cn()`
+ * before this file was written), so it ships byte-identical to the React
+ * reference's markup.
+ */
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-none border border-brand bg-brand px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="home" class="relative flex min-h-screen items-center overflow-hidden">
+  <img
+    src="https://picsum.photos/seed/taper-hero/1920/1080"
+    alt="Barber shop interior with a client in the chair"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-4 py-32 sm:px-6">
+    <span class="font-display text-lg font-medium uppercase tracking-[0.25em] text-brand-light">
+      Welcome to Taper Barber Shop
+    </span>
+    <h1 class="mt-4 max-w-2xl font-display text-4xl font-bold uppercase leading-tight text-white sm:text-5xl lg:text-6xl">
+      Our Hair Style make your look elegance
+    </h1>
+    <p class="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+      Elegance starts with a great cut. From classic styles to modern fades, our master barbers
+      craft a look that fits you perfectly.
+    </p>
+    <div class="mt-10">
+      <a href="#contact" class={ctaClass}>
+        make an appointment now
+      </a>
+    </div>
+  </div>
+</section>
