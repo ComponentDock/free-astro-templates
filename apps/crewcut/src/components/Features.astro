@@ -1,0 +1,77 @@
+---
+/**
+ * Features — "Some Features that Made us Unique" on the paper background:
+ * six cards, each with its lucide glyph in the gradient tile.
+ * Static `.astro`, no JS.
+ */
+import Icon from './Icon.astro'
+import {
+  awardPaths,
+  awardCircles,
+  heartHandshakePaths,
+  scissorsPaths,
+  scissorsCircles,
+  shieldCheckPaths,
+  thumbsUpPaths,
+  wrenchPaths,
+} from './glyphs'
+
+const features = [
+  {
+    icon: { paths: awardPaths, circles: awardCircles },
+    title: 'Expert Technicians',
+    blurb: 'Certified barbers with years of hands-on craft and an eye for detail.',
+  },
+  {
+    icon: { paths: shieldCheckPaths, circles: undefined },
+    title: 'Professional Service',
+    blurb: 'Clean tools, on-time appointments, and a welcoming chair every visit.',
+  },
+  {
+    icon: { paths: heartHandshakePaths, circles: undefined },
+    title: 'Great Support',
+    blurb: 'Friendly advice on cuts, products, and grooming routines that suit you.',
+  },
+  {
+    icon: { paths: wrenchPaths, circles: undefined },
+    title: 'Technical Skills',
+    blurb: 'From fades to formal styles, we master the techniques that matter.',
+  },
+  {
+    icon: { paths: thumbsUpPaths, circles: undefined },
+    title: 'Highly Recomended',
+    blurb: 'Clients recommend us for consistency, care, and quality finishes.',
+  },
+  {
+    icon: { paths: scissorsPaths, circles: scissorsCircles },
+    title: 'Positive Reviews',
+    blurb: 'Rated highly by the neighborhood for service and style alike.',
+  },
+] as const
+---
+
+<section class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-black text-ink dark:text-white lg:text-4xl">
+        Some Features that Made us Unique
+      </h2>
+      <p class="mt-4 text-mist dark:text-gray-400">
+        Who are in extremely love with eco friendly system.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <div class="rounded-2xl bg-white p-8 transition-shadow hover:shadow-lg dark:bg-gray-950">
+          <span class="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-dark text-white">
+            <Icon paths={feature.icon.paths} circles={feature.icon.circles} class="h-7 w-7" />
+          </span>
+          <h3 class="mt-6 font-display text-xl font-bold text-ink dark:text-white">
+            {feature.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist dark:text-gray-400">{feature.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

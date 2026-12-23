@@ -1,0 +1,62 @@
+---
+/**
+ * Page shell — Poppins via one Google Fonts link (Poppins fills BOTH
+ * `--font-sans` and `--font-display`), the static document title, and the
+ * section composition. The page ships LIGHT by default (the design is
+ * light-first, so the exported HTML carries no `dark` class) and the
+ * Navbar island toggles the class on click — the reference persists NO
+ * preference, so no inline head theme script ships. Exactly THREE React
+ * islands ship, all client:load: Navbar (dark flip + drawer), Contact
+ * (form validation) and the Newsletter form inside the footer. Banner,
+ * Services, Gallery, Features, About, Team, Pricing and Footer are static
+ * `.astro` — the reference wires no behaviour to any of them (the About
+ * play roundel and the Pricing "Purchase Plan" button are plain buttons
+ * with no handler, the gallery hover caption is CSS), so islanding them
+ * would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Banner from '../components/Banner.astro'
+import Services from '../components/Services.astro'
+import Gallery from '../components/Gallery.astro'
+import Features from '../components/Features.astro'
+import About from '../components/About.astro'
+import Team from '../components/Team.astro'
+import Pricing from '../components/Pricing.astro'
+import Contact from '../components/Contact'
+import Footer from '../components/Footer.astro'
+
+const title = 'Crewcut — Barber Shop Template'
+const description =
+  'Crewcut — a free barber shop template with a gradient banner, services, gallery, features, team, pricing, contact form, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Banner />
+      <Services />
+      <Gallery />
+      <Features />
+      <About />
+      <Team />
+      <Pricing />
+      <Contact client:load />
+    </main>
+    <Footer />
+  </body>
+</html>

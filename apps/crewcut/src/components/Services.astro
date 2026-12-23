@@ -1,0 +1,73 @@
+---
+/**
+ * Services — "What We Can Do for You" (`#service`): four centered cards,
+ * each with its glyph tinted with one of the four reference accent hues.
+ * Static `.astro`, no JS.
+ */
+import Icon from './Icon.astro'
+import {
+  dropletsPaths,
+  handPaths,
+  scissorsPaths,
+  scissorsCircles,
+  sparklesPaths,
+  sparklesCircles,
+} from './glyphs'
+
+const services = [
+  {
+    icon: { paths: scissorsPaths, circles: scissorsCircles },
+    title: 'Beard Trimming',
+    color: 'text-[#4cd3e3]',
+    blurb: 'Precision beard shaping and line-up for a sharp, tidy look every time.',
+  },
+  {
+    icon: { paths: dropletsPaths, circles: undefined },
+    title: 'Quality Gel Shave',
+    color: 'text-[#38a4ff]',
+    blurb: 'Hot-towel gel shaves with soothing products for a smooth, clean finish.',
+  },
+  {
+    icon: { paths: handPaths, circles: undefined },
+    title: 'Effective Body Massage',
+    color: 'text-[#f4e700]',
+    blurb: 'Relaxing scalp and shoulder massage to round off your appointment.',
+  },
+  {
+    icon: { paths: sparklesPaths, circles: sparklesCircles },
+    title: 'Stylish Hair Cutting',
+    color: 'text-[#f44a40]',
+    blurb: 'Modern cuts and classic styles tailored to your face and taste.',
+  },
+] as const
+---
+
+<section id="service" class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-black text-ink dark:text-white lg:text-4xl">
+        What We Can Do for You
+      </h2>
+      <p class="mt-4 text-mist dark:text-gray-400">
+        Who are in extremely love with eco friendly system.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((service) => (
+        <div class="rounded-2xl bg-paper p-8 text-center transition-shadow hover:shadow-lg dark:bg-gray-900">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm dark:bg-gray-800">
+            <Icon
+              paths={service.icon.paths}
+              circles={service.icon.circles}
+              class={`h-8 w-8 ${service.color}`}
+            />
+          </span>
+          <h3 class="mt-6 font-display text-xl font-bold text-ink dark:text-white">
+            {service.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist dark:text-gray-400">{service.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

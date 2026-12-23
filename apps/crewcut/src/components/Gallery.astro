@@ -1,0 +1,34 @@
+---
+/**
+ * Gallery — six-photo strip with the hover caption "Upper Cutting" over a
+ * dark overlay (pure CSS hover, no JS). Static `.astro`, no id (the
+ * reference gives this band none).
+ */
+const gallery = [
+  { seed: 'crewcut-gallery-1', alt: 'Barber shop gallery photo 1' },
+  { seed: 'crewcut-gallery-2', alt: 'Barber shop gallery photo 2' },
+  { seed: 'crewcut-gallery-3', alt: 'Barber shop gallery photo 3' },
+  { seed: 'crewcut-gallery-4', alt: 'Barber shop gallery photo 4' },
+  { seed: 'crewcut-gallery-5', alt: 'Barber shop gallery photo 5' },
+  { seed: 'crewcut-gallery-6', alt: 'Barber shop gallery photo 6' },
+] as const
+---
+
+<section class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+    {gallery.map((photo) => (
+      <figure class="group relative overflow-hidden rounded-xl">
+        <img
+          src={`https://picsum.photos/seed/${photo.seed}/800/500`}
+          alt={photo.alt}
+          class="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+        <figcaption class="absolute inset-0 flex items-end justify-center bg-black/55 p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span class="font-display text-lg font-bold uppercase tracking-wide text-white">
+            Upper Cutting
+          </span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

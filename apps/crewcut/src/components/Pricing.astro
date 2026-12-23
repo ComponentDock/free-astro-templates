@@ -1,0 +1,84 @@
+---
+/**
+ * Pricing — "Choose the Perfect Plan for you" (`#price`): three plan cards
+ * with the five-item feature list and the gradient "Purchase Plan" button
+ * (a plain button with no handler in the reference — no island).
+ */
+import Icon from './Icon.astro'
+import { checkPaths } from './glyphs'
+
+const plans = [
+  {
+    name: 'Standard',
+    price: '£199',
+    tagline: 'For the individuals',
+    features: [
+      '2.5 GB Free Photos',
+      'Secure Online Transfer Indeed',
+      'Unlimited Styles for interface',
+      'Reliable Customer Service',
+      'Manual Backup Provided',
+    ],
+  },
+  {
+    name: 'Business',
+    price: '£399',
+    tagline: 'Few would argue that, despite the advancements',
+    features: [
+      '2.5 GB Free Photos',
+      'Secure Online Transfer Indeed',
+      'Unlimited Styles for interface',
+      'Reliable Customer Service',
+      'Manual Backup Provided',
+    ],
+  },
+  {
+    name: 'Ultimate',
+    price: '£499',
+    tagline: 'Few would argue that, despite the advancements',
+    features: [
+      '2.5 GB Free Photos',
+      'Secure Online Transfer Indeed',
+      'Unlimited Styles for interface',
+      'Reliable Customer Service',
+      'Manual Backup Provided',
+    ],
+  },
+] as const
+---
+
+<section id="price" class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-black text-ink dark:text-white lg:text-4xl">
+        Choose the Perfect Plan for you
+      </h2>
+      <p class="mt-4 text-mist dark:text-gray-400">
+        Who are in extremely love with eco friendly system.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-8 lg:grid-cols-3">
+      {plans.map((plan) => (
+        <div class="flex flex-col rounded-2xl bg-paper p-8 text-center transition-shadow hover:shadow-xl dark:bg-gray-900">
+          <h3 class="font-display text-2xl font-bold text-ink dark:text-white">{plan.name}</h3>
+          <p class="mt-2 text-sm text-mist dark:text-gray-400">{plan.tagline}</p>
+          <p class="mt-6 font-display text-5xl font-black text-ink dark:text-white">{plan.price}</p>
+          <ul class="mt-8 flex-1 space-y-3 text-left text-sm text-mist dark:text-gray-400">
+            {plan.features.map((feature) => (
+              <li class="flex items-start gap-2">
+                <Icon paths={checkPaths} class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            class="mt-8 rounded-[25px] bg-gradient-to-r from-brand to-brand-dark px-8 py-3 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
+          >
+            Purchase Plan
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
