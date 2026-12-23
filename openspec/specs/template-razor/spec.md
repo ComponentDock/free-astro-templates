@@ -419,27 +419,27 @@ Dock (`https://www.componentdock.com/`) instead.
 ## Verification checklist
 
 - [x] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Razor", a Home link to `#home`, the seven other section links, and a dark-mode toggle
-- [ ] Dark mode toggle — toggles `.dark` on the document root and persists nothing
-- [ ] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
-- [ ] Photo hero — "Welcome to Razor" eyebrow, level-1 headline with gold span, blurb, "Learn More About Us" → `#services`, seeded photo under a scrim
-- [ ] Services — heading "Our Services", four circular-photo cards (Hair Styles, Beard Trim, Hot Shave, Hair Shampoo)
-- [ ] About — eyebrow, heading "A Smooth Barber Experience In Your Town", two paragraphs, "Make an Appointment" → `#contact`, photo
-- [ ] Counters — Places 40, Events 120, Photos 500, Speakers 12 over the seeded band
-- [ ] Team — heading "Our Expert Team", four member cards (James Edison, Roger Scott, David Moore, Leo Carter)
-- [ ] Video band — "Play video" roundel (no behaviour), heading "Watch Our Video Popular Hair Style"
-- [ ] Gallery — heading "Photos of Our Events", six seeded photos
-- [ ] Pricing — heading "Price & Plans", Basic $78 / Standard $88 / Premium $98 with "Get Started"
-- [ ] Testimonials — heading "People Say About Our Barber", three quote cards with the Quote glyph
-- [ ] Appointment — heading "Make An Appointment", select + first/last name + phone, zod validation (empty + valid-submit + error-clearing scenarios), info row (Mon – Sat / Sunday / phone)
-- [ ] Blog — heading "Recent Post", three post cards with meta lines
-- [ ] Footer — `#090601` background, brand/Explore/Info/Have a Question? columns, inline brand socials, © bar with reworded credit
-- [ ] Page composition — navbar, all bands in main, footer in contentinfo, title "Razor — Barber Shop Template"
-- [ ] Two islands — exactly two `client="load"` islands (Navbar, AppointmentForm); every other band static `.astro`
-- [ ] Photography — twenty-two seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
-- [ ] Tokens — gold brand `#bf925b` / `#9a7340`, ink `#090601`, mist `#777777`, paper `#ebe8de`, Barlow Condensed display + Poppins body
-- [ ] Icons — 9 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/razor` in package-lock.json)
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Razor", a Home link to `#home`, the seven other section links, and a dark-mode toggle
+- [x] Dark mode toggle — toggles `.dark` on the document root and persists nothing
+- [x] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
+- [x] Photo hero — "Welcome to Razor" eyebrow, level-1 headline with gold span, blurb, "Learn More About Us" → `#services`, seeded photo under a scrim
+- [x] Services — heading "Our Services", four circular-photo cards (Hair Styles, Beard Trim, Hot Shave, Hair Shampoo)
+- [x] About — eyebrow, heading "A Smooth Barber Experience In Your Town", two paragraphs, "Make an Appointment" → `#contact`, photo
+- [x] Counters — Places 40, Events 120, Photos 500, Speakers 12 over the seeded band
+- [x] Team — heading "Our Expert Team", four member cards (James Edison, Roger Scott, David Moore, Leo Carter)
+- [x] Video band — "Play video" roundel (no behaviour), heading "Watch Our Video Popular Hair Style"
+- [x] Gallery — heading "Photos of Our Events", six seeded photos
+- [x] Pricing — heading "Price & Plans", Basic $78 / Standard $88 / Premium $98 with "Get Started"
+- [x] Testimonials — heading "People Say About Our Barber", three quote cards with the Quote glyph
+- [x] Appointment — heading "Make An Appointment", select + first/last name + phone, zod validation (empty + valid-submit + error-clearing scenarios), info row (Mon – Sat / Sunday / phone)
+- [x] Blog — heading "Recent Post", three post cards with meta lines
+- [x] Footer — `#090601` background, brand/Explore/Info/Have a Question? columns, inline brand socials, © bar with reworded credit
+- [x] Page composition — navbar, all bands in main, footer in contentinfo, title "Razor — Barber Shop Template"
+- [x] Two islands — exactly two `client="load"` islands (Navbar, AppointmentForm); every other band static `.astro`
+- [x] Photography — twenty-two seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
+- [x] Tokens — gold brand `#bf925b` / `#9a7340`, ink `#090601`, mist `#777777`, paper `#ebe8de`, Barlow Condensed display + Poppins body
+- [x] Icons — 9 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/razor` in package-lock.json)

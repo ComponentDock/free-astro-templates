@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 157 (2026-12-23). Iteration 0 = bootstrap (reference port
+- **Iteration:** 158 (2026-12-23). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -78,11 +78,116 @@
   `apps/roadly`; iteration 151 = `apps/rently`; iteration 152 =
   `apps/fixly`; iteration 153 = `apps/drively`; iteration 154 =
   `apps/gearly`; iteration 155 = `apps/clutch`; iteration 156 =
-  `apps/clipper`; iteration 157 = `apps/crewcut`.
-- **Current template:** `apps/crewcut` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/clipper`; iteration 157 = `apps/crewcut`; iteration 158 =
+  `apps/razor`.
+- **Current template:** `apps/razor` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-23, iteration 157 — `apps/crewcut`)
+## Last gates (measured 2026-12-23, iteration 158 — `apps/razor`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                    |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 159 passed, 0 failed (all previous specs + `template-razor`)                                                                                                                                              |
+| Astro check      | `npm run check` (`astro check` per app; razor = 26 files) | 159 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts` lines in the whole log); razor's line = `Result (26 files)` 0/0/0 at 04:08:20                                    |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate (`> eslint .` at log line 1923, no diagnostics; the run continued straight to build) + standalone re-run exit 0, empty output                                                      |
+| Tests + coverage | `npx vitest run`                                          | 667 test files, 3465/3465 passed; coverage statements 100% (7490/7490), branches 100% (3213/3213), functions 100% (3306/3306), lines 100% (6897/6897), "No files with missing coverage", Duration 525.36s |
+| Build            | `npm run build`                                           | exit 0; 159 apps built (159 `page(s) built`); `apps/razor` 1 page → `dist/index.html` (39,266 B) at 04:26:34                                                                                              |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 03:48:15` → `GATE_END 04:38:19` (2026-12-23) = **50.1 min**
+— check 03:48 → 04:18 for the 159 apps (razor's diagnostics at
+04:08:20, the lockfile change re-triggering Vite re-optimization per app
+as usual; 159 `Result (` lines), lint ~1 min (`> eslint .` at log line
+1923, no diagnostics) → build 04:19:37 → ~04:29 (159 `page(s) built`),
+vitest `Start at 04:29:33`, `Duration 525.36s` ending 04:38:19). The
+FIRST COMPLETED gate attempt passed — no gate was ever weakened,
+skipped or re-run. Bookkeeping markdown (TEMPLATES.md `[~]` → `[x]`,
+README status, this file, the spec's verification checklist) was edited
+after the gate; none of the four gates reads those files. Standalone
+re-runs after the gate: `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 159 passed / 0 failed, `npx prettier --check` on apps/razor +
+the spec + TEMPLATES.md + README.md + PIPELINE.md = clean, `find apps
+-path '*/dist/index.html'` = 159, the lockfile registers the workspace
+(`grep -c 'apps/razor' package-lock.json` = 2), provenance sweeps
+`grep -riE 'colorlib|barbero' apps/razor` (excl. node_modules/dist/.astro)
+= **0 hits** / the same sweep over `apps/razor/dist` = **0 hits** /
+filename sweep for `colorlib`/`barbero` = **0 files**.
+
+Razor's four test files (**19 tests**): Navbar 5 + Glyph 4 +
+AppointmentForm 4 = **13 island/unit tests** plus the build-output test
+(**6 tests**). The whole razor-scoped suite ran **19/19** with a coverage
+pre-check (`--coverage.include='apps/razor/src/**'`) at **100% ×4**
+(statements 64/64, branches 32/32, functions 25/25, lines 60/60, 4 files
+fully covered, "No files with missing coverage"). The build-output test's
+assertions are pre-measured needles against the real `dist/` (a scratch
+`razor-census.mjs` census ran first: title, landmarks, section ids,
+heading structure, copy counts, island chrome states, 22 photography
+seeds, compiled tokens) — all passed on the first execution. Spec-first
+held: the spec was written and committed before any implementation; the
+island tests and the build-output test were committed together with the
+implementation (the build-output test necessarily follows the first
+build).
+
+Iteration 158 build-output facts (assertions vs the real `dist/`):
+light-first `<html lang="en">` with no `dark` class; title `Razor —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop bar — the drawer is client-only, so its
+`aria-label="Mobile"` markup exists only after hydration); **11
+`<section>`s** with ids `home`, `services`, `about`, `team`, `gallery`,
+`pricing`, `contact`, `blog` (Counters/VideoBand/Testimonials carry
+none); 1 `<h1>` + 9 `<h2>` + 17 `<h3>`; **2 islands**
+(Navbar/AppointmentForm, `client:load`, `props="{}"`, one named chunk
+each) with the closed-drawer/unvalidated-form SSR states
+(`aria-expanded="false"` ×1, `noValidate` ×1, `aria-invalid="false"` ×4,
+zero error/confirmation strings); **22 `picsum.photos/seed/razor-*`
+`<img>` elements** (hero, services ×4, about, counters, team ×4, video,
+gallery ×6, appointment, blog ×3) with authored alt text, 0 local
+`src="/"`; ONE Google Fonts request (Barlow Condensed 500–800 + Poppins
+400–700); footer credit links `https://www.componentdock.com/` branded
+"Component Dock"; externals = fonts.googleapis.com / fonts.gstatic.com /
+picsum.photos / www.componentdock.com only; compiled stylesheet carries
+`#bf925b`, `#9a7340`, `#090601`, `#777`, `#ebe8de`,
+`--font-display:"Barlow Condensed"` and `:where(.dark`.
+
+Iteration 158 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/razor`: static
+  `.astro` **Hero** (`#home` ink photo band, gold eyebrow "Welcome to
+  Razor", h1 with gold span, ghost pill → `#services`), **Services**
+  (`#services`, 4 circular-photo cards with `ring-brand/60`), **About**
+  (`#about`, gold "Make an Appointment" pill → `#contact`), **Counters**
+  (ink band, Places 40 · Events 120 · Photos 500 · Speakers 12),
+  **Team** (`#team`, 4 members), **VideoBand** (inert "Play video"
+  roundel with the filled Play glyph + heading), **Gallery**
+  (`#gallery`, 6 photos), **Pricing** (`#pricing`, $78/$88/$98 with
+  cumulative service lists), **Testimonials** (3 Quote-glyph cards), the
+  **Appointment** band shell (`#contact`, photo + heading, in
+  `Appointment.astro`) and **Blog** (`#blog`, 3 posts), plus **Footer**
+  (ink `#090601`, brand/Explore/Info/Have a Question? columns + © bar).
+  Exactly TWO React islands ship, both `client:load`: `Navbar.tsx` (dark
+  flip toggling `.dark` on `<html>` with NO persistence + 8-link desktop
+  bar + mobile drawer) and `AppointmentForm.tsx` (zod-validated form
+  embedded in `Appointment.astro`).
+- Interactivity policy applied: the VideoBand play roundel is a plain
+  button with no reference behaviour, the gallery/team/blog hovers are
+  pure CSS, and the whole appointment band outside the form card is
+  static markup — islanding any of them would ship JS the design does
+  not need.
+- zod v4 / React 19 traps avoided: `z.flattenError()` instead of
+  `.flatten()` and `SubmitEvent` instead of the deprecated `FormEvent` —
+  `astro check` stayed at 0/0/0 **including hints**.
+- `glyphs.ts` holds **9 lucide geometries** (v1.48.0) extracted from the
+  reference's `lucide-react` modules (Menu, X, Play, Quote,
+  CalendarDays, Clock, Phone, MapPin, Mail) as plain strings;
+  circle/rect nodes (Clock's face, MapPin's dot, Mail's envelope,
+  CalendarDays' body) ship through the `circles`/`rects` branches of
+  `Icon.astro` and `Glyph.tsx`; the three social marks are the
+  reference's INLINE brand paths (lucide ships no brand glyphs); no icon
+  package ships with this app (`grep lucide apps/razor/package.json` =
+  0).
+
+## Previous gates (measured 2026-12-23, iteration 157 — `apps/crewcut`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                    |
 | ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -12076,13 +12181,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Barbero** → `apps/razor` (react demo: componentdock-demo-razor.surge.sh)
-2. **Barberz** → `apps/shear` (react demo: componentdock-demo-shear.surge.sh)
-3. **Barcut** → `apps/dapper` (react demo: componentdock-demo-dapper.surge.sh)
+1. **Barberz** → `apps/shear` (react demo: componentdock-demo-shear.surge.sh)
+2. **Barcut** → `apps/dapper` (react demo: componentdock-demo-dapper.surge.sh)
+3. **Br** → `apps/buzz` (react demo: componentdock-demo-buzz.surge.sh)
 
-2,734 entries not started (README status: total 2928 · done 194 ·
-wip 0 · todo 2734 — measured from `node scripts/readme-status.mjs`
-after marking Barber done). Duplicate source lines stay
+2,733 entries not started (README status: total 2928 · done 195 ·
+wip 0 · todo 2733 — measured from `node scripts/readme-status.mjs`
+after marking Barbero done). Duplicate source lines stay
 `[ ]` until reached — when the pipeline meets a duplicate of an
 already-built app, mark it `[x]` without re-doing the template
 (Vitality's duplicates at lines 1964/3024 still await their turn;
