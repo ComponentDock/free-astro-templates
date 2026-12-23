@@ -335,23 +335,23 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Rouge", a Home link to `#home`, the About/Services/Contact links and a dark-mode toggle
-- [ ] Dark mode toggle — toggles `.dark` on the document root and persists nothing
-- [ ] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
-- [ ] Photo hero — level-1 headline "Be bold. Be beautiful.", blurb, two inert buttons, seeded photo under `bg-black/55`
-- [ ] Intro with stats — heading "Why Choose Us?", lead paragraph, four stat cards (+3500, 12, +175, 56K)
-- [ ] Services — heading "Our Services", six cards (Hair Dressing, Zen Massage, Manicure & Pedicure, Make Up, Tanning Bed, Spa Treatments) with glyph roundels
-- [ ] Testimonials — heading "Client Testimonials", blockquote, "Maria Parker" with the seeded avatar
-- [ ] Brands — five text marks (BELLA, VELOUR, LUMIÈRE, CHIC, AURA) in the aria-labelled strip
-- [ ] Footer — `id="contact"`, brand/Our Services/Contact/appointment columns, address + phone + mail rows, inline brand socials, © bar with the year
-- [ ] Appointment island — malformed email → `role="alert"` error, valid submit → `role="status"` confirmation and cleared fields
-- [ ] Page composition — navbar, all bands in main, footer in contentinfo, title "Rouge — Beauty Salon Template"
-- [ ] Two islands — exactly two `client="load"` islands (Navbar, AppointmentForm); every other band static `.astro`
-- [ ] Photography — two seeded `picsum.photos` `<img>` elements, authored alt text, lazy reviewer avatar / eager hero
-- [ ] Tokens — rouge ramp `#e22b63` / `#c11c4f` / `#f36d99`, ink `#1e1e1e`, Jost + Montserrat
-- [ ] Icons — 12 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/rouge` in package-lock.json)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Rouge", a Home link to `#home`, the About/Services/Contact links and a dark-mode toggle
+- [x] Dark mode toggle — toggles `.dark` on the document root and persists nothing
+- [x] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
+- [x] Photo hero — level-1 headline "Be bold. Be beautiful.", blurb, two inert buttons, seeded photo under `bg-black/55`
+- [x] Intro with stats — heading "Why Choose Us?", lead paragraph, four stat cards (+3500, 12, +175, 56K)
+- [x] Services — heading "Our Services", six cards (Hair Dressing, Zen Massage, Manicure & Pedicure, Make Up, Tanning Bed, Spa Treatments) with glyph roundels
+- [x] Testimonials — heading "Client Testimonials", blockquote, "Maria Parker" with the seeded avatar
+- [x] Brands — five text marks (BELLA, VELOUR, LUMIÈRE, CHIC, AURA) in the aria-labelled strip
+- [x] Footer — `id="contact"`, brand/Our Services/Contact/appointment columns, address + phone + mail rows, inline brand socials, © bar with the year
+- [x] Appointment island — malformed email → `role="alert"` error, valid submit → `role="status"` confirmation and cleared fields
+- [x] Page composition — navbar, all bands in main, footer in contentinfo, title "Rouge — Beauty Salon Template"
+- [x] Two islands — exactly two `client="load"` islands (Navbar, AppointmentForm); every other band static `.astro`
+- [x] Photography — two seeded `picsum.photos` `<img>` elements, authored alt text, lazy reviewer avatar / eager hero
+- [x] Tokens — rouge ramp `#e22b63` / `#c11c4f` / `#f36d99`, ink `#1e1e1e`, Jost + Montserrat
+- [x] Icons — 12 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/rouge` in package-lock.json)

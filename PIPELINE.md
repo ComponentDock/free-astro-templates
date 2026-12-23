@@ -81,11 +81,182 @@
   `apps/clipper`; iteration 157 = `apps/crewcut`; iteration 158 =
   `apps/razor`; iteration 159 = `apps/shear`; iteration 160 =
   `apps/dapper`; iteration 161 = `apps/buzz`; iteration 162 =
-  `apps/taper`.
-- **Current template:** `apps/taper` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/taper`; iteration 163 = `apps/rouge`.
+- **Current template:** `apps/rouge` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-23, iteration 162 — `apps/taper`)
+## Last gates (measured 2026-12-23, iteration 163 — `apps/rouge`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                     |
+| ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 164 passed, 0 failed (all previous specs + `template-rouge`)                                                                                                                                                               |
+| Astro check      | `npm run check` (`astro check` per app; rouge = 20 files) | 164 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro`/`warning astro` lines in the whole log); rouge's line = `Result (20 files)` 0/0/0 at 15:45:55 (log line 1383)       |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate (`> eslint .` at log line 1982, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                          | 690 test files, 3556/3556 passed; coverage statements 100% (7715/7715), branches 100% (3299/3299), functions 100% (3404/3404), lines 100% (7111/7111), "No files with missing coverage", Duration 524.90s (Start 16:04:24) |
+| Build            | `npm run build`                                           | exit 0; 164 apps built (164 `page(s) built`); `apps/rouge` 1 page → `dist/index.html` (26,319 B) at 16:01:26→16:01:27                                                                                                      |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 15:24:44` → `GATE_END 16:13:10` (2026-12-23) = **48.4 min**
+— check 15:24:44 → ~15:52 for the 164 apps (rouge's diagnostics at
+15:45:55, the lockfile change re-triggering Vite re-optimization per app
+as usual; 164 `Result (` lines), lint ~1 min (`> eslint .` at log line
+1982, no diagnostics) → build → 16:03 (164 `page(s) built`, rouge at
+16:01:26→16:01:27), vitest `Start 16:04:24`, `Duration 524.90s` ending
+16:13:10). The FIRST COMPLETED gate attempt passed — no gate was ever
+weakened, skipped or re-run. Bookkeeping markdown (TEMPLATES.md `[~]` →
+`[x]`, README status, this file, the spec's verification checklist) was
+edited after the gate; none of the four gates reads those files.
+Standalone re-runs after the gate: `npx eslint .` = exit 0, `npx openspec
+validate --specs` = 164 passed / 0 failed, `npx prettier --check` on
+apps/rouge + the spec + TEMPLATES.md + README.md + PIPELINE.md = clean,
+`find apps -path '*/dist/index.html'` = 164, the lockfile registers the
+workspace (`grep -c 'apps/rouge' package-lock.json` = 2), provenance
+sweeps `grep -riE 'colorlib|diva' apps/rouge` (excl.
+node_modules/dist/.astro) = **0 hits** / the same sweep over
+`apps/rouge/dist` = **0 hits** / filename sweep for `colorlib`/`diva` =
+**0 files**.
+
+Rouge's four test files (**17 tests**): Navbar 4 + AppointmentForm 3 +
+Glyph 4 = **11 island/unit tests** plus the build-output test (**6
+tests**). The whole rouge-scoped suite ran **17/17** with a coverage
+pre-check (`--coverage.include='apps/rouge/src/**'`) at **100% ×4**
+(statements 62/62, branches 20/20, functions 20/20, lines 60/60, 4 files
+fully covered, "No files with missing coverage"), re-run clean after
+Prettier reformatted six app files (dist rebuilt first — the census was
+byte-identical, 26,319 B, every needle unchanged). The build-output
+test's assertions are pre-measured needles against the real `dist/` (a
+scratch `rouge-census.mjs` census ran first: title, landmarks, section
+ids, heading structure, copy counts, island chrome states, both
+photography seeds, entity profile, compiled tokens, all three
+`cn()`-merged button strings) — 15/17 on the first execution; the two
+failures were my own needles corrected against the measured dist, never
+loosened: the h1 tag strip yields `Be bold.Be beautiful.` (the authored
+`<br />` leaves no text node), and the hero's secondary button also
+reads "Our Services", so the section-order marker for the services band
+had to be `id="services"` → **17/17**. Spec-first held: the spec
+(`f5b3241`) was validated and committed before any implementation file
+existed; the island tests and the build-output test were committed
+together with the implementation (`7e20fc6`) (the build-output test
+necessarily follows the first build). En-route root-cause fixes BEFORE
+the gate (nothing weakened): the first `astro check` reported 84 errors
+
+- 5 hints — jest-dom matcher types were missing (fixed by the app-local
+  `src/test/setup.ts` importing `@testing-library/jest-dom/vitest` into the
+  program, the taper pattern) and React 19 deprecates `FormEvent`
+  (ts6385) → the submit is typed `SubmitEvent<HTMLFormElement>` per repo
+  convention; two `.astro` files were missing their opening `---`
+  frontmatter fence. After the fixes the check was 0/0/0 (20 files) and
+  stayed there.
+
+Iteration 163 build-output facts (assertions vs. the real `dist/`):
+default-state `<html lang="en">` with no `dark` class (the reference
+persists nothing); title `Rouge — Beauty Salon Template`; 1 `<header>` /
+1 `<main>` / 1 `<footer>` / **1 `<nav>`** (the island's desktop bar —
+the drawer is client-only, so `aria-label="Mobile"` ships 0); **5
+`<section>`s** with ids `home`, `about`, `services` in document order
+(the testimonial and brands bands carry no id in the reference; the
+footer's `#contact` lives on the `<footer>`); 1 `<h1>` (tag-stripped
+`Be bold.Be beautiful.`) + 3 `<h2>` (`Why Choose Us?` · `Our Services` ·
+`Client Testimonials`) + 9 `<h3>` (6 services + Our Services / Contact /
+Make an appointment); **2 islands** (Navbar / AppointmentForm,
+`client:load`, `props="{}"`, one named chunk each) with the
+closed-drawer / default-mode / untouched-form SSR states
+(`aria-expanded="false"` ×1, `>☾<` ×1 / `>☀<` 0, `Open menu` ×1 /
+`Close menu` 0, 1 `<form>` / 3 `<input>` / 1 `<textarea>` / **4
+`<label>`** sr-only (Your Name · Your E-mail · Service you need · Your
+Message, each ×1), `noValidate` ×1, `aria-invalid` 0, `>Submit<` ×1;
+the error and confirmation strings ship **0** each, client-only); **2
+inline scripts** (island loader + island runtime polyfill — NO head
+theme script: `localStorage` = 0); **2 `<img>` elements** + **2
+`picsum.photos/seed/rouge-*` references** (`rouge-hero` eager,
+`rouge-reviewer` lazy — `loading="lazy"` ×1, `loading="eager"` ×1), 0
+`rel="preload"`, 0 local `src="/` assets, 0 `background-image`; geometry
+**14 `<svg>` / 37 `<path>` / 5 `<circle>` / 2 `<rect>`** (13 static +
+the island hamburger; `fill="currentColor"` ×3 — the social marks, no
+`fill-current`; circles = Scissors ×2 + Flower2 + Sparkles + MapPin,
+rects = the Mail envelope AND the CalendarDays body — both branches live
+in real markup); ONE Google Fonts request (Jost 400–700 + Montserrat
+400–600); anchor map {`#services` 4, `#contact` 4, `#home` 3, `#about`
+1} + `href="/"` 0, `href="#"` 0, `tel:` 0, `mailto:` 0,
+`target="_blank"` 0; footer credit `More templates at
+<a href="https://www.componentdock.com/"` ×1 with the reference's space
+(`at<a` 0); copyright `Copyright © … All rights reserved | Rouge` (year
+resolved at build time); entities `&amp;` ×4 (intro paragraph + the card
+heading + the footer link's text and aria-label), `&#x27;` 0, `&#39;` 0,
+`&display=swap` raw ×1; built CSS (24,674 B) carries the hot-pink brand
+(`#e22b63` ×3, `#c11c4f` ×2, `#f36d99` ×3), ink `--color-ink:#1e1e1e`,
+`--color-rouge-600:#e22b63`, `--font-sans:"Jost"`, the shared indigo
+(`#6366f1`) **absent**, `Inter` absent, `:where(.dark` ×16 compiled; all
+three static/island button strings ship the repo's own `cn()` merge
+results verbatim ×1 each (hero primary, hero outline, island Submit).
+
+Iteration 163 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/rouge`: static
+  `.astro` **Hero** (`#home` full-screen seeded 1920×1080 under
+  `bg-black/55`, h1 "Be bold. / Be beautiful." over the blurb, the two
+  INERT buttons — "Make an appointment" (shared ui Button primary) and
+  "Our Services" (outline) — class strings computed with the repo's own
+  `cn()`), **Intro** (`#about` `bg-ink` split — "Why Choose Us?" + lead
+  paragraph, the `grid-cols-2` `dl` of four stat cards +3500 / 12 / +175
+  / 56K in `text-rouge-400`), **Services** (`#services` `bg-gray-950`,
+  "Our Services" + SIX cards — Hair Dressing/Scissors · Zen
+  Massage/Flower2 · Manicure & Pedicure/Sparkles · Make Up/Brush ·
+  Tanning Bed/Gem · Spa Treatments/Waves in `bg-rouge-600` roundels,
+  CSS-only hover), **Testimonials** (no id, `bg-ink` — the blockquote +
+  seeded 96×96 avatar `loading="lazy"` + "Maria Parker"), **Brands**
+  (`aria-label="Brands"` strip — BELLA · VELOUR · LUMIÈRE · CHIC · AURA
+  as text marks, no logo assets) and **Footer** (`#contact` `bg-ink`
+  four-column grid: "Rouge." wordmark → `#home` + blurb + MapPin/Phone/
+  Mail rows, Our Services links → `#services`, Contact hours +
+  CalendarDays row, the Make an appointment island column; © bar with
+  the year + 3 inline brand social roundels → `#contact`, Component Dock
+  credit). Exactly TWO React islands ship, both `client:load`:
+  `Navbar.tsx` (absolute transparent bar over the hero, 4 links + TEXT
+  dark toggle `☾`/`☀` with NO persistence, `lg:hidden` drawer) and
+  `AppointmentForm.tsx` (the four-field `noValidate` form, reference
+  email-pattern validation → `role="alert"`, valid submit →
+  `role="status"` confirmation + cleared fields).
+- Interactivity policy applied: the hero buttons, card hovers, stat
+  cards and brand marks are inert in the reference — plain controls and
+  CSS — so islanding them would ship JS the design does not need; only
+  the navbar and the wired appointment form are islands.
+- One copy adaptation (docs/replication.md allows paraphrase): the intro
+  line "…recreated in React." ships as "…recreated in Astro." — the
+  platform self-reference must be true of the artifact; measured
+  `recreated in Astro` ×1 in the built HTML.
+- Tokens `@theme static`: `--color-rouge-50…900` hot-pink ramp (600
+  `#e22b63`, 700 `#c11c4f`, 400 `#f36d99`), the identical
+  `--color-primary-50…900` scale so the shared Button primary resolves
+  to the brand, ink `#1e1e1e`; **Jost fills `--font-sans` with Montserrat
+  fallback** in one Google Fonts link
+  (`Jost:wght@400;500;600;700&family=Montserrat:wght@400;500;600`). The
+  two hero pill class strings and the island Submit string were computed
+  with the repo's own `cn()` (scratch `rouge-merge.mjs`) so they are
+  byte-identical to the React reference's `cn(...)` results by
+  construction; the island imports the real `Button` from `packages/ui`.
+- **12 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays; the `waves`
+  module re-exports `waves-horizontal`): islands render Menu / X
+  (Navbar) through `Glyph.tsx`; static bands render Scissors / Flower2 /
+  Sparkles / Brush / Gem / Waves (services) and MapPin / Phone / Mail /
+  CalendarDays (footer) through `Icon.astro`; the 3 social marks are the
+  reference's inline brand paths in `BrandIcon.astro`. Circles AND rects
+  are live in real markup (Scissors ×2 handles, Flower2 and Sparkles
+  dots, MapPin dot; the Mail envelope and CalendarDays body rects); no
+  icon package ships (`grep lucide apps/rouge/package.json` = 0).
+- Whitespace fidelity: the reference authors `{' '}` in the credit line
+  and it was reproduced in `.astro`; measured `at <a` ×1 / `at<a` ×0.
+- React 19 deprecation trap avoided: `SubmitEvent<HTMLFormElement>` (no
+  `FormEvent` anywhere) — `astro check` stayed at 0/0/0 including hints.
+- Bookkeeping: spec `openspec/specs/template-rouge` (14 requirements /
+  18 scenarios / 20-item checklist all `[x]`); TEMPLATES.md — "Diva"
+  line 198 → `[x]` (its duplicates at 216/1038/1917 stay `[ ]` per the
+  duplicate rule); README → 2928 total · done 200 · wip 0 · todo 2728;
+  PIPELINE.md → iteration 163.
+
+## Previous gates (measured 2026-12-23, iteration 162 — `apps/taper`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                     |
 | ---------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
