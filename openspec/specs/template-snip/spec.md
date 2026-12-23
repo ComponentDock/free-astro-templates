@@ -26,10 +26,10 @@ implementation reference is the finished React port
   already measured the design and ships the working markup; the React
   reference's `@theme` recorded the palette (hot pink `#ff4495` accents,
   navy headings/footer `#140c40` / `#0a0630`, light section bgs `#f9f9ff`
-  + lavender `#f0e9ff`, muted text `#999999`, measured from the reference
-  stylesheet) and the type choice (**"Rufina" serif display + "Karla" sans
-  body** via one Google Fonts link). The TEMPLATES.md screenshot
-  (`hairsalone-free-template.jpg`) is the visual reference.
+  - lavender `#f0e9ff`, muted text `#999999`, measured from the reference
+    stylesheet) and the type choice (**"Rufina" serif display + "Karla" sans
+    body** via one Google Fonts link). The TEMPLATES.md screenshot
+    (`hairsalone-free-template.jpg`) is the visual reference.
 - **Photography:** the reference authors ALL photography as plain `<img>`
   elements — hero slider two 1920×1080 slides (`seed/snip-hero-1..2`, the
   active slide only ships at a time), the about photo 800×900
