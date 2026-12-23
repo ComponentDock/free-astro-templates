@@ -193,7 +193,7 @@
 - [x] **Barbero** — [colorlib](https://colorlib.com/wp/template/barbero/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/barbero-colorlib-template.jpg) · [react demo](https://componentdock-demo-razor.surge.sh)
 - [x] **Barberz** — [colorlib](https://colorlib.com/wp/template/barberz/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/barberz-free-template.jpg) · [react demo](https://componentdock-demo-shear.surge.sh)
 - [x] **Barcut** — [colorlib](https://colorlib.com/wp/template/barcut/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/barcut-free-template.jpg) · [react demo](https://componentdock-demo-dapper.surge.sh)
-- [~] **Br** — [colorlib](https://colorlib.com/wp/template/br/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/br-free-template.jpg) · [react demo](https://componentdock-demo-buzz.surge.sh)
+- [x] **Br** — [colorlib](https://colorlib.com/wp/template/br/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/br-free-template.jpg) · [react demo](https://componentdock-demo-buzz.surge.sh)
 - [ ] **Brber** — [colorlib](https://colorlib.com/wp/template/brber/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/brber-free-template.jpg) · [react demo](https://componentdock-demo-taper.surge.sh)
 - [ ] **Diva** — [colorlib](https://colorlib.com/wp/template/diva/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/diva-free-template.jpg) · [react demo](https://componentdock-demo-rouge.surge.sh)
 - [ ] **Haircare** — [colorlib](https://colorlib.com/wp/template/haircare/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/haircare-free-template.jpg) · [react demo](https://componentdock-demo-mane.surge.sh)

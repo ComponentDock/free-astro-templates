@@ -391,25 +391,25 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Buzz", a Home link to `#home`, the six other section links, the Appointment CTA and a dark-mode toggle
-- [ ] Dark mode toggle — toggles `.dark` on the document root and persists nothing
-- [ ] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
-- [ ] Photo hero — level-1 headline "Modern barber shop in center of the city", "Appointment" → `#appointment`, seeded photo under `bg-black/60`
-- [ ] About split — heading "About Us", two paragraphs, opening-hours strip with the Clock glyph, seeded photo with the overhanging square
-- [ ] Services — heading "Our Services", three cards (Smooth Shave, Beard Triming, Haircut Styles) with Scissors/Ruler/Sparkles roundels
-- [ ] Pricing — heading "Our Pricing", six "Hair Styling" tabs with the first selected, three `$8` price rows, tab switching moves the selection
-- [ ] Barbers — heading "Barber", three cards (Jhon Smith, Jems Smith, Thomas J Watson) with gradient initials discs
-- [ ] Testimonials — five stars "5 out of 5 stars", the blockquote, "Watson, web developer"
-- [ ] Appointment — heading "Make an Appointment", name/email form, submit → `role="status"` confirmation naming the visitor
-- [ ] Footer — `#0d0e0f` background, brand/Information/Services/Newsletter columns, inline brand socials, © bar with the year
-- [ ] Newsletter island — submit prevented, form replaced by the thank-you status
-- [ ] Page composition — navbar, all bands in main, footer in contentinfo, title "Buzz — Barber Shop Template"
-- [ ] Four islands — exactly four `client="load"` islands (Navbar, Pricing, Appointment, NewsletterForm); every other band static `.astro`
-- [ ] Photography — three seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
-- [ ] Tokens — brand `#eb592d` / `#c94a24` / `#f4815e`, paper `#fdf9f6`, ink `#222222`, mist `#777777`, Yeseva One + Lato
-- [ ] Icons — 7 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/buzz` in package-lock.json)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Buzz", a Home link to `#home`, the six other section links, the Appointment CTA and a dark-mode toggle
+- [x] Dark mode toggle — toggles `.dark` on the document root and persists nothing
+- [x] Mobile drawer — opens on hamburger press, labelled "Mobile", closes on link activation
+- [x] Photo hero — level-1 headline "Modern barber shop in center of the city", "Appointment" → `#appointment`, seeded photo under `bg-black/60`
+- [x] About split — heading "About Us", two paragraphs, opening-hours strip with the Clock glyph, seeded photo with the overhanging square
+- [x] Services — heading "Our Services", three cards (Smooth Shave, Beard Triming, Haircut Styles) with Scissors/Ruler/Sparkles roundels
+- [x] Pricing — heading "Our Pricing", six "Hair Styling" tabs with the first selected, three `$8` price rows, tab switching moves the selection
+- [x] Barbers — heading "Barber", three cards (Jhon Smith, Jems Smith, Thomas J Watson) with gradient initials discs
+- [x] Testimonials — five stars "5 out of 5 stars", the blockquote, "Watson, web developer"
+- [x] Appointment — heading "Make an Appointment", name/email form, submit → `role="status"` confirmation naming the visitor
+- [x] Footer — `#0d0e0f` background, brand/Information/Services/Newsletter columns, inline brand socials, © bar with the year
+- [x] Newsletter island — submit prevented, form replaced by the thank-you status
+- [x] Page composition — navbar, all bands in main, footer in contentinfo, title "Buzz — Barber Shop Template"
+- [x] Four islands — exactly four `client="load"` islands (Navbar, Pricing, Appointment, NewsletterForm); every other band static `.astro`
+- [x] Photography — three seeded `picsum.photos` `<img>` elements, authored alt text, no CSS background-image bands
+- [x] Tokens — brand `#eb592d` / `#c94a24` / `#f4815e`, paper `#fdf9f6`, ink `#222222`, mist `#777777`, Yeseva One + Lato
+- [x] Icons — 7 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/buzz` in package-lock.json)

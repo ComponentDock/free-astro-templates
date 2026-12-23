@@ -80,11 +80,171 @@
   `apps/gearly`; iteration 155 = `apps/clutch`; iteration 156 =
   `apps/clipper`; iteration 157 = `apps/crewcut`; iteration 158 =
   `apps/razor`; iteration 159 = `apps/shear`; iteration 160 =
-  `apps/dapper`.
-- **Current template:** `apps/dapper` — DONE and marked `[x]` in TEMPLATES.md.
+  `apps/dapper`; iteration 161 = `apps/buzz`.
+- **Current template:** `apps/buzz` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-23, iteration 160 — `apps/dapper`)
+## Last gates (measured 2026-12-23, iteration 161 — `apps/buzz`)
+
+| Gate             | Command                                                  | Result                                                                                                                                                                                                                     |
+| ---------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                          | 162 passed, 0 failed (all previous specs + `template-buzz`)                                                                                                                                                                |
+| Astro check      | `npm run check` (`astro check` per app; buzz = 24 files) | 162 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro` lines in the whole log); buzz's line = `Result (24 files)` 0/0/0 at 10:44:32                                        |
+| Lint             | `npx eslint .`                                           | exit 0 inside the gate (`> eslint .` at log line 1959, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                         | 682 test files, 3523/3523 passed; coverage statements 100% (7617/7617), branches 100% (3263/3263), functions 100% (3368/3368), lines 100% (7017/7017), "No files with missing coverage", Duration 468.82s (Start 11:20:12) |
+| Build            | `npm run build`                                          | exit 0; 162 apps built (162 `page(s) built`); `apps/buzz` 1 page → `dist/index.html` (34,276 B) at 11:12:06→11:12:08                                                                                                       |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 10:40:47` → `GATE_END 11:28:01` (2026-12-23) = **47.2 min**
+— check 10:40:47 → ~11:10 for the 162 apps (buzz's diagnostics at
+10:44:32, the lockfile change re-triggering Vite re-optimization per app
+as usual; 162 `Result (` lines), lint ~1 min (`> eslint .` at log line
+1959, no diagnostics) → build 11:11:04 → 11:20:09 (162 `page(s) built`,
+buzz at 11:12:06→11:12:08), vitest `Start 11:20:12`, `Duration 468.82s`
+ending 11:28:01). The FIRST COMPLETED gate attempt passed — no gate was
+ever weakened, skipped or re-run. Bookkeeping markdown (TEMPLATES.md
+`[~]` → `[x]`, README status, this file, the spec's verification
+checklist) was edited after the gate; none of the four gates reads those
+files. Standalone re-runs after the gate: `npx eslint .` = exit 0,
+`npx openspec validate --specs` = 162 passed / 0 failed, `npx prettier
+--check` on apps/buzz + the spec + TEMPLATES.md + README.md + PIPELINE.md
+= clean, `find apps -path '*/dist/index.html'` = 162, the lockfile
+registers the workspace (`grep -c 'apps/buzz' package-lock.json` = 2),
+provenance sweeps `grep -riE 'colorlib' apps/buzz` (excl.
+node_modules/dist/.astro) = **0 hits** / the same sweep over
+`apps/buzz/dist` = **0 hits** / filename sweep for `colorlib` = **0 files**
+(the source slug is the bare `br`, so only the site-name/domain sweep is
+meaningful).
+
+Buzz's six test files (**20 tests**): Navbar 4 + Pricing 2 + Appointment 2
+
+- NewsletterForm 2 + Glyph 4 = **14 island/unit tests** plus the
+  build-output test (**6 tests**). The whole buzz-scoped suite ran **20/20
+  on its first execution** with a coverage pre-check
+  (`--coverage.include='apps/buzz/src/**'`) at **100% ×4** (statements
+  51/51, branches 20/20, functions 24/24, lines 48/48, 6 files fully
+  covered, "No files with missing coverage"). The build-output test's
+  assertions are pre-measured needles against the real `dist/` (a scratch
+  `buzz-census.mjs` census ran first: title, landmarks, section ids,
+  heading structure, copy counts, island chrome states, 3 photography
+  seeds, entity profile, compiled tokens, both `cn()`-merged pill strings)
+  — all passed on the first execution. Spec-first held: the spec (`00a8d8c`)
+  was written and committed before any implementation file existed; the
+  island tests and the build-output test were committed together with the
+  implementation (`6b2f8b8`) (the build-output test necessarily follows the
+  first build).
+
+Iteration 161 build-output facts (assertions vs the real `dist/`):
+light-first `<html lang="en">` with no `dark` class; title `Buzz —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop bar — the drawer is client-only, so its
+`aria-label="Mobile"` markup exists only after hydration); **7
+`<section>`s** with ids in document order `home`, `about`, `services`,
+`pricing`, `barbers`, `testimonial`, `appointment` (the footer's
+`#contact` id lives on the `<footer>`); 1 `<h1>` + 6 `<h2>` + 13 `<h3>`;
+**4 islands** (Navbar / Pricing / Appointment / NewsletterForm,
+`client:load`, `props="{}"`, one named chunk each) with the
+closed-drawer / light-default / first-tab / untouched-forms SSR states
+(`aria-expanded="false"` ×1, `>☾<` ×1 / `>☀<` 0, `Open menu` ×1 /
+`Close menu` 0, `role="tab"` ×6 with `aria-selected="true"` ×1 —
+`hair-styling-1`, the panel `aria-labelledby` pointing at it — and 5
+`aria-selected="false"`; 2 `<form>` / 3 `<input>` / 2 `<label>`,
+`required` ×3, `noValidate` 0, `aria-invalid` 0, `>Send message<` ×1,
+`>Send<` ×1, `aria-label="Subscribe"` ×1; the confirmation strings —
+"Your request has been received" / "Thank you for subscribing" — ship
+**0** each, client-only); **2 inline scripts** (island loader + island
+runtime polyfill — NO head theme script: `localStorage` = 0); **3
+`<img>` elements** + **3 `picsum.photos/seed/buzz-*` references**, 0
+`rel="preload"`, 0 local `src="/` assets, 0 `loading="lazy"`; geometry
+**15 `<svg>` / 27 `<path>` / 7 `<circle>` / 0 `<rect>`** (14 static + the
+island hamburger; `fill="currentColor"` ×3 — the social marks;
+`fill-current` ×5 — the star rows; the Scissors ×4, Clock ×2 and
+Sparkles ×1 circles ship through the `circles` branch); ONE Google Fonts
+request (Yeseva One + Lato 400;700); anchor map {`#services` 5,
+`#contact` 5, `#home` 4, `#about` 2, `#appointment` 2, `#pricing` 2,
+`#barbers` 1, `#testimonial` 1} + `href="/"` 0, `href="#"` 0, `tel:` 0,
+`mailto:` 0, `target="_blank"` 0; footer credit `More templates at <a
+href="https://www.componentdock.com/"` ×1 with the reference's space;
+copyright `Copyright © … All rights reserved | Buzz` (year resolved at
+build time); entities `&amp;` 0, `&#x27;` ×2 (the appointment blurb's two
+apostrophes — the hero `alt` apostrophe ships raw in its attribute),
+`&display=swap` raw ×1; built CSS (27,978 B) carries the orange-red brand
+(`#eb592d` ×5, `#c94a24` ×2, `#f4815e`), paper `#fdf9f6`, the minified
+`--color-ink:#222` / `--color-mist:#777`, `--font-display:"Yeseva One"`
+and `--font-sans:"Lato"`, the shared indigo (`#6366f1`/`#4f46e5`)
+**absent**, `Inter` absent, `:where(.dark` ×24 compiled; the hero pill
+ships the static `cn()` merge result verbatim ×1 and the navbar's own
+pill the real ButtonLink `h-8`/`sm` SSR merge ×1.
+
+Iteration 161 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/buzz`: static
+  `.astro` **Hero** (`#home` full-screen photo under `bg-black/60`, h1
+  "Modern barber shop in center of the city", lorem blurb, the
+  white/brand-border "Appointment" pill → `#appointment`), **About**
+  (`#about` `bg-paper` split — seeded 640×720 photo with the
+  `-bottom-4 -left-4` `border-4 border-brand/40` square, h2 "About Us",
+  two paragraphs, the `border-l-4 border-brand` opening-hours strip with
+  the Clock glyph), **Services** (`#services` white band, "Our Services" +
+  THREE cards — Smooth Shave/Scissors · Beard Triming/Ruler · Haircut
+  Styles/Sparkles in `bg-brand/10` roundels), **Barbers** (`#barbers`,
+  three `bg-paper` cards JS / JS / TW with the `from-brand to-brand-light`
+  gradient initials discs and the "Junior Barber" role line),
+  **Testimonials** (`#testimonial`, seeded 1920×900 under `bg-black/70`,
+  five `fill-current` stars in the `aria-label="5 out of 5 stars"` row,
+  the blockquote, "Watson, web developer") and **Footer** (`#contact`
+  `bg-[#0d0e0f]` four-column grid: Scissors tile + "Buzz." → `#home`,
+  blurb + Clock hours, Information, Services, the Newsletter island +
+  Follow Us with 3 inline brand roundels → `#contact`, © bar, Component
+  Dock credit). Exactly FOUR React islands ship, all `client:load`:
+  `Navbar.tsx` (sticky white bar, 7 links + the shared ButtonLink
+  "Appointment" CTA, dark flip toggling `.dark` on `<html>` with NO
+  persistence, `lg:hidden` drawer), `Pricing.tsx` (the whole `#pricing`
+  band — six identical "Hair Styling" tabs moving `aria-selected` and the
+  panel label, three `$8` price rows), `Appointment.tsx` (the whole
+  `#appointment` band — name/email form; submit → `role="status"`
+  confirmation naming the visitor) and `NewsletterForm.tsx` (footer email
+  - Send; submit → `role="status"` thank-you swap).
+- Interactivity policy applied: the tab UI, the appointment confirmation
+  and the newsletter swap are genuine `useState` behaviour in the
+  reference → islanded whole-band/column (precedent: dapper's Catalogue,
+  drively's Offer); the hero pill, card hovers and every static band are
+  inert — islanding them would ship JS the design does not need.
+- Tokens `@theme static`: brand orange-red `#eb592d` /
+  `--color-brand-dark` `#c94a24` / `--color-brand-light` `#f4815e`, paper
+  `#fdf9f6`, ink `#222222`, mist `#777777`, the `--color-primary-50…900`
+  orange scale; **Yeseva One fills `--font-display`, Lato fills
+  `--font-sans`** in one Google Fonts link
+  (`Yeseva+One&family=Lato:wght@400;700`). The static hero pill class
+  string was computed with the repo's own `cn()` (scratch
+  `buzz-merge.mjs`) so it is byte-identical to the React reference's
+  `cn(...)` result by construction; the Navbar island imports the real
+  `ButtonLink` from `packages/ui`.
+- **7 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays): islands
+  render Menu / X (Navbar) through `Glyph.tsx`; static bands render Clock
+  (about strip + footer hours), Scissors (services card + footer tile),
+  Ruler / Sparkles (services cards) and Star (testimonial row ×5) through
+  `Icon.astro`; the 3 social marks are the reference's inline brand paths
+  in `BrandIcon.astro`. Circles ARE live in real markup (Scissors ×4
+  handles, Clock ×2 faces, Sparkles dot); no rect-carrying glyph exists
+  in this design (the `rects` branch is covered by the Glyph suite with a
+  literal geometry, disclosed in the test); no icon package ships
+  (`grep lucide apps/buzz/package.json` = 0).
+- Whitespace fidelity: the reference authors `{' '}` at exactly two spots
+  — the credit line and "Opening Hour:" — and both were reproduced in the
+  `.astro` sources. The FIRST build measured `More templates at<a` (the
+  Astro compiler trims JSX-style trailing whitespace across newlines), so
+  both spots were fixed to `{' '}` and `dist/` re-measured clean before
+  the gate; the footer's `</svg>10:00 am` seam needs NO space because the
+  React reference's JSX strips it identically.
+- Bookkeeping: spec `openspec/specs/template-buzz` (16 requirements / 21
+  scenarios / 22-item checklist all `[x]`); TEMPLATES.md — "Br" line 196
+  → `[x]` (no duplicate entry exists); README → 2928 total · done 198 ·
+  wip 0 · todo 2730; PIPELINE.md → iteration 161.
+
+## Previous gates (measured 2026-12-23, iteration 160 — `apps/dapper`)
 
 | Gate             | Command                                                    | Result                                                                                                                                                                                                                     |
 | ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
