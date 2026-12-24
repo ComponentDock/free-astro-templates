@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 166 (2026-12-24). Iteration 0 = bootstrap (reference port
+- **Iteration:** 170 (2026-12-24). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -84,11 +84,94 @@
   `apps/taper`; iteration 163 = `apps/rouge`; iteration 164 = `apps/mane`;
   iteration 165 = `apps/tressly`; iteration 166 = `apps/snip`;
   iteration 167 = `apps/stylely`; iteration 168 = `apps/slick`;
-  iteration 169 = `apps/bloom`.
-- **Current template:** `apps/bloom` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 169 = `apps/bloom`; iteration 170 = `apps/sienna`.
+- **Current template:** `apps/sienna` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 169 — `apps/bloom`)
+## Last gates (measured 2026-12-24, iteration 170 — `apps/sienna`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**, 09:24:58 →
+10:17:55 ≈ **53 min** — FIRST gate attempt passed, never weakened or
+re-run:
+
+- `astro check`: **171 apps × 0 errors / 0 warnings / 0 hints** (sienna
+  `Result (24 files)` 0/0/0 at 09:44:59; 171 `Result (` blocks, 171
+  `- 0 errors` lines, zero error/warning ts|astro lines).
+- `eslint .`: exit 0 with no diagnostics (log line 2066, silent pass).
+- `npm run build`: exit 0, **171 apps built** (171 `1 page(s) built`),
+  sienna 1 page → `dist/index.html` (37,833 B).
+- `vitest run`: **720 files, 3683/3683 passed**, coverage **100%** —
+  statements 8135/8135, branches 3474/3474, functions 3549/3549, lines
+  7509/7509, "No files with missing coverage" / 596 files fully covered
+  / 1 empty file skipped, Duration 785.64s.
+
+Scoped pre-check (`npx vitest run apps/sienna
+--coverage.include='apps/sienna/src/**'`): **16/16 tests, 100% ×4**
+(statements 51/51, branches 16/16, functions 15/15, lines 49/49, "4
+files fully covered"). Four test files: Navbar 4 + Newsletter 3 + Glyph
+3 = **10 island/unit tests** plus the build-output test (**6 tests**).
+Spec `openspec/specs/template-sienna/spec.md` = **14 requirements / 17
+scenarios / 14-item checklist all ticked**; `npx openspec validate
+--specs` = **171 passed / 0 failed**; `npx prettier --write apps/sienna`
+ran before the gate (no changes needed); provenance sweeps
+`grep -riE 'colorlib|remake' apps/sienna` (excl. node_modules/dist/.astro)
+= **0 hits**, over `apps/sienna/dist` = **0 hits**, filename sweep for
+`colorlib`/`remake` = **0 files**. Lockfile registers the workspace
+(`grep -c 'apps/sienna' package-lock.json` = 2).
+
+Iteration 170 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (the reference
+persists NOTHING — `localStorage` = 0 in the HTML, no head script, 2
+inline scripts = island loader + runtime polyfill); title `Sienna —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop `aria-label="Primary"` bar — the mobile
+nav renders only while open, so `aria-label="Mobile"` ships 0); **9
+`<section>`s** with ids `home`, `about`, `features`, `services`, `team`,
+`pricing`, `blog` in document order (Video carries
+`aria-label="Video"` instead of an id, as in the reference; Testimonials
+carries neither; the footer's `#contact` lives on the `<footer>`); band
+markers in order (hero kicker → h1 → About h2 → features h2 → View Our
+Work → Our Services → team h2 → Pricing Plan → Testimonials → Our Blog →
+the © bar); 1 `<h1>` ("We Specialize In All Phase Of Hair") + **8
+`<h2>`** + **18 `<h3>`** (4 features + 3 services + 2 team + 3 tiers +
+3 blog + 3 footer widgets); content census (Book Now 5 = navbar pill +
+hero + services ×3, Learn More 2, Order Now 3, Read More 3, Subscribe 1,
+prices 1× each, team names ×2 each — h3 + portrait alt, quote authors 1×
+each, address/phone/email 1× each); anchor map `#home` 3 / `#about` 3 /
+`#services` 3 / `#team` 2 / `#pricing` 7 / `#contact` 7 / `#blog` 4 /
+`#video` 1 (the reference's own no-target quirk, kept byte-identical) /
+`#features` 0 / `href="#"` 0 / `href="/"` 0 / `target="_blank"` 0;
+Component Dock credit `More templates at <a …` with its space (`at<a` =
+0); externals = fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+www.componentdock.com; tokens `#99513a` / `#7e4230` / `#3a414e` /
+`#2b313c` / `#fff9f7` present, `--color-mist:#999` (the minifier
+shortens #999999 → #999 — asserted as measured), `--font-sans:"Roboto
+Condensed"`, `--font-display:"Josefin Sans"`, no `Inter`, no `#6366f1`,
+`:where(.dark` ×25; 7 seeded picsum photos in order (sienna-hero,
+sienna-about, sienna-team-1/2, sienna-blog-1/2/3), 5 `loading="lazy"`, no
+preload/eager/local assets/background-image; 16 `<svg>` / 30 `<path>` /
+14 `<circle>` / 1 `<rect>` / `fill="currentColor"` ×8 (3 brand marks + 1
+play root + 4 Palette dots); entities: `&amp;` ×4 (two service titles,
+two pricing features), `&ldquo;`/`&rdquo;` ×2 each, no encoded
+apostrophes, raw `&display=swap` ×1, no `&amp;display=swap`.
+
+Islands: exactly TWO `client:load` — **Navbar** (sticky bar, "Sienna."
+wordmark, six section links, Book Now pill → `#pricing`, TEXT `☾`/`☀`
+toggle with NO persistence, `lg:hidden` drawer with Menu/X glyphs) and
+**Newsletter** (the footer's `noValidate` form: EMAIL_PATTERN →
+`role="alert"` error + `aria-invalid`, valid submit → success state; the
+SSR output ships the form only). Static `.astro`: Hero, About, Features,
+Video, Services, Team, Pricing, Testimonials, Blog and the Footer chrome
+(brand roundel + quick links + contact rows + © bar + credit). Static
+ButtonLink class sets computed with the repo's own `cn()` (real
+tailwind-merge, scratch `sienna-cm.mjs`); every build-output needle
+pre-measured with a scratch census (`sienna-census.mjs`) before the test
+was written. Island Glyph is paths-only (Menu/X — no island carries a
+circle/rect, so `Glyph.test.tsx` renders each branch to keep the shared
+shape at 100% branches, per the deskly note below).
+
+## Previous gates (measured 2026-12-24, iteration 169 — `apps/bloom`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                                              |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13859,13 +13942,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Remake** → `apps/sienna` (react demo: componentdock-demo-sienna.surge.sh)
-2. **The Barber** → `apps/amber` (react demo: componentdock-demo-amber.surge.sh)
-3. **Trim** → `apps/locks` (react demo: componentdock-demo-locks.surge.sh)
+1. **The Barber** → `apps/amber` (react demo: componentdock-demo-amber.surge.sh)
+2. **Trim** → `apps/locks` (react demo: componentdock-demo-locks.surge.sh)
+3. **Aesthetic** → `apps/vitalis` (react demo: componentdock-demo-vitalis.surge.sh)
 
-2,533 entries not started (README status: total 2928 · done 395 ·
-wip 0 · todo 2533 — measured from `node scripts/readme-status.mjs`
-after marking Pretty done; its THREE duplicate entries — same source
+2,530 entries not started (README status: total 2928 · done 398 ·
+wip 0 · todo 2530 — measured from `node scripts/readme-status.mjs`
+after marking Remake done; its THREE duplicate entries — same source
 URL + same demo URL — were all flipped `[x]` in one pass, the duplicate
 rule working as intended). Duplicate source entries are synced in
 ONE pass now: entries with the same ColorLib source URL AND the same
