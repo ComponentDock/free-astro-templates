@@ -35,8 +35,9 @@ const inputClasses =
  * EMAIL_PATTERN validation → per-field `role="alert"` errors carrying
  * `aria-invalid`, and a valid submit → the success state replacing the form
  * (the shared ui Button submit carries the CalendarCheck glyph — a rect
- * body, live in island markup). Typed `SubmitEvent` (React 19 deprecation
- * of `FormEvent`), same behaviour as the reference.
+ * body, live in island markup). Typed `SubmitEvent<HTMLFormElement>` —
+ * the legacy handler type is deprecated in React 19 — same behaviour as
+ * the reference.
  */
 export function Appointment() {
   const [name, setName] = useState('')

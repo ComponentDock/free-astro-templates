@@ -391,26 +391,26 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Stylely.", the six section links, the "Book Now" pill → `#appointment`, the dark-mode toggle (unpersisted) and the `aria-label="Mobile"` menu control
-- [ ] Dark mode toggle — toggles `.dark` on the document root with no persistence; exported HTML ships the light default with no head script
-- [ ] Mobile menu — opens on menu press (`aria-expanded` true), closes on link activation
-- [ ] Hero — kicker "Feel Like Home", level-1 headline "Good Look Guaranteed", both CTAs, seeded photo with the curved corner
-- [ ] About — heading "Connect with your dream style", seeded photo with authored alt, two paragraphs, Read More → `#services`
-- [ ] Service expectations — heading "Service Expectation", three cards (Stylish Hair Cut, Wedding Hair, Color & Hair Wash) with inline glyphs
-- [ ] Offers — heading "What We Offer", four photo cards
-- [ ] Pricing plan — heading "Pricing Plan", eight priced rows ($10.00 each)
-- [ ] Testimonials — heading "What Clients Say", Mosan Cameron default, prev/next wrap-around
-- [ ] Artists team — heading "Meet Our Artist", three member cards with lazy portraits and three social roundels each
-- [ ] Appointment form — heading "Make an Appointment", seven fields, per-field errors on invalid submit, success state on valid submit
-- [ ] Blog — heading "Latest Style News", three cards with category label and Read More link
-- [ ] Footer — `id="contact"`, brand/Contact us/Newsletter columns, newsletter validation + confirmation, three inline-brand social roundels, "Copyright © [year] All rights reserved | Stylely"
-- [ ] Page composition — navbar in banner, all bands in main, footer in contentinfo, title "Stylely — Barber Shop Template", section ids home → blog in order
-- [ ] Four islands — exactly four `client="load"` islands (Navbar, Testimonials, Appointment, NewsletterForm); every other band static `.astro`
-- [ ] Photography — twelve seeded `picsum.photos` `<img>` elements (hero, about, four offers, three team portraits, three blog cards)
-- [ ] Tokens — brand `#f81c1c` / ink `#30383b`·`#242b2e` / paper `#f9f9ff` / lavender `#f0e9ff` / mist `#999999`, Roboto + Rufina, shared indigo absent
-- [ ] Icons — 13 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships, circle and rect branches live in real markup
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/stylely` in package-lock.json)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Stylely.", the six section links, the "Book Now" pill → `#appointment`, the dark-mode toggle (unpersisted) and the `aria-label="Mobile"` menu control
+- [x] Dark mode toggle — toggles `.dark` on the document root with no persistence; exported HTML ships the light default with no head script
+- [x] Mobile menu — opens on menu press (`aria-expanded` true), closes on link activation
+- [x] Hero — kicker "Feel Like Home", level-1 headline "Good Look Guaranteed", both CTAs, seeded photo with the curved corner
+- [x] About — heading "Connect with your dream style", seeded photo with authored alt, two paragraphs, Read More → `#services`
+- [x] Service expectations — heading "Service Expectation", three cards (Stylish Hair Cut, Wedding Hair, Color & Hair Wash) with inline glyphs
+- [x] Offers — heading "What We Offer", four photo cards
+- [x] Pricing plan — heading "Pricing Plan", eight priced rows ($10.00 each)
+- [x] Testimonials — heading "What Clients Say", Mosan Cameron default, prev/next wrap-around
+- [x] Artists team — heading "Meet Our Artist", three member cards with lazy portraits and three social roundels each
+- [x] Appointment form — heading "Make an Appointment", seven fields, per-field errors on invalid submit, success state on valid submit
+- [x] Blog — heading "Latest Style News", three cards with category label and Read More link
+- [x] Footer — `id="contact"`, brand/Contact us/Newsletter columns, newsletter validation + confirmation, three inline-brand social roundels, "Copyright © [year] All rights reserved | Stylely"
+- [x] Page composition — navbar in banner, all bands in main, footer in contentinfo, title "Stylely — Barber Shop Template", section ids home → blog in order
+- [x] Four islands — exactly four `client="load"` islands (Navbar, Testimonials, Appointment, NewsletterForm); every other band static `.astro`
+- [x] Photography — twelve seeded `picsum.photos` `<img>` elements (hero, about, four offers, three team portraits, three blog cards)
+- [x] Tokens — brand `#f81c1c` / ink `#30383b`·`#242b2e` / paper `#f9f9ff` / lavender `#f0e9ff` / mist `#999999`, Roboto + Rufina, shared indigo absent
+- [x] Icons — 13 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships, circle and rect branches live in real markup
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/stylely` in package-lock.json)

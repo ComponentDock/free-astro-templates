@@ -82,11 +82,204 @@
   `apps/razor`; iteration 159 = `apps/shear`; iteration 160 =
   `apps/dapper`; iteration 161 = `apps/buzz`; iteration 162 =
   `apps/taper`; iteration 163 = `apps/rouge`; iteration 164 = `apps/mane`;
-  iteration 165 = `apps/tressly`; iteration 166 = `apps/snip`.
-- **Current template:** `apps/snip` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 165 = `apps/tressly`; iteration 166 = `apps/snip`;
+  iteration 167 = `apps/stylely`.
+- **Current template:** `apps/stylely` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 166 — `apps/snip`)
+## Last gates (measured 2026-12-24, iteration 167 — `apps/stylely`)
+
+| Gate             | Command                                                     | Result                                                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                             | 168 passed, 0 failed (all previous specs + `template-stylely`)                                                                                                                                                             |
+| Astro check      | `npm run check` (`astro check` per app; stylely = 26 files) | 168 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro`/`warning astro` lines in the whole log; 168 `Result (` lines); stylely's line `Result (26 files)` 0/0/0 at 02:33:20 |
+| Lint             | `npx eslint .`                                              | exit 0 inside the gate (`> eslint .` at log line 2030, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                     |
+| Tests + coverage | `npx vitest run`                                            | 709 test files, 3636/3636 passed; coverage statements 100% (7981/7981), branches 100% (3410/3410), functions 100% (3497/3497), lines 100% (7361/7361), "No files with missing coverage", Duration 522.84s (Start 02:55:21) |
+| Build            | `npm run build`                                             | exit 0; 168 apps built (168 `page(s) built`); `apps/stylely` 1 page → `dist/index.html` (48,849 B) at 02:53:01→02:53:02                                                                                                    |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 02:05:27` → `GATE_END 03:04:05` (2026-12-24) = **58.6 min**
+— check 02:05:27 → 02:43 for the 168 apps (stylely's diagnostics at
+02:33:20; 168 `Result (` lines), lint ~1 min (`> eslint .` at log line
+2030, no diagnostics) → build → 02:55 (168 `page(s) built`, stylely at
+02:53:01→02:53:02), vitest `Start 02:55:21`, `Duration 522.84s` ending
+03:04:05). The FIRST COMPLETED gate attempt passed — no gate was ever
+weakened, skipped or re-run. Bookkeeping markdown (TEMPLATES.md `[x]`,
+README status, this file, the spec's verification checklist) was edited
+after the gate; none of the four gates reads those files. Standalone
+re-runs after the gate: `npx eslint .` = exit 0, `npx openspec validate
+--specs` = 168 passed / 0 failed, `npx prettier --check` on apps/stylely
+
+- the spec + TEMPLATES.md + README.md + PIPELINE.md = clean, `find apps
+-path '*/dist/index.html'` = 168, the lockfile registers the workspace
+  (`grep -c 'apps/stylely' package-lock.json` = 2), provenance sweeps
+  `grep -riE 'colorlib|hipstyle' apps/stylely` (excl.
+  node_modules/dist/.astro) = **0 hits** / the same sweep over
+  `apps/stylely/dist` = **0 hits** / filename sweep for
+  `colorlib`/`hipstyle` = **0 files**.
+
+Stylely's six test files (**25 tests**): Navbar 5 + Testimonials 3 +
+Appointment 3 + NewsletterForm 4 + Glyph 4 = **19 island/unit tests**
+plus the build-output test (**6 tests**). The whole stylely-scoped suite
+ran **25/25 on its first execution** with a coverage pre-check
+(`--coverage.include='apps/stylely/src/**'`) at **100% ×4** (statements
+101/101, branches 44/44, functions 33/33, lines 96/96, 6 files fully
+covered, "No files with missing coverage"), re-run clean after Prettier
+reformatted nine app files + the spec (dist rebuilt first — same
+48,849 B, every needle unchanged; the gate rebuilt again at 02:53 and
+the full suite passed against it). The build-output test's assertions
+are pre-measured needles against the real `dist/` (scratch censuses
+`stylely-census.mjs` + two follow-ups ran first: title, description,
+landmarks, section ids, heading structure, content counts, island chrome
+states, both island form states, all twelve seeds, entity profile,
+compiled tokens, the full anchor map) — **25/25 on the first execution
+of the final file**, zero needle corrections needed. Spec-first held:
+the spec was validated (168 passed) and committed (`24375bc`) before any
+implementation file; the island tests and the build-output test were
+committed together with the implementation (`4043718`) (the build-output
+test necessarily follows the first build). No `astro check`/`eslint`
+fixes were needed beyond one root cause found before the gate: the first
+check reported a single unused-param error in Blog.astro's map (the
+React key's `index` — dropped, Astro needs no key), then 0/0/0 and exit
+0 from there.
+
+Iteration 167 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (the reference
+persists NOTHING — `localStorage` = 0 in the HTML, no head script, 2
+inline scripts = island loader + runtime polyfill); title `Stylely —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop `aria-label="Primary"` bar — the mobile
+nav renders only while open, so `aria-label="Mobile"` ships 0); **9
+`<section>`s** with ids `home`, `about`, `services`, `offers`, `pricing`,
+`testimonials`, `team`, `appointment`, `blog` in document order (the
+footer's `#contact` lives on the `<footer>`); 1 `<h1>` ("Good Look
+Guaranteed") + 8 `<h2>` + 24 `<h3>` (3 services + 4 offers + 8 pricing
+
+- 3 members + 3 blog + 3 footer; the appointment success h3 is
+  client-only); **4 `islands`** (Navbar / Testimonials / Appointment /
+  NewsletterForm, `client:load`, `props="{}"`, one named chunk each) with
+  closed-drawer / first-testimonial / untouched-forms SSR states
+  (`aria-expanded="false"` ×1, `>☾<` ×1 / `>☀<` 0, `Open menu` ×1 / `Close
+menu` 0, `Mosan Cameron` ×1 / `Evelyn Hart` 0, 2 `<form>` / 2
+  `noValidate` / 5 `<input>` + 2 `<select>` + 1 `<textarea>` / **8
+  `<label>`** / `aria-invalid="false"` ×6 / `"true"` 0, `role="alert"` 0 /
+  `role="status"` 0, both selects on `selected=""` placeholder options, 13
+  `<option>`, `Appointment requested!` 0, `Thanks for subscribing!` 0);
+  **12 `<img>` elements + 12 `picsum.photos/seed/stylely-*` references**
+  in order (hero, about, offer-1..4, team-1..3, blog-1..3), `loading="lazy"`
+  ×10, 0 eager, 0 preloads, 0 local `src="/` assets, 0
+  `background-image`; geometry **24 `<svg>` / 36 `<path>` / 9 `<circle>` /
+  2 `<rect>`** (20 static + the four island glyph sets; `fill="currentColor"`
+  ×16 = 12 brand marks + 4 Palette dots; circles = Scissors ×4 + Palette
+  dots ×4 + MapPin, rects = the Mail envelope (static) AND the CalendarCheck
+  body (island) — both rect sites live in real markup); ONE Google Fonts
+  request (Rufina 400;700 + Roboto 300–700); anchor map {`#team` 10,
+  `#appointment` 5, `#contact` 5, `#home` 3, `#blog` 3, `#services` 2,
+  `#about` 1, `#pricing` 1} + `#offers` 0, `#testimonials` 0, `href="/"` 0,
+  `href="#"` 0, `target="_blank"` 0; footer credit `More templates at <a
+href="https://www.componentdock.com/"` ×1 with the reference's space;
+  copyright `Copyright © 2026 All rights reserved | Stylely` (year resolved
+  at build time); entities `&amp;` ×3 (Color & Hair Wash as h3 + option
+  value + option text), `&#39;` ×1 ("Men's Facial" — Astro escapes text
+  quotes), `&#x27;` 0, `&display=swap` raw ×1; built CSS (28,500 B) carries
+  the red brand (`#f81c1c` ×4, `#d91414` ×2, `#f44a40` ×3), ink (`#30383b`,
+  `#242b2e`), paper `#f9f9ff`, lavender `#f0e9ff`, mist shipped minified
+  (`--color-mist:#999`), `--font-sans:"Roboto"`, `--font-display:"Rufina"`,
+  the shared indigo (`#6366f1`) **absent**, `Inter` absent, `:where(.dark`
+  ×28 compiled.
+
+Iteration 167 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/stylely`: static
+  `.astro` **Hero** (`#home` `bg-brand` — eyebrow "Feel Like Home", h1
+  "Good Look Guaranteed", blurb, the two shared ButtonLink pills — "Book
+  Now" white filled → `#appointment`, "Contact Us" outline → `#contact`,
+  class strings computed with the repo's own `cn()` — and the seeded
+  800×900 photo with `rounded-tl-[10rem]`), **About** (`#about`
+  `bg-paper` split — seeded 800×900 photo + eyebrow + h2 "Connect with
+  your dream style" + two paragraphs + Read More → `#services`), **Services**
+  (`#services` `bg-lavender` — "Service Expectation" + THREE cards:
+  Stylish Hair Cut/Scissors · Wedding Hair/Gem · Color & Hair Wash/Palette
+  in `bg-brand/10` roundels, Read More → `#appointment` ×3), **Offers**
+  (`#offers` — "What We Offer" + FOUR lazy 600×400 photo cards with CSS
+  zoom), **Pricing** (`#pricing` `bg-paper` — "Pricing Plan" + eyebrow +
+  the divided eight-row list, $10.00 ×8), **Team** (`#team` — "Meet Our
+  Artist" + three member cards with lazy 400×400 portraits and three
+  aria-labelled social roundels → `#team`), **Blog** (`#blog` `bg-paper`
+  — "Latest Style News" + three lazy 600×400 cards, Read More → `#blog`
+  ×3) and **Footer** (`#contact` `bg-ink` three-column grid: Scissors
+  roundel + "Stylely." wordmark → `#home` + About Us blurb + socials,
+  Contact us with MapPin/Phone/Mail rows, the Newsletter island; © bar
+  with the year; Component Dock credit). Exactly FOUR React islands ship,
+  all `client:load`: `Navbar.tsx` (sticky `bg-white/90` bar, six-link
+  desktop bar, the shared ButtonLink "Book Now" pill → `#appointment`
+  hidden below lg, TEXT dark toggle `☾`/`☀` with NO persistence,
+  `lg:hidden` drawer closing on link click), `Testimonials.tsx` (the
+  whole `#testimonials` band — Quote roundel figure card + prev/next
+  roundels wrapping the two quotes), `Appointment.tsx` (the whole
+  `#appointment` band — seven-field `noValidate` form, reference
+  EMAIL_PATTERN validation → per-field `role="alert"` + `aria-invalid`,
+  valid submit → the success state; the shared ui Button submit carries
+  the CalendarCheck glyph) and `NewsletterForm.tsx` (the footer column —
+  email validation → `role="alert"`, valid submit → "Thanks for
+  subscribing!"; the footer shell stays static `.astro`).
+- Interactivity policy applied: the reference wires behaviour only to the
+  navbar, the testimonial slider, the booking form and the newsletter —
+  the hero pills, card hovers, photo zooms, pricing list and blog links
+  are inert/CSS, so islanding them would ship JS the design does not need.
+- Dark mode: the reference persists NOTHING (no localStorage, no head
+  script) — the port ships no head script, `localStorage` = 0 in the
+  exported HTML, and the Navbar effect toggles the class with an unmount
+  cleanup, exactly as the reference does.
+- One copy adaptation (docs/replication.md permits paraphrase): the meta
+  description says "…built with Astro, Tailwind CSS, and TypeScript" (the
+  React reference names its own stack); measured `built with Astro,
+Tailwind CSS, and TypeScript` ×1 in the built HTML.
+- Tokens `@theme static`: brand `#f81c1c` / dark `#d91414` / light
+  `#f44a40`, ink `#30383b` / `#242b2e`, paper `#f9f9ff`, lavender
+  `#f0e9ff`, mist `#999999`, the identical `--color-primary-50…900` red
+  scale redeclared AFTER the shared `tokens.css` import (later `@theme`
+  wins — shared indigo absent), **Roboto fills `--font-sans` with
+  `--font-display: 'Rufina'`** in one Google Fonts link
+  (`Rufina:wght@400;700&family=Roboto:wght@300;400;500;700`). The two
+  hero pills were computed with the repo's own `cn()` (scratch
+  `stylely-merge.mjs`) so they are byte-identical to the React
+  reference's `cn(...)` results by construction; the islands import the
+  real `Button`/`ButtonLink` from `packages/ui`.
+- **13 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays): islands
+  render Menu / X (Navbar), ChevronLeft / ChevronRight + Quote
+  (Testimonials) and CalendarCheck / CheckCircle2 (Appointment) through
+  `Glyph.tsx`, which carries paths + circles + rects branches this time —
+  the CalendarCheck rect is live in ISLAND markup (the circles branch is
+  covered by the Glyph suite with a literal geometry, disclosed in the
+  test, because no island glyph has a circle body); static bands render
+  Scissors / Gem / Palette (services) and Scissors / MapPin / Phone /
+  Mail (footer) through `Icon.astro`, which carries paths + circles +
+  rects — circles AND rects are live in real static markup (Scissors ×4
+  handles, Palette dots ×4, MapPin dot; the Mail envelope rect). The 3
+  social marks are the reference's inline brand paths in
+  `BrandIcon.astro`. No icon package ships (`grep lucide
+apps/stylely/package.json` = 0).
+- React 19 deprecation trap avoided: both island submit handlers are
+  typed `SubmitEvent<HTMLFormElement>` (no `FormEvent` anywhere) — `astro
+check` stayed at 0/0/0 including hints; the app-local
+  `src/test/setup.ts` imports `@testing-library/jest-dom/vitest` (taper
+  pattern) so jest-dom matcher types resolve. Disclosure: after the gate
+  a DOC COMMENT in Appointment.tsx that named the legacy type was
+  reworded so the token appears nowhere — comment-only edit, re-verified
+  on the final tree (`astro check` 0/0/0, `npx eslint .` exit 0,
+  `prettier --check` clean, scoped suite 25/25 at 100% ×4; the compiled
+  output is unaffected by comments and the gate's four results above
+  stand for the functional tree).
+- Bookkeeping: spec `openspec/specs/template-stylely` (17 requirements /
+  23 scenarios / 23-item checklist all `[x]`); TEMPLATES.md — "Hipstyle"
+  appears 4× (lines 202/414/1109/2602), **all 4** `[x]` (duplicate rule —
+  same source URL + same demo URL); README → 2928 total · done 390 · wip
+  0 · todo 2538; PIPELINE.md → iteration 167.
+
+## Previous gates (measured 2026-12-24, iteration 166 — `apps/snip`)
 
 | Gate             | Command                                                  | Result                                                                                                                                                                                                                     |
 | ---------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13408,13 +13601,15 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Hairsalone** → `apps/snip` (react demo: componentdock-demo-snip.surge.sh)
-2. **Hipstyle** → `apps/stylely` (react demo: componentdock-demo-stylely.surge.sh)
-3. **Narosundar** → `apps/slick` (react demo: componentdock-demo-slick.surge.sh)
+1. **Narosundar** → `apps/slick` (react demo: componentdock-demo-slick.surge.sh)
+2. **Pretty** → `apps/bloom` (react demo: componentdock-demo-bloom.surge.sh)
+3. **Remake** → `apps/sienna` (react demo: componentdock-demo-sienna.surge.sh)
 
-2,543 entries not started (README status: total 2928 · done 385 ·
-wip 0 · todo 2543 — measured from `node scripts/readme-status.mjs`
-after marking Hairsal done). Duplicate source entries are synced in
+2,538 entries not started (README status: total 2928 · done 390 ·
+wip 0 · todo 2538 — measured from `node scripts/readme-status.mjs`
+after marking Hipstyle done; its FOUR duplicate entries — same source
+URL + same demo URL — were all flipped `[x]` in one pass, the duplicate
+rule working as intended). Duplicate source entries are synced in
 ONE pass now: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
 duplicate `[x]` immediately (181 stale duplicates were flipped at
