@@ -1,0 +1,72 @@
+---
+/**
+ * Latest Products (`#latest`, static): h2 + six product cards with seeded
+ * 400×500 photos, New / ON SALE tags and the inert hover cart/wishlist
+ * buttons (the reference wires no behaviour to them — CSS-only reveal).
+ */
+import Icon from './Icon.astro'
+import { heartPaths, shoppingBagPaths } from './glyphs'
+
+const products = [
+  { name: 'Flamboyant Pink Top', price: 35, tag: 'New' as const },
+  { name: 'Black and White Stripes Dress', price: 35, tag: undefined },
+  { name: 'Ivory Lace Blouse', price: 42, tag: undefined },
+  { name: 'Vintage Denim Skirt', price: 38, tag: 'ON SALE' as const },
+  { name: 'Cotton Poplin Top', price: 25, tag: 'New' as const },
+  { name: 'Floral Maxi Dress', price: 60, tag: undefined },
+]
+---
+
+<section id="latest" class="bg-white py-16 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-bold uppercase tracking-[0.15em] text-coal dark:text-white">
+      Latest Products
+    </h2>
+    <div class="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-3">
+      {products.map((product, index) => (
+        <article class="group relative overflow-hidden rounded-lg bg-snow transition-colors dark:bg-gray-900">
+          <div class="relative overflow-hidden">
+            <img
+              src={`https://picsum.photos/seed/modish-product-${index + 1}/400/500`}
+              alt={product.name}
+              class="aspect-[4/5] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            {product.tag && (
+              <span
+                class={
+                  product.tag === 'New'
+                    ? 'absolute right-3 top-3 rounded-xl px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white bg-mint'
+                    : 'absolute right-3 top-3 rounded-xl px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white bg-brand'
+                }
+              >
+                {product.tag}
+              </span>
+            )}
+            <div class="absolute bottom-3 right-3 flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+              <button
+                type="button"
+                aria-label={`Add ${product.name} to cart`}
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-coal shadow-lg transition-all hover:bg-brand hover:text-white"
+              >
+                <Icon paths={shoppingBagPaths} class="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label={`Add ${product.name} to wishlist`}
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-coal shadow-lg transition-all hover:bg-brand hover:text-white"
+              >
+                <Icon paths={heartPaths} class="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-base font-medium text-coal dark:text-white">{product.name}</h3>
+              <p class="text-sm font-bold text-coal dark:text-white">${product.price}.00</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

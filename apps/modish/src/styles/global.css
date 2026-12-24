@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode — the reference declares `dark:` classes but ships NO
+   toggle (nothing flips the class), so the variant is declared for parity
+   with the reference's stylesheet and simply never activates in the default
+   export. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): hot pink #f51167
+   accents + buttons with #ec105a hover, body ink #414141, headings #111111,
+   footer/nav strip #282828, light section bgs #f0f0f0 / #f8f8f8 / #ebebeb,
+   sale green #50e550, muted #8f8f8f — all re-declared 1:1, plus the
+   identical `--color-primary-50…900` pink scale so the shared ui
+   Button/ButtonLink primary variant resolves to the brand. Type: the whole
+   page uses "Josefin Sans" (`--font-sans`), in one Google Fonts link
+   (Josefin+Sans:wght@300;400;500;600;700). */
+@theme static {
+  /* Modish brand palette — measured from the reference design (css/style.css):
+     hot pink #f51167 accents + buttons, dark #414141 body text, #111111
+     headings, #f0f0f0/#ebebeb light section bgs, #282828 footer. */
+  --color-brand: #f51167;
+  --color-brand-dark: #ec105a;
+  --color-blush: #f96790;
+  --color-ink: #414141;
+  --color-coal: #111111;
+  --color-night: #282828;
+  --color-fog: #f0f0f0;
+  --color-snow: #f8f8f8;
+  --color-ash: #ebebeb;
+  --color-mint: #50e550;
+  --color-mist: #8f8f8f;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the hot pink — redeclared AFTER the shared tokens.css
+     import so the pink wins over the shared indigo. */
+  --color-primary-50: #fde7ef;
+  --color-primary-100: #fbcfe0;
+  --color-primary-200: #f79fc1;
+  --color-primary-300: #f36fa2;
+  --color-primary-400: #f53e84;
+  --color-primary-500: #f51167;
+  --color-primary-600: #e20d5b;
+  --color-primary-700: #ec105a;
+  --color-primary-800: #b30b48;
+  --color-primary-900: #8a0938;
+
+  /* Original font: "Josefin Sans" (sans-serif headings + body) via
+     Google Fonts. */
+  --font-sans: 'Josefin Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

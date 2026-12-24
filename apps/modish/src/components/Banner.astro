@@ -1,0 +1,34 @@
+---
+/**
+ * Banner (`#banner`, static): the seeded 1600×500 photo under a white/40
+ * wash, the mint "New" badge, the "New Arrivals" eyebrow, the h2 "Striped
+ * Shirts" and the "Shop Now" pill → `#latest`. The CTA's class string is
+ * the repo's own cn(...) merge of the shared ButtonLink shape (computed
+ * with the repo's cn() — scratch modish-cm.mjs — so it is byte-identical
+ * to the React reference's rendered class string).
+ */
+---
+
+<section id="banner" class="relative overflow-hidden">
+  <img
+    src="https://picsum.photos/seed/modish-banner/1600/500"
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-white/40"></div>
+  <div class="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-20 text-center sm:px-6">
+    <span class="absolute right-6 top-6 rounded-full bg-mint px-4 py-1.5 text-sm font-bold uppercase tracking-widest text-white">
+      New
+    </span>
+    <p class="text-lg font-semibold uppercase tracking-[0.2em] text-coal">New Arrivals</p>
+    <h2 class="mt-2 text-4xl font-bold uppercase tracking-wider text-night sm:text-5xl">
+      Striped Shirts
+    </h2>
+    <a
+      href="#latest"
+      class="inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 rounded-full bg-brand px-10 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark"
+    >
+      Shop Now
+    </a>
+  </div>
+</section>

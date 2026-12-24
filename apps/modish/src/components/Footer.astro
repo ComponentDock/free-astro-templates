@@ -1,0 +1,157 @@
+---
+/**
+ * Footer (`#contact`, static): the `bg-night` four-column grid — the
+ * centered "Modish." wordmark, About blurb + four CreditCard marks,
+ * Questions (two columns, 11 links), Latest Posts (2 posts + Read More)
+ * and Contact (C./B./T./E. rows) — then the seven-brand social strip
+ * (Instagram, Google Plus, Pinterest, Facebook, Twitter, YouTube,
+ * Tumblr), the © bar (year resolved at build time, exactly as the
+ * reference resolves it at render time) with the Component Dock credit,
+ * authored with its space. The © line reads "Free Astro Template" — this
+ * recreation's own chrome, mirroring the reference's wording for its own
+ * stack.
+ */
+import Icon from './Icon.astro'
+import SocialIcon from './SocialIcon.astro'
+import { creditCardPaths, creditCardRects } from './glyphs'
+
+const questionsLeft = ['About Us', 'Track Orders', 'Returns', 'Jobs', 'Shipping', 'Blog'] as const
+
+const questionsRight = ['Partners', 'Bloggers', 'Support', 'Terms of Use', 'Press'] as const
+
+const posts = [
+  { title: 'what shoes to wear', date: 'Oct 21, 2018' },
+  { title: 'trends this year', date: 'Oct 10, 2018' },
+] as const
+
+const contact = [
+  { letter: 'C.', text: 'Your Company Ltd' },
+  { letter: 'B.', text: '1481 Creekside Lane Avila Beach, CA 93424, P.O. BOX 68' },
+  { letter: 'T.', text: '+53 345 7953 32453' },
+  { letter: 'E.', text: 'office@youremail.com' },
+] as const
+
+const socials = [
+  { label: 'Instagram', name: 'instagram' as const, hover: 'hover:text-[#2F5D84]' },
+  { label: 'Google Plus', name: 'google-plus' as const, hover: 'hover:text-[#E04B37]' },
+  { label: 'Pinterest', name: 'pinterest' as const, hover: 'hover:text-[#CD212D]' },
+  { label: 'Facebook', name: 'facebook' as const, hover: 'hover:text-[#39599F]' },
+  { label: 'Twitter', name: 'twitter' as const, hover: 'hover:text-[#5abed6]' },
+  { label: 'YouTube', name: 'youtube' as const, hover: 'hover:text-[#D12227]' },
+  { label: 'Tumblr', name: 'tumblr' as const, hover: 'hover:text-[#37475E]' },
+] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-night text-white transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+    <p class="text-center text-2xl font-bold uppercase tracking-wider">
+      Modish<span class="text-brand">.</span>
+    </p>
+
+    <div class="mt-12 grid gap-10 pb-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h2 class="text-lg font-bold uppercase text-white">About</h2>
+        <p class="mt-5 text-sm leading-relaxed text-mist">
+          Donec vitae purus nunc. Morbi faucibus erat sit amet congue mattis. Nullam fringilla
+          faucibus urna, id dapibus erat iaculis ut. Integer ac sem.
+        </p>
+        <div class="mt-6 flex items-center gap-2 text-white/40">
+          {[0, 1, 2, 3].map(() => (
+            <Icon paths={creditCardPaths} rects={creditCardRects} class="h-6 w-6" />
+          ))}
+        </div>
+      </div>
+
+      <nav aria-label="Questions" class="grid grid-cols-2 gap-4">
+        <div>
+          <h2 class="text-lg font-bold uppercase text-white">Questions</h2>
+          <ul class="mt-5 space-y-2 text-sm">
+            {questionsLeft.map((item) => (
+              <li class="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  class="h-2 w-2 shrink-0 rounded-full border border-brand-dark"
+                />
+                <a href="#home" class="text-mist transition-colors hover:text-white">
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ul class="mt-8 space-y-2 text-sm">
+          {questionsRight.map((item) => (
+            <li class="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                class="h-2 w-2 shrink-0 rounded-full border border-brand-dark"
+              />
+              <a href="#home" class="text-mist transition-colors hover:text-white">
+                {item}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Latest posts">
+        <h2 class="text-lg font-bold uppercase text-white">Latest Posts</h2>
+        <ul class="mt-5 space-y-4 text-sm">
+          {posts.map((post) => (
+            <li>
+              <a
+                href="#home"
+                class="font-bold uppercase text-white/60 transition-colors hover:text-brand"
+              >
+                {post.title}
+              </a>
+              <p class="mt-1 text-xs text-white/40">{post.date}</p>
+              <a href="#home" class="text-xs uppercase tracking-widest text-brand">
+                Read More
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-lg font-bold uppercase text-white">Contact</h2>
+        <address class="mt-5 space-y-3 text-sm not-italic">
+          {contact.map((row) => (
+            <p class="flex gap-2">
+              <span class="font-bold text-brand">{row.letter}</span>
+              <span class="text-mist">{row.text}</span>
+            </p>
+          ))}
+        </address>
+      </div>
+    </div>
+
+    <div class="border-t-2 border-[#3b3535] py-10">
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        {socials.map((social) => (
+          <a
+            href="#home"
+            aria-label={social.label}
+            class={`flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#9f9fa0] transition-colors ${social.hover} hover:text-white`}
+          >
+            <SocialIcon name={social.name} class="h-5 w-5" />
+            {social.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-6 text-center text-xs text-white/40">
+      © {year} Modish — Free Astro Template
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,73 @@
+---
+/**
+ * Features (`#features`, static): three columns — Fast Secure Payments
+ * (Lock), Premium Products (Gem, highlighted with the brand background)
+ * and Free & fast Delivery (Truck). The class strings are the repo's own
+ * cn(...) merges of the shared shape (computed with the repo's cn() —
+ * scratch modish-cm.mjs — so they are byte-identical to the React
+ * reference's rendered classes).
+ */
+import Icon from './Icon.astro'
+import { gemPaths, lockPaths, lockRects, truckCircles, truckPaths } from './glyphs'
+
+const features = [
+  {
+    icon: 'lock' as const,
+    title: 'Fast Secure Payments',
+    copy: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
+    highlighted: false,
+  },
+  {
+    icon: 'gem' as const,
+    title: 'Premium Products',
+    copy: 'Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas.',
+    highlighted: true,
+  },
+  {
+    icon: 'truck' as const,
+    title: 'Free & fast Delivery',
+    copy: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.',
+    highlighted: false,
+  },
+]
+---
+
+<section id="features" class="bg-white transition-colors dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl md:grid-cols-3">
+    {features.map((feature) => (
+      <div
+        class={
+          feature.highlighted
+            ? 'flex items-center gap-4 px-6 py-6 bg-brand text-white'
+            : 'flex items-center gap-4 px-6 py-6 bg-snow text-coal dark:bg-gray-900 dark:text-white'
+        }
+      >
+        <span
+          class={
+            feature.highlighted
+              ? 'flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/20'
+              : 'flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand'
+          }
+        >
+          {feature.icon === 'lock' && <Icon paths={lockPaths} rects={lockRects} class="h-6 w-6" />}
+          {feature.icon === 'gem' && <Icon paths={gemPaths} class="h-6 w-6" />}
+          {feature.icon === 'truck' && (
+            <Icon paths={truckPaths} circles={truckCircles} class="h-6 w-6" />
+          )}
+        </span>
+        <div>
+          <h2 class="text-lg font-semibold uppercase tracking-wide">{feature.title}</h2>
+          <p
+            class={
+              feature.highlighted
+                ? 'mt-1 text-sm leading-relaxed text-white/80'
+                : 'mt-1 text-sm leading-relaxed text-mist dark:text-white/60'
+            }
+          >
+            {feature.copy}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

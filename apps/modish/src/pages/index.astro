@@ -1,0 +1,56 @@
+---
+/**
+ * Page shell — one Google Fonts link (Josefin Sans fills `--font-sans`
+ * for the whole page, exactly the reference's family and weights), the
+ * static document title and the section composition. The page ships the
+ * reference's default state: light, with NO head theme script — the
+ * reference declares `dark:` classes but ships NO toggle (nothing flips
+ * them, no localStorage), so the exported HTML has no `dark` class and
+ * nothing ever adds one. Exactly THREE React islands ship: Navbar (the
+ * search form + mobile drawer), Hero (the two-slide carousel with
+ * autoplay) and TopSelling (the category filter + Load More). Features,
+ * LatestProducts, Banner and the Footer chrome are static `.astro` —
+ * the reference wires no other behaviour (the product-card hover
+ * actions are inert buttons with a CSS-only reveal), so islanding them
+ * would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import TopSelling from '../components/TopSelling'
+import Features from '../components/Features.astro'
+import LatestProducts from '../components/LatestProducts.astro'
+import Banner from '../components/Banner.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Modish — Fashion Store'
+const description =
+  'Modish — a free fashion eCommerce template with a product spotlight hero, secure payments features, a latest products grid, a filterable top selling grid, a promo banner, and a footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero client:load />
+      <Features />
+      <LatestProducts />
+      <TopSelling client:load />
+      <Banner />
+    </main>
+    <Footer />
+  </body>
+</html>
