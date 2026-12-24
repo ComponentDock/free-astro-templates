@@ -86,11 +86,78 @@
   iteration 167 = `apps/stylely`; iteration 168 = `apps/slick`;
   iteration 169 = `apps/bloom`; iteration 170 = `apps/sienna`;
   iteration 171 = `apps/amber`; iteration 172 = `apps/locks`;
-  iteration 173 = `apps/vitalis`.
-- **Current template:** `apps/vitalis` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 173 = `apps/vitalis`; iteration 174 = `apps/gilded`.
+- **Current template:** `apps/gilded` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 173 — `apps/vitalis`)
+## Last gates (measured 2026-12-24, iteration 174 — `apps/gilded`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+18:48:19 → 19:57:30 ≈ **69.2 min** — FIRST gate attempt passed, never
+weakened or re-run:
+
+- `astro check`: **175 apps × 0 errors / 0 warnings / 0 hints** (gilded
+  `Result (21 files)` 0/0/0 at 19:00:35; 175 `Result (` blocks, zero
+  error/warning lines in the whole log).
+- `eslint .`: exit 0 with no diagnostics (`> eslint .` at log line 2114,
+  the run continued straight to build).
+- `npm run build`: exit 0, **175 apps built** (175 `1 page(s) built`),
+  gilded 1 page → `dist/index.html` (34,006 B) at 19:30:10.
+- `vitest run`: **735 files, 3744/3744 passed**, coverage **100%** —
+  statements 8314/8314, branches 3525/3525, functions 3606/3606, lines
+  7680/7680, "No files with missing coverage" / 611 files fully covered
+  and 1 empty file skipped, Duration 787.39s (Start 19:39:09).
+
+Scoped pre-check (`npx vitest run apps/gilded
+--coverage.include='apps/gilded/src/**'`): **12/12 tests, 100% ×4**
+(statements 40/40, branches 10/10, functions 12/12, lines 38/38, "3
+files fully covered", "No files with missing coverage") — run before the
+gate AND again after Prettier + the rebuild (same `dist/index.html`
+size, 34,006 B). Three test files: Navbar 3 + Glyph 3 = **6 island/unit tests** plus
+the build-output test (**6 tests**), all green on the first execution of
+the final file (every needle pre-measured with scratch
+`gilded-census.mjs` before it was written). Spec
+`openspec/specs/template-gilded/spec.md` = **13 requirements / 15
+scenarios / 13-item checklist all ticked**; `npx openspec validate
+--specs` = **175 passed / 0 failed** (run pre-gate on the final spec and
+again after); `npx prettier --write apps/gilded
+openspec/specs/template-gilded` ran before the gate (10 files
+reformatted — 9 in the app + `spec.md`; the rebuilt `dist/index.html`
+was the same 34,006 B); provenance sweeps
+`grep -riE 'colorlib|akame' apps/gilded` (excl.
+node_modules/dist/.astro) = **0 files**, over `apps/gilded/dist` = **0
+files**, filename sweep for `colorlib`/`akame` = **0 files**;
+lockfile registers the workspace (`grep -c 'apps/gilded'
+package-lock.json` = 2). The two static pill CTAs ship the repo's own
+cn() merge (scratch `gilded-cm.mjs`, real tailwind-merge + clsx),
+cross-checked against the React repo's tailwind-merge 3.7.0 → the
+identical class string.
+
+Iteration 174 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class — the reference
+persists NOTHING (`localStorage` = 0, no head script, 2 inline scripts:
+island loader + runtime polyfill); title `Gilded — Hair Salon Template`;
+ONE `<astro-island client="load">` — the Navbar, the only island (dark
+flip and mobile drawer; everything else is static) — shipping SSR-closed
+(`aria-expanded="false"`, `>☾<`, Menu glyph `M4 5h16`, no `Mobile` nav);
+1 `<header>` / 1 `<main>` / 1 `<footer id="contact">` / 1 `<nav>`;
+8 `<section>` with ids home, about, services, portfolio, experts, blog
+(About also carries `aria-label="About"`, plus the label-only
+`Why choose us` and `Book now` bands); headings 1 h1 + 7 h2 + 12 h3;
+16 photos (all `picsum.photos/seed/gilded-*`, none lazy, zero
+`background-image` in the HTML — the single CSS hit is the Work hover
+gradient utility); SVG census 23 roots, 53 paths, 18 circles, 4 rects
+and 7 `fill="currentColor"` (3 brand marks + the 4 Palette dots);
+entities: 3 `&amp;`, 6 `&quot;` (one island's opts JSON), 0 `&#39;`,
+0 `&apos;`, 0 `&#x27;` (apostrophes ship raw), 1 raw `&display=swap`;
+anchors #home 6 / #about 1 / #services 1 / #portfolio 1 / #blog 1 /
+#contact 4 (navbar Contact + pill + hero + CTA band), `href="#"` 0;
+gold tokens `#bca858` / `#a08f3d` present, `--color-mist:#6e6e6e`,
+`--font-sans:"Open Sans"`, `--font-display:"Playfair Display"`, no
+`Inter`, no `#6366f1`, `:where(.dark` ×23.
+
+## Last gates (iteration 173 — `apps/vitalis`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -14244,15 +14311,14 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **The Barber** → `apps/amber` (react demo: componentdock-demo-amber.surge.sh)
-2. **Trim** → `apps/locks` (react demo: componentdock-demo-locks.surge.sh)
-3. **Aesthetic** → `apps/vitalis` (react demo: componentdock-demo-vitalis.surge.sh)
+1. **Camille** → `apps/peony` (react demo: componentdock-demo-peony.surge.sh)
+2. **Divisima** → `apps/modish` (react demo: componentdock-demo-modish.surge.sh)
+3. **Energen** → `apps/serenity` (react demo: componentdock-demo-serenity.surge.sh)
 
-2,530 entries not started (README status: total 2928 · done 398 ·
-wip 0 · todo 2530 — measured from `node scripts/readme-status.mjs`
-after marking Remake done; its THREE duplicate entries — same source
-URL + same demo URL — were all flipped `[x]` in one pass, the duplicate
-rule working as intended). Duplicate source entries are synced in
+2,523 entries not started (README status: total 2928 · done 405 ·
+wip 0 · todo 2523 — measured from `node scripts/readme-status.mjs`
+after marking Akame (gilded) done; its entry is the only one with that
+demo URL, so only line 212 flipped). Duplicate source entries are synced in
 ONE pass now: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
 duplicate `[x]` immediately (181 stale duplicates were flipped at
@@ -14458,3 +14524,22 @@ AND `shave` [ ] — `apps/shave` does not exist yet).
   (`trim`) also hit `String.trim()` and the CSS `margin-trim` property —
   read the hits instead of expecting a bare 0, and record the
   false-positive classes in the gates section.
+- Extracting lucide geometry for an icon the reference imports under an
+  OLD name (`CheckCircle2`) hits a one-line re-export shim
+  (`check-circle-2.mjs` → `export { default } from './circle-check.mjs'`
+  in lucide-react v1.48.0) with no `__iconData` — a parser that greps
+  `const __iconData = {` gets `-1` and silently emits an empty literal.
+  Follow the re-export (or import the component) before extracting;
+  iteration 174 caught it as a `SyntaxError`, not as missing paths.
+- Document-order marker lists must skip text the NAVBAR also renders:
+  the island's SSR header precedes every band, so its link labels
+  ("About Us", "Portfolio", "Services") match band kickers earlier than
+  the band itself and flip the ordering assertion (iteration 174:
+  `About Us` at 4650 in the navbar vs 4790 in the about band). Use
+  band-unique markers, and assert the shared labels' total counts
+  separately (navbar + band = 2).
+- The Akame source backs TWO apps: `gilded` [x] (demo
+  componentdock-demo-gilded.surge.sh, line 212) and `shearglow` [ ]
+  (demo componentdock-demo-shearglow.surge.sh, lines 1524 and 1776 —
+  both still open). Grouping by source alone would have flipped all
+  three; group by demo URL.
