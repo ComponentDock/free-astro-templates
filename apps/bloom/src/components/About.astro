@@ -1,0 +1,46 @@
+---
+/**
+ * About (`#about`, static band): white split — the seeded 700×700 photo
+ * with an authored alt, the "Welcome to Bloom" eyebrow, the h2 "Skin &
+ * Beauty Care", two paragraphs, and the shared ui ButtonLink "Make an
+ * Appointment" pill (class set resolved with the repo's own `cn()`).
+ * The reference wires no behaviour to this band — inert, CSS only.
+ */
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const appointmentClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-brand px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="about" class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/bloom-about/700/700"
+        alt="Spa towels and beauty products"
+        class="w-full rounded-3xl object-cover shadow-xl"
+      />
+    </div>
+    <div>
+      <span class="text-sm font-semibold uppercase tracking-[0.25em] text-brand">
+        Welcome to Bloom
+      </span>
+      <h2 class="mt-4 font-display text-3xl font-extrabold uppercase text-ink dark:text-white sm:text-4xl">
+        Skin &amp; Beauty Care
+      </h2>
+      <p class="mt-6 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts. Separated they live in Bookmarksgrove right at the coast.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Our therapists combine proven treatments with a calming atmosphere, so every visit leaves
+        your skin glowing and your mind at ease.
+      </p>
+      <div class="mt-8">
+        <a href="#appointment" class={appointmentClasses}>
+          Make an Appointment
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

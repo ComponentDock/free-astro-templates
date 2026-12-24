@@ -1,0 +1,121 @@
+---
+/**
+ * Footer (`#contact`, static band): the `bg-ink` three-column grid —
+ * brand block (Flower2 roundel + "Bloom." wordmark → `#home`, blurb, three
+ * social roundels → `#contact`), "Have A Questions?" (MapPin / Phone /
+ * Mail / Clock rows with the reference's address, phone, email and hours)
+ * and the "Spa Center" six-item list; then the © bar (year resolved at
+ * build time, exactly as the reference resolves it at render time) and the
+ * Component Dock credit, authored with its space.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import {
+  clockCircles,
+  clockPaths,
+  flower2Circles,
+  flower2Paths,
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+} from './glyphs'
+
+const year = new Date().getFullYear()
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const spaServices = ['Body Care', 'Massage', 'Hydrotherapy', 'Yoga', 'Sauna', 'Aquazone'] as const
+---
+
+<footer id="contact" class="bg-ink text-white transition-colors dark:bg-ink-dark">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-3">
+      <div>
+        <a href="#home" class="flex items-center gap-2">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand">
+            <Icon paths={flower2Paths} circles={flower2Circles} class="h-5 w-5 text-white" />
+          </span>
+          <span class="font-display text-xl font-bold uppercase tracking-[0.2em]">
+            Bloom<span class="text-sky">.</span>
+          </span>
+        </a>
+        <p class="mt-6 text-sm leading-relaxed text-gray-400">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#contact"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-600 text-gray-400 transition-colors hover:border-brand hover:bg-brand hover:text-white"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase tracking-wide text-brand">
+          Have A Questions?
+        </h3>
+        <ul class="mt-5 space-y-4 text-sm text-gray-400">
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            />
+            <span>
+              203 Fake St. Mountain View
+              <br />
+              San Francisco, California, USA
+            </span>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-brand" />
+            +2 392 3929 210
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-brand" />
+            info@bloombeauty.com
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={clockPaths} circles={clockCircles} class="h-4 w-4 shrink-0 text-brand" />
+            Mon to Sun: 08:00am — 09:00pm
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase tracking-wide text-brand">
+          Spa Center
+        </h3>
+        <ul class="mt-5 grid grid-cols-2 gap-3 text-sm text-gray-400">
+          {spaServices.map((service) => (
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-sky" aria-hidden="true" />
+              {service}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-700 py-5 text-center text-sm text-gray-500">
+    Copyright © {year} All rights reserved | Bloom
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

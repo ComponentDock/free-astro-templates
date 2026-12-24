@@ -1,0 +1,57 @@
+---
+/**
+ * Hero (`#home`, static band): the gradient section — the "Skin & Beauty
+ * Care" kicker, the h1 "Beauty Salon", the blurb, and the two shared ui
+ * ButtonLink pills whose class sets are the repo's own `cn()` merge results
+ * (resolved with the real tailwind-merge, so they are byte-identical to the
+ * React reference's `cn(...)` results by construction) and the seeded
+ * 800×900 photo with rounded corners. The reference's "View Our Services"
+ * pill points at `#services`, an id no band carries (its own quirk) — the
+ * href is kept byte-identical. The reference wires no behaviour to this
+ * band — inert, CSS only.
+ */
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const viewServicesClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-brand px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const bookNowClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full border border-sky bg-sky/10 px-10 uppercase tracking-[0.2em] text-sky-dark transition-colors hover:bg-sky hover:text-white dark:text-sky'
+---
+
+<section
+  id="home"
+  class="relative overflow-hidden bg-gradient-to-br from-brand/10 via-white to-sky/10 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900"
+>
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:py-40">
+    <div>
+      <span class="font-display text-lg font-semibold uppercase tracking-[0.25em] text-sky-dark dark:text-sky">
+        Skin &amp; Beauty Care
+      </span>
+      <h1 class="mt-4 font-display text-4xl font-extrabold leading-tight text-ink dark:text-white sm:text-5xl lg:text-6xl">
+        Beauty Salon
+      </h1>
+      <p class="mt-6 max-w-lg text-base leading-relaxed text-mist dark:text-gray-400 sm:text-lg">
+        Even the all-powerful pointing has no control about the blind texts — but our stylists do.
+        Facials, makeup, nails, and hair, all under one roof.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#services" class={viewServicesClasses}>
+          View Our Services
+        </a>
+        <a href="#appointment" class={bookNowClasses}>
+          Book Now
+        </a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/bloom-hero/800/900"
+        alt="Beauty stylist preparing a client"
+        class="w-full rounded-3xl object-cover shadow-2xl"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): hot pink #fa5bdd
+   accents/buttons with #e03cc4 hover, sky blue #78d5ef highlights with
+   #4db8d8 dark, light band #f8f9fa, ink text #212529 / #16191c, muted body
+   text #6c757d — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` pink scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: Work Sans fills
+   `--font-sans` with Montserrat as `--font-display`, in one Google Fonts
+   link (Montserrat:wght@400;600;700;800&family=Work+Sans:wght@300;400;500;600). */
+@theme static {
+  /* Bloom brand palette — measured from the reference design
+     (hot pink #fa5bdd accents/buttons with #e03cc4 hover,
+     sky blue #78d5ef highlights with #4db8d8 dark,
+     light band #f8f9fa, ink text #212529 / #16191c, muted #6c757d). */
+  --color-brand: #fa5bdd;
+  --color-brand-dark: #e03cc4;
+  --color-sky: #78d5ef;
+  --color-sky-dark: #4db8d8;
+
+  /* Ink — headings + footer (#212529 from the original). */
+  --color-ink: #212529;
+  --color-ink-dark: #16191c;
+
+  /* Paper — light section backgrounds (#f8f9fa from the original). */
+  --color-paper: #f8f9fa;
+
+  /* Mist — muted body text (#6c757d from the original). */
+  --color-mist: #6c757d;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand hot pink — redeclared AFTER the shared
+     tokens.css import so the pink wins over the shared indigo. */
+  --color-primary-50: #fdf2fb;
+  --color-primary-100: #fce5f8;
+  --color-primary-200: #f9cbf0;
+  --color-primary-300: #f6a6e5;
+  --color-primary-400: #f27bd8;
+  --color-primary-500: #fa5bdd;
+  --color-primary-600: #e03cc4;
+  --color-primary-700: #b92ba0;
+  --color-primary-800: #8f207c;
+  --color-primary-900: #651a58;
+
+  /* Original fonts: "Montserrat" (headings) + "Work Sans" (sans body). */
+  --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

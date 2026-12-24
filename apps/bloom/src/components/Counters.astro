@@ -1,0 +1,29 @@
+---
+/**
+ * Counters (`aria-label="Statistics"`, static band): the sky → brand
+ * gradient with the four stat blocks. The reference renders the numbers
+ * statically — no count-up animation, no JS. Inert, CSS only.
+ */
+const stats = [
+  { label: 'Makeup Over Done', value: '1200' },
+  { label: 'Happy Client', value: '850' },
+  { label: 'Procedures', value: '3400' },
+  { label: 'Skin Treatments', value: '2100' },
+] as const
+---
+
+<section
+  aria-label="Statistics"
+  class="relative overflow-hidden bg-gradient-to-r from-sky to-brand py-16"
+>
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-4 sm:px-6 lg:grid-cols-4">
+    {stats.map((stat) => (
+      <div class="text-center">
+        <p class="font-display text-4xl font-extrabold text-white sm:text-5xl">{stat.value}</p>
+        <p class="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/90">
+          {stat.label}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>
