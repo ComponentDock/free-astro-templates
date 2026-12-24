@@ -204,7 +204,7 @@
 - [x] **Pretty** — [colorlib](https://colorlib.com/wp/template/pretty/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/pretty-free-template.jpg) · [react demo](https://componentdock-demo-bloom.surge.sh)
 - [x] **Remake** — [colorlib](https://colorlib.com/wp/template/remake/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/remake-free-template.jpg) · [react demo](https://componentdock-demo-sienna.surge.sh)
 - [x] **The Barber** — [colorlib](https://colorlib.com/wp/template/the-barber/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/thebarber-free-template.jpg) · [react demo](https://componentdock-demo-amber.surge.sh)
-- [ ] **Trim** — [colorlib](https://colorlib.com/wp/template/trim/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/trim-free-template.jpg) · [react demo](https://componentdock-demo-locks.surge.sh)
+- [~] **Trim** — [colorlib](https://colorlib.com/wp/template/trim/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/trim-free-template.jpg) · [react demo](https://componentdock-demo-locks.surge.sh)
 
 ## Beauty (28)
 
