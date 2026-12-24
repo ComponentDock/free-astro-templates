@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): brand red #FB0000
+   accents, CTA blue #2845BA (Free Quote / Book Now), light section bgs
+   #f9f9ff + lavender #f0e9ff, dark bands #150303 (prices band + footer),
+   muted text #999999 — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` red scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: Open Sans fills
+   `--font-sans` with Chivo as `--font-display`, in one Google Fonts link
+   (Chivo:wght@400;700;900&family=Open+Sans:wght@300;400;500;600;700). */
+@theme static {
+  /* Slick brand palette — measured from the reference design
+     (assets/css/style.css): brand red #FB0000 accents/buttons, CTA blue
+     #2845BA (Free Quote / Book Now), light section bgs #f9f9ff + lavender
+     #f0e9ff, dark bands #150303 (prices band + footer), muted text #999999. */
+  --color-brand: #fb0000;
+  --color-brand-dark: #d40000;
+  --color-cta: #2845ba;
+  --color-cta-dark: #1f3694;
+
+  /* Coal — dark bands + footer (#150303 from the original). */
+  --color-coal: #150303;
+  --color-coal-dark: #0c0202;
+
+  /* Paper — light section backgrounds (#f9f9ff from the original). */
+  --color-paper: #f9f9ff;
+
+  /* Lavender — alternating light section background (#f0e9ff original). */
+  --color-lavender: #f0e9ff;
+
+  /* Mist — muted body text (#999999 from the original). */
+  --color-mist: #999999;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand red — redeclared AFTER the shared tokens.css
+     import so the red wins over the shared indigo. */
+  --color-primary-50: #fef2f2;
+  --color-primary-100: #fee2e2;
+  --color-primary-200: #fecaca;
+  --color-primary-300: #fca5a5;
+  --color-primary-400: #f87171;
+  --color-primary-500: #fb0000;
+  --color-primary-600: #d40000;
+  --color-primary-700: #b30000;
+  --color-primary-800: #8a0000;
+  --color-primary-900: #660000;
+
+  /* Original fonts: "Chivo" (sans headings) + "Open Sans" (body). */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Chivo', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

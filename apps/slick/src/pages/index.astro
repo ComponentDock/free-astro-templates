@@ -1,0 +1,58 @@
+---
+/**
+ * Page shell — one Google Fonts link (Chivo display + Open Sans body,
+ * exactly the reference's families and weights), the static document
+ * title and the section composition. The page ships the reference's
+ * default state: light, with NO head theme script — the reference's
+ * Navbar toggle persists nothing (no localStorage), so the exported HTML
+ * has no `dark` class and the island flips the class for the session
+ * only. Exactly ONE React island ships: Navbar (dark flip + mobile
+ * menu). Hero, About, Prices, Categories, Services, Instagram,
+ * Testimonials and the Footer are static `.astro` — the reference wires
+ * no behaviour to any of them (the card hovers and tile zooms are CSS),
+ * so islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Prices from '../components/Prices.astro'
+import Categories from '../components/Categories.astro'
+import Services from '../components/Services.astro'
+import Instagram from '../components/Instagram.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Slick — Barber Shop Template'
+const description =
+  'Slick — a free barber shop template with a photo hero, about section, top prices band, For Hair / For Beard categories, services, Instagram strip, testimonials, and a dark footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=Open+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <About />
+      <Prices />
+      <Categories />
+      <Services />
+      <Instagram />
+      <Testimonials />
+    </main>
+    <Footer />
+  </body>
+</html>

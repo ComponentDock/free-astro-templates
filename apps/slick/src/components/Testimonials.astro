@@ -1,0 +1,51 @@
+---
+/**
+ * Testimonials (static band — the reference gives it NO id): the paper
+ * band — the red eyebrow "Word of Mouth", the h2 "Customers Say About Us"
+ * and the TWO static quote figures (blockquote + curly-quoted text +
+ * initials roundel + author). The reference wires NO behaviour to this
+ * band — it is a plain list, so islanding it would ship JS the design
+ * does not need.
+ */
+const quotes = [
+  {
+    text: 'The best fade I have ever had, hands down. Slick listens to what you want and then makes it look even better than you imagined.',
+    author: 'Wilma Mumduya',
+  },
+  {
+    text: 'I came in for a beard trim and left with a whole new look. The hot-towel shave alone is worth the visit.',
+    author: 'Jimmy Changa',
+  },
+]
+---
+
+<section class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-sm font-bold uppercase tracking-[0.25em] text-brand">Word of Mouth</span>
+      <h2 class="mt-4 font-display text-3xl font-black uppercase text-ink dark:text-white sm:text-4xl">
+        Customers Say About Us
+      </h2>
+    </div>
+    <div class="mt-12 space-y-6">
+      {quotes.map((quote) => (
+        <figure class="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-950">
+          <blockquote class="text-base leading-relaxed text-mist dark:text-gray-300">
+            &ldquo;{quote.text}&rdquo;
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand font-display text-sm font-bold text-white">
+              {quote.author
+                .split(' ')
+                .map((part) => part[0])
+                .join('')}
+            </span>
+            <span class="text-sm font-bold uppercase tracking-wide text-ink dark:text-white">
+              {quote.author}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

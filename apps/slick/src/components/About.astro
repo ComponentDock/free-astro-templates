@@ -1,0 +1,45 @@
+---
+/**
+ * About (`#about`, static band): the white split — the seeded 700×700
+ * photo, the red eyebrow "About Our Story", the h2 "ABOUT Our STORY",
+ * two paragraphs and the shared ui ButtonLink "View Prices" → `#prices`
+ * whose class set is the repo's own `cn()` merge result. Inert — no
+ * behaviour in the reference.
+ */
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const viewPricesClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-lg bg-brand px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="about" class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/slick-about/700/700"
+        alt="Barber tools laid out on the counter"
+        class="w-full rounded-2xl object-cover shadow-xl"
+      />
+    </div>
+    <div>
+      <span class="text-sm font-bold uppercase tracking-[0.25em] text-brand">About Our Story</span>
+      <h2 class="mt-4 font-display text-3xl font-black uppercase text-ink dark:text-white sm:text-4xl">
+        ABOUT Our STORY
+      </h2>
+      <p class="mt-6 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Slick started with a single chair and a simple belief: a great haircut is not a luxury, it
+        is a necessity. Our barbers have spent years perfecting the classic craft — from precision
+        fades to traditional straight-razor shaves.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Every visit starts with a conversation. Tell us how you live, and we will shape a cut that
+        fits your face, your routine, and your personality — then back it with a guarantee.
+      </p>
+      <div class="mt-8">
+        <a href="#prices" class={viewPricesClasses}>
+          View Prices
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

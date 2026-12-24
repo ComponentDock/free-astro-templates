@@ -81,9 +81,9 @@ implementation reference is the finished React port
      tiles with CSS `hover:scale-105`.
   8. Testimonials (no id): `bg-paper` — eyebrow "Word of Mouth" + h2
      "Customers Say About Us", then TWO static quote figures (blockquote
-     + `&ldquo;…&rdquo;` + initials roundel + author name: Wilma Mumduya,
-     Jimmy Changa). The reference wires NO behaviour to this band, so it
-     ships static `.astro`.
+     - `&ldquo;…&rdquo;` + initials roundel + author name: Wilma Mumduya,
+       Jimmy Changa). The reference wires NO behaviour to this band, so it
+       ships static `.astro`.
   9. Footer (`#contact`): `bg-coal` (`dark:bg-coal-dark`) three-column
      grid — brand block (Scissors roundel + "Slick." wordmark → `#home`,
      blurb, three aria-labelled social roundels → `#contact` carrying the
