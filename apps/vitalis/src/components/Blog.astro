@@ -1,0 +1,76 @@
+---
+/**
+ * Blog (`#blog`, static): the `bg-white` band — kicker "From the blog",
+ * h2 "Skin care tips", three post cards (seeded 600×400 photos, User +
+ * CalendarDays meta glyphs, "John Doe" / "Dec 06, 2030") and the shared
+ * ButtonLink "View all news" pill → `#blog` (class string computed with
+ * the repo's own cn() so it is byte-identical to the React reference's
+ * cn(...) result).
+ */
+import Icon from './Icon.astro'
+import { calendarDaysPaths, calendarDaysRects, userCircles, userPaths } from './glyphs'
+
+const posts = [
+  {
+    title: "Here's how you can get a natural glow this party season",
+    author: 'John Doe',
+    date: 'Dec 06, 2030',
+    img: 'https://picsum.photos/seed/vitalis-post1/600/400',
+  },
+  {
+    title: 'Get better skin with these top 10 tips for skin care',
+    author: 'John Doe',
+    date: 'Dec 06, 2030',
+    img: 'https://picsum.photos/seed/vitalis-post2/600/400',
+  },
+  {
+    title: '8 Ways to Save Your Skin if You Exercise Outside This Winter',
+    author: 'John Doe',
+    date: 'Dec 06, 2030',
+    img: 'https://picsum.photos/seed/vitalis-post3/600/400',
+  },
+] as const
+---
+
+<section id="blog" class="bg-white py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand">From the blog</span>
+      <h2 class="mt-3 text-3xl font-bold sm:text-4xl">Skin care tips</h2>
+    </div>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {posts.map((post) => (
+        <article class="overflow-hidden rounded-lg border border-gray-100 shadow-sm transition-colors hover:border-brand/40 dark:border-gray-800">
+          <img src={post.img} alt="" aria-hidden="true" class="h-48 w-full object-cover" />
+          <div class="p-6">
+            <h3 class="text-base font-semibold leading-snug">{post.title}</h3>
+            <ul class="mt-3 flex items-center gap-4 text-xs text-mist dark:text-gray-400">
+              <li class="flex items-center gap-1.5">
+                <Icon paths={userPaths} circles={userCircles} class="h-3.5 w-3.5 text-brand" />
+                {post.author}
+              </li>
+              <li class="flex items-center gap-1.5">
+                <Icon
+                  paths={calendarDaysPaths}
+                  rects={calendarDaysRects}
+                  class="h-3.5 w-3.5 text-brand"
+                />
+                {post.date}
+              </li>
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href="#blog"
+        class="inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 focus-visible:ring-primary-500/40 h-10 rounded border-2 border-ink px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white dark:border-white dark:text-white"
+      >
+        View all news
+      </a>
+    </div>
+  </div>
+</section>

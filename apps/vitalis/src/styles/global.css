@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): teal #13a2b7
+   accents and buttons with #0d7f91 hover, brown #785028 secondary,
+   near-black bands and footer (#111111 / #000000), light section bands
+   #f8f9fa, muted #666666 body text — all re-declared 1:1, plus the
+   identical `--color-primary-50…900` teal scale so the shared ui
+   Button/ButtonLink primary variant resolves to the brand. Type: Poppins
+   fills BOTH `--font-sans` and `--font-display`, in one Google Fonts link
+   (Poppins:wght@300;400;500;600;700). */
+@theme static {
+  /* Vitalis brand palette — measured from the reference design
+     (teal #13a2b7 accents + buttons, dark #111111 bands + footer, light
+     #fff/#f8f9fa sections). */
+  --color-brand: #13a2b7;
+  --color-brand-dark: #0d7f91;
+  --color-brown: #785028;
+
+  /* Ink — near-black bands and footer (#111111 from the original). */
+  --color-ink: #111111;
+  --color-ink-dark: #000000;
+
+  /* Paper — light section backgrounds (default white, alt #f8f9fa). */
+  --color-paper: #f8f9fa;
+
+  /* Mist — muted body text (#666666 from the original). */
+  --color-mist: #666666;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the teal — redeclared AFTER the shared tokens.css import so
+     the teal wins over the shared indigo. */
+  --color-primary-50: #eefafc;
+  --color-primary-100: #d5f2f6;
+  --color-primary-200: #aae4ec;
+  --color-primary-300: #6fd0dd;
+  --color-primary-400: #33b5c8;
+  --color-primary-500: #13a2b7;
+  --color-primary-600: #0d7f91;
+  --color-primary-700: #0e6675;
+  --color-primary-800: #115360;
+  --color-primary-900: #124552;
+
+  /* Original font: "Poppins" (body + headings) via Google Fonts. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

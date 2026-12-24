@@ -1,0 +1,36 @@
+---
+/**
+ * Hero (`#home`, static): the `bg-ink` band with a seeded 1600×900 photo
+ * at 50% opacity behind it, the kicker "Medical & Cosmetic Surgery", the
+ * level-1 headline and the shared ButtonLink "Contact us" pill →
+ * `#contact` (class string computed with the repo's own cn() so it is
+ * byte-identical to the React reference's cn(...) result).
+ */
+---
+
+<section id="home" class="relative overflow-hidden bg-ink">
+  <div class="absolute inset-0">
+    <img
+      src="https://picsum.photos/seed/vitalis-hero/1600/900"
+      alt="Modern medical clinic"
+      class="h-full w-full object-cover opacity-50"
+    />
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-32 sm:px-6 lg:py-44">
+    <div class="max-w-2xl text-white">
+      <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand">
+        Medical &amp; Cosmetic Surgery
+      </span>
+      <h1 class="mt-4 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+        Take the world's best quality Treatment
+      </h1>
+      <a
+        href="#contact"
+        class="inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 focus-visible:ring-primary-500/40 h-10 mt-8 rounded border-2 border-white px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:border-brand hover:bg-brand"
+      >
+        Contact us
+      </a>
+    </div>
+  </div>
+</section>

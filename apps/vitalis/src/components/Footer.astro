@@ -1,0 +1,118 @@
+---
+/**
+ * Footer (`#contact`, static band + newsletter island): the `bg-ink`
+ * four-column grid — brand block ("Vitalis." wordmark → `#home` +
+ * Subscribe heading + blurb + the NewsletterForm island), Company ×5 →
+ * `#home`, Quick links ×5 → `#services`, Contact Us (MapPin / Phone /
+ * Mail rows) + three aria-labelled brand social marks → `#home`. Then the
+ * © bar (year resolved at build time, exactly as the reference resolves
+ * it at render time) and the Component Dock credit, authored with its
+ * space.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import NewsletterForm from './NewsletterForm'
+import { mailPaths, mailRects, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+
+const year = new Date().getFullYear()
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const company = ['About Us', 'Departments', 'Find a Doctor', 'FAQ', 'News'] as const
+const quickLinks = [
+  'Facial Fillers',
+  'Breast Surgery',
+  'Body Lifts',
+  'Face & Neck',
+  'Fat Reduction',
+] as const
+---
+
+<footer id="contact" class="bg-ink text-white transition-colors dark:bg-ink-dark">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="#home" class="text-2xl font-bold leading-none tracking-tight hover:text-brand">
+          Vitalis<span class="text-brand">.</span>
+        </a>
+        <h3 class="mt-6 text-lg font-semibold text-brand">Subscribe</h3>
+        <p class="mt-3 text-sm leading-relaxed text-gray-400">
+          Subscribe to our newsletter and get the latest skin care tips straight to your inbox.
+        </p>
+        <NewsletterForm client:load />
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-brand">Company</h3>
+        <ul class="mt-5 space-y-3 text-sm text-gray-400">
+          {company.map((item) => (
+            <li>
+              <a href="#home" class="transition-colors hover:text-white">
+                {item}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-brand">Quick links</h3>
+        <ul class="mt-5 space-y-3 text-sm text-gray-400">
+          {quickLinks.map((item) => (
+            <li>
+              <a href="#services" class="transition-colors hover:text-white">
+                {item}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-brand">Contact Us</h3>
+        <ul class="mt-5 space-y-4 text-sm text-gray-400">
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            />
+            <span>Los Angeles Gournadi, 1230 Bariasl</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-brand" />
+            1-677-124-44227
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-brand" />
+            Support@gmail.com
+          </li>
+        </ul>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-600 text-gray-400 transition-colors hover:border-brand hover:bg-brand hover:text-white"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-700 py-5 text-center text-sm text-gray-500">
+    © {year} Vitalis Clinic. All rights reserved.
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
