@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 172 (2026-12-24). Iteration 0 = bootstrap (reference port
+- **Iteration:** 173 (2026-12-24). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -85,11 +85,122 @@
   iteration 165 = `apps/tressly`; iteration 166 = `apps/snip`;
   iteration 167 = `apps/stylely`; iteration 168 = `apps/slick`;
   iteration 169 = `apps/bloom`; iteration 170 = `apps/sienna`;
-  iteration 171 = `apps/amber`; iteration 172 = `apps/locks`.
-- **Current template:** `apps/locks` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 171 = `apps/amber`; iteration 172 = `apps/locks`;
+  iteration 173 = `apps/vitalis`.
+- **Current template:** `apps/vitalis` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 172 — `apps/locks`)
+## Last gates (measured 2026-12-24, iteration 173 — `apps/vitalis`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+16:21:50 → 17:12:34 ≈ **50.7 min** — FIRST gate attempt passed, never
+weakened or re-run:
+
+- `astro check`: **174 apps × 0 errors / 0 warnings / 0 hints** (vitalis
+  `Result (23 files)` 0/0/0 at 16:52:55; 174 `Result (` blocks, zero
+  error/warning ts|astro lines in the whole log).
+- `eslint .`: exit 0 with no diagnostics (`> eslint .` at log line 2102,
+  the run continued straight to build).
+- `npm run build`: exit 0, **174 apps built** (174 `1 page(s) built`),
+  vitalis 1 page → `dist/index.html` (34,842 B) at 17:04.
+- `vitest run`: **732 files, 3732/3732 passed**, coverage **100%** —
+  statements 8274/8274, branches 3515/3515, functions 3594/3594, lines
+  7642/7642, "No files with missing coverage" / 608 files fully covered,
+  Duration 471.63s (Start 17:04:42).
+
+Scoped pre-check (`npx vitest run apps/vitalis
+--coverage.include='apps/vitalis/src/**'`): **20/20 tests, 100% ×4**
+(statements 53/53, branches 15/15, functions 18/18, lines 51/51, "5
+files fully covered", "No files with missing coverage") — run before the
+gate AND again after Prettier + the rebuild (dist byte-identical, 34,842
+B). Five test files: Navbar 4 + ConsultationForm 3 + NewsletterForm 3 +
+Glyph 4 = **14 island/unit tests** plus the build-output test (**6
+tests**), all green on the first execution of the final file (every
+needle pre-measured with scratch `vitalis-census.mjs` +
+`vitalis-svg.mjs` before it was written). Spec
+`openspec/specs/template-vitalis/spec.md` = **11 requirements / 14
+scenarios / 11-item checklist all ticked**; `npx openspec validate
+--specs` = **174 passed / 0 failed** (run pre-gate on the final spec and
+again after); `npx prettier --write apps/vitalis
+openspec/specs/template-vitalis` ran before the gate (only
+`spec.md` unchanged); provenance sweeps
+`grep -riE 'colorlib|aesthetic' apps/vitalis` (excl.
+node_modules/dist/.astro) = **0 files**, over `apps/vitalis/dist` = **0
+files**, filename sweep for `colorlib`/`aesthetic` = **0 files**;
+lockfile registers the workspace (`grep -c 'apps/vitalis'
+package-lock.json` = 2).
+
+Iteration 173 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (the reference
+persists NOTHING — `localStorage` = 0, no head script, 2 inline scripts =
+island loader + runtime polyfill); title `Vitalis — Medical &amp;
+Cosmetic Surgery Template` (the `&` ships escaped in `<title>`); 1
+`<header>` / 1 `<main>` / 1 `<footer id="contact">` / **1 `<nav>`** (the
+island's desktop `aria-label="Primary"` bar — the mobile nav renders
+only while open); **6 `<section>`s** with ids `home`, `about`,
+`services`, `doctors`, `blog` in document order (ChooseUs carries
+`aria-label="Why choose us"` and the Consultation band both an id and
+`aria-label="Consultation"`, as in the reference); band markers in order
+(hero kicker → h1 → Contact us → Welcome to Vitalis → Consultation →
+Find Best Doctors With VITALIS → 30 Years of experience → Watch how we
+work → Book an Appointment (form h3, island SSR) → Body procedures
+(select option, island SSR) → Why choose us → Offer for you → Advanced
+equipment → Our services → From routine care → Our Team → Our Expert
+Doctors → Meet the specialists → From the blog → Skin care tips → the
+first post title → View all news → Subscribe → Company → Quick links →
+Contact Us → address → © bar → Component Dock); 1 `<h1>` ("Take the
+world's best quality Treatment") + **5 `<h2>`** (Consultation, Offer for
+you ×2, Our Expert Doctors, Skin care tips) + **19 `<h3>`** (form + 4
+features + 4 procedures + 3 doctors + 3 posts + 4 footer widgets);
+content census (VITALIS ×1, John Doe ×3, Dec 06 2030 ×3, Plastic
+surgeon ×3, doctor names ×1 in text / ×2 flat = h3 + portrait alt, Skin
+care & Beauty ×2 text, Face & Neck ×1, phones/email ×1 each, Book
+appointment ×1, View all news ×1, Select a service ×1, placeholders ×1
+each, Play video ×1 flat, Modern medical clinic ×1 flat, "Appointment"
+×2 text / ×3 flat, social aria-labels ×1 each); anchor map `#home` 11 /
+`#about` 1 / `#services` 6 / `#doctors` 1 / `#blog` 2 / `#contact` 3 /
+`href="#"` 0 / `href="/"` 0 / `target="_blank"` 0; Component Dock credit
+`More templates at <a …` with its space (`at<a` = 0); externals =
+fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+www.componentdock.com; tokens `#13a2b7` ×5 / `#0d7f91` ×2 / `#785028` /
+`#111111` ×2 / `#f8f9fa` present, `--color-mist:#666` (the minifier
+shortens #666666 → #666 — asserted as measured), `--font-sans:"Poppins"`,
+`--font-display:"Poppins"`, no `Inter`, no `#6366f1`, `:where(.dark`
+×24; 12 seeded picsum photos in order (vitalis-hero, vitalis-band,
+vitalis-body/facial/breast/skin, vitalis-doc1..3, vitalis-post1..3), 0
+`loading="lazy"` (the reference ships none), no local assets /
+background-image; **20 `<svg>` / 54 `<path>` / 6 `<circle>` / 5 `<rect>`
+/ `fill="currentColor"` ×3** (island Menu + Calendar + Send, the
+consultation Play, 4 choose-us, 6 blog meta, 3 footer contact, 3 brand
+marks; circles = Stethoscope + Award + 3 User heads + MapPin, rects =
+island Calendar + 3 CalendarDays + Mail); entities `&amp;` ×8 (meta
+description, title, hero kicker, the select option's value + label, the
+services photo alt, the services h3, the "Face & Neck" quick link),
+`&#39;` ×1 (the authored blog title), `&quot;` ×18 (the three islands'
+opts JSON ×6 each), `&apos;`/`&#x27;` 0, raw `&display=swap` ×1, no
+`&amp;display=swap`; built CSS 26,281 B.
+
+Islands: exactly THREE `client:load` — **Navbar** (sticky bar,
+"Vitalis." wordmark → `#home`, six section links, shared ButtonLink
+"Appointment" pill → `#contact` hidden below md, TEXT `☾`/`☀` toggle
+with NO persistence, `lg:hidden` drawer with Menu/X glyphs — SSR ships
+closed), **ConsultationForm** (the four-field `required` form in the
+white card: Name / Phone / Email / Service select with the Calendar
+rect glyph, "Book appointment" submit → `role="status"` "Thank you!"
+success swap; SSR ships the form only) and **NewsletterForm** (the
+footer's Subscribe column: email + aria-labelled Send submit → `role=
+"status"` "Thank you for subscribing!"; the footer shell stays static).
+Static `.astro`: Hero, Consultation shell (incl. the inert circular
+"Play video" button), ChooseUs, Services, Team, Blog and the Footer
+chrome. The two static pill CTAs (hero Contact us, blog View all news)
+ship the repo's own `cn()` ButtonLink resolution (scratch
+`vitalis-cm.mjs`) byte-identical to the React reference's rendered
+classes; island Glyph carries paths + rects (the Calendar rect is live
+in island markup), static Icon.astro carries paths + circles + rects
+(all three branches live in real markup).
+
+## Previous gates (measured 2026-12-24, iteration 172 — `apps/locks`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -14336,6 +14447,13 @@ AND `shave` [ ] — `apps/shave` does not exist yet).
   the info strip and the footer both label their social mark "X"
   (measured ×2, iteration 172). Assert per-band uniqueness only after
   counting the whole document.
+- An island's SSR HTML sits AT its mount point, so document-order
+  markers must follow the real DOM, not the visual column layout:
+  iteration 173's consultation card (right column) renders its form h3
+  "Book an Appointment" (5049) and select options ("Body procedures", 5111) AFTER the left column's copy (5008) but BEFORE the next band
+  (5199) — measure with a census before writing the marker list. Same
+  for entity counts: `&quot;` scales with islands (the opts JSON emits
+  6 per island — measured ×18 for three).
 - Provenance sweeps for template names that are ordinary English words
   (`trim`) also hit `String.trim()` and the CSS `margin-trim` property —
   read the hits instead of expecting a bare 0, and record the
