@@ -1,0 +1,64 @@
+---
+/**
+ * What We Do (no id, static black band): "What We Do" + four cards
+ * (Hair Style, Trimming, Traditional Haircuts Mens, Hair Style for
+ * Womens) with lucide icons. Inert, CSS only.
+ */
+import Icon from './Icon.astro'
+import {
+  flower2Circles,
+  flower2Paths,
+  rulerPaths,
+  scissorsCircles,
+  scissorsPaths,
+  userCircles,
+  userPaths,
+} from './glyphs'
+
+const items = [
+  {
+    title: 'Hair Style',
+    copy: 'Modern and classic styles cut to fit your face and your life.',
+    paths: scissorsPaths,
+    circles: scissorsCircles,
+  },
+  {
+    title: 'Trimming',
+    copy: 'Neat, precise trims that keep your look sharp between visits.',
+    paths: rulerPaths,
+  },
+  {
+    title: 'Traditional Haircuts Mens',
+    copy: 'Time-honored barbering — clipper work, scissor over comb, straight razors.',
+    paths: userPaths,
+    circles: userCircles,
+  },
+  {
+    title: 'Hair Style for Womens',
+    copy: 'Layered cuts, shaping, and finishes designed around your hair.',
+    paths: flower2Paths,
+    circles: flower2Circles,
+  },
+] as const
+---
+
+<section class="bg-ink py-24 transition-colors dark:bg-ink-dark lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-bold text-white sm:text-4xl">
+      What <span class="text-brand">We Do</span>
+    </h2>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((item) => (
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-8 text-center transition-colors hover:border-brand/50">
+          <Icon
+            paths={item.paths}
+            circles={'circles' in item ? item.circles : []}
+            class="mx-auto h-10 w-10 text-brand"
+          />
+          <h3 class="mt-5 text-lg font-semibold text-white">{item.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-white/60">{item.copy}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

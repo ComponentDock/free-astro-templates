@@ -1,0 +1,66 @@
+---
+/**
+ * Services (`#services`, static band): "Our Services" + four icon cards
+ * (Haircuts & Styling, Beard Treatment, Coloring Services, Beard Waxing)
+ * — roundel icons flip to solid tan on hover (CSS group). Inert.
+ */
+import Icon from './Icon.astro'
+import {
+  brushPaths,
+  paletteCircles,
+  palettePaths,
+  scissorsCircles,
+  scissorsPaths,
+  sparklesCircles,
+  sparklesPaths,
+} from './glyphs'
+
+const services = [
+  {
+    title: 'Haircuts & Styling',
+    copy: 'Precision cuts and styling for every face shape, finished to your taste.',
+    paths: scissorsPaths,
+    circles: scissorsCircles,
+  },
+  {
+    title: 'Beard Treatment',
+    copy: 'Hot-towel conditioning and sculpting that keeps your beard in line.',
+    paths: brushPaths,
+  },
+  {
+    title: 'Coloring Services',
+    copy: 'From subtle highlights to bold transformations by our colorists.',
+    paths: palettePaths,
+    circles: paletteCircles,
+  },
+  {
+    title: 'Beard Waxing',
+    copy: 'Clean lines and smooth results with gentle, professional waxing.',
+    paths: sparklesPaths,
+    circles: sparklesCircles,
+  },
+] as const
+---
+
+<section id="services" class="bg-white py-24 transition-colors dark:bg-gray-950 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+      Our <span class="text-brand">Services</span>
+    </h2>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((service) => (
+        <div class="group text-center transition-transform hover:-translate-y-1">
+          <span class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brand/10 transition-colors group-hover:bg-brand">
+            <Icon
+              paths={service.paths}
+              circles={'circles' in service ? service.circles : []}
+              class="h-9 w-9 text-brand transition-colors group-hover:text-white"
+            />
+          </span>
+          <h3 class="mt-6 text-lg font-semibold text-ink dark:text-white">{service.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist">{service.copy}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

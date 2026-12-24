@@ -1,0 +1,32 @@
+---
+/**
+ * Counter (`aria-label="Salon statistics"`, static photo band): the
+ * seeded photo at 25% opacity behind four Cookie-script stats (705 /
+ * 1000 / 3000 / 900) with their labels. Inert, CSS only.
+ */
+
+const stats = [
+  { value: '705', label: 'Creative Makeup' },
+  { value: '1000', label: 'Number of Awards' },
+  { value: '3000', label: 'Happy Clients' },
+  { value: '900', label: 'Piercing Done' },
+] as const
+---
+
+<section aria-label="Salon statistics" class="relative overflow-hidden bg-ink py-20">
+  <div class="absolute inset-0">
+    <img
+      src="https://picsum.photos/seed/locks-counter/1600/500"
+      alt=""
+      class="h-full w-full object-cover opacity-25"
+    />
+  </div>
+  <div class="relative mx-auto grid max-w-6xl grid-cols-2 gap-10 px-4 text-center sm:px-6 lg:grid-cols-4">
+    {stats.map((stat) => (
+      <div>
+        <p class="font-display text-5xl text-brand">{stat.value}</p>
+        <p class="mt-3 text-sm font-medium uppercase tracking-wide text-white/80">{stat.label}</p>
+      </div>
+    ))}
+  </div>
+</section>

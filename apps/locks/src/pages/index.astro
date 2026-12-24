@@ -1,0 +1,69 @@
+---
+/**
+ * Page shell — one Google Fonts link (Cookie display + Poppins body,
+ * exactly the reference's families and weights), the static document
+ * title and the section composition. The page ships the reference's
+ * default state: light, with NO head theme script — the reference's
+ * Navbar toggle persists nothing (no localStorage), so the exported HTML
+ * has no `dark` class and the island flips the class for the session
+ * only. Exactly ONE React island ships: Navbar (dark flip + mobile
+ * drawer). Hero, InfoBar, Welcome, Services, WhatWeDo, Pricing,
+ * Discount, Team, Shop, Gallery, Counter, Blog and the Footer chrome are
+ * static `.astro` — the reference wires no behaviour to any of them (the
+ * card hovers, the play button and the price rows are CSS/inert), so
+ * islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import InfoBar from '../components/InfoBar.astro'
+import Welcome from '../components/Welcome.astro'
+import Services from '../components/Services.astro'
+import WhatWeDo from '../components/WhatWeDo.astro'
+import Pricing from '../components/Pricing.astro'
+import Discount from '../components/Discount.astro'
+import Team from '../components/Team.astro'
+import Shop from '../components/Shop.astro'
+import Gallery from '../components/Gallery.astro'
+import Counter from '../components/Counter.astro'
+import Blog from '../components/Blog.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Locks — Hair Salon Template'
+const description =
+  'Locks — a free hair salon template with a photo hero, contact info bar, services, pricing, stylist team, shop, gallery, stats, blog, and a dark footer with widgets, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cookie&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <InfoBar />
+      <Welcome />
+      <Services />
+      <WhatWeDo />
+      <Pricing />
+      <Discount />
+      <Team />
+      <Shop />
+      <Gallery />
+      <Counter />
+      <Blog />
+    </main>
+    <Footer />
+  </body>
+</html>

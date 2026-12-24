@@ -1,0 +1,47 @@
+---
+/**
+ * Hero (`#home`, static band): the full-bleed seeded photo at 50% opacity,
+ * the "Premium Hair Salon" kicker, the h1 "We will make you stylish", the
+ * pill "Book an Appointment" → `#contact` (the repo's own cn()-resolved
+ * ButtonLink class set) and the circular "Play video" button — inert, as
+ * in the reference (no handler is wired to it). Inert, CSS only.
+ */
+import Icon from './Icon.astro'
+import { playPaths } from './glyphs'
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const bookClasses =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 rounded-full bg-brand px-8 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-white hover:bg-brand-dark'
+---
+
+<section id="home" class="relative overflow-hidden bg-ink">
+  <div class="absolute inset-0">
+    <img
+      src="https://picsum.photos/seed/locks-hero/1600/900"
+      alt="Hair stylist at work"
+      class="h-full w-full object-cover opacity-50"
+    />
+  </div>
+
+  <button
+    type="button"
+    aria-label="Play video"
+    class="absolute right-6 top-1/2 hidden h-20 w-20 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/40 text-white transition-colors hover:border-brand hover:text-brand md:flex lg:right-16"
+  >
+    <Icon paths={playPaths} class="h-8 w-8 translate-x-0.5" />
+  </button>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-28 sm:px-6 lg:py-40">
+    <div class="max-w-2xl text-white">
+      <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand">
+        Premium Hair Salon
+      </span>
+      <h1 class="mt-4 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+        We will make you stylish
+      </h1>
+      <a href="#contact" class={bookClasses}>
+        Book an Appointment
+      </a>
+    </div>
+  </div>
+</section>

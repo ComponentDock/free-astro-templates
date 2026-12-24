@@ -1,0 +1,67 @@
+---
+/**
+ * Info bar (`aria-label="Contact info"`, static band): the black strip
+ * with Phone / Address / Hours over the hero bottom (`-mt-16 lg:-mt-20`),
+ * plus the tan strip with the three white social marks (X, Facebook,
+ * Instagram). Inert, CSS only.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import { clockCircles, clockPaths, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+
+const contacts = [
+  { label: 'Phone', value: '000 (123) 456 7890', paths: phonePaths },
+  {
+    label: 'Address',
+    value: '198 West 21th Street, Suite 721 New York NY 10016',
+    paths: mapPinPaths,
+    circles: mapPinCircles,
+  },
+  {
+    label: 'Hours',
+    value: 'Open Monday-Friday 8:00am - 9:00pm',
+    paths: clockPaths,
+    circles: clockCircles,
+  },
+] as const
+
+const socials = [
+  { label: 'X', name: 'x' },
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'Instagram', name: 'instagram' },
+] as const
+---
+
+<section aria-label="Contact info" class="relative z-10 -mt-16 lg:-mt-20">
+  <div class="mx-auto flex max-w-6xl flex-col px-4 sm:px-6 lg:flex-row">
+    <div class="grid flex-1 gap-6 bg-ink px-8 py-8 text-white sm:grid-cols-3">
+      {contacts.map((contact) => (
+        <div class="flex items-start gap-4">
+          <Icon
+            paths={contact.paths}
+            circles={'circles' in contact ? contact.circles : []}
+            class="mt-1 h-5 w-5 shrink-0 text-brand"
+          />
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wide text-white/60">
+              {contact.label}
+            </p>
+            <p class="mt-1 text-sm text-white/90">{contact.value}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="flex items-center justify-center gap-3 bg-brand px-8 py-8 lg:flex-col lg:justify-center">
+      {socials.map((social) => (
+        <a
+          href="#home"
+          aria-label={social.label}
+          class="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/20"
+        >
+          <BrandIcon name={social.name} class="h-5 w-5" />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
