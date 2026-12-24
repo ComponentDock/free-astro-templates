@@ -1,0 +1,82 @@
+---
+/**
+ * FindUs (`#contact`, static band): the "Contact" kicker + the "How to
+ * Find Us" heading over four cards — Location / Call Us / Mail Us / Join
+ * With Us, each an orange roundel with a lucide icon (MapPin circle, the
+ * Mail envelope rect, the Users head circle all live in markup) — and
+ * the centered "Make Appointment" pill → `#contact` (class set = the
+ * repo's own `cn()` merge result). Inert, CSS only.
+ */
+import Icon from './Icon.astro'
+import {
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+  usersCircles,
+  usersPaths,
+} from './glyphs'
+
+const cards = [
+  {
+    title: 'Location',
+    line: '200, A-block, Green road, USA',
+    paths: mapPinPaths,
+    circles: mapPinCircles,
+    rects: undefined,
+  },
+  {
+    title: 'Call Us',
+    line: '+10 378 478 2789',
+    paths: phonePaths,
+    circles: undefined,
+    rects: undefined,
+  },
+  {
+    title: 'Mail Us',
+    line: 'contact@barbershop.com',
+    paths: mailPaths,
+    circles: undefined,
+    rects: mailRects,
+  },
+  {
+    title: 'Join With Us',
+    line: 'Become part of the crew',
+    paths: usersPaths,
+    circles: usersCircles,
+    rects: undefined,
+  },
+] as const
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const ctaClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-lg bg-brand px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="contact" class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-sm font-semibold uppercase tracking-[0.25em] text-brand">Contact</span>
+      <h2 class="mt-4 font-display text-3xl font-bold uppercase text-ink dark:text-white sm:text-4xl">
+        How to Find Us
+      </h2>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {cards.map((card) => (
+        <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-950">
+          <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand/10 text-brand">
+            <Icon paths={card.paths} circles={card.circles} rects={card.rects} class="h-6 w-6" />
+          </span>
+          <h3 class="mt-6 font-display text-xl font-bold text-ink dark:text-white">{card.title}</h3>
+          <p class="mt-2 text-sm text-mist dark:text-gray-400">{card.line}</p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-12 text-center">
+      <a href="#contact" class={ctaClasses}>
+        Make Appointment
+      </a>
+    </div>
+  </div>
+</section>

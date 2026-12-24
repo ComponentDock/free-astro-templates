@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): orange #ff5e13
+   accents/buttons with #e04e0a hover, gold #bc9321 kickers, dark brown
+   #4a3600 headings / #382a03 dark hero-footer, light #f9f9ff and #f0e9ff
+   section bands, muted #999999 body text — all re-declared 1:1, plus the
+   identical `--color-primary-50…900` orange scale so the shared ui
+   Button/ButtonLink primary variant resolves to the brand. Type: Roboto
+   fills `--font-sans` with Playfair Display as `--font-display`, in one
+   Google Fonts link
+   (Playfair+Display:wght@400;600;700;800&family=Roboto:wght@300;400;500;700). */
+@theme static {
+  /* Amber brand palette — measured from the reference design
+     (orange #ff5e13 accents/buttons, gold #bc9321 kickers, dark brown
+     #4a3600 headings, light #f9f9ff / #f0e9ff section bands). */
+  --color-brand: #ff5e13;
+  --color-brand-dark: #e04e0a;
+  --color-gold: #bc9321;
+
+  /* Ink — dark brown headings/footer (#4A3600 from the original). */
+  --color-ink: #4a3600;
+  --color-ink-dark: #382a03;
+
+  /* Paper — light section background (#f9f9ff from the original). */
+  --color-paper: #f9f9ff;
+
+  /* Lavender — secondary light section background (#f0e9ff). */
+  --color-lavender: #f0e9ff;
+
+  /* Mist — muted body text (#999999 from the original). */
+  --color-mist: #999999;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the orange — redeclared AFTER the shared tokens.css
+     import so the orange wins over the shared indigo. */
+  --color-primary-50: #fff4ed;
+  --color-primary-100: #ffe6d5;
+  --color-primary-200: #ffc8aa;
+  --color-primary-300: #ffa274;
+  --color-primary-400: #ff7c3d;
+  --color-primary-500: #ff5e13;
+  --color-primary-600: #e04e0a;
+  --color-primary-700: #ba3f08;
+  --color-primary-800: #93320a;
+  --color-primary-900: #782b0c;
+
+  /* Original fonts: "Playfair Display" (headings) + "Roboto" (body). */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

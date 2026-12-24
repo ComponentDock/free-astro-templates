@@ -1,0 +1,46 @@
+---
+/**
+ * About (`#about`, static band): the white split — seeded 700×700 photo
+ * + the "About Us" kicker, the h2 "Experienced and Traditional Stylish
+ * Barber Shop", two paragraphs and the "Learn More" pill → `#services`.
+ * The anchor's class set is the repo's own `cn()` merge result (resolved
+ * with the real tailwind-merge, so it is byte-identical to the React
+ * reference's `cn(...)` result by construction). Inert, CSS only.
+ */
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const learnMoreClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-lg bg-brand px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="about" class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/amber-about/700/700"
+        alt="Barber at work in the chair"
+        class="w-full rounded-2xl object-cover shadow-xl"
+      />
+    </div>
+    <div>
+      <span class="text-sm font-semibold uppercase tracking-[0.25em] text-brand">About Us</span>
+      <h2 class="mt-4 font-display text-3xl font-bold uppercase text-ink dark:text-white sm:text-4xl">
+        Experienced and Traditional Stylish Barber Shop
+      </h2>
+      <p class="mt-6 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Inspires employees and organizations to support causes they care about. We do this to bring
+        more resources to the nonprofits that are changing our world — one sharp cut at a time, with
+        tools and techniques passed down through generations.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-mist dark:text-gray-400">
+        From classic scissor work to hot-towel shaves, every service is delivered with the precision
+        and tradition of a master barber.
+      </p>
+      <div class="mt-8">
+        <a href="#services" class={learnMoreClasses}>
+          Learn More
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

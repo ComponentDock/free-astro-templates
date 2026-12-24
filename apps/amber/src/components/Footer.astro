@@ -1,0 +1,104 @@
+---
+/**
+ * Footer (static band + one island): the `bg-ink` three-column grid —
+ * brand block (Scissors roundel + "Amber." wordmark → `#home`, the
+ * address blurb, three social roundels → `#home`), "Navigation" (Home,
+ * About, Services, Gallery, Team → their anchors) and "Newsletter"
+ * (the intro line + the `Newsletter` island's validated form, plus the
+ * Phone / MapPin rows). Then the © bar (year resolved at build time,
+ * exactly as the reference resolves it at render time) and the Component
+ * Dock credit, authored with its space.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import Newsletter from './Newsletter'
+import { mapPinCircles, mapPinPaths, phonePaths, scissorsCircles, scissorsPaths } from './glyphs'
+
+const year = new Date().getFullYear()
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+
+const quickLinks = ['Home', 'About', 'Services', 'Gallery', 'Team'] as const
+---
+
+<footer class="bg-ink text-white transition-colors dark:bg-ink-dark">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-3">
+      <div>
+        <a href="#home" class="flex items-center gap-2">
+          <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand">
+            <Icon paths={scissorsPaths} circles={scissorsCircles} class="h-5 w-5 text-white" />
+          </span>
+          <span class="font-display text-xl font-bold uppercase tracking-[0.2em]">
+            Amber<span class="text-brand">.</span>
+          </span>
+        </a>
+        <p class="mt-6 text-sm leading-relaxed text-gray-400">
+          200, A-block, Green road, USA — step in for a classic cut, a hot-towel shave, or a full
+          restyle. Walk-ins welcome, appointments preferred.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-600 text-gray-400 transition-colors hover:border-brand hover:bg-brand hover:text-white"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase tracking-wide text-brand">
+          Navigation
+        </h3>
+        <ul class="mt-5 space-y-3 text-sm text-gray-400">
+          {quickLinks.map((link) => (
+            <li>
+              <a href={`#${link.toLowerCase()}`} class="transition-colors hover:text-white">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold uppercase tracking-wide text-brand">
+          Newsletter
+        </h3>
+        <p class="mt-5 text-sm text-gray-400">Subscribe newsletter to get updates</p>
+        <Newsletter client:load />
+        <ul class="mt-6 space-y-3 text-sm text-gray-400">
+          <li class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-brand" />
+            +10 367 267 2678
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            />
+            <span>200, A-block, Green road, USA</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-700 py-5 text-center text-sm text-gray-500">
+    © {year} Amber Barber Shop. All rights reserved.
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

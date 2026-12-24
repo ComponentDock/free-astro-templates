@@ -1,0 +1,56 @@
+---
+/**
+ * Services (`#services`, static band): the "Price List" kicker + the
+ * "our service" heading over the divided ten-row list — every row a
+ * Scissors roundel (circle bodies live in markup), the service name and
+ * the $15 price — then the centered "Make an Appointment" pill →
+ * `#contact`, whose class set is the repo's own `cn()` merge result.
+ * Inert, CSS only (the reference wires no filter/behaviour here).
+ */
+import Icon from './Icon.astro'
+import { scissorsCircles, scissorsPaths } from './glyphs'
+
+const services = [
+  { name: 'Men’s Facial', price: '$15' },
+  { name: 'Clean Cut', price: '$15' },
+  { name: 'Close Shave', price: '$15' },
+  { name: 'Razor Cut', price: '$15' },
+  { name: 'Face Massage', price: '$15' },
+  { name: 'Classic haircut', price: '$15' },
+  { name: 'Haircut and shampoo', price: '$15' },
+  { name: 'Hair treatment', price: '$15' },
+  { name: 'Beard trimming', price: '$15' },
+  { name: 'Beard and moustache', price: '$15' },
+] as const
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const ctaClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-lg bg-brand px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="services" class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-sm font-semibold uppercase tracking-[0.25em] text-brand">Price List</span>
+      <h2 class="mt-4 font-display text-3xl font-bold uppercase text-ink dark:text-white sm:text-4xl">
+        our service
+      </h2>
+    </div>
+    <ul class="mt-14 grid gap-x-12 gap-y-6 sm:grid-cols-2">
+      {services.map((service) => (
+        <li class="flex items-center gap-4 rounded-xl bg-white px-6 py-4 shadow-sm transition-shadow hover:shadow-md dark:bg-gray-950">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+            <Icon paths={scissorsPaths} circles={scissorsCircles} class="h-5 w-5" />
+          </span>
+          <span class="flex-1 font-medium text-ink dark:text-white">{service.name}</span>
+          <span class="font-display text-lg font-bold text-brand">{service.price}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-12 text-center">
+      <a href="#contact" class={ctaClasses}>
+        Make an Appointment
+      </a>
+    </div>
+  </div>
+</section>

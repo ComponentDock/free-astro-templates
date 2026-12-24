@@ -1,0 +1,55 @@
+---
+/**
+ * Hero (`#home`, static band): the full-bleed seeded photo under
+ * `bg-ink`/40 opacity, the "Barber Shop" gold kicker, the h1 "Best
+ * Barber in your Town", the "Professional Care" rule line, and the
+ * floating white "Opening Hour" card with the reference's two schedule
+ * rows. The Clock icon is a static inline SVG (circle body live in
+ * markup). The reference wires no behaviour to this band — inert, CSS
+ * only.
+ */
+import Icon from './Icon.astro'
+import { clockCircles, clockPaths } from './glyphs'
+---
+
+<section id="home" class="relative overflow-hidden bg-ink dark:bg-ink-dark">
+  <div class="absolute inset-0">
+    <img
+      src="https://picsum.photos/seed/amber-hero/1600/900"
+      alt="Barber at work in the chair"
+      class="h-full w-full object-cover opacity-40"
+    />
+  </div>
+  <div class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-36">
+    <div class="max-w-2xl text-white">
+      <span class="font-display text-lg font-semibold uppercase tracking-[0.25em] text-gold">
+        Barber Shop
+      </span>
+      <h1 class="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+        Best Barber in your Town
+      </h1>
+      <p class="mt-6 flex items-center gap-4 text-sm uppercase tracking-[0.25em] text-white/80">
+        <span class="h-px w-10 bg-gold" aria-hidden="true"></span>
+        Professional Care
+        <span class="h-px w-10 bg-gold" aria-hidden="true"></span>
+      </p>
+    </div>
+
+    <div class="mt-12 max-w-sm rounded-2xl bg-white/95 p-6 shadow-2xl backdrop-blur dark:bg-gray-950/95">
+      <h2 class="flex items-center gap-2 font-display text-xl font-bold uppercase tracking-wide text-ink dark:text-white">
+        <Icon paths={clockPaths} circles={clockCircles} class="h-5 w-5 text-brand" />
+        Opening Hour
+      </h2>
+      <dl class="mt-5 space-y-3 text-sm text-mist dark:text-gray-400">
+        <div class="flex items-center justify-between border-b border-dashed border-gray-200 pb-3 dark:border-gray-800">
+          <dt>Mon-Fri (9.00-11.00)</dt>
+          <dd class="font-semibold text-ink dark:text-white">9.00 - 11.00</dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt>Sat (10.00-4.00)</dt>
+          <dd class="font-semibold text-ink dark:text-white">10.00 - 4.00</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
