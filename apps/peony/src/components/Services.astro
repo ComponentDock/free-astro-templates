@@ -1,0 +1,65 @@
+---
+/**
+ * Services (`#services`, static): kicker "Services", heading "The beauty
+ * is not luxurious imagination" and the four numbered cards (01 Manicure
+ * & Pedicure, 02 Haircut & Coloring, 03 Professional Makeup, 04 Body
+ * Spa) on the `bg-paper` band. The "Explore" CTA is a plain `<a>` whose
+ * class string is the repo's own cn(...) merge of the shared ui
+ * ButtonLink base with the reference's className — byte-identical to the
+ * React reference's rendered class (scratch `peony-cm.cjs`, cross-
+ * checked against tailwind-merge 3.7.3).
+ */
+const offerings = [
+  {
+    number: '01',
+    name: 'Manicure & Pedicure',
+    copy: 'A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+  },
+  {
+    number: '02',
+    name: 'Haircut & Coloring',
+    copy: 'A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+  },
+  {
+    number: '03',
+    name: 'Professional Makeup',
+    copy: 'A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+  },
+  {
+    number: '04',
+    name: 'Body Spa',
+    copy: 'A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+  },
+] as const
+
+const exploreClass =
+  'items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-6 inline-flex self-start rounded-full bg-brand px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="services" class="bg-paper py-20 transition-colors dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold uppercase tracking-[0.3em] text-brand"> Services </span>
+      <h2 class="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+        The beauty is not luxurious imagination
+      </h2>
+      <p class="mt-4 text-mist dark:text-white/60">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts.
+      </p>
+    </div>
+
+    <ol class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {offerings.map((offering) => (
+        <li class="flex flex-col rounded-2xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:bg-gray-950">
+          <span class="font-script text-4xl text-blush">{offering.number}</span>
+          <h3 class="mt-3 font-display text-xl font-semibold">{offering.name}</h3>
+          <p class="mt-2 flex-1 text-sm text-mist dark:text-white/60">{offering.copy}</p>
+          <a href="#booking" class={exploreClass}>
+            Explore
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

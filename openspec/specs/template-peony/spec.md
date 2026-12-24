@@ -82,8 +82,9 @@ islanding those would ship JS the design does not need.
       (Home, About, Services, Work, Blog, Contact), "Have a
       Questions?" (203 Fake St. Mountain View, San Francisco, California,
       USA / +2 392 3929 210 / info@yourdomain.com) — then the © bar
-      "© <year> Peony — Free React Template" (year resolved at build
-      time) + the Component Dock credit.
+      "© <year> Peony — Free Astro Template" (this recreation's own
+      chrome, mirroring the reference's wording for its own stack; year
+      resolved at build time) + the Component Dock credit.
 - **Design tokens extracted from the React reference's `@theme` block**
   (which measured them from the reference stylesheet):
   - Brand color: **#f18c8e** (rose pink — buttons, accents) + hover
@@ -113,14 +114,14 @@ the real `ButtonLink` / `Button`).
 
 ## Design tokens
 
-| Token       | Value            | Evidence in the reference                                            |
-| ----------- | ---------------- | -------------------------------------------------------------------- |
-| Brand       | `#f18c8e`        | rose-pink accents/buttons — React `@theme` (`--color-brand`)          |
-| Brand dark  | `#d96a6c`        | button hover — React `@theme` (`--color-brand-dark`)                 |
-| Plum        | `#563b4c`        | headings + dark bands + footer — React `@theme` (`--color-plum`)      |
-| Blush       | `#f7b9bb`        | light pink accents — React `@theme` (`--color-blush`)                 |
-| Paper       | `#f7f5f6`        | light section bands — React `@theme` (`--color-paper`)                |
-| Mist        | `#6c757d`        | muted body text — React `@theme` (`--color-mist`)                     |
+| Token      | Value     | Evidence in the reference                                        |
+| ---------- | --------- | ---------------------------------------------------------------- |
+| Brand      | `#f18c8e` | rose-pink accents/buttons — React `@theme` (`--color-brand`)     |
+| Brand dark | `#d96a6c` | button hover — React `@theme` (`--color-brand-dark`)             |
+| Plum       | `#563b4c` | headings + dark bands + footer — React `@theme` (`--color-plum`) |
+| Blush      | `#f7b9bb` | light pink accents — React `@theme` (`--color-blush`)            |
+| Paper      | `#f7f5f6` | light section bands — React `@theme` (`--color-paper`)           |
+| Mist       | `#6c757d` | muted body text — React `@theme` (`--color-mist`)                |
 
 ## Requirements
 
@@ -309,7 +310,7 @@ contact details.
   Terms Condition; Links: Home, About, Services, Work, Blog, Contact)
 - **AND** it SHALL show contact details ("203 Fake St. Mountain View,
   San Francisco, California, USA", "+2 392 3929 210",
-  "info@yourdomain.com") and the © bar "© <year> Peony — Free React
+  "info@yourdomain.com") and the © bar "© <year> Peony — Free Astro
   Template"
 
 ### Requirement: Page composition

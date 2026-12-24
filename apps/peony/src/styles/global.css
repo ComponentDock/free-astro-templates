@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): rose pink #f18c8e
+   accents + buttons with #d96a6c hover, dark plum #563b4c headings / dark
+   bands / footer, light pink #f7b9bb (blush), light section band #f7f5f6
+   (paper), muted #6c757d body text — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` rose scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: Pacifico fills
+   `--font-script` (wordmark / eyebrows / numerals), Playfair Display fills
+   `--font-display` (headings) and Work Sans fills `--font-sans` (body), in
+   one Google Fonts link
+   (Pacifico + Playfair+Display:wght@400;500;600;700 +
+   Work+Sans:wght@300;400;500;600). */
+@theme static {
+  /* Peony brand palette — measured from the reference design (rose pink
+     #f18c8e accents + buttons, dark plum #563b4c, light #f7f5f6 sections). */
+  --color-brand: #f18c8e;
+  --color-brand-dark: #d96a6c;
+  --color-plum: #563b4c;
+  --color-blush: #f7b9bb;
+
+  /* Paper — light section backgrounds (default white, alt #f7f5f6). */
+  --color-paper: #f7f5f6;
+
+  /* Mist — muted body text (#6c757d from the original). */
+  --color-mist: #6c757d;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the rose pink — redeclared AFTER the shared tokens.css
+     import so the rose wins over the shared indigo. */
+  --color-primary-50: #fdf2f3;
+  --color-primary-100: #fbe5e6;
+  --color-primary-200: #f8cfd1;
+  --color-primary-300: #f4adb0;
+  --color-primary-400: #f18c8e;
+  --color-primary-500: #ec7174;
+  --color-primary-600: #e2565a;
+  --color-primary-700: #c64549;
+  --color-primary-800: #a23c3f;
+  --color-primary-900: #863639;
+
+  /* Original fonts: "Pacifico" (cursive wordmark/eyebrows), "Playfair
+     Display" (serif headings), "Work Sans" (sans body) via Google Fonts. */
+  --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-script: 'Pacifico', cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

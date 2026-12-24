@@ -1,0 +1,74 @@
+---
+/**
+ * Footer (`#contact`, static): the `bg-plum` four-column grid — brand
+ * block ("Peony." wordmark → `#home` + blurb), "Information" (FAQs,
+ * Privacy, Terms Condition), "Links" (Home, About, Services, Work, Blog,
+ * Contact) and "Have a Questions?" (address / phone / email). Then the
+ * © bar (year resolved at build time, exactly as the reference resolves
+ * it at render time) with the Component Dock credit, authored with its
+ * space. The © line reads "Free Astro Template" — this recreation's own
+ * chrome, mirroring the reference's wording for its own stack.
+ */
+const information = ['FAQs', 'Privacy', 'Terms Condition'] as const
+const links = ['Home', 'About', 'Services', 'Work', 'Blog', 'Contact'] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-plum text-white transition-colors dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-script text-2xl">
+        Peony<span class="text-brand">.</span>
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-white/70">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts.
+      </p>
+    </div>
+
+    <nav aria-label="Information">
+      <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand">Information</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/70">
+        {information.map((item) => (
+          <li>
+            <a href="#home" class="transition-colors hover:text-brand">
+              {item}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Links">
+      <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand">Links</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/70">
+        {links.map((link) => (
+          <li>
+            <a href="#home" class="transition-colors hover:text-brand">
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand">Have a Questions?</h2>
+      <address class="mt-4 space-y-2 text-sm not-italic text-white/70">
+        <p>203 Fake St. Mountain View, San Francisco, California, USA</p>
+        <p>+2 392 3929 210</p>
+        <p>info@yourdomain.com</p>
+      </address>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-6 text-center text-xs text-white/50">
+    © {year} Peony — Free Astro Template
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

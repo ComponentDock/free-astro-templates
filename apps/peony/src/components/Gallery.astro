@@ -1,0 +1,48 @@
+---
+/**
+ * Gallery (`#gallery`, static): kicker "Gallery", heading "Working on a
+ * Salon" and the eight seeded 600×600 tiles (Makeup / Model labels) with
+ * the CSS zoom-on-hover and the label bar — pure CSS, no JS.
+ */
+const tiles = [
+  { label: 'Makeup', image: 'https://picsum.photos/seed/peony-gallery-1/600/600' },
+  { label: 'Model', image: 'https://picsum.photos/seed/peony-gallery-2/600/600' },
+  { label: 'Makeup', image: 'https://picsum.photos/seed/peony-gallery-3/600/600' },
+  { label: 'Makeup', image: 'https://picsum.photos/seed/peony-gallery-4/600/600' },
+  { label: 'Model', image: 'https://picsum.photos/seed/peony-gallery-5/600/600' },
+  { label: 'Makeup', image: 'https://picsum.photos/seed/peony-gallery-6/600/600' },
+  { label: 'Model', image: 'https://picsum.photos/seed/peony-gallery-7/600/600' },
+  { label: 'Makeup', image: 'https://picsum.photos/seed/peony-gallery-8/600/600' },
+] as const
+---
+
+<section id="gallery" class="bg-paper py-20 transition-colors dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold uppercase tracking-[0.3em] text-brand"> Gallery </span>
+      <h2 class="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+        Working on a Salon
+      </h2>
+      <p class="mt-4 text-mist dark:text-white/60">
+        Separated they live in. A small river named Duden flows by their place and supplies it with
+        the necessary regelialia.
+      </p>
+    </div>
+
+    <ul class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {tiles.map((tile, index) => (
+        <li class="group relative aspect-square overflow-hidden rounded-2xl">
+          <img
+            src={tile.image}
+            alt={`${tile.label} — salon work ${index + 1}`}
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <span class="absolute inset-x-0 bottom-0 bg-plum/70 px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+            {tile.label}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

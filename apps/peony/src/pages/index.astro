@@ -1,0 +1,62 @@
+---
+/**
+ * Page shell — one Google Fonts link (Pacifico for the wordmark/eyebrows/
+ * numerals, Playfair Display for headings, Work Sans for body, exactly
+ * the reference's families and weights), the static document title and
+ * the section composition. The page ships the reference's default state:
+ * light, with NO head theme script — the reference's Navbar toggle
+ * persists nothing (no localStorage), so the exported HTML has no `dark`
+ * class and the island flips the class for the session only. Exactly
+ * THREE React islands ship: Navbar (dark flip + mobile drawer), Hero
+ * (the two-slide carousel with autoplay) and Booking (the appointment
+ * form's confirmation). About, Services, Team, Gallery, Pricing,
+ * Testimony and the Footer chrome are static `.astro` — the reference
+ * wires no other behaviour (the card hovers and the gallery zoom are
+ * CSS), so islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import Booking from '../components/Booking'
+import About from '../components/About.astro'
+import Services from '../components/Services.astro'
+import Team from '../components/Team.astro'
+import Gallery from '../components/Gallery.astro'
+import Pricing from '../components/Pricing.astro'
+import Testimony from '../components/Testimony.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Peony — Beauty Salon Template'
+const description =
+  'Peony — a free beauty salon template with a photo hero carousel, about split, services, booking form, stylist team, gallery, pricing, and a footer with contact details, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-plum transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero client:load />
+      <About />
+      <Services />
+      <Booking client:load />
+      <Team />
+      <Gallery />
+      <Pricing />
+      <Testimony />
+    </main>
+    <Footer />
+  </body>
+</html>

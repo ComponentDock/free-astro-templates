@@ -1,0 +1,72 @@
+---
+/**
+ * About (`#about`, static): kicker "About Us", heading "A World Class
+ * Beauty Salon Company", one paragraph, the gold rule and the four
+ * feature cards (Makeup / Hair Styling / Nails / Body Treatment — Brush /
+ * Scissors / Hand / Flower2 lucide geometries). Hovers are CSS only —
+ * the reference wires no handler, so this band ships no JS.
+ */
+import Icon from './Icon.astro'
+import {
+  brushPaths,
+  flower2Circles,
+  flower2Paths,
+  handPaths,
+  scissorsCircles,
+  scissorsPaths,
+} from './glyphs'
+
+const features = [
+  {
+    name: 'Makeup',
+    copy: 'A small river named Duden flows by their place and supplies.',
+    paths: brushPaths,
+    circles: [],
+  },
+  {
+    name: 'Hair Styling',
+    copy: 'A small river named Duden flows by their place and supplies.',
+    paths: scissorsPaths,
+    circles: scissorsCircles,
+  },
+  {
+    name: 'Nails',
+    copy: 'A small river named Duden flows by their place and supplies.',
+    paths: handPaths,
+    circles: [],
+  },
+  {
+    name: 'Body Treatment',
+    copy: 'A small river named Duden flows by their place and supplies.',
+    paths: flower2Paths,
+    circles: flower2Circles,
+  },
+] as const
+---
+
+<section id="about" class="bg-white py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <span class="text-sm font-semibold uppercase tracking-[0.3em] text-brand"> About Us </span>
+      <h2 class="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+        A World Class Beauty Salon Company
+      </h2>
+      <p class="mt-4 text-mist dark:text-white/60">
+        But nothing the copy said could convince her and so it didn't take long until a few
+        insidious Copy Writers ambushed her, made her drunk with Longe and Parole and dragged her
+        into their agency, where they abused her for their.
+      </p>
+      <div class="mt-8 h-px w-24 bg-brand" aria-hidden="true"></div>
+    </div>
+
+    <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {features.map((feature) => (
+        <li class="rounded-2xl border border-plum/10 p-6 transition-colors hover:border-brand/40 dark:border-white/10">
+          <Icon paths={feature.paths} circles={feature.circles} class="h-8 w-8 text-brand" />
+          <h3 class="mt-4 font-display text-lg font-semibold">{feature.name}</h3>
+          <p class="mt-2 text-sm text-mist dark:text-white/60">{feature.copy}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
