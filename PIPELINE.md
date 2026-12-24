@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 170 (2026-12-24). Iteration 0 = bootstrap (reference port
+- **Iteration:** 172 (2026-12-24). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -85,11 +85,109 @@
   iteration 165 = `apps/tressly`; iteration 166 = `apps/snip`;
   iteration 167 = `apps/stylely`; iteration 168 = `apps/slick`;
   iteration 169 = `apps/bloom`; iteration 170 = `apps/sienna`;
-  iteration 171 = `apps/amber`.
-- **Current template:** `apps/amber` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 171 = `apps/amber`; iteration 172 = `apps/locks`.
+- **Current template:** `apps/locks` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 171 — `apps/amber`)
+## Last gates (measured 2026-12-24, iteration 172 — `apps/locks`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+14:01:04 → 14:51:49 ≈ **50.8 min** — FIRST gate attempt passed, never
+weakened or re-run:
+
+- `astro check`: **173 apps × 0 errors / 0 warnings / 0 hints** (locks
+  `Result (25 files)` 0/0/0 at 14:15:50; 173 `Result (` blocks, zero
+  error/warning ts|astro lines in the whole log).
+- `eslint .`: exit 0 with no diagnostics (`> eslint .` at log line 2090,
+  the run continued straight to build).
+- `npm run build`: exit 0, **173 apps built** (173 `1 page(s) built`),
+  locks 1 page → `dist/index.html` (41,138 B) at 14:37:53.
+- `vitest run`: **727 files, 3712/3712 passed**, coverage **100%** —
+  statements 8221/8221, branches 3500/3500, functions 3576/3576, lines
+  7591/7591, "No files with missing coverage" / 603 files fully covered,
+  Duration 532.37s.
+
+Scoped pre-check (`npx vitest run apps/locks
+--coverage.include='apps/locks/src/**'`): **13/13 tests, 100% ×4**
+(statements 40/40, branches 10/10, functions 12/12, lines 38/38, "3
+files fully covered", "No files with missing coverage") — run before the
+gate AND again after Prettier reformatted the app + the rebuild (dist
+byte-identical, 41,138 B; census output unchanged). Four test files:
+Navbar 4 + Glyph 3 = **7 island/unit tests** plus the build-output test
+(**6 tests**), all green on the first execution of the final file (every
+needle pre-measured with scratch `locks-census.mjs` before it was
+written; the single first-run failure was the measured `aria-label="X"`
+×2 — the mark appears in BOTH the info strip and the footer — fixed to
+the measured value, not weakened). Spec
+`openspec/specs/template-locks/spec.md` = **17 requirements / 19
+scenarios / 17-item checklist all ticked**; `npx openspec validate
+--specs` = **173 passed / 0 failed** (run pre-gate on the final spec and
+again after); `npx prettier --write apps/locks openspec/specs/template-locks`
+ran before the gate; provenance sweeps
+`grep -riE 'colorlib' apps/locks` (excl. node_modules/dist/.astro) =
+**0 files**, over `apps/locks/dist` = **0 files**; standalone-word sweep
+`grep -riwE 'trim'` matches ONLY `String.trim()` and the CSS
+`margin-trim` property (0 design references), filename sweep for
+`colorlib`/`trim` = **0 files**; lockfile registers the workspace
+(`grep -c 'apps/locks' package-lock.json` = 2).
+
+Iteration 172 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (the reference
+persists NOTHING — `localStorage` = 0, no head script, 2 inline scripts =
+island loader + runtime polyfill); title `Locks — Hair Salon Template`;
+1 `<header>` / 1 `<main>` / 1 `<footer id="contact">` (the footer owns
+`#contact`) / **1 `<nav>`** (the island's desktop `aria-label="Primary"`
+bar — the mobile nav renders only while open, so `aria-label="Mobile"`
+ships 0); **12 `<section>`s** with ids `home`, `about`, `services`,
+`pricing`, `team`, `gallery`, `blog` in document order (InfoBar /
+Discount / Counter carry `aria-label`s instead of ids, as in the
+reference); band markers in order (hero kicker → h1 → Book an Appointment
+→ info phone/address/hours → welcome h2 → Our Services → What We Do →
+Plan & Pricing → Save up to 25% Off → All Services Discount → Our Hair
+Stylist → Shaves 01 → Our Gallery → Creative Makeup → Recent from blog →
+About Us → Have a Questions? → the © bar); 1 `<h1>` ("We will make you
+stylish") + **9 `<h2>`** (Welcome first, then the eight band heads) +
+**27 `<h3>`** (4 services + 4 what-we-do + 4 pricing rows + 4 team + 4
+shop + 3 blog posts + 4 footer widgets); content census (Book an
+Appointment 1, Make an Appointment 1, Hair Style ×2, Trimming ×2 — card
+
+- footer service link, $20.00 ×2, $150 ×4, Add to cart ×4, stats ×1
+  each, blog title ×3, meta line ×3, "Services & Pricing" ×1, social
+  aria-labels ×1 each except `X` ×2 = info strip + footer); anchor map
+  `#home` 9 / `#about` 1 / `#services` 6 / `#gallery` 1 / `#blog` 3 /
+  `#contact` 7 / `#pricing` 0 / `#team` 0 / `href="#"` 0 / `href="/"` 0 /
+  `target="_blank"` 0; Component Dock credit `More templates at <a …` with
+  its space (`at<a` = 0); externals = fonts.googleapis.com,
+  fonts.gstatic.com, picsum.photos, www.componentdock.com; tokens
+  `#ce9c6b` ×5 / `#b07d46` / `#785028` / `#101010` / `#f8f9fa` present,
+  `--color-mist:#999` (the minifier shortens #999999 → #999 — asserted as
+  measured), `--font-sans:"Poppins"`, `--font-display:"Cookie"`, no
+  `Inter`, no `#6366f1`, `:where(.dark` ×21; 16 seeded picsum photos in
+  order (locks-hero, locks-discount, locks-shop-1..4, locks-gallery-1..6,
+  locks-counter, locks-blog-1..3), 6 `loading="lazy"` (the gallery), no
+  local assets/background-image; 23 `<svg>` / 42 `<path>` / 14 `<circle>`
+  / 1 `<rect>` (the Mail envelope) / `fill="currentColor"` ×6 (the six
+  brand marks); entities `&amp;` ×3 (island "Services & Pricing" + services
+  h3 + pricing h2), `&#39;` ×2 (pricing titles from frontmatter strings),
+  `&apos;` ×3 (authored blog h3), `&quot;` ×8 (island SSR opts + welcome
+  copy), `&#x27;` 0, raw `&display=swap` ×1, no `&amp;display=swap`;
+  built CSS 27,259 B.
+
+Islands: exactly ONE `client:load` — **Navbar** (sticky bar, "Locks."
+script wordmark → `#home`, six section links incl. "Services & Pricing",
+TEXT `☾`/`☀` toggle with NO persistence, `lg:hidden` drawer with Menu/X
+glyphs; SSR ships closed — `aria-expanded="false"`, `Open menu`, `☾`,
+Menu path, no Mobile nav). Static `.astro`: Hero (incl. the inert
+circular "Play video" button), InfoBar, Welcome, Services, WhatWeDo,
+Pricing, Discount, Team, Shop, Gallery, Counter, Blog and the Footer
+chrome. The two pill CTAs (hero + discount) ship the repo's own `cn()`
+ButtonLink resolution (scratch `locks-cm.mjs`) byte-identical to the
+React reference's rendered classes; island Glyph is paths-only (Menu/X —
+no island carries a circle/rect, so `Glyph.test.tsx` renders each branch
+to keep the shared shape at 100% branches).
+
+## Previous gates (measured 2026-12-24, iteration 171 — `apps/amber`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -14228,3 +14326,17 @@ AND `shave` [ ] — `apps/shave` does not exist yet).
   already-built apps were flipped, so the first `- [ ]` is now the true
   next template; never group by name alone (two apps can share one source,
   `crewcut` vs `shave`).
+- Forgetting the opening `---` frontmatter fence in a new `.astro`
+  component makes `astro check` flood the file with misleading errors
+  (`ts(2304) Cannot find name`, `ts(1381) Unexpected token`,
+  "Template expressions can only contain a single expression") — the
+  frontmatter is parsed as markup. Check the fence first; the code is
+  usually fine (iteration 172: 15 files, 277 errors, all fence).
+- A build-output needle like `aria-label="X"` is NOT globally unique:
+  the info strip and the footer both label their social mark "X"
+  (measured ×2, iteration 172). Assert per-band uniqueness only after
+  counting the whole document.
+- Provenance sweeps for template names that are ordinary English words
+  (`trim`) also hit `String.trim()` and the CSS `margin-trim` property —
+  read the hits instead of expecting a bare 0, and record the
+  false-positive classes in the gates section.
