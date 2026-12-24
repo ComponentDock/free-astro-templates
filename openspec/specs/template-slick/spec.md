@@ -322,24 +322,24 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — the navbar shows the site name "Slick.", the five section links, the "Free Quote" pill, the dark-mode toggle (unpersisted) and the `aria-label="Mobile"` menu control
-- [ ] Dark mode toggle — toggles `.dark` on the document root with no persistence; exported HTML ships the light default with no head script
-- [ ] Mobile menu — opens on menu press (`aria-expanded` true), closes on link activation
-- [ ] Hero — eyebrow "Welcome to Slick", level-1 headline "WE'RE THE LAST OF BREED.", blurb, both CTAs, seeded 800×900 photo
-- [ ] About — eyebrow "About Our Story", heading "ABOUT Our STORY", seeded photo, two paragraphs, "View Prices" → `#prices`
-- [ ] Top prices — heading "OUR TOP PRICES", three priced rows ($15.00 / $18.00 / $12.00)
-- [ ] Categories — heading "All We Do for You", For Hair / For Beard panels with lazy photos and "From $10.00" rows
-- [ ] Services — heading "Our Services", three cards (Stylish hair cut, Cut & hair style, Color & hair wash) with inline glyphs
-- [ ] Instagram — `aria-label="Instagram"`, heading "Instagram", six lazy seeded tiles with authored alts
-- [ ] Testimonials — heading "Customers Say About Us", two blockquote figures (Wilma Mumduya, Jimmy Changa)
-- [ ] Footer — `id="contact"`, brand/Contact Info/Opening Hours columns, three inline-brand social roundels, "Copyright © [year] All rights reserved | Slick"
-- [ ] Page composition — title "Slick — Barber Shop Template", section ids home → about → prices → services in order, `#contact` on the footer
-- [ ] One island — exactly one `client="load"` island (Navbar); every other band static `.astro`
-- [ ] Photography — ten seeded `picsum.photos` `<img>` elements (hero, about, two category photos, six lazy Instagram tiles)
-- [ ] Tokens — brand `#fb0000` / cta `#2845ba` / coal `#150303`·`#0c0202` / paper `#f9f9ff` / lavender `#f0e9ff` / mist `#999999`, Open Sans + Chivo, shared indigo absent
-- [ ] Icons — 8 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships, circle and rect branches live in real markup
-- [ ] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
-- [ ] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
-- [ ] Lockfile registers the new workspace (`apps/slick` in package-lock.json)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — the navbar shows the site name "Slick.", the five section links, the "Free Quote" pill, the dark-mode toggle (unpersisted) and the `aria-label="Mobile"` menu control
+- [x] Dark mode toggle — toggles `.dark` on the document root with no persistence; exported HTML ships the light default with no head script
+- [x] Mobile menu — opens on menu press (`aria-expanded` true), closes on link activation
+- [x] Hero — eyebrow "Welcome to Slick", level-1 headline "WE'RE THE LAST OF BREED.", blurb, both CTAs, seeded 800×900 photo
+- [x] About — eyebrow "About Our Story", heading "ABOUT Our STORY", seeded photo, two paragraphs, "View Prices" → `#prices`
+- [x] Top prices — heading "OUR TOP PRICES", three priced rows ($15.00 / $18.00 / $12.00)
+- [x] Categories — heading "All We Do for You", For Hair / For Beard panels with lazy photos and "From $10.00" rows
+- [x] Services — heading "Our Services", three cards (Stylish hair cut, Cut & hair style, Color & hair wash) with inline glyphs
+- [x] Instagram — `aria-label="Instagram"`, heading "Instagram", six lazy seeded tiles with authored alts
+- [x] Testimonials — heading "Customers Say About Us", two blockquote figures (Wilma Mumduya, Jimmy Changa)
+- [x] Footer — `id="contact"`, brand/Contact Info/Opening Hours columns, three inline-brand social roundels, "Copyright © [year] All rights reserved | Slick"
+- [x] Page composition — title "Slick — Barber Shop Template", section ids home → about → prices → services in order, `#contact` on the footer
+- [x] One island — exactly one `client="load"` island (Navbar); every other band static `.astro`
+- [x] Photography — ten seeded `picsum.photos` `<img>` elements (hero, about, two category photos, six lazy Instagram tiles)
+- [x] Tokens — brand `#fb0000` / cta `#2845ba` / coal `#150303`·`#0c0202` / paper `#f9f9ff` / lavender `#f0e9ff` / mist `#999999`, Open Sans + Chivo, shared indigo absent
+- [x] Icons — 8 lucide geometries in `glyphs.ts` plus three inline brand paths, no icon package ships, circle and rect branches live in real markup
+- [x] Islands at 100% coverage; `.astro` files excluded per docs/verification.md and verified by `astro check` + the build-output test
+- [x] All four gates green: `astro check`, `eslint .`, `vitest run` (coverage), `npm run build`
+- [x] Lockfile registers the new workspace (`apps/slick` in package-lock.json)

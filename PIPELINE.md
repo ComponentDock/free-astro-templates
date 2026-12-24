@@ -83,11 +83,188 @@
   `apps/dapper`; iteration 161 = `apps/buzz`; iteration 162 =
   `apps/taper`; iteration 163 = `apps/rouge`; iteration 164 = `apps/mane`;
   iteration 165 = `apps/tressly`; iteration 166 = `apps/snip`;
-  iteration 167 = `apps/stylely`.
-- **Current template:** `apps/stylely` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 167 = `apps/stylely`; iteration 168 = `apps/slick`.
+- **Current template:** `apps/slick` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 167 — `apps/stylely`)
+## Last gates (measured 2026-12-24, iteration 168 — `apps/slick`)
+
+| Gate             | Command                                                   | Result                                                                                                                                                                                                                                              |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec             | `npx openspec validate --specs`                           | 169 passed, 0 failed (all previous specs + `template-slick`)                                                                                                                                                                                        |
+| Astro check      | `npm run check` (`astro check` per app; slick = 20 files) | 169 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro`/`warning astro` lines in the whole log; 169 `Result (` lines); slick's line `Result (20 files)` 0/0/0 at 05:02:34                            |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate (`> eslint .` at log line 2043, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                                              |
+| Tests + coverage | `npx vitest run`                                          | 712 test files, 3648/3648 passed; coverage statements 100% (8011/8011), branches 100% (3420/3420), functions 100% (3509/3509), lines 100% (7389/7389), "No files with missing coverage", 588 files fully covered, Duration 726.80s (Start 05:23:23) |
+| Build            | `npm run build`                                           | exit 0; 169 apps built (169 `page(s) built`); `apps/slick` 1 page → `dist/index.html` (29,078 B) at 05:20:43→05:20:45                                                                                                                               |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 04:39:08` → `GATE_END 05:35:30` (2026-12-24) = **56.4 min**
+— check 04:39:08 → ~05:03 for the 169 apps (slick's diagnostics at
+05:02:34; 169 `Result (` lines), lint ~1 min (`> eslint .` at log line
+2043, no diagnostics) → build 05:15 → 05:23:19 (169 `page(s) built`,
+slick at 05:20:43→05:20:45), vitest `Start 05:23:23`, `Duration
+726.80s` ending 05:35:10). The FIRST COMPLETED gate attempt passed — no
+gate was ever weakened, skipped or re-run. Bookkeeping markdown
+(TEMPLATES.md `[x]`, README status, this file, the spec's verification
+checklist) was edited after the gate; none of the four gates reads those
+files. Standalone re-runs after the gate: `npx eslint .` = exit 0, `npx
+openspec validate --specs` = 169 passed / 0 failed, `npx prettier
+--check` on apps/slick + the spec + TEMPLATES.md + README.md + PIPELINE.md
+= clean, `find apps -path '*/dist/index.html'` = 169, the lockfile
+registers the workspace (`grep -c 'apps/slick' package-lock.json` = 2),
+provenance sweeps `grep -riE 'colorlib|narosundar' apps/slick` (excl.
+node_modules/dist/.astro) = **0 hits** / the same sweep over
+`apps/slick/dist` = **0 hits** / filename sweep for
+`colorlib`/`narosundar` = **0 files**.
+
+Slick's three test files (**12 tests**): Navbar 4 + Glyph 2 = **6
+island/unit tests** plus the build-output test (**6 tests**). The whole
+slick-scoped suite ran **12/12 on its first execution** with a coverage
+pre-check (`--coverage.include='apps/slick/src/**'`) at **100% ×4**
+(statements 30/30, branches 10/10, functions 12/12, lines 28/28, 3 files
+fully covered, "No files with missing coverage"), re-run clean after
+Prettier reformatted seven app files + the spec (dist rebuilt first —
+byte-identical 29,078 B, every needle unchanged). One needle was scoped
+BEFORE the first run (the initials roundel `WM`/`JC` asserted as
+`>WM<`/`>JC<` so a hashed chunk filename could never collide) — no test
+failed at any point. The build-output test's assertions are pre-measured
+needles against the real `dist/` (scratch censuses `slick-census.py` +
+`slick-census2.py` ran first: title, description, landmarks, section
+ids, heading structure, content counts, island chrome states, all ten
+seeds, anchor map, entity profile, compiled tokens, geometry) — **12/12
+on the first execution of the final file**, zero needle corrections
+needed. Spec-first held: the spec was validated (169 passed) and
+committed (`4e03d9f`) before any implementation file; the island tests
+and the build-output test were committed together with the
+implementation (`3af895a`) (the build-output test necessarily follows
+the first build). No `astro check`/`eslint` fixes were needed (0/0/0 and
+exit 0 from the start).
+
+Iteration 168 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (the reference
+persists NOTHING — `localStorage` = 0 in the HTML, no head script, 2
+inline scripts = island loader + runtime polyfill); title `Slick —
+Barber Shop Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop `aria-label="Primary"` bar — the mobile
+nav renders only while open, so `aria-label="Mobile"` ships 0); **7
+`<section>`s** with ids `home`, `about`, `prices`, `services` in
+document order (Categories, Instagram and Testimonials carry no id, as
+in the reference; the footer's `#contact` lives on the `<footer>`); the
+band markers appear in order (Welcome to Slick → ABOUT Our STORY → OUR
+TOP PRICES → All We Do for You → What We Do Best → Follow the Craft →
+Word of Mouth → the © bar); 1 `<h1>` ("WE'RE THE LAST OF BREED.") + 6
+`<h2>` + 7 `<h3>` (2 category panels + 3 service cards + Contact Info /
+Opening Hours); **1 island** (Navbar, `client:load`, `props="{}"`, one
+named chunk `/_astro/Navbar.`) with the closed-drawer SSR states
+(`aria-expanded="false"` ×1, `Open menu` ×1 / `Close menu` 0, `>☾<` ×1 /
+`>☀<` 0, Menu glyph ×1 / X glyph 0); **2 inline scripts**, `localStorage`
+= 0; content counts `Free Quote` ×2 (navbar pill + hero pill), `Book Now`
+×1, `View Prices` ×1, `From $10.00` ×8, `Special Beard Treatment` ×2,
+`$15.00`/`$18.00`/`$12.00` ×1 each, 2 `<blockquote>`s, `>WM<`/`>JC<`
+roundels ×1 each, three social aria-labels ×1 each; anchor map {`#home`
+3, `#about` 2, `#prices` 3, `#contact` 5, `#services` 1} + `href="/"`
+0, `href="#"` 0, `target="_blank"` 0; **10 `<img>` elements + 10
+`picsum.photos/seed/slick-*` references** in order (hero, about,
+cat-hair, cat-beard, insta-1..6), `loading="lazy"` ×8 (two category
+photos + six tiles), 0 eager, 0 preloads, 0 local `src="/` assets, 0
+`background-image`; geometry **11 `<svg>` / 19 `<path>` / 10 `<circle>`
+/ 1 `<rect>`** (static bands only — 10 static SVGs + the island's Menu;
+circles = Scissors ×4 + Sparkles star + Palette dots ×4 + MapPin dot,
+rect = the Mail envelope — BOTH `Icon.astro` branches live in real
+markup; `fill="currentColor"` ×7 = 3 brand marks + 4 palette dots); ONE
+Google Fonts request (Chivo 400;700;900 + Open Sans 300–700); footer
+credit `More templates at <a href="https://www.componentdock.com/"` ×1
+with the reference's space (`at <a` ×1, `at<a` 0); copyright
+`Copyright © 2026 All rights reserved | Slick` (year resolved at build
+time); entities `&amp;` ×2 (the two service h3s), `&#x27;` 0, `&#39;` 0
+(the h1 apostrophe ships raw, as the reference's client render does),
+`&ldquo;` ×2 (the two testimonial quotes), `&display=swap` raw ×1;
+built CSS (26,266 B) carries the brand red (`#fb0000` ×4, `#d40000` ×2),
+CTA blue (`#2845ba`, `#1f3694`), coal (`#150303`, `#0c0202`), paper
+`#f9f9ff`, lavender `#f0e9ff`, mist shipped minified
+(`--color-mist:#999`), `--font-sans:"Open Sans"`, `--font-display:
+"Chivo"`, the shared indigo (`#6366f1`) **absent**, `Inter` absent,
+`:where(.dark` ×25 compiled — and **no `.text-ink` rule / no
+`--color-ink` token**, exactly like the React reference's build (the
+reference never declares `--color-ink`, so Tailwind drops `text-ink`
+there too — the class attribute still ships it, in both ports).
+
+Iteration 168 fidelity notes:
+
+- Section-for-section port of `free-react-templates/apps/slick`: static
+  `.astro` **Hero** (`#home` `bg-coal` — eyebrow "Welcome to Slick", h1
+  "WE'RE THE LAST OF BREED.", blurb, the two shared ButtonLink pills —
+  "Book Now" blue → `#prices`, "Free Quote" white outline → `#about`,
+  class strings computed with the repo's own `cn()` — and the seeded
+  800×900 photo), **About** (`#about` white split — seeded 700×700
+  photo + eyebrow "About Our Story" + h2 "ABOUT Our STORY" + two
+  paragraphs + "View Prices" → `#prices`), **Prices** (`#prices`
+  `bg-coal` — eyebrow "Visit Our Tailor" + h2 "OUR TOP PRICES" + blurb +
+  the divided three-row list $15.00 / $18.00 / $12.00), **Categories**
+  (no id, `bg-paper` — "Everything Under One Roof" + h2 "All We Do for
+  You" + For Hair / For Beard panels with lazy 800×400 photos and four
+  "From $10.00" rows each), **Services** (`#services` `bg-lavender` —
+  "What We Do Best" + h2 "Our Services" + THREE cards: Stylish hair
+  cut/Scissors · Cut & hair style/Sparkles · Color & hair wash/Palette
+  in `bg-brand/10` roundels), **Instagram** (`aria-label="Instagram"`,
+  white — "Follow the Craft" + h2 "Instagram" + SIX lazy 400×400 tiles
+  with CSS zoom), **Testimonials** (no id, `bg-paper` — "Word of Mouth"
+  - h2 "Customers Say About Us" + the two static quote figures with
+    `&ldquo;…&rdquo;` and WM/JC initials roundels) and **Footer**
+    (`#contact` `bg-coal` three-column grid: Scissors roundel + "Slick."
+    wordmark → `#home` + blurb + three aria-labelled social roundels →
+    `#contact`, Contact Info with MapPin/Phone/Mail rows, Opening Hours ×3;
+    © bar with the year; Component Dock credit). Exactly ONE React island
+    ships, `client:load`: `Navbar.tsx` (sticky `bg-white/90` bar, five-link
+    desktop bar, the shared ButtonLink "Free Quote" pill → `#contact` hidden
+    below lg, TEXT dark toggle `☾`/`☀` with NO persistence, `lg:hidden`
+    drawer closing on link click).
+- Interactivity policy applied: the reference wires behaviour only to the
+  navbar — the testimonial band is a plain two-quote LIST (no slider
+  state), the category/services/instagram bands are inert/CSS, so
+  islanding them would ship JS the design does not need.
+- Dark mode: the reference persists NOTHING (no localStorage, no head
+  script) — the port ships no head script, `localStorage` = 0 in the
+  exported HTML, and the Navbar effect toggles the class with an unmount
+  cleanup, exactly as the reference does.
+- One copy adaptation (docs/replication.md permits paraphrase): the meta
+  description says "…built with Astro, Tailwind CSS, and TypeScript" (the
+  React reference names its own stack); measured `built with Astro,
+Tailwind CSS, and TypeScript` ×1 in the built HTML.
+- Tokens `@theme static`: brand `#fb0000` / dark `#d40000`, CTA
+  `#2845ba` / `#1f3694`, coal `#150303` / `#0c0202`, paper `#f9f9ff`,
+  lavender `#f0e9ff`, mist `#999999`, the identical
+  `--color-primary-50…900` red scale redeclared AFTER the shared
+  `tokens.css` import (later `@theme` wins — shared indigo absent),
+  **Open Sans fills `--font-sans` with `--font-display: 'Chivo'`** in one
+  Google Fonts link
+  (`Chivo:wght@400;700;900&family=Open+Sans:wght@300;400;500;600;700`).
+  The three static pill class strings (hero Book Now, hero Free Quote,
+  About View Prices) were computed with the repo's own `cn()` (scratch
+  `slick-merge.mjs`) so they are byte-identical to the React
+  reference's `cn(...)` results by construction; the island imports the
+  real `ButtonLink` from `packages/ui`.
+- **8 lucide geometries** from `lucide-react` v1.48.0 in `glyphs.ts`
+  (extracted from the icon modules' `__iconData.node` arrays): the
+  island renders Menu / X through `Glyph.tsx` (paths-only — no island
+  glyph has a circle or rect body); static bands render Scissors /
+  Sparkles / Palette (services) and Scissors / MapPin / Phone / Mail
+  (footer) through `Icon.astro`, which carries paths + circles + rects —
+  circles AND rects are live in real markup (Scissors ×4 handles,
+  Sparkles star, Palette dots ×4, MapPin dot; the Mail envelope rect).
+  The 3 social marks are the reference's inline brand paths in
+  `BrandIcon.astro`. No icon package ships (`grep lucide
+apps/slick/package.json` = 0).
+- No forms ship, so the React 19 `FormEvent` trap never applies (no
+  `FormEvent` anywhere).
+- Bookkeeping: spec `openspec/specs/template-slick` (15 requirements /
+  18 scenarios / 21-item checklist all `[x]`); TEMPLATES.md — "Narosundar"
+  appears 2× (lines 203/609), **both** `[x]` (duplicate rule — same
+  source URL + same demo URL); README → 2928 total · done 392 · wip 0 ·
+  todo 2536; PIPELINE.md → iteration 168.
+
+## Previous gates (measured 2026-12-24, iteration 167 — `apps/stylely`)
 
 | Gate             | Command                                                     | Result                                                                                                                                                                                                                     |
 | ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13601,14 +13778,14 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Narosundar** → `apps/slick` (react demo: componentdock-demo-slick.surge.sh)
-2. **Pretty** → `apps/bloom` (react demo: componentdock-demo-bloom.surge.sh)
-3. **Remake** → `apps/sienna` (react demo: componentdock-demo-sienna.surge.sh)
+1. **Pretty** → `apps/bloom` (react demo: componentdock-demo-bloom.surge.sh)
+2. **Remake** → `apps/sienna` (react demo: componentdock-demo-sienna.surge.sh)
+3. **The Barber** → `apps/amber` (react demo: componentdock-demo-amber.surge.sh)
 
-2,538 entries not started (README status: total 2928 · done 390 ·
-wip 0 · todo 2538 — measured from `node scripts/readme-status.mjs`
-after marking Hipstyle done; its FOUR duplicate entries — same source
-URL + same demo URL — were all flipped `[x]` in one pass, the duplicate
+2,536 entries not started (README status: total 2928 · done 392 ·
+wip 0 · todo 2536 — measured from `node scripts/readme-status.mjs`
+after marking Narosundar done; its TWO duplicate entries — same source
+URL + same demo URL — were both flipped `[x]` in one pass, the duplicate
 rule working as intended). Duplicate source entries are synced in
 ONE pass now: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
@@ -13785,6 +13962,10 @@ AND `shave` [ ] — `apps/shave` does not exist yet).
 - Format BEFORE the gate: `npx prettier --write apps/<name>` on the new
   app (iteration 165 needed 9 files reformatted after the first draft —
   the gate must only ever run on the final formatted tree).
+- Slick fidelity note: its markup uses `text-ink` but NEITHER port
+  declares `--color-ink` (the React reference doesn't) — Tailwind drops
+  `.text-ink` in both builds and the class attribute still ships. Do not
+  "fix" it by declaring the token; matching the reference is the goal.
 - `TEMPLATES.md` duplicate sync (iteration 165): mark every entry with the
   same source URL AND demo URL at once — 181 stale `[ ]` duplicates of
   already-built apps were flipped, so the first `- [ ]` is now the true
