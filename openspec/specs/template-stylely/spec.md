@@ -41,13 +41,13 @@ implementation reference is the finished React port
 - **Section order (1:1, from the React reference):**
   1. Navbar (ISLAND): `sticky top-0 z-50` bar on white/90 with backdrop
      blur — the "Stylely." wordmark (`font-display uppercase
-     tracking-[0.2em]`, red dot) → `#home`, the desktop nav
+tracking-[0.2em]`, red dot) → `#home`, the desktop nav
      (`hidden lg:flex`, `aria-label="Primary"`) with six links: Home →
      `#home`, About → `#about`, Services → `#services`, Pricing →
      `#pricing`, Team → `#team`, Contact → `#contact`; the shared ui
      ButtonLink "Book Now" pill (`size="sm"`, brand red, hidden below lg)
      → `#appointment`; the TEXT dark-mode toggle (`☾`/`☀`, `aria-label
-     "Toggle dark mode"` — the reference persists NOTHING: no localStorage,
+"Toggle dark mode"` — the reference persists NOTHING: no localStorage,
      no head script, so the exported HTML ships the light default and
      toggling flips `.dark` on `<html>` for the session only); and the
      `lg:hidden` menu button (`aria-label` open / close, `aria-expanded`

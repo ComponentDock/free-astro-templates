@@ -1,0 +1,52 @@
+---
+/**
+ * Hero (`#home`, static band): the red full-width section — the "Feel Like
+ * Home" kicker, the h1 "Good Look Guaranteed", the blurb, the two shared ui
+ * ButtonLink pills whose class sets are the repo's own `cn()` merge results
+ * (resolved with the real tailwind-merge, so they are byte-identical to the
+ * React reference's `cn(...)` results by construction) and the seeded
+ * 800×900 photo with the curved top-left corner. The reference wires no
+ * behaviour to this band — inert, CSS only.
+ */
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const bookNowClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full border border-white bg-white px-10 uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink hover:text-white'
+
+/** Shared ButtonLink resolved with the real tailwind-merge (outline + md + the reference's overrides). */
+const contactClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 text-sm rounded-full border border-white bg-transparent px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-brand'
+---
+
+<section id="home" class="relative overflow-hidden bg-brand">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:py-40">
+    <div>
+      <span class="font-display text-lg font-medium uppercase tracking-[0.25em] text-white/90">
+        Feel Like Home
+      </span>
+      <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+        Good Look Guaranteed
+      </h1>
+      <p class="mt-6 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
+        From classic cuts to modern fades, our barbers blend tradition with trend — so every chair
+        leaves you looking sharp and feeling at home.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#appointment" class={bookNowClasses}>
+          Book Now
+        </a>
+        <a href="#contact" class={contactClasses}>
+          Contact Us
+        </a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/stylely-hero/800/900"
+        alt="Barber styling a client in the salon"
+        class="w-full rounded-tl-[10rem] object-cover shadow-2xl"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+/**
+ * About (`#about`, static band): the `bg-paper` split — seeded 800×900
+ * photo (authored alt, rounded-2xl), the brand eyebrow "About Us", the h2
+ * "Connect with your dream style", two paragraphs and the "Read More" link
+ * → `#services`. No behaviour in the reference.
+ */
+---
+
+<section id="about" class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/stylely-about/800/900"
+        alt="Barber shop interior with classic styling chairs"
+        class="w-full rounded-2xl object-cover shadow-lg"
+      />
+    </div>
+    <div>
+      <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand"> About Us </span>
+      <h2 class="mt-4 font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+        Connect with your dream style
+      </h2>
+      <p class="mt-6 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Stylely is where classic barbering meets the latest trends. Our artists take the time to
+        understand your face, your hair, and your personality before the first snip — so every visit
+        ends with a look that is unmistakably you.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Walk in for a trim, stay for the hot-towel shave — the more effort you put into your style,
+        the bigger the payoff you get.
+      </p>
+      <a
+        href="#services"
+        class="mt-8 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-brand transition-colors hover:text-brand-dark"
+      >
+        Read More
+      </a>
+    </div>
+  </div>
+</section>

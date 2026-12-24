@@ -1,0 +1,64 @@
+---
+/**
+ * Page shell — one Google Fonts link (Rufina display + Roboto body, exactly
+ * the reference's families and weights), the static document title and the
+ * section composition. The page ships the reference's default state: light,
+ * with NO head theme script — the reference's Navbar toggle persists
+ * nothing (no localStorage), so the exported HTML has no `dark` class and
+ * the island flips the class for the session only. Exactly FOUR React
+ * islands ship, all client:load: Navbar (dark flip + mobile menu),
+ * Testimonials (the two-quote slider), Appointment (the validated booking
+ * form) and NewsletterForm (the footer newsletter). Hero, About, Services,
+ * Offers, Pricing, Team, Blog and the Footer shell are static `.astro` —
+ * the reference wires no behaviour to any of them (the card hovers and
+ * photo zooms are CSS), so islanding them would ship JS the design does
+ * not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Testimonials from '../components/Testimonials'
+import Appointment from '../components/Appointment'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Services from '../components/Services.astro'
+import Offers from '../components/Offers.astro'
+import Pricing from '../components/Pricing.astro'
+import Team from '../components/Team.astro'
+import Blog from '../components/Blog.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Stylely — Barber Shop Template'
+const description =
+  'Stylely — a free barber shop template with a red hero, about section, service expectation cards, pricing plan, artist team, appointment form, style news, and a dark footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rufina:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <About />
+      <Services />
+      <Offers />
+      <Pricing />
+      <Testimonials client:load />
+      <Team />
+      <Appointment client:load />
+      <Blog />
+    </main>
+    <Footer />
+  </body>
+</html>
