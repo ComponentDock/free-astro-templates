@@ -84,11 +84,104 @@
   `apps/taper`; iteration 163 = `apps/rouge`; iteration 164 = `apps/mane`;
   iteration 165 = `apps/tressly`; iteration 166 = `apps/snip`;
   iteration 167 = `apps/stylely`; iteration 168 = `apps/slick`;
-  iteration 169 = `apps/bloom`; iteration 170 = `apps/sienna`.
-- **Current template:** `apps/sienna` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 169 = `apps/bloom`; iteration 170 = `apps/sienna`;
+  iteration 171 = `apps/amber`.
+- **Current template:** `apps/amber` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 170 — `apps/sienna`)
+## Last gates (measured 2026-12-24, iteration 171 — `apps/amber`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+11:46:50 → 12:34:55 ≈ **48.1 min** — FIRST gate attempt passed, never
+weakened or re-run:
+
+- `astro check`: **172 apps × 0 errors / 0 warnings / 0 hints** (amber
+  `Result (22 files)` 0/0/0 at 11:47:25; 172 `Result (` blocks, zero
+  error/warning ts|astro lines in the whole log).
+- `eslint .`: exit 0 with no diagnostics (`> eslint .` at log line 2079,
+  the run continued straight to build).
+- `npm run build`: exit 0, **172 apps built** (172 `1 page(s) built`),
+  amber 1 page → `dist/index.html` (37,034 B) at 12:16:34.
+- `vitest run`: **724 files, 3699/3699 passed**, coverage **100%** —
+  statements 8181/8181, branches 3490/3490, functions 3564/3564, lines
+  7553/7553, "No files with missing coverage" / 600 files fully covered,
+  Duration 514.24s.
+
+Scoped pre-check (`npx vitest run apps/amber
+--coverage.include='apps/amber/src/**'`): **16/16 tests, 100% ×4**
+(statements 46/46, branches 16/16, functions 15/15, lines 44/44, "4
+files fully covered", "No files with missing coverage") — run before the
+gate AND again after Prettier reformatted the app + the rebuild (dist
+byte-identical, 37,034 B; census output unchanged). Four test files:
+Navbar 4 + Newsletter 3 + Glyph 3 = **10 island/unit tests** plus the
+build-output test (**6 tests**), all green on the first execution of the
+final file (every needle pre-measured with `amber-census.mjs` +
+`amber-census2.mjs` + `amber-census3.mjs` before it was written).
+Spec `openspec/specs/template-amber/spec.md` = **12 requirements / 15
+scenarios / 12-item checklist all ticked**; `npx openspec validate
+--specs` = **172 passed / 0 failed** (run pre-gate on the final spec and
+again after); `npx prettier --write apps/amber openspec/specs/template-amber`
+ran before the gate; provenance sweeps
+`grep -riE 'colorlib|the-barber|thebarber' apps/amber` (excl.
+node_modules/dist/.astro) = **0 files**, over `apps/amber/dist` = **0
+files**, filename sweep for `colorlib`/`barber` = **0 files**; lockfile
+registers the workspace (`grep -c 'apps/amber' package-lock.json` = 2).
+
+Iteration 171 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (the reference
+persists NOTHING — `localStorage` = 0, no head script, 2 inline scripts =
+island loader + runtime polyfill); title `Amber — Barber Shop Template`;
+1 `<header>` / 1 `<main>` / 1 `<footer>` (no id — the FindUs band owns
+`#contact`) / **1 `<nav>`** (the island's desktop `aria-label="Primary"`
+bar — the mobile nav renders only while open, so `aria-label="Mobile"`
+ships 0); **7 `<section>`s** with ids `home`, `about`, `services`,
+`gallery`, `team`, `contact` in document order (Video carries
+`aria-label="Video"` instead of an id, as in the reference); band
+markers in order (hero kicker → h1 → Opening Hour → About Us → about h2
+→ Price List → our service → Work Showcase → Our Gallery → How we Work →
+video h2 → Our Team → Our Cutter Masters → How to Find Us → Navigation
+→ Newsletter → the © bar); 1 `<h1>` ("Best Barber in your Town") + **7
+`<h2>`** (Opening Hour first — the hero card — then the six band heads)
+
+- **10 `<h3>`** (4 cutter masters + 4 contact cards + Navigation +
+  Newsletter); content census (Barber Shop ×3 in body = hero kicker + about
+  h2 tail + © line, Make an Appointment 2 = navbar pill + services CTA,
+  Make Appointment 1, $15 ×10, Learn More 1, book now 1, Subscribe button
+  ×1, team names ×2 each — h3 + portrait alt, address ×3, phones 1 each,
+  social aria-labels ×1 each); anchor map `#home` 7 / `#about` 2 /
+  `#services` 3 / `#gallery` 2 / `#team` 2 / `#contact` 5 / `#video` 1
+  (the reference's own no-target quirk, kept byte-identical) / `href="#"` 0
+  / `href="/"` 0 / `target="_blank"` 0; Component Dock credit `More
+templates at <a …` with its space (`at<a` = 0); externals =
+  fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+  www.componentdock.com; tokens `#ff5e13` / `#e04e0a` / `#bc9321` /
+  `#4a3600` / `#382a03` / `#f9f9ff` / `#f0e9ff` present,
+  `--color-mist:#999` (the minifier shortens #999999 → #999 — asserted as
+  measured), `--font-sans:"Roboto"`, `--font-display:"Playfair Display"`,
+  no `Inter`, no `#6366f1`, `:where(.dark` ×25; 12 seeded picsum photos
+  in order (amber-hero, amber-about, amber-gallery-1..6, amber-team-1..4),
+  10 `loading="lazy"`, no preload/eager/local assets/background-image;
+  23 `<svg>` / 49 `<path>` / 26 `<circle>` / 1 `<rect>` (the Mail
+  envelope) / `fill="currentColor"` ×4 (3 brand marks + the play root);
+  entities `&amp;` 0, `&#39;` 0, `&#x27;` 0, raw `&display=swap` ×1, no
+  `&amp;display=swap` (the price list's typographic apostrophe ships raw,
+  as the reference does); built CSS 25,918 B.
+
+Islands: exactly TWO `client:load` — **Navbar** (sticky bar, "Amber."
+wordmark, six section links, "Make an Appointment" pill → `#contact`,
+TEXT `☾`/`☀` toggle with NO persistence, `lg:hidden` drawer with Menu/X
+glyphs) and **Newsletter** (the footer's `noValidate` form: EMAIL_PATTERN
+→ `role="alert"` error + `aria-invalid`, valid submit → success state;
+SSR output ships the form only). Static `.astro`: Hero, About, Services
+(ten-row price list), Gallery, Video, Team, FindUs and the Footer
+chrome. Static ButtonLink class sets (About/Services/FindUs CTA ×3, the
+video `mt-8` pill, the navbar pill) computed with the repo's own `cn()`
+(scratch `amber-cm.mjs`); island Glyph is paths-only (Menu/X — no island
+carries a circle/rect, so `Glyph.test.tsx` renders each branch to keep
+the shared shape at 100% branches).
+
+## Previous gates (measured 2026-12-24, iteration 170 — `apps/sienna`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**, 09:24:58 →
