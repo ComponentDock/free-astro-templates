@@ -209,7 +209,7 @@
 ## Beauty (28)
 
 - [x] **Aesthetic** — [colorlib](https://colorlib.com/wp/template/aesthetic/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/aesthetic-free-template.jpg) · [react demo](https://componentdock-demo-vitalis.surge.sh)
-- [ ] **Akame** — [colorlib](https://colorlib.com/wp/template/akame/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/akame-free-template.jpg) · [react demo](https://componentdock-demo-gilded.surge.sh)
+- [~] **Akame** — [colorlib](https://colorlib.com/wp/template/akame/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/akame-free-template.jpg) · [react demo](https://componentdock-demo-gilded.surge.sh)
 - [x] **Barberkraft** — [colorlib](https://colorlib.com/wp/template/barberkraft/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/barberkraft-template.jpg) · [react demo](https://componentdock-demo-fade.surge.sh)
 - [x] **Barcut** — [colorlib](https://colorlib.com/wp/template/barcut/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/barcut-free-template.jpg) · [react demo](https://componentdock-demo-dapper.surge.sh)
 - [ ] **Camille** — [colorlib](https://colorlib.com/wp/template/camille/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/camille-free-template.jpg) · [react demo](https://componentdock-demo-peony.surge.sh)
