@@ -86,11 +86,81 @@
   iteration 167 = `apps/stylely`; iteration 168 = `apps/slick`;
   iteration 169 = `apps/bloom`; iteration 170 = `apps/sienna`;
   iteration 171 = `apps/amber`; iteration 172 = `apps/locks`;
-  iteration 173 = `apps/vitalis`; iteration 174 = `apps/gilded`.
-- **Current template:** `apps/gilded` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 173 = `apps/vitalis`; iteration 174 = `apps/gilded`;
+  iteration 175 = `apps/peony`.
+- **Current template:** `apps/peony` — DONE and marked `[x]` in TEMPLATES.md (both Camille lines — same source URL AND same demo URL).
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 174 — `apps/gilded`)
+## Last gates (measured 2026-12-24, iteration 175 — `apps/peony`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+21:35:36 → 22:30:33 ≈ **54.9 min** — FIRST gate attempt passed, never
+weakened or re-run:
+
+- `astro check`: **176 apps × 0 errors / 0 warnings / 0 hints** (peony
+  `Result (22 files)` 0/0/0 at 21:55:33; 176 `Result (` blocks, zero
+  non-zero diagnostic lines in the whole log).
+- `eslint .`: exit 0 with no diagnostics (`> eslint .` at log line 2126,
+  the run continued straight to build).
+- `npm run build`: exit 0, **176 apps built** (176 `1 page(s) built`),
+  peony 1 page → `dist/index.html` (36,408 B) at 22:16:07.
+- `vitest run`: **740 files, 3764/3764 passed**, coverage **100%** —
+  statements 8364/8364, branches 3537/3537, functions 3629/3629, lines
+  7726/7726, "No files with missing coverage" / 616 files fully covered
+  and 1 empty file skipped, Duration 589.98s (Start 22:20:42).
+
+Scoped pre-check (`npx vitest run apps/peony
+--coverage.include='apps/peony/src/**'`): **20/20 tests, 100% ×4**
+(statements 50/50, branches 12/12, functions 23/23, lines 46/46, "5
+files fully covered", "No files with missing coverage") — run before
+the gate; five test files: Navbar 4 + Hero 4 + Booking 2 + Glyph 4 =
+**14 island/unit tests** plus the build-output test (**6 tests**), all
+green on the first execution of the final file (every build-output
+needle pre-measured with scratch `peony-census.mjs` / `peony-counts.py`
+before the file was written). Spec `openspec/specs/template-peony/spec.md`
+= **13 requirements / 18 scenarios / 12-item checklist all ticked**;
+`npx openspec validate --specs` = **176 passed / 0 failed** (run after
+the spec's ©-bar correction, pre-gate); `npx prettier --write apps/peony
+openspec/specs/template-peony` ran before the commit/gate (9 files
+reformatted — 8 in the app + `spec.md`); provenance sweeps
+`grep -rin 'colorlib|camille' apps/peony` (excl.
+node_modules/dist/.astro) = **0 matches**, filename sweep for
+`colorlib`/`camille` = **0 files**; lockfile registers the workspace
+(`grep -c apps/peony package-lock.json` = 2). The two static pill CTAs
+("Explore", "Get Offer") ship the repo's own cn() merge (scratch
+`peony-cm.mjs`, real tailwind-merge 3.7.3 + clsx) → the exact class
+strings the React reference renders.
+
+Iteration 175 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class — the reference
+persists NOTHING (`localStorage` = 0, no head script, 2 inline scripts:
+island loader + runtime polyfill); title `Peony — Beauty Salon
+Template`; THREE `<astro-island client="load">` (Navbar / Hero /
+Booking, all `props="{}"` + `component-export="default"` — the most
+islands in one app so far) shipping SSR defaults (Navbar closed +
+light: `aria-expanded="false"`, `>☾<`, Menu glyph `M4 5h16`, no `Mobile`
+nav; Hero slide 1 `1 / 2`, no `2 / 2`; Booking form with 4 options / 5
+inputs / 2 `required`, `role="status"` 0); 1 `<header>` / 1 `<main>` /
+1 `<footer id="contact">` / 3 `<nav>` (Primary + the two footer
+columns); 8 `<section>` with ids home, about, services, booking, team,
+gallery, pricing, testimony; headings 1 h1 + 10 h2 + 17 h3; 9 photos
+(8 lazy gallery tiles + the hero img; Astro ALSO emits one
+`rel="preload" as="image"` link for the island's SSR'd hero photo → 10
+`peony-*` seed occurrences); SVG census 8 roots, 21 paths, 3 circles
+(2 Scissors rings + the Flower2 center), 0 rects, 0
+`fill="currentColor"` (stroke-only icons); entities: 2 `&amp;` (the
+two numbered-service h3s), 18 `&quot;` (island opts JSON, 6 × 3), 0
+`&#39;`/`&apos;`/`&#x27;` (apostrophes ship raw), 1 raw
+`&display=swap`; anchors #home 11 / #about 2 / #services 1 / #gallery 1
+/ #pricing 1 / #contact 1 / #booking 9, `href="#"` 0; rose tokens
+`#f18c8e` / `#d96a6c` / `#563b4c` / `#f7b9bb` / `#f7f5f6` / `#6c757d`
+present, `--color-mist:#6c757d`, `--color-primary-400:#f18c8e`,
+`--font-script:"Pacifico"`, `--font-sans:"Work Sans"`,
+`--font-display:"Playfair Display"`, no `Inter`, no `#6366f1`,
+`:where(.dark` ×32.
+
+## Last gates (iteration 174 — `apps/gilded`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -14311,14 +14381,16 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Camille** → `apps/peony` (react demo: componentdock-demo-peony.surge.sh)
-2. **Divisima** → `apps/modish` (react demo: componentdock-demo-modish.surge.sh)
-3. **Energen** → `apps/serenity` (react demo: componentdock-demo-serenity.surge.sh)
+1. **Divisima** → `apps/modish` (react demo: componentdock-demo-modish.surge.sh)
+2. **Energen** → `apps/serenity` (react demo: componentdock-demo-serenity.surge.sh)
+3. **Erase** → `apps/pulp` (react demo: componentdock-demo-pulp.surge.sh)
 
-2,523 entries not started (README status: total 2928 · done 405 ·
-wip 0 · todo 2523 — measured from `node scripts/readme-status.mjs`
-after marking Akame (gilded) done; its entry is the only one with that
-demo URL, so only line 212 flipped). Duplicate source entries are synced in
+2,521 entries not started (README status: total 2928 · done 407 ·
+wip 0 · todo 2521 — measured from `node scripts/readme-status.mjs`
+after marking Camille (peony) done; it is the one-pass duplicate case:
+lines 215 AND 980 both flipped `[x]` because they share the source URL
+AND the demo URL — same app, so the "first `- [ ]`" cannot point at an
+already-built template). Duplicate source entries are synced in
 ONE pass now: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
 duplicate `[x]` immediately (181 stale duplicates were flipped at
@@ -14344,6 +14416,23 @@ AND `shave` [ ] — `apps/shave` does not exist yet).
 
 - Orient: `git pull --rebase origin main`, read this file, then claim the
   first `- [ ]` in `TEMPLATES.md` (commit the `[~]` mark early).
+- **`FormEvent` is deprecated in this repo's `@types/react`** ("FormEvent
+  doesn't actually exist" → `hint ts(6385)`); `astro check` must report
+  0 hints, so type submit handlers as `SubmitEvent<HTMLFormElement>` —
+  the repo convention (`apps/abode`, `apps/aegis`, `apps/airwave`, …).
+  `apps/peony` hit 2 hints on its first check and fixed the root cause
+  (type-only change, no runtime difference).
+- **Astro emits `rel="preload" as="image"` for an island's SSR'd `<img>`**
+  — build-output image needles must count `<img>` + that one preload
+  link (peony: 9 `<img>`, 10 `peony-*` seed occurrences, and
+  `loading="lazy"` only on the static gallery tiles).
+- **Three-island precedent (`apps/peony`):** Navbar (dark flip + drawer)
+  + a genuinely stateful Hero carousel (prev/next + "n / 2" counter + 6 s
+  autoplay) + a Booking form whose submit swaps the form for a
+  `role="status"` confirmation — the surrounding bands are static and
+  ship zero JS. Its © bar adapts the reference's stack word to this repo
+  ("Free React Template" → "Free Astro Template" — recreation chrome, not
+  source copy; recorded in the spec before implementation).
 - **Dark-first designs ship `<html lang="en" class="dark">`** and the
   inline head script REMOVES the class for a stored light choice
   (`localStorage.getItem('<app>-dark') === '0'`) — the React SPA adds the
