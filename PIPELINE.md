@@ -83,19 +83,100 @@
   `apps/dapper`; iteration 161 = `apps/buzz`; iteration 162 =
   `apps/taper`; iteration 163 = `apps/rouge`; iteration 164 = `apps/mane`;
   iteration 165 = `apps/tressly`; iteration 166 = `apps/snip`;
-  iteration 167 = `apps/stylely`; iteration 168 = `apps/slick`.
-- **Current template:** `apps/slick` — DONE and marked `[x]` in TEMPLATES.md.
+  iteration 167 = `apps/stylely`; iteration 168 = `apps/slick`;
+  iteration 169 = `apps/bloom`.
+- **Current template:** `apps/bloom` — DONE and marked `[x]` in TEMPLATES.md.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 168 — `apps/slick`)
+## Last gates (measured 2026-12-24, iteration 169 — `apps/bloom`)
 
 | Gate             | Command                                                   | Result                                                                                                                                                                                                                                              |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec             | `npx openspec validate --specs`                           | 169 passed, 0 failed (all previous specs + `template-slick`)                                                                                                                                                                                        |
-| Astro check      | `npm run check` (`astro check` per app; slick = 20 files) | 169 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro`/`warning astro` lines in the whole log; 169 `Result (` lines); slick's line `Result (20 files)` 0/0/0 at 05:02:34                            |
-| Lint             | `npx eslint .`                                            | exit 0 inside the gate (`> eslint .` at log line 2043, no diagnostics; the run continued straight to build) + standalone re-run exit 0                                                                                                              |
-| Tests + coverage | `npx vitest run`                                          | 712 test files, 3648/3648 passed; coverage statements 100% (8011/8011), branches 100% (3420/3420), functions 100% (3509/3509), lines 100% (7389/7389), "No files with missing coverage", 588 files fully covered, Duration 726.80s (Start 05:23:23) |
-| Build            | `npm run build`                                           | exit 0; 169 apps built (169 `page(s) built`); `apps/slick` 1 page → `dist/index.html` (29,078 B) at 05:20:43→05:20:45                                                                                                                               |
+| Spec             | `npx openspec validate --specs`                           | 170 passed, 0 failed (all previous specs + `template-bloom`)                                                                                                                                                                                        |
+| Astro check      | `npm run check` (`astro check` per app; bloom = 23 files) | 170 apps × 0 errors / 0 warnings / 0 hints inside the gate (zero `error ts`/`warning ts`/`error astro`/`warning astro` lines in the whole log; 170 `Result (` lines); bloom's line `Result (23 files)` 0/0/0 at 07:07:54                            |
+| Lint             | `npx eslint .`                                            | exit 0 inside the gate (`> eslint .` at log line 2054, no diagnostics; the run continued straight to build)                                                                                                                                         |
+| Tests + coverage | `npx vitest run`                                          | 716 test files, 3667/3667 passed; coverage statements 100% (8084/8084), branches 100% (3458/3458), functions 100% (3534/3534), lines 100% (7460/7460), "No files with missing coverage", 592 files fully covered, Duration 617.17s (Start 07:47:15) |
+| Build            | `npm run build`                                           | exit 0; 170 apps built (170 `page(s) built`); `apps/bloom` 1 page → `dist/index.html` (38,628 B) at 07:37:46→07:37:48                                                                                                                               |
+
+Gate order: `npm run gate` = check → lint → build → test, run for real
+on the final tree as a background process (**GATE_EXIT=0**,
+`GATE_START 07:04` → `GATE_END 07:57:32` (2026-12-24) ≈ **53 min**
+— check 07:05:39 → ~07:30 for the 170 apps (bloom's diagnostics at
+07:07:54; 170 `Result (` lines), lint ~1 min (`> eslint .` at log line
+2054, no diagnostics) → build 07:40 → 07:47:13 (170 `page(s) built`,
+bloom at 07:37:46→07:37:48), vitest `Start 07:47:15`, `Duration
+617.17s` ending 07:57:32). The FIRST COMPLETED gate attempt passed — no
+gate was ever weakened, skipped or re-run. Bookkeeping markdown
+(TEMPLATES.md `[x]`, README status, this file, the spec's verification
+checklist) was edited after the gate; none of the four gates reads those
+files. Standalone checks: `npx openspec validate --specs` = 170 passed /
+0 failed (run pre-gate on the final spec), `npx prettier --check` on
+apps/bloom + the spec + TEMPLATES.md + README.md + PIPELINE.md = clean,
+`find apps -path '*/dist/index.html'` = 170, the lockfile registers the
+workspace (`grep -c 'apps/bloom' package-lock.json` = 2), provenance
+sweeps `grep -riE 'colorlib|narosundar' apps/bloom` (excl.
+node_modules/dist/.astro) = **0 hits** / the same sweep over
+`apps/bloom/dist` = **0 hits** / filename sweep for
+`colorlib`/`pretty` = **0 files**.
+
+Bloom's four test files (**19 tests**): Navbar 5 + Appointment 3 +
+Glyph 5 = **13 island/unit tests** plus the build-output test (**6
+tests**). The whole bloom-scoped suite ran **19/19 with one
+correction**: the build-output test's document-order marker list first
+placed "Make an Appointment" at the Appointment section, but the About
+pill's identical text occurs earlier (measured 11149 < 11572) — the
+marker list was re-scoped to the real order (About pill + the island
+blurb "Tell us which service you need" as the section marker) and the
+suite then passed at **100% ×4** (`--coverage.include='apps/bloom/src/**'`:
+statements 73/73, branches 38/38, functions 25/25, lines 71/71).
+One markup fix landed BEFORE the gate: Astro trims the whitespace between
+`More templates at` and the credit `<a>`, so the footer shipped
+`More templates at<a` — authored `More templates at{' '}` (the vaultly
+precedent), rebuilt, re-censused (`moreTemplates` 0 → 1). Every other
+build-output needle was pre-measured with a scratch census
+(`bloom-census.mjs` + `bloom-amp.py` + `bloom-order.py`) before the test
+was written.
+
+Iteration 169 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (the reference
+persists NOTHING — `localStorage` = 0 in the HTML, no head script, 2
+inline scripts = island loader + runtime polyfill); title `Bloom —
+Beauty Salon Template`; 1 `<header>` / 1 `<main>` / 1 `<footer>` / **1
+`<nav>`** (the island's desktop `aria-label="Primary"` bar — the mobile
+nav renders only while open, so `aria-label="Mobile"` ships 0); **9
+`<section>`s** with ids `home`, `about`, `experts`, `work`, `pricing`,
+`blog`, `appointment` in document order (Discount and Counters carry
+`aria-label` instead of an id, as in the reference; the footer's
+`#contact` lives on the `<footer>`); the band markers appear in order
+(hero kicker → h1 → Welcome to Bloom → the About pill → Our Beauty
+Experts → Save up to 25% Off → Our Work → Beauty Pricing → Recent From
+Blog → the island blurb → Have A Questions? → Spa Center → the © bar);
+1 `<h1>` ("Beauty Salon") + 7 `<h2>` + 13 `<h3>` (4 team + 4 tiers + 3
+blog + 2 footer widgets — the success h3 is client-only); **2 islands**
+(Navbar + Appointment, `client:load`, `props="{}"`, one named chunk
+each `/_astro/Navbar.` / `/_astro/Appointment.`) with the closed-menu /
+initial-form SSR states (`aria-expanded="false"` ×1, `Open menu` ×1 /
+`Close menu` 0, `>☾<` ×1 / `>☀<` 0, Menu glyph ×1 / X glyph 0,
+`Appointment requested!` 0, `selected=""` ×2); content counts `Book Now`
+×3 (navbar + hero + discount pills), `Order Now` ×4, `Read More` ×3,
+`Make an Appointment` ×3 (About pill + h2 + submit), team names ×2 each
+(h3 + portrait alt), the four stat numbers ×1 each, the © line ×1;
+anchor map {`#home` 3, `#about` 1, `#experts` 1, `#work` 1, `#contact`
+4, `#appointment` 8, `#services` 1 (the reference's own no-target
+quirk, kept byte-identical), `#blog` 3} + `href="/"` 0, `href="#"` 0,
+`target="_blank"` 0; **12 `<img>`s / 12 `picsum.photos/seed/bloom-*`
+seeds** (hero, about, 4 team, 3 work, 3 blog) with 10 `loading="lazy"` /
+0 eager, no `src="/"` and no `background-image`; geometry 10 `<svg>` /
+18 `<path>` / 3 `<circle>` / 2 `<rect>` / 3 `fill="currentColor"`;
+entity profile `&amp;` ×4 (hero kicker, about h2, the select option's
+value + label), 0 apostrophes, 1 raw `&display=swap`; externals exactly
+{fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+www.componentdock.com}; tokens `#fa5bdd` `#e03cc4` `#78d5ef` `#4db8d8`
+`#212529` `#16191c` `#f8f9fa` `#6c757d` all present, `--font-sans:"Work
+Sans"` + `--font-display:"Montserrat"`, 31 `:where(.dark` variants,
+shared indigo `#6366f1` and `Inter` absent.
+
+## Previous gates (measured 2026-12-24, iteration 168 — `apps/slick`)
 
 Gate order: `npm run gate` = check → lint → build → test, run for real
 on the final tree as a background process (**GATE_EXIT=0**,
@@ -13778,14 +13859,14 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Pretty** → `apps/bloom` (react demo: componentdock-demo-bloom.surge.sh)
-2. **Remake** → `apps/sienna` (react demo: componentdock-demo-sienna.surge.sh)
-3. **The Barber** → `apps/amber` (react demo: componentdock-demo-amber.surge.sh)
+1. **Remake** → `apps/sienna` (react demo: componentdock-demo-sienna.surge.sh)
+2. **The Barber** → `apps/amber` (react demo: componentdock-demo-amber.surge.sh)
+3. **Trim** → `apps/locks` (react demo: componentdock-demo-locks.surge.sh)
 
-2,536 entries not started (README status: total 2928 · done 392 ·
-wip 0 · todo 2536 — measured from `node scripts/readme-status.mjs`
-after marking Narosundar done; its TWO duplicate entries — same source
-URL + same demo URL — were both flipped `[x]` in one pass, the duplicate
+2,533 entries not started (README status: total 2928 · done 395 ·
+wip 0 · todo 2533 — measured from `node scripts/readme-status.mjs`
+after marking Pretty done; its THREE duplicate entries — same source
+URL + same demo URL — were all flipped `[x]` in one pass, the duplicate
 rule working as intended). Duplicate source entries are synced in
 ONE pass now: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
