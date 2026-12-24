@@ -1,0 +1,67 @@
+---
+/**
+ * Services (`#services`, static): kicker "What we do", heading "Our
+ * Services" and the three icon cards (Coloring / Haircut / Hairstyle —
+ * Palette / Scissors / Sparkles lucide geometries) that fill gold on
+ * hover (CSS only — the reference wires no handler).
+ */
+import Icon from './Icon.astro'
+import {
+  paletteCircles,
+  palettePaths,
+  scissorsCircles,
+  scissorsPaths,
+  sparklesCircles,
+  sparklesPaths,
+} from './glyphs'
+
+const services = [
+  {
+    title: 'Coloring',
+    copy: 'Balayage, highlights, and full-color transformations by certified colorists.',
+    paths: palettePaths,
+    circles: paletteCircles,
+    rects: [],
+  },
+  {
+    title: 'Haircut',
+    copy: 'Precision cuts tailored to your face shape, lifestyle, and personal style.',
+    paths: scissorsPaths,
+    circles: scissorsCircles,
+    rects: [],
+  },
+  {
+    title: 'Hairstyle',
+    copy: 'Event styling, blowouts, and signature looks for every occasion.',
+    paths: sparklesPaths,
+    circles: sparklesCircles,
+    rects: [],
+  },
+] as const
+---
+
+<section id="services" class="bg-paper py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand"> What we do </span>
+      <h2 class="mt-3 font-display text-3xl font-semibold sm:text-4xl">Our Services</h2>
+    </div>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {services.map((service) => (
+        <article class="rounded-lg bg-white p-8 text-center shadow-sm transition-colors hover:bg-brand hover:text-white dark:bg-gray-900 dark:hover:bg-brand">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-50 text-brand dark:bg-gray-800">
+            <Icon
+              paths={service.paths}
+              circles={service.circles}
+              rects={service.rects}
+              class="h-8 w-8"
+            />
+          </div>
+          <h3 class="mt-5 font-display text-xl font-semibold">{service.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed opacity-70">{service.copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

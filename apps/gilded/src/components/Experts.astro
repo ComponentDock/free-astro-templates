@@ -1,0 +1,53 @@
+---
+/**
+ * Our Experts (`#experts`, static): kicker "Meet the team", heading "Our
+ * Experts", the four member cards (seeded 400×400 portraits) and the
+ * `bg-ink` certificate strip (Award medallion glyph + copy).
+ */
+import Icon from './Icon.astro'
+import { awardCircles, awardPaths } from './glyphs'
+
+const experts = [
+  {
+    name: 'Mila Hartley',
+    role: 'Hairdresser',
+    img: 'https://picsum.photos/seed/gilded-exp1/400/400',
+  },
+  { name: 'Teigan Duran', role: 'Stylist', img: 'https://picsum.photos/seed/gilded-exp2/400/400' },
+  {
+    name: 'Tanya Ramsay',
+    role: 'Hairstylist',
+    img: 'https://picsum.photos/seed/gilded-exp3/400/400',
+  },
+  { name: 'Donna Carr', role: 'Barber', img: 'https://picsum.photos/seed/gilded-exp4/400/400' },
+] as const
+---
+
+<section id="experts" class="bg-paper py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand"> Meet the team </span>
+      <h2 class="mt-3 font-display text-3xl font-semibold sm:text-4xl">Our Experts</h2>
+    </div>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {experts.map((expert) => (
+        <article class="overflow-hidden rounded-lg bg-white text-center shadow-sm transition-colors dark:bg-gray-900">
+          <img src={expert.img} alt={expert.name} class="h-56 w-full object-cover" />
+          <div class="p-5">
+            <h3 class="font-display text-lg font-semibold">{expert.name}</h3>
+            <p class="mt-1 text-sm text-brand">{expert.role}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-center gap-4 rounded-lg bg-ink px-8 py-8 text-white sm:flex-row">
+      <Icon paths={awardPaths} circles={awardCircles} class="h-10 w-10 shrink-0 text-brand" />
+      <p class="text-center text-sm leading-relaxed text-white/80 sm:text-left">
+        Certified by the National Hairdressing Association — our team trains year-round on the
+        latest coloring, cutting, and styling techniques.
+      </p>
+    </div>
+  </div>
+</section>

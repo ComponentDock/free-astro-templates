@@ -1,0 +1,115 @@
+---
+/**
+ * Footer (`#contact`, static): the `bg-ink` three-column grid — brand
+ * block ("Gilded." wordmark → `#home` + blurb + the three aria-labelled
+ * brand social marks), "Opening times" (Monday: Friday: 10.00 - 23.00 /
+ * Saturday: 10.00 - 19.00) and "Contact Us" (MapPin / Phone / Mail rows).
+ * Then the © bar (year resolved at build time, exactly as the reference
+ * resolves it at render time) with the Component Dock credit, authored
+ * with its space.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import {
+  clockCircles,
+  clockPaths,
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+} from './glyphs'
+
+const year = new Date().getFullYear()
+
+const socials = [
+  { label: 'GitHub', name: 'github' },
+  { label: 'X', name: 'x' },
+  { label: 'LinkedIn', name: 'linkedin' },
+] as const
+---
+
+<footer id="contact" class="bg-ink text-white transition-colors dark:bg-ink-dark">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-12 md:grid-cols-3">
+      <div>
+        <a href="#home" class="font-display text-2xl leading-none hover:text-brand">
+          Gilded<span class="text-brand">.</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-gray-400">
+          We would love to serve you and let you enjoy a legendary hair experience. Beautiful hair
+          comes from a legendary — and it starts here.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-600 text-gray-400 transition-colors hover:border-brand hover:bg-brand hover:text-white"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl text-brand">Opening times</h3>
+        <ul class="mt-5 space-y-4 text-sm text-gray-400">
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={clockPaths}
+              circles={clockCircles}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            />
+            <span>
+              Monday: Friday:
+              <br />
+              10.00 - 23.00
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={clockPaths}
+              circles={clockCircles}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            />
+            <span>
+              Saturday:
+              <br />
+              10.00 - 19.00
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl text-brand">Contact Us</h3>
+        <ul class="mt-5 space-y-4 text-sm text-gray-400">
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            />
+            <span>123 Elegance Avenue, Salon District</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-brand" />
+            (+12) 345 678 910
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-brand" />
+            hello@componentdock.com
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-700 py-5 text-center text-sm text-gray-500">
+    © {year} Gilded Hair Salon. All rights reserved. · More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4 hover:text-brand">
+      Component Dock
+    </a>
+  </div>
+</footer>

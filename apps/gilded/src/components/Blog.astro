@@ -1,0 +1,66 @@
+---
+/**
+ * Latest News (`#blog`, static): kicker "From the journal", heading
+ * "Latest News", the blurb and the three post cards (seeded 600×400
+ * photos, User + CalendarDays meta glyphs).
+ */
+import Icon from './Icon.astro'
+import { calendarDaysPaths, calendarDaysRects, userCircles, userPaths } from './glyphs'
+
+const posts = [
+  {
+    title: '5 Hair Trends That Will Define This Season',
+    date: 'January 15, 2031',
+    img: 'https://picsum.photos/seed/gilded-post1/600/400',
+  },
+  {
+    title: 'The Art of Balayage: What to Expect',
+    date: 'January 08, 2031',
+    img: 'https://picsum.photos/seed/gilded-post2/600/400',
+  },
+  {
+    title: 'Winter Hair Care: Keep Your Color Vibrant',
+    date: 'December 20, 2030',
+    img: 'https://picsum.photos/seed/gilded-post3/600/400',
+  },
+] as const
+---
+
+<section id="blog" class="bg-white py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand">
+        From the journal
+      </span>
+      <h2 class="mt-3 font-display text-3xl font-semibold sm:text-4xl">Latest News</h2>
+      <p class="mt-4 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Tips, trends, and stories straight from the salon floor.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {posts.map((post) => (
+        <article class="overflow-hidden rounded-lg border border-gray-100 shadow-sm transition-colors hover:border-brand/40 dark:border-gray-800">
+          <img src={post.img} alt="" aria-hidden="true" class="h-48 w-full object-cover" />
+          <div class="p-6">
+            <h3 class="font-display text-lg font-semibold leading-snug">{post.title}</h3>
+            <ul class="mt-3 flex items-center gap-4 text-xs text-mist dark:text-gray-400">
+              <li class="flex items-center gap-1.5">
+                <Icon paths={userPaths} circles={userCircles} class="h-3.5 w-3.5 text-brand" />
+                Gilded Salon
+              </li>
+              <li class="flex items-center gap-1.5">
+                <Icon
+                  paths={calendarDaysPaths}
+                  rects={calendarDaysRects}
+                  class="h-3.5 w-3.5 text-brand"
+                />
+                {post.date}
+              </li>
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

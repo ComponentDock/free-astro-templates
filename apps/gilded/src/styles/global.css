@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): gold #bca858
+   accents and buttons with #a08f3d hover, brown #785028 secondary, dark
+   bands and footer (#252525 / #000000), light section bands #f6f9f9, muted
+   #6e6e6e body text — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` gold scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: Playfair Display fills
+   `--font-display` (headings) and Open Sans fills `--font-sans` (body),
+   in one Google Fonts link
+   (Playfair+Display:wght@400;500;600;700 + Open+Sans:wght@300;400;500;600). */
+@theme static {
+  /* Gilded brand palette — measured from the reference design (gold #bca858
+     accents + buttons, dark #252525 bands + footer, light white/#f6f9f9
+     sections). */
+  --color-brand: #bca858;
+  --color-brand-dark: #a08f3d;
+  --color-brown: #785028;
+
+  /* Ink — dark bands and footer (#252525 from the original). */
+  --color-ink: #252525;
+  --color-ink-dark: #000000;
+
+  /* Paper — light section backgrounds (default white, alt #f6f9f9). */
+  --color-paper: #f6f9f9;
+
+  /* Mist — muted body text (#6e6e6e from the original). */
+  --color-mist: #6e6e6e;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the gold — redeclared AFTER the shared tokens.css import so
+     the gold wins over the shared indigo. */
+  --color-primary-50: #fbf8ef;
+  --color-primary-100: #f5eed6;
+  --color-primary-200: #eadcac;
+  --color-primary-300: #ddc77d;
+  --color-primary-400: #d0b55c;
+  --color-primary-500: #bca858;
+  --color-primary-600: #a08f3d;
+  --color-primary-700: #7e7032;
+  --color-primary-800: #665b2c;
+  --color-primary-900: #564d27;
+
+  /* Original fonts: "Playfair Display" (serif headings) + "Open Sans"
+     (sans body) via Google Fonts. */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

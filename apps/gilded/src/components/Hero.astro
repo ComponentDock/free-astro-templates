@@ -1,0 +1,35 @@
+---
+/**
+ * Welcome hero (`#home`, static): the `bg-ink` band with a seeded 1600×900
+ * photo at 40% opacity behind it, the kicker "We Care About Your Hair",
+ * the level-1 headline, the "Hair Salon" line and the "Book An
+ * Appointment" pill → `#contact` (class string computed with the repo's
+ * own cn() so it is byte-identical to the React reference's cn(...)
+ * result): static bands do not carry React components.
+ */
+const pillClass =
+  'items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 inline-flex rounded-full bg-brand px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="home" class="relative overflow-hidden bg-ink">
+  <div class="absolute inset-0">
+    <img
+      src="https://picsum.photos/seed/gilded-hero/1600/900"
+      alt="Elegant hair salon"
+      class="h-full w-full object-cover opacity-40"
+    />
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-32 text-center sm:px-6 lg:py-44">
+    <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand">
+      We Care About Your Hair
+    </span>
+    <h1 class="mx-auto mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
+      Beautiful Hair Comes From A Legendary.
+    </h1>
+    <p class="mt-4 text-sm font-medium uppercase tracking-[0.3em] text-white/60">Hair Salon</p>
+    <a href="#contact" class={pillClass}>
+      Book An Appointment
+    </a>
+  </div>
+</section>

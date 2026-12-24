@@ -1,0 +1,25 @@
+---
+/**
+ * CTA band (`aria-label="Book now"`, static): heading "Make Gilded Your
+ * Number One Choice", the blurb and the "Book Now" pill → `#contact`
+ * (class string computed with the repo's own cn() — byte-identical to
+ * the React reference's cn(...) result).
+ */
+const pillClass =
+  'items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 mt-8 inline-flex rounded-full bg-brand px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section aria-label="Book now" class="bg-paper py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <h2 class="font-display text-3xl font-semibold sm:text-4xl">
+      Make Gilded Your Number One Choice
+    </h2>
+    <p class="mt-4 leading-relaxed text-mist dark:text-gray-400">
+      Walk in for a cut, a color, or a complete transformation — our stylists are ready to welcome
+      you to the house of hair salon &amp; spa.
+    </p>
+    <a href="#contact" class={pillClass}>
+      Book Now
+    </a>
+  </div>
+</section>

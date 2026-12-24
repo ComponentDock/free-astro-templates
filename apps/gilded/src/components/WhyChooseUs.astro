@@ -1,0 +1,48 @@
+---
+/**
+ * Why choose us (`aria-label="Why choose us"`, static): kicker "Our
+ * promise", heading "Why Choose Us", the four-item checklist
+ * (CheckCircle2 geometries) and the seeded 800×600 photo.
+ */
+import Icon from './Icon.astro'
+import { circleCheckCircles, circleCheckPaths } from './glyphs'
+
+const reasons = [
+  'We Strive For LIVE Answer On Our Calls',
+  'A Wide Spectrum Of Skills And Experience',
+  'Fast Response To Requests & Critical Response Time Guaranteed',
+  'We Help Solve Your Business Problems',
+] as const
+---
+
+<section aria-label="Why choose us" class="bg-paper py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
+    <div>
+      <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand"> Our promise </span>
+      <h2 class="mt-3 font-display text-3xl font-semibold sm:text-4xl">Why Choose Us</h2>
+      <p class="mt-5 leading-relaxed text-mist dark:text-gray-400">
+        We believe great hair is built on trust, skill, and a genuine love for the craft. Here is
+        why clients keep coming back to Gilded.
+      </p>
+      <ul class="mt-8 space-y-4">
+        {reasons.map((reason) => (
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={circleCheckPaths}
+              circles={circleCheckCircles}
+              class="mt-0.5 h-5 w-5 shrink-0 text-brand"
+            />
+            <span class="font-medium">{reason}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="overflow-hidden rounded-lg">
+      <img
+        src="https://picsum.photos/seed/gilded-why/800/600"
+        alt="Stylist working with a client"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+</section>
