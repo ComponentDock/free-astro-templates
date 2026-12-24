@@ -1,0 +1,31 @@
+---
+/**
+ * Video band (`aria-label="Video"`, static band): the dark ink section —
+ * "Intro Video" kicker, the "View Our Work" h2, and the play anchor whose
+ * icon renders filled through Icon.astro (`fill="currentColor"` — the
+ * reference passes `fill-current` on the lucide root). The anchor points
+ * at `#video`, an id no band carries (the reference's own quirk) — kept
+ * byte-identical. The reference wires no behaviour to this band.
+ */
+import Icon from './Icon.astro'
+import { playPaths } from './glyphs'
+---
+
+<section aria-label="Video" class="relative overflow-hidden bg-ink py-24 dark:bg-ink-dark">
+  <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+    <span class="font-display text-lg font-semibold uppercase tracking-[0.25em] text-brand">
+      Intro Video
+    </span>
+    <h2 class="mt-4 font-display text-4xl font-bold uppercase text-white sm:text-5xl">
+      View Our Work
+    </h2>
+    <a
+      href="#video"
+      aria-label="Play the shop tour video"
+      class="mx-auto mt-10 flex h-20 w-20 items-center justify-center rounded-full bg-brand text-white shadow-xl transition-transform hover:scale-110"
+    >
+      <Icon paths={playPaths} fill="currentColor" class="h-8 w-8" />
+    </a>
+    <p class="mt-6 text-sm uppercase tracking-[0.2em] text-gray-400">05:35 — Tour</p>
+  </div>
+</section>

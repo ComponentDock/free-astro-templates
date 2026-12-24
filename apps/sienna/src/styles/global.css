@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query — the Navbar toggle
+   adds the class, so the variant must actually activate here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): rust brown
+   #99513a accents/buttons with #7e4230 hover, dark slate #3a414e headings /
+   #2b313c dark footer, warm paper #fff9f7 section bands, muted #999999
+   body text — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` rust scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: Roboto Condensed fills
+   `--font-sans` with Josefin Sans as `--font-display`, in one Google
+   Fonts link (Josefin+Sans:wght@400;600;700&family=Roboto+Condensed:wght@300;400;500;700). */
+@theme static {
+  /* Sienna brand palette — measured from the reference design
+     (rust brown #99513a accents/buttons, dark slate #3a414e headings,
+     warm #fff9f7 section bands, muted #999999 body text). */
+  --color-brand: #99513a;
+  --color-brand-dark: #7e4230;
+
+  /* Slate — headings + dark footer text (#3a414e from the original). */
+  --color-ink: #3a414e;
+  --color-ink-dark: #2b313c;
+
+  /* Paper — light warm section background (#fff9f7 from the original). */
+  --color-paper: #fff9f7;
+
+  /* Mist — muted body text (#999999 from the original). */
+  --color-mist: #999999;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the rust brown — redeclared AFTER the shared
+     tokens.css import so the rust wins over the shared indigo. */
+  --color-primary-50: #faf5f2;
+  --color-primary-100: #f3e5df;
+  --color-primary-200: #e6c8bc;
+  --color-primary-300: #d4a391;
+  --color-primary-400: #b9785f;
+  --color-primary-500: #99513a;
+  --color-primary-600: #7e4230;
+  --color-primary-700: #653627;
+  --color-primary-800: #4d2a1f;
+  --color-primary-900: #3a2018;
+
+  /* Original fonts: "Josefin Sans" (headings) + "Roboto Condensed" (body). */
+  --font-sans: 'Roboto Condensed', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Josefin Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

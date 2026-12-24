@@ -1,0 +1,43 @@
+---
+/**
+ * About (`#about`, static band): the two-column split — seeded 700×700
+ * photo left, "About Us" kicker + "We Are Artist, Hair Is My Canvas" h2 +
+ * two lead paragraphs + the "Learn More" pill (shared ui ButtonLink,
+ * `cn()`-resolved) right. The reference wires no behaviour to this band.
+ */
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const learnMoreClasses =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-lg bg-brand px-10 uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-dark'
+---
+
+<section id="about" class="bg-white py-20 transition-colors dark:bg-gray-950 lg:py-[120px]">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
+      <img
+        src="https://picsum.photos/seed/sienna-about/700/700"
+        alt="Barber at work in the chair"
+        class="w-full rounded-2xl object-cover shadow-xl"
+      />
+    </div>
+    <div>
+      <span class="text-sm font-semibold uppercase tracking-[0.25em] text-brand"> About Us </span>
+      <h2 class="mt-4 font-display text-3xl font-bold uppercase text-ink dark:text-white sm:text-4xl">
+        We Are Artist, Hair Is My Canvas
+      </h2>
+      <p class="mt-6 text-sm leading-relaxed text-mist dark:text-gray-400">
+        You will tree bearing stars moving dry our under evening there one won't fruitful — and
+        every cut we make is a brushstroke. We treat each head of hair as a blank canvas.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-mist dark:text-gray-400">
+        Scissors, clippers, and straight razors are our instruments; symmetry and proportion are our
+        signature. Sit down, relax, and let us craft your look.
+      </p>
+      <div class="mt-8">
+        <a href="#services" class={learnMoreClasses}>
+          Learn More
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

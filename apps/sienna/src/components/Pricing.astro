@@ -1,0 +1,79 @@
+---
+/**
+ * Pricing (`#pricing`, static band): the centered kicker + h2 "Pricing
+ * Plan" and the three tiers (Basic $79.00 / Standard $89.00 / Ultimate
+ * $99.00) — the middle tier carries the highlighted rust-brown card
+ * (white text, inverted button), the others the bordered card. Each
+ * "Order Now" pill is a shared ui ButtonLink with its `cn()`-resolved
+ * class set (→ `#contact`). The reference wires no behaviour.
+ */
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides — highlighted tier). */
+const orderNowFeaturedClasses =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm mt-8 rounded-lg px-8 uppercase tracking-[0.2em] bg-white text-brand hover:bg-ink hover:text-white'
+
+/** Shared ButtonLink resolved with the real tailwind-merge (primary + md + the reference's overrides). */
+const orderNowClasses =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 focus-visible:ring-primary-500/40 h-10 text-sm mt-8 rounded-lg px-8 uppercase tracking-[0.2em] border border-brand text-brand hover:bg-brand hover:text-white'
+
+const tiers = [
+  {
+    name: 'Basic Hair Cut',
+    price: '$79.00',
+    features: ['Hair cut & style', 'Shampoo & blow dry', 'Beard trim'],
+  },
+  {
+    name: 'Standard Hair Cut',
+    price: '$89.00',
+    features: ['Everything in Basic', 'Hot towel shave', 'Scalp massage'],
+  },
+  {
+    name: 'Ultimate Hair Cut',
+    price: '$99.00',
+    features: ['Everything in Standard', 'Hair treatment', 'Styling products'],
+  },
+] as const
+---
+
+<section id="pricing" class="bg-paper py-20 transition-colors dark:bg-gray-900 lg:py-[120px]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <span class="text-sm font-semibold uppercase tracking-[0.25em] text-brand">
+        Choose Your Favorite Package
+      </span>
+      <h2 class="mt-4 font-display text-3xl font-bold uppercase text-ink dark:text-white sm:text-4xl">
+        Pricing Plan
+      </h2>
+    </div>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {tiers.map((tier, index) => (
+        <div
+          class={`flex flex-col rounded-2xl border p-8 text-center shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-950 ${
+            index === 1
+              ? 'border-brand bg-brand text-white'
+              : 'border-gray-100 bg-white dark:bg-gray-950'
+          }`}
+        >
+          <h3 class="font-display text-lg font-bold uppercase">{tier.name}</h3>
+          <p class="mt-4">
+            <span
+              class={`font-display text-4xl font-bold ${index === 1 ? 'text-white' : 'text-brand'}`}
+            >
+              {tier.price}
+            </span>
+          </p>
+          <ul
+            class={`mt-6 flex-1 space-y-3 text-sm ${index === 1 ? 'text-white/90' : 'text-mist dark:text-gray-400'}`}
+          >
+            {tier.features.map((feature) => (
+              <li>{feature}</li>
+            ))}
+          </ul>
+          <a href="#contact" class={index === 1 ? orderNowFeaturedClasses : orderNowClasses}>
+            Order Now
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
