@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island) — Tailwind v4
+   default is prefers-color-scheme; the reference toggles a `.dark` class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference stylesheet: hot pink
+   #ff006c accents, header charcoal #262626, heading ink #081624, body gray
+   #71767b — all re-declared 1:1, plus the identical `--color-primary-50…900`
+   pink scale so the shared ui primary variants resolve to the brand. Type:
+   "Roboto" body (`--font-sans`) + "Poppins" display (`--font-display`) in
+   one Google Fonts link (Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700). */
+@theme static {
+  /* Haute brand palette — measured from the reference design
+     (css/style.css): brand hot pink #ff006c (logo span, nav hovers, blog
+     tags, post dates, social hovers), header charcoal #262626, heading ink
+     #081624, body gray #71767b. */
+  --color-brand: #ff006c;
+  --color-brand-deep: #d4005c;
+  --color-header: #262626;
+  --color-ink: #081624;
+  --color-mist: #71767b;
+  --color-copyright: #888888;
+  --color-rule: #e3e3e3;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants resolve
+     to the brand hot pink. */
+  --color-primary-50: #fff0f7;
+  --color-primary-100: #ffd9eb;
+  --color-primary-200: #ffb3d7;
+  --color-primary-300: #ff80bd;
+  --color-primary-400: #ff4d9f;
+  --color-primary-500: #ff006c;
+  --color-primary-600: #d4005c;
+  --color-primary-700: #a8004a;
+  --color-primary-800: #800039;
+  --color-primary-900: #590028;
+
+  /* Original fonts: "Poppins" stands in for the proprietary Helvetica Neue
+     family used by the design, "Roboto" for body/nav text via Google Fonts. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}

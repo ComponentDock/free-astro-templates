@@ -1,0 +1,31 @@
+---
+// Icon — stroke-style line glyph (lucide geometry, redrawn as inline SVG):
+// optional paths and circles, `currentColor` stroke, decorative
+// (aria-hidden). Used by the static footer; the islands carry their own
+// inline SVGs so no JS is needed for chrome.
+interface Props {
+  paths?: string[]
+  circles?: Array<{ cx: number; cy: number; r: number }>
+  class?: string
+}
+
+const { paths = [], circles = [], class: className = 'h-4 w-4' } = Astro.props
+---
+
+<svg
+  viewBox="0 0 24 24"
+  class={className}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d} />
+  ))}
+  {circles.map((c) => (
+    <circle cx={c.cx} cy={c.cy} r={c.r} />
+  ))}
+</svg>
