@@ -88,13 +88,82 @@
   iteration 171 = `apps/amber`; iteration 172 = `apps/locks`;
   iteration 173 = `apps/vitalis`; iteration 174 = `apps/gilded`;
   iteration 175 = `apps/peony`; iteration 176 = `apps/modish`;
-  iteration 177 = `apps/serenity`; iteration 178 = `apps/pulp`.
-- **Current template:** `apps/pulp` — DONE and marked `[x]` in TEMPLATES.md (all three Erase lines — same source URL AND same demo URL).
-- **Next up (first `- [ ]`s):** 1. **Instylr** → `haute`, 2. **Kayelux** →
-  `terra`, 3. **Instylr** → `haute` (duplicate-safe: group by demo URL).
+  iteration 177 = `apps/serenity`; iteration 178 = `apps/pulp`;
+  iteration 179 = `apps/haute`.
+- **Current template:** `apps/haute` — DONE and marked `[x]` in TEMPLATES.md (both Instylr lines — same source URL AND same demo URL).
+- **Next up (first `- [ ]`s):** 1. **Kayelux** → `terra` (3 lines: 223,
+  598, 1139), 2. **Makeupartist** → `gloss` (2 lines: 224, 1668),
+  3. **Medical Wordpress Themes** → `medora` (3 lines: 225, 1944, 2328)
+  — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-25, iteration 177 — `apps/serenity`)
+## Last gates (measured 2026-12-25, iteration 179 — `apps/haute`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+15:12:31 → 16:01:48 = **49.3 min** (2,957 s) — FIRST gate attempt passed,
+never weakened or re-run:
+
+- `astro check`: **180 apps × 0 errors / 0 warnings / 0 hints** (180
+  `Result (N files)` blocks, every one 0/0/0, counted from the process
+  log; `packages/ui` `tsc --noEmit` clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line,
+  the run continued straight to build).
+- `npm run build`: exit 0, **180 apps built** (180 `1 page(s) built`),
+  haute 1 page → `dist/index.html` rebuilt inside the gate.
+- `vitest run`: **754 files, 3836/3836 passed**, coverage **100%** —
+  statements 8526/8526, branches 3596/3596, functions 3701/3701, lines
+  7877/7877, "No files with missing coverage" / 629 files fully covered,
+  Duration 472.89s.
+
+Scoped pre-check (`npx vitest run apps/haute
+--coverage.include='apps/haute/src/**'`): **18/18 tests, 100% ×4**
+(statements 39/39, branches 11/11, functions 25/25, lines 35/35, "4
+files fully covered", "No files with missing coverage") — run before the
+gate AND again after Prettier + a full rebuild (dist re-emitted, every
+needle re-verified green). Four test files: Navbar 4 + Hero 5 +
+BrandIcon 2 = **11 island/unit tests** plus the build-output test
+(**7 tests**); every build-output needle was pre-measured with scratch
+`haute-census.mjs`, `haute-census2.mjs`, `haute-census3.mjs`,
+`haute-footer.mjs` and `haute-anchors.mjs` — one needle failed on the
+first execution and was fixed at the root cause (`Open menu` ships only
+as an aria-label attribute, so the tag-stripped `text` cannot see it →
+assert on `html`), never by weakening an assertion. Spec
+`openspec/specs/template-haute/spec.md` = **8 requirements / 11
+scenarios / 8-item checklist all ticked**; `npx openspec validate
+--specs` = **180 passed / 0 failed** (run after the spec commit);
+`npx prettier --write apps/haute openspec/specs/template-haute` ran
+before the gate (the `.astro` reformat changed the export → rebuilt and
+re-measured); provenance sweeps `grep -riE 'colorlib|instylr' apps/haute`
+(excl. node_modules/dist/.astro) = **0 files**, filename sweep = **0
+files**; lockfile registers the workspace (`grep -c apps/haute
+package-lock.json` = 2). Exactly TWO islands ship (Navbar — dark toggle
++ mobile drawer, no persistence so the SSR export stays light; Hero —
+3-slide photo slider, autoplay 6000 ms, dots `01`–`03` + prev/next wrap);
+Intro, Portfolio, Blog and Footer are static `.astro` (the reference
+wires no behaviour in them). Measured export: 11 `<img>` (10 empty alt +
+intro `alt="Fashion editorial"`), 1 preload (hero-1), 34 anchors
+(#main 1 / #home 16 / #brand 2 / #portfolio 8 / #shop 1 / #blog 4 /
+#contact 1 / componentdock 1), `href="#"` 0, `href="/"` 0,
+`target="_blank"` 0; tokens `--color-primary-500:#ff006c`,
+`#d4005c`/`#a8004a`, header `#262626`, ink `#081624`,
+`--font-sans:"Roboto"`, `--font-display:"Poppins"`, no `Inter`, no
+`#6366f1`, `:where(.dark` ×19; 15 aria-labels in document order, 21
+`aria-hidden="true"`, 14 svg roots (17 paths, 1 circle); title
+`Haute — Fashion`, © bar "© 2026 Haute — Free Astro Template" +
+Component Dock credit (1 href).
+- Gotchas: an island's SSR HTML sits AT its mount point, so the
+  document-order markers follow the real DOM (hero h1 4733 → intro
+  label 4769 → quote 4780); the split `20`/`Jan` date-badge spans must
+  be asserted as `>20</span>` / `>Jan</span>` (measured ×3 each) because
+  a bare `20 Jan` needle also matches the footer's three
+  "20 January 2019" recent-post dates.
+- Bookkeeping: TEMPLATES.md — "Instylr" appears 2×, **both** `[x]`
+  (same source URL AND same demo URL, lines 222 and 1793); README →
+  2928 total · done 418 · wip 0 · todo 2510; PIPELINE.md → iteration
+  179.
+
+## Previous gates (measured 2026-12-25, iteration 177 — `apps/serenity`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -14515,14 +14584,14 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Energen** → `apps/serenity` (react demo: componentdock-demo-serenity.surge.sh)
-2. **Erase** → `apps/pulp` (react demo: componentdock-demo-pulp.surge.sh)
-3. **Instylr** → `apps/haute` (react demo: componentdock-demo-haute.surge.sh)
+1. **Kayelux** → `apps/terra` (react demo: componentdock-demo-terra.surge.sh)
+2. **Makeupartist** → `apps/gloss` (react demo: componentdock-demo-gloss.surge.sh)
+3. **Medical Wordpress Themes** → `apps/medora` (react demo: componentdock-demo-medora.surge.sh)
 
-2,518 entries not started (README status: total 2928 · done 410 ·
-wip 0 · todo 2518 — measured from `node scripts/readme-status.mjs`
-after marking Divisima (modish) done; it is the three-pass duplicate case:
-lines 217, 1649 AND 1783 all flipped `[x]` because they share the source URL
+2,510 entries not started (README status: total 2928 · done 418 ·
+wip 0 · todo 2510 — measured from `node scripts/readme-status.mjs`
+after marking Instylr (haute) done; it is the two-pass duplicate case:
+lines 222 AND 1793 both flipped `[x]` because they share the source URL
 AND the demo URL — same app, so the "first `- [ ]`" cannot point at an
 already-built template). Duplicate source entries are synced in
 ONE pass now: entries with the same ColorLib source URL AND the same
