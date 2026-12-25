@@ -351,25 +351,25 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes.
-- [ ] `npx astro check` clean for `apps/serenity` (0 errors).
-- [ ] `npx eslint .` exits 0.
-- [ ] `npx vitest run` passes with 100% statements / branches /
+- [x] `npm run spec:validate` passes.
+- [x] `npx astro check` clean for `apps/serenity` (0 errors).
+- [x] `npx eslint .` exits 0.
+- [x] `npx vitest run` passes with 100% statements / branches /
       functions / lines on the island code (Navbar, Glyph) plus the
       build-output test asserting the exported HTML.
-- [ ] `npm run build` succeeds (`apps/serenity/dist/` produced).
-- [ ] Section order matches the original 1:1 (navbar → hero → intro →
+- [x] `npm run build` succeeds (`apps/serenity/dist/` produced).
+- [x] Section order matches the original 1:1 (navbar → hero → intro →
       services → treatments → therapies → pricing → testimony →
       counter → blog → gallery → footer).
-- [ ] Design tokens applied: brand gold #d9bf77 (buttons, accents,
+- [x] Design tokens applied: brand gold #d9bf77 (buttons, accents,
       headings), ink #212529, mist #a6a6a6, fog #f8f9fa bands, line
       #e9ecef borders, Open Sans body + Prata serif hero h1 (uppercase,
       wide letter-spacing).
-- [ ] Hero is full-height (`min-h-[88vh]`) with a seeded picsum
+- [x] Hero is full-height (`min-h-[88vh]`) with a seeded picsum
       background photo and the "Spa & Beauty Center" h1.
-- [ ] Intro/Services/Therapies/Pricing/Blog sections render their
+- [x] Intro/Services/Therapies/Pricing/Blog sections render their
       full card sets (3 intro cards, 4 services, 4 treatments, 4
       therapies, 3 pricing, 3 blog posts, 8 gallery tiles).
-- [ ] All images are picsum-seeded placeholders (no source assets).
+- [x] All images are picsum-seeded placeholders (no source assets).
 - [x] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR

@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 173 (2026-12-24). Iteration 0 = bootstrap (reference port
+- **Iteration:** 177 (2026-12-25). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -87,11 +87,70 @@
   iteration 169 = `apps/bloom`; iteration 170 = `apps/sienna`;
   iteration 171 = `apps/amber`; iteration 172 = `apps/locks`;
   iteration 173 = `apps/vitalis`; iteration 174 = `apps/gilded`;
-  iteration 175 = `apps/peony`; iteration 176 = `apps/modish`.
-- **Current template:** `apps/modish` — DONE and marked `[x]` in TEMPLATES.md (all three Divisima lines — same source URL AND same demo URL).
+  iteration 175 = `apps/peony`; iteration 176 = `apps/modish`;
+  iteration 177 = `apps/serenity`.
+- **Current template:** `apps/serenity` — DONE and marked `[x]` in TEMPLATES.md (all three Energen lines — same source URL AND same demo URL).
+- **Next up (first `- [ ]`s):** 1. **Erase** → `pulp`, 2. **Instylr** →
+  `haute`, 3. **Kayelux** → `terra`.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-25, iteration 176 — `apps/modish`)
+## Last gates (measured 2026-12-25, iteration 177 — `apps/serenity`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+02:56:39 → ≈04:07 ≈ **71.2 min** (4,271 s) — FIRST gate attempt passed,
+never weakened or re-run:
+
+- `astro check`: **178 apps × 0 errors / 0 warnings / 0 hints** (serenity
+  `Result (23 files)` 0/0/0 at 03:23:46; 178 `0 errors` lines and 178
+  `0 warnings` lines in the whole log, zero non-zero diagnostics).
+- `eslint .`: exit 0 with no diagnostics (`> eslint .` at log line 2151,
+  the run continued straight to build).
+- `npm run build`: exit 0, **178 apps built** (178 `1 page(s) built`),
+  serenity 1 page → `dist/index.html` (50,233 B) at 03:48:25.
+- `vitest run`: **748 files, 3803/3803 passed**, coverage **100%** —
+  statements 8474/8474, branches 3577/3577, functions 3669/3669, lines
+  7829/7829, "No files with missing coverage" / 624 files fully covered,
+  Duration 897.41s.
+
+Scoped pre-check (`npx vitest run apps/serenity
+--coverage.include='apps/serenity/src/**'`): **16/16 tests, 100% ×4**
+(statements 50/50, branches 15/15, functions 14/14, lines 48/48, "3
+files fully covered", "No files with missing coverage") — run before
+the gate AND again after Prettier + the rebuild (dist 50,233 B, census
+needles unchanged). Three test files: Navbar 4 + Glyph 5 = **9
+island/unit tests** plus the build-output test (**7 tests**); every
+build-output needle was pre-measured with scratch `serenity-census.mjs`,
+`serenity-census2.mjs` and `serenity-probe-order.mjs` — two needles
+  still failed on the first execution and were fixed at the root cause
+  (the meta description ships `&amp;`-escaped in `flat`; the gallery tile
+  marker had to leave the tag-stripped order list because `alt=` text is
+  an attribute, not prose), never by weakening an assertion. Spec
+  `openspec/specs/template-serenity/spec.md` = **15 requirements / 17
+  scenarios / 12-item checklist all ticked**; `npx openspec validate
+--specs` = **178 passed / 0 failed** (run after the spec commit and
+  again post-gate); `npx prettier --write apps/serenity
+openspec/specs/template-serenity` ran before the gate; provenance sweeps
+  `grep -riE 'colorlib|divisima|energen' apps/serenity` (excl.
+  node_modules/dist/.astro) = **0 files**, filename sweep = **0 files**;
+  lockfile registers the workspace (`grep -c apps/serenity
+package-lock.json` = 2). The Hero "Get in Touch" / "Contact" and
+  Pricing "Get Started" CTAs ship the repo's own cn() merge (scratch
+  `serenity-cm.mjs`, real tailwind-merge + clsx) → byte-identical to the
+  React reference's rendered class strings. Exactly ONE island ships
+  (Navbar — dark toggle persisting `serenity-theme` + mobile drawer,
+  localStorage read guarded with `typeof window !== 'undefined'` so the
+  SSR export ships light); the other eleven bands are static `.astro`.
+  Measured export: 18 `<img>` (all picsum-seeded), 0 preloads, anchors
+  #main 1 / #home 7 / #about 2 / #treatments 5 / #therapies 1 / #pricing 1
+  / #blog 4 / #contact 9, `href="#"` 0, `href="/"` 0, `target="_blank"` 0;
+  tokens `#d9bf77` ×6 / `#212529` ×5 / `#a6a6a6` / `#f8f9fa` / `#e9ecef`
+  present, `--color-primary-600:#c6a95e`, `--font-sans:"Open Sans"`,
+  `--font-display:"Prata"`, no `Inter`, no `#6366f1`, `:where(.dark` ×36;
+  title `Serenity — Spa & Beauty`, © bar "© 2026 Serenity — Free Astro
+  Template" + Component Dock credit (1 href).
+
+## Previous gates (measured 2026-12-25, iteration 176 — `apps/modish`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
