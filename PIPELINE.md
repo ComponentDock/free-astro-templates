@@ -89,15 +89,78 @@
   iteration 173 = `apps/vitalis`; iteration 174 = `apps/gilded`;
   iteration 175 = `apps/peony`; iteration 176 = `apps/modish`;
   iteration 177 = `apps/serenity`; iteration 178 = `apps/pulp`;
-  iteration 179 = `apps/haute`; iteration 180 = `apps/terra`.
-- **Current template:** `apps/terra` — DONE and marked `[x]` in TEMPLATES.md (all three Kayelux lines — same source URL AND same demo URL).
-- **Next up (first `- [ ]`s):** 1. **Makeupartist** → `gloss` (2 lines:
-  224, 1668), 2. **Medical Wordpress Themes** → `medora` (3 lines: 225,
-  1944, 2328), 3. **Modelo** → `allure` (3 lines: 226, 1173, 1800)
+  iteration 179 = `apps/haute`; iteration 180 = `apps/terra`; iteration 181
+  = `apps/gloss`.
+- **Current template:** `apps/gloss` — DONE and marked `[x]` in TEMPLATES.md (both Makeupartist lines — same source URL AND same demo URL).
+- **Next up (first `- [ ]`s):** 1. **Medical Wordpress Themes** → `medora`
+  (3 lines: 225, 1944, 2328), 2. **Modelo** → `allure` (3 lines: 226,
+  1173, 1800), 3. **Modist** → `couture` (3 lines: 227, 1671, 1801)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-25, iteration 180 — `apps/terra`)
+## Last gates (measured 2026-12-25, iteration 181 — `apps/gloss`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+19:58:36 → 20:53:54 = **55.3 min** (3,318 s) — FIRST gate attempt passed,
+never weakened or re-run:
+
+- `astro check`: **182 apps × 0 errors / 0 warnings / 0 hints** (182
+  `Result (N files)` blocks — gloss `Result (24 files)` at log line 844 —
+  zero non-zero diagnostic lines in the whole log; `packages/ui` `tsc`
+  clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2200, the run continued straight to build).
+- `npm run build`: exit 0, **182 apps built** (182 `1 page(s) built`),
+  gloss 1 page → `dist/index.html` (45,113 B) rebuilt inside the gate at
+  20:38.
+- `vitest run`: **763 files, 3875/3875 passed**, coverage **100%** —
+  statements 8637/8637, branches 3630/3630, functions 3743/3743, lines
+  7984/7984, "No files with missing coverage" / 642 files fully covered
+  (Start 20:46).
+
+Scoped pre-check (`npx vitest run apps/gloss/src
+--coverage.include='apps/gloss/src/**'`): **4 files, 18/18 tests, 100% ×4**
+(statements 47/47, branches 17/17, functions 19/19, lines 45/45, "6
+files fully covered", "No files with missing coverage") — run before the
+gate AND after Prettier + the footer fix. Four test files: Navbar 4 +
+BookingForm 3 + Glyph 4 = **11 island/unit tests** plus the build-output
+test (**7 tests**); every build-output needle was pre-measured with
+scratch `gloss-census.mjs`…`gloss-census4.mjs` before the file was
+written — ONE needle failed on the first execution and was fixed at the
+root cause (the `More templates at` credit line: Astro, like JSX, trims
+the whitespace that ends a line before an element, collapsing the space
+before the Component Dock link to `at<a`; restored with an explicit
+`{' '}` expression exactly as the React original writes it — the
+assertion itself was never weakened), never by weakening an assertion.
+
+Spec `openspec/specs/template-gloss/spec.md` = **11 requirements / 14
+scenarios / 11-item checklist all ticked**; `npx openspec validate
+--specs` = **182 passed / 0 failed**; `npx prettier --write apps/gloss
+openspec/specs/template-gloss` ran before the gate; provenance sweeps
+`grep -riE 'colorlib|makeupartist' apps/gloss` (excl. node_modules/dist/
+.astro) = **0 files** (the build test's provenance needles are assembled
+at runtime — `['color','lib'].join('')` / `['makeup','artist'].join('')`
+— so no file under `apps/` literally carries the source strings), filename
+sweep = **0 files**; lockfile registers the workspace (`grep -c apps/gloss
+package-lock.json` = 2). Exactly TWO islands ship — Navbar (dark toggle +
+mobile drawer, no persistence so the SSR export stays light) and
+BookingForm (the 4-input + textarea form's submit → `role="status"`
+success swap); the static `Cta.astro` shell owns the band chrome
+(eyebrow/h2/blurb), so the heading ships as static markup. Measured
+export: 17 `<img>` (hero eager + 14 lazy + 2 avatars with no loading attr
+— the reference's own shape), 0 preloads, **31 `<svg>` / 68 `<path>` /
+8 `<circle>` / 4 `<rect>`** (3 CalendarDays frames + 1 Mail envelope) and
+6 `fill="currentColor"` brand marks; anchors `href="#home"` 9 / `#about` 1
+/ `#services` 1 / `#shop` 2 / `#blog` 1 / `#contact` 2 / componentdock 1,
+`href="#"` 0, `href="/"` 0, `target="_blank"` 0; 21 aria-labels asserted
+in document order; tokens `--color-brand:#e65783`,
+`--color-primary-500:#e65783`, `--font-sans:"Spartan"`,
+`--font-display:"Playfair Display"`, no `Inter`, no `#6366f1`; entity
+profile `&amp;` ×0 (the fonts URL ships its raw `&`), `&quot;` ×12 (two
+islands' opts JSON), `&#39;` ×1 (the first blog title's `You've`).
+
+## Previous gates (measured 2026-12-25, iteration 180 — `apps/terra`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -14655,14 +14718,14 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Kayelux** → `apps/terra` (react demo: componentdock-demo-terra.surge.sh)
-2. **Makeupartist** → `apps/gloss` (react demo: componentdock-demo-gloss.surge.sh)
-3. **Medical Wordpress Themes** → `apps/medora` (react demo: componentdock-demo-medora.surge.sh)
+1. **Medical Wordpress Themes** → `apps/medora` (react demo: componentdock-demo-medora.surge.sh)
+2. **Modelo** → `apps/allure` (react demo: componentdock-demo-allure.surge.sh)
+3. **Modist** → `apps/couture` (react demo: componentdock-demo-couture.surge.sh)
 
-2,510 entries not started (README status: total 2928 · done 418 ·
-wip 0 · todo 2510 — measured from `node scripts/readme-status.mjs`
-after marking Instylr (haute) done; it is the two-pass duplicate case:
-lines 222 AND 1793 both flipped `[x]` because they share the source URL
+2,505 entries not started (README status: total 2928 · done 423 ·
+wip 0 · todo 2505 — measured from `node scripts/readme-status.mjs`
+after marking Makeupartist (gloss) done; it is the two-pass duplicate case:
+lines 224 AND 1668 both flipped `[x]` because they share the source URL
 AND the demo URL — same app, so the "first `- [ ]`" cannot point at an
 already-built template). Duplicate source entries are synced in
 ONE pass now: entries with the same ColorLib source URL AND the same
@@ -14700,6 +14763,17 @@ AND `shave` [ ] — `apps/shave` does not exist yet).
   — build-output image needles must count `<img>` + that one preload
   link (peony: 9 `<img>`, 10 `peony-*` seed occurrences, and
   `loading="lazy"` only on the static gallery tiles).
+- **Astro (like JSX) trims whitespace that ends a line before an element**
+  — a credit line written as `More templates at` + newline + `<a>` ships
+  `at<a` (no space). Restore it with an explicit `{' '}` expression (the
+  React originals already do this: `at{' '}<a …>`), never by weakening the
+  `More templates at <a href=…` assertion (gloss hit this on its first
+  build-output run).
+- **Build-output provenance needles must not be literal strings in app
+  files** — `grep -riE 'colorlib|…' apps/<name>` is reported as a 0-file
+  sweep, so the test assembles them at runtime
+  (`['color','lib'].join('')`) and still asserts the export carries no
+  provenance (gloss).
 - **Three-island precedent (`apps/peony`):** Navbar (dark flip + drawer)
   - a genuinely stateful Hero carousel (prev/next + "n / 2" counter + 6 s
     autoplay) + a Booking form whose submit swaps the form for a
