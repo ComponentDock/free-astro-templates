@@ -89,15 +89,85 @@
   iteration 173 = `apps/vitalis`; iteration 174 = `apps/gilded`;
   iteration 175 = `apps/peony`; iteration 176 = `apps/modish`;
   iteration 177 = `apps/serenity`; iteration 178 = `apps/pulp`;
-  iteration 179 = `apps/haute`.
-- **Current template:** `apps/haute` — DONE and marked `[x]` in TEMPLATES.md (both Instylr lines — same source URL AND same demo URL).
-- **Next up (first `- [ ]`s):** 1. **Kayelux** → `terra` (3 lines: 223,
-  598, 1139), 2. **Makeupartist** → `gloss` (2 lines: 224, 1668),
-  3. **Medical Wordpress Themes** → `medora` (3 lines: 225, 1944, 2328)
+  iteration 179 = `apps/haute`; iteration 180 = `apps/terra`.
+- **Current template:** `apps/terra` — DONE and marked `[x]` in TEMPLATES.md (all three Kayelux lines — same source URL AND same demo URL).
+- **Next up (first `- [ ]`s):** 1. **Makeupartist** → `gloss` (2 lines:
+  224, 1668), 2. **Medical Wordpress Themes** → `medora` (3 lines: 225,
+  1944, 2328), 3. **Modelo** → `allure` (3 lines: 226, 1173, 1800)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-25, iteration 179 — `apps/haute`)
+## Last gates (measured 2026-12-25, iteration 180 — `apps/terra`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+17:35:58 → 18:27:56 = **52.0 min** (3,118 s) — FIRST gate attempt passed,
+never weakened or re-run:
+
+- `astro check`: **181 apps × 0 errors / 0 warnings / 0 hints** (181
+  `Result (N files)` blocks — terra `Result (29 files)` at log line 1815 —
+  zero non-zero diagnostic lines in the whole log; `packages/ui` `tsc`
+  clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2186, the run continued straight to build).
+- `npm run build`: exit 0, **181 apps built** (181 `1 page(s) built`),
+  terra 1 page → `dist/index.html` (60,546 B) rebuilt inside the gate at
+  18:16.
+- `vitest run`: **759 files, 3857/3857 passed**, coverage **100%** —
+  statements 8590/8590, branches 3613/3613, functions 3724/3724, lines
+  7939/7939, "No files with missing coverage" / 636 files fully covered,
+  Duration 542.46s (Start 18:18:53).
+
+Scoped pre-check (`npx vitest run apps/terra/src
+--coverage.include='apps/terra/src/**'`): **21/21 tests, 100% ×4**
+(statements 64/64, branches 17/17, functions 23/23, lines 62/62, "7
+files fully covered", "No files with missing coverage") — run before the
+gate AND after Prettier + a full rebuild (dist re-emitted at 17:35, every
+needle re-verified green). Five test files: Navbar 4 + Appointment 3 +
+Testimony 3 + Glyph 4 = **14 island/unit tests** plus the build-output
+test (**7 tests**); every build-output needle was pre-measured with
+scratch `terra-census.mjs`, `terra-census2.mjs` and `terra-census3.mjs`
+before the file was written — one needle failed on the first execution
+and was fixed at the root cause (`Beauty & Massage` counts 9 in the raw
+html but only 5 in the tag-stripped text — the four `alt=` values are
+attributes, not prose — so the assertion was re-scoped to the measured
+html needle), never by weakening an assertion; the `What Customers
+Saying` needle had been re-scoped to its measured `text` = 1 (the band
+label ships as an aria-label) BEFORE the first run.
+Spec `openspec/specs/template-terra/spec.md` = **15 requirements / 19
+scenarios / 15-item checklist all ticked**; `npx openspec validate
+--specs` = **181 passed / 0 failed**; `npx prettier --write apps/terra
+openspec/specs/template-terra` ran before the gate; provenance sweeps
+`grep -riE 'colorlib|kayelux' apps/terra` (excl. node_modules/dist/.astro)
+= **0 files**, over `apps/terra/dist` = **0 files**, filename sweep = **0
+files**; lockfile registers the workspace (`grep -c apps/terra
+package-lock.json` = 4). Exactly THREE islands ship (Navbar — dark toggle
+
+- mobile drawer, no persistence so the SSR export stays light;
+  AppointmentForm — the 4-field `required` form's submit → `role="status"`
+  success swap; Testimony — 3-slide prev/next wrap slider); the static
+  `Appointment.astro` shell owns the band chrome (eyebrow/h2/blurb), so the
+  heading ships as static markup. Measured export: 12 `<img>` (hero eager +
+  11 lazy), 0 preloads, **55 `<svg>` / 92 `<path>` / 6 `<circle>` / 1
+  `<rect>`** (the Mail envelope) and 18 `fill="currentColor"` brand marks;
+  45 anchors (`#home` 9 / `#about` 1 / `#gallery` 1 / `#services` 10 /
+  `#pricing` 1 / `#blog` 4 / `#contact` 6 / `#team` 12 / componentdock 1),
+  `href="#"` 0, `href="/"` 0, `target="_blank"` 0; tokens
+  `--color-primary-500:#e95b3a`, `--color-primary-600:#d14a2c`,
+  `--font-sans:"Poppins"`, `--font-display:"Prata"`, no `Inter`, no
+  `#6366f1`, `:where(.dark` ×25; entities `&amp;` 20 / `&quot;` 18 / 0
+  encoded apostrophes / 1 raw `&display=swap`; title `Terra — Beauty & Spa
+Wellness`, © bar "© 2026 Terra — Free Astro Template" + Component Dock
+  credit (1 href, `at <a` ×1 / `at<a` 0).
+
+* Gotchas: the build-output test's `count(text, …)` helper decodes
+  entities and strips tags, so attribute-borne needles (img alt text,
+  aria-labels) must be asserted against `html`/`flat`, not `text`.
+* Bookkeeping: TEMPLATES.md — "Kayelux" appears 3×, **all 3** `[x]`
+  (same source URL AND same demo URL, lines 223, 598, 1139); README →
+  2928 total · done 421 · wip 0 · todo 2507; PIPELINE.md → iteration 180.
+
+## Previous gates (measured 2026-12-25, iteration 179 — `apps/haute`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -138,30 +208,31 @@ re-measured); provenance sweeps `grep -riE 'colorlib|instylr' apps/haute`
 (excl. node_modules/dist/.astro) = **0 files**, filename sweep = **0
 files**; lockfile registers the workspace (`grep -c apps/haute
 package-lock.json` = 2). Exactly TWO islands ship (Navbar — dark toggle
-+ mobile drawer, no persistence so the SSR export stays light; Hero —
-3-slide photo slider, autoplay 6000 ms, dots `01`–`03` + prev/next wrap);
-Intro, Portfolio, Blog and Footer are static `.astro` (the reference
-wires no behaviour in them). Measured export: 11 `<img>` (10 empty alt +
-intro `alt="Fashion editorial"`), 1 preload (hero-1), 34 anchors
-(#main 1 / #home 16 / #brand 2 / #portfolio 8 / #shop 1 / #blog 4 /
-#contact 1 / componentdock 1), `href="#"` 0, `href="/"` 0,
-`target="_blank"` 0; tokens `--color-primary-500:#ff006c`,
-`#d4005c`/`#a8004a`, header `#262626`, ink `#081624`,
-`--font-sans:"Roboto"`, `--font-display:"Poppins"`, no `Inter`, no
-`#6366f1`, `:where(.dark` ×19; 15 aria-labels in document order, 21
-`aria-hidden="true"`, 14 svg roots (17 paths, 1 circle); title
-`Haute — Fashion`, © bar "© 2026 Haute — Free Astro Template" +
-Component Dock credit (1 href).
-- Gotchas: an island's SSR HTML sits AT its mount point, so the
+
+- mobile drawer, no persistence so the SSR export stays light; Hero —
+  3-slide photo slider, autoplay 6000 ms, dots `01`–`03` + prev/next wrap);
+  Intro, Portfolio, Blog and Footer are static `.astro` (the reference
+  wires no behaviour in them). Measured export: 11 `<img>` (10 empty alt +
+  intro `alt="Fashion editorial"`), 1 preload (hero-1), 34 anchors
+  (#main 1 / #home 16 / #brand 2 / #portfolio 8 / #shop 1 / #blog 4 /
+  #contact 1 / componentdock 1), `href="#"` 0, `href="/"` 0,
+  `target="_blank"` 0; tokens `--color-primary-500:#ff006c`,
+  `#d4005c`/`#a8004a`, header `#262626`, ink `#081624`,
+  `--font-sans:"Roboto"`, `--font-display:"Poppins"`, no `Inter`, no
+  `#6366f1`, `:where(.dark` ×19; 15 aria-labels in document order, 21
+  `aria-hidden="true"`, 14 svg roots (17 paths, 1 circle); title
+  `Haute — Fashion`, © bar "© 2026 Haute — Free Astro Template" +
+  Component Dock credit (1 href).
+
+* Gotchas: an island's SSR HTML sits AT its mount point, so the
   document-order markers follow the real DOM (hero h1 4733 → intro
   label 4769 → quote 4780); the split `20`/`Jan` date-badge spans must
   be asserted as `>20</span>` / `>Jan</span>` (measured ×3 each) because
   a bare `20 Jan` needle also matches the footer's three
   "20 January 2019" recent-post dates.
-- Bookkeeping: TEMPLATES.md — "Instylr" appears 2×, **both** `[x]`
+* Bookkeeping: TEMPLATES.md — "Instylr" appears 2×, **both** `[x]`
   (same source URL AND same demo URL, lines 222 and 1793); README →
-  2928 total · done 418 · wip 0 · todo 2510; PIPELINE.md → iteration
-  179.
+  2928 total · done 418 · wip 0 · todo 2510; PIPELINE.md → iteration 179.
 
 ## Previous gates (measured 2026-12-25, iteration 177 — `apps/serenity`)
 
