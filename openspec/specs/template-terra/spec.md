@@ -31,9 +31,9 @@ types (no source assets copied).
   with the three behaviours (navbar chrome, appointment form, testimony
   slider) kept as React islands.
 - **Live preview DOM analyzed:** `https://preview.colorlib.com/theme/kayelux/`
-  + stylesheet `css/style.css` (Bootstrap 5 base + custom theme); the
-  TEMPLATES.md screenshot (`kayelux-colorlib-template.jpg`) confirms the
-  visual design (light sections, terracotta accents).
+  - stylesheet `css/style.css` (Bootstrap 5 base + custom theme); the
+    TEMPLATES.md screenshot (`kayelux-colorlib-template.jpg`) confirms the
+    visual design (light sections, terracotta accents).
 - **Section order (1:1):**
   1. Navbar: logo + nav (Home, About, Gallery, Services, Pricing, Blog,
      Contact) + three social marks + dark-mode toggle.
