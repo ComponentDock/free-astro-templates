@@ -88,10 +88,10 @@
   iteration 171 = `apps/amber`; iteration 172 = `apps/locks`;
   iteration 173 = `apps/vitalis`; iteration 174 = `apps/gilded`;
   iteration 175 = `apps/peony`; iteration 176 = `apps/modish`;
-  iteration 177 = `apps/serenity`.
-- **Current template:** `apps/serenity` — DONE and marked `[x]` in TEMPLATES.md (all three Energen lines — same source URL AND same demo URL).
-- **Next up (first `- [ ]`s):** 1. **Erase** → `pulp`, 2. **Instylr** →
-  `haute`, 3. **Kayelux** → `terra`.
+  iteration 177 = `apps/serenity`; iteration 178 = `apps/pulp`.
+- **Current template:** `apps/pulp` — DONE and marked `[x]` in TEMPLATES.md (all three Erase lines — same source URL AND same demo URL).
+- **Next up (first `- [ ]`s):** 1. **Instylr** → `haute`, 2. **Kayelux** →
+  `terra`, 3. **Instylr** → `haute` (duplicate-safe: group by demo URL).
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
 ## Last gates (measured 2026-12-25, iteration 177 — `apps/serenity`)
@@ -122,33 +122,33 @@ needles unchanged). Three test files: Navbar 4 + Glyph 5 = **9
 island/unit tests** plus the build-output test (**7 tests**); every
 build-output needle was pre-measured with scratch `serenity-census.mjs`,
 `serenity-census2.mjs` and `serenity-probe-order.mjs` — two needles
-  still failed on the first execution and were fixed at the root cause
-  (the meta description ships `&amp;`-escaped in `flat`; the gallery tile
-  marker had to leave the tag-stripped order list because `alt=` text is
-  an attribute, not prose), never by weakening an assertion. Spec
-  `openspec/specs/template-serenity/spec.md` = **15 requirements / 17
-  scenarios / 12-item checklist all ticked**; `npx openspec validate
+still failed on the first execution and were fixed at the root cause
+(the meta description ships `&amp;`-escaped in `flat`; the gallery tile
+marker had to leave the tag-stripped order list because `alt=` text is
+an attribute, not prose), never by weakening an assertion. Spec
+`openspec/specs/template-serenity/spec.md` = **15 requirements / 17
+scenarios / 12-item checklist all ticked**; `npx openspec validate
 --specs` = **178 passed / 0 failed** (run after the spec commit and
-  again post-gate); `npx prettier --write apps/serenity
+again post-gate); `npx prettier --write apps/serenity
 openspec/specs/template-serenity` ran before the gate; provenance sweeps
-  `grep -riE 'colorlib|divisima|energen' apps/serenity` (excl.
-  node_modules/dist/.astro) = **0 files**, filename sweep = **0 files**;
-  lockfile registers the workspace (`grep -c apps/serenity
+`grep -riE 'colorlib|divisima|energen' apps/serenity` (excl.
+node_modules/dist/.astro) = **0 files**, filename sweep = **0 files**;
+lockfile registers the workspace (`grep -c apps/serenity
 package-lock.json` = 2). The Hero "Get in Touch" / "Contact" and
-  Pricing "Get Started" CTAs ship the repo's own cn() merge (scratch
-  `serenity-cm.mjs`, real tailwind-merge + clsx) → byte-identical to the
-  React reference's rendered class strings. Exactly ONE island ships
-  (Navbar — dark toggle persisting `serenity-theme` + mobile drawer,
-  localStorage read guarded with `typeof window !== 'undefined'` so the
-  SSR export ships light); the other eleven bands are static `.astro`.
-  Measured export: 18 `<img>` (all picsum-seeded), 0 preloads, anchors
-  #main 1 / #home 7 / #about 2 / #treatments 5 / #therapies 1 / #pricing 1
-  / #blog 4 / #contact 9, `href="#"` 0, `href="/"` 0, `target="_blank"` 0;
-  tokens `#d9bf77` ×6 / `#212529` ×5 / `#a6a6a6` / `#f8f9fa` / `#e9ecef`
-  present, `--color-primary-600:#c6a95e`, `--font-sans:"Open Sans"`,
-  `--font-display:"Prata"`, no `Inter`, no `#6366f1`, `:where(.dark` ×36;
-  title `Serenity — Spa & Beauty`, © bar "© 2026 Serenity — Free Astro
-  Template" + Component Dock credit (1 href).
+Pricing "Get Started" CTAs ship the repo's own cn() merge (scratch
+`serenity-cm.mjs`, real tailwind-merge + clsx) → byte-identical to the
+React reference's rendered class strings. Exactly ONE island ships
+(Navbar — dark toggle persisting `serenity-theme` + mobile drawer,
+localStorage read guarded with `typeof window !== 'undefined'` so the
+SSR export ships light); the other eleven bands are static `.astro`.
+Measured export: 18 `<img>` (all picsum-seeded), 0 preloads, anchors
+#main 1 / #home 7 / #about 2 / #treatments 5 / #therapies 1 / #pricing 1
+/ #blog 4 / #contact 9, `href="#"` 0, `href="/"` 0, `target="_blank"` 0;
+tokens `#d9bf77` ×6 / `#212529` ×5 / `#a6a6a6` / `#f8f9fa` / `#e9ecef`
+present, `--color-primary-600:#c6a95e`, `--font-sans:"Open Sans"`,
+`--font-display:"Prata"`, no `Inter`, no `#6366f1`, `:where(.dark` ×36;
+title `Serenity — Spa & Beauty`, © bar "© 2026 Serenity — Free Astro
+Template" + Component Dock credit (1 href).
 
 ## Previous gates (measured 2026-12-25, iteration 176 — `apps/modish`)
 
