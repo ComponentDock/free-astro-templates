@@ -322,13 +322,13 @@ the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — "Modish" wordmark, search form (submit prevented), account/cart links, seven-link Primary strip with the New tag, mobile drawer (island)
-- [ ] Hero carousel — "New Arrivals"/"denim jackets" slide one, Discover + Add to Cart CTAs, price badge, counter, dots, 6 s autoplay (island)
-- [ ] Feature strip — Fast Secure Payments / Premium Products (highlighted) / Free & fast Delivery
-- [ ] Latest products — heading + six cards with prices, New/ON SALE tags, inert hover actions
-- [ ] Top selling — eight filter pills (aria-pressed), first eight products, Load More, category filtering (island)
-- [ ] Promo banner — New badge, New Arrivals eyebrow, "Striped Shirts", Shop Now CTA
-- [ ] Footer — wordmark, About + payment marks, Questions ×11, Latest Posts ×2, Contact rows, seven socials, © bar
-- [ ] Page composition — banner/main/contentinfo landmarks, title "Modish — Fashion Store"
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — "Modish" wordmark, search form (submit prevented), account/cart links, seven-link Primary strip with the New tag, mobile drawer (island)
+- [x] Hero carousel — "New Arrivals"/"denim jackets" slide one, Discover + Add to Cart CTAs, price badge, counter, dots, 6 s autoplay (island)
+- [x] Feature strip — Fast Secure Payments / Premium Products (highlighted) / Free & fast Delivery
+- [x] Latest products — heading + six cards with prices, New/ON SALE tags, inert hover actions
+- [x] Top selling — eight filter pills (aria-pressed), first eight products, Load More, category filtering (island)
+- [x] Promo banner — New badge, New Arrivals eyebrow, "Striped Shirts", Shop Now CTA
+- [x] Footer — wordmark, About + payment marks, Questions ×11, Latest Posts ×2, Contact rows, seven socials, © bar
+- [x] Page composition — banner/main/contentinfo landmarks, title "Modish — Fashion Store"

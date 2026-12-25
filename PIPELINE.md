@@ -87,11 +87,86 @@
   iteration 169 = `apps/bloom`; iteration 170 = `apps/sienna`;
   iteration 171 = `apps/amber`; iteration 172 = `apps/locks`;
   iteration 173 = `apps/vitalis`; iteration 174 = `apps/gilded`;
-  iteration 175 = `apps/peony`.
-- **Current template:** `apps/peony` — DONE and marked `[x]` in TEMPLATES.md (both Camille lines — same source URL AND same demo URL).
+  iteration 175 = `apps/peony`; iteration 176 = `apps/modish`.
+- **Current template:** `apps/modish` — DONE and marked `[x]` in TEMPLATES.md (all three Divisima lines — same source URL AND same demo URL).
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-24, iteration 175 — `apps/peony`)
+## Last gates (measured 2026-12-25, iteration 176 — `apps/modish`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+00:18:05 → 01:27:49 ≈ **69.7 min** — FIRST gate attempt passed, never
+weakened or re-run:
+
+- `astro check`: **177 apps × 0 errors / 0 warnings / 0 hints** (modish
+  `Result (20 files)` 0/0/0 at 00:38:20; 177 `Result (` blocks, zero
+  non-zero diagnostic lines in the whole log).
+- `eslint .`: exit 0 with no diagnostics (`> eslint .` at log line 2139,
+  the run continued straight to build).
+- `npm run build`: exit 0, **177 apps built** (177 `1 page(s) built`),
+  modish 1 page → `dist/index.html` (48,897 B) at 01:05:28.
+- `vitest run`: **745 files, 3787/3787 passed**, coverage **100%** —
+  statements 8424/8424, branches 3562/3562, functions 3655/3655, lines
+  7781/7781, "No files with missing coverage" / 621 files fully covered
+  and 1 empty file skipped, Duration 899.51s.
+
+Scoped pre-check (`npx vitest run apps/modish
+--coverage.include='apps/modish/src/**'`): **23/23 tests, 100% ×4**
+(statements 60/60, branches 25/25, functions 26/26, lines 55/55, "5
+files fully covered", "No files with missing coverage") — run before
+the gate AND again after Prettier + the rebuild (same dist census,
+48,890 chars); five test files: Navbar 5 + Hero 3 + TopSelling 4 +
+Glyph 5 = **17 island/unit tests** plus the build-output test (**6
+tests**), all green on the first execution of the final file (every
+build-output needle pre-measured with scratch `modish-census.mjs` +
+`modish-probe5.mjs` before it was written). Spec
+`openspec/specs/template-modish/spec.md` = **10 requirements / 16
+scenarios / 10-item checklist all ticked**; `npx openspec validate
+--specs` = **177 passed / 0 failed** (run after the spec commit,
+pre-gate); `npx prettier --write apps/modish
+openspec/specs/template-modish` ran before the gate (no changes
+needed); provenance sweeps `grep -riE 'colorlib|divisima' apps/modish`
+(excl. node_modules/dist/.astro) = **0 files**, filename sweep for
+`colorlib`/`divisima` = **0 files**; lockfile registers the workspace
+(`grep -c apps/modish package-lock.json` = 2). The static Banner "Shop
+Now" CTA ships the repo's own cn() merge (scratch `modish-cm.mjs`, real
+tailwind-merge + clsx) → byte-identical to the React reference's
+rendered class string.
+
+Iteration 176 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class — the reference
+declares `dark:` classes but ships NO toggle (nothing flips them:
+`localStorage` = 0, no head script, 2 inline scripts = island loader +
+runtime polyfill); title `Modish — Fashion Store`; THREE
+`<astro-island client="load">` (Navbar / Hero / TopSelling, all
+`props="{}"` + `component-export="default"`) shipping SSR defaults
+(Navbar closed: `aria-expanded="false"`, `Open menu`, Menu glyph
+`M4 5h16`, no `Mobile` nav, search form in place with the
+"Search on modish ...." placeholder; Hero slide 1 `denim jackets`,
+`Offer: from $29`, `Slide 1 of 2`, `aria-current` true/false ×1 each;
+TopSelling 8 pills all `aria-pressed="false"`, first eight products,
+Load More present, `Knit Jumper`/`Ribbed Leggings` 0); 1 `<header>` /
+1 `<main>` / 1 `<footer id="contact">` / 3 `<nav>` (Primary + the two
+footer columns); 5 `<section>` with ids home, features, latest,
+top-selling, banner; headings 1 h1 (`denim jackets`) + 10 h2 + 14 h3
+(6 latest + the 8 server-rendered top sellers); 16 photos (hero slide
+
+- 6 latest + 8 top + banner) with 9 `rel="preload"` (Astro preloads the
+  islands' SSR'd images → 25 `modish-*` seed occurrences), 0 lazy (the
+  reference ships none); SVG census 30 roots, 54 paths, 4 circles
+  (island Search + User, Truck wheels), 6 rects (Lock, 4 CreditCards,
+  Instagram), 3 lines + 1 polygon (social marks), 2 `fill="currentColor"`
+  (Pinterest + Tumblr); entities: 1 `&amp;` ("Free & fast Delivery"), 18
+  `&quot;` (island opts JSON ×6 ×3), 0 `&#39;`/`&apos;`/`&#x27;`, 1 raw
+  `&display=swap`; anchors #home 25 / #latest 4 / #top-selling 4 /
+  #banner 2 / `href="#"` 0 / `target="_blank"` 0 (nothing links
+  `#features`/`#contact` — the reference's own shape, kept byte-identical);
+  brand tokens `#f51167` ×5 / `#ec105a` ×2 / `#f96790` ×2 / `#414141` ×3 /
+  `#282828` / `#f0f0f0` / `#f8f8f8` / `#ebebeb` / `#50e550` / `#8f8f8f`
+  present, `--color-coal:#111` (the minifier shortens #111111 → #111 —
+  asserted as measured), `--color-mist:#8f8f8f`,
+  `--color-primary-400:#f53e84`, `--font-sans:"Josefin Sans"`, no
+  `Inter`, no `#6366f1`, `:where(.dark` ×29; built CSS 31,352 B.
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -14381,14 +14456,14 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Divisima** → `apps/modish` (react demo: componentdock-demo-modish.surge.sh)
-2. **Energen** → `apps/serenity` (react demo: componentdock-demo-serenity.surge.sh)
-3. **Erase** → `apps/pulp` (react demo: componentdock-demo-pulp.surge.sh)
+1. **Energen** → `apps/serenity` (react demo: componentdock-demo-serenity.surge.sh)
+2. **Erase** → `apps/pulp` (react demo: componentdock-demo-pulp.surge.sh)
+3. **Instylr** → `apps/haute` (react demo: componentdock-demo-haute.surge.sh)
 
-2,521 entries not started (README status: total 2928 · done 407 ·
-wip 0 · todo 2521 — measured from `node scripts/readme-status.mjs`
-after marking Camille (peony) done; it is the one-pass duplicate case:
-lines 215 AND 980 both flipped `[x]` because they share the source URL
+2,518 entries not started (README status: total 2928 · done 410 ·
+wip 0 · todo 2518 — measured from `node scripts/readme-status.mjs`
+after marking Divisima (modish) done; it is the three-pass duplicate case:
+lines 217, 1649 AND 1783 all flipped `[x]` because they share the source URL
 AND the demo URL — same app, so the "first `- [ ]`" cannot point at an
 already-built template). Duplicate source entries are synced in
 ONE pass now: entries with the same ColorLib source URL AND the same
@@ -14427,12 +14502,12 @@ AND `shave` [ ] — `apps/shave` does not exist yet).
   link (peony: 9 `<img>`, 10 `peony-*` seed occurrences, and
   `loading="lazy"` only on the static gallery tiles).
 - **Three-island precedent (`apps/peony`):** Navbar (dark flip + drawer)
-  + a genuinely stateful Hero carousel (prev/next + "n / 2" counter + 6 s
-  autoplay) + a Booking form whose submit swaps the form for a
-  `role="status"` confirmation — the surrounding bands are static and
-  ship zero JS. Its © bar adapts the reference's stack word to this repo
-  ("Free React Template" → "Free Astro Template" — recreation chrome, not
-  source copy; recorded in the spec before implementation).
+  - a genuinely stateful Hero carousel (prev/next + "n / 2" counter + 6 s
+    autoplay) + a Booking form whose submit swaps the form for a
+    `role="status"` confirmation — the surrounding bands are static and
+    ship zero JS. Its © bar adapts the reference's stack word to this repo
+    ("Free React Template" → "Free Astro Template" — recreation chrome, not
+    source copy; recorded in the spec before implementation).
 - **Dark-first designs ship `<html lang="en" class="dark">`** and the
   inline head script REMOVES the class for a stored light choice
   (`localStorage.getItem('<app>-dark') === '0'`) — the React SPA adds the
