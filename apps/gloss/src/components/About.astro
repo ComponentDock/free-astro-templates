@@ -1,0 +1,38 @@
+---
+// About — the cream "Professional makeup" band: eyebrow "Best makeup
+// services" and four service cards (first-letter roundel, name, "From $"
+// price). Static `.astro`: the reference wires no behaviour here.
+const services = [
+  { name: 'Daily makeup', price: 'From $20.0' },
+  { name: 'Wedding makeup', price: 'From $50.0' },
+  { name: 'Event makeup', price: 'From $30.0' },
+  { name: 'Creative Makeup', price: 'From $70.0' },
+] as const
+---
+
+<section id="about" class="bg-cream py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-brand">
+        Best makeup services
+      </p>
+      <h2 class="mt-4 font-display text-3xl text-ink sm:text-4xl dark:text-white">
+        Professional makeup
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((service) => (
+        <article class="group rounded-2xl bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-md dark:bg-gray-900">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+            <span aria-hidden="true" class="font-display text-xl">
+              {service.name.charAt(0)}
+            </span>
+          </div>
+          <h3 class="mt-6 font-display text-lg text-ink dark:text-white">{service.name}</h3>
+          <p class="mt-2 text-sm font-semibold text-brand">{service.price}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

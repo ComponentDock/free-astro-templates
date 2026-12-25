@@ -55,7 +55,7 @@ typography, and content types (no source assets copied).
      tiles with hover actions (Add to Cart / Keep an eye / Love this) +
      "View all products" pill.
   8. CTA (`#contact`): "Limited time offer" / "Book online for 20% discount"
-     + the "Get a quote" booking form.
+     - the "Get a quote" booking form.
   9. Footer: brand + blurb + social marks / Contact rows / "Follow us on
      @gloss" + © bar + Component Dock credit.
 - **Design tokens extracted from `css/style.css`:**
@@ -170,8 +170,7 @@ post cards.
 - **GIVEN** the page is rendered
 - **WHEN** the tips section is displayed
 - **THEN** it SHALL show the heading "Makeup artist tips"
-- **AND** it SHALL render at least three post cards (Rosie Chapman, Jun 15,
-  2020)
+- **AND** it SHALL render at least three post cards (Rosie Chapman, Jun 15, 2020)
 
 ### Requirement: Beauty products
 

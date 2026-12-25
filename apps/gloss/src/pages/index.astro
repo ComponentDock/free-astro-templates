@@ -1,0 +1,57 @@
+---
+/**
+ * Page shell — one Google Fonts link (Spartan fills `--font-sans`, Playfair
+ * Display fills `--font-display` for every heading), the static document
+ * title and the section composition. The page ships the reference's default
+ * state: light, with NO head theme script — the Navbar island flips `.dark`
+ * on the client, so the exported HTML has no `dark` class. Exactly TWO
+ * React islands ship: Navbar (dark-mode toggle + mobile drawer) and
+ * BookingForm (the booking form's submit → success swap). Hero, About,
+ * Services, Projects, Blog, Shop, the CTA shell and the Footer are static
+ * `.astro` — the reference wires no behaviour in them, so islanding them
+ * would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Services from '../components/Services.astro'
+import Projects from '../components/Projects.astro'
+import Blog from '../components/Blog.astro'
+import Shop from '../components/Shop.astro'
+import Cta from '../components/Cta.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Gloss — Makeup Artist Portfolio Template'
+const description =
+  'Gloss — a makeup artist portfolio template. Professional makeup, wedding looks and beauty tips from a working artist.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spartan:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-950">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <About />
+      <Services />
+      <Projects />
+      <Blog />
+      <Shop />
+      <Cta />
+    </main>
+    <Footer />
+  </body>
+</html>

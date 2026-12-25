@@ -1,0 +1,25 @@
+---
+// Cta — the maroon "Book online for 20% discount" band: the static left
+// column (eyebrow, h2, blurb) and the "Get a quote" booking form card,
+// which is the only part with behaviour (the island swaps the form for the
+// thank-you status on submit). Static shell + island split keeps the chrome
+// JS-free.
+import BookingForm from './BookingForm'
+---
+
+<section id="contact" class="bg-maroon py-20">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-brand">Limited time offer</p>
+      <h2 class="mt-4 font-display text-3xl text-white sm:text-4xl">
+        Book online for <span class="text-brand">20% discount</span>
+      </h2>
+      <p class="mt-5 max-w-md text-sm leading-relaxed text-white/75">
+        Reserve your appointment today and enjoy a 20% discount on your first professional makeup
+        session. Choose the service that fits your occasion and we'll take care of the rest.
+      </p>
+    </div>
+
+    <BookingForm client:load />
+  </div>
+</section>

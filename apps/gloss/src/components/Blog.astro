@@ -1,0 +1,71 @@
+---
+// Blog — the "Makeup artist tips" band: eyebrow "From the blog" and three
+// post cards (seeded photo, author/date meta with User + CalendarDays
+// marks, title). Static `.astro`: the reference wires no behaviour here.
+import Icon from './Icon.astro'
+import { calendarDaysPaths, calendarDaysRects, userCircles, userPaths } from './glyphs'
+
+const posts = [
+  {
+    title: "Tips From Makeup Artists You've Never Heard",
+    author: 'Rosie Chapman',
+    date: 'Jun 15, 2020',
+    seed: 'gloss-blog-1',
+  },
+  {
+    title: 'Everything I Learned From A Professional Makeup Artist',
+    author: 'Rosie Chapman',
+    date: 'Jun 15, 2020',
+    seed: 'gloss-blog-2',
+  },
+  {
+    title: '10 Makeup-Artist Tips That Surprised (and Delighted) Us',
+    author: 'Rosie Chapman',
+    date: 'Jun 15, 2020',
+    seed: 'gloss-blog-3',
+  },
+] as const
+---
+
+<section id="blog" class="bg-cream py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-brand">From the blog</p>
+      <h2 class="mt-4 font-display text-3xl text-ink sm:text-4xl dark:text-white">
+        Makeup artist tips
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {posts.map((post) => (
+        <article class="overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md dark:bg-gray-900">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/640/400`}
+            alt={post.title}
+            class="aspect-[8/5] w-full object-cover"
+            loading="lazy"
+          />
+          <div class="p-6">
+            <div class="flex items-center gap-4 text-xs text-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <Icon paths={userPaths} circles={userCircles} class="h-3.5 w-3.5 text-brand" />
+                {post.author}
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <Icon
+                  paths={calendarDaysPaths}
+                  rects={calendarDaysRects}
+                  class="h-3.5 w-3.5 text-brand"
+                />
+                {post.date}
+              </span>
+            </div>
+            <h3 class="mt-4 font-display text-lg leading-snug text-ink dark:text-white">
+              {post.title}
+            </h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

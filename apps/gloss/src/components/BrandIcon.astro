@@ -1,0 +1,17 @@
+---
+// BrandIcon — the static twin of the island's BrandIcon.tsx: same
+// brand-paths.ts source of truth, rendered as plain SVG markup (no React,
+// no JS) for the footer's social row.
+import { brandPaths, type BrandName } from './brand-paths'
+
+interface Props {
+  name: BrandName
+  class?: string
+}
+
+const { name, class: className = 'h-5 w-5' } = Astro.props
+---
+
+<svg viewBox="0 0 24 24" class={className} fill="currentColor" aria-hidden="true">
+  <path d={brandPaths[name]} />
+</svg>

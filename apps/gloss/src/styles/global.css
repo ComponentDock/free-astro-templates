@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island) — Tailwind v4
+   default is prefers-color-scheme; the reference toggles a `.dark` class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference stylesheet: brand pink
+   #e65783, deep pink #cf3f6d, soft pink #fceef3, dark maroon #200204, ink
+   #111111, muted #888888, cream #f8f2f2 — all re-declared 1:1, plus the
+   identical `--color-primary-50…900` pink scale so the shared ui primary
+   variants resolve to the brand. Type: "Spartan" body (`--font-sans`) +
+   "Playfair Display" display (`--font-display`) in one Google Fonts link
+   (Spartan:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600). */
+@theme static {
+  /* Gloss brand palette — measured from the reference design
+     (css/style.css): brand pink #e65783 (buttons, headings, accents), deep
+     #cf3f6d, soft #fceef3, dark maroon #200204 / ink #111111, muted
+     #888888, cream #f8f2f2. */
+  --color-brand: #e65783;
+  --color-brand-deep: #cf3f6d;
+  --color-brand-soft: #fceef3;
+  --color-maroon: #200204;
+  --color-ink: #111111;
+  --color-muted: #888888;
+  --color-cream: #f8f2f2;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants resolve
+     to the pink brand. */
+  --color-primary-50: #fdf0f4;
+  --color-primary-100: #fbe0e9;
+  --color-primary-200: #f8c2d4;
+  --color-primary-300: #f294b2;
+  --color-primary-400: #ec5f8f;
+  --color-primary-500: #e65783;
+  --color-primary-600: #d2386a;
+  --color-primary-700: #b32657;
+  --color-primary-800: #93214a;
+  --color-primary-900: #7a1f40;
+
+  /* Original fonts: "Spartan" (sans — headings/body), "Playfair Display"
+     (display) via Google Fonts. */
+  --font-sans: 'Spartan', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+}

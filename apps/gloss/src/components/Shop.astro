@@ -1,0 +1,81 @@
+---
+// Shop — the "Beauty products" band: eyebrow "Shop the collection", four
+// product tiles with the three hover action buttons (Add to Cart / Keep an
+// eye / Love this — static, CSS hover only, as in the reference) and the
+// outline "View all products" pill (shared ButtonLink outline variant,
+// class string computed with the repo's own cn()). Static `.astro`: the
+// reference wires no behaviour here.
+import Icon from './Icon.astro'
+import { eyeCircles, eyePaths, heartPaths, shoppingBagPaths } from './glyphs'
+
+const products = [
+  { name: 'Leather shopper bag', price: '$49.00', seed: 'gloss-shop-1' },
+  { name: 'Leather shopper bag', price: '$49.00', seed: 'gloss-shop-2' },
+  { name: 'Leather shopper bag', price: '$49.00', seed: 'gloss-shop-3' },
+  { name: 'Leather shopper bag', price: '$49.00', seed: 'gloss-shop-4' },
+] as const
+
+interface ShopAction {
+  label: (name: string) => string
+  paths: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string; fill?: string }[]
+}
+
+const actions: ShopAction[] = [
+  { label: (name) => `Add ${name} to cart`, paths: shoppingBagPaths },
+  { label: (name) => `Keep an eye on ${name}`, paths: eyePaths, circles: eyeCircles },
+  { label: (name) => `Love ${name}`, paths: heartPaths },
+]
+
+// cn('…base…', outline, 'h-10 px-4 text-sm', 'rounded-full px-8 uppercase tracking-widest')
+const viewAllClasses =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 text-sm rounded-full px-8 uppercase tracking-widest'
+---
+
+<section id="shop" class="bg-white py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-brand">Shop the collection</p>
+      <h2 class="mt-4 font-display text-3xl text-ink sm:text-4xl dark:text-white">
+        Beauty products
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {products.map((product) => (
+        <article class="group overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md dark:bg-gray-900">
+          <div class="relative overflow-hidden">
+            <img
+              src={`https://picsum.photos/seed/${product.seed}/480/560`}
+              alt={product.name}
+              class="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div class="absolute inset-x-0 bottom-0 flex justify-center gap-2 bg-gradient-to-t from-maroon/70 to-transparent p-4 opacity-0 transition-opacity group-hover:opacity-100">
+              {actions.map((action) => (
+                <button
+                  type="button"
+                  aria-label={action.label(product.name)}
+                  class="rounded-full bg-white p-2 text-ink transition-colors hover:bg-brand hover:text-white"
+                >
+                  <Icon paths={action.paths} circles={action.circles ?? []} class="h-4 w-4" />
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="p-5 text-center">
+            <p class="text-xs uppercase tracking-widest text-muted">Palettes</p>
+            <h3 class="mt-2 font-display text-base text-ink dark:text-white">{product.name}</h3>
+            <p class="mt-1 text-sm font-semibold text-brand">{product.price}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a href="#shop" class={viewAllClasses}>
+        View all products
+      </a>
+    </div>
+  </div>
+</section>
