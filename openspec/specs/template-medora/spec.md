@@ -304,39 +304,39 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx astro check` clean for `apps/medora` (0 errors / 0 warnings /
+- [x] `npx astro check` clean for `apps/medora` (0 errors / 0 warnings /
       0 hints)
-- [ ] `npx eslint .` exits 0 with no diagnostics
-- [ ] `npx vitest run` passes with 100% statements/branches/functions/
+- [x] `npx eslint .` exits 0 with no diagnostics
+- [x] `npx vitest run` passes with 100% statements/branches/functions/
       lines on `apps/medora/src/**` (island code instrumented; `.astro`
       files verified by `astro check` + the build-output test)
-- [ ] `npm run build` succeeds (`apps/medora/dist/` produced) and the
+- [x] `npm run build` succeeds (`apps/medora/dist/` produced) and the
       build-output test asserts the exported HTML: title, landmarks,
       section order, both islands' SSR default states, seeded photos,
       anchor map, tokens and the Component Dock footer credit
-- [ ] `npx openspec validate --specs` passes
-- [ ] Utility bar shows phone + appointment link + decorative search;
+- [x] `npx openspec validate --specs` passes
+- [x] Utility bar shows phone + appointment link + decorative search;
       header sticky white with all six links, active underline, mobile
       menu opens/closes and closes on link click
-- [ ] Hero shows full-width photo, dark overlay caption ("Quality Care" /
+- [x] Hero shows full-width photo, dark overlay caption ("Quality Care" /
       "Your Health Is Our Priority."), blue "Learn More" that scrolls to
       departments; hover → `#1464cc`
-- [ ] Feature bar renders 4 tiles with icons and subtexts, anchor-scrolls
-- [ ] Welcome text+photo, Departments 3-col grid (6 cards), Doctors grid
+- [x] Feature bar renders 4 tiles with icons and subtexts, anchor-scrolls
+- [x] Welcome text+photo, Departments 3-col grid (6 cards), Doctors grid
       (4 cards), Facilities text+photo + "Schedule a Visit"
-- [ ] Appointment form validates (name/email/phone/department/message),
+- [x] Appointment form validates (name/email/phone/department/message),
       success state resets the form, clinic details alongside
-- [ ] Footer dark navy with wordmark, social roundels, three link
+- [x] Footer dark navy with wordmark, social roundels, three link
       columns, © bar and the Component Dock credit
-- [ ] Fidelity: utility bar → header → hero overlay caption → feature bar
+- [x] Fidelity: utility bar → header → hero overlay caption → feature bar
       → welcome → departments → doctors → facilities → appointment →
       footer matches the reference order; system sans-serif, `#1a73e8`
       accent, `#1464cc` hover, caps headings, picsum placeholders seeded
       `medora-<slug>`, no copied assets
-- [ ] TEMPLATES.md: mark ALL THREE copies (lines 225, 1944, 2328 —
+- [x] TEMPLATES.md: mark ALL THREE copies (lines 225, 1944, 2328 —
       Medical Wordpress Themes) `[x]`
-- [ ] `npm install` at root before committing (lockfile registers
+- [x] `npm install` at root before committing (lockfile registers
       `apps/medora`)
-- [ ] No references to the source site (name, domain or URL) in any app
+- [x] No references to the source site (name, domain or URL) in any app
       file or filename — provenance stays in this spec, TEMPLATES.md and
       the PR

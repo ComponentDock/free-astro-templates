@@ -90,15 +90,136 @@
   iteration 175 = `apps/peony`; iteration 176 = `apps/modish`;
   iteration 177 = `apps/serenity`; iteration 178 = `apps/pulp`;
   iteration 179 = `apps/haute`; iteration 180 = `apps/terra`; iteration 181
-  = `apps/gloss`.
-- **Current template:** `apps/gloss` — DONE and marked `[x]` in TEMPLATES.md (both Makeupartist lines — same source URL AND same demo URL).
-- **Next up (first `- [ ]`s):** 1. **Medical Wordpress Themes** → `medora`
-  (3 lines: 225, 1944, 2328), 2. **Modelo** → `allure` (3 lines: 226,
-  1173, 1800), 3. **Modist** → `couture` (3 lines: 227, 1671, 1801)
+  = `apps/gloss`; iteration 182 = `apps/medora`.
+- **Current template:** `apps/medora` — DONE and marked `[x]` in TEMPLATES.md (all three
+  Medical Wordpress Themes lines — same source URL AND same demo URL).
+- **Next up (first `- [ ]`s):** 1. **Modelo** → `allure` (3 lines: 226,
+  1173, 1800), 2. **Modist** → `couture` (3 lines: 227, 1671, 1801), 3. **Muscle** → `pump` (3 lines: 228, 461, 1948)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-25, iteration 181 — `apps/gloss`)
+## Last gates (measured 2026-12-25, iteration 182 — `apps/medora`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+22:23:58 → 23:24:19 = **60.4 min** (3,621 s) — FIRST gate attempt passed,
+never weakened or re-run:
+
+- `astro check`: **183 apps × 0 errors / 0 warnings / 0 hints** (183
+  `Result (N files)` blocks — medora `Result (23 files)` at log line 1143 —
+  zero non-zero diagnostic lines in the whole log; `packages/ui` `tsc`
+  clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2210, the run continued straight to build).
+- `npm run build`: exit 0, **183 apps built** (183 `1 page(s) built`),
+  medora 1 page → `dist/index.html` (34,553 B) rebuilt inside the gate at
+  23:09:50.
+- `vitest run`: **767 files, 3893/3893 passed**, coverage **100%** —
+  statements 8707/8707, branches 3660/3660, functions 3763/3763, lines
+  8052/8052, "No files with missing coverage" / 646 files fully covered +
+  1 empty file skipped (vitest `Start` 23:15).
+
+Scoped pre-check (`npx vitest run apps/medora/src
+--coverage.include='apps/medora/src/**'`): **4 files, 18/18 tests, 100% ×4**
+(statements 70/70, branches 30/30, functions 20/20, lines 68/68, "4 files
+fully covered", "No files with missing coverage") — run before the gate
+AND again after Prettier + a full rebuild (dist byte-identical, 34,553 B).
+Four test files: Navbar 4 + AppointmentForm 5 + Glyph 3 = **12
+island/unit tests** plus the build-output test (**6 tests**); every
+build-output needle was pre-measured with scratch `medora-census.mjs` +
+`medora-census2.mjs` before the file was written — the suite passed
+**18/18 on the first execution of the final file**, zero needle
+corrections. ONE root-cause fix before the gate: `astro check` reported
+1 hint — `z.string().email()` is deprecated in zod 4 — and the schema was
+switched to `z.email('Please enter a valid email')` (same message, same
+behaviour), taking the app to 0/0/0; the assertion was never weakened.
+Spec `openspec/specs/template-medora/spec.md` = **11 requirements / 14
+scenarios / 15-item checklist all ticked**; `npx openspec validate
+--specs` = **183 passed / 0 failed**; `npx prettier --write apps/medora
+openspec/specs/template-medora` ran before the gate; provenance sweeps
+`grep -riE 'colorlib|wordpress|healthflex|medicus' apps/medora` (excl.
+node_modules/dist/.astro) = **0 files**, over `apps/medora/dist` = **0
+files**, filename sweep = **0 files**; lockfile registers the workspace
+(`grep -c apps/medora package-lock.json` = 2). Exactly TWO islands ship —
+**Navbar** (sticky white header, "Medora" wordmark → `#home`, six caps
+links with `aria-current="page"` on Home, label-only hamburger →
+full-screen drawer that closes on link click; NO dark toggle — the
+reference declares the `.dark` variant but ships none, so no storage read
+and no head script exist) and **AppointmentForm** (the zod-validated
+five-field form: name / email / phone / department select / message →
+per-field error `<p>`s with `aria-describedby`, valid submit →
+`role="status"` thank-you + reset; SSR ships the untouched form). Static
+`.astro`: UtilityBar (decorative search + emergency line), Hero, the
+4-tile gradient FeatureBar, Welcome, Departments (6 cards), Doctors
+(4 cards), Facilities, the Appointment chrome (heading, blurb, Clinic
+Information column) and the Footer. The two static pill CTAs (hero "Learn
+More", facilities "Schedule a Visit") ship class strings computed with
+the repo's own `cn()` (scratch `medora-cm.mjs`) byte-identical to the
+React reference's `cn()` results; the Navbar island imports the real
+`cn` from `packages/ui`.
+
+Iteration 182 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (no toggle exists —
+`localStorage` = 0, no head script, 2 inline scripts = island loader +
+runtime polyfill); title `Medora — Medical Clinic Template`; the meta
+description names the Astro stack (replication.md paraphrase);
+`<body class="flex min-h-screen flex-col bg-white font-sans text-ink">`;
+**1 `<header>` / 1 `<main>` / 1 `<footer>` / 3 `<nav>`** (the island's
+`aria-label="Primary"` bar + the footer's Quick links + Departments);
+**7 `<section>`s** with ids `home`, `about`, `departments`, `doctors`,
+`facilities`, `appointment` in document order (the quick-access band
+carries `aria-label="Quick access"` instead of an id, as in the
+reference); band markers in order (Emergency Line → Quality Care → The
+Backbone of Our Clinic → Welcome to Medora Clinic → Our Departments →
+Meet Our Doctors → Modern Medical Facilities → Clinic Information → the
+credit line); 16 aria-labels asserted in document order (Top utility bar,
+Primary, Open menu, Hero, Quick access, About, Departments, Doctors,
+Facilities, Appointment, Facebook, X, Instagram, LinkedIn, Quick links,
+Departments); headings **1 h1** ("Quality Care") + **5 h2** + **15 h3**
+(6 departments + 4 doctors + Clinic Information + 4 footer widgets);
+TWO `<astro-island client="load">` (Navbar / AppointmentForm, both
+`props="{}"` + `component-export="default"`) shipping SSR defaults
+(Navbar: `aria-label="Open menu"` ×1, `Close menu` 0, `Mobile menu` 0,
+`aria-expanded` 0/0 — the reference's button is label-only; form:
+`noValidate` ×1, 4 `<input>` (utility search + 3 fields), 1 `<select>`
+with `selected=""` placeholder, 1 `<textarea>`, 6 `<label>`/`sr-only`,
+7 `<option>`, `aria-invalid="false"` ×5, `role="status"` 0,
+`aria-current="page"` ×1, submit button with the exact shared Button
+`size="lg"` class + `w-full sm:w-auto`); **7 photos + 7
+`picsum.photos/seed/medora-*` seeds** in order (hero, clinic,
+doctor-1..4, facility), **0 `loading="lazy"` / 0 preloads** (the
+reference ships none), no local assets / background-image; anchors
+`#home` 8 / `#about` 2 / `#departments` 11 / `#doctors` 3 /
+`#appointment` 5 / `tel:+155****9005` ×2 / `mailto:hello@medora.clinic`
+×2 / componentdock 1, `href="#"` 0, `href="/" 0`, `target="_blank"` 0;
+credit `More templates at <a href="https://www.componentdock.com/"` ×1
+with the reference's space (`at<a` = 0), © bar "© 2026 Medora. All
+rights reserved." (year resolved at build time); geometry **25 `<svg>` /
+53 `<path>` / 10 `<circle>` / 3 `<rect>`** (Search, UserSearch, Smile,
+Ambulance, MapPin, Clock dots + the CalendarCheck frame and two Mail
+envelopes through `rects`, all live in static markup) and 4
+`fill="currentColor"` brand marks; entities `&amp;` ×1 ("Fees &amp;
+Insurance"), `&quot;` ×12 (two islands' opts JSON), 0 encoded apostrophes
+("We've" ships raw), no `&display=swap` (no font request at all —
+externals exactly {picsum.photos, www.componentdock.com}); tokens
+`#1a73e8` ×2 / `#1464cc` ×2 / `#111827` ×3 / `#374151` / `#4b5563` /
+`#f5f6f7` / `#0f1b2d`, gradient `#0c65ae` / `#3a9ef3` / `#6cb4f2`,
+`--font-sans` system stack (`ui-sans-serif` ×1), no `Inter`, no
+`#6366f1`, `:where(.dark` ×16 compiled (from the shared ui components'
+`dark:` utilities registered via `@source` — nothing in the page
+toggles it), built CSS 26,070 B.
+
+- Gotchas: `z.string().email()` deprecation hint (zod 4) — fixed at the
+  root cause with `z.email(...)` to keep `astro check` at 0 hints; the
+  build-output test's `count(text, …)` helper decodes entities and strips
+  tags, so attribute-borne needles (aria-labels, alt text) must be
+  asserted against `html`/`flat`, not `text`.
+- Bookkeeping: TEMPLATES.md — "Medical Wordpress Themes" appears 3×,
+  **all 3** `[x]` (same source URL AND same demo URL, lines 225, 1944,
+  2328); README → 2928 total · done 426 · wip 0 · todo 2502; PIPELINE.md
+  → iteration 182.
+
+## Previous gates (measured 2026-12-25, iteration 181 — `apps/gloss`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
