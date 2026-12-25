@@ -1,0 +1,51 @@
+---
+/** Page shell — one Google Fonts link (Poppins fills `--font-sans`,
+ * Abril Fatface fills `--font-display` for the wordmark, overlay logo
+ * and footer logo), the static document title and the section
+ * composition. The page ships the reference's default state: the
+ * fullscreen overlay CLOSED — the Menu island owns that behaviour on the
+ * client. Exactly ONE React island ships: Menu (header hamburger +
+ * overlay open/close + body scroll lock). Hero, EditorialList and the
+ * Footer chrome are static `.astro` — the reference wires no other
+ * behaviour, so islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Menu from '../components/Menu'
+import Hero from '../components/Hero.astro'
+import EditorialList from '../components/EditorialList.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Pulp — Magazine'
+const description =
+  'Pulp — a free magazine & fashion editorial template with a fullscreen nav overlay, an image-filled hero wordmark, eleven alternating article rows, and a dark four-widget footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@100;200;300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-ink transition-colors dark:bg-gray-950 dark:text-white">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <Menu client:load />
+    <main id="main" class="flex-1">
+      <Hero />
+      <EditorialList />
+    </main>
+    <Footer />
+  </body>
+</html>

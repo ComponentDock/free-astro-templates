@@ -1,0 +1,31 @@
+---
+/** Hero (`#home`, static): the full-height band running the reference's
+ * 20s background-color cycle (`animate-hero-cycle` token) under a seeded
+ * 1920×1080 photo at 25% opacity, the "Magazine" eyebrow, the giant
+ * image-filled "Pulp" wordmark (`bg-clip-text` + inline background-image
+ * from a seeded picsum texture) and the "UK Edition" label. No behaviour
+ * — the reference wires none — so this ships as static markup.
+ */
+---
+
+<section
+  id="home"
+  aria-label="Magazine hero"
+  class="animate-hero-cycle relative flex min-h-screen items-center justify-center overflow-hidden"
+>
+  <img
+    src="https://picsum.photos/seed/pulp-hero-bg/1920/1080"
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover opacity-25"
+  />
+  <div class="relative px-4 py-28 text-center">
+    <p class="text-xs font-semibold uppercase tracking-[1.25em] text-white">Magazine</p>
+    <h1
+      class="mx-auto mt-6 bg-clip-text font-display text-[clamp(6rem,26vw,22rem)] uppercase leading-none text-transparent"
+      style="background-image: url(https://picsum.photos/seed/pulp-wordmark/1600/900); background-size: cover; background-position: center;"
+    >
+      Pulp
+    </h1>
+    <p class="mt-8 text-xs font-semibold uppercase tracking-[0.7em] text-white">UK Edition</p>
+  </div>
+</section>

@@ -1,0 +1,150 @@
+---
+/**
+ * EditorialList (`#editorial`, static): the edge-to-edge list of eleven
+ * alternating image/text article rows — 60px circular avatar chip
+ * ("Jamie Jonson" / "fashion.com"), display-font headline link, excerpt
+ * and the pill "Read more" button. Rows 3 and 10 (index 2 and 9) are the
+ * reference's inverted bands: dark #212121 background, white text, image
+ * flipped to the right as a 400px circle. The pill ships the repo's own
+ * cn()-resolved ButtonLink class string (computed with scratch
+ * pulp-cm.mjs — real tailwind-merge + clsx — so it is byte-identical to
+ * the React reference's rendered class string); the arrow is lucide
+ * ArrowRight geometry as inline SVG.
+ */
+import Icon from './Icon.astro'
+
+const arrowRight = ['M5 12h14', 'm12 5 7 7-7 7']
+
+const readMoreClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-full bg-primary-500 px-7 text-xs font-semibold uppercase tracking-[0.2em] text-white hover:bg-transparent hover:text-brand'
+
+const articles = [
+  {
+    title: 'Make Peace With Your Broken Pieces',
+    excerpt:
+      'A meditation on the beauty of imperfection and why the cracks in a story are often what make it worth telling.',
+  },
+  {
+    title: 'The Quiet Power of a Well-Dressed Man',
+    excerpt:
+      'Fashion is a language, and tailoring is its grammar. How the understated suit conquered the modern wardrobe.',
+  },
+  {
+    title: 'Why Print Is Making a Bold Comeback',
+    excerpt:
+      'From indie zines to glossy monthlies, the physical magazine is finding a new generation of readers.',
+  },
+  {
+    title: 'Inside the Ateliers of Milan’s New Wave',
+    excerpt:
+      'We step behind the seams of the young houses redefining Italian craftsmanship for a digital age.',
+  },
+  {
+    title: 'A Field Guide to Modern Monochrome',
+    excerpt:
+      'Black and white never goes out of style — but the rules of wearing it keep changing. A practical guide.',
+  },
+  {
+    title: 'The Photographers Behind the Front Row',
+    excerpt:
+      'The images you see from fashion week are shaped by a handful of eyes. Meet the shooters who frame the shows.',
+  },
+  {
+    title: 'Eight Looks That Define This Autumn',
+    excerpt:
+      'From oversize tailoring to sharp knitwear, the season’s strongest silhouettes, decoded piece by piece.',
+  },
+  {
+    title: 'The Slow Fashion Manifesto',
+    excerpt:
+      'Buy less, choose well, keep longer. Why the future of style is patient, considered, and personal.',
+  },
+  {
+    title: 'Portraits of the City After Dark',
+    excerpt:
+      'Neon, rain, and the people who own the night — a photographic love letter to the urban hour.',
+  },
+  {
+    title: 'How to Build a Capsule Wardrobe',
+    excerpt:
+      'Thirty pieces, endless combinations. The method behind a wardrobe that works without trying.',
+  },
+  {
+    title: 'The Last Great Print Magazine',
+    excerpt:
+      'Against every prediction, one title refuses to fold. Inside the editorial office that won’t quit.',
+  },
+]
+---
+
+<section id="editorial" aria-label="Editorial articles">
+  {articles.map((article, index) => {
+    const dark = index === 2 || index === 9
+    return (
+      <article class={`grid md:grid-cols-2 ${dark ? 'bg-night' : 'bg-white dark:bg-gray-950'}`}>
+        <div
+          class={`relative min-h-[40vh] overflow-hidden ${
+            dark ? 'flex items-center justify-center p-10 md:order-last' : ''
+          }`}
+        >
+          <img
+            src={`https://picsum.photos/seed/pulp-article-${index + 1}/1000/800`}
+            alt=""
+            class={
+              dark
+                ? 'h-72 w-72 rounded-full object-cover shadow-2xl sm:h-80 sm:w-80'
+                : 'absolute inset-0 h-full w-full object-cover'
+            }
+          />
+        </div>
+
+        <div
+          class={`flex flex-col justify-center px-6 py-14 sm:px-10 md:px-14 ${
+            dark ? 'text-white' : 'text-ink dark:text-white'
+          }`}
+        >
+          <div class="flex items-center gap-4">
+            <img
+              src={`https://picsum.photos/seed/pulp-avatar-${index + 1}/120/120`}
+              alt=""
+              class="h-[60px] w-[60px] rounded-full object-cover"
+            />
+            <div>
+              <p class={`text-base font-medium ${dark ? 'text-white' : 'text-black/70'}`}>
+                Jamie Jonson
+              </p>
+              <p class="text-xs font-semibold uppercase tracking-[0.25em] text-brand">
+                fashion.com
+              </p>
+            </div>
+          </div>
+
+          <h2
+            class={`mt-8 font-display text-3xl font-normal leading-tight sm:text-5xl ${
+              dark ? 'text-white' : 'text-black'
+            }`}
+          >
+            <a href="#editorial" class="transition-colors hover:text-brand">
+              {article.title}
+            </a>
+          </h2>
+
+          <p
+            class={`mt-6 max-w-lg text-sm font-light leading-relaxed sm:text-base ${
+              dark ? 'text-white/50' : 'text-black/50 dark:text-white/50'
+            }`}
+          >
+            {article.excerpt}
+          </p>
+
+          <div class="mt-8">
+            <a href="#editorial" class={readMoreClass}>
+              Read more
+              <Icon paths={arrowRight} class="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </article>
+    )
+  })}
+</section>

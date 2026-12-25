@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (the reference's dark: variants assume a toggled
+   `.dark` class; Tailwind v4 default is prefers-color-scheme). This design
+   ships no toggle — the reference wires none either — so the variant is
+   declared for parity but the export always renders light. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme`
+   block (which measured it from the reference stylesheet): blue-gray brand
+   #69779b (read-more pills, active-menu underline, Recent Blog hover),
+   gold #f8b500 (active overlay link), dark #212121 (inverted rows, footer),
+   deep blue #064acb (hero color-cycle stop) — all re-declared 1:1 after the
+   shared tokens.css import so this app's `--color-primary-*` scale and
+   `--font-sans` win over the shared indigo/Inter defaults. Type: "Poppins"
+   body (`--font-sans`) + "Abril Fatface" display (`--font-display`) in one
+   Google Fonts link (Abril+Fatface&family=Poppins:wght@100..700). The hero
+   runs the reference's 20s background-color cycle as a Tailwind
+   `--animate-*` token. */
+@theme static {
+  /* Pulp brand palette — measured from the reference design (css/style.css):
+     blue-gray #69779b brand, gold #f8b500 active link, dark #212121 inverted
+     bands + footer, deep blue #064acb cycle stop, black ink text. */
+  --color-brand: #69779b;
+  --color-gold: #f8b500;
+  --color-night: #212121;
+  --color-cobalt: #064acb;
+  --color-ink: #000000;
+  --color-mist: #737373;
+  --color-fog: #f8f9fa;
+  --color-line: #e9ecef;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the blue-gray brand — redeclared AFTER the shared tokens.css
+     import so the brand wins over the shared indigo. */
+  --color-primary-50: #f2f4f8;
+  --color-primary-100: #e0e4ec;
+  --color-primary-200: #c2c9d9;
+  --color-primary-300: #9aa5bf;
+  --color-primary-400: #7c8aab;
+  --color-primary-500: #69779b;
+  --color-primary-600: #5a6788;
+  --color-primary-700: #495471;
+  --color-primary-800: #394158;
+  --color-primary-900: #2a303f;
+
+  /* Original fonts: "Poppins" body/header/nav (18px, line-height 1.8) +
+     "Abril Fatface" display (hero wordmark, overlay logo, footer logo)
+     via Google Fonts. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Abril Fatface', ui-serif, Georgia, serif;
+
+  /* Hero background-color cycle (20s): #69779b → #f8b500 → #212121 →
+     #064acb → back (reference @keyframes myanimation). */
+  --animate-hero-cycle: hero-cycle 20s ease-in-out infinite;
+
+  @keyframes hero-cycle {
+    0% {
+      background-color: #69779b;
+    }
+    25% {
+      background-color: #f8b500;
+    }
+    50% {
+      background-color: #212121;
+    }
+    75% {
+      background-color: #064acb;
+    }
+    100% {
+      background-color: #69779b;
+    }
+  }
+}
