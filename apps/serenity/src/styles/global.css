@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island) — Tailwind v4
+   default is prefers-color-scheme; the reference toggles a `.dark` class and
+   persists it as `serenity-theme`. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the React reference's `@theme` block
+   (which measured it from the reference stylesheet): gold #d9bf77 accents +
+   buttons, ink #212529 text, muted #a6a6a6, light #f8f9fa section bands,
+   border #e9ecef — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` gold scale so the shared ui Button/ButtonLink
+   primary variant resolves to the brand. Type: "Open Sans" body
+   (`--font-sans`, 300 weight) + "Prata" serif display (`--font-display`) in
+   one Google Fonts link (Open+Sans:wght@300;400;600;700&family=Prata). */
+@theme static {
+  /* Serenity brand palette — measured from the reference design
+     (css/style.css): gold #d9bf77 accents + buttons, dark #212529 text,
+     muted body #a6a6a6, light #f8f9fa section bands, dark footer. */
+  --color-brand: #d9bf77;
+  --color-ink: #212529;
+  --color-mist: #a6a6a6;
+  --color-fog: #f8f9fa;
+  --color-line: #e9ecef;
+  --color-night: #212529;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the gold — redeclared AFTER the shared tokens.css import so
+     the gold wins over the shared indigo. */
+  --color-primary-50: #fbf7ec;
+  --color-primary-100: #f6eed7;
+  --color-primary-200: #edddae;
+  --color-primary-300: #e4cc85;
+  --color-primary-400: #ddc47c;
+  --color-primary-500: #d9bf77;
+  --color-primary-600: #c6a95e;
+  --color-primary-700: #b08f45;
+  --color-primary-800: #8e7236;
+  --color-primary-900: #6f5829;
+
+  /* Original fonts: "Open Sans" body (300, 18px, line-height 1.8) + "Prata"
+     serif display (hero h1, uppercase, wide letter-spacing) via Google
+     Fonts. */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Prata', ui-serif, Georgia, serif;
+}

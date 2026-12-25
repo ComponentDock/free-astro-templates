@@ -1,0 +1,50 @@
+---
+/** Hero (`#home`, static): the seeded 1920×1280 photo under a white/70
+ * wash, the eyebrow "Relax · Rejuvenate · Restore", the Prata h1 "Spa &
+ * Beauty Center", the gold rule, the copy paragraph and the two pill
+ * CTAs. Both CTAs ship the repo's own cn()-resolved ButtonLink class
+ * strings (computed with scratch serenity-cm.mjs — real tailwind-merge +
+ * clsx — so they are byte-identical to the React reference's rendered
+ * class strings).
+ */
+---
+
+<section
+  id="home"
+  class="relative flex min-h-[88vh] items-center justify-center overflow-hidden bg-fog dark:bg-gray-900"
+>
+  <img
+    src="https://picsum.photos/seed/serenity-hero-1/1920/1280"
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-white/70 dark:bg-gray-950/70"></div>
+
+  <div class="relative mx-auto max-w-3xl px-4 py-28 text-center sm:px-6">
+    <span class="text-xs font-semibold uppercase tracking-[0.35em] text-brand">
+      Relax · Rejuvenate · Restore
+    </span>
+    <h1 class="mt-6 font-display text-4xl uppercase leading-tight tracking-[0.18em] text-ink sm:text-5xl dark:text-white">
+      Spa & Beauty Center
+    </h1>
+    <div class="mx-auto mt-6 h-px w-24 bg-brand" aria-hidden="true"></div>
+    <p class="mx-auto mt-6 max-w-xl text-base font-light leading-relaxed text-mist dark:text-white/70">
+      Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there
+      live the blind texts.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <a
+        href="#contact"
+        class="inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em]"
+      >
+        Get in Touch
+      </a>
+      <a
+        href="#about"
+        class="inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border bg-transparent text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800 h-10 rounded-full border-ink/30 px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] hover:border-brand hover:text-brand dark:border-white/40"
+      >
+        Contact
+      </a>
+    </div>
+  </div>
+</section>

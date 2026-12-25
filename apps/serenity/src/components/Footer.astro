@@ -1,0 +1,119 @@
+---
+/** Footer (`#contact`, static, `bg-night`): the "Serenity." wordmark +
+ * blurb + four brand social circles (Instagram, Twitter, Facebook,
+ * YouTube), Popular Links, Quick Links, the "Have a Questions?"
+ * contact rows (MapPin / Phone / Mail glyphs), then the © bar (year
+ * resolved at build time, exactly as the reference resolves it at
+ * render time) — "© <year> Serenity — Free Astro Template", this
+ * recreation's own chrome mirroring the reference's wording for its
+ * own stack — and the Component Dock credit, authored with its space.
+ */
+import Icon from './Icon.astro'
+import SocialIcon from './SocialIcon.astro'
+import { mailPaths, mailRects, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+
+const popularLinks = ['Aromatherapy', 'Skin Care', 'Herbal Spa', 'Body Massage'] as const
+
+const quickLinks = ['About', 'Our Spa', 'Treatments', 'Specialists', 'Contact'] as const
+
+const socials = [
+  { label: 'Instagram', name: 'instagram' as const },
+  { label: 'Twitter', name: 'twitter' as const },
+  { label: 'Facebook', name: 'facebook' as const },
+  { label: 'YouTube', name: 'youtube' as const },
+] as const
+
+const contactRows = [
+  {
+    paths: mapPinPaths,
+    circles: mapPinCircles,
+    text: '203 Fake St. Mountain View, San Francisco, California, USA',
+  },
+  { paths: phonePaths, text: '+2 392 3929 210' },
+  { paths: mailPaths, rects: mailRects, text: 'info@yourdomain.com' },
+] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-night text-white transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+    <div class="grid gap-10 pb-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="font-display text-2xl">
+          Serenity<span class="text-brand">.</span>
+        </p>
+        <p class="mt-5 text-sm font-light leading-relaxed text-white/60">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          {socials.map(({ label, name }) => (
+            <a
+              href="#contact"
+              aria-label={label}
+              class="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-brand hover:text-brand"
+            >
+              <SocialIcon name={name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <nav aria-label="Popular links">
+        <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-white">Popular Links</h2>
+        <ul class="mt-5 space-y-2 text-sm">
+          {popularLinks.map((link) => (
+            <li>
+              <a href="#treatments" class="text-white/60 transition-colors hover:text-brand">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Quick links">
+        <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-white">Quick Links</h2>
+        <ul class="mt-5 space-y-2 text-sm">
+          {quickLinks.map((link) => (
+            <li>
+              <a href="#home" class="text-white/60 transition-colors hover:text-brand">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-white">
+          Have a Questions?
+        </h2>
+        <address class="mt-5 space-y-4 text-sm not-italic">
+          {contactRows.map((row) => (
+            <p class="flex items-start gap-3">
+              <Icon
+                paths={row.paths}
+                circles={'circles' in row ? row.circles : undefined}
+                rects={'rects' in row ? row.rects : undefined}
+                class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+              />
+              <span class="text-white/60">{row.text}</span>
+            </p>
+          ))}
+        </address>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-6 text-center text-xs text-white/40">
+      © {year} Serenity — Free Astro Template
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

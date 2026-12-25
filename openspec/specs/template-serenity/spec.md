@@ -116,14 +116,14 @@ reference used `ButtonLink`).
 
 ## Design tokens
 
-| Token | Value     | Evidence in the reference                             |
-| ----- | --------- | ------------------------------------------------------ |
+| Token | Value     | Evidence in the reference                               |
+| ----- | --------- | ------------------------------------------------------- |
 | Brand | `#d9bf77` | gold accents/buttons — React `@theme` (`--color-brand`) |
-| Ink   | `#212529` | body text — React `@theme` (`--color-ink`)             |
-| Mist  | `#a6a6a6` | muted body — React `@theme` (`--color-mist`)           |
-| Fog   | `#f8f9fa` | light section bands — React `@theme` (`--color-fog`)   |
-| Line  | `#e9ecef` | card borders — React `@theme` (`--color-line`)         |
-| Night | `#212529` | dark bands/footer — React `@theme` (`--color-night`)   |
+| Ink   | `#212529` | body text — React `@theme` (`--color-ink`)              |
+| Mist  | `#a6a6a6` | muted body — React `@theme` (`--color-mist`)            |
+| Fog   | `#f8f9fa` | light section bands — React `@theme` (`--color-fog`)    |
+| Line  | `#e9ecef` | card borders — React `@theme` (`--color-line`)          |
+| Night | `#212529` | dark bands/footer — React `@theme` (`--color-night`)    |
 
 ## Requirements
 
