@@ -1,0 +1,37 @@
+---
+// Intro — the white centered band: eyebrow "Welcome", h2 "Beauty Anywhere
+// Anytime", the blurb and the two pills — the terracotta "Our Services"
+// (shared ButtonLink primary + rounded-full px-7) and the outlined "Make
+// An Appointment" (outline variant + border-brand overrides). Static
+// `.astro`: the reference wires no behaviour here.
+
+// cn('…base…', primary, 'h-10 px-4 text-sm', 'rounded-full px-7')
+const primaryClasses =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full px-7'
+
+// cn('…base…', outline, 'h-10 px-4 text-sm', 'rounded-full border-brand px-7 text-brand hover:bg-brand hover:text-white')
+const outlineClasses =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border bg-transparent dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 text-sm rounded-full border-brand px-7 text-brand hover:bg-brand hover:text-white'
+---
+
+<section id="about" class="bg-white py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.25em] text-brand">Welcome</p>
+    <h2 class="mt-3 font-display text-3xl leading-snug text-ink sm:text-4xl dark:text-white">
+      Beauty Anywhere Anytime
+    </h2>
+    <p class="mt-5 text-base leading-relaxed text-muted">
+      A small river named Duden flows by their place and supplies it with the necessary regelialia.
+      It is a paradisematic country, in which roasted parts of sentences fly into your mouth. Even
+      the all-powerful Pointing has no control about the blind texts.
+    </p>
+    <div class="mt-9 flex flex-wrap justify-center gap-4">
+      <a href="#services" class={primaryClasses}>
+        Our Services
+      </a>
+      <a href="#contact" class={outlineClasses}>
+        Make An Appointment
+      </a>
+    </div>
+  </div>
+</section>

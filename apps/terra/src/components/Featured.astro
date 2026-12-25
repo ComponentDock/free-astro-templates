@@ -1,0 +1,74 @@
+---
+// Featured — the dark ink band: eyebrow "Featured", h2 "Discover the Best
+// Beauty Salon Center" and six glassy cards (lucide geometry through
+// Icon.astro, 1.5 stroke like the reference). Static `.astro`: no
+// behaviour here.
+import Icon from './Icon.astro'
+import {
+  bathPaths,
+  gemPaths,
+  handPaths,
+  leafPaths,
+  smileCircles,
+  smilePaths,
+  sparklesCircles,
+  sparklesPaths,
+} from './glyphs'
+
+const featured = [
+  {
+    title: 'Massage',
+    blurb: 'Far far away, behind the word mountains.',
+    paths: handPaths,
+    circles: [],
+  },
+  {
+    title: 'Tea Therapy',
+    blurb: 'Separated they live in Bookmarksgrove.',
+    paths: leafPaths,
+    circles: [],
+  },
+  {
+    title: 'Hand & Foot Spa',
+    blurb: 'A small river named Duden flows by.',
+    paths: bathPaths,
+    circles: [],
+  },
+  {
+    title: 'Body Treatments',
+    blurb: 'It is a paradisematic country.',
+    paths: sparklesPaths,
+    circles: sparklesCircles,
+  },
+  {
+    title: 'Facials',
+    blurb: 'The Big Oxmox advised her not to do so.',
+    paths: smilePaths,
+    circles: smileCircles,
+  },
+  { title: 'Waxing', blurb: 'She packed her seven versalia.', paths: gemPaths, circles: [] },
+] as const
+---
+
+<section id="featured" class="relative overflow-hidden bg-ink py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-center text-sm font-semibold uppercase tracking-[0.25em] text-brand">Featured</p>
+    <h2 class="mt-3 text-center font-display text-3xl text-white sm:text-4xl">
+      Discover the Best Beauty Salon Center
+    </h2>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {featured.map((item) => (
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur">
+          <Icon
+            paths={item.paths}
+            circles={item.circles}
+            strokeWidth={1.5}
+            class="mx-auto h-10 w-10 text-brand"
+          />
+          <h3 class="mt-5 font-display text-xl text-white">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-300">{item.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

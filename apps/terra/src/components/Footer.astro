@@ -1,0 +1,127 @@
+---
+// Footer — the ink band: four columns (brand + blurb + three social marks,
+// Services links, Recent Posts, "Have a Questions?" contact rows), the ©
+// bar and the Component Dock credit. Static `.astro`: no behaviour here,
+// so the page ships zero JS for chrome.
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import { mailPaths, mailRects, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+
+const socials = [
+  { label: 'Twitter', name: 'twitter' },
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'Instagram', name: 'instagram' },
+] as const
+
+const services = [
+  'Beauty Massage',
+  'Facial Therapy',
+  'Skin Care',
+  'Parlor & Beauty',
+  'Eye Shadow',
+  'Relaxation Room',
+  'MakeUp',
+  'Aroma Therapy',
+] as const
+
+const recentPosts = [
+  { title: 'Tips For Perfect Makeup', date: 'Mar. 31, 2021' },
+  { title: 'Tips For Perfect Makeup', date: 'Mar. 31, 2021' },
+] as const
+
+const contact = [
+  {
+    lines: ['203 Fake St. Mountain View, San Francisco, California, USA'],
+    paths: mapPinPaths,
+    circles: mapPinCircles,
+    rects: [],
+  },
+  { lines: ['+2 392 3929 210'], paths: phonePaths, circles: [], rects: [] },
+  { lines: ['info@yourdomain.com'], paths: mailPaths, circles: [], rects: mailRects },
+] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-ink py-20 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-4">
+    <div>
+      <a href="#home" class="font-display text-2xl font-medium text-white">
+        <span class="text-brand">T</span>erra
+      </a>
+      <p class="mt-5 text-sm leading-relaxed text-gray-400">
+        A small river named Duden flows by their place and supplies it with the necessary
+        regelialia. It is a paradisematic country.
+      </p>
+      <ul class="mt-6 flex gap-5">
+        {socials.map((social) => (
+          <li>
+            <a
+              href="#home"
+              aria-label={social.label}
+              class="text-gray-400 transition-colors hover:text-brand"
+            >
+              <BrandIcon name={social.name} class="h-5 w-5" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-white">Services</h2>
+      <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2">
+        {services.map((service) => (
+          <li>
+            <a href="#services" class="text-sm text-gray-400 transition-colors hover:text-brand">
+              {service}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-white">Recent Posts</h2>
+      <ul class="mt-5 space-y-4">
+        {recentPosts.map((post) => (
+          <li>
+            <p class="text-sm font-medium text-gray-300">{post.title}</p>
+            <span class="text-xs text-brand">{post.date}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-white">Have a Questions?</h2>
+      <ul class="mt-5 space-y-4">
+        {contact.map((row) => (
+          <li class="flex gap-3 text-sm text-gray-400">
+            <Icon
+              paths={row.paths}
+              circles={row.circles}
+              rects={row.rects}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            />
+            <span>
+              {row.lines.map((line) => (
+                <span class="block">{line}</span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-16 max-w-6xl border-t border-white/10 px-4 pt-8 sm:px-6">
+    <p class="text-xs text-gray-500">© {year} Terra — Free Astro Template</p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

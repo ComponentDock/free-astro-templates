@@ -1,0 +1,40 @@
+---
+// Hero — the blush band: eyebrow "Welcome to Terra", the h1 "Beauty & Spa
+// Wellness", the blurb, the terracotta "Make An Appointment" pill (the
+// shared ButtonLink's primary variant + rounded-full px-8, class string
+// computed with the repo's own cn()) and the seeded 560×640 photo.
+// Static `.astro`: the reference wires no behaviour here.
+import Icon from './Icon.astro'
+import { arrowRightPaths } from './glyphs'
+
+// cn('…base…', primary, 'h-10 px-4 text-sm', 'mt-8 rounded-full px-8')
+const ctaClasses =
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 text-sm mt-8 rounded-full px-8'
+---
+
+<section id="home" class="bg-brand-soft transition-colors dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[0.25em] text-brand">Welcome to Terra</p>
+      <h1 class="mt-4 font-display text-4xl leading-tight text-ink sm:text-5xl lg:text-6xl dark:text-white">
+        Beauty &amp; Spa Wellness
+      </h1>
+      <p class="mt-5 max-w-md text-base leading-relaxed text-muted">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts. Separated they live in Bookmarksgrove.
+      </p>
+      <a href="#contact" class={ctaClasses}>
+        Make An Appointment
+        <Icon paths={arrowRightPaths} class="h-4 w-4" />
+      </a>
+    </div>
+    <div class="flex justify-center lg:justify-end">
+      <img
+        src="https://picsum.photos/seed/terra-hero/560/640"
+        alt="Spa wellness treatment"
+        class="w-full max-w-md rounded-3xl object-cover shadow-2xl"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>

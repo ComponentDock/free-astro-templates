@@ -1,0 +1,60 @@
+---
+// Blog — the white band: eyebrow "Blog", h2 "Recent From Blog" and three
+// post cards with seeded 800×600 photos, date · comments meta and the
+// title link (both cards and title link point at #blog, as in the
+// reference). Static `.astro`: no behaviour here.
+const posts = [
+  {
+    title: 'Tips for Perfect Makeup',
+    image: 'https://picsum.photos/seed/terra-blog-1/800/600',
+    date: 'Mar. 31, 2021',
+    comments: '3 Comments',
+    excerpt:
+      'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.',
+  },
+  {
+    title: 'Tips for Perfect Makeup',
+    image: 'https://picsum.photos/seed/terra-blog-2/800/600',
+    date: 'Mar. 31, 2021',
+    comments: '3 Comments',
+    excerpt:
+      'Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.',
+  },
+  {
+    title: 'Tips for Perfect Makeup',
+    image: 'https://picsum.photos/seed/terra-blog-3/800/600',
+    date: 'Mar. 31, 2021',
+    comments: '3 Comments',
+    excerpt:
+      'A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+  },
+] as const
+---
+
+<section id="blog" class="bg-white py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-center text-sm font-semibold uppercase tracking-[0.25em] text-brand">Blog</p>
+    <h2 class="mt-3 text-center font-display text-3xl text-ink sm:text-4xl dark:text-white">
+      Recent From Blog
+    </h2>
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {posts.map((post) => (
+        <article class="group">
+          <img
+            src={post.image}
+            alt={post.title}
+            class="aspect-[4/3] w-full rounded-2xl object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            loading="lazy"
+          />
+          <p class="mt-4 text-xs font-medium uppercase tracking-wide text-brand">
+            {post.date} · {post.comments}
+          </p>
+          <h3 class="mt-2 font-display text-xl leading-snug text-ink transition-colors group-hover:text-brand dark:text-white">
+            <a href="#blog">{post.title}</a>
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

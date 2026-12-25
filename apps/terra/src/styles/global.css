@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island) — Tailwind v4
+   default is prefers-color-scheme; the reference toggles a `.dark` class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference stylesheet: terracotta
+   brand #e95b3a, deep #d14a2c, blush #f8ebe6 section backgrounds, heading ink
+   #111111, muted body #6c757d — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` terracotta scale so the shared ui primary variants
+   resolve to the brand. Type: "Poppins" body (`--font-sans`) + "Prata"
+   display (`--font-display`) in one Google Fonts link
+   (Poppins:wght@300;400;500;600;700&family=Prata). */
+@theme static {
+  /* Terra brand palette — measured from the reference design
+     (css/style.css): terracotta brand #e95b3a (buttons, headings, hovers),
+     deep #d14a2c, blush backgrounds #f8ebe6, dark text #111111, muted
+     #6c757d. */
+  --color-brand: #e95b3a;
+  --color-brand-deep: #d14a2c;
+  --color-brand-soft: #f8ebe6;
+  --color-ink: #111111;
+  --color-muted: #6c757d;
+  --color-cream: #f8ebe6;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants resolve
+     to the terracotta brand. */
+  --color-primary-50: #fdf1ec;
+  --color-primary-100: #fbe0d4;
+  --color-primary-200: #f6c0aa;
+  --color-primary-300: #f19976;
+  --color-primary-400: #ee7449;
+  --color-primary-500: #e95b3a;
+  --color-primary-600: #d14a2c;
+  --color-primary-700: #ad3a21;
+  --color-primary-800: #8a2c1a;
+  --color-primary-900: #6b2113;
+
+  /* Original fonts: "Prata" (serif — headings), "Poppins" (sans — body) via
+     Google Fonts. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Prata', ui-serif, Georgia, serif;
+}
