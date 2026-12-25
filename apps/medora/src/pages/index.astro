@@ -1,0 +1,54 @@
+---
+/**
+ * Page shell — no Google Fonts link (the reference uses a system
+ * sans-serif stack: `--font-sans` fills with the system stack), the static
+ * document title and the section composition. The page ships the
+ * reference's default state: light, with NO head theme script — the
+ * Navbar island has no dark toggle and reads no storage, so the exported
+ * HTML has no `dark` class. Exactly TWO React islands ship: Navbar
+ * (mobile drawer) and AppointmentForm (zod-validated five-field form).
+ * UtilityBar, Hero, FeatureBar, Welcome, Departments, Doctors,
+ * Facilities, the Appointment chrome and the Footer are static `.astro` —
+ * the reference wires no behaviour in them, so islanding them would ship
+ * JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import UtilityBar from '../components/UtilityBar.astro'
+import Hero from '../components/Hero.astro'
+import FeatureBar from '../components/FeatureBar.astro'
+import Welcome from '../components/Welcome.astro'
+import Departments from '../components/Departments.astro'
+import Doctors from '../components/Doctors.astro'
+import Facilities from '../components/Facilities.astro'
+import Appointment from '../components/Appointment.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Medora — Medical Clinic Template'
+const description =
+  'Medora — a free medical clinic website template with a utility bar, sticky header, hero, quick-access tiles, departments, doctors, facilities, appointment form, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans text-ink">
+    <UtilityBar />
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero />
+      <FeatureBar />
+      <Welcome />
+      <Departments />
+      <Doctors />
+      <Facilities />
+      <Appointment />
+    </main>
+    <Footer />
+  </body>
+</html>

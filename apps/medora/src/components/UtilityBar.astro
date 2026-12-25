@@ -1,0 +1,42 @@
+---
+/**
+ * UtilityBar — the thin light-grey top bar (hidden below `sm`): the Fees &
+ * Insurance and Request an Appointment links, the decorative search input
+ * (the reference wires no behaviour to it) and the emergency phone line.
+ * Static `.astro`: no behaviour here.
+ */
+import Icon from './Icon.astro'
+import { phonePaths, searchCircles, searchPaths } from './glyphs'
+---
+
+<div aria-label="Top utility bar" class="hidden bg-paper text-xs text-mist sm:block">
+  <div class="mx-auto flex h-10 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+    <div class="flex items-center gap-5">
+      <a
+        href="#departments"
+        class="font-semibold uppercase tracking-wide transition-colors hover:text-brand"
+      >
+        Fees &amp; Insurance
+      </a>
+      <a
+        href="#appointment"
+        class="font-semibold uppercase tracking-wide transition-colors hover:text-brand"
+      >
+        Request an Appointment
+      </a>
+    </div>
+    <label class="hidden items-center gap-2 text-mist md:flex">
+      <Icon paths={searchPaths} circles={searchCircles} class="h-3.5 w-3.5" />
+      <span class="sr-only">Search the website</span>
+      <input
+        type="search"
+        placeholder="Search or enter website name"
+        class="w-52 border-none bg-transparent text-xs text-ink outline-none placeholder:text-mist"
+      />
+    </label>
+    <p class="flex items-center gap-1.5 font-semibold uppercase tracking-wide">
+      <Icon paths={phonePaths} class="h-3.5 w-3.5" />
+      Emergency Line (+1) 555-0199-005
+    </p>
+  </div>
+</div>

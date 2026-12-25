@@ -1,0 +1,27 @@
+---
+/**
+ * Welcome — the white `#about` split: heading + two paragraphs on the left,
+ * the seeded clinic building photo on the right. Static `.astro`.
+ */
+---
+
+<section id="about" aria-label="About" class="bg-white py-20 lg:py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="text-3xl font-bold text-ink lg:text-4xl">Welcome to Medora Clinic</h2>
+      <p class="mt-5 text-sm leading-relaxed text-body">
+        We've built a long-standing relationship based on trust — every patient receives
+        personalized attention, clear guidance, and a care plan tailored to their needs.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-body">
+        Our modern facilities combine experienced specialists, advanced diagnostics, and a warm
+        environment, so you and your family always feel at home.
+      </p>
+    </div>
+    <img
+      src="https://picsum.photos/seed/medora-clinic/640/480"
+      alt="Medora Clinic building"
+      class="w-full rounded-lg shadow-lg"
+    />
+  </div>
+</section>

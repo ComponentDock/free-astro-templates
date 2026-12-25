@@ -1,0 +1,30 @@
+---
+/**
+ * Facilities — the `#facilities` band on paper: heading + blurb + the blue
+ * "Schedule a Visit" pill → `#appointment` (class string computed with the
+ * repo's cn()) on the left, the seeded facility photo on the right.
+ * Static `.astro`.
+ */
+const facilitiesClasses =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40 h-10 px-4 text-sm mt-7'
+---
+
+<section id="facilities" aria-label="Facilities" class="bg-paper py-20 lg:py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="text-3xl font-bold text-ink lg:text-4xl">Modern Medical Facilities</h2>
+      <p class="mt-5 text-sm leading-relaxed text-body">
+        Our clinic is equipped with state-of-the-art imaging, surgical suites, and comfortable
+        patient rooms — designed around safety, privacy, and quick recovery.
+      </p>
+      <a href="#appointment" class={facilitiesClasses}>
+        Schedule a Visit
+      </a>
+    </div>
+    <img
+      src="https://picsum.photos/seed/medora-facility/640/480"
+      alt="Modern medical facility"
+      class="w-full rounded-lg shadow-lg"
+    />
+  </div>
+</section>

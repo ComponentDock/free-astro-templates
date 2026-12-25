@@ -1,0 +1,53 @@
+---
+/**
+ * Icon — renders a lucide geometry (paths + optional circles/rects) as an
+ * inline SVG. Static `.astro` markup; no JS. Geometries are extracted from
+ * the reference repo's lucide-react icon modules; this app's static surfaces
+ * need Phone / Search (utility bar), Building2 / BookOpen / UserSearch /
+ * CalendarCheck (quick-access tiles), HeartPulse / Baby / Bone / Brain /
+ * Smile / Ambulance (department roundels) and MapPin / Phone / Mail / Clock
+ * (appointment + footer contact rows) — so paths, circles AND rects are all
+ * live in real markup (the Search/UserSearch/Smile/Ambulance/MapPin/Clock
+ * dots ship through `circles`; the CalendarCheck frame and Mail envelope
+ * ship through `rects`).
+ */
+interface Props {
+  paths?: readonly string[]
+  circles?: readonly { cx: string; cy: string; r: string; fill?: string }[]
+  rects?: readonly { x: string; y: string; width: string; height: string; rx?: string }[]
+  fill?: string
+  strokeWidth?: number
+  class?: string
+}
+
+const {
+  paths = [],
+  circles = [],
+  rects = [],
+  fill = 'none',
+  strokeWidth = 2,
+  class: className = 'h-6 w-6',
+} = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill={fill}
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d}></path>
+  ))}
+  {circles.map((circle) => (
+    <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={circle.fill ?? 'none'}></circle>
+  ))}
+  {rects.map((rect) => (
+    <rect x={rect.x} y={rect.y} width={rect.width} height={rect.height} rx={rect.rx}></rect>
+  ))}
+</svg>

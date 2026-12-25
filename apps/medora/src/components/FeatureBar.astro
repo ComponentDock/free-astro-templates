@@ -1,0 +1,69 @@
+---
+/**
+ * FeatureBar — the blue gradient quick-access band (`#0c65ae → #3a9ef3 →
+ * #6cb4f2`) with four tiles (icon + caps label + subtext), each anchor-
+ * scrolling to its section. Static `.astro`: the tiles are plain links.
+ */
+import Icon from './Icon.astro'
+import {
+  bookOpenPaths,
+  buildingPaths,
+  calendarCheckPaths,
+  calendarCheckRects,
+  userSearchCircles,
+  userSearchPaths,
+} from './glyphs'
+
+const tiles = [
+  {
+    label: 'Departments',
+    subtext: 'The Backbone of Our Clinic',
+    href: '#departments',
+    paths: buildingPaths,
+    circles: [],
+    rects: [],
+  },
+  {
+    label: 'Medical Services',
+    subtext: 'A List of All Services',
+    href: '#departments',
+    paths: bookOpenPaths,
+    circles: [],
+    rects: [],
+  },
+  {
+    label: 'Find a Doctor',
+    subtext: 'Our Staff by Department',
+    href: '#doctors',
+    paths: userSearchPaths,
+    circles: userSearchCircles,
+    rects: [],
+  },
+  {
+    label: 'Request an Appointment',
+    subtext: 'Call Us or Book Online',
+    href: '#appointment',
+    paths: calendarCheckPaths,
+    circles: [],
+    rects: calendarCheckRects,
+  },
+] as const
+---
+
+<section
+  aria-label="Quick access"
+  class="bg-gradient-to-r from-[#0c65ae] via-[#3a9ef3] to-[#6cb4f2]"
+>
+  <div class="mx-auto grid max-w-6xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+    {tiles.map((tile) => (
+      <a
+        href={tile.href}
+        class="flex flex-col items-center gap-2 px-6 py-10 text-center text-white transition-colors hover:bg-black/10"
+      >
+        <Icon paths={tile.paths} circles={tile.circles} rects={tile.rects} class="h-9 w-9" />
+        <span class="text-sm font-bold uppercase tracking-widest">{tile.label}</span>
+        <span class="text-xs text-white/85">{tile.subtext}</span>
+      </a>
+    ))}
+  </div>
+</section>
