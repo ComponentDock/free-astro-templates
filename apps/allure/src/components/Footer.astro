@@ -1,0 +1,59 @@
+---
+/**
+ * Footer — the white footer (static `.astro`: no behaviour in the
+ * reference): "Allure." logo + "Model Agency" tagline + © line on the left,
+ * the four office columns (Milan / Paris / New York / London) on the
+ * right, and the Component Dock credit line below.
+ */
+const year = new Date().getFullYear()
+
+const offices = [
+  {
+    city: 'Milan',
+    lines: ['1095 Lodgeville Road', 'Milan', '+34 5667 77833'],
+  },
+  {
+    city: 'Paris',
+    lines: ['2591 Seltice Way', 'Paris', '+34 5667 77833'],
+  },
+  {
+    city: 'New York',
+    lines: ['3405 Fieldstone Drive', 'New York', '+34 5667 77833'],
+  },
+  {
+    city: 'London',
+    lines: ['1738 Pinnickinnic Street', 'London', '+34 5667 77833'],
+  },
+] as const
+---
+
+<footer class="bg-white pt-28 transition-colors dark:bg-gray-950">
+  <div class="mx-auto flex max-w-6xl flex-col gap-12 px-4 pb-24 sm:px-6 lg:flex-row">
+    <div class="lg:w-1/4">
+      <p class="font-display text-4xl font-bold text-ink dark:text-white">
+        Allure<span class="text-brand">.</span>
+      </p>
+      <p class="mt-3 text-base text-tagline">Model Agency</p>
+      <p class="mt-8 text-xs text-copyright">© {year} Allure — Free Astro Template</p>
+    </div>
+
+    <div class="grid flex-1 grid-cols-2 gap-10 md:grid-cols-4">
+      {offices.map((office) => (
+        <div>
+          <h3 class="text-xl font-bold text-ink dark:text-white">{office.city}</h3>
+          <ul class="mt-6 space-y-1 text-sm text-mist">
+            {office.lines.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

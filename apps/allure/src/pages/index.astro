@@ -1,0 +1,56 @@
+---
+/**
+ * Page shell — one Google Fonts link (Poppins fills `--font-display` for the
+ * wordmark, hero h1, rotated band titles and footer logo; Roboto fills
+ * `--font-sans`), the static document title and the section composition. The
+ * page ships the reference's default state: light, with NO head theme script —
+ * the Navbar island has no dark toggle and reads no storage, so the exported
+ * HTML has no `dark` class. Exactly SIX React islands ship: Navbar (fullscreen
+ * mobile drawer), Hero (3-slide autoplay slider), Intro (scroll-triggered
+ * counters), Models (category filter UI), WeekModel (photo slider) and Contact
+ * (submit → success form). SocialRail and the Footer are static `.astro` —
+ * the reference wires no behaviour in them, so islanding them would ship JS
+ * the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import Intro from '../components/Intro'
+import Models from '../components/Models'
+import WeekModel from '../components/WeekModel'
+import Contact from '../components/Contact'
+import SocialRail from '../components/SocialRail.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Allure — Model Agency'
+const description =
+  'Allure — a free model agency template with a dark fixed header, social rail, full-screen hero slider, animated milestones, a filterable models grid, a model-of-the-week feature, a contact form, and a footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white font-sans transition-colors dark:bg-gray-950">
+    <Navbar client:load />
+    <main class="flex-1">
+      <SocialRail />
+      <Hero client:load />
+      <Intro client:load />
+      <Models client:load />
+      <WeekModel client:load />
+      <Contact client:load />
+    </main>
+    <Footer />
+  </body>
+</html>

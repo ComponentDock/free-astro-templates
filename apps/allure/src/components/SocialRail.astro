@@ -1,0 +1,25 @@
+---
+/**
+ * SocialRail — the fixed vertical social rail on the left of the viewport
+ * (static `.astro`: the reference wires no behaviour to it). Bold dark type,
+ * purple on hover; every link points at `#home` as in the reference.
+ */
+import BrandIcon from './BrandIcon.astro'
+
+const socials = [
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'Twitter', name: 'twitter' },
+  { label: 'Instagram', name: 'instagram' },
+] as const
+---
+
+<aside
+  aria-label="Social"
+  class="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-7 px-5 lg:flex"
+>
+  {socials.map((social) => (
+    <a href="#home" aria-label={social.label} class="text-ink transition-colors hover:text-brand">
+      <BrandIcon name={social.name} class="h-6 w-6" />
+    </a>
+  ))}
+</aside>

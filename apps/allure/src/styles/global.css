@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode — Tailwind v4 default is prefers-color-scheme; the
+   reference declares the `.dark` variant but ships NO toggle and no head
+   script, so this variant simply goes unused (the exported HTML is the light
+   default with no `dark` class and no storage read). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference's page CSS
+   (styles/main_styles.css): brand purple #690772 (logo period, nav active
+   block, title spans, counters, hover states), deep purple #751b7e (filters,
+   buttons, input focus border), header #0b0208 with bottom border #5b0857,
+   near-black ink #121212, black #000000 bands/contact block, and the grey
+   scale (#505050 nav text / #616161 copyright / #777777 mist / #949494 fog /
+   #a4a4a4 placeholder / #cecfd1 tagline / #dcdce1 rule) — all re-declared
+   1:1, plus the identical `--color-primary-50…900` purple scale (declared
+   AFTER the shared `tokens.css` import — later `@theme` wins) so the shared
+   ui Button `primary` variant resolves to the brand purple. Type: Poppins
+   500/600/700 stands in for the proprietary HelveticaNeueLTPro headings and
+   Roboto for body/nav via one Google Fonts link (see index.astro). */
+@theme static {
+  /* Allure brand palette. */
+  --color-brand: #690772;
+  --color-brand-deep: #751b7e;
+  --color-brand-dark: #5c0964;
+
+  /* Dark surfaces — header + its border, near-black headings. */
+  --color-header: #0b0208;
+  --color-header-border: #5b0857;
+  --color-ink: #121212;
+
+  /* Grey scale — nav text, copyright, body/footer list, stat values,
+     placeholders, tagline, dividers. */
+  --color-navtext: #505050;
+  --color-copyright: #616161;
+  --color-mist: #777777;
+  --color-fog: #949494;
+  --color-placeholder: #a4a4a4;
+  --color-tagline: #cecfd1;
+  --color-rule: #dcdce1;
+
+  /* Primary scale so shared ui Button `primary` variants resolve to the
+     brand purple. */
+  --color-primary-50: #faf3fb;
+  --color-primary-100: #f4e6f6;
+  --color-primary-200: #e7cbec;
+  --color-primary-300: #d3a3dc;
+  --color-primary-400: #b872c6;
+  --color-primary-500: #9c4aab;
+  --color-primary-600: #690772;
+  --color-primary-700: #5c0964;
+  --color-primary-800: #4d0a54;
+  --color-primary-900: #3f0c45;
+
+  /* Poppins 500/600/700 for display, Roboto for body/nav/social. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchored sections clear of the fixed header. */
+    scroll-padding-top: 5rem;
+  }
+}
