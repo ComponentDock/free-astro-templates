@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 188 (2026-12-26). Iteration 0 = bootstrap (reference port
+- **Iteration:** 189 (2026-12-26). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -93,17 +93,137 @@
   = `apps/gloss`; iteration 182 = `apps/medora`; iteration 183 =
   `apps/allure`; iteration 184 = `apps/couture`; iteration 185 =
   `apps/pump`; iteration 186 = `apps/drapely`; iteration 187 =
-  `apps/pose`; iteration 188 = `apps/catwalk`.
-- **Current template:** `apps/catwalk` — DONE and marked `[x]` in TEMPLATES.md (all four
-  Topmodel lines — same source URL AND same demo URL, lines 234, 518,
-  1283, 1818).
-- **Next up (first `- [ ]`s):** 1. **Vogue** → `lustre` (1 line: 235), 2.
-  **Wellspa** → `halcyon` (4 lines: 236, 533, 1304, 1965), 3. **Wordpress
-  Wedding Themes** → `wedlock` (1 line: 237)
+  `apps/pose`; iteration 188 = `apps/catwalk`; iteration 189 =
+  `apps/lustre`.
+- **Current template:** `apps/lustre` — DONE and marked `[x]` in TEMPLATES.md (the
+  single Vogue line 235 — one source URL, one demo URL).
+- **Next up (first `- [ ]`s):** 1. **Wellspa** → `halcyon` (4 lines: 236,
+  533, 1304, 1965), 2. **Wordpress Wedding Themes** → `wedlock` (2 lines:
+  237, 3192), 3. **Yogalax** → `shanti` (3 lines: 238, 1819, 1974)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-26, iteration 188 — `apps/catwalk`)
+## Last gates (measured 2026-12-26, iteration 189 — `apps/lustre`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+17:07:14 → 18:13:19 = **66.1 min** (3,965 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **190 apps × 0 errors / 0 warnings / 0 hints** (190
+  `Result (N files)` blocks — 190 each of `0 errors`/`0 warnings`/`0
+hints` lines and zero `error ts(`/`error astro:` diagnostics in the
+  whole log; lustre `Result (23 files)` 0/0/0 at 17:26:23).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2299, the run continued straight to build).
+- `npm run build`: exit 0, **190 apps built** (190 `1 page(s) built`),
+  lustre built inside the gate at 17:56:45 → 17:56:46 → `dist/index.html`
+  31,098 B (same size as the pre-gate build).
+- `vitest run`: **808 files, 4068/4068 passed**, coverage **100%** —
+  statements 9221/9221, branches 3824/3824, functions 3971/3971, lines
+  8525/8525, "No files with missing coverage" (vitest `Start 18:03:11`,
+  Duration 607.20s).
+
+Scoped pre/post-check (`npx vitest run apps/lustre/src
+--coverage.include='apps/lustre/src/**'`): **7 files, 28/28 tests, 100%
+×4** (statements 102/102, branches 22/22, functions 38/38, lines 93/93,
+"No files with missing coverage" / "8 files fully covered") — 22
+island/unit tests (Navbar 6, Hero 3, Testimonials 3, CommentForm 2,
+AppointmentPanel 5, Glyph 3) + the build-output test (**6 tests**).
+`openspec validate --specs` = 190 passed / 0 failed; `prettier --check`
+clean on every file this change touched; provenance sweep
+(`grep -rilE 'colorlib|vogue' apps/lustre` excluding dist/node_modules)
+= 0 hits; lockfile registers the workspace (`grep -c apps/lustre
+package-lock.json` = 2).
+
+Pre-gate fixes (root causes, gate never weakened): (1) four `.astro`
+components were written without the opening `---` frontmatter delimiter
+(Services, Footer, SocialLinks, Icon) — the build failed with
+`[CompilerError] Unexpected token` and `astro check` reported 25
+`ts(2304) Cannot find name` errors; the delimiters were restored and
+`Icon.astro`'s `props` typing came along for free. (2) `Services.astro`
+typed its six-card array `as const`, which made `service.circles`
+optional-property access a union error — an explicit `Service` interface
+made it a plain optional prop. (3) Two build-output needles were wrong
+against the REAL dist and were corrected to the measured value (never
+the reverse): the SSR'd carousel ships only testimonial 1, so
+`Jessica Smith, Client` counts 1 (not 3); and `Switch to dark mode` is
+an aria-label attribute, so it never appears in tag-stripped text (it is
+asserted via `count(html, …)` in the islands test instead).
+
+Iteration 189 build-output facts (assertions vs. the real `dist/`):
+title `Lustre — Hair Salon Template`; the meta description names the
+Astro stack; one Google Fonts link (`Montserrat:wght@400;500;600;700;800`,
+raw `&`, 2 preconnects); `<body class="flex min-h-screen flex-col
+bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">`;
+light-first export — `<html lang="en">` with NO `dark` class and NO
+storage read; landmarks header ×1 / main ×1 / footer ×1 / nav ×1 (the
+navbar's Main nav only — the drawer is client-only); 2 inline scripts + 1
+`<style>`, no `<script src>`; **exactly five SSR-default islands, all
+`client="load"`, all `props="{}"`** — Navbar → Hero → Testimonials →
+CommentForm → AppointmentPanel (document order, each with its hashed
+`/_astro/<Name>.` chunk); three `<section>` bands with ids `home` +
+`services` (the footer is `<footer id="contact">`); h1 ×1 ("The hair
+that you dream"), h2 ×3, h3 ×9, article ×6; the appointment panel is
+closed in the export (`role="dialog"` 0, `Send Request` 0, `<select>` 0)
+and the hero counter ships Astro's expression separator verbatim
+(`>0<!-- -->1<!-- -->.</span>` with `width:33.33333333333333%`);
+`<form>` ×1 (the footer comment form: 3 `<input>` + 1 `<textarea>`);
+23 `<svg>` / 38 `<path>` / 8 `<circle>` / 2 `<rect>` (mouse body + mail
+envelope) / 10 `fill="currentColor"` (6 social marks + 4 palette dots);
+`aria-hidden="true"` ×27 (23 svgs + 4 band overlays); the anchor map
+(`#home` ×2, `#about` ×1, `#services` ×2, `#articles` ×1, `#contact` ×1
+— the `#about`/`#articles` dead anchors are the reference's own quirk,
+kept); 6 `target="_blank"` socials; one `© 2026 Lustre. All rights
+reserved.` (raw `©`, `&copy;` ×0); the credit line
+`More templates at <a href="https://www.componentdock.com/"` with its
+space intact (`at<a` ×0); the full aria-label profile in document order
+(17 labels: Main navigation, Switch to dark mode, Open menu, Hero,
+Previous/Next slide, Services, Testimonials, Previous/Next testimonial,
+Contact, then the six social names); six seeded `lustre-*` picsum URLs
+(hero, services, t1 ×2 — the avatar `<img>` repeats the card's
+background seed —, testimonials, footer); built CSS 26,050 B with
+`#ffae00`/`#ffc84d`/`#e69c00`/`#1a1a1a`/`#2a2a2a`/`#767271` compiled,
+gold-400 `#ffbb00` minified to `#fb0` (asserted in its 3-digit form +
+the `--color-gold-400` variable), `--font-sans:"Montserrat"` ×1,
+`--font-display:"Montserrat"` ×1 (same single family), no `Inter`,
+`:where(.dark` ×20 compiled.
+
+- Architecture: FIVE islands, all `client:load` — **Navbar** (Dark/Light
+  toggle with no persistence, the scroll listener swapping
+  `bg-transparent` → `bg-black/85` past 40px, the `lg:hidden` drawer,
+  and the two Book buttons publishing `lustre:book`), **Hero**
+  (index slider: prev/next, `01.` counter, progress bar — three
+  identical slides is the reference's own shape, kept), **Testimonials**
+  (index carousel with wrap-around), **CommentForm** (footer form's
+  submit → `role="status"` swap, mounted inside `Footer.astro`),
+  **AppointmentPanel** (subscribes to `lustre:book`, renders nothing
+  while closed, owns the dialog form's submit and the reopen-reset).
+  The publisher and the subscriber are BOTH `client:load` on purpose —
+  the event can only fire from an already-hydrated navbar button, and a
+  below-the-fold `client:visible` panel could miss it and silently drop
+  the booking. Cross-island wiring is the event name in
+  `src/components/events.ts` (Navbar and AppointmentPanel never import
+  each other). Services and Footer are static `.astro` (card inversion,
+  link hovers and the six social marks are CSS) plus Icon.astro /
+  SocialLinks.astro. Icon geometry lives in `glyphs.ts` (17 lucide
+  v1.48.0 modules — moon, sun, menu, x, chevron-left, chevron-right,
+  mouse (rect body), quote for the islands; scissors, palette, droplets,
+  sparkles, slice, wand-sparkles, map-pin, phone, mail (rect body) for
+  the static bands), rendered by `Glyph.tsx` in the islands and
+  `Icon.astro` in the static bands. No icon package ships. Photos are
+  seeded `picsum.photos` placeholders (`lustre-*` seeds) — never a
+  copied asset. Tokens re-declared 1:1 (gold-300/400/500/600
+  `#ffc84d`/`#ffbb00`/`#ffae00`/`#e69c00`, ink `#1a1a1a`, ink-soft
+  `#2a2a2a`, smoke `#767271`) as `@theme static`, Montserrat via ONE
+  Google Fonts link (`--font-sans` AND `--font-display` = Montserrat —
+  the design is single-family), class-based dark variant.
+- Bookkeeping: TEMPLATES.md — "Vogue" line 235 `[x]` (single line, one
+  source URL, one demo URL; the three `Violet`/demo-vogue lines are a
+  DIFFERENT app and stay `[ ]`); README → 2928 total · done 446 · wip 0
+  · todo 2482; PIPELINE.md → iteration 189.
+
+## Previous gates (measured 2026-12-26, iteration 188 — `apps/catwalk`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
