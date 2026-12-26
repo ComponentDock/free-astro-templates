@@ -396,27 +396,27 @@ instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for this spec.
-- [ ] `npx astro check` reports 0 errors / 0 warnings / 0 hints for
+- [x] `npx openspec validate --specs` passes for this spec.
+- [x] `npx astro check` reports 0 errors / 0 warnings / 0 hints for
       `apps/wedlock`.
-- [ ] `npx eslint .` exits 0 with no diagnostics.
-- [ ] App renders all sections 1:1 in the order above (header → hero →
+- [x] `npx eslint .` exits 0 with no diagnostics.
+- [x] App renders all sections 1:1 in the order above (header → hero →
       services → gallery → get ready → testimonials → stories →
       newsletter → footer).
-- [ ] Design tokens match the reference: accent `#E74923` primary,
+- [x] Design tokens match the reference: accent `#E74923` primary,
       magenta `#D60058` secondary, night bands `#040817`/`#000912`, DM
       Sans body + Playfair Display serif headings.
-- [ ] 100% Vitest coverage on `apps/wedlock` island/unit code
+- [x] 100% Vitest coverage on `apps/wedlock` island/unit code
       (lines/functions/branches/statements); `.astro` files excluded by
       the coverage tool and verified by `astro check` + the build-output
       test.
-- [ ] `npm run build` succeeds and `dist/index.html` carries the
+- [x] `npm run build` succeeds and `dist/index.html` carries the
       required sections, copy and footer credit (build-output test).
-- [ ] Commit/PR text includes: source template (ColorLib Wordpress
+- [x] Commit/PR text includes: source template (ColorLib Wordpress
       Wedding Themes), preview URL, design tokens used, what differs
       (renames, placeholder images, island split).
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the
       commit/PR text

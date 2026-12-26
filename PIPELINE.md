@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 189 (2026-12-26). Iteration 0 = bootstrap (reference port
+- **Iteration:** 191 (2026-12-26). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -94,17 +94,65 @@
   `apps/allure`; iteration 184 = `apps/couture`; iteration 185 =
   `apps/pump`; iteration 186 = `apps/drapely`; iteration 187 =
   `apps/pose`; iteration 188 = `apps/catwalk`; iteration 189 =
-  `apps/lustre`; iteration 190 = `apps/halcyon`.
-- **Current template:** `apps/halcyon` — DONE and marked `[x]` in
-  TEMPLATES.md (the "Wellspa" line appears 4× — lines 236, 533, 1304,
-  1965 — one source URL, one demo URL, all four marked together).
-- **Next up (first `- [ ]`s):** 1. **Wordpress Wedding Themes** →
-  `wedlock` (2 lines: 237, 3192), 2. **Yogalax** → `shanti` (3 lines:
-  238, 1819, 1974), 3. **Andrea** → `memoir` (3 lines: 242, 334, 1777)
+  `apps/lustre`; iteration 190 = `apps/halcyon`;
+  iteration 191 = `apps/wedlock`.
+- **Current template:** `apps/wedlock` — DONE and marked `[x]` in
+  TEMPLATES.md (the "Wordpress Wedding Themes" line appears 2× — lines 237,
+  3192 — one source URL, one demo URL, both marked together).
+- **Next up (first `- [ ]`s):** 1. **Yogalax** → `shanti` (3 lines:
+  238, 1819, 1974), 2. **Andrea** → `memoir` (3 lines: 242, 334, 1777), 3. **Article** → `feature` (1 line: 243)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-26, iteration 190 — `apps/halcyon`)
+## Last gates (measured 2026-12-26, iteration 191 — `apps/wedlock`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+22:23:17 → 23:17:20 = **54.0 min** (3,243 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **192 apps × 0 errors / 0 warnings / 0 hints** (192
+  `Result (N files)` blocks — 192 each of `0 errors`/`0 warnings`/`0
+hints` lines and zero non-zero diagnostics in the whole log; wedlock
+  `Result (20 files)` 0/0/0 at 22:56:52; `packages/ui` `tsc --noEmit`
+  clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2320, the run continued straight to build).
+- `npm run build`: exit 0, **192 apps built** (192 `1 page(s) built`),
+  wedlock built inside the gate at 23:08:24 → `dist/index.html` 37,068 B
+  (the same size as the pre-gate build).
+- `vitest run`: **816 files, 4114/4114 passed**, coverage **100%** —
+  statements 9319/9319, branches 3873/3873, functions 4010/4010, lines
+  8615/8615, "No files with missing coverage" / 696 files fully covered +
+  1 empty file skipped (vitest `Start 23:08:37`, Duration 522.94s).
+
+Scoped pre/post-check (`npx vitest run apps/wedlock/src
+--coverage.include='apps/wedlock/src/**'`): **4 files, 23/23 tests,
+100% ×4** (statements 67/67, branches 38/38, functions 22/22, lines
+62/62, "No files with missing coverage" / "4 files fully covered") — 17
+island/unit tests (Navbar 9, Newsletter 3, Glyph 5) + the
+build-output test (**6 tests**); every build-output needle was
+pre-measured with the scratch `wedlock-census.mjs` before the file was
+written — the suite passed **23/23 on the first execution** (zero needle
+corrections; the three traps the measurement caught: the contact row
+precedes the wordmark in document order, the Play button label ships only
+as an `aria-label` (never as text), and the newsletter success state is
+client-only so "Thank you for subscribing" must assert 0 in the export).
+Spec `openspec/specs/template-wedlock/spec.md` = **13 requirements / 19
+scenarios / 10-item checklist all ticked**; `npx openspec validate
+--specs` = **192 passed / 0 failed**; `npx prettier --write apps/wedlock
+openspec/specs/template-wedlock` ran before the gate and again at
+bookkeeping (`npx prettier --check` clean on the touched files);
+provenance sweeps (`grep -rilE 'colorlib|wordpress-wedding|wedding-wordpress'
+apps/wedlock` excl. node_modules/dist/.astro = 0 files, over
+`apps/wedlock/dist` = 0 files, filename sweep = 0 files); lockfile
+registers the workspace (`grep -c apps/wedlock package-lock.json` = 2).
+Note: `FormEvent` from `@types/react` 19.3 is `@deprecated` ("doesn't
+actually exist") and made `astro check` emit 2 hints — the Newsletter
+island now types its submit handler `SyntheticEvent<HTMLFormElement>`
+(the deprecation's own recommendation), restoring 0 hints.
+
+## Last gates (iteration 190 — `apps/halcyon`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
