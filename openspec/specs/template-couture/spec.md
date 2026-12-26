@@ -322,19 +322,19 @@ the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — site name "Couture", five section links, cart count 0 and a dark-mode toggle
-- [ ] Mobile drawer — opens fullscreen and closes on link/close
-- [ ] Welcome hero — h1 "Le Stylist" + "Wear Your Dress" + both vertical side texts
-- [ ] Trending — heading "Trending", six tiles, sale badges with struck-through pricing
-- [ ] Our Products — heading "Our Products", four tiles with "Add to cart" links
-- [ ] Summer Sale band — heading "Summer Sale" over a photo band
-- [ ] Testimony — quote + "Roger Scott" + "Customer"
-- [ ] Recent Blog — heading "Recent Blog", three cards with meta
-- [ ] Counter band — the four final figures in static HTML
-- [ ] Services — heading "We want you to express yourself", three cards with inline SVG icons
-- [ ] Subscribe band — heading, email input, Subscribe button, success swap
-- [ ] Footer — "Couture", Menu / Help columns, "Have a Questions?" list, copyright
-- [ ] Static build output — dist/index.html carries every band in order and exactly two SSR-default islands
-- [ ] `npx astro check` 0 errors / 0 warnings / 0 hints and `npx eslint .` clean
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — site name "Couture", five section links, cart count 0 and a dark-mode toggle
+- [x] Mobile drawer — opens fullscreen and closes on link/close
+- [x] Welcome hero — h1 "Le Stylist" + "Wear Your Dress" + both vertical side texts
+- [x] Trending — heading "Trending", six tiles, sale badges with struck-through pricing
+- [x] Our Products — heading "Our Products", four tiles with "Add to cart" links
+- [x] Summer Sale band — heading "Summer Sale" over a photo band
+- [x] Testimony — quote + "Roger Scott" + "Customer"
+- [x] Recent Blog — heading "Recent Blog", three cards with meta
+- [x] Counter band — the four final figures in static HTML
+- [x] Services — heading "We want you to express yourself", three cards with inline SVG icons
+- [x] Subscribe band — heading, email input, Subscribe button, success swap
+- [x] Footer — "Couture", Menu / Help columns, "Have a Questions?" list, copyright
+- [x] Static build output — dist/index.html carries every band in order and exactly two SSR-default islands
+- [x] `npx astro check` 0 errors / 0 warnings / 0 hints and `npx eslint .` clean

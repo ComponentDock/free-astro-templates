@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 177 (2026-12-25). Iteration 0 = bootstrap (reference port
+- **Iteration:** 184 (2026-12-26). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -91,16 +91,132 @@
   iteration 177 = `apps/serenity`; iteration 178 = `apps/pulp`;
   iteration 179 = `apps/haute`; iteration 180 = `apps/terra`; iteration 181
   = `apps/gloss`; iteration 182 = `apps/medora`; iteration 183 =
-  `apps/allure`.
-- **Current template:** `apps/allure` — DONE and marked `[x]` in TEMPLATES.md (all three
-  Modelo lines — same source URL AND same demo URL).
-- **Next up (first `- [ ]`s):** 1. **Modist** → `couture` (3 lines: 227,
-  1671, 1801), 2. **Muscle** → `pump` (3 lines: 228, 461, 1948), 3.
-  **Shopmax** → `drapely` (3 lines: 232, 1680, 1809)
+  `apps/allure`; iteration 184 = `apps/couture`.
+- **Current template:** `apps/couture` — DONE and marked `[x]` in TEMPLATES.md (all three
+  Modist lines — same source URL AND same demo URL, lines 227, 1671,
+  1801).
+- **Next up (first `- [ ]`s):** 1. **Muscle** → `pump` (3 lines: 228,
+  461, 1948), 2. **Shopmax** → `drapely` (3 lines: 232, 1680, 1809), 3.
+  **Stylistic** → `pose` (3 lines: 233, 1266, 1812)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-26, iteration 183 — `apps/allure`)
+## Last gates (measured 2026-12-26, iteration 184 — `apps/couture`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+03:41:19 → 04:56:06 = **74.8 min** (4,487 s) — FIRST gate attempt passed,
+never weakened or re-run:
+
+- `astro check`: **185 apps × 0 errors / 0 warnings / 0 hints** (185
+  `Result (N files)` blocks — 185 `0 errors`, 185 `0 warnings` and 185
+  `0 hints` lines in the whole log, zero non-zero diagnostic lines;
+  couture `Result (24 files)` 0/0/0 at log line 424, checked at
+  03:49:21; `packages/ui` `tsc` clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2238, the run continued straight to build).
+- `npm run build`: exit 0, **185 apps built** (185 `1 page(s) built`),
+  couture built inside the gate at 04:33:33 → `dist/index.html`
+  (31,180 B, byte-identical to the pre-gate build).
+- `vitest run`: **779 files, 3937/3937 passed**, coverage **100%** —
+  statements 8849/8849, branches 3710/3710, functions 3828/3828, lines
+  8184/8184, "No files with missing coverage" / 658 files fully covered +
+  1 empty file skipped (vitest `Start 04:44:48`, Duration 677.44s).
+
+Scoped pre-check (`npx vitest run apps/couture/src
+--coverage.include='apps/couture/src/**'`): **4 files, 15/15 tests, 100%
+×4** (statements 43/43, branches 16/16, functions 17/17, lines 41/41,
+"4 files fully covered", "No files with missing coverage") — run before
+the gate AND again post-gate (dist byte-identical, 31,180 B). Four test
+files: Navbar 4 + Subscribe 2 + Glyph 3 = **9 island/unit tests** plus
+the build-output test (**6 tests**); every build-output needle was
+pre-measured with scratch `couture-census.mjs`, `couture-probe2.mjs` …
+`couture-probe5.mjs` before the file was written — the suite passed
+**15/15 on the first execution of the final file**, zero needle
+corrections. Spec `openspec/specs/template-couture/spec.md` = **14
+requirements / 19 scenarios / 16-item checklist all ticked**; `npx
+openspec validate --specs` = **185 passed / 0 failed**; `npx prettier
+--write apps/couture openspec/specs/template-couture` ran before the
+gate (5 files reformatted: Counter/Hero/Intro/Testimony `.astro` +
+`glyphs.ts` — rebuilt, re-tested, all needles unchanged); `npx prettier
+--check` on the touched files = clean; provenance sweeps
+`grep -riE 'colorlib|modist' apps/couture` (excl. node_modules/dist/
+.astro) = **0 files**, over `apps/couture/dist` = **0 hits**, filename
+sweep = **0 files**; lockfile registers the workspace (`grep -c
+apps/couture package-lock.json` = 2). Exactly TWO islands ship, both
+`client:load` — **Navbar** (black header, "Couture" wordmark with pink
+"C", five links with the brand block, ShoppingBag cart glyph + count 0,
+Dark mode / Light mode text toggle flipping `.dark` on `<html>` with NO
+persistence, `lg:hidden` hamburger → fullscreen black drawer closing on
+link/close; SSR ships closed + light) and **Subscribe** (required-only
+email form → `role="status"` "Thanks for subscribing!" swap; SSR ships
+the untouched form, no `noValidate`). Static `.astro`: Hero (photo band
+with a 50%-width pink overlay panel + vertical side texts), Trending
+(`#shop` 6-tile grid, 2 sale badges with struck-through pricing — the
+badge class string is the repo's own `cn()` merge, scratch
+`couture-cm.mjs`), Intro, Products, Sale, Testimony, Blog, Counter,
+Services, the Subscribe band shell and the Footer (Menu / Help /
+"Have a Questions?" + © bar + Component Dock credit). 16 `Icon.astro`
+instances over 10 distinct lucide geometries (RotateCcw / Package /
+ShieldCheck / Calendar / User / MessageCircle / Quote / MapPin / Phone /
+Mail — circles AND rects live in real markup; the Package polyline
+ships as its equivalent path).
+
+Iteration 184 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (no persistence —
+`localStorage` = 0, no head script, 2 inline scripts = island loader +
+runtime polyfill); title `Couture — Fashion Shop Template`; the meta
+description names the Astro stack; one Google Fonts link
+(`Roboto+Condensed:wght@300;400;700&family=Lato:wght@300;400;700`,
+raw `&`, 2 preconnects); `<body class="min-h-screen bg-white font-sans
+text-ink transition-colors dark:bg-gray-950">`; **1 `<header>` / 1
+`<main>` / 1 `<footer>` / 3 `<nav>`** (island Primary + footer Menu +
+Help; the drawer is closed in SSR so `aria-label="Mobile"` = 0);
+**10 `<section>`s** with ids `home`, `shop`, `about`, `blog` in document
+order (the six id-less bands match the reference); band markers in text
+order (Le Stylist → Wear Your Dress → Trending → Couture Online Fashion
+Shop → Our Products → Summer Sale → Testimony → Roger Scott → Recent
+Blog → 10000+ → We want you to express yourself → Subscribe to our
+Newsletter → the © line → the credit); 5 aria-labels in document order
+(Primary, Open menu, Welcome, Menu, Help); headings **1 h1** ("Le
+Stylist") + **9 h2** + **19 h3** (6 trending + 4 products + 3 blog + 3
+services + 3 footer widgets); **2 `<astro-island client="load">`**
+(Navbar / Subscribe, both `props="{}"` + `component-export="default"`,
+opts `{"name":"Navbar"}` / `{"name":"Subscribe"}`) with SSR defaults
+(`aria-expanded="false"` ×1, `Open menu` ×1, `Close menu` 0, `>Dark
+mode<` ×1, `Light mode` 0, `<form` ×1, `required` ×1, `role="status"` 0,
+success text 0); **16 `<img>` + 16 `picsum.photos/seed/couture-*` seeds**
+in order (hero, trending 2–7, products 10–13, sale 7, blog 20–22,
+counter 8), **0 `loading="lazy"` / 0 preloads** (the reference ships
+none), no local assets / background-image; anchors `#home` 11 / `#shop`
+5 / `#about` 1 / `#blog` 1 / `#contact` 1 (the reference's own
+no-target quirk) / mailto 1 / componentdock 1, `href="#"` 0, `href="/"`
+0, `target="_blank"` 0; credit `More templates at <a
+href="https://www.componentdock.com/"` ×1 with the space (`at<a` = 0);
+© bar "Copyright © 2026 Couture. All rights reserved." (year resolved
+at build time); geometry **18 `<svg>` / 34 `<path>` / 4 `<circle>` / 4
+`<rect>`** (island ShoppingBag + Menu, 3 services, 3×3 blog meta, the
+testimony Quote, 3 footer rows) and 0 `fill="currentColor"` (stroke-only
+lucide style), `aria-hidden="true"` ×22; entities `&amp;` ×2 (the two
+footer links), `&quot;` ×14 (two islands' opts JSON ×6 + the Intro
+quote ×2), 0 encoded apostrophes, raw `&display=swap` ×1; tokens
+`#f1b8c4` ×3 / `#d998a8` / `#212529` ×2 / `#6c757d` / `#f8f9fa` /
+`#e9ecef` / `#fdf3f5` / `#733644`, `--color-primary-300` +
+`--color-primary-600` ×2, `--font-sans:"Lato"` +
+`--font-display:"Roboto Condensed"`, no `Inter`, no `#6366f1`,
+`:where(.dark` ×18 compiled; built CSS 23,102 B.
+
+- Gotchas: two needles had to be re-scoped BEFORE the first run, never
+  weakened: `Customer` counts 2 in the tag-stripped text (the "Happy
+  Customers" stat) → assert `>Customer<`; `Subscribe` counts 2 (heading
+  - button) → assert `>Subscribe<`; the `Couture Online Fashion Shop`
+    marker is split by its accent span, so the document-order marker list
+    runs on the tag-stripped `text`, not `flat`.
+- Bookkeeping: TEMPLATES.md — "Modist" appears 3×, **all 3** `[x]`
+  (same source URL AND same demo URL, lines 227, 1671, 1801); README →
+  2928 total · done 432 · wip 0 · todo 2496; PIPELINE.md → iteration 184.
+
+## Previous gates (measured 2026-12-26, iteration 183 — `apps/allure`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
