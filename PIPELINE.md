@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 187 (2026-12-26). Iteration 0 = bootstrap (reference port
+- **Iteration:** 188 (2026-12-26). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -93,17 +93,136 @@
   = `apps/gloss`; iteration 182 = `apps/medora`; iteration 183 =
   `apps/allure`; iteration 184 = `apps/couture`; iteration 185 =
   `apps/pump`; iteration 186 = `apps/drapely`; iteration 187 =
-  `apps/pose`.
-- **Current template:** `apps/pose` — DONE and marked `[x]` in TEMPLATES.md (all three
-  Stylistic lines — same source URL AND same demo URL, lines 233, 1266,
-  1812).
-- **Next up (first `- [ ]`s):** 1. **Topmodel** → `catwalk` (4 lines: 234,
-  518, 1283, 1818), 2. **Vogue** → `lustre` (1 line: 235), 3. **Wellspa**
-  → `halcyon` (4 lines: 236, 533, 1304, 1965)
+  `apps/pose`; iteration 188 = `apps/catwalk`.
+- **Current template:** `apps/catwalk` — DONE and marked `[x]` in TEMPLATES.md (all four
+  Topmodel lines — same source URL AND same demo URL, lines 234, 518,
+  1283, 1818).
+- **Next up (first `- [ ]`s):** 1. **Vogue** → `lustre` (1 line: 235), 2.
+  **Wellspa** → `halcyon` (4 lines: 236, 533, 1304, 1965), 3. **Wordpress
+  Wedding Themes** → `wedlock` (1 line: 237)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-26, iteration 187 — `apps/pose`)
+## Last gates (measured 2026-12-26, iteration 188 — `apps/catwalk`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+14:25:26 → 15:27:04 = **61.6 min** (3,698 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **189 apps × 0 errors / 0 warnings / 0 hints** (189
+  `Result (N files)` blocks — 189 each of `0 errors`/`0 warnings`/`0
+hints` lines and zero `error ts(`/`error astro:` diagnostics in the
+  whole log; catwalk `Result (27 files)` 0/0/0 at 14:29:50 and again
+  0/0/0 post-gate).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2284, the run continued straight to build).
+- `npm run build`: exit 0, **189 apps built** (189 `1 page(s) built`),
+  catwalk built inside the gate at 15:05:43 → `dist/index.html` 41,354 B
+  (the same size as the pre-gate build).
+- `vitest run`: **801 files, 4040/4040 passed**, coverage **100%** —
+  statements 9119/9119, branches 3802/3802, functions 3933/3933, lines
+  8432/8432, "No files with missing coverage" / 680 files fully covered +
+  1 empty file skipped (vitest `Start 15:15:23`, Duration 701.28s).
+
+Scoped pre/post-check (`npx vitest run apps/catwalk/src
+--coverage.include='apps/catwalk/src/**'`): **7 files, 31/31 tests, 100%
+×4** (statements 74/74, branches 20/20, functions 28/28, lines 67/67,
+"No files with missing coverage" / "7 files fully covered") — 25
+island/unit/data tests + the build-output test (**6 tests**); every
+build-output needle was pre-measured with the scratch `catwalk-census.mjs`
+
+- `catwalk-dbg.mjs` before the file was written — the suite passed
+  **31/31 on the first execution of the final file** (zero needle
+  corrections; the one ordering trap was found during measurement: the
+  navbar wordmark splits across two spans, so the tag-stripped text reads
+  "Cat walk", not "Catwalk"). `openspec validate --specs` = 189 passed /
+  0 failed; `prettier --check` clean on every file this change touched;
+  provenance sweeps (source name + template slug — content, filenames and
+  `apps/catwalk/dist`) = 0; lockfile registers the workspace
+  (`grep -c apps/catwalk package-lock.json` = 2).
+
+Pre-gate fixes (root causes, gate never weakened): (1) the cross-island
+event assertions dispatched `catwalk:search` synchronously outside React's
+act window — three Models tests failed on the first scoped run and were
+wrapped in `act()`; (2) three `astro check` hints — `FormEvent` is
+deprecated in this repo's React types, so the submit handler is typed
+`SubmitEvent` (archon/appmint pattern), and the test helper became a plain
+`async function`; (3) the reference's briefcase / video / mail icons are
+path+rect, so the rect geometry was wired into the static `Icon.astro`
+calls (services, about, footer).
+
+Iteration 188 build-output facts (assertions vs. the real `dist/`):
+title `Catwalk — Model Agency Template`; the meta description names the
+Astro stack; one Google Fonts link (`Poppins:wght=300;400;500;600;700`,
+raw `&`, 2 preconnects); `<body class="flex min-h-screen flex-col
+bg-white text-gray-900 transition-colors dark:bg-gray-950 dark:text-white">`;
+landmarks header ×1 / main ×1 / footer ×1 / nav ×1 (the navbar's Primary
+only — the footer ships plain lists); 9 `<section>` with ids in document
+order `home`, `about`, `models`, `blog`; h1 ×1 ("Your Career of A Model")
+/ h2 ×7 / h3 ×20 (4 services + 3 about features + 6 models + 3 posts +
+4 footer columns); a 37-marker document-order run and the exact 7-entry
+aria-label profile (Primary, Previous testimonial, Next testimonial,
+Facebook, Twitter, Dribbble, Behance). Exactly **4 `<astro-island>`
+`client="load"`** (opts `Navbar`, `SearchBar`, `Models`, `Testimonials`,
+`props="{}"` each) with SSR defaults: "Dark mode" ×1 / "Light mode" 0,
+`<form` ×1, `<select` ×5, `<option` ×35 (5 × (Any + 6 values)), 9
+`<article>` (6 models + 3 posts), `role="status"` 0 (the static export
+ships the full roster — the empty state is island-only), `aria-expanded`
+0 (the reference ships no drawer); `localStorage` ×0 in the HTML; 2
+inline `<script>` + 1 `<style>`, 0 `<script src>`. **13 `<img>` + 19
+`catwalk-*` seed refs** (hero, stats, about, 6 models — each model seed
+twice: 6 island `rel="preload"` links + the `<img>` — events, 3 posts),
+0 `loading="lazy"`; anchors `#home` 4 / `#about` 5 / `#models` 3 /
+`#blog` 5 / `#contact` 3 + `mailto:` ×1 + 4 socials + the 3 font hrefs +
+6 preload hrefs + componentdock 1, `href="#"` 0, `href="/"`,
+`target="_blank"` ×4 (the social marks); credit `More templates at
+<a href="https://www.componentdock.com/"` ×1 with the space (`at<a` = 0);
+NO parity line (the reference's footer carries only the credit — there is
+no React credit line to adapt). External hosts: behance.net,
+dribbble.com, facebook.com, fonts.googleapis.com, fonts.gstatic.com,
+picsum.photos, twitter.com, www.componentdock.com. Geometry **18 `<svg>`
+(14 lucide stroke `xmlns` + 4 fill social marks) / 25 `<path>` / 5
+`<circle>` / 3 `<rect>` / `fill="currentColor"` ×4** — islands 3 (search
+
+- 2 chevrons), hero arrow 1, services 4, about 3, footer contact rows 3
+  (all lucide stroke) + the 4 fill social marks, `aria-hidden="true"` ×27;
+  `<figure>` ×1, `<blockquote>` ×1; entities `&amp;` ×1 ("Terms &
+  Conditions"), `&quot;` ×24 (four islands' opts JSON, 6 each),
+  `&#39;` 0, `&apos;` 0, raw “ ×2 (the testimonial mark + the Events
+  “and”). Tokens `#daa592` ×2 / `#cd866c` / `#d59883` / `#dfb2a1` /
+  `#6c757d` / `#212529` / `#f8f9fa`, `--color-brand` ×7,
+  `--font-sans:"Poppins"` ×1, no `Inter`, `:where(.dark` ×22 compiled;
+  built CSS 28,464 B.
+
+* Architecture: FOUR islands, all `client:load` — **Navbar** (Dark/Light
+  toggle with no persistence: the reference persists nothing, and the
+  export ships light; no mobile drawer — links hide below `sm`, quirk
+  kept), **SearchBar** (controlled form publishing `catwalk:search` as a
+  one-shot window `CustomEvent`), **Models** (subscribes on mount,
+  AND-filters the six cards, `role="status"` empty state),
+  **Testimonials** (index carousel with wrap-around). The producer and
+  the consumer are BOTH `client:load` on purpose — a below-the-fold
+  `client:visible` grid could miss the one-shot event and silently drop a
+  search. The other seven bands are static `.astro` (Hero, Services,
+  Stats, About, Events, Blog, Footer) plus Icon.astro / SocialLinks.astro
+  — the reference wires no behaviour to any of them (photo overlays,
+  card hover overlays and link hovers are CSS). Icon geometry lives in
+  `glyphs.ts` (13 lucide v1.48.0 modules — arrow-right, briefcase,
+  camera, chevron-left, chevron-right, handshake, mail, map-pin, phone,
+  search, shirt, sparkles, video), rendered by `Glyph.tsx` in the islands
+  and `Icon.astro` in the static bands; the four social marks are fill
+  paths in `SocialLinks.astro`. No icon package ships. Photos are seeded
+  `picsum.photos` placeholders (`catwalk-*` seeds) — never a copied
+  asset. Tokens re-declared 1:1 from the design stylesheet (brand
+  `#daa592`, peach `#cd866c`/`#d59883`/`#dfb2a1`, mist, ink, paper) as
+  `@theme static`, Poppins via ONE Google Fonts link, class-based dark
+  variant.
+* Bookkeeping: TEMPLATES.md — "Topmodel" appears 4×, **all 4** `[x]`
+  (same source URL AND same demo URL, lines 234, 518, 1283, 1818); README
+  → 2928 total · done 445 · wip 0 · todo 2483; PIPELINE.md → iteration 188.
+
+## Previous gates (measured 2026-12-26, iteration 187 — `apps/pose`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
