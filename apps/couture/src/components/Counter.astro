@@ -1,0 +1,30 @@
+---
+/** Counter — the black photo stats band (static `.astro`): the four final
+ * figures (10000+ / 100+ / 1000+ / 100+) over the 40%-opacity photo. The
+ * reference's JS counters render statically here — the export ships the
+ * final values.
+ */
+const stats = [
+  { value: '10000+', label: 'Happy Customers' },
+  { value: '100+', label: 'Branches' },
+  { value: '1000+', label: 'Partner' },
+  { value: '100+', label: 'Awards' },
+]
+---
+
+<section class="relative overflow-hidden bg-black py-16">
+  <img
+    src="https://picsum.photos/seed/couture-8/1600/600"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full object-cover opacity-40"
+  />
+  <div class="relative z-10 mx-auto grid max-w-5xl grid-cols-2 gap-8 px-4 text-center sm:px-6 md:grid-cols-4">
+    {stats.map((stat) => (
+      <div>
+        <p class="font-display text-5xl font-bold text-brand">{stat.value}</p>
+        <p class="mt-2 font-display text-sm uppercase tracking-widest text-white">{stat.label}</p>
+      </div>
+    ))}
+  </div>
+</section>

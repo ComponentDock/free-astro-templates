@@ -1,0 +1,45 @@
+---
+/** Services — the light three-card band (static `.astro`): RotateCcw /
+ * Package / ShieldCheck roundels over the "We want you to express
+ * yourself" heading.
+ */
+import Icon from './Icon.astro'
+import { packagePaths, rotateCcwPaths, shieldCheckPaths } from './glyphs'
+
+const services = [
+  {
+    title: 'Refund Policy',
+    text: 'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.',
+    paths: rotateCcwPaths,
+  },
+  {
+    title: 'Premium Packaging',
+    text: 'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.',
+    paths: packagePaths,
+  },
+  {
+    title: 'Superior Quality',
+    text: 'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic.',
+    paths: shieldCheckPaths,
+  },
+]
+---
+
+<section class="bg-cream py-16 dark:bg-gray-900">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="text-center font-display text-4xl font-bold uppercase tracking-wide text-ink dark:text-white">
+      We want you to express yourself
+    </h2>
+    <div class="mt-10 grid gap-8 md:grid-cols-3">
+      {services.map((service) => (
+        <div class="bg-white p-8 text-center shadow-sm dark:bg-gray-950">
+          <Icon paths={service.paths} class="mx-auto h-10 w-10 text-brand" />
+          <h3 class="mt-4 font-display text-xl uppercase tracking-wide text-ink dark:text-white">
+            {service.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-mist">{service.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

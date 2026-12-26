@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode — Tailwind v4 default is prefers-color-scheme; this
+   design's Navbar island toggles `.dark` on <html> (no persistence, so the
+   exported HTML is the light default with no `dark` class and no storage
+   read). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference's page CSS
+   (css/style.css): brand pink #f1b8c4 (hero overlay panel, sale badges, nav
+   hovers, counter figures, service icons), deep pink #d998a8 (subscribe
+   hover), black #000000 bands + navbar, ink #212529 headings, light
+   #f8f9fa section backgrounds, body gray #6c757d, rule #e9ecef — all
+   re-declared 1:1, plus the identical `--color-primary-50…900` pink scale
+   (declared AFTER the shared `tokens.css` import — later `@theme` wins) so
+   the shared ui Button/ButtonLink `primary` variants resolve to the brand
+   pink. Type: Roboto Condensed fills `--font-display` (wordmark, headings,
+   hero h1) and Lato fills `--font-sans` via one Google Fonts link (see
+   index.astro). */
+@theme static {
+  /* Couture brand palette. */
+  --color-brand: #f1b8c4;
+  --color-brand-deep: #d998a8;
+  --color-ink: #212529;
+  --color-mist: #6c757d;
+  --color-cream: #f8f9fa;
+  --color-rule: #e9ecef;
+
+  /* Primary scale so shared ui Button `primary` variants resolve to the
+     brand pink. */
+  --color-primary-50: #fdf3f5;
+  --color-primary-100: #fbe7eb;
+  --color-primary-200: #f6cfd7;
+  --color-primary-300: #f1b8c4;
+  --color-primary-400: #e79aac;
+  --color-primary-500: #db7f95;
+  --color-primary-600: #c95f79;
+  --color-primary-700: #a94a62;
+  --color-primary-800: #8a3e51;
+  --color-primary-900: #733644;
+
+  /* Lato for body copy, Roboto Condensed for headings/display. */
+  --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Roboto Condensed', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

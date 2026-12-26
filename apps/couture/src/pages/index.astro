@@ -1,0 +1,64 @@
+---
+/**
+ * Page shell — one Google Fonts link (Roboto Condensed fills
+ * `--font-display` for the wordmark, headings and hero h1; Lato fills
+ * `--font-sans`), the static document title and the section composition.
+ * The page ships the reference's default state: light — the Navbar island
+ * flips `.dark` on the client with NO persistence, so the exported HTML has
+ * no `dark` class and no head theme script. Exactly TWO React islands ship:
+ * Navbar (dark-mode toggle + mobile drawer) and Subscribe (newsletter
+ * form → success swap). Hero, Trending, Intro, Products, Sale, Testimony,
+ * Blog, Counter, Services and the Footer are static `.astro` — the
+ * reference wires no behaviour in them, so islanding them would ship JS the
+ * design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Subscribe from '../components/Subscribe.astro'
+import Hero from '../components/Hero.astro'
+import Trending from '../components/Trending.astro'
+import Intro from '../components/Intro.astro'
+import Products from '../components/Products.astro'
+import Sale from '../components/Sale.astro'
+import Testimony from '../components/Testimony.astro'
+import Blog from '../components/Blog.astro'
+import Counter from '../components/Counter.astro'
+import Services from '../components/Services.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Couture — Fashion Shop Template'
+const description =
+  'Couture — a fashion shop template with a black-and-pink navbar, a photo hero, trending and product grids, a summer sale band, a testimony quote, recent posts, a stats band, service cards, a newsletter form and a footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-ink transition-colors dark:bg-gray-950">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <Trending />
+      <Intro />
+      <Products />
+      <Sale />
+      <Testimony />
+      <Blog />
+      <Counter />
+      <Services />
+      <Subscribe />
+    </main>
+    <Footer />
+  </body>
+</html>
