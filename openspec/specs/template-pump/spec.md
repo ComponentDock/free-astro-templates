@@ -378,21 +378,21 @@ the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
-- [ ] Navigation bar — site name "Pump", seven section links and a dark-mode toggle persisted as `pump-dark`
-- [ ] Mobile menu — opens with the seven links and closes on link or toggle
-- [ ] Welcome hero — four-slide slider with h1 headlines, eyebrows, Get Started CTA, arrows, dots and 6000 ms auto-advance
-- [ ] What We Do — heading "What We Do?" and four icon cards
-- [ ] Counter band — 800 / 350 / 2,500 / 500 with their labels
-- [ ] Welcome To Our Gym — heading and the three Check highlights
-- [ ] Our Coaches — heading and four coach cards
-- [ ] Workout Classes — heading and four class cards
-- [ ] Membership Plans — heading, three cards, featured middle plan
-- [ ] Successful Stories — heading and three five-star quotes
-- [ ] Recent Blog — heading and three post cards
-- [ ] Appointment band — heading, six fields, submit → confirmation
-- [ ] Instagram gallery — heading and six tiles
-- [ ] Footer — "Pump", About Us / Recent Blog / Services columns, "Have a Questions?" list
-- [ ] Static build output — dist/index.html carries every band in order and exactly three SSR-default islands
-- [ ] `npx astro check` 0 errors / 0 warnings / 0 hints and `npx eslint .` clean
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the PR
+- [x] Navigation bar — site name "Pump", seven section links and a dark-mode toggle persisted as `pump-dark`
+- [x] Mobile menu — opens with the seven links and closes on link or toggle
+- [x] Welcome hero — four-slide slider with h1 headlines, eyebrows, Get Started CTA, arrows, dots and 6000 ms auto-advance
+- [x] What We Do — heading "What We Do?" and four icon cards
+- [x] Counter band — 800 / 350 / 2,500 / 500 with their labels
+- [x] Welcome To Our Gym — heading and the three Check highlights
+- [x] Our Coaches — heading and four coach cards
+- [x] Workout Classes — heading and four class cards
+- [x] Membership Plans — heading, three cards, featured middle plan
+- [x] Successful Stories — heading and three five-star quotes
+- [x] Recent Blog — heading and three post cards
+- [x] Appointment band — heading, six fields, submit → confirmation
+- [x] Instagram gallery — heading and six tiles
+- [x] Footer — "Pump", About Us / Recent Blog / Services columns, "Have a Questions?" list
+- [x] Static build output — dist/index.html carries every band in order and exactly three SSR-default islands
+- [x] `npx astro check` 0 errors / 0 warnings / 0 hints and `npx eslint .` clean

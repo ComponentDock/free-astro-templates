@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 184 (2026-12-26). Iteration 0 = bootstrap (reference port
+- **Iteration:** 185 (2026-12-26). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -91,17 +91,112 @@
   iteration 177 = `apps/serenity`; iteration 178 = `apps/pulp`;
   iteration 179 = `apps/haute`; iteration 180 = `apps/terra`; iteration 181
   = `apps/gloss`; iteration 182 = `apps/medora`; iteration 183 =
-  `apps/allure`; iteration 184 = `apps/couture`.
-- **Current template:** `apps/couture` — DONE and marked `[x]` in TEMPLATES.md (all three
-  Modist lines — same source URL AND same demo URL, lines 227, 1671,
-  1801).
-- **Next up (first `- [ ]`s):** 1. **Muscle** → `pump` (3 lines: 228,
-  461, 1948), 2. **Shopmax** → `drapely` (3 lines: 232, 1680, 1809), 3.
-  **Stylistic** → `pose` (3 lines: 233, 1266, 1812)
+  `apps/allure`; iteration 184 = `apps/couture`; iteration 185 =
+  `apps/pump`.
+- **Current template:** `apps/pump` — DONE and marked `[x]` in TEMPLATES.md (all three
+  Muscle lines — same source URL AND same demo URL, lines 228, 461,
+  1948).
+- **Next up (first `- [ ]`s):** 1. **Shopmax** → `drapely` (3 lines: 232,
+  1680, 1809), 2. **Stylistic** → `pose` (3 lines: 233, 1266, 1812), 3.
+  **Topmodel** → `catwalk` (4 lines: 234, 518, 1283, 1818)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-26, iteration 184 — `apps/couture`)
+## Last gates (measured 2026-12-26, iteration 185 — `apps/pump`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+06:36:07 → 07:40:03 = **63.9 min** (3,836 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **186 apps × 0 errors / 0 warnings / 0 hints** (186
+  `Result (N files)` blocks — 186 each of `0 errors`/`0 warnings`/`0
+hints` lines in the whole log, zero non-zero diagnostic lines; pump
+  `Result (26 files)` 0/0/0 at log line 1445, checked at 07:00:54;
+  `packages/ui` `tsc` clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2248, the run continued straight to build).
+- `npm run build`: exit 0, **186 apps built** (186 `1 page(s) built`),
+  pump built inside the gate at 07:24:20 → `dist/index.html` (81,959 B,
+  the same size as the pre-gate build).
+- `vitest run`: **784 files, 3962/3962 passed**, coverage **100%** —
+  statements 8934/8934, branches 3736/3736, functions 3859/3859, lines
+  8264/8264, "No files with missing coverage" / 663 files fully covered +
+  1 empty file skipped (vitest `Start 07:29:10`, Duration 649.56s).
+
+Scoped pre-check (`npx vitest run apps/pump/src
+--coverage.include='apps/pump/src/**'`): **5 files, 25/25 tests, 100%
+×4** (statements 85/85, branches 26/26, functions 31/31, lines 80/80,
+"5 files fully covered", "No files with missing coverage") — run before
+the gate AND again post-gate (25/25 again at 07:45:54, dist unchanged,
+81,959 B). Five test files: Navbar 7 + Hero 7 + Appointment 2 + Glyph 3
+= **19 island/unit tests** plus the build-output test (**6 tests**);
+every build-output needle was pre-measured with scratch
+`pump-census.mjs` + `pump-svg-split.mjs` before the file was written —
+the suite passed **25/25 on the first execution of the final file**,
+zero needles weakened. `openspec validate --specs` = 186 passed / 0
+failed; `prettier --check` clean on every file this iteration touched
+(apps/pump, the pump spec, PIPELINE/README/TEMPLATES — the repo-wide
+check still lists 97 pre-existing warns from earlier iterations, none of
+them in this change); provenance sweep (`colorlib`, `muscle`, standalone
+`modist`-style source names under apps/pump, content + filenames) = 0.
+
+Iteration 185 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class; title `Pump — Gym
+&amp; Fitness`; the meta description names the Astro stack; one Google
+Fonts link (`Barlow+Semi+Condensed:wght@400;500;600;700;800;900`, raw
+`&`, 2 preconnects); `<body class="flex min-h-screen flex-col bg-white
+transition-colors dark:bg-gray-950">`; landmarks header ×1 / main ×1 /
+footer ×1 / nav ×4 (island Primary + Mobile + the footer's Recent Blog
+and Services columns); 11 `<section>` with ids in order `home`,
+`program`, `about`, `coaches`, `schedule`, `blog`, `contact` (four
+id-less bands: stats, pricing, testimony, gallery); h1 ×1 ("Fuel Your
+Body Fitness" — the slider swaps text, it does not stack slides) / h2 ×10
+/ h3 ×22; document-order marker run (20 markers) on the tag-stripped
+text. Exactly **3 `<astro-island>` `client="load"`** (opts
+`{"name":"Navbar"}` / `{"name":"Hero"}` / `{"name":"Appointment"}`) with
+SSR defaults (`aria-expanded="false"` ×1, `Open menu` ×1, `Close menu` 0,
+`aria-hidden="false"` ×1 = slide 1 visible with three hidden layers,
+`<form` ×1, `required=""` ×3 (first/last/phone), confirmation text 0,
+`role="status"` 0); `localStorage` ×1 — the prevent-flash head script
+only (`localStorage.getItem('pump-dark')` ×1), no storage read from an
+island; 3 inline `<script>` + 1 `<style>`, 0 `<script src>`. **19
+`<img>` + 25 `picsum.photos/seed/pump-*` refs** in order (4 hero
+background layers, services, stats, about, coaches 1–4, classes 1–4,
+testimony, blog 1–3, gallery 1–6), **0 `loading="lazy"` / 0 preloads**,
+`background-image` ×6 (4 hero layers + stats + testimony), no local
+assets; anchors `#home` 12 / `#coaches` 14 / `#schedule` 10 / `#blog` 8
+/ `#contact` 5 / `#program` 3 / `#about` 2 / componentdock 1 (desktop +
+mobile nav duplicate every link), `href="#"` 0, `href="/"` 0,
+`target="_blank"` 0; credit `More templates at <a
+href="https://www.componentdock.com/"` ×1 with the space (`at<a` = 0),
+"Component Dock" text ×1; © bar `© 2026 Pump — All rights reserved`.
+Geometry **71 `<svg>` (50 stroke `xmlns` lucide + 21 fill brand
+`viewBox`) / 92 `<path>` / 8 `<circle>` / 1 `<rect>`** — island Search +
+Moon + Menu + 2 chevrons, services ×4, counter ×4, about checks ×3,
+class badges ×4, pricing checks ×12, testimony stars ×15, footer
+contact ×3, plus the 21 brand glyphs (coaches 12, gallery 6, footer 3),
+`fill="currentColor"` ×21, `aria-hidden="true"` ×83; entities `&amp;` ×3
+(title, description, the about highlight), `&quot;` ×18 (three islands'
+opts JSON ×6), 0 encoded apostrophes. Tokens `#fd0054` ×3 / `#fd6b00` /
+`#212529` ×5 / `--color-mist` (minified `#999`) / `#f8f9fa` / `#1a1d21`
+/ `--color-primary-600` ×2 / `#6e0027`,
+`--font-sans:"Barlow Semi Condensed"` + `--font-display:"Barlow Semi
+Condensed"` (one family fills both roles), no `Inter`, no `#6366f1`,
+`:where(.dark` ×20 compiled; built CSS 29,643 B.
+
+- Gotchas: three needles were re-scoped BEFORE the first run, never
+  weakened: the mist token minifies to `#999` in the built CSS → assert
+  `--color-mist` + `#999`; the gallery labels live in `aria-label`/`alt`
+  (not tag-stripped text) → assert them in the aria-label array; the
+  lucide `sparkles` module carries `aliases: ["stars"]` after its `node:`
+  array, so the geometry extractor's regex was re-scoped to stop at the
+  array instead of the closing `};`.
+- Bookkeeping: TEMPLATES.md — "Muscle" appears 3×, **all 3** `[x]`
+  (same source URL AND same demo URL, lines 228, 461, 1948); README →
+  2928 total · done 435 · wip 0 · todo 2493; PIPELINE.md → iteration 185.
+
+## Previous gates (measured 2026-12-26, iteration 184 — `apps/couture`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
