@@ -1,0 +1,31 @@
+---
+/** Collections — "Discover / The Collections" section: the stacked title
+ *  over the 12-col category collage (one tall Women tile beside the
+ *  stacked Men and Shoes tiles). Static `.astro`. */
+import { collections } from '../data'
+import SectionTitle from './SectionTitle.astro'
+import CategoryCard from './CategoryCard.astro'
+
+const women = collections[0]!
+const men = collections[1]!
+const shoes = collections[2]!
+---
+
+<section id="collections" class="py-16 md:py-24">
+  <div class="mx-auto w-full max-w-[1200px] px-4 md:px-8">
+    <SectionTitle>
+      <span class="block">Discover</span>
+      The Collections
+    </SectionTitle>
+
+    <div class="grid gap-4 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <CategoryCard collection={women} large />
+      </div>
+      <div class="flex flex-col gap-4">
+        <CategoryCard collection={men} />
+        <CategoryCard collection={shoes} />
+      </div>
+    </div>
+  </div>
+</section>

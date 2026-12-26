@@ -1,0 +1,36 @@
+---
+/** CategoryCard — one tile of the collections collage: photo with a white
+ *  hover-to-black category pill (name + item count). Static `.astro` —
+ *  the hover flip is pure CSS. */
+import { photo, type Collection } from '../data'
+
+interface Props {
+  collection: Collection
+  /** The tall left tile of the collage (the two right tiles are short). */
+  large?: boolean
+}
+
+const { collection, large = false } = Astro.props
+const width = large ? 800 : 600
+const height = large ? 900 : 400
+---
+
+<a
+  href="#popular"
+  class:list={[
+    'group relative block overflow-hidden bg-surface',
+    large ? 'h-[420px] md:h-[560px]' : 'h-[260px]',
+  ]}
+>
+  <span class="absolute top-0 left-0 z-10 bg-white px-[30px] py-[10px] text-base text-black transition-colors group-hover:bg-black group-hover:text-white">
+    {collection.name}
+    <span class="text-xs text-[#ced4da] group-hover:text-white/50">{collection.count} items</span>
+  </span>
+  <img
+    src={photo(collection.seed, width, height)}
+    alt={`${collection.name} collection photo`}
+    loading="lazy"
+    decoding="async"
+    class="h-full w-full object-cover object-top"
+  />
+</a>

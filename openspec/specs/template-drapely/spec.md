@@ -40,7 +40,7 @@ source assets copied).
      `#drapely-mobile-menu` drawer.
   2. Hero (`#home`, `#f9f9f9` band): two columns — seeded campaign photo
      left (bottom-aligned), right column with eyebrow `#New Summer
-     Collection 2019`, h1 "Arrivals Sales" (50px → 62px at ≥768px, weight
+Collection 2019`, h1 "Arrivals Sales" (50px → 62px at ≥768px, weight
      900, uppercase), black "Shop Now" CTA.
   3. The Collections (`#collections`): "Discover / The Collections" title
      (4px `#ee4266` left rule) over a collage — one large Women tile
@@ -64,17 +64,17 @@ source assets copied).
 
 ### Tokens (measured from the reference stylesheet)
 
-| token       | value     | used for                                          |
-| ----------- | --------- | ------------------------------------------------- |
-| brand       | `#ee4266` | active nav link, section-title rule, cart badge   |
-| ink         | `#25262a` | logo border, nav links, price, footer headings    |
-| black       | `#000000` | hero/section headings, CTA, category pill hover   |
-| body        | `#8c92a0` | body copy, 16px / weight 300 / line-height 1.7    |
-| price-old   | `#b3b3b3` | struck-through original price                     |
-| surface     | `#f9f9f9` | hero band + product card backgrounds              |
-| line        | `#edf0f5` | footer / block rules                              |
-| pill gray   | `#ced4da` | "25 items" count inside the category pill         |
-| star        | `#ffc107` | rating stars                                      |
+| token     | value     | used for                                        |
+| --------- | --------- | ----------------------------------------------- |
+| brand     | `#ee4266` | active nav link, section-title rule, cart badge |
+| ink       | `#25262a` | logo border, nav links, price, footer headings  |
+| black     | `#000000` | hero/section headings, CTA, category pill hover |
+| body      | `#8c92a0` | body copy, 16px / weight 300 / line-height 1.7  |
+| price-old | `#b3b3b3` | struck-through original price                   |
+| surface   | `#f9f9f9` | hero band + product card backgrounds            |
+| line      | `#edf0f5` | footer / block rules                            |
+| pill gray | `#ced4da` | "25 items" count inside the category pill       |
+| star      | `#ffc107` | rating stars                                    |
 
 Type: one Google Fonts family — **Inter** (weights 300;400;500;700;900)
 fills `--font-sans`; the reference ships the Bootstrap system stack and

@@ -1,0 +1,84 @@
+---
+/** Footer — four blocks (Promo, Quick Links, Contact Info + the Subscribe
+ *  island) over a centered copyright line crediting Component Dock.
+ *  Static `.astro` except the newsletter form, which needs the
+ *  confirmation swap and ships as `Subscribe`. */
+import { brand, contactInfo, photo, promo, quickLinkColumns } from '../data'
+import Subscribe from './Subscribe'
+
+const currentYear = new Date().getFullYear()
+---
+
+<footer id="contact" class="border-t border-line bg-white py-16">
+  <div class="mx-auto w-full max-w-[1200px] px-4 md:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-3">
+        <h2 class="mb-4 text-sm tracking-[0.2em] text-ink uppercase">Promo</h2>
+        <a href="#popular" class="block">
+          <img
+            src={photo(promo.seed, 600, 400)}
+            alt="Summer shirt promo"
+            loading="lazy"
+            decoding="async"
+            class="mb-4 w-full object-cover"
+          />
+          <p class="font-light text-ink">{promo.title}</p>
+          <p class="mt-1 text-sm text-body">{promo.dates}</p>
+        </a>
+      </div>
+
+      <div class="lg:col-span-5">
+        <h2 class="mb-4 text-sm tracking-[0.2em] text-ink uppercase">Quick Links</h2>
+        <nav aria-label="Quick Links">
+          <div class="grid grid-cols-2 gap-6 sm:grid-cols-3">
+            {quickLinkColumns.map((column) => (
+              <ul class="space-y-2 text-sm">
+                {column.map((label) => (
+                  <li>
+                    <a href="#popular" class="transition-colors hover:text-brand">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </nav>
+      </div>
+
+      <div class="lg:col-span-4">
+        <h2 class="mb-4 text-sm tracking-[0.2em] text-ink uppercase">Contact Info</h2>
+        <ul class="space-y-2 text-sm">
+          <li>{contactInfo.address}</li>
+          <li>
+            <a
+              href={`tel:${contactInfo.phone.replace(/[^\d]/g, '')}`}
+              class="transition-colors hover:text-brand"
+            >
+              {contactInfo.phone}
+            </a>
+          </li>
+          <li>{contactInfo.email}</li>
+        </ul>
+
+        <div class="mt-8">
+          <h2 class="mb-4 text-sm tracking-[0.2em] text-ink uppercase">Subscribe</h2>
+          <Subscribe client:visible />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 border-t border-line pt-6 text-center text-sm">
+      <p>
+        Copyright © {currentYear} {brand.name} — All rights reserved | Made with{' '}
+        <span aria-hidden="true">♥</span> by{' '}
+        <a
+          href="https://www.componentdock.com/"
+          class="font-bold text-brand transition-colors hover:text-ink"
+        >
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

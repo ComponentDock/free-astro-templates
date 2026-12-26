@@ -1,0 +1,51 @@
+---
+/** ProductCard — product tile: photo on a light-gray block, name, bold
+ *  black price (with a struck-through list price when discounted) and the
+ *  optional five-star row. Static `.astro`; the Most Rated island carries
+ *  its own copy of this tile because the carousel window needs state. */
+import { formatPrice, photo, type Product } from '../data'
+import Icon from './Icon.astro'
+import { starPaths } from './glyphs'
+
+interface Props {
+  product: Product
+}
+
+const { product } = Astro.props
+const rating = product.rating
+const filledStars = rating === undefined ? [] : [0, 1, 2, 3, 4].map((position) => position < rating)
+---
+
+<article>
+  <a href="#popular" class="block h-[320px] bg-surface p-6 md:h-[400px]">
+    <img
+      src={photo(product.seed, 600, 600)}
+      alt={`${product.name} product photo`}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-contain"
+    />
+  </a>
+  <h3 class="mt-4 text-lg leading-snug font-normal text-ink">
+    <a href="#popular" class="transition-colors hover:text-brand">
+      {product.name}
+    </a>
+  </h3>
+  <p class="mt-1 font-bold text-black">
+    {product.wasPrice !== undefined && (
+      <del class="mr-2 font-normal text-price-old">{formatPrice(product.wasPrice)}</del>
+    )}
+    {formatPrice(product.price)}
+  </p>
+  {rating !== undefined && (
+    <div
+      role="img"
+      aria-label={`Rated ${rating} out of 5`}
+      class="mt-2 flex items-center gap-1 text-star"
+    >
+      {filledStars.map((filled) => (
+        <Icon paths={starPaths} class:list={['h-4 w-4', filled ? 'fill-current' : 'opacity-30']} />
+      ))}
+    </div>
+  )}
+</article>
