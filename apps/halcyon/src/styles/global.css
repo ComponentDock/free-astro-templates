@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> by the Navbar island), instead of
+   Tailwind v4's default prefers-color-scheme media query. The reference ships
+   NO persistence — the class flips for the session only, so the static export
+   stays light. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   peach palette.
+
+   This design's palette is re-declared 1:1 from the reference stylesheet:
+   brand peach #ffa188 (buttons, active nav link, heading underline bars,
+   feature icons, quote marks), hover #ff8362 (button hover; border hover
+   #ff7955), dark slate #364d59 (hero/features/footer surfaces), near-black
+   ink #212529 (body text), light paper #f8f9fa (alternating sections),
+   line #ced4da (borders), muted mist #6c757d (secondary copy).
+
+   Declared AFTER the shared tokens.css import, so later @theme wins: the
+   shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff` scale is replaced
+   by the design's peach ramp (asserted absent from the built stylesheet),
+   exactly like the React port's index.css. */
+@theme static {
+  /* Halcyon brand peach. */
+  --color-brand: #ffa188;
+
+  /* Deeper peach for hover states. */
+  --color-brand-dark: #ff8362;
+
+  /* Dark slate used for accents (hero, features and footer surfaces). */
+  --color-slate: #364d59;
+
+  /* Near-black headings/body text. */
+  --color-ink: #212529;
+
+  /* Light section background (bootstrap-style neutrals). */
+  --color-paper: #f8f9fa;
+
+  /* Borders / dividers. */
+  --color-line: #ced4da;
+
+  /* Secondary body text. */
+  --color-mist: #6c757d;
+
+  /* Peach primary scale so shared ui Button/ButtonLink `primary` variants
+     resolve to the brand peach. */
+  --color-primary-50: #fff5f1;
+  --color-primary-100: #ffe9e1;
+  --color-primary-200: #ffd3c2;
+  --color-primary-300: #ffb99d;
+  --color-primary-400: #ffa188;
+  --color-primary-500: #ff8e6b;
+  --color-primary-600: #ff8362;
+  --color-primary-700: #ef6a4a;
+  --color-primary-800: #d14f31;
+  --color-primary-900: #a83a20;
+
+  /* Original fonts: "Muli" (body/nav sans) + "Playfair Display" (serif
+     headings/wordmark), loaded via ONE Google Fonts <link> in index.astro. */
+  --font-sans: 'Muli', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

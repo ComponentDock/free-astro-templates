@@ -1,0 +1,39 @@
+---
+/** About — static `.astro` band (zero JS): the serif heading, the bold
+ * sub-paragraph, the plain paragraph, the light-variant social marks and the
+ * two overlapping photos. The reference wires no behaviour to any of it —
+ * the only interactive pieces (the social links) are plain anchors. */
+import SocialLinks from './SocialLinks.astro'
+---
+
+<section id="about" class="bg-paper py-24 dark:bg-gray-900">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="font-serif text-3xl font-bold text-ink dark:text-white sm:text-4xl">
+        Halcyon Spa &amp; Wellness
+      </h2>
+      <p class="mt-6 text-lg font-bold text-ink dark:text-white">
+        A retreat from the everyday, right in the heart of the city.
+      </p>
+      <p class="mt-4 leading-relaxed text-mist dark:text-gray-400">
+        Treatments crafted around your rhythm — warm stone therapy, gentle massage and botanical
+        rituals that leave you lighter.
+      </p>
+      <div class="mt-8">
+        <SocialLinks />
+      </div>
+    </div>
+    <div class="flex items-start">
+      <img
+        src="https://picsum.photos/seed/halcyon-about-1/600/400"
+        alt="Spa treatment room"
+        class="h-80 w-3/5 rounded-lg object-cover shadow-lg"
+      />
+      <img
+        src="https://picsum.photos/seed/halcyon-about-2/600/400"
+        alt="Massage session"
+        class="mt-10 -ml-10 h-80 w-3/5 rounded-lg object-cover shadow-lg"
+      />
+    </div>
+  </div>
+</section>

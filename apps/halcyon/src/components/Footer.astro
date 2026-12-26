@@ -1,0 +1,51 @@
+---
+/** Footer — static `.astro` band (zero JS): the seeded cover photo with its
+ * 70% overlay, the serif wordmark, the four footer links, the dark-variant
+ * social marks, the copyright bar and the Component Dock credit. The
+ * reference's own credit line is adapted to this recreation's branding (the
+ * marketplace chrome rule); everything else ships 1:1. */
+import SocialLinks from './SocialLinks.astro'
+
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Contact', href: '#footer' },
+] as const
+---
+
+<footer id="footer" class="relative overflow-hidden bg-slate">
+  <img
+    src="https://picsum.photos/seed/halcyon-footer/1600/900"
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/70" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+    <a href="#home" class="font-serif text-3xl font-bold text-white">
+      Halcyon<span class="text-brand">.</span>
+    </a>
+    <nav aria-label="Footer" class="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-semibold text-white/70 transition-colors hover:text-brand"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-8 flex justify-center">
+      <SocialLinks variant="dark" />
+    </div>
+    <div class="mt-12 border-t border-white/20 pt-6">
+      <p class="text-sm text-white/60">© 2026 All rights reserved | Made with ♥ by Halcyon</p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

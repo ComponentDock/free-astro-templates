@@ -1,0 +1,30 @@
+---
+/** BigQuote — static `.astro` band (zero JS): the large serif pull quote
+ * with its peach opening/closing marks, the attribution and the same two
+ * overlapping photos as the About band (the reference reuses both seeds). */
+---
+
+<section class="bg-white py-24 dark:bg-gray-950">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <blockquote class="font-serif text-3xl font-bold leading-snug text-ink dark:text-white">
+        <span class="text-brand">“ </span>
+        The calm settles over you the moment you step inside — every detail made for rest.
+        <span class="text-brand"> ”</span>
+      </blockquote>
+      <p class="mt-6 font-semibold text-mist dark:text-gray-400">— Jean Doe, Spa Customer</p>
+    </div>
+    <div class="flex items-start">
+      <img
+        src="https://picsum.photos/seed/halcyon-about-1/600/400"
+        alt="Spa treatment room"
+        class="h-80 w-3/5 rounded-lg object-cover shadow-lg"
+      />
+      <img
+        src="https://picsum.photos/seed/halcyon-about-2/600/400"
+        alt="Massage session"
+        class="mt-10 -ml-10 h-80 w-3/5 rounded-lg object-cover shadow-lg"
+      />
+    </div>
+  </div>
+</section>

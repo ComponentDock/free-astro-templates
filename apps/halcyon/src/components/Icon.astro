@@ -1,0 +1,29 @@
+---
+/** Icon — renders a lucide geometry (paths) as an inline SVG. Static `.astro`
+ * markup; no JS. Geometries are extracted from the reference repo's
+ * lucide-react icon modules (v1.48.0) and shared with the islands through
+ * `glyphs.ts`. This app's static band needs waves / flame / shirt / mountain
+ * (the four feature cards) — all pure path data. */
+interface Props {
+  paths: readonly string[]
+  class?: string
+}
+
+const { paths, class: className = 'h-5 w-5' } = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d}></path>
+  ))}
+</svg>

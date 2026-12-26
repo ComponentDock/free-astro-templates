@@ -1,0 +1,23 @@
+---
+/** Discount — static `.astro` band (zero JS): the light-peach CTA strip with
+ * the peach serif heading, lead copy and the "Contact us" pill. Its class
+ * string is the shared ButtonLink `cn()` merge resolved with the real
+ * tailwind-merge (scratch `halcyon-cm.mjs`) — the exact string the React
+ * reference renders, shipped as plain markup. */
+const ctaClass =
+  'inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-brand px-8 py-3 font-bold text-white hover:bg-brand-dark'
+---
+
+<section class="bg-brand/10 py-20">
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <h2 class="font-serif text-3xl font-bold text-brand sm:text-4xl">Get 20% discount</h2>
+    <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-mist dark:text-gray-300">
+      Book your escape this month and enjoy 20% off your first full-day wellness package.
+    </p>
+    <div class="mt-8">
+      <a href="#footer" class={ctaClass}>
+        Contact us
+      </a>
+    </div>
+  </div>
+</section>
