@@ -1,0 +1,91 @@
+---
+/** Appointment — #191919 contact band: "Get In Touch" eyebrow, "Contact
+ * Us" heading and three columns — Agency Details rows (map-pin / phone /
+ * mail / globe) and the two blocks (user-plus / graduation-cap). */
+import Icon from './Icon.astro'
+import {
+  globeCircles,
+  globePaths,
+  graduationCapPaths,
+  mailPaths,
+  mailRects,
+  mapPinCircles,
+  mapPinPaths,
+  phonePaths,
+  userPlusCircles,
+  userPlusPaths,
+} from './glyphs'
+
+const contactRows = [
+  {
+    label: 'Address',
+    value: '198 West 21th Street, Suite 721, New York NY 10016',
+    paths: mapPinPaths,
+    circles: mapPinCircles,
+    rects: [],
+  },
+  { label: 'Phone', value: '+ 1235 2355 98', paths: phonePaths, circles: [], rects: [] },
+  {
+    label: 'Email',
+    value: 'info@yoursite.com',
+    paths: mailPaths,
+    circles: [],
+    rects: mailRects,
+  },
+  { label: 'Website', value: 'yoursite.com', paths: globePaths, circles: globeCircles, rects: [] },
+]
+
+const blocks = [
+  {
+    title: 'Become A Model?',
+    copy: 'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.',
+    paths: userPlusPaths,
+    circles: userPlusCircles,
+  },
+  {
+    title: 'Model Courses',
+    copy: 'Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.',
+    paths: graduationCapPaths,
+    circles: [],
+  },
+]
+---
+
+<section id="appointment" class="bg-night py-20">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.35em] text-brand">Get In Touch</p>
+      <h2 class="font-display text-4xl font-bold text-white">Contact Us</h2>
+    </div>
+    <div class="mt-12 grid gap-10 lg:grid-cols-3">
+      <div>
+        <h3 class="font-display text-lg font-bold text-white">Agency Details</h3>
+        <ul class="mt-6 space-y-5 text-sm text-gray-300">
+          {contactRows.map((row) => (
+            <li class="flex items-start gap-3">
+              <Icon
+                paths={row.paths}
+                circles={row.circles}
+                rects={row.rects}
+                class="mt-0.5 h-5 w-5 shrink-0 text-brand"
+              />
+              <span>
+                <span class="block text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  {row.label}
+                </span>
+                {row.value}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {blocks.map((block) => (
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">{block.title}</h3>
+          <p class="mt-6 text-sm leading-relaxed text-gray-300">{block.copy}</p>
+          <Icon paths={block.paths} circles={block.circles} class="mt-5 h-8 w-8 text-brand" />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

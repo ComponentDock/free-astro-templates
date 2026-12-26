@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode — Tailwind v4 default is prefers-color-scheme; this
+   design toggles a `.dark` class on <html> from the Navbar island (persisted
+   under `pose-dark`, read guarded so the SSR export ships the light default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference stylesheet
+   (css/style.css): hot pink #f34573 (primary — buttons, icons, links,
+   accents), dark neutrals #212529 (ink text + header/hero/testimony/footer
+   bands) / #343a40 (services + quote bands) / #191919 (appointment band),
+   gray #6c757d (body copy), light #f8f9fa (blog band + top-model tiles) —
+   all re-declared 1:1, plus the identical `--color-primary-50…900` pink
+   scale (declared AFTER the shared `tokens.css` import — later `@theme`
+   wins) so the shared ui Button `primary` variant resolves to the hot pink.
+   Type: Vidaloka (display) + Poppins (body) via one Google Fonts link (see
+   index.astro). */
+@theme static {
+  /* Pose brand palette. */
+  --color-brand: #f34573;
+  --color-ink: #212529;
+  --color-night: #191919;
+  --color-dark: #343a40;
+  --color-mist: #6c757d;
+  --color-cloud: #f8f9fa;
+
+  /* Primary scale so shared ui Button `primary` variants resolve to the
+     hot pink. */
+  --color-primary-50: #fef2f5;
+  --color-primary-100: #fde3ea;
+  --color-primary-200: #fbc3d2;
+  --color-primary-300: #f897ab;
+  --color-primary-400: #f56a89;
+  --color-primary-500: #f34573;
+  --color-primary-600: #dd2557;
+  --color-primary-700: #b81b46;
+  --color-primary-800: #97193e;
+  --color-primary-900: #7f1939;
+
+  /* Vidaloka for display, Poppins for body/nav/copy. */
+  --font-display: 'Vidaloka', ui-serif, Georgia, serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchored sections clear of the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+}

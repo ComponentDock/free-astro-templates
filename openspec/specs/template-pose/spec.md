@@ -35,10 +35,10 @@ source assets copied).
   icons, card grids on light bands.
 - **Section order (1:1 with the React reference):**
   1. Navbar (island, `client:load`, sticky `#212529` bar): sparkles roundel
-     + "Pose" wordmark over the "MODEL AGENCY" kicker → `#home`, five
-     uppercase links (Home active in `#f34573`), a Moon/Sun dark-mode
-     toggle persisting `pose-dark`, and an `lg:hidden` hamburger →
-     `#pose-mobile-menu` drawer that closes on link click and Escape.
+     - "Pose" wordmark over the "MODEL AGENCY" kicker → `#home`, five
+       uppercase links (Home active in `#f34573`), a Moon/Sun dark-mode
+       toggle persisting `pose-dark`, and an `lg:hidden` hamburger →
+       `#pose-mobile-menu` drawer that closes on link click and Escape.
   2. Hero (`#home`): full-bleed seeded photo under a `#212529`/70 overlay,
      centered eyebrow "Welcome to", h1 "Pose", kicker "A Professional Model
      Agency", pink pill CTA "Become A Model" → `#appointment`.
@@ -67,9 +67,10 @@ source assets copied).
       `#appointment` right.
   11. Footer (`#212529`): brand column (Pose, copy, three fill brand marks
       facebook / twitter / instagram → `#home`), Recent Blog nav, Site Links
-      nav, "Have a Questions?" contact rows, the React-parity line
-      "Pose — a free model agency template, built with React and Tailwind
-      CSS." (kept verbatim from the reference), then the Component Dock
+      nav, "Have a Questions?" contact rows, the parity line
+      "Pose — a free model agency template, built with Astro, Tailwind CSS,
+      and TypeScript." (the reference's React credit line adapted to this
+      repo's stack, per the allure precedent), then the Component Dock
       credit.
 - **Anchor quirk kept:** the nav/footer "Contact" links point at `#contact`
   but no element carries that id — the reference's own shape, kept
@@ -77,14 +78,14 @@ source assets copied).
 
 ### Tokens (measured from the reference stylesheet)
 
-| token    | value     | used for                                       |
-| -------- | --------- | ---------------------------------------------- |
-| brand    | `#f34573` | links, kickers, icon circles, CTAs, active nav |
-| ink      | `#212529` | header, hero overlay, testimony, footer        |
-| night    | `#191919` | appointment band                               |
-| dark     | `#343a40` | services + quote bands                         |
-| mist     | `#6c757d` | body copy                                      |
-| cloud    | `#f8f9fa` | blog band + top-model tiles                    |
+| token | value     | used for                                       |
+| ----- | --------- | ---------------------------------------------- |
+| brand | `#f34573` | links, kickers, icon circles, CTAs, active nav |
+| ink   | `#212529` | header, hero overlay, testimony, footer        |
+| night | `#191919` | appointment band                               |
+| dark  | `#343a40` | services + quote bands                         |
+| mist  | `#6c757d` | body copy                                      |
+| cloud | `#f8f9fa` | blog band + top-model tiles                    |
 
 Primary scale `#fef2f5…#7f1939` (500 = `#f34573`) so shared ui Button
 `primary` variants resolve to the hot pink. Type: **Vidaloka** (display —

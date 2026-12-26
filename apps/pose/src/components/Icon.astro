@@ -1,0 +1,43 @@
+---
+/** Icon — renders a lucide geometry (paths + optional circles/rects) as an
+ * inline SVG. Static `.astro` markup; no JS. Geometries are extracted from
+ * the reference repo's lucide-react icon modules (v1.48.0) and shared with
+ * the island through `glyphs.ts`; lucide `line` nodes ship as their
+ * equivalent paths. This app's static bands need clapperboard, landmark,
+ * camera, users (services), map-pin, phone, mail, globe, user-plus and
+ * graduation-cap (appointment + footer) — circles (camera / users /
+ * map-pin / globe / user-plus lenses) and rects (the mail envelope) live
+ * in real markup. */
+import type { CircleGeom, RectGeom } from './glyphs'
+
+interface Props {
+  paths?: readonly string[]
+  circles?: readonly CircleGeom[]
+  rects?: readonly RectGeom[]
+  class?: string
+}
+
+const { paths = [], circles = [], rects = [], class: className = 'h-5 w-5' } = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d}></path>
+  ))}
+  {circles.map((circle) => (
+    <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={circle.fill ?? 'none'}></circle>
+  ))}
+  {rects.map((rect) => (
+    <rect x={rect.x} y={rect.y} width={rect.width} height={rect.height} rx={rect.rx}></rect>
+  ))}
+</svg>
