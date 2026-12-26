@@ -1,0 +1,100 @@
+---
+/** Footer — the `#cd866c` peach band: four link/contact columns, the
+ * copyright row over a translucent divider with the social marks, and the
+ * Component Dock credit line. Static markup; `#contact` anchors here. */
+import Icon from './Icon.astro'
+import SocialLinks from './SocialLinks.astro'
+import { mailPaths, mailRects, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+
+const popularLinks = [
+  { label: 'Finding Agency', href: '#about' },
+  { label: 'Types of Modeling', href: '#about' },
+  { label: 'Freelance', href: '#about' },
+  { label: 'Search Models', href: '#models' },
+]
+
+const quickLinks = [
+  { label: 'About Us', href: '#about' },
+  { label: 'Models', href: '#models' },
+  { label: 'Blog', href: '#blog' },
+  { label: 'Terms & Conditions', href: '#home' },
+  { label: 'FAQ', href: '#home' },
+]
+
+const year = new Date().getFullYear()
+---
+
+<footer id="contact" class="bg-peach py-16 text-white">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <h3 class="text-lg font-semibold text-white">About Me</h3>
+      <p class="mt-5 text-sm font-light leading-relaxed text-white/80">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts. Separated they live in Bookmarksgrove.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-white">Popular Links</h3>
+      <ul class="mt-5 space-y-3 text-sm">
+        {popularLinks.map((link) => (
+          <li>
+            <a href={link.href} class="font-light text-white/80 transition-colors hover:text-white">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-white">Quick Links</h3>
+      <ul class="mt-5 space-y-3 text-sm">
+        {quickLinks.map((link) => (
+          <li>
+            <a href={link.href} class="font-light text-white/80 transition-colors hover:text-white">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-white">Have a Questions?</h3>
+      <ul class="mt-5 space-y-4 text-sm">
+        <li class="flex gap-3">
+          <Icon
+            paths={mapPinPaths}
+            circles={mapPinCircles}
+            class="mt-0.5 h-4 w-4 shrink-0 text-white"
+          />
+          <span class="font-light text-white/80">
+            <span class="block">203 Fake St. Mountain View,</span>
+            <span class="block">San Francisco, California, USA</span>
+          </span>
+        </li>
+        <li class="flex gap-3">
+          <Icon paths={phonePaths} class="mt-0.5 h-4 w-4 shrink-0 text-white" />
+          <span class="font-light text-white/80">+2 392 3929 210</span>
+        </li>
+        <li class="flex gap-3">
+          <Icon paths={mailPaths} rects={mailRects} class="mt-0.5 h-4 w-4 shrink-0 text-white" />
+          <a
+            href="mailto:info@yourdomain.com"
+            class="font-light text-white/80 transition-colors hover:text-white"
+          >
+            info@yourdomain.com
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-6 border-t border-white/20 px-4 pt-8 sm:flex-row sm:px-6">
+    <p class="text-sm font-light text-white/80">Copyright © {year} Catwalk. All rights reserved.</p>
+    <SocialLinks />
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

@@ -86,15 +86,15 @@ with matching layout, copy, colors, typography, and responsive behaviour
 
 ### Tokens (measured from the reference stylesheet)
 
-| token        | value     | used for                                       |
-| ------------ | --------- | ---------------------------------------------- |
-| brand        | `#daa592` | search band, eyebrows, icons, CTAs, hover cards |
-| peach        | `#cd866c` | footer background, "Read more" hover            |
-| peach-deep   | `#d59883` | hero arrow box                                 |
-| peach-light  | `#dfb2a1` | hero CTA underline                             |
-| mist         | `#6c757d` | body copy                                      |
-| ink          | `#212529` | headings, search submit, hover text             |
-| paper        | `#f8f9fa` | light bands (about, events, blog cards, circles)|
+| token       | value     | used for                                         |
+| ----------- | --------- | ------------------------------------------------ |
+| brand       | `#daa592` | search band, eyebrows, icons, CTAs, hover cards  |
+| peach       | `#cd866c` | footer background, "Read more" hover             |
+| peach-deep  | `#d59883` | hero arrow box                                   |
+| peach-light | `#dfb2a1` | hero CTA underline                               |
+| mist        | `#6c757d` | body copy                                        |
+| ink         | `#212529` | headings, search submit, hover text              |
+| paper       | `#f8f9fa` | light bands (about, events, blog cards, circles) |
 
 Type: **Poppins** (300;400;500;600;700) via ONE Google Fonts link — a
 single family for body + headings. Shapes: hero H1 up to 72px bold white;
@@ -117,10 +117,10 @@ toggle starts from `false` on every load (a quirk kept).
   - **Models** — subscribes to `catwalk:search` on mount and re-filters
     the six-card grid (AND semantics, `role="status"` empty state).
   - **Testimonials** — index-based carousel with wrap-around.
-  All four are `client:load` (not `client:visible`) on purpose: the search
-  event is one-shot, so the grid must be hydrated before any submit can
-  fire — a below-the-fold `client:visible` grid could miss it and silently
-  drop the search. The page shell (head, sections, footer) stays static.
+    All four are `client:load` (not `client:visible`) on purpose: the search
+    event is one-shot, so the grid must be hydrated before any submit can
+    fire — a below-the-fold `client:visible` grid could miss it and silently
+    drop the search. The page shell (head, sections, footer) stays static.
 - Cross-island state is the ONLY wiring between islands: `SearchBar` and
   `Models` never import each other; the event name and filter types live
   in `src/data/models.ts` (also the unit-tested filter logic).
@@ -204,7 +204,7 @@ search button, and publish the selected filters to the model grid.
 - **WHEN** the user selects Height "5.8" and presses Search
 - **THEN** a `catwalk:search` `CustomEvent` SHALL be dispatched on
   `window` with `detail` `{ height: '5.8', bust: '', waist: '', hips: '',
-  eyes: '' }`
+eyes: '' }`
 - **AND** submitting with nothing selected SHALL dispatch the empty
   filter set
 

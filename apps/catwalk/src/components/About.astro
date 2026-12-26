@@ -1,0 +1,76 @@
+---
+/** About — `#f8f9fa` split band: seeded photo left, eyebrow + heading +
+ * blind-text paragraph + three icon features right. Static markup. */
+import Icon from './Icon.astro'
+import type { CircleGeom, RectGeom } from './glyphs'
+import { cameraCircles, cameraPaths, shirtPaths, videoPaths, videoRects } from './glyphs'
+
+interface Feature {
+  title: string
+  paths: readonly string[]
+  circles?: readonly CircleGeom[]
+  rects?: readonly RectGeom[]
+  blurb: string
+}
+
+const features: Feature[] = [
+  {
+    title: 'Fashion Shows',
+    paths: shirtPaths,
+    blurb: 'Front-row access to the season’s biggest runway shows in London, Paris, and Milan.',
+  },
+  {
+    title: 'Photosessions',
+    paths: cameraPaths,
+    circles: cameraCircles,
+    blurb: 'Studio and location shoots with award-winning photographers to grow your portfolio.',
+  },
+  {
+    title: 'Model Video',
+    paths: videoPaths,
+    rects: videoRects,
+    blurb: 'Professional showreels and video content crafted for casting directors.',
+  },
+]
+---
+
+<section id="about" class="bg-paper py-20 dark:bg-gray-900 lg:py-28">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+    <img
+      src="https://picsum.photos/seed/catwalk-about/800/600"
+      alt="A model preparing backstage before a show"
+      class="h-full w-full object-cover"
+    />
+    <div>
+      <p class="text-sm font-medium uppercase tracking-[0.35em] text-brand">Welcome to Catwalk</p>
+      <h2 class="mt-2 text-3xl font-semibold text-ink dark:text-white lg:text-4xl">
+        We Are Model Agency
+      </h2>
+      <p class="mt-5 text-sm font-light leading-relaxed text-mist dark:text-gray-400">
+        Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+        there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the
+        Semantics, a large language ocean.
+      </p>
+      <ul class="mt-8 space-y-6">
+        {features.map((feature) => (
+          <li class="flex gap-4">
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white dark:bg-gray-800">
+              <Icon
+                paths={feature.paths}
+                circles={feature.circles}
+                rects={feature.rects}
+                class="h-6 w-6 text-brand"
+              />
+            </span>
+            <div>
+              <h3 class="text-base font-semibold text-ink dark:text-white">{feature.title}</h3>
+              <p class="mt-1 text-sm font-light leading-relaxed text-mist dark:text-gray-400">
+                {feature.blurb}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode — Tailwind v4 default is prefers-color-scheme; this
+   design toggles a `.dark` class on <html> from the Navbar island (no
+   persistence: the reference reads nothing back on load, so the static export
+   ships the light default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   palette values.
+
+   This design's palette is measured from the reference stylesheet
+   (css/style.css): dusty-rose/terracotta #daa592 (search band, eyebrows,
+   icons, CTAs, model hover overlays), peach scale #cd866c (footer bg,
+   "Read more" hover) / #d59883 (hero arrow box) / #dfb2a1 (hero CTA
+   underline), body gray #6c757d, near-black #212529 (headings, search
+   submit), light #f8f9fa (about + events bands, blog cards, service icon
+   circles) — all re-declared 1:1 from the design stylesheet. Type: Poppins
+   (300–700) via one Google Fonts link (see index.astro). */
+@theme static {
+  /* Catwalk brand dusty-rose/terracotta. */
+  --color-brand: #daa592;
+
+  /* Peach scale — footer background, hero arrow box, hero CTA underline. */
+  --color-peach: #cd866c;
+  --color-peach-deep: #d59883;
+  --color-peach-light: #dfb2a1;
+
+  /* Body text (#6c757d). */
+  --color-mist: #6c757d;
+
+  /* Near-black headings/text (#212529). */
+  --color-ink: #212529;
+
+  /* Light section background (bg-light #f8f9fa). */
+  --color-paper: #f8f9fa;
+
+  /* Poppins for body + headings (the design's single family). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
