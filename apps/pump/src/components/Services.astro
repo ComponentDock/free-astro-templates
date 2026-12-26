@@ -1,0 +1,67 @@
+---
+/** Services — the "#program" white band (static `.astro`: the reference
+ * wires no behaviour): photo left, "Shape Your Body" eyebrow + "What
+ * We Do?" + four icon-roundel items (Target / Dumbbell / TrendingUp /
+ * Trophy).
+ */
+import Icon from './Icon.astro'
+import { dumbbellPaths, targetCircles, trophyPaths, trendingUpPaths } from './glyphs'
+
+const services = [
+  {
+    title: 'Analyze Your Goal',
+    copy: 'A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+    paths: [] as readonly string[],
+    circles: targetCircles,
+  },
+  {
+    title: 'Work Hard On It',
+    copy: 'It is a paradisematic country, in which roasted parts of sentences fly into your mouth.',
+    paths: dumbbellPaths,
+    circles: [] as readonly { cx: string; cy: string; r: string }[],
+  },
+  {
+    title: 'Improve Your Performance',
+    copy: 'Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life.',
+    paths: trendingUpPaths,
+    circles: [] as readonly { cx: string; cy: string; r: string }[],
+  },
+  {
+    title: 'Achieve Your Perfect Body',
+    copy: 'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.',
+    paths: trophyPaths,
+    circles: [] as readonly { cx: string; cy: string; r: string }[],
+  },
+]
+---
+
+<section id="program" class="bg-white py-20 transition-colors dark:bg-gray-950">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 lg:grid-cols-2 lg:px-8">
+    <div class="relative overflow-hidden rounded-lg">
+      <img
+        src="https://picsum.photos/seed/pump-services/640/560"
+        alt="Gym member training"
+        class="h-full w-full object-cover"
+      />
+    </div>
+    <div>
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.35em] text-brand">Shape Your Body</p>
+      <h2 class="font-display text-4xl font-black uppercase text-ink dark:text-white">
+        What We Do?
+      </h2>
+      <div class="mt-10 grid gap-8 sm:grid-cols-2">
+        {services.map((service) => (
+          <div>
+            <span class="flex h-12 w-12 items-center justify-center rounded bg-gradient-to-br from-brand to-brand-orange text-white">
+              <Icon paths={service.paths} circles={service.circles} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-4 font-display text-lg font-bold uppercase text-ink dark:text-white">
+              {service.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-mist dark:text-gray-400">{service.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+/** Testimony — the photo quote band (static `.astro`): seeded 1600×600
+ * background under a `bg-ink/85` scrim, "Testimony" eyebrow +
+ * "Successful Stories" + three glass cards (five Star glyphs each).
+ */
+import Icon from './Icon.astro'
+import { starPaths } from './glyphs'
+
+const quotes = [
+  {
+    text: 'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.',
+    name: 'Gabby Smith',
+    role: 'Customer',
+  },
+  {
+    text: 'Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.',
+    name: 'John Carter',
+    role: 'Gym Member',
+  },
+  {
+    text: 'A small river named Duden flows by their place and supplies it with the necessary regelialia.',
+    name: 'Mia Turner',
+    role: 'CrossFit Athlete',
+  },
+]
+
+const stars = [0, 1, 2, 3, 4]
+---
+
+<section
+  class="relative bg-cover bg-center py-20"
+  style="background-image: url(https://picsum.photos/seed/pump-testimony/1600/600)"
+>
+  <div class="absolute inset-0 bg-ink/85" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.35em] text-brand">Testimony</p>
+      <h2 class="font-display text-4xl font-black uppercase text-white">Successful Stories</h2>
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {quotes.map((quote) => (
+        <figure class="rounded-lg bg-white/10 p-8 backdrop-blur-sm">
+          <div class="flex gap-1 text-brand">
+            {stars.map(() => (
+              <Icon paths={starPaths} class="h-4 w-4 fill-current" />
+            ))}
+          </div>
+          <blockquote class="mt-4 text-sm leading-relaxed text-gray-200">{quote.text}</blockquote>
+          <figcaption class="mt-6">
+            <p class="font-display text-base font-bold uppercase text-white">{quote.name}</p>
+            <p class="mt-1 text-sm text-gray-400">{quote.role}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+/** About — the "#about" light split (static `.astro`): "About Pump"
+ * eyebrow + "Welcome To Our Gym" + copy + three Check highlights + photo.
+ */
+import Icon from './Icon.astro'
+import { checkPaths } from './glyphs'
+
+const highlights = [
+  'Certified personal trainers',
+  'Modern strength & cardio equipment',
+  'Flexible membership options',
+]
+---
+
+<section id="about" class="bg-cloud py-20 transition-colors dark:bg-gray-900">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 lg:grid-cols-2 lg:px-8">
+    <div>
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.35em] text-brand">About Pump</p>
+      <h2 class="font-display text-4xl font-black uppercase text-ink dark:text-white">
+        Welcome To Our Gym
+      </h2>
+      <p class="mt-6 leading-relaxed text-mist dark:text-gray-400">
+        On her way she met a copy. The copy warned the Little Blind Text, that where it came from it
+        would have been rewritten a thousand times and everything that was left from its origin
+        would be the word.
+      </p>
+      <ul class="mt-8 space-y-4">
+        {highlights.map((item) => (
+          <li class="flex items-center gap-3 text-ink dark:text-gray-200">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-gradient-to-br from-brand to-brand-orange text-white">
+              <Icon paths={checkPaths} class="h-4 w-4" />
+            </span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="overflow-hidden rounded-lg">
+      <img
+        src="https://picsum.photos/seed/pump-about/640/560"
+        alt="Inside the Pump gym"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+</section>

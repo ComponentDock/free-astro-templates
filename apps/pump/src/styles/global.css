@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode — Tailwind v4 default is prefers-color-scheme; the
+   Navbar island toggles `.dark` on <html> (persisted as `pump-dark`, applied
+   after mount, so the exported HTML always ships the light default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   brand values.
+
+   This design's palette is measured from the reference's page CSS
+   (css/style.css): hot pink #fd0054 + orange #fd6b00 (accent gradient,
+   buttons, icon roundels, featured pricing, the appointment band), dark
+   #212529 text, gray #999999 body copy, light #f8f9fa section bands, night
+   #1a1d21 footer — all re-declared 1:1, plus the identical
+   `--color-primary-50…900` pink scale (declared AFTER the shared
+   `tokens.css` import — later `@theme` wins) so the shared ui Button/
+   ButtonLink `primary` variants resolve to the brand pink. Type: one
+   Google Fonts family — "Barlow Semi Condensed" fills BOTH `--font-sans`
+   and `--font-display` (the reference ships a single family; see
+   index.astro). */
+@theme static {
+  /* Pump brand palette. */
+  --color-brand: #fd0054;
+  --color-brand-orange: #fd6b00;
+  --color-ink: #212529;
+  --color-mist: #999999;
+  --color-cloud: #f8f9fa;
+  --color-night: #1a1d21;
+
+  /* Primary scale so shared ui Button/ButtonLink `primary` variants resolve
+     to the hot pink. */
+  --color-primary-50: #fff0f6;
+  --color-primary-100: #ffdbe8;
+  --color-primary-200: #ffb8d2;
+  --color-primary-300: #ff8ab5;
+  --color-primary-400: #ff5c97;
+  --color-primary-500: #fd2e78;
+  --color-primary-600: #fd0054;
+  --color-primary-700: #d6004a;
+  --color-primary-800: #a3003a;
+  --color-primary-900: #6e0027;
+
+  /* One family for both roles — the reference's body rule and the display
+     headings are the same "Barlow Semi Condensed". */
+  --font-sans: 'Barlow Semi Condensed', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Semi Condensed', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

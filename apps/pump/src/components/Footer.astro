@@ -1,0 +1,113 @@
+---
+/** Footer — the night footer (static `.astro`: no behaviour in the
+ * reference): About Us (wordmark + blurb + three brand-social links),
+ * Recent Blog and Services link columns, the "Have a Questions?"
+ * contact list (MapPin / Phone / Mail rows), the copyright bar and the
+ * Component Dock credit line.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import { mailPaths, mailRects, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+
+const socials = ['facebook', 'twitter', 'instagram'] as const
+
+const services = ['Body Building', 'Aerobic Classes', 'Weight Lifting', 'Yoga Classes']
+
+const recentPosts = [
+  'Young Women Doing Abdominal',
+  '5 Exercises To Fix Your Posture',
+  'Meal Prep For A Lean Week',
+]
+---
+
+<footer class="bg-night py-16 text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h3 class="font-display text-base font-bold uppercase tracking-wide text-white">
+          About Us
+        </h3>
+        <h2 class="mt-4 font-display text-2xl font-extrabold text-white">Pump</h2>
+        <p class="mt-4 text-sm leading-relaxed text-gray-400">
+          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+          there live the blind texts.
+        </p>
+        <div class="mt-6 flex gap-3">
+          {socials.map((social) => (
+            <a
+              href="#home"
+              aria-label={`Pump on ${social}`}
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-gray-300 transition-colors hover:bg-brand hover:text-white"
+            >
+              <BrandIcon name={social} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <nav aria-label="Recent blog posts">
+        <h3 class="font-display text-base font-bold uppercase tracking-wide text-white">
+          Recent Blog
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm">
+          {recentPosts.map((post) => (
+            <li>
+              <a href="#blog" class="text-gray-400 transition-colors hover:text-brand">
+                {post}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Services">
+        <h3 class="font-display text-base font-bold uppercase tracking-wide text-white">
+          Services
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm">
+          {services.map((service) => (
+            <li>
+              <a href="#schedule" class="text-gray-400 transition-colors hover:text-brand">
+                {service}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="font-display text-base font-bold uppercase tracking-wide text-white">
+          Have a Questions?
+        </h3>
+        <ul class="mt-4 space-y-4 text-sm">
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="mt-0.5 h-4 w-4 shrink-0 text-brand"
+            />
+            <span>203 Fake St. Mountain View, San Francisco, California, USA</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-4 w-4 shrink-0 text-brand" />
+            <span>+2 392 3929 210</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mailPaths} rects={mailRects} class="h-4 w-4 shrink-0 text-brand" />
+            <span>info@pump.example</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-white/10 pt-6 text-center text-sm text-gray-500">
+      © 2026 Pump — All rights reserved
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

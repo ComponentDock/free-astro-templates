@@ -1,0 +1,41 @@
+---
+/** Stats — the photo counter band (static `.astro`): seeded 1600×500
+ * background under a `bg-ink/80` scrim, four figures with Users /
+ * HeartPulse / Clock / Award icons.
+ */
+import Icon from './Icon.astro'
+import {
+  awardCircles,
+  awardPaths,
+  clockCircles,
+  clockPaths,
+  heartPulsePaths,
+  usersCircles,
+  usersPaths,
+} from './glyphs'
+
+const stats = [
+  { value: '800', label: 'Happy Customers', paths: usersPaths, circles: usersCircles },
+  { value: '350', label: 'Perfect Bodies', paths: heartPulsePaths, circles: [] },
+  { value: '2,500', label: 'Working Hours', paths: clockPaths, circles: clockCircles },
+  { value: '500', label: 'Success Stories', paths: awardPaths, circles: awardCircles },
+]
+---
+
+<section
+  class="relative bg-cover bg-center py-20"
+  style="background-image: url(https://picsum.photos/seed/pump-stats/1600/500)"
+>
+  <div class="absolute inset-0 bg-ink/80" aria-hidden="true"></div>
+  <div class="relative mx-auto grid max-w-7xl grid-cols-2 gap-10 px-4 text-center lg:grid-cols-4 lg:px-8">
+    {stats.map((stat) => (
+      <div>
+        <Icon paths={stat.paths} circles={stat.circles} class="mx-auto h-10 w-10 text-brand" />
+        <p class="mt-4 font-display text-4xl font-black text-white">{stat.value}</p>
+        <p class="mt-2 text-sm font-semibold uppercase tracking-widest text-gray-300">
+          {stat.label}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,81 @@
+---
+/**
+ * Page shell — one Google Fonts link (Barlow Semi Condensed fills BOTH
+ * `--font-sans` and `--font-display`: the reference ships a single
+ * family), the static document title, the prevent-flash inline head
+ * script (light is the default the exported HTML ships; the script adds
+ * `dark` only for a stored '1' choice) and the section composition.
+ * The page ships the reference's default state (no `dark` class) and the
+ * Navbar island persists the toggle as `pump-dark`. Exactly THREE React
+ * islands ship, all client:load: Navbar (dark flip + mobile drawer),
+ * Hero (the four-slide auto-advancing photo slider) and Appointment (the
+ * booking form with the confirmation swap). Services, Stats, About,
+ * Coaches, Classes, Pricing, Testimony, Blog, Gallery and the Footer are
+ * static `.astro` — the reference wires no behaviour to any of them (the
+ * card hovers and the gallery overlay are CSS), so islanding them would
+ * ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import Appointment from '../components/Appointment'
+import Services from '../components/Services.astro'
+import Stats from '../components/Stats.astro'
+import About from '../components/About.astro'
+import Coaches from '../components/Coaches.astro'
+import Classes from '../components/Classes.astro'
+import Pricing from '../components/Pricing.astro'
+import Testimony from '../components/Testimony.astro'
+import Blog from '../components/Blog.astro'
+import Gallery from '../components/Gallery.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Pump — Gym & Fitness'
+const description =
+  'Pump — a free gym & fitness template with a dark slider hero, What We Do services, coaches, workout classes, membership plans, successful stories, a blog, an appointment form, an Instagram gallery, and a footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      /* Prevent dark-mode flash: light is the DEFAULT experience (the
+         exported document ships no `dark` class); add it only when the
+         persisted choice opted into dark mode. */
+      try {
+        if (localStorage.getItem('pump-dark') === '1') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white transition-colors dark:bg-gray-950">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero client:load />
+      <Services />
+      <Stats />
+      <About />
+      <Coaches />
+      <Classes />
+      <Pricing />
+      <Testimony />
+      <Blog />
+      <Appointment client:load />
+      <Gallery />
+    </main>
+    <Footer />
+  </body>
+</html>

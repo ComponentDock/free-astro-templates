@@ -1,0 +1,112 @@
+---
+/** Pricing — the light "Membership Plans" band (static `.astro`): three
+ * plans with Check feature lists; the middle plan renders in its featured
+ * (pink→orange gradient) state. Class strings computed with the repo's
+ * own `cn()`.
+ */
+import { cn } from '@free-astro-templates/ui'
+import Icon from './Icon.astro'
+import { checkPaths } from './glyphs'
+
+const plans = [
+  {
+    title: 'One Day Training',
+    price: '$7',
+    period: '/Day',
+    tagline: '100% free. Forever',
+    features: [
+      'Onetime Access To All Club',
+      'Group Trainer',
+      'Book A Group Class',
+      'Fitness Orientation',
+    ],
+    featured: false,
+  },
+  {
+    title: 'Pay Every Month',
+    price: '$65',
+    period: '/Month',
+    tagline: 'All features are included',
+    features: ['Group Classes', 'Discuss Fitness Goals', 'Group Trainer', 'Fitness Orientation'],
+    featured: true,
+  },
+  {
+    title: '1 Year Membership',
+    price: '$125',
+    period: '/Year',
+    tagline: 'All features are included',
+    features: ['Group Classes', 'Discuss Fitness Goals', 'Group Trainer', 'Fitness Orientation'],
+    featured: false,
+  },
+]
+---
+
+<section class="bg-cloud py-20 transition-colors dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.35em] text-brand">Pricing Tables</p>
+      <h2 class="font-display text-4xl font-black uppercase text-ink dark:text-white">
+        Membership Plans
+      </h2>
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {plans.map((plan) => (
+        <article
+          class={cn(
+            'flex flex-col rounded-lg p-8 shadow-sm transition-shadow hover:shadow-lg',
+            plan.featured
+              ? 'bg-gradient-to-br from-brand to-brand-orange text-white'
+              : 'bg-white text-ink dark:bg-gray-800 dark:text-white',
+          )}
+        >
+          <h3 class="font-display text-lg font-bold uppercase">{plan.title}</h3>
+          <p
+            class={cn(
+              'mt-2 text-sm font-semibold',
+              plan.featured ? 'text-white/80' : 'text-mist dark:text-gray-400',
+            )}
+          >
+            {plan.tagline}
+          </p>
+          <p class="mt-6 font-display text-5xl font-black">
+            {plan.price}
+            <span
+              class={cn(
+                'text-base font-semibold',
+                plan.featured ? 'text-white/80' : 'text-mist dark:text-gray-400',
+              )}
+            >
+              {plan.period}
+            </span>
+          </p>
+          <ul class="mt-8 flex-1 space-y-3">
+            {plan.features.map((feature) => (
+              <li class="flex items-center gap-3 text-sm">
+                <span
+                  class={cn(
+                    'flex h-5 w-5 shrink-0 items-center justify-center rounded-full',
+                    plan.featured ? 'bg-white/20' : 'bg-brand/10 text-brand',
+                  )}
+                >
+                  <Icon paths={checkPaths} class="h-3 w-3" />
+                </span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#contact"
+            class={cn(
+              'mt-8 rounded px-6 py-3 text-center text-sm font-bold uppercase tracking-wide transition-colors',
+              plan.featured
+                ? 'bg-white text-brand hover:bg-gray-100'
+                : 'bg-gradient-to-br from-brand to-brand-orange text-white hover:opacity-90',
+            )}
+          >
+            Get Started
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
