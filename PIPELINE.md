@@ -90,15 +90,128 @@
   iteration 175 = `apps/peony`; iteration 176 = `apps/modish`;
   iteration 177 = `apps/serenity`; iteration 178 = `apps/pulp`;
   iteration 179 = `apps/haute`; iteration 180 = `apps/terra`; iteration 181
-  = `apps/gloss`; iteration 182 = `apps/medora`.
-- **Current template:** `apps/medora` — DONE and marked `[x]` in TEMPLATES.md (all three
-  Medical Wordpress Themes lines — same source URL AND same demo URL).
-- **Next up (first `- [ ]`s):** 1. **Modelo** → `allure` (3 lines: 226,
-  1173, 1800), 2. **Modist** → `couture` (3 lines: 227, 1671, 1801), 3. **Muscle** → `pump` (3 lines: 228, 461, 1948)
+  = `apps/gloss`; iteration 182 = `apps/medora`; iteration 183 =
+  `apps/allure`.
+- **Current template:** `apps/allure` — DONE and marked `[x]` in TEMPLATES.md (all three
+  Modelo lines — same source URL AND same demo URL).
+- **Next up (first `- [ ]`s):** 1. **Modist** → `couture` (3 lines: 227,
+  1671, 1801), 2. **Muscle** → `pump` (3 lines: 228, 461, 1948), 3.
+  **Shopmax** → `drapely` (3 lines: 232, 1680, 1809)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-25, iteration 182 — `apps/medora`)
+## Last gates (measured 2026-12-26, iteration 183 — `apps/allure`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+00:58:39 → 02:06:21 = **67.7 min** (4,062 s) — FIRST gate attempt passed,
+never weakened or re-run:
+
+- `astro check`: **184 apps × 0 errors / 0 warnings / 0 hints** (184
+  `Result (N files)` blocks — allure `Result (23 files)` at log line 52,
+  checked first at 00:59:16 — 184 `0 errors` lines and zero non-zero
+  diagnostic lines in the whole log; `packages/ui` `tsc` clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2226, the run continued straight to build).
+- `npm run build`: exit 0, **184 apps built** (184 `1 page(s) built`),
+  allure built at 01:45:15 → `dist/index.html` (27,146 B).
+- `vitest run`: **775 files, 3922/3922 passed**, coverage **100%** —
+  statements 8806/8806, branches 3694/3694, functions 3811/3811, lines
+  8143/8143, "No files with missing coverage" / 654 files fully covered +
+  1 empty file skipped (vitest `Start 01:56:37`, Duration 583.88s).
+
+Scoped pre-check (`npx vitest run apps/allure/src
+--coverage.include='apps/allure/src/**'`): **8 files, 29/29 tests, 100%
+×4** (statements 99/99, branches 34/34, functions 48/48, lines 91/91,
+"8 files fully covered", "No files with missing coverage") — run after
+Prettier + a full rebuild (dist byte-identical, 27,146 B) and again
+post-gate. Eight test files: Navbar 4 + Hero 5 + Intro 3 + Models 3 +
+WeekModel 3 + Contact 2 + Glyph 3 = **23 island/unit tests** plus the
+build-output test (**6 tests**); every build-output needle was
+pre-measured with scratch `allure-census.mjs`, `allure-census2.mjs`,
+`allure-hrefs.mjs` and `allure-find.mjs`. TWO first-run corrections,
+both at the root cause, never by weakening an assertion: (1) the
+document-order marker `Model Agency` first occurs in `<title>` (position
+701), so the marker was re-scoped to the footer tagline needle
+`text-tagline">Model Agency`; (2) `m[1].replace` under
+`noUncheckedIndexedAccess` → `m[1]!` (the `astro check` error after
+Prettier reformatted the file). ONE pre-gate root-cause fix: `FormEvent`
+is deprecated in the React 19 types (`astro check` reported 2 hints) —
+the handler is now typed `SubmitEvent<HTMLFormElement>` (the repo's
+established pattern), taking the app to 0/0/0.
+Spec `openspec/specs/template-allure/spec.md` = **11 requirements / 14
+scenarios / 17-item checklist all ticked**; `npx openspec validate
+--specs` = **184 passed / 0 failed**; `npx prettier --write apps/allure
+openspec/specs/template-allure` ran before the gate (one reformat pass);
+provenance sweeps `grep -riE 'colorlib' apps/allure` (excl.
+node_modules/dist/.astro) = **0 files**, standalone-word sweep
+`grep -riwE 'modelo'` = **0 files**, over `apps/allure/dist` = **0
+files**, filename sweep = **0 files**; lockfile registers the workspace
+(`grep -c apps/allure package-lock.json` = 2). Exactly SIX islands ship,
+all `client:load` — **Navbar** (fixed #0b0208 header, "Allure." wordmark,
+five links with the brand block on Home, "Submit your portfolio" CTA
+bottom-right, label-only hamburger → fullscreen drawer; NO dark toggle —
+the reference ships none, so no storage read and no head script),
+**Hero** (3-slide photo slider, autoplay 6000 ms, 01–03 square indicators
+with `aria-current`, white Previous/Next box wrapping both ways),
+**Intro** (the three counters — 173 / 2190 / 25 — animate from 0 via
+IntersectionObserver, SSR ships the final figures), **Models**
+(All/Female/Male/Children filters with `aria-pressed`, nine mixed-size
+tiles with hover overlays), **WeekModel** (3-photo slider autoplay 6000
+ms + profile) and **Contact** (required-only form → `role="status"`
+success; SSR ships the untouched form, no `noValidate`). Static
+`.astro`: **SocialRail** (fixed left rail, three inline brand marks) and
+**Footer** (logo/tagline/© line + four office columns + Component Dock
+credit).
+
+Iteration 183 build-output facts (assertions vs. the real `dist/`):
+light-first `<html lang="en">` with no `dark` class (no toggle —
+`localStorage` = 0, no head script, 2 inline scripts = island loader +
+runtime polyfill); title `Allure — Model Agency`; the meta description
+names the Astro stack (replication.md paraphrase); one Google Fonts link
+(`Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap`,
+raw `&`, 2 preconnects); `<body class="flex min-h-screen flex-col
+bg-white font-sans transition-colors dark:bg-gray-950">`; **1
+`<header>` / 1 `<main>` / 1 `<footer>` / 1 `<aside>` / 1 `<nav>`** (the
+Primary bar — the drawer is closed in SSR); **5 `<section>`s** with ids
+`home`, `about`, `models`, `contact` in document order (the
+model-of-the-week band carries `aria-label="Model of the week"` instead
+of an id, the contact band both); 13 aria-labels in document order
+(Primary, Open menu, Social, Facebook, Twitter, Instagram, Go to slide
+01/02/03, See all models, Model of the week, Contact, Contact form);
+headings **1 h1** ("Show Stopper.") + **4 h2** + **5 h3**; **6
+`<astro-island client="load">`** (Navbar/Hero/Intro/Models/WeekModel/
+Contact, all `props="{}"` + `component-export="default"` + `ssr`) with
+SSR defaults (drawer closed `aria-expanded="false"`, slide 1 only,
+counters at final figures, nine tiles / All pressed, week photo 1,
+`role="status"` 0, `required` ×3, `noValidate` 0); **11 `<img>` + 13
+`allure-*` seed refs** (Astro preloads the two island-SSR'd photos:
+hero-1 + week-1) with **9 `loading="lazy"`** (the model tiles), 0 local
+assets / background-image; geometry **4 `<svg>` / 6 `<path>` / 0 circle
+/ 0 rect** (3 brand marks + the Navbar's Menu glyph) and 3
+`fill="currentColor"`; entities `&amp;` ×0, `&quot;` ×37 (six islands'
+opts JSON ×6 each + the Height value), `&#x27;` ×1 (`5'10"`), 0 encoded
+apostrophes, raw `&display=swap` ×1; anchors `#home` 5 / `#about` 1 /
+`#models` 11 / `#news` 1 (the reference's own no-target quirk) /
+`#contact` 3 / componentdock 1, `href="#"` 0, `href="/"` 0,
+`target="_blank"` 0; credit `More templates at <a
+href="https://www.componentdock.com/"` ×1 with the space (`at<a` = 0);
+© bar "© 2026 Allure — Free Astro Template" (year resolved at build
+time); tokens `#690772` ×3 / `#751b7e` ×2 / `#5c0964` ×2 / `#0b0208` /
+`#5b0857` / `#121212` / `#505050` / `#616161` / `#949494` / `#a4a4a4` /
+`#cecfd1` / `#dcdce1`, mist shipped minified (`--color-mist:#777`),
+`--font-sans:"Roboto"` + `--font-display:"Poppins"`, no `Inter`, no
+`#6366f1`, `:where(.dark` ×18 compiled (from the shared ui components'
+`dark:` utilities — nothing in the page toggles them), built CSS 26,053 B.
+
+- Gotchas: `<title>` contains "Model Agency", so document-order markers
+  must be scoped past the head (use the footer's tagline needle); React
+  19 types deprecate `FormEvent` — use `SubmitEvent<HTMLFormElement>`.
+- Bookkeeping: TEMPLATES.md — "Modelo" appears 3×, **all 3** `[x]` (same
+  source URL AND same demo URL, lines 226, 1173, 1800); README → 2928
+  total · done 429 · wip 0 · todo 2499; PIPELINE.md → iteration 183.
+
+## Previous gates (measured 2026-12-25, iteration 182 — `apps/medora`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,

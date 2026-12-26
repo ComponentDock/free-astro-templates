@@ -386,41 +386,41 @@ the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx astro check` clean for `apps/allure` (0 errors / 0 warnings /
+- [x] `npx astro check` clean for `apps/allure` (0 errors / 0 warnings /
       0 hints)
-- [ ] `npx eslint .` exits 0 with no diagnostics
-- [ ] `npx vitest run` passes with 100% statements/branches/functions/
+- [x] `npx eslint .` exits 0 with no diagnostics
+- [x] `npx vitest run` passes with 100% statements/branches/functions/
       lines on `apps/allure/src/**` (island code instrumented; `.astro`
       files verified by `astro check` + the build-output test)
-- [ ] `npm run build` succeeds (`apps/allure/dist/` produced) and the
+- [x] `npm run build` succeeds (`apps/allure/dist/` produced) and the
       build-output test asserts the exported HTML: title, landmarks,
       section order, all six islands' SSR default states, seeded photos,
       anchor map, tokens and the Component Dock footer credit
-- [ ] `npx openspec validate --specs` passes
-- [ ] Header fixed dark with "Allure." logo, five links (active block on
+- [x] `npx openspec validate --specs` passes
+- [x] Header fixed dark with "Allure." logo, five links (active block on
       Home), "Submit your portfolio" CTA, fullscreen menu opens/closes
       and closes on link click
-- [ ] Social rail shows Facebook / Twitter / Instagram on the left
-- [ ] Hero slider: 130px "Show Stopper." headline, subtitle, 01–03
+- [x] Social rail shows Facebook / Twitter / Instagram on the left
+- [x] Hero slider: 130px "Show Stopper." headline, subtitle, 01–03
       indicators, white Previous/Next box, autoplay + wrap
-- [ ] Intro "Model Management." + two paragraphs + three counters
+- [x] Intro "Model Management." + two paragraphs + three counters
       (173 / 2190 / 25) animating on scroll
-- [ ] Models grid: rotated title on black band, four filters with
+- [x] Models grid: rotated title on black band, four filters with
       `aria-pressed`, "+" square, nine tiles with hover overlays,
       category filtering
-- [ ] Model of the week: rotated band title, photo slider prev/next,
+- [x] Model of the week: rotated band title, photo slider prev/next,
       Samantha Smith profile + five stats + View Full Profile + Bookings
-- [ ] Contact block: Name/E-mail/Message form → `role="status"` success
-- [ ] Footer: "Allure." logo, Model Agency tagline, © line, four office
+- [x] Contact block: Name/E-mail/Message form → `role="status"` success
+- [x] Footer: "Allure." logo, Model Agency tagline, © line, four office
       columns, Component Dock credit
-- [ ] Fidelity: header → social rail → hero → intro → models → week
+- [x] Fidelity: header → social rail → hero → intro → models → week
       model → contact → footer matches the reference order; Roboto +
       Poppins, #690772 / #751b7e purples, picsum placeholders seeded
       `allure-*`, no copied assets
-- [ ] TEMPLATES.md: mark ALL THREE copies (lines 226, 1173, 1800 —
+- [x] TEMPLATES.md: mark ALL THREE copies (lines 226, 1173, 1800 —
       Modelo) `[x]`
-- [ ] `npm install` at root before committing (lockfile registers
+- [x] `npm install` at root before committing (lockfile registers
       `apps/allure`)
-- [ ] No references to the source site (name, domain or URL) in any app
+- [x] No references to the source site (name, domain or URL) in any app
       file or filename — provenance stays in this spec, TEMPLATES.md and
       the PR
