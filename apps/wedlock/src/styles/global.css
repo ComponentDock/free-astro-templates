@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html> — the reference declares the
+   variant and ships `dark:` utility classes on the header/dropdown, though no
+   toggle exists in this design, so the export stays light). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   accent palette.
+
+   This design's palette is re-declared 1:1 from the reference stylesheet:
+   warm orange-red accent #e74923 (CTAs, icon circles, links; hover
+   #c9320e/#d63d17), deep magenta #d60058 (italic kicker, category kickers),
+   text darks #0e0d0e/#3c3b3b/#3f3d47, dark bands #040817 (night-900) and
+   #000912 (night-800), warm cream #f3ebe3/#e3d7cc and mauve #ece6ea/#ded4d9.
+
+   Declared AFTER the shared tokens.css import, so later @theme wins: the
+   shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff` scale is replaced
+   by the design's accent ramp (asserted absent from the built stylesheet),
+   exactly like the React port's index.css — the shared Button/ButtonLink
+   `primary` variants therefore resolve to the brand accent. */
+@theme static {
+  /* Wedlock accent — warm orange-red, the primary brand color. */
+  --color-accent-50: #fdf1ec;
+  --color-accent-100: #fadfd3;
+  --color-accent-200: #f4bda4;
+  --color-accent-300: #ee976f;
+  --color-accent-400: #e97a47;
+  --color-accent-500: #e74923;
+  --color-accent-600: #d63d17;
+  --color-accent-700: #c9320e;
+  --color-accent-800: #a02808;
+  --color-accent-900: #7d2006;
+
+  /* Deep magenta — secondary accent (kickers, highlights). */
+  --color-magenta-100: #fbdce9;
+  --color-magenta-200: #f6b3d0;
+  --color-magenta-300: #ee82b1;
+  --color-magenta-400: #e24d8d;
+  --color-magenta-500: #d60058;
+  --color-magenta-600: #c4004e;
+  --color-magenta-700: #bd004d;
+  --color-magenta-800: #93003d;
+  --color-magenta-900: #6e002e;
+
+  /* Text darks + dark section bands. */
+  --color-ink-900: #0e0d0e;
+  --color-ink-700: #3c3b3b;
+  --color-ink-500: #3f3d47;
+  --color-night-800: #000912;
+  --color-night-900: #040817;
+
+  /* Warm neutrals from the reference. */
+  --color-cream-100: #f3ebe3;
+  --color-cream-200: #e3d7cc;
+  --color-mauve-100: #ece6ea;
+  --color-mauve-200: #ded4d9;
+
+  /* Accent ramp mirrored as the shared primary scale so ui Button/ButtonLink
+     `primary` variants (focus rings) resolve to the brand accent. */
+  --color-primary-50: #fdf1ec;
+  --color-primary-100: #fadfd3;
+  --color-primary-200: #f4bda4;
+  --color-primary-300: #ee976f;
+  --color-primary-400: #e97a47;
+  --color-primary-500: #e74923;
+  --color-primary-600: #d63d17;
+  --color-primary-700: #c9320e;
+
+  /* DM Sans (body) + Playfair Display (headings/wordmark) — Google Fonts via index.astro */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

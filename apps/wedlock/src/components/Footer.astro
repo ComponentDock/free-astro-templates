@@ -1,0 +1,91 @@
+---
+/** Footer — static `.astro` band (zero JS): identity + blurb, address block
+ * with map-pin / mail / phone glyphs, Links column, the (inert in the
+ * reference) newsletter widget, the copyright and the Component Dock credit.
+ * The reference wires no behaviour to the footer form, so it ships as plain
+ * markup. */
+import Icon from './Icon.astro'
+import { mailPaths, mapPinPaths, phonePaths } from './glyphs'
+
+const links = ['Home', 'Services', 'About Us', 'Portfolio', 'Contacts'] as const
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-night-900 py-16 text-stone-300">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-4">
+      <div class="lg:col-span-2">
+        <a href="#home" class="flex items-center gap-3" aria-label="Wedlock home">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-accent-500 font-serif text-lg font-bold text-white">
+            W
+          </span>
+          <span class="font-serif text-xl font-bold text-white">Wedlock</span>
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-stone-400">
+          An elegant wedding and event planning studio — turning your love story into the
+          celebration it deserves.
+        </p>
+        <address class="mt-6 space-y-3 text-sm not-italic">
+          <p class="flex items-center gap-3">
+            <Icon entries={mapPinPaths} class="h-5 w-5 shrink-0 text-accent-500" />
+            Germany — 785 15h Street, Office 478 Berlin, De 81566
+          </p>
+          <p class="flex items-center gap-3">
+            <Icon entries={mailPaths} class="h-5 w-5 shrink-0 text-accent-500" />
+            <a href="mailto:hello@wedlock.example" class="transition-colors hover:text-white">
+              hello@wedlock.example
+            </a>
+          </p>
+          <p class="flex items-center gap-3">
+            <Icon entries={phonePaths} class="h-5 w-5 shrink-0 text-accent-500" />
+            <a href="tel:+184****2569" class="transition-colors hover:text-white">
+              +1 840 841 25 69
+            </a>
+          </p>
+        </address>
+      </div>
+
+      <nav aria-label="Site links">
+        <h3 class="font-serif text-sm font-bold tracking-wider text-white uppercase">Links</h3>
+        <ul class="mt-5 space-y-3">
+          {links.map((link) => (
+            <li>
+              <a
+                href="#home"
+                class="text-sm text-stone-400 transition-colors hover:text-accent-500"
+              >
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="font-serif text-sm font-bold tracking-wider text-white uppercase">Newsletter</h3>
+        <p class="mt-5 text-sm text-stone-400">Subscribe for updates and planning tips.</p>
+        <form class="mt-4 flex gap-2">
+          <label for="footer-email" class="sr-only">
+            Email address
+          </label>
+          <input
+            id="footer-email"
+            type="email"
+            placeholder="Email address"
+            class="w-full rounded border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-stone-500 focus:border-accent-500 focus:outline-none"
+          />
+        </form>
+      </div>
+    </div>
+
+    <div class="mt-14 border-t border-white/10 pt-8">
+      <p class="text-sm text-stone-500">© {year} Wedlock. All rights reserved.</p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

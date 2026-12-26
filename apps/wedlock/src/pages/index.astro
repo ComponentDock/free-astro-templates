@@ -1,0 +1,59 @@
+---
+/**
+ * Page shell — ONE Google Fonts link (DM Sans body/nav + Playfair Display
+ * serif headings/wordmark, the reference's two families), the static document
+ * title and the section composition. The page ships the reference's default
+ * state: transparent header over the hero, both menus closed, untouched
+ * newsletter form (the Navbar and Newsletter islands hydrate client-side).
+ *
+ * TWO React islands ship (both `client:load`): Navbar (scroll-reactive
+ * header + Pages dropdown + mobile drawer) and Newsletter (email
+ * validation). Hero, Services, Gallery, GetReady, Testimonials, Stories and
+ * Footer are static `.astro` — the reference wires no behaviour to any of
+ * them (the Play button and the footer form are inert), so islanding them
+ * would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import Gallery from '../components/Gallery.astro'
+import GetReady from '../components/GetReady.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Stories from '../components/Stories.astro'
+import Newsletter from '../components/Newsletter'
+import Footer from '../components/Footer.astro'
+
+const title = 'Wedlock — Wedding & Event Planner'
+const description =
+  'Wedlock — an elegant wedding & event planner template with a photo hero, services, gallery, preparation strip, testimonials, wedding stories, and newsletter, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-ink-900">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <Services />
+      <Gallery />
+      <GetReady />
+      <Testimonials />
+      <Stories />
+      <Newsletter client:load />
+    </main>
+    <Footer />
+  </body>
+</html>

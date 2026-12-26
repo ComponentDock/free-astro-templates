@@ -1,0 +1,71 @@
+---
+/** GetReady — static `.astro` band (zero JS): the near-black preparation
+ * strip with six bordered items and their accent icon circles. No behaviour
+ * in the reference. */
+import Icon from './Icon.astro'
+import {
+  cakePaths,
+  cameraPaths,
+  churchPaths,
+  musicPaths,
+  palmtreePaths,
+  shirtPaths,
+} from './glyphs'
+
+const items = [
+  {
+    title: 'The Dress',
+    blurb: 'Find the gown that makes you feel unmistakably you.',
+    icon: shirtPaths,
+  },
+  {
+    title: 'The Venue',
+    blurb: 'From vineyards to ballrooms — we secure the perfect setting.',
+    icon: churchPaths,
+  },
+  {
+    title: 'The Cake',
+    blurb: 'Designs as unique as your love story, layered with flavor.',
+    icon: cakePaths,
+  },
+  {
+    title: 'Photography',
+    blurb: 'A team that documents your day without staging a second of it.',
+    icon: cameraPaths,
+  },
+  {
+    title: 'Music',
+    blurb: 'Ceremony strings, dinner jazz, and a dance floor that never empties.',
+    icon: musicPaths,
+  },
+  {
+    title: 'Honeymoon',
+    blurb: 'Planning the getaway you will talk about for the rest of your lives.',
+    icon: palmtreePaths,
+  },
+]
+---
+
+<section id="when-where" class="bg-night-900 py-20 text-white lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h1 class="text-center font-serif text-4xl font-bold text-white sm:text-5xl">
+      Get ready with us
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl text-center text-lg text-stone-300">
+      From the first fitting to the final farewell, we are beside you for every step of the journey.
+    </p>
+    <ul class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item) => (
+        <li class="flex gap-4 rounded-lg border border-white/10 bg-white/5 p-6 transition-colors hover:border-accent-500/50">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-500/20 text-accent-500">
+            <Icon entries={item.icon} class="h-6 w-6" strokeWidth={1.5} />
+          </span>
+          <div>
+            <h2 class="font-serif text-lg font-semibold text-white">{item.title}</h2>
+            <p class="mt-1 text-sm leading-relaxed text-stone-300">{item.blurb}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

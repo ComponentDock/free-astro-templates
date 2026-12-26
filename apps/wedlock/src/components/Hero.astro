@@ -1,0 +1,47 @@
+---
+/** Hero — static `.astro` band (zero JS): the full-height cover photo with a
+ * 50% black overlay, the tracked label, the serif h1 and the three controls.
+ * The two CTA class strings are the shared ButtonLink `cn()` merges resolved
+ * with the real tailwind-merge (scratch `wedlock-cm.mjs`), and the Play
+ * button's is the shared Button merge — the exact strings the React reference
+ * renders, shipped as plain markup so the static band needs no JS (the
+ * reference wires no handler to Play). */
+import Icon from './Icon.astro'
+import { playPaths } from './glyphs'
+
+const ctaSolidClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded bg-accent-500 px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-700'
+
+const ctaOutlineClass =
+  'inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 h-10 rounded border-2 border-white/70 bg-transparent px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10'
+
+const playClass =
+  'inline-flex items-center justify-center gap-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-primary-500/40 h-10 text-sm rounded-full bg-white/15 px-5 py-3 text-white backdrop-blur transition-colors hover:bg-white/25'
+---
+
+<section id="home" class="relative flex min-h-[92vh] items-center justify-center">
+  <img
+    src="https://picsum.photos/seed/wedlock-1/1920/1080"
+    alt="A bride and groom celebrating their wedding day"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-4xl px-4 py-32 text-center text-white sm:px-6">
+    <p class="text-sm font-medium tracking-[0.35em] uppercase text-white/80">Creative director</p>
+    <h1 class="mt-6 font-serif text-4xl leading-tight font-bold text-white sm:text-5xl lg:text-6xl">
+      We believe that love is a celebration to be cherished, and we are honored to create your dream
+      wedding.
+    </h1>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <a href="#story" class={ctaSolidClass}>
+        About Us
+      </a>
+      <a href="#photos" class={ctaOutlineClass}>
+        View More
+      </a>
+      <button type="button" aria-label="Play the wedding film" class={playClass}>
+        <Icon entries={playPaths} class="h-5 w-5 fill-current" />
+      </button>
+    </div>
+  </div>
+</section>
