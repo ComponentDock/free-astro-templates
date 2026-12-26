@@ -234,7 +234,7 @@
 - [x] **Topmodel** — [colorlib](https://colorlib.com/wp/template/topmodel/) · [react demo](https://componentdock-demo-catwalk.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/topmodel-free-template.jpg)
 - [x] **Vogue** — [colorlib](https://colorlib.com/wp/template/vogue/) · [react demo](https://componentdock-demo-lustre.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/vogue-free-template.jpg)
 - [x] **Wellspa** — [colorlib](https://colorlib.com/wp/template/wellspa/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wellspa-free-template.jpg) · [react demo](https://componentdock-demo-halcyon.surge.sh)
-- [ ] **Wordpress Wedding Themes** — [colorlib](https://colorlib.com/wp/template/wordpress-wedding-themes/) · [react demo](https://componentdock-demo-wedlock.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wedding-wordpress-themes.jpg)
+- [~] **Wordpress Wedding Themes** — [colorlib](https://colorlib.com/wp/template/wordpress-wedding-themes/) · [react demo](https://componentdock-demo-wedlock.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wedding-wordpress-themes.jpg)
 - [ ] **Yogalax** — [colorlib](https://colorlib.com/wp/template/yogalax/) · [react demo](https://componentdock-demo-shanti.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogalax-free-template.jpg)
 
 ## Blog (60)
@@ -3189,5 +3189,5 @@
 - [ ] **Wedding Officiant** — [colorlib](https://colorlib.com/wp/template/wedding-officiant/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/weddingofficiant-free-template.jpg) · [react demo](https://componentdock-demo-celebrant.surge.sh)
 - [ ] **Wedding2** — [colorlib](https://colorlib.com/wp/template/wedding2/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wedding2-free-template.jpg) · [react demo](https://componentdock-demo-aisle.surge.sh)
 - [ ] **Weddingdreams** — [colorlib](https://colorlib.com/wp/template/weddingdreams/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/weddingdreams-free-template.jpg) · [react demo](https://componentdock-demo-reverie.surge.sh)
-- [ ] **Wordpress Wedding Themes** — [colorlib](https://colorlib.com/wp/template/wordpress-wedding-themes/) · [react demo](https://componentdock-demo-wedlock.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wedding-wordpress-themes.jpg)
+- [~] **Wordpress Wedding Themes** — [colorlib](https://colorlib.com/wp/template/wordpress-wedding-themes/) · [react demo](https://componentdock-demo-wedlock.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wedding-wordpress-themes.jpg)
 
