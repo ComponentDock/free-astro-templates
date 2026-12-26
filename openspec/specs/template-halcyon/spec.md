@@ -346,23 +346,24 @@ instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for this spec.
-- [ ] `npx astro check` reports 0 errors / 0 warnings / 0 hints for
-      `apps/halcyon`.
-- [ ] `npx eslint .` exits 0 with no diagnostics.
-- [ ] App renders all sections 1:1 in the order above (header → hero →
+- [x] `npx openspec validate --specs` passes for this spec (191 passed /
+      0 failed).
+- [x] `npx astro check` reports 0 errors / 0 warnings / 0 hints for
+      `apps/halcyon` (21 files).
+- [x] `npx eslint .` exits 0 with no diagnostics.
+- [x] App renders all sections 1:1 in the order above (header → hero →
       about → services → discount → features → testimonials → big quote →
       footer).
-- [ ] Design tokens match the reference: peach `#ffa188` primary (hover
+- [x] Design tokens match the reference: peach `#ffa188` primary (hover
       `#ff8362`), slate `#364d59`, Muli body + Playfair Display serif
       headings, pill buttons.
 - [x] 100% Vitest coverage on `apps/halcyon` island/unit code
       (lines/functions/branches/statements); `.astro` files excluded by
       the coverage tool and verified by `astro check` + the build-output
       test.
-- [ ] `npm run build` succeeds and `dist/index.html` carries the required
-      sections, copy and footer credit (build-output test).
-- [ ] Commit/PR text includes: source template (ColorLib Wellspa), preview
+- [x] `npm run build` succeeds and `dist/index.html` carries the required
+      sections, copy and footer credit (build-output test, 6 tests).
+- [x] Commit/PR text includes: source template (ColorLib Wellspa), preview
       URL, design tokens used, what differs (renames, placeholder images,
       island split).
 - [x] Footer credits Component Dock with a link to

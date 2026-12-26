@@ -94,16 +94,150 @@
   `apps/allure`; iteration 184 = `apps/couture`; iteration 185 =
   `apps/pump`; iteration 186 = `apps/drapely`; iteration 187 =
   `apps/pose`; iteration 188 = `apps/catwalk`; iteration 189 =
-  `apps/lustre`.
-- **Current template:** `apps/lustre` — DONE and marked `[x]` in TEMPLATES.md (the
-  single Vogue line 235 — one source URL, one demo URL).
-- **Next up (first `- [ ]`s):** 1. **Wellspa** → `halcyon` (4 lines: 236,
-  533, 1304, 1965), 2. **Wordpress Wedding Themes** → `wedlock` (2 lines:
-  237, 3192), 3. **Yogalax** → `shanti` (3 lines: 238, 1819, 1974)
+  `apps/lustre`; iteration 190 = `apps/halcyon`.
+- **Current template:** `apps/halcyon` — DONE and marked `[x]` in
+  TEMPLATES.md (the "Wellspa" line appears 4× — lines 236, 533, 1304,
+  1965 — one source URL, one demo URL, all four marked together).
+- **Next up (first `- [ ]`s):** 1. **Wordpress Wedding Themes** →
+  `wedlock` (2 lines: 237, 3192), 2. **Yogalax** → `shanti` (3 lines:
+  238, 1819, 1974), 3. **Andrea** → `memoir` (3 lines: 242, 334, 1777)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-26, iteration 189 — `apps/lustre`)
+## Last gates (measured 2026-12-26, iteration 190 — `apps/halcyon`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+19:44:30 → 20:51:14 = **66.7 min** (4,004 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **191 apps × 0 errors / 0 warnings / 0 hints** (191
+  `Result (N files)` blocks — 191 each of `0 errors`/`0 warnings`/`0
+hints` lines and zero non-zero diagnostics in the whole log; halcyon
+  `Result (21 files)` 0/0/0 at 19:59:48; `packages/ui` `tsc --noEmit`
+  clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2309, the run continued straight to build).
+- `npm run build`: exit 0, **191 apps built** (191 `1 page(s) built`),
+  halcyon built inside the gate at 20:32:14 → `dist/index.html`
+  27,918 B (the same size as the pre-gate build).
+- `vitest run`: **812 files, 4091/4091 passed**, coverage **100%** —
+  statements 9252/9252, branches 3835/3835, functions 3988/3988, lines
+  8553/8553, "No files with missing coverage" / 692 files fully covered +
+  1 empty file skipped (vitest `Start 20:38:56`, Duration 736.46s).
+
+Scoped pre/post-check (`npx vitest run apps/halcyon/src
+--coverage.include='apps/halcyon/src/**'`): **4 files, 23/23 tests,
+100% ×4** (statements 31/31, branches 11/11, functions 17/17, lines
+28/28, "No files with missing coverage" / "4 files fully covered") — 17
+island/unit tests (Navbar 8, Testimonials 6, Glyph 3) + the
+build-output test (**6 tests**); every build-output needle was
+pre-measured with the scratch `halcyon-census.mjs` + `halcyon-census2.mjs`
+before the file was written — the suite passed **23/23 on the first
+execution of the final file** (zero needle corrections; the one trap the
+measurement caught early: the navbar wordmark splits across spans, so the
+tag-stripped text reads "Halcyon" without its trailing period, and the
+`<title>` ships `&amp;`-escaped — both needles were re-scoped to the
+measured form BEFORE the first run). Spec
+`openspec/specs/template-halcyon/spec.md` = **13 requirements / 19
+scenarios / 10-item checklist all ticked**; `npx openspec validate
+--specs` = **191 passed / 0 failed**; `npx prettier --write apps/halcyon
+openspec/specs/template-halcyon` ran before the gate (7 files
+reformatted — 6 in the app + `spec.md` — rebuilt and re-tested, every
+needle unchanged); `npx prettier --check` clean on the touched files;
+provenance sweeps (`grep -rilE 'colorlib|wellspa' apps/halcyon` excl.
+node_modules/dist/.astro = 0 files, over `apps/halcyon/dist` = 0 files,
+filename sweep = 0 files); lockfile registers the workspace (`grep -c
+apps/halcyon package-lock.json` = 2).
+
+Iteration 190 build-output facts (assertions vs. the real `dist/`):
+title `Halcyon — Spa &amp; Wellness Template` (the `&` ships escaped in
+`<title>`); the meta description names the Astro stack (the React copy's
+"React" swapped for "Astro"); ONE Google Fonts link
+(`Muli:wght@400;600;700&family=Playfair+Display:wght@400;700;900`, raw
+`&`, 2 preconnects); `<body class="flex min-h-screen flex-col bg-white
+text-gray-900 transition-colors dark:bg-gray-950 dark:text-white">`;
+light-first export — `<html lang="en">` with NO `dark` class and NO
+storage read; landmarks header ×1 / main ×1 / footer ×1 / nav ×2 (the
+island's `Primary` bar + the footer's `Footer` nav — the drawer is
+client-only); 7 `<section>`s with ids `home`, `about`, `services`,
+`testimonials` in document order (the discount / features / big-quote
+bands ship id-less, as the reference does); headings **1 h1** ("Spa Which
+You Love") + **5 h2** (About, Services, Discount, Features, Testimonials)
+
+- **9 h3** (4 services + 4 features + the SSR'd testimonial name) +
+  **2 `<blockquote>`** (big quote + the SSR'd testimonial); a 29-marker
+  document-order run and the exact 11-entry aria-label profile (Primary,
+  Open menu, Twitter, Instagram, Facebook, LinkedIn, Footer, Twitter,
+  Instagram, Facebook, LinkedIn). Exactly **2 SSR-default `<astro-island>`
+  `client="load"`** (Navbar → Testimonials, both `props="{}"` + `opts`
+  `{"name":"Navbar"}` / `{"name":"Testimonials"}`, each with its hashed
+  `/_astro/<Name>.` chunk) with SSR defaults: `>Dark mode<` ×1 /
+  `>Light mode<` 0, `Open menu` ×1 / `Close menu` 0 / `Mobile menu` 0,
+  `aria-expanded` 0 (the reference's hamburger is label-only),
+  `aria-current` ×1 (Home), `role="status"` 0, `<form` 0, `<input` 0;
+  `localStorage` ×0, 2 inline `<script>` + 1 `<style>`, 0 `<script src>`.
+  **12 `<img>` + 13 `halcyon-*` seed refs** in order (hero, about ×2,
+  services ×4, features, testimonial-1 — twice: the Astro `rel="preload"`
+  for the island's SSR'd photo + the `<img>` it preloads —, the big quote's
+  reused about pair, footer), **0 `loading="lazy"`**, no local assets;
+  anchors `#home` 4 / `#about` 3 / `#services` 2 / `#features` 1 /
+  `#testimonials` 1 / `#footer` 3 / componentdock 1, `href="#"` 0,
+  `href="/"`, `target="_blank"` ×8 (the eight social marks); credit `More
+templates at <a href="https://www.componentdock.com/"` ×1 with the space
+  (`at<a` ×0); © bar `© 2026 All rights reserved | Made with ♥ by Halcyon`
+  (raw `©`, raw `♥`, `&copy;` ×0) — the reference's "Free React Templates"
+  credit adapted to this recreation's branding. Geometry **13 `<svg>` /
+  17 `<path>` / 0 `<circle>` / 0 `<rect>`** — static bands 12 (About
+  socials 4 + Features icons 4 + Footer socials 4) + the island 1 (the
+  hamburger; the drawer's X is client-only) with `xmlns` on 5 (the four
+  `Icon.astro` instances + the island `Glyph`), `fill="currentColor"`
+  ×8 (the social marks), `aria-hidden="true"` ×16 (13 svgs + the hero /
+  features / footer band overlays), `alt=""` ×3 (the three cover photos).
+  Entities `&amp;` ×3 (title, description, the About heading), `&quot;` ×12
+  (two islands' opts JSON ×6), `&#39;`/`&apos;` ×0, raw `“`/`”` ×2 each.
+  Tokens `#ffa188` ×3 / `#ff8362` ×2 / `#364d59` ×2 / `#212529` /
+  `#f8f9fa` / `#ced4da` / `#6c757d`, `--color-brand` ×8, `--color-slate`
+  ×3, `--color-ink` ×2, `--color-mist` ×2, `#6366f1` ×0 (the shared indigo
+  scale fully replaced), `--font-sans:"Muli"` ×1,
+  `--font-serif:"Playfair Display"` ×1, no `Inter`, `:where(.dark` ×21
+  compiled; built CSS 23,251 B.
+
+* Architecture: TWO islands, both `client:load` — **Navbar** (dark-mode
+  toggle with NO persistence: no localStorage, no head script; `.dark`
+  flips on `<html>` for the session and unmount restores the light
+  default, so the export ships light — plus the `lg:hidden` fullscreen
+  drawer with the same six links, closed in SSR; the reference's
+  hamburger carries no `aria-expanded`) and **Testimonials** (the
+  wrap-around Prev/Next carousel; the export ships card 1). The other
+  seven bands are static `.astro` (Hero, About, Services, Discount,
+  Features, BigQuote, Footer) plus SocialLinks.astro (the `variant`
+  prop swaps the light `bg-line text-mist` circle for the footer's
+  `bg-white/10 text-white`) and Icon.astro — the reference wires no
+  behaviour to any of them (card hovers and the overlapping-photo layout
+  are CSS). Icon geometry lives in `glyphs.ts` (6 lucide v1.48.0
+  modules — menu, x for the island; waves (3 paths), flame, shirt,
+  mountain for the features band), rendered by `Glyph.tsx` in the island
+  and `Icon.astro` in the static band; this design has NO circle/rect
+  geometry (0/0 measured), so Glyph is paths-only with the default-size
+  branch covered by its own test. No icon package ships. Photos are
+  seeded `picsum.photos` placeholders (`halcyon-*` seeds) — never a
+  copied asset. The two pill CTAs ("Learn More", "Contact us") ship the
+  shared ButtonLink `cn()` merge resolved with the real tailwind-merge
+  (scratch `halcyon-cm.mjs`) as plain `<a>` markup — byte-identical to
+  the React reference's rendered class strings, so the static bands need
+  no JS. Tokens re-declared 1:1 (peach ramp `#ffa188`/`#ff8362` +
+  primary-50…900, slate `#364d59`, ink `#212529`, paper `#f8f9fa`, line
+  `#ced4da`, mist `#6c757d`) as `@theme static` AFTER the shared
+  tokens.css import, Muli + Playfair Display via ONE Google Fonts link
+  (`--font-sans` = Muli, `--font-serif` = Playfair Display), class-based
+  dark variant.
+* Bookkeeping: TEMPLATES.md — "Wellspa" appears 4×, **all 4** `[x]`
+  (same source URL AND same demo URL, lines 236, 533, 1304, 1965);
+  README → 2928 total · done 450 · wip 0 · todo 2478; PIPELINE.md →
+  iteration 190.
+
+## Previous gates (measured 2026-12-26, iteration 189 — `apps/lustre`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
