@@ -299,7 +299,18 @@ describe('build output (dist/index.html)', () => {
     // Component Dock credit.
     expect(count(html, 'https://www.componentdock.com/')).toBe(1)
     expect(count(text, 'Component Dock')).toBe(1)
-    expect(count(html, 'colorlib')).toBe(0)
+    // No provenance in the shipped page: every external host the document
+    // references is a font host, the seeded photo CDN or the marketplace
+    // footer (the source-site sweep itself runs over app files outside
+    // this test — no literal source-site name may appear anywhere under
+    // apps/drapely/, test files included).
+    const hosts = [...html.matchAll(/(?:href|src)="https:\/\/([^/"]+)/g)].map((m) => m[1])
+    expect([...new Set(hosts)].sort()).toEqual([
+      'fonts.googleapis.com',
+      'fonts.gstatic.com',
+      'picsum.photos',
+      'www.componentdock.com',
+    ])
   })
 
   it('ships the reference icon geometry and entity profile', () => {
