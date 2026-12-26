@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 186 (2026-12-26). Iteration 0 = bootstrap (reference port
+- **Iteration:** 187 (2026-12-26). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -92,17 +92,121 @@
   iteration 179 = `apps/haute`; iteration 180 = `apps/terra`; iteration 181
   = `apps/gloss`; iteration 182 = `apps/medora`; iteration 183 =
   `apps/allure`; iteration 184 = `apps/couture`; iteration 185 =
-  `apps/pump`; iteration 186 = `apps/drapely`.
-- **Current template:** `apps/drapely` — DONE and marked `[x]` in TEMPLATES.md (all three
-  Shopmax lines — same source URL AND same demo URL, lines 232, 1680,
-  1809).
-- **Next up (first `- [ ]`s):** 1. **Stylistic** → `pose` (3 lines: 233,
-  1266, 1812), 2. **Topmodel** → `catwalk` (4 lines: 234, 518, 1283,
-  1818), 3. **Vogue** → `lustre` (1 line: 235)
+  `apps/pump`; iteration 186 = `apps/drapely`; iteration 187 =
+  `apps/pose`.
+- **Current template:** `apps/pose` — DONE and marked `[x]` in TEMPLATES.md (all three
+  Stylistic lines — same source URL AND same demo URL, lines 233, 1266,
+  1812).
+- **Next up (first `- [ ]`s):** 1. **Topmodel** → `catwalk` (4 lines: 234,
+  518, 1283, 1818), 2. **Vogue** → `lustre` (1 line: 235), 3. **Wellspa**
+  → `halcyon` (4 lines: 236, 533, 1304, 1965)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-26, iteration 186 — `apps/drapely`)
+## Last gates (measured 2026-12-26, iteration 187 — `apps/pose`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+11:45:57 → 12:42:39 = **56.7 min** (3,402 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **188 apps × 0 errors / 0 warnings / 0 hints** (188
+  `Result (N files)` blocks — 188 each of `0 errors`/`0 warnings`/`0
+hints` lines and zero `error ts(`/`error astro:` diagnostics in the
+  whole log; pose checked at 12:05:16 and re-checked 0/0/0 post-gate;
+  `packages/ui` `tsc --noEmit` clean at log line 2266).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2270, the run continued straight to build).
+- `npm run build`: exit 0, **188 apps built** (188 `1 page(s) built`),
+  pose built inside the gate at 12:29:02 → `dist/index.html` 39,995 B
+  (the same size as the pre-gate build).
+- `vitest run`: **794 files, 4009/4009 passed**, coverage **100%** —
+  statements 9045/9045, branches 3782/3782, functions 3905/3905, lines
+  8365/8365, "No files with missing coverage" / 673 files fully covered +
+  1 empty file skipped (vitest `Start 12:33:06`, Duration 572.50s).
+
+Scoped pre/post-check (`npx vitest run apps/pose/src
+--coverage.include='apps/pose/src/**'`): **3 files, 18/18 tests, 100%
+×4** (statements 54/54, branches 24/24, functions 18/18, lines 49/49,
+"3 files fully covered", "No files with missing coverage") — run before
+the gate (12/12 with the two unit files, then 18/18 once the
+build-output test existed) and again post-gate (18/18 at 12:43:14, dist
+unchanged, 39,995 B). Three test files: Navbar 9 + Glyph 3 = **12
+island/unit tests** plus the build-output test (**6 tests**); every
+build-output needle was pre-measured with the scratch
+`pose-census.mjs`, `pose-markers.mjs` and `pose-dbg.mjs` before the file
+was written — the suite passed **18/18 on the first execution of the
+final file** (zero needle corrections; two marker-order needles — the
+hero kicker before the CTA, "Read More" before the second post title —
+were re-scoped from the measured positions BEFORE the first run).
+`openspec validate --specs` = 188 passed / 0 failed; `prettier --check`
+clean on every file this change touched (apps/pose, the pose spec,
+PIPELINE/README/TEMPLATES); provenance sweeps (source name + template
+slug — content, filenames and `apps/pose/dist`) = 0; lockfile registers
+the workspace (`grep -c apps/pose package-lock.json` = 2).
+
+Iteration 187 build-output facts (assertions vs. the real `dist/`):
+title `Pose — Model Agency`; the meta description names the Astro stack;
+one Google Fonts link (`Poppins:wght@300;400;500;600;700&family=Vidaloka`,
+raw `&`, 2 preconnects); `<body class="flex min-h-screen flex-col
+bg-white transition-colors dark:bg-gray-950">`; landmarks header ×1 /
+main ×1 / footer ×1 / nav ×4 (island Primary + the drawer's Mobile — the
+drawer ships present but `hidden`, unlike drapely — + the footer's Recent
+blog posts + Site links); 9 `<section>` with ids in order `home`,
+`models`, `about`, `services`, `top-models`, `blog`, `testimony`,
+`appointment`, `quote` and `id="contact"` ×0 (the reference's dangling
+`#contact` quirk kept); h1 ×1 ("Pose") / h2 ×8 / h3 ×28 (4 featured +
+4 services + 10 top models + 3 blog + 1 testimony + 3 appointment +
+3 footer); document-order marker run (36 markers) and the exact 10-entry
+aria-label profile (Pose, Primary, Toggle dark mode, Open menu, Mobile,
+Pose on facebook/twitter/instagram, Recent blog posts, Site links) on the
+tag-stripped text. Exactly **1 `<astro-island>` `client="load"`** (opts
+`{"name":"Navbar"}`, `props="{}"`, `component-export="default"`) with SSR
+defaults: `aria-expanded="false"` ×1, `aria-label="Open menu"` ×1,
+"Close menu" 0, drawer `id="pose-mobile-menu"` ×1, no `<form`/`required`
+/`role="status"`; `localStorage` ×0 in the HTML (the island's guarded
+read lives in its JS chunk); 2 inline `<script>` + 1 `<style>`, 0
+`<script src>` (no head theme script — the reference ships none). **18
+`<img>` + 20 `pose-*` seed refs** in order (hero bg, 4 featured, about,
+10 top models, 3 blog, testimony bg), **0 `loading="lazy"` / 0
+preloads**, 2 `background-image` (hero + testimony), no local assets;
+anchors `#home` 7 / `#models` 3 / `#services` 3 / `#blog` 9 / `#contact`
+3 / `#appointment` 2 / componentdock 1 (+ the three fonts hrefs),
+`href="#"` 0, `href="/"`, `target="_blank"` 0; credit `More templates at
+<a href="https://www.componentdock.com/"` ×1 with the space (`at<a` = 0);
+parity line "…built with Astro, Tailwind CSS, and TypeScript." ×1 (the
+reference's React credit adapted, per the allure precedent); © bar none
+(the reference ships none). Geometry **19 `<svg>` (16 lucide stroke
+`xmlns` + 3 fill brand marks) / 38 `<path>` / 7 `<circle>` / 2 `<rect>`
+/ `fill="currentColor"` ×3** — island 3 (sparkles + moon + menu),
+services 4, appointment 6, footer contact rows 3 (all lucide stroke) +
+the 3 fill brand marks, `aria-hidden="true"` ×28; `<article>` ×7, `<dl>` ×4,
+`<blockquote>` ×1; entities `&amp;` 0, `&quot;` ×6 (the one island's
+opts JSON), `&#39;` ×2 ("Asia's" ×2), 0 encoded apostrophes, raw “ ×1
+(the blockquote). Tokens `#f34573` ×3 / `#212529` ×2 / `#191919` /
+`#343a40` / `#6c757d` / `#f8f9fa`, `--color-brand` ×5,
+`--font-display:"Vidaloka"` ×1, `--font-sans:"Poppins"` ×1, no
+`#6366f1`, no `Inter`, `:where(.dark` ×19 compiled; built CSS 22,888 B.
+
+- Architecture: exactly ONE island ships (**Navbar** — sparkles roundel
+  wordmark, 5 links with Home in brand, Moon/Sun dark toggle persisting
+  `pose-dark` read guarded with `typeof window` so the SSR export stays
+  light, `lg:hidden` drawer closing on link click / Escape); the other
+  nine bands are static `.astro` (Hero, FeaturedModels, About, Services,
+  TopModels, Blog, Testimony, Appointment, Quote) plus Icon.astro /
+  BrandIcon.astro / Footer.astro. The two pink pill CTAs (hero "Become A
+  Model", quote "Know more") ship the repo's own cn() merge (scratch
+  `pose-cm.mjs`, real tailwind-merge 3.7.3 + clsx) byte-identical to the
+  React reference's rendered class strings. Island Glyph carries paths +
+  circles (sparkles dot, sun lens) with the rect branch exercised by its
+  own literal test; static Icon.astro carries paths + circles + rects
+  (camera/users/map-pin/globe/user-plus lenses + the two mail
+  envelopes); lucide `line` nodes (user-plus) ship as equivalent paths.
+- Bookkeeping: TEMPLATES.md — "Stylistic" appears 3×, **all 3** `[x]`
+  (same source URL AND same demo URL, lines 233, 1266, 1812); README →
+  2928 total · done 441 · wip 0 · todo 2487; PIPELINE.md → iteration 187.
+
+## Previous gates (measured 2026-12-26, iteration 186 — `apps/drapely`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
