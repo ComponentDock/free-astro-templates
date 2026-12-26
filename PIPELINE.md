@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 185 (2026-12-26). Iteration 0 = bootstrap (reference port
+- **Iteration:** 186 (2026-12-26). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -92,17 +92,114 @@
   iteration 179 = `apps/haute`; iteration 180 = `apps/terra`; iteration 181
   = `apps/gloss`; iteration 182 = `apps/medora`; iteration 183 =
   `apps/allure`; iteration 184 = `apps/couture`; iteration 185 =
-  `apps/pump`.
-- **Current template:** `apps/pump` — DONE and marked `[x]` in TEMPLATES.md (all three
-  Muscle lines — same source URL AND same demo URL, lines 228, 461,
-  1948).
-- **Next up (first `- [ ]`s):** 1. **Shopmax** → `drapely` (3 lines: 232,
-  1680, 1809), 2. **Stylistic** → `pose` (3 lines: 233, 1266, 1812), 3.
-  **Topmodel** → `catwalk` (4 lines: 234, 518, 1283, 1818)
+  `apps/pump`; iteration 186 = `apps/drapely`.
+- **Current template:** `apps/drapely` — DONE and marked `[x]` in TEMPLATES.md (all three
+  Shopmax lines — same source URL AND same demo URL, lines 232, 1680,
+  1809).
+- **Next up (first `- [ ]`s):** 1. **Stylistic** → `pose` (3 lines: 233,
+  1266, 1812), 2. **Topmodel** → `catwalk` (4 lines: 234, 518, 1283,
+  1818), 3. **Vogue** → `lustre` (1 line: 235)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-26, iteration 185 — `apps/pump`)
+## Last gates (measured 2026-12-26, iteration 186 — `apps/drapely`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+09:11:58 → 10:06:40 = **54.7 min** (3,282 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **187 apps × 0 errors / 0 warnings / 0 hints** (187
+  `Result (N files)` blocks — 187 each of `0 errors`/`0 warnings`/`0
+hints` lines and zero `error ts(`/`error astro:` diagnostics in the
+  whole log; drapely checked at 09:21:24 and re-checked 0/0/0 after the
+  gate; `packages/ui` `tsc` clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2259, the run continued straight to build).
+- `npm run build`: exit 0, **187 apps built** (187 `1 page(s) built`),
+  drapely built inside the gate at 09:50:50 → `dist/index.html`
+  (35,872 B, the same size as the pre-gate build).
+- `vitest run`: **791 files, 3991/3991 passed**, coverage **100%** —
+  statements 8991/8991, branches 3758/3758, functions 3887/3887, lines
+  8316/8316, "No files with missing coverage" / 670 files fully covered +
+  1 empty file skipped (vitest `Start 09:58:09`, Duration 510.84s).
+
+Scoped pre/post-check (`npx vitest run apps/drapely/src
+--coverage.include='apps/drapely/src/**'`): **7 files, 29/29 tests, 100%
+×4** (statements 57/57, branches 22/22, functions 28/28, lines 52/52,
+"7 files fully covered", "No files with missing coverage") — run before
+the gate (23/23 before the build-output test existed, then 29/29) and
+again post-gate (29/29 at 10:12). Seven test files: Navbar 5 + MostRated
+4 + Subscribe 2 + Glyph 3 + StarRow 2 + data 7 = **23 island/unit
+tests** plus the build-output test (**6 tests**); every build-output
+needle was pre-measured with the scratch `drapely-census.mjs` before the
+file was written — the suite passed **29/29 on the first execution of the
+final file**. `openspec validate --specs` = 187 passed / 0 failed;
+`prettier --check` clean on every file this change touched (apps/drapely,
+the drapely spec, PIPELINE/README/TEMPLATES); provenance sweep
+(source-site name, template slug — content + filenames under apps/drapely,
+test files included) = 0.
+
+Iteration 186 build-output facts (assertions vs. the real `dist/`):
+title `Drapely — Fashion Store Template`; the meta description names the
+Astro stack; one Google Fonts link (`Inter:wght@300;400;500;700;900`,
+raw `&`, 2 preconnects); `<body class="min-h-screen bg-white font-sans">`;
+landmarks header ×1 / main ×1 / footer ×1 / nav ×2 (island Primary +
+the footer's Quick Links — the mobile drawer ships absent, not hidden);
+5 `<section>` with ids in order `home`, `collections`, `popular`,
+`most-rated`, `new-shoes` (+ `#contact` on the footer); h1 ×2 ("Arrivals
+Sales", "New Shoes") / h2 ×9 / h3 ×9; document-order marker run (36
+markers) and the exact 13-entry aria-label profile on the tag-stripped
+text. Exactly **3 `<astro-island>`** — Navbar `client="load"`, MostRated
+
+- Subscribe `client="visible"` (opts `{"name":"Navbar"}` /
+  `{"name":"MostRated"}` / `{"name":"Subscribe"}`), all `props="{}"` SSR
+  defaults (`aria-expanded="false"` ×2 / `true` 0, no drawer, no search
+  field, `<form` ×1 + `required=""` ×1 + `role="status"` 0 + confirmation
+  0, the first three rated cards between the prev/next controls);
+  `localStorage` ×0; 3 inline `<script>` + 1 `<style>`, 0 `<script src>`.
+  **15 `<img>` + 15 `picsum.photos/seed/drapely-*` refs** in order (hero
+  arrivals, collections women/men/shoes, six popular products, the three
+  SSR rated cards, hero shoes, promo), **15 `loading="lazy"` / 0
+  preloads**; anchors `#popular` 37 / `#home` 2 / `#collections` 1 /
+  `#new-shoes` 1 / `#contact` 1 / `tel:23923929210` 1 / componentdock 1,
+  `href="#"` 0, `href="/"` 0, `target="_blank"` 0; external hosts exactly
+  fonts.googleapis.com + fonts.gstatic.com + picsum.photos +
+  www.componentdock.com; © bar `Copyright © 2026 Drapely — All rights
+reserved`. Geometry **27 `<svg>` (all lucide stroke `xmlns`) / 31
+  `<path>` / 1 `<circle>` / 0 `<rect>`** — island Navbar 5 (chevron-down,
+  search, heart, shopping-bag, menu), static popular stars 5, island
+  MostRated 17 (3 cards × 5 stars + 2 chevrons), `fill="currentColor"` 0,
+  `aria-hidden="true"` ×28 (27 icons + the ♥ span); `<del>` ×7,
+  `<article>` ×9; entities `&amp;` 0, `&quot;` ×18 (three islands' opts
+  JSON ×6), 0 encoded apostrophes. Tokens `#ee4266` ×4 / `#25262a` /
+  `#8c92a0` / `#f9f9f9` / `#edf0f5` / `#b3b3b3` / `#ffc107` / `#ced4da` /
+  `--color-primary-600` ×2 / `--color-brand` ×6, `--font-sans:"Inter"`
+  (one family fills `--font-sans`), no `#6366f1`, no `Barlow`; built CSS
+  21,154 B.
+
+- Gotchas (re-scoped before the final commit, never weakened): the
+  source-site literal appeared once as an assertion needle in the
+  build-output test (`count(html, '…')` — the sweep flagged it post-gate;
+  the full gate had passed on the pre-re-scope tree, and the re-scoped
+  file was re-verified with `eslint .` exit 0, `astro check` 0/0/0 and
+  the scoped 29/29)
+  → replaced with an external-host allowlist (fonts + picsum + the
+  marketplace footer), which asserts the same guarantee. The dim-star
+  branch of the in-island star row was uncovered (95.45% branches) →
+  extracted to `StarRow.tsx` with its own two-case test instead of
+  lowering the threshold (100% restored). `React.FormEvent` deprecates
+  under the repo's React 19 types (an `astro check` hint) → the repo
+  convention `SubmitEvent<HTMLFormElement>` (abode, barkly) cleared it.
+  `Icon.astro` shipped without its opening `---` on the first `astro
+check` (23 errors) → 0/0/0 after adding it; CategoryCard's stray
+  unused imports removed.
+
+* Bookkeeping: TEMPLATES.md — "Shopmax" appears 3×, **all 3** `[x]`
+  (same source URL AND same demo URL, lines 232, 1680, 1809); README →
+  2928 total · done 438 · wip 0 · todo 2490; PIPELINE.md → iteration 186.
+
+## Previous gates (measured 2026-12-26, iteration 185 — `apps/pump`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,

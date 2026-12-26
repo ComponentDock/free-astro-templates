@@ -291,9 +291,9 @@ exported HTML.
 
 ## Verification checklist
 
-- [ ] Spec written and validated before any implementation
-- [ ] Tests written before implementation (one `describe` per island/unit)
-- [ ] 100% lines/functions/branches/statements for `apps/drapely`
-- [ ] `npx astro check` 0 errors / 0 warnings / 0 hints and `npx eslint .` clean
-- [ ] Static build output carries all seven bands in order and exactly three SSR-default islands
-- [ ] Footer links Component Dock, no source-site strings in the app
+- [x] Spec written and validated before any implementation
+- [x] Tests written before implementation (one `describe` per island/unit)
+- [x] 100% lines/functions/branches/statements for `apps/drapely`
+- [x] `npx astro check` 0 errors / 0 warnings / 0 hints and `npx eslint .` clean
+- [x] Static build output carries all seven bands in order and exactly three SSR-default islands
+- [x] Footer links Component Dock, no source-site strings in the app
