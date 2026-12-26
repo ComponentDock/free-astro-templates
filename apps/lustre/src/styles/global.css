@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode — Tailwind v4 default is prefers-color-scheme; this
+   design toggles a `.dark` class on <html> from the Navbar island (no
+   persistence: the reference reads nothing back on load, so the static export
+   ships the light default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   palette values.
+
+   This design's palette is re-declared 1:1 from the reference stylesheet:
+   brand gold #ffae00 (appointment button, service-card bg, form buttons,
+   links, author lines) and brighter #ffbb00 (hover states, kicker, active
+   nav underline), dark #1a1a1a (headings, testimonial copy), #2a2a2a
+   (button text on gold), #454545 (copyright), and muted grays #767271 /
+   #737373 (input underlines). Type: Montserrat (400–800) via one Google
+   Fonts <link> in index.astro — the design's single family. */
+@theme static {
+  /* Lustre brand golds. */
+  --color-gold-300: #ffc84d;
+  --color-gold-400: #ffbb00;
+  --color-gold-500: #ffae00;
+  --color-gold-600: #e69c00;
+
+  /* Dark copy (#1a1a1a) and muted copy. */
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #2a2a2a;
+  --color-smoke: #767271;
+
+  /* Montserrat (body + headings) via Google Fonts <link> in index.astro —
+     matching the reference single-family typography. `--font-display` is the
+     same family: the design uses ONE family everywhere, so the `font-display`
+     classes in the markup resolve to Montserrat too. */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+}

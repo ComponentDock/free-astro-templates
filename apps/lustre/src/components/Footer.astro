@@ -1,0 +1,77 @@
+---
+/**
+ * Footer — static `.astro` band (zero JS): the "Get in touch" heading,
+ * contact info rows, the six social marks and the copyright bar. The one
+ * piece of behaviour — the comment form's submit swap — is the CommentForm
+ * island mounted in the right column. Icons are inline lucide geometry via
+ * `Icon.astro`; photos are seeded placeholders.
+ */
+import Icon from './Icon.astro'
+import SocialLinks from './SocialLinks.astro'
+import CommentForm from './CommentForm'
+import { mailPaths, mailRects, mapPinCircles, mapPinPaths, phonePaths } from './glyphs'
+
+const year = new Date().getFullYear()
+---
+
+<footer
+  id="contact"
+  aria-label="Contact"
+  class="relative bg-cover bg-center bg-fixed"
+  style="background-image: url('https://picsum.photos/seed/lustre-footer/1920/900')"
+>
+  <div class="absolute inset-0 bg-black/70" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
+    <h2 class="text-center font-display text-4xl font-bold text-white sm:text-5xl">Get in touch</h2>
+    <p class="mx-auto mt-4 max-w-xl text-center text-white/70">
+      Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there
+      live the blind texts.
+    </p>
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-2">
+      <div>
+        <h3 class="font-display text-xl font-bold text-white">Contact Info</h3>
+        <ul class="mt-6 space-y-4 text-sm text-white/80">
+          <li class="flex items-start gap-3">
+            <Icon
+              paths={mapPinPaths}
+              circles={mapPinCircles}
+              class="mt-0.5 h-5 w-5 shrink-0 text-gold-500"
+            />
+            <span>203 Fake St. Mountain View, San Francisco, California, USA</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={phonePaths} class="h-5 w-5 shrink-0 text-gold-500" />
+            <a href="tel:+239****9210" class="transition-colors hover:text-gold-400">
+              +2 392 3929 210
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon paths={mailPaths} rects={mailRects} class="h-5 w-5 shrink-0 text-gold-500" />
+            <a href="mailto:info@yourdomain.com" class="transition-colors hover:text-gold-400">
+              info@yourdomain.com
+            </a>
+          </li>
+        </ul>
+        <div class="mt-8">
+          <SocialLinks />
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl font-bold text-white">Leave a comment</h3>
+        <CommentForm client:load />
+      </div>
+    </div>
+  </div>
+
+  <div class="relative border-t border-white/10 py-6 text-center text-sm text-white/60">
+    © {year} Lustre. All rights reserved.
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

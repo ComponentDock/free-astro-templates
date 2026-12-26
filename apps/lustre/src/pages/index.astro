@@ -1,0 +1,54 @@
+---
+/**
+ * Page shell — one Google Fonts link (Montserrat is the design's single
+ * family), the static document title and the section composition. The page
+ * ships the reference's default state: light, with NO head theme script —
+ * the Navbar island toggles `.dark` directly and persists nothing, so the
+ * exported HTML has no `dark` class and no storage read. FIVE React islands
+ * ship (all `client:load`): Navbar (dark toggle + scroll state + drawer +
+ * the `lustre:book` publisher), Hero (slider), Testimonials (carousel),
+ * CommentForm (footer form swap, mounted inside Footer.astro) and
+ * AppointmentPanel (the `lustre:book` subscriber — closed in the static
+ * export). Services and the Footer's own bands are static `.astro` — the
+ * reference wires no behaviour to any of them (card inversions and link
+ * hovers are CSS), so islanding them would ship JS the design does not
+ * need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import Services from '../components/Services.astro'
+import Testimonials from '../components/Testimonials'
+import Footer from '../components/Footer.astro'
+import AppointmentPanel from '../components/AppointmentPanel'
+
+const title = 'Lustre — Hair Salon Template'
+const description =
+  'Lustre — a free hair salon template with a hero slider, service cards, testimonials, an appointment panel, and a contact form, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-ink transition-colors dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main class="flex-1">
+      <Hero client:load />
+      <Services />
+      <Testimonials client:load />
+    </main>
+    <Footer />
+    <AppointmentPanel client:load />
+  </body>
+</html>

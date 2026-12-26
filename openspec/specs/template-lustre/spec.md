@@ -89,17 +89,18 @@ source assets copied).
   never a copied asset.
 
 ### Tokens (measured from the React recreation's stylesheet, which
+
 ### re-declared them from the reference sheet)
 
-| token       | value     | used for                                          |
-| ----------- | --------- | ------------------------------------------------- |
-| gold-500    | `#ffae00` | primary gold (buttons, cards, links, author line) |
-| gold-400    | `#ffbb00` | brighter gold (hover, kicker, active states)      |
-| gold-300    | `#ffc84d` | light gold accent                                 |
-| gold-600    | `#e69c00` | deep gold accent                                  |
-| ink         | `#1a1a1a` | dark copy, headings on light cards                |
-| ink-soft    | `#2a2a2a` | button text on gold                               |
-| smoke       | `#767271` | muted labels                                      |
+| token    | value     | used for                                          |
+| -------- | --------- | ------------------------------------------------- |
+| gold-500 | `#ffae00` | primary gold (buttons, cards, links, author line) |
+| gold-400 | `#ffbb00` | brighter gold (hover, kicker, active states)      |
+| gold-300 | `#ffc84d` | light gold accent                                 |
+| gold-600 | `#e69c00` | deep gold accent                                  |
+| ink      | `#1a1a1a` | dark copy, headings on light cards                |
+| ink-soft | `#2a2a2a` | button text on gold                               |
+| smoke    | `#767271` | muted labels                                      |
 
 Type: **Montserrat** (400;500;600;700;800) via ONE Google Fonts link — a
 single family for body + headings. Shapes: sharp corners (no radius) on
@@ -423,11 +424,11 @@ exported HTML.
 
 ## Verification checklist
 
-- [ ] Spec written and validated before any implementation
-- [ ] Tests written before implementation (one `describe` per island/unit)
-- [ ] 100% lines/functions/branches/statements for `apps/lustre`
-- [ ] `npx astro check` 0 errors / 0 warnings / 0 hints and `npx eslint .`
+- [x] Spec written and validated before any implementation
+- [x] Tests written before implementation (one `describe` per island/unit)
+- [x] 100% lines/functions/branches/statements for `apps/lustre`
+- [x] `npx astro check` 0 errors / 0 warnings / 0 hints and `npx eslint .`
       clean
-- [ ] Static build output carries all sections in order and exactly five
+- [x] Static build output carries all sections in order and exactly five
       SSR-default islands
-- [ ] Footer links Component Dock, no source-site strings in the app
+- [x] Footer links Component Dock, no source-site strings in the app
