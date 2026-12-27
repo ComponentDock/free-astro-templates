@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 198 (2026-12-27). Iteration 0 = bootstrap (reference port
+- **Iteration:** 200 (2026-12-27). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -99,20 +99,116 @@
   iteration 193 = `apps/memoir`; iteration 194 = `apps/feature`;
   iteration 195 = `apps/dispatch`; iteration 196 = `apps/inkwell`;
   iteration 197 = `apps/gazette`; iteration 198 = `apps/ivory`;
-  iteration 199 = `apps/marginalia`.
-- **Current template:** `apps/marginalia` — DONE and marked `[x]` in
-  TEMPLATES.md. FIVE lines flipped (all "Blog Wordpress Themes", one demo
-  URL — grouped by `componentdock-demo-marginalia.surge.sh`, never by
-  name): lines 248, 351, 1780, 1852, 2519 (the React repo marks the
-  same five `[x]`).
-- **Next up (first `- [ ]`s):** 1. **Blogger** →
-  `quill` (componentdock-demo-quill.surge.sh; line 249), 2. **Bona** →
-  `morsel` (componentdock-demo-morsel.surge.sh; line 250), 3. **Bounty**
-  → `trove` (componentdock-demo-trove.surge.sh; line 251)
+  iteration 199 = `apps/marginalia`; iteration 200 = `apps/quill`.
+- **Current template:** `apps/quill` — DONE and marked `[x]` in
+  TEMPLATES.md. ONE line flipped ("Blogger", line 249 — one entry, one
+  demo URL `componentdock-demo-quill.surge.sh`; the React repo marks
+  the same line `[x]`).
+- **Next up (first `- [ ]`s):** 1. **Bona** →
+  `morsel` (componentdock-demo-morsel.surge.sh; line 250), 2. **Bounty**
+  → `trove` (componentdock-demo-trove.surge.sh; line 251), 3. **Bueno**
+  → `savory` (componentdock-demo-savory.surge.sh; line 252)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-27, iteration 199 — `apps/marginalia`)
+## Last gates (measured 2026-12-27, iteration 200 — `apps/quill`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+app tree, run as a background process, **GATE_EXIT=0**, 21:20:07 →
+22:13:51 = **53.7 min** (3,224 s; vitest `Start 22:04:23`,
+`Duration 567.61s`); ONE attempt, started after every source edit
+(Prettier, the in-src jest-dom type carrier and the scoped re-runs
+included) — no mid-gate file changes; the TEMPLATES/README/PIPELINE
+bookkeeping below ran after the gate (markdown only, no gate step
+reads them):
+
+- `astro check`: **201 apps × 0 errors / 0 warnings / 0 hints** (201
+  `Result (N files)` blocks; 201 × `0 errors`, 201 × `0 warnings`,
+  201 × `0 hints`, zero non-zero diagnostics in the whole log; quill
+  `Result (20 files)` 0/0/0 at 21:42:25; `packages/ui` `tsc --noEmit`
+  clean in the same workspaces check).
+- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line, the
+  run continued straight to build — the eslint section of the log is
+  empty).
+- `npm run build`: exit 0, **201 apps built** (201 `1 page(s) built`),
+  quill built inside the gate at 22:00:42 → `dist/index.html` 39,021 B
+  (the same size as the pre-gate build).
+- `vitest run`: **861 files, 4343/4343 passed**, coverage **100%** —
+  statements 9920/9920, branches 4159/4159, functions 4261/4261, lines
+  9158/9158, "No files with missing coverage" / **741 files fully
+  covered** + 1 empty file skipped.
+
+Scoped check (`npx vitest run apps/quill
+--coverage.include='apps/quill/src/**'`) re-run on the FINAL tree after
+the gate: **5 files, 20/20 tests** — 13 island tests (Navbar 5:
+brand/section links/toggle, Pages dropdown `aria-expanded` open+close,
+dark toggle + persistence, persisted-preference restore on mount,
+mobile menu open/close incl. link-click close; CategorySection 2: card
+anatomy + up/down rotation; FashionSection 2: initial grid + Load More
+appending four then removing itself; Newsletter 4: render, invalid
+email → `aria-invalid` + `role="alert"`, valid → `role="status"` swap
++ form unmounted, error cleared on edit) + the build-output test
+(**7 tests**); scoped coverage **5 files, 100% ×4** (statements 70/70,
+branches 32/32, functions 29/29, lines 63/63, "No files with missing
+coverage" / 5 files fully covered). Every build-output needle was
+pre-measured against the real `dist/` with the scratch
+`quill_needles.mjs` / `quill_needles2.mjs` / `quill_needles3.mjs`
+before the test file was written; the suite passed **20/20 on its
+first execution** (zero needle corrections).
+
+**Pre-gate fix (root cause; the gate itself was never weakened):**
+quill's first scoped `astro check` after the four test files were
+added reported **40 errors** (`ts(2339)` — `toBeInTheDocument` /
+`toHaveTextContent` untyped): vitest `globals: true` satisfies the
+runtime but not TypeScript, and the jest-dom matcher augmentation lives
+in the root `test/setup.ts`, which no app tsconfig includes. Fixed the
+repo way (marginalia's pattern): `apps/quill/src/test/setup.ts`
+carrying `import '@testing-library/jest-dom/vitest'` → `Result (20
+files)` 0/0/0. No test disabled, skipped or weakened. Also before the
+gate: Prettier reformatted 4 `.astro` files (Footer, Hero, Team,
+Travel) after the first build → the export was rebuilt and the full
+needle census re-run against it (every count held) before the
+build-output test existed.
+
+Spec `openspec/specs/template-quill/spec.md` = **11 requirements / 19
+scenarios / 20-item checklist all ticked**; `npx openspec validate
+--specs` = **201 passed / 0 failed**; `npx prettier --check apps/quill
+openspec/specs/template-quill` clean; provenance sweeps
+(`grep -ri 'colorlib'` over `apps/quill` excl. node_modules/dist/.astro
+= 0 hits, over `apps/quill/dist` = 0 hits, filename sweep = 0 files;
+`blogger` = 0, `free-react` = 0, `jevelin`/`shufflehound` = 0 in the
+app; `Free React Templates` = 0 in the export); lockfile registers the
+workspace (`grep -c apps/quill package-lock.json` = 2). Island split:
+exactly FOUR `client:load` islands — **Navbar** (Pages dropdown,
+mobile menu, persisted `quill:dark` flip with the light-first restore
+pattern: read-only restore effect first, persist effect second, so the
+SSR markup ships light), **CategorySection** (up/down rotation of the
+three cards), **FashionSection** (Load More), **Newsletter** (zod
+`z.email()` validation, mounted inside `Footer.astro`) — dist: 4
+`<astro-island`, 4 `client="load"`, all `props="{}"` +
+`component-export="default"`; Hero, TravelSection, TeamSection,
+Footer, BrandIcon and Icon are static `.astro` (card hovers, the
+`bg-brand/70` team overlay and link hovers are CSS). Island state
+ships collapsed (`Single`/`Archive` = 0, `aria-label="Mobile"` = 0,
+`role="status"`/`role="alert"`/`aria-invalid` = 0, `localStorage` = 0,
+`>Load More<` = 1 with card 5 absent — asserted in the island tests
+instead). Export: 21 `<img>` + 7 island `rel="preload"` links = 28
+`quill-*` seed refs in document order, 0 `loading="lazy"`; 23 inline
+`<svg>` (13 island lucide with `width="24"`, 6 static `Icon.astro`, 4
+fill brand marks), `aria-hidden="true"` ×25; `aria-expanded="false"` ×2
+(Pages button + menu toggle); `<form noValidate=""` ×1; 2 inline
+`<script>` + 1 `<style>`, 0 `<script src>`; fonts Poppins via ONE
+Google Fonts link (raw `&`, 2 preconnects); built CSS 21,508 B with
+`--color-brand:#69b4fd`/`--color-ink:#222`/`--color-muted:#777`/
+`--color-soft:#f9f9ff`/`--color-chip:#111`, `--font-sans:"Poppins"`,
+the 45deg `#62bdfc → #8490ff` gradient ×2, `:where(.dark,.dark *)` ×14
+compiled, no `#6366f1`, no `Inter`. Quirk kept: the reference's dead
+`#home` anchor (the hero carries no id — the React port ships the same
+dead anchor; `href="#home"` ×14). Note: PIPELINE.md is NOT
+prettier-clean at HEAD (legacy prose reflows on `prettier --write`) —
+do not format this file wholesale.
+
+## Previous gates (measured 2026-12-27, iteration 199 — `apps/marginalia`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 tree, run as a background process, **GATE_EXIT=0**, 18:53:25 → 19:50:00
