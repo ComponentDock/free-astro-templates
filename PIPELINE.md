@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 196 (2026-12-27). Iteration 0 = bootstrap (reference port
+- **Iteration:** 197 (2026-12-27). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -97,25 +97,85 @@
   `apps/lustre`; iteration 190 = `apps/halcyon`;
   iteration 191 = `apps/wedlock`; iteration 192 = `apps/shanti`;
   iteration 193 = `apps/memoir`; iteration 194 = `apps/feature`;
-  iteration 195 = `apps/dispatch`; iteration 196 = `apps/inkwell`.
-- **Current template:** `apps/inkwell` — DONE and marked `[x]` in
-  TEMPLATES.md. FOUR lines flipped together (grouped by demo URL):
-  "Axole" appears three times — lines 245, 552, 2462 — same source URL
-  AND same react demo URL, plus line 1503 "Contact Form V11", a
-  DIFFERENT source URL but the SAME react demo
-  (`componentdock-demo-inkwell.surge.sh`). One demo backs both entries —
-  the React repo has both `[x]` (its inkwell was first built as Axole in
-  #209, then rebuilt as the Contact Form V11 design in #1064), so the
-  cross-source line flipped with the app it names.
-- **Next up (first `- [ ]`s):** 1. **Balita** → `gazette` (react demo:
-  componentdock-demo-gazette.surge.sh; line 246), 2. **Blanca** → `ivory`
-  (react demo: componentdock-demo-ivory.surge.sh; line 247), 3. **Blog
-  Wordpress Themes** → `marginalia` (react demo:
-  componentdock-demo-marginalia.surge.sh; line 248)
+  iteration 195 = `apps/dispatch`; iteration 196 = `apps/inkwell`;
+  iteration 197 = `apps/gazette`.
+- **Current template:** `apps/gazette` — DONE and marked `[x]` in
+  TEMPLATES.md. ONE line flipped: line 246 "Balita" (single source entry,
+  single react demo `componentdock-demo-gazette.surge.sh` — no duplicates,
+  so the demo-URL grouping was a no-op this run).
+- **Next up (first `- [ ]`s):** 1. **Blanca** → `ivory` (react demo:
+  componentdock-demo-ivory.surge.sh; line 247), 2. **Blog Wordpress
+  Themes** → `marginalia` (react demo:
+  componentdock-demo-marginalia.surge.sh; line 248), 3. **Blogger** →
+  `quill` (react demo: componentdock-demo-quill.surge.sh; line 249)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-27, iteration 196 — `apps/inkwell`)
+## Last gates (measured 2026-12-27, iteration 197 — `apps/gazette`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+tree, run as a background process, **GATE_EXIT=0**, 14:20:39 → 15:06:41
+= **46.0 min** (tests 14:59:16 → 15:06:41, vitest `Duration 445.18s`):
+
+- `astro check`: **198 apps × 0 errors / 0 warnings / 0 hints** (198
+  `Result (N files)` blocks — 198 each of `0 errors`/`0 warnings`/`0
+  hints`, zero non-zero diagnostics in the whole log; gazette
+  `Result (18 files)` 0/0/0 at 14:31:03; `packages/ui` `tsc --noEmit`
+  clean).
+- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line, the
+  run continued straight to build).
+- `npm run build`: exit 0, **198 apps built** (198 `1 page(s) built`),
+  gazette built inside the gate at 14:53:42 → `dist/index.html` 52,592 B
+  (measured pre-gate with the scratch census; the gate rebuild matched).
+- `vitest run`: **851 files, 4286/4286 passed**, coverage **100%** —
+  statements 9779/9779, branches 4089/4089, functions 4202/4202, lines
+  9033/9033, "No files with missing coverage" / **731 files fully
+  covered** (1 empty file skipped).
+
+Scoped check (`npx vitest run apps/gazette
+--coverage.include='apps/gazette/src/**'`): **3 files, 26/26 tests** —
+8 Navbar (wordmark, nav + `aria-current`, Travel/ Categories dropdowns
+incl. `aria-expanded`, mobile burger open/close + every link closing it,
+dark flip) + 6 HeroSlider (slide 1 content, 5s autoplay via fake timers,
+forward wrap, backward wrap, dots, `clearInterval` on unmount) +
+12 build-output tests; scoped coverage **3 files
+(`data.ts`, `Navbar.tsx`, `HeroSlider.tsx`), 100% ×4** (statements 59/59,
+branches 26/26, functions 31/31, lines 50/50, "No files with missing
+coverage"). Every build-output needle was pre-measured against the real
+`dist/` with the scratch `gazette_census.mjs` before the file was
+written; the suite passed on its first execution.
+
+**Gate history for this iteration (honest record):** attempt 1 was
+started, then **killed after ~1 min** — I had edited
+`build-output.test.ts` while it ran (removing a negative provenance
+assertion that itself spelled the source design's name, which the
+no-string-under-`apps/*` rule forbids even as a `not.toContain`), so that
+run could not be claimed as "on the final tree". Edits were finished,
+prettier + scoped eslint re-run clean, then attempt 2 = the numbers
+above (the only full gate on the final tree).
+
+Spec `openspec/specs/template-gazette/spec.md` = **10 requirements / 20
+scenarios / 17-item checklist all ticked**; `npx openspec validate
+--specs` = **198 passed / 0 failed** (re-run after the spec's post-gate
+prettier pass — markdown only, no gate step reads it); `npx prettier
+--write apps/gazette` ran before the gates and
+`openspec/specs/template-gazette/spec.md` was formatted after them
+(`npx prettier --check` clean on both); provenance sweeps (`grep -rinE
+'colorlib|balita|free-react'` over `apps/gazette` src + configs = 0 hits —
+the two negative-assertion lines found mid-run were removed, see Notes;
+filename sweep = 0 files; over `apps/gazette/dist` = 0 hits,
+`Free React Templates` = 0 in the export);
+lockfile registers the workspace (`npm install` rewrote
+`package-lock.json`; `apps/gazette` present ×2). Island split: exactly
+TWO `client:load` islands (`Navbar` — burger + two dropdowns + dark flip;
+`HeroSlider` — 5s autoplay + chevrons + dots) — dist: 2 `<astro-island`,
+2 `client="load"`; TopBar, PhotoCards, BlogSection (incl. the no-op
+pagination), MorePosts, Sidebar (both search inputs are plain forms),
+Footer and BrandIcon are static `.astro`. Note: PIPELINE.md is NOT
+prettier-clean at HEAD (legacy prose reflows on `prettier --write` and
+mangles list continuations) — do not format this file wholesale.
+
+## Previous gates (measured 2026-12-27, iteration 196 — `apps/inkwell`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 tree (footer `{' '}` fix + strengthened needle included), run as a
@@ -16073,14 +16133,16 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Balita** → `apps/gazette` (react demo: componentdock-demo-gazette.surge.sh; line 246)
-2. **Blanca** → `apps/ivory` (react demo: componentdock-demo-ivory.surge.sh; line 247)
-3. **Blog Wordpress Themes** → `apps/marginalia` (react demo: componentdock-demo-marginalia.surge.sh; line 248)
+1. **Blanca** → `apps/ivory` (react demo: componentdock-demo-ivory.surge.sh; line 247)
+2. **Blog Wordpress Themes** → `apps/marginalia` (react demo: componentdock-demo-marginalia.surge.sh; line 248)
+3. **Blogger** → `apps/quill` (react demo: componentdock-demo-quill.surge.sh; line 249)
 
-2,462 entries not started (README status: total 2928 · done 466 ·
-wip 0 · todo 2462 — measured from `node scripts/readme-status.mjs`
-after marking Axole (inkwell) done; FOUR lines flipped in one pass —
-"Axole" ×3 (lines 245, 552, 2462: same source URL AND same react demo
+2,461 entries not started (README status: total 2928 · done 467 ·
+wip 0 · todo 2461 — measured from `node scripts/readme-status.mjs`
+after marking Balita (gazette) done — ONE line flipped this time, line
+246, a single source entry behind a single demo URL so the grouping was
+a no-op; the previous run's FOUR-line flip was Axole (inkwell): "Axole"
+×3 (lines 245, 552, 2462: same source URL AND same react demo
 URL) plus line 1503 "Contact Form V11", a different source URL but the
 SAME react demo `componentdock-demo-inkwell.surge.sh` — the React repo
 marks both entries `[x]` for that one app, so grouping by demo URL
@@ -16113,6 +16175,28 @@ repo has already built.
 
 - Orient: `git pull --rebase origin main`, read this file, then claim the
   first `- [ ]` in `TEMPLATES.md` (commit the `[~]` mark early).
+- **Never spell the source design's name inside `apps/*` — not even in a
+  negative assertion** (gazette): an `expect(...).not.toContain('<source>')`
+  line in `build-output.test.ts` put the string under the app tree and
+  violated the provenance rule; it was deleted and the sweep done outside
+  the app instead. Run `grep -rinE '<source>|<slug>' apps/<name>` after
+  editing tests, not just after editing pages.
+- **Island-state content is NOT in the export** (gazette): dropdown
+  items, the mobile panel and slides 2/3 exist only in the client bundle,
+  so build-output needles must target the collapsed triggers
+  (`aria-expanded="false"`, 3×) and slide 1 only — item-level assertions
+  belong in the island tests (`Navbar.test.tsx`, `HeroSlider.test.tsx`).
+- **An app `@theme` font fully replaces the shared `tokens.css` value**
+  (gazette): `--font-sans: 'Josefin Sans'` after
+  `@import '@free-astro-templates/ui/tokens.css'` emits ONE font stack —
+  the built CSS contains 0 occurrences of `Inter`. Assert the app's font,
+  and drop inkwell-style `--font-sans:"Inter"` needles when the app
+  declares its own.
+- **Do not invent behaviour tests** (gazette): a "clears the dark class
+  on unmount" test failed because the Navbar (like the React reference)
+  toggles `.dark` in the click handler with no effect/cleanup. Either
+  port the reference's behaviour verbatim or drop the assertion — never
+  add an effect the reference does not have just to satisfy a test.
 - **`astro check` type-checks the test files too — vitest `globals: true`
   satisfies the RUNTIME but not TypeScript** (inkwell gate attempt 1):
   `src/**/*.test.tsx` must `import { describe, expect, it } from 'vitest'`

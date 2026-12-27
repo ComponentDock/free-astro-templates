@@ -6,12 +6,13 @@ Gazette is a single-page blog/magazine template in the free-astro-templates
 monorepo. It is an Astro recreation of the ColorLib free "Balita" minimal
 blog website template design (see TEMPLATES.md, Blog category, line 246),
 built under a different name with the monorepo stack: Astro (static output)
-+ TWO React islands + Tailwind CSS 4 + TypeScript. The React pipeline's
-finished `apps/gazette` port is the primary reference — it already
-implemented this design faithfully (spec
-`openspec/specs/template-gazette/spec.md` in the React repo records the
-analyzed source and tokens); this spec records the Astro-specific
-translation decisions on top of it.
+
+- TWO React islands + Tailwind CSS 4 + TypeScript. The React pipeline's
+  finished `apps/gazette` port is the primary reference — it already
+  implemented this design faithfully (spec
+  `openspec/specs/template-gazette/spec.md` in the React repo records the
+  analyzed source and tokens); this spec records the Astro-specific
+  translation decisions on top of it.
 
 The design is a clean editorial/magazine blog: a thin black utility top bar
 (social icons + search), a giant centered wordmark, a centered uppercase
@@ -75,20 +76,20 @@ author bio / popular posts / categories / tags on the right), and a black
 - **Design tokens (measured from the React reference `src/index.css`, whose
   `@theme` block is this app's token source):**
 
-| Token             | Value     | Role                                   |
-| ----------------- | --------- | -------------------------------------- |
-| `--color-brand`   | `#007bff` | chips, active nav/pagination/dot, hovers |
-| `--color-brand-hover` | `#3395ff` | button hover                        |
-| `--color-ink`     | `#000000` | top bar, wordmark, footer bg           |
-| `--color-body`    | `#6c757d` | body copy                              |
-| `--color-meta`    | `#b3b3b3` | card meta lines                        |
-| `--color-line`    | `#e6e6e6` | navbar/entry/sidebar borders           |
-| `--color-cardline`| `#efefef` | blog card body border                  |
-| `--color-surface` | `#f7f7f7` | sidebar search input                   |
-| `--color-tag`     | `#f2f2f2` | tag pills                              |
-| `--color-search`  | `#212121` | top-bar search input                   |
-| `--color-searchfocus` | `#333333` | top-bar search focus                |
-| `--font-sans`     | `Josefin Sans` (300/400/700) | body, wordmark, nav, headings |
+| Token                 | Value                        | Role                                     |
+| --------------------- | ---------------------------- | ---------------------------------------- |
+| `--color-brand`       | `#007bff`                    | chips, active nav/pagination/dot, hovers |
+| `--color-brand-hover` | `#3395ff`                    | button hover                             |
+| `--color-ink`         | `#000000`                    | top bar, wordmark, footer bg             |
+| `--color-body`        | `#6c757d`                    | body copy                                |
+| `--color-meta`        | `#b3b3b3`                    | card meta lines                          |
+| `--color-line`        | `#e6e6e6`                    | navbar/entry/sidebar borders             |
+| `--color-cardline`    | `#efefef`                    | blog card body border                    |
+| `--color-surface`     | `#f7f7f7`                    | sidebar search input                     |
+| `--color-tag`         | `#f2f2f2`                    | tag pills                                |
+| `--color-search`      | `#212121`                    | top-bar search input                     |
+| `--color-searchfocus` | `#333333`                    | top-bar search focus                     |
+| `--font-sans`         | `Josefin Sans` (300/400/700) | body, wordmark, nav, headings            |
 
 - **Provenance:** re-recorded for this spec by the Astro run of 2026-12-27;
   the source URL and screenshot above live only here, in `TEMPLATES.md`
