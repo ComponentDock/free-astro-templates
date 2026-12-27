@@ -1,0 +1,72 @@
+---
+/**
+ * Footer — static `.astro` band (zero JS): brand column (wordmark,
+ * copyright, Component Dock credit, five social circles), the
+ * categories nav and the subscribe column. The subscribe FORM is the
+ * only interactive part and ships as the `Newsletter` island
+ * (`client:load`) inside the subscribe column.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Newsletter from './Newsletter'
+import { footerCategories, socialLabels, socialLinks } from '../data'
+---
+
+<footer class="bg-white">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-3">
+    <div>
+      <a href="#home" class="font-display text-2xl font-semibold text-ink">
+        Morsel
+      </a>
+      <p class="mt-4 text-sm text-gray-500">Morsel @ 2026. All rights reserved.</p>
+      <p class="mt-1 text-sm text-gray-500">
+        Designed by{' '}
+        <a
+          href="https://www.componentdock.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="text-brand transition-colors hover:underline"
+        >
+          Component Dock
+        </a>
+      </p>
+      <ul class="mt-6 flex items-center gap-3" aria-label="Footer social links">
+        {socialLinks.map((name) => (
+          <li>
+            <a
+              href="#home"
+              aria-label={socialLabels[name]}
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white transition-all hover:-translate-y-0.5 hover:shadow-[5px_10px_20px_rgba(0,0,0,0.3)]"
+            >
+              <BrandIcon name={name} class="h-4 w-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <nav aria-label="Footer categories">
+      <h2 class="font-display text-base font-semibold uppercase tracking-wide text-ink">
+        Categories
+      </h2>
+      <ul class="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
+        {footerCategories.map((category) => (
+          <li>
+            <a
+              href="#blog"
+              class="text-sm uppercase text-gray-600 transition-colors hover:text-brand"
+            >
+              {category}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="font-display text-base font-semibold uppercase tracking-wide text-ink">
+        Subscribe
+      </h2>
+      <Newsletter client:load />
+    </div>
+  </div>
+</footer>

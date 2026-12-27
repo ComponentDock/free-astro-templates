@@ -1,0 +1,207 @@
+---
+/**
+ * Blog — static `.astro` band (zero JS): five grid rows of post cards
+ * in four variants (normal avatar cards, big + medium detailed cards,
+ * small cards), each carrying the likes/comments/views stats bar, then
+ * the periwinkle "Load More" link. Card hovers and the button lift
+ * are CSS — the reference wires no behaviour to any of it.
+ */
+import Icon from './Icon.astro'
+import PostDetail from './PostDetail.astro'
+import { bigPosts, mediumPost, normalPosts, smallPosts } from '../data'
+
+const firstNormal = normalPosts.slice(0, 3)
+const restNormal = normalPosts.slice(3)
+const bigOne = bigPosts[0]!
+const bigTwo = bigPosts[1]!
+const smallOne = smallPosts[0]!
+const smallTwo = smallPosts[1]!
+---
+
+<section id="blog" class="bg-blog-bg py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-3">
+      {firstNormal.map((post) => (
+        <article class="card bg-white shadow-[0_0_5px_rgba(0,0,0,0.1)]">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/640/400`}
+            alt=""
+            loading="lazy"
+            class="max-h-[200px] w-full object-cover"
+          />
+          <img
+            src={`https://picsum.photos/seed/${post.avatarSeed}/140/140`}
+            alt=""
+            loading="lazy"
+            class="relative z-10 -mt-10 mx-auto h-[70px] w-[70px] rounded-full border-[7px] border-white object-cover shadow-[0_0_10px_rgba(0,0,0,0.2)]"
+          />
+          <div class="px-6 pb-2 pt-4 text-center">
+            <h3 class="font-display text-base font-medium leading-snug text-ink">
+              <a href="#blog" class="transition-colors hover:text-brand">
+                {post.title}
+              </a>
+            </h3>
+          </div>
+          <ul class="grid h-[45px] grid-cols-3 items-center divide-x divide-gray-200 bg-blog-bg text-xs font-medium text-gray-600">
+            <li class="flex items-center justify-center gap-1.5">
+              <Icon name="heart" class="h-4 w-4" />
+              {post.likes}
+            </li>
+            <li class="flex items-center justify-center gap-1.5">
+              <Icon name="message" class="h-4 w-4" />
+              {post.comments}
+            </li>
+            <li class="flex items-center justify-center gap-1.5">
+              <Icon name="eye" class="h-4 w-4" />
+              {post.views}
+            </li>
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-3">
+      <article class="card grid bg-white shadow-[0_0_5px_rgba(0,0,0,0.1)] sm:grid-cols-2 lg:col-span-2">
+        <img
+          src={`https://picsum.photos/seed/${bigOne.seed}/640/480`}
+          alt=""
+          loading="lazy"
+          class="h-full max-h-96 w-full object-cover"
+        />
+        <div class="flex flex-col justify-center">
+          <PostDetail post={bigOne} />
+        </div>
+      </article>
+      <article class="card bg-white shadow-[0_0_5px_rgba(0,0,0,0.1)]">
+        <img
+          src={`https://picsum.photos/seed/${mediumPost.seed}/640/360`}
+          alt=""
+          loading="lazy"
+          class="h-44 w-full object-cover"
+        />
+        <PostDetail post={mediumPost} />
+      </article>
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-3">
+      {restNormal.map((post) => (
+        <article class="card bg-white shadow-[0_0_5px_rgba(0,0,0,0.1)]">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/640/400`}
+            alt=""
+            loading="lazy"
+            class="max-h-[200px] w-full object-cover"
+          />
+          <img
+            src={`https://picsum.photos/seed/${post.avatarSeed}/140/140`}
+            alt=""
+            loading="lazy"
+            class="relative z-10 -mt-10 mx-auto h-[70px] w-[70px] rounded-full border-[7px] border-white object-cover shadow-[0_0_10px_rgba(0,0,0,0.2)]"
+          />
+          <div class="px-6 pb-2 pt-4 text-center">
+            <h3 class="font-display text-base font-medium leading-snug text-ink">
+              <a href="#blog" class="transition-colors hover:text-brand">
+                {post.title}
+              </a>
+            </h3>
+          </div>
+          <ul class="grid h-[45px] grid-cols-3 items-center divide-x divide-gray-200 bg-blog-bg text-xs font-medium text-gray-600">
+            <li class="flex items-center justify-center gap-1.5">
+              <Icon name="heart" class="h-4 w-4" />
+              {post.likes}
+            </li>
+            <li class="flex items-center justify-center gap-1.5">
+              <Icon name="message" class="h-4 w-4" />
+              {post.comments}
+            </li>
+            <li class="flex items-center justify-center gap-1.5">
+              <Icon name="eye" class="h-4 w-4" />
+              {post.views}
+            </li>
+          </ul>
+        </article>
+      ))}
+      <article class="card bg-white shadow-[0_0_5px_rgba(0,0,0,0.1)]">
+        <img
+          src={`https://picsum.photos/seed/${smallOne.seed}/640/300`}
+          alt=""
+          loading="lazy"
+          class="h-32 w-full object-cover"
+        />
+        <div class="px-5 py-4">
+          <h3 class="font-display text-sm font-medium leading-snug text-ink">
+            <a href="#blog" class="transition-colors hover:text-brand">
+              {smallOne.title}
+            </a>
+          </h3>
+        </div>
+        <ul class="grid h-[45px] grid-cols-3 items-center divide-x divide-gray-200 bg-blog-bg text-xs font-medium text-gray-600">
+          <li class="flex items-center justify-center gap-1.5">
+            <Icon name="heart" class="h-4 w-4" />
+            {smallOne.likes}
+          </li>
+          <li class="flex items-center justify-center gap-1.5">
+            <Icon name="message" class="h-4 w-4" />
+            {smallOne.comments}
+          </li>
+          <li class="flex items-center justify-center gap-1.5">
+            <Icon name="eye" class="h-4 w-4" />
+            {smallOne.views}
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-3">
+      <article class="card grid bg-white shadow-[0_0_5px_rgba(0,0,0,0.1)] sm:grid-cols-2 lg:col-span-2">
+        <img
+          src={`https://picsum.photos/seed/${bigTwo.seed}/640/480`}
+          alt=""
+          loading="lazy"
+          class="h-full max-h-96 w-full object-cover"
+        />
+        <div class="flex flex-col justify-center">
+          <PostDetail post={bigTwo} />
+        </div>
+      </article>
+      <article class="card bg-white shadow-[0_0_5px_rgba(0,0,0,0.1)]">
+        <img
+          src={`https://picsum.photos/seed/${smallTwo.seed}/640/300`}
+          alt=""
+          loading="lazy"
+          class="h-32 w-full object-cover"
+        />
+        <div class="px-5 py-4">
+          <h3 class="font-display text-sm font-medium leading-snug text-ink">
+            <a href="#blog" class="transition-colors hover:text-brand">
+              {smallTwo.title}
+            </a>
+          </h3>
+        </div>
+        <ul class="grid h-[45px] grid-cols-3 items-center divide-x divide-gray-200 bg-blog-bg text-xs font-medium text-gray-600">
+          <li class="flex items-center justify-center gap-1.5">
+            <Icon name="heart" class="h-4 w-4" />
+            {smallTwo.likes}
+          </li>
+          <li class="flex items-center justify-center gap-1.5">
+            <Icon name="message" class="h-4 w-4" />
+            {smallTwo.comments}
+          </li>
+          <li class="flex items-center justify-center gap-1.5">
+            <Icon name="eye" class="h-4 w-4" />
+            {smallTwo.views}
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="mt-14 text-center">
+      <a
+        href="#blog"
+        class="inline-block bg-peri px-10 py-4 font-display text-sm font-semibold uppercase tracking-wide text-ink shadow-[0_0_2px_rgba(0,0,0,0.4)] transition-all hover:-translate-y-0.5 hover:shadow-[5px_10px_20px_rgba(0,0,0,0.3)]"
+      >
+        Load More
+      </a>
+    </div>
+  </div>
+</section>

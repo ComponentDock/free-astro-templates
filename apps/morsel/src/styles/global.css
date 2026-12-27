@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Morsel brand palette — measured from the reference stylesheet:
+   brand #498BF9 (link/button hover, footer social circles, subscribe
+   button), peri #C3D8F5 (LOAD MORE button background, light
+   periwinkle), blog-bg #EDF3F3 (body, blog area, post meta bars),
+   input-bg #F5F7F6 (header search, footer subscribe input),
+   ink #444444 (paragraph text). The design ships no dark mode, so no
+   `dark` variant is declared. */
+@theme {
+  --color-brand: #498bf9;
+  --color-peri: #c3d8f5;
+  --color-blog-bg: #edf3f3;
+  --color-input-bg: #f5f7f6;
+  --color-ink: #444444;
+
+  /* Roboto (light body) + Maven Pro (headings, wordmark) — the
+     original bundles its font files; we load them via a Google Fonts
+     <link> in the page head (font assets are never copied). Declared
+     after the shared tokens.css import so this app's fonts win. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Maven Pro', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: #edf3f3;
+    color: #444444;
+    font-weight: 300;
+  }
+}

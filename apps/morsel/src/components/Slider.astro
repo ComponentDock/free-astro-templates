@@ -1,0 +1,15 @@
+---
+/**
+ * Slider — static `.astro` band: the reference's "slider" is a single
+ * 300 px decorative banner (a background image with an accessible
+ * role), no carousel behaviour and no text.
+ */
+import { bannerImage } from '../data'
+---
+
+<div
+  role="img"
+  aria-label="Decorative banner"
+  class="h-[300px] w-full bg-cover bg-center"
+  style={`background-image: url(${bannerImage.src})`}
+></div>
