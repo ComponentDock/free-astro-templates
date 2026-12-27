@@ -1,0 +1,37 @@
+---
+/** Hero — static `.astro` band: full-viewport cover photo, the 45-degree
+ * mauve gradient wash on the left 68%, the subheading and the pill CTA (the
+ * shared ButtonLink's `cn()` merge resolved with tailwind-merge as plain
+ * markup — a static band ships zero JS). The rotating headline is the ONE
+ * island here (`Typewriter`, client:load) — the reference wires a typewriter
+ * loop to it, which plain markup cannot do. */
+import Typewriter from './Typewriter'
+---
+
+<section id="home" aria-label="Hero" class="relative flex min-h-screen items-center">
+  <img
+    src="https://picsum.photos/seed/shanti-1/1920/1280"
+    alt="A woman meditating in a lotus position"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-y-0 left-0 w-[68%] bg-gradient-to-tr from-mauve-500 to-transparent opacity-30"
+  ></div>
+  <div class="relative mx-auto w-full max-w-7xl px-4 py-32 lg:px-8">
+    <div class="max-w-2xl">
+      <Typewriter client:load />
+      <h2 class="mt-6 text-xl font-extralight text-black sm:text-2xl">
+        Do Yoga today for a better tomorrow
+      </h2>
+      <div class="mt-10">
+        <a
+          href="#classes"
+          class="inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500/40 h-10 rounded-full border border-mauve-500 bg-mauve-500 px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-mauve-500"
+        >
+          15 Day Free Trial
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+/** Footer — static `.astro` band (zero JS): the signature mauve footer with
+ * the flower wordmark, address, the three social circles (inline brand
+ * marks), the copyright and the Component Dock credit. The reference wires
+ * no behaviour to the footer. */
+import Icon from './Icon.astro'
+import SocialIcon from './SocialIcon.astro'
+import { flower2Paths } from './glyphs'
+
+const socials = [
+  { label: 'Twitter', network: 'twitter' as const },
+  { label: 'Facebook', network: 'facebook' as const },
+  { label: 'Instagram', network: 'instagram' as const },
+]
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-mauve-500 py-24 text-white">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="flex flex-col items-center gap-10 text-center">
+      <div class="flex items-center gap-3">
+        <Icon entries={flower2Paths} class="h-8 w-8" strokeWidth={1.5} />
+        <h1 class="text-3xl font-extralight text-white">Shanti</h1>
+      </div>
+      <p class="max-w-xl text-lg text-white/90">
+        <span class="block">203 Fake St. Mountain View, San Francisco,</span>
+        <span class="block">California, USA</span>
+      </p>
+      <ul class="flex gap-4">
+        {socials.map((social) => (
+          <li>
+            <a
+              href="#"
+              aria-label={`Visit our ${social.label} page`}
+              class="flex h-13 w-13 items-center justify-center rounded-full bg-white/5 transition-colors hover:bg-white/20"
+            >
+              <SocialIcon network={social.network} class="h-5 w-5" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="mt-16 border-t border-white/20 pt-8 text-center">
+      <p class="text-sm text-white/80">
+        © {year} Shanti — a free Astro template from the free-astro-templates collection.
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

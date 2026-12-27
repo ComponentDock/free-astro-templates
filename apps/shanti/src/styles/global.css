@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (toggled on <html>) — Tailwind v4 default is
+   prefers-color-scheme; the reference declares the variant (the React port
+   does too) though no design element toggles it, so the export stays light. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   mauve palette.
+
+   This design's palette is re-declared 1:1 from the reference stylesheet:
+   brand mauve/dusty-rose #d291bc (links, buttons, active nav, service icon
+   circles, checkmarks, blog day, price $, quote badge, gallery hover icon,
+   gradient overlays, footer background), light mauve circle #f7ebf3, dark
+   band #090808 (counter), light section #f8f9fa, body greys #b3b3b3 /
+   #4d4d4d, headings black.
+
+   Declared AFTER the shared tokens.css import, so later @theme wins: the
+   shared indigo `#6366f1`/`#4f46e5`/`#4338ca`/`#eef2ff` scale is replaced
+   by the brand mauve ramp — the shared Button/ButtonLink `primary` variants
+   therefore resolve to the brand color, exactly like the React port's
+   index.css. */
+@theme static {
+  /* Brand mauve / dusty rose — the primary brand color. */
+  --color-mauve-50: #faf0f7;
+  --color-mauve-100: #f7ebf3;
+  --color-mauve-200: #ecd9e6;
+  --color-mauve-300: #e0bfd6;
+  --color-mauve-400: #d9a8cb;
+  --color-mauve-500: #d291bc;
+  --color-mauve-600: #bd6fa3;
+  --color-mauve-700: #a5548c;
+  --color-mauve-800: #864372;
+  --color-mauve-900: #663757;
+
+  /* Dark counter band. */
+  --color-night-900: #090808;
+
+  /* Body copy grey + section light from the reference. */
+  --color-body-500: #b3b3b3;
+  --color-body-700: #4d4d4d;
+  --color-soft-100: #f8f9fa;
+
+  /* Mauve ramp mirrored as the shared primary scale so ui Button/ButtonLink
+     `primary` variants (focus rings) resolve to the brand color. */
+  --color-primary-50: #faf0f7;
+  --color-primary-100: #f7ebf3;
+  --color-primary-200: #ecd9e6;
+  --color-primary-300: #e0bfd6;
+  --color-primary-400: #d9a8cb;
+  --color-primary-500: #d291bc;
+  --color-primary-600: #bd6fa3;
+  --color-primary-700: #a5548c;
+
+  /* Work Sans (body + headings — weight 200/300 thin display) — Google
+     Fonts via index.astro */
+  --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    border-top: 2px solid #dee2e6;
+  }
+}

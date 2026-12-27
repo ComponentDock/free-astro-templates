@@ -1,0 +1,18 @@
+---
+/** Testimonials — static `.astro` band shell: the "Testimony" kicker and
+ * "Successful Stories" heading. The carousel itself is state (active slide,
+ * arrows, dots), so it ships as the ONE island here (`Carousel`,
+ * client:load); the export renders slide one. */
+import Carousel from './Carousel'
+---
+
+<section id="testimonials" class="py-24">
+  <div class="mx-auto max-w-4xl px-4 lg:px-8">
+    <div class="text-center">
+      <h3 class="text-base font-normal tracking-[0.2em] text-body-500 uppercase">Testimony</h3>
+      <h2 class="mt-3 text-4xl font-extralight text-black sm:text-5xl">Successful Stories</h2>
+    </div>
+
+    <Carousel client:load />
+  </div>
+</section>

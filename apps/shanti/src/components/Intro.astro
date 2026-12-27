@@ -1,0 +1,45 @@
+---
+/** Intro — static `.astro` band: full-width cover photo, right-aligned
+ * heading, paragraph and the five-item benefit checklist with mauve check
+ * glyphs. The reference wires no behaviour to this band. */
+import Icon from './Icon.astro'
+import { checkCircle2Paths } from './glyphs'
+
+const benefits = [
+  'Yoga boosts brain power',
+  'Yoga helps you to breathe better',
+  'Yoga improves your strength',
+  'Yoga helps you to focus',
+  'Yoga helps give meaning to your day',
+]
+---
+
+<section
+  id="about"
+  aria-label="Why you should go to yoga"
+  class="bg-cover bg-center py-28"
+  style="background-image: url('https://picsum.photos/seed/shanti-2/1920/1080')"
+>
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="ml-auto max-w-xl">
+      <h2 class="text-4xl font-extralight text-black sm:text-5xl">Why You Should Go To Yoga</h2>
+      <p class="mt-6 leading-relaxed text-body-500">
+        Yoga is more than a workout — it is a practice that calms the mind, strengthens the body and
+        brings balance to everyday life. Whether you are new to the mat or a seasoned practitioner,
+        every session leaves you lighter, stronger and more present.
+      </p>
+      <ul class="mt-10 space-y-4">
+        {benefits.map((benefit) => (
+          <li class="flex items-center gap-4">
+            <Icon
+              entries={checkCircle2Paths}
+              class="h-6 w-6 shrink-0 text-mauve-500"
+              strokeWidth={1.5}
+            />
+            <span class="text-xl font-extralight text-black">{benefit}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

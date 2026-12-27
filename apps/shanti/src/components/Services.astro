@@ -1,0 +1,47 @@
+---
+/** Services — static `.astro` band: light row of four cards, each a 100px
+ * mauve-100 circle with a 44px mauve glyph, heading and blurb. No behaviour
+ * in the reference. */
+import Icon from './Icon.astro'
+import { brainPaths, flower2Paths, heartPulsePaths, sparklesPaths } from './glyphs'
+
+const services = [
+  {
+    title: 'Healthy Lifestyle',
+    blurb:
+      'Build daily habits that keep your body energized, your mind clear and your spirit light.',
+    entries: heartPulsePaths,
+  },
+  {
+    title: 'Body & Mind Balance',
+    blurb: 'Reconnect the two halves of your wellbeing through breath, movement and stillness.',
+    entries: flower2Paths,
+  },
+  {
+    title: 'Meditation Practice',
+    blurb: 'Learn to quiet the noise with guided sessions that deepen focus and calm.',
+    entries: brainPaths,
+  },
+  {
+    title: 'Edeology',
+    blurb: 'A philosophy of mindful living — eating well, resting deeply and moving joyfully.',
+    entries: sparklesPaths,
+  },
+]
+---
+
+<section id="classes" class="bg-soft-100 py-24">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((service) => (
+        <div class="text-center">
+          <span class="mx-auto flex h-25 w-25 items-center justify-center rounded-full bg-mauve-100">
+            <Icon entries={service.entries} class="h-11 w-11 text-mauve-500" strokeWidth={1.2} />
+          </span>
+          <h3 class="mt-6 text-xl font-medium text-black">{service.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-body-500">{service.blurb}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

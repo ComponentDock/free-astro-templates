@@ -1,0 +1,64 @@
+---
+/** Blog — static `.astro` band: three photo cards with the white text card
+ * overlapping the image (−mt-10) and the large mauve day number. No
+ * behaviour in the reference. */
+const posts = [
+  {
+    seed: 'shanti-9',
+    day: '31',
+    month: 'December',
+    title: 'Young Women Doing Yoga',
+    blurb: 'How a small group of friends turned morning practice into a lifelong ritual.',
+  },
+  {
+    seed: 'shanti-10',
+    day: '27',
+    month: 'December',
+    title: 'Young Women Doing Yoga',
+    blurb: 'Five simple poses to reset your energy between meetings and deadlines.',
+  },
+  {
+    seed: 'shanti-11',
+    day: '26',
+    month: 'December',
+    title: 'Young Women Doing Yoga',
+    blurb: 'Breathing techniques that help you stay calm when the season gets busy.',
+  },
+]
+---
+
+<section id="blog" class="bg-soft-100 py-24">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="text-center">
+      <h3 class="text-base font-normal tracking-[0.2em] text-body-500 uppercase">Blog</h3>
+      <h2 class="mt-3 text-4xl font-extralight text-black sm:text-5xl">Recent Posts</h2>
+    </div>
+    <div class="mt-16 grid gap-8 md:grid-cols-3">
+      {posts.map((post) => (
+        <article class="group">
+          <div class="relative h-[270px] overflow-hidden rounded-sm">
+            <img
+              src={`https://picsum.photos/seed/${post.seed}/600/540`}
+              alt={post.title}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="relative z-10 -mt-10 mx-4 rounded-sm bg-white p-6 shadow-[0_24px_48px_-13px_rgba(0,0,0,0.05)] transition-transform duration-300 group-hover:-translate-y-1">
+            <div class="flex items-center gap-3">
+              <span class="text-[58px] leading-none font-extralight text-mauve-500">
+                {post.day}
+              </span>
+              <span class="text-sm text-body-500">
+                <span class="block">{post.month}</span>
+                <span class="block">2018</span>
+              </span>
+            </div>
+            <h3 class="mt-4 text-lg font-normal text-black">{post.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-body-500">{post.blurb}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

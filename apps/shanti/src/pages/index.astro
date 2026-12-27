@@ -1,0 +1,65 @@
+---
+/** Page shell — ONE Google Fonts link (Work Sans, weights 200–600: the
+ * reference's single family, thin display weights included), the static
+ * document title and the section composition. The page ships the
+ * reference's default state: transparent header over the hero, drawer
+ * closed, first typewriter phrase typed, first testimonial slide, final
+ * counter values (Navbar, Typewriter, Carousel and CounterStats hydrate
+ * client-side).
+ *
+ * FOUR React islands ship (all `client:load`): Navbar (scroll-reactive
+ * header + mobile drawer), Typewriter (rotating headline), Carousel
+ * (active-slide state) and CounterStats (viewport-triggered count-up).
+ * Hero, Intro, Services, Programs, Pricing, Testimonials (heading),
+ * Counter (band shell), Blog, Gallery and Footer are static `.astro` —
+ * the reference wires no behaviour to any of them (their hover states are
+ * pure CSS), so islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import Intro from '../components/Intro.astro'
+import Services from '../components/Services.astro'
+import Programs from '../components/Programs.astro'
+import Pricing from '../components/Pricing.astro'
+import Testimonials from '../components/Testimonials.astro'
+import Counter from '../components/Counter.astro'
+import Blog from '../components/Blog.astro'
+import Gallery from '../components/Gallery.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Shanti — Yoga & Wellness'
+const description =
+  'Shanti — a yoga & wellness template with a typewriter hero, intro checklist, services, programs, pricing, testimonials, counters, blog, gallery, and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@200;300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-black">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <Intro />
+      <Services />
+      <Programs />
+      <Pricing />
+      <Testimonials />
+      <Counter />
+      <Blog />
+      <Gallery />
+    </main>
+    <Footer />
+  </body>
+</html>

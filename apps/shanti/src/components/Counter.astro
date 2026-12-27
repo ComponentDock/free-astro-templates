@@ -1,0 +1,24 @@
+---
+/** Counter — static `.astro` band shell: the near-black cover-photo band with
+ * the 45-degree mauve gradient overlay. The count-up needs an observer and
+ * requestAnimationFrame, so the four-stat grid ships as the ONE island here
+ * (`CounterStats`, client:load); the export renders the final numbers. */
+import CounterStats from './CounterStats'
+---
+
+<section id="counter" class="relative overflow-hidden bg-night-900 py-24">
+  <img
+    src="https://picsum.photos/seed/shanti-counter/1920/800"
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-gradient-to-tr from-mauve-500 to-transparent opacity-30"
+  ></div>
+  <div class="relative mx-auto max-w-7xl px-4 lg:px-8">
+    <CounterStats client:load />
+  </div>
+</section>

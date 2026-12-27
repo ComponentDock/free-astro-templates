@@ -1,0 +1,39 @@
+---
+/** Gallery — static `.astro` band: four 270px photo tiles whose mauve
+ * overlay and 60px Instagram circle fade in on hover/focus (pure CSS — the
+ * reference's lightbox is JS the recreation does not ship). */
+import SocialIcon from './SocialIcon.astro'
+
+const tiles = [
+  { seed: 'shanti-12', alt: 'Warrior pose at golden hour' },
+  { seed: 'shanti-13', alt: 'Group class on the outdoor deck' },
+  { seed: 'shanti-14', alt: 'Handstand practice in the studio' },
+  { seed: 'shanti-15', alt: 'Calm savasana with soft light' },
+]
+---
+
+<section id="gallery" class="py-24">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="text-center">
+      <h3 class="text-base font-normal tracking-[0.2em] text-body-500 uppercase">Gallery</h3>
+      <h2 class="mt-3 text-4xl font-extralight text-black sm:text-5xl">See the latest photos</h2>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {tiles.map((tile) => (
+        <a href="#gallery" class="group relative block h-[270px] overflow-hidden rounded-sm">
+          <img
+            src={`https://picsum.photos/seed/${tile.seed}/600/540`}
+            alt={tile.alt}
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <span class="absolute inset-0 flex items-center justify-center bg-mauve-500/0 transition-colors duration-300 group-hover:bg-mauve-500/30 group-focus-visible:bg-mauve-500/30">
+            <span class="flex h-15 w-15 items-center justify-center rounded-full bg-mauve-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <SocialIcon network="instagram" class="h-7 w-7 text-white" />
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
