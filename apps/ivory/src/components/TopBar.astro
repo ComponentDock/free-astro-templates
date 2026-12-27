@@ -1,0 +1,58 @@
+---
+/**
+ * TopBar — static slim utility bar: greeting + email left (desktop only),
+ * six brand links + search field right. The reference's controlled input
+ * state had no user-visible behaviour beyond CSS focus styling (its submit
+ * handler was a preventDefault no-op), so this band ships as plain markup
+ * with no island.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import { socialLabels, socialLinks, topBar } from '../data'
+---
+
+<div class="border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-950">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-2.5">
+    <div class="hidden items-center gap-6 lg:flex">
+      <span class="text-xs uppercase tracking-[0.08rem] text-meta dark:text-gray-400">
+        {topBar.greeting}
+      </span>
+      <span class="text-xs uppercase tracking-[0.08rem] text-meta dark:text-gray-400">
+        {topBar.email}
+      </span>
+    </div>
+
+    <div class="ml-auto flex items-center gap-6 lg:ml-0">
+      <ul class="hidden items-center gap-4 md:flex" aria-label="Social media">
+        {socialLinks.map((name) => (
+          <li>
+            <a
+              href="#home"
+              aria-label={socialLabels[name]}
+              class="text-headsocial transition-colors hover:text-ink dark:text-gray-500 dark:hover:text-gray-200"
+            >
+              <BrandIcon name={name} class="h-6 w-6" />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <form role="search" class="relative">
+        <label for="top-search" class="sr-only">
+          Search
+        </label>
+        <input
+          id="top-search"
+          type="search"
+          placeholder={topBar.searchPlaceholder}
+          class="w-full border-b-2 border-searchline bg-search py-1.5 pr-8 text-right text-xs italic text-meta placeholder:text-meta focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 md:w-[300px]"
+        />
+        <Icon
+          paths={['m21 21-4.3-4.3']}
+          circles={[{ cx: 11, cy: 11, r: 8 }]}
+          class="absolute right-1 top-1/2 h-4 w-4 -translate-y-1/2 text-meta dark:text-gray-400"
+        />
+      </form>
+    </div>
+  </div>
+</div>

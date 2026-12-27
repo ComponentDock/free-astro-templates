@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Class-based dark mode (toggled on <html>) — Tailwind v4's default is
+   prefers-color-scheme; the Navbar island owns the flip, matching the
+   React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Ivory brand palette — measured from the reference design.
+     Monochrome: ink #2f2f2f (body, headings, logo, buttons, footer bar),
+     meta #afafaf (dates, tags, top-bar text), description #9d9d9d,
+     copyright #b8b8b8, header social #bec4c9, footer social #74797e,
+     arrow #3a3a3a, search bg #f5f5f5 / border #d5d5d5, pagination bg
+     #f0f0f0, footer border #d8d8d8; the only accent is limegreen #9acd32
+     in the circular subscribe badge (photo pop of color). */
+  --color-ink: #2f2f2f;
+  --color-meta: #afafaf;
+  --color-description: #9d9d9d;
+  --color-copyright: #b8b8b8;
+  --color-headsocial: #bec4c9;
+  --color-footsocial: #74797e;
+  --color-arrow: #3a3a3a;
+  --color-search: #f5f5f5;
+  --color-searchline: #d5d5d5;
+  --color-pageline: #f0f0f0;
+  --color-footerline: #d8d8d8;
+  --color-lime: #9acd32;
+
+  /* Montserrat (body/sans, 400/500/600) + Dancing Script (logo script,
+     400/700) — Google Fonts via the page head (the original bundles its
+     own font files; those are never copied). Declared after the shared
+     tokens.css import so this app's fonts win. */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Dancing Script', cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #2f2f2f;
+  }
+  ::selection {
+    background: #2f2f2f;
+    color: #fff;
+  }
+}

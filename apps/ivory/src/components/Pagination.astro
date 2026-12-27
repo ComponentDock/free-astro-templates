@@ -1,0 +1,28 @@
+---
+/**
+ * Pagination — static numbered squares (01. active, 02., 03.). The
+ * reference's links were plain `#` anchors with no state, so no island.
+ */
+import { pages } from '../data'
+---
+
+<nav aria-label="Pagination" class="mt-[100px]">
+  <ul class="flex items-center gap-2.5">
+    {pages.map((page, index) => (
+      <li>
+        <a
+          href="#blog"
+          aria-label={`Page ${index + 1}`}
+          aria-current={index === 0 ? 'page' : undefined}
+          class={
+            index === 0
+              ? 'flex h-10 w-10 items-center justify-center bg-ink text-[11px] text-white transition-colors hover:bg-ink hover:text-white dark:bg-gray-100 dark:text-gray-900'
+              : 'flex h-10 w-10 items-center justify-center bg-pageline text-[11px] text-ink transition-colors hover:bg-ink hover:text-white dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-100 dark:hover:text-gray-900'
+          }
+        >
+          {page}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

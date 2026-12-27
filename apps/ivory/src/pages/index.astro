@@ -1,0 +1,60 @@
+---
+/**
+ * Page shell — Montserrat + Dancing Script via Google Fonts (the
+ * reference's type substitutes), the static document title and the
+ * section composition. Two React islands ship: Navbar (burger + dark
+ * flip) and HeroSlider (autoplay + chevrons + dots), both client:load.
+ * Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import TopBar from '../components/TopBar.astro'
+import Branding from '../components/Branding.astro'
+import Navbar from '../components/Navbar'
+import HeroSlider from '../components/HeroSlider'
+import SubscribeBadge from '../components/SubscribeBadge.astro'
+import BlogList from '../components/BlogList.astro'
+import Pagination from '../components/Pagination.astro'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Ivory — Personal Blog'
+const description =
+  'Ivory — a minimalist personal blog and magazine template with a script wordmark, hero slider, blog list, sidebar and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-ink transition-colors dark:bg-gray-950">
+    <TopBar />
+    <Branding />
+    <Navbar client:load />
+    <main>
+      <div class="relative">
+        <HeroSlider client:load />
+        <SubscribeBadge />
+      </div>
+      <div class="mx-auto grid max-w-7xl gap-14 px-6 pb-[100px] pt-[165px] lg:grid-cols-12 lg:pt-0">
+        <div class="lg:col-span-9">
+          <BlogList />
+          <Pagination />
+        </div>
+        <div class="lg:col-span-3">
+          <Sidebar />
+        </div>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

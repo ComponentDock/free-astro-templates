@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 197 (2026-12-27). Iteration 0 = bootstrap (reference port
+- **Iteration:** 198 (2026-12-27). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -98,20 +98,82 @@
   iteration 191 = `apps/wedlock`; iteration 192 = `apps/shanti`;
   iteration 193 = `apps/memoir`; iteration 194 = `apps/feature`;
   iteration 195 = `apps/dispatch`; iteration 196 = `apps/inkwell`;
-  iteration 197 = `apps/gazette`.
-- **Current template:** `apps/gazette` — DONE and marked `[x]` in
-  TEMPLATES.md. ONE line flipped: line 246 "Balita" (single source entry,
-  single react demo `componentdock-demo-gazette.surge.sh` — no duplicates,
-  so the demo-URL grouping was a no-op this run).
-- **Next up (first `- [ ]`s):** 1. **Blanca** → `ivory` (react demo:
-  componentdock-demo-ivory.surge.sh; line 247), 2. **Blog Wordpress
-  Themes** → `marginalia` (react demo:
-  componentdock-demo-marginalia.surge.sh; line 248), 3. **Blogger** →
-  `quill` (react demo: componentdock-demo-quill.surge.sh; line 249)
+  iteration 197 = `apps/gazette`; iteration 198 = `apps/ivory`.
+- **Current template:** `apps/ivory` — DONE and marked `[x]` in
+  TEMPLATES.md. TWO lines flipped (both Blanca, one demo URL — grouped by
+  `componentdock-demo-ivory.surge.sh`, never by name): line 247 (Blog) and
+  line 2583 (Portfolio).
+- **Next up (first `- [ ]`s):** 1. **Blog Wordpress Themes** →
+  `marginalia` (react demo: componentdock-demo-marginalia.surge.sh; line
+  248 — source appears FIVE times in TEMPLATES.md, flip every line
+  sharing the demo URL), 2. **Blogger** → `quill`
+  (componentdock-demo-quill.surge.sh; line 249), 3. **Bona** → `morsel`
+  (componentdock-demo-morsel.surge.sh; line 250)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-27, iteration 197 — `apps/gazette`)
+## Last gates (measured 2026-12-27, iteration 198 — `apps/ivory`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+tree, run as a background process, **GATE_EXIT=0**, 16:33:56 → 17:27:08
+= **53.2 min** (tests 17:17:36 → 17:27:08, vitest `Duration 571.23s`);
+ONE attempt, started after all edits (prettier included) — no mid-gate
+file changes:
+
+- `astro check`: **199 apps × 0 errors / 0 warnings / 0 hints** (199
+  `Result (N files)` blocks; counts from the gate log: 199 × `0 errors`,
+  199 × `0 warnings`, 199 × `0 hints`, zero non-zero diagnostics;
+  ivory `Result (18 files)` 0/0/0; `packages/ui` `tsc --noEmit` clean in
+  the same workspaces check).
+- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line, the
+  run continued straight to build; `grep -c 'problem'` over the gate log
+  = 0).
+- `npm run build`: exit 0, **199 apps built** (199 `1 page(s) built`),
+  ivory built inside the gate at 17:11:54 → `dist/index.html` 53,126 B.
+- `vitest run`: **854 files, 4308/4308 passed**, coverage **100%** —
+  statements 9825/9825, branches 4111/4111, functions 4221/4221, lines
+  9072/9072, "No files with missing coverage" / **734 files fully
+  covered** (1 empty file skipped).
+
+Scoped check (`npx vitest run apps/ivory
+--coverage.include='apps/ivory/src/**'`) re-run on the FINAL tree after
+the gate: **3 files, 22/22 tests** — 4 Navbar (links + `aria-current`,
+mobile panel open/close incl. `aria-expanded`, close-on-link, dark flip)
++ 5 HeroSlider (slide 1 content + active dot, 5s autoplay via fake
+timers, dot jump, forward wrap, backward wrap) + 13 build-output tests;
+scoped coverage **3 files (`data.ts`, `Navbar.tsx`, `HeroSlider.tsx`),
+100% ×4** (46/46 stmts, 22/22 branches, 19/19 funcs, 39/39 lines, "No
+files with missing coverage"). Every build-output needle was pre-measured
+against the real `dist/` with the scratch `ivory_census.mjs` +
+`ivory_needles.mjs` before the file was written; the suite passed on its
+first execution.
+
+Spec `openspec/specs/template-ivory/spec.md` = **11 requirements / 19
+scenarios / 19-item checklist all ticked**; `npx openspec validate
+--specs` = **199 passed / 0 failed** (re-run after the spec's post-gate
+prettier pass — markdown only, no gate step reads it); `npx prettier
+--write apps/ivory` ran BEFORE the gate and
+`openspec/specs/template-ivory/spec.md` was formatted after them
+(`npx prettier --check` clean on both); provenance sweeps (`grep -rinE
+'colorlib|blanca|free-react'` over `apps/ivory` src + configs = 0 hits,
+over `apps/ivory/dist` = 0 hits, filename sweep = 0 files; `Free React
+Templates` = 0 in the export);
+lockfile registers the workspace (`npm install` rewrote
+`package-lock.json`; `apps/ivory` present ×2). Island split: exactly
+TWO `client:load` islands (`Navbar` — 4-line burger + dark flip;
+`HeroSlider` — 5s autoplay + chevrons + dots) — dist: 2 `<astro-island`,
+2 `client="load"`; TopBar, Branding, SubscribeBadge, BlogList,
+Pagination, Sidebar, Footer, BrandIcon and Icon are static `.astro`
+(the top-bar search is a plain form: the reference's controlled input had
+no behaviour beyond CSS focus styling). Export: 22 picsum occurrences =
+21 images + 1 island hero `rel="preload"`; slides 2/3 and the mobile
+panel ship only inside the island bundle, so the build-output test
+asserts them ABSENT from the export and covers them in the island tests.
+Note: PIPELINE.md is NOT prettier-clean at HEAD (legacy prose reflows on
+`prettier --write` and mangles list continuations) — do not format this
+file wholesale.
+
+## Previous gates (measured 2026-12-27, iteration 197 — `apps/gazette`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 tree, run as a background process, **GATE_EXIT=0**, 14:20:39 → 15:06:41
@@ -16133,17 +16195,21 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Blanca** → `apps/ivory` (react demo: componentdock-demo-ivory.surge.sh; line 247)
-2. **Blog Wordpress Themes** → `apps/marginalia` (react demo: componentdock-demo-marginalia.surge.sh; line 248)
-3. **Blogger** → `apps/quill` (react demo: componentdock-demo-quill.surge.sh; line 249)
+1. **Blog Wordpress Themes** → `apps/marginalia` (react demo: componentdock-demo-marginalia.surge.sh; line 248 — the source appears FIVE times in TEMPLATES.md; flip every line that shares the demo URL)
+2. **Blogger** → `apps/quill` (react demo: componentdock-demo-quill.surge.sh; line 249)
+3. **Bona** → `apps/morsel` (react demo: componentdock-demo-morsel.surge.sh; line 250)
 
-2,461 entries not started (README status: total 2928 · done 467 ·
-wip 0 · todo 2461 — measured from `node scripts/readme-status.mjs`
-after marking Balita (gazette) done — ONE line flipped this time, line
-246, a single source entry behind a single demo URL so the grouping was
-a no-op; the previous run's FOUR-line flip was Axole (inkwell): "Axole"
-×3 (lines 245, 552, 2462: same source URL AND same react demo
-URL) plus line 1503 "Contact Form V11", a different source URL but the
+2,459 entries not started (README status: total 2928 · done 469 ·
+wip 0 · todo 2459 — measured from `node scripts/readme-status.mjs`
+after marking Blanca (ivory) done — TWO lines flipped this time, line
+247 (Blog) and line 2583 (Portfolio): the same source URL AND the same
+react demo `componentdock-demo-ivory.surge.sh`, so the demo-URL grouping
+flipped both; the React repo marks both `[x]`. The previous run's
+ONE-line flip was Balita (gazette): a single source entry behind a single
+demo URL so the grouping was a no-op; the run before that was Axole
+(inkwell): "Axole" ×3 (lines 245, 552, 2462: same source URL AND same
+react demo URL) plus line 1503 "Contact Form V11", a different source
+URL but the
 SAME react demo `componentdock-demo-inkwell.surge.sh` — the React repo
 marks both entries `[x]` for that one app, so grouping by demo URL
 flipped all four). Duplicate source entries are
@@ -16487,3 +16553,31 @@ openspec/specs` over the WHOLE directory silently rewrites unrelated
 - `new Set(...)` has `.size`, not `.length` — `toHaveLength` fails on it
   in a build-output assertion (fixed in dispatch's draft before its
   first run).
+- **Islands need a default export** (ivory): `index.astro`'s
+  `import Navbar from '../components/Navbar'` fails `astro check` with
+  ts2613 "has no default export" when the component only has
+  `export function Navbar` — add `export default Navbar` at the end of
+  the island (both gazette and ivory ship it).
+- **Unused `.map()` index in a `.astro` file fails BOTH gates** (ivory):
+  Astro markup does not need `key`, so dropping the React
+  `(tag, index)` param is right — but leaving it trips `astro check`
+  (ts6133, `noUnusedLocals`) AND `eslint` `@typescript-eslint/no-unused-vars`
+  (2 gates, 1 cause; fixed by removing the param, not by suppressing).
+- **Measure needles with a node script, never `grep -o` in a shell
+  loop** (ivory): bracket patterns (`w-[284px]`) written in a `for p in
+  ...` list lose their backslashes and silently become character
+  classes — `w-[284px]` counted 23 instead of 1, `lg:mt-[290px]` counted
+  0. The scratch `ivory_needles.mjs` (split/length counting) is the
+  reliable pattern; write it before `build-output.test.ts`.
+- **One island `<img>` = TWO occurrences** (ivory): Astro emits
+  `<link rel="preload" as="image">` for island SSR images (static `.astro`
+  imgs are not preloaded), so `seed/…` totals = unique images + 1
+  (ivory: 21 images + 1 preload = 22) — and the substring `bg-lime`
+  also matches `dark:bg-lime-600`, so assert exact class pairs
+  (`bg-lime text-center`), not bare token prefixes.
+- **Apostrophe in `.astro` text is HTML-encoded** (ivory): the sidebar
+  heading exports as `I&#39;m Amelia Smith` in `dist/`, while
+  `title`/island props differ per surface (see dispatch) — measure the
+  encoding before asserting it.
+- **Blanca is listed TWICE** (Blog line 247 + Portfolio line 2583) —
+  both flipped this run by demo URL; the React repo marks both `[x]`.

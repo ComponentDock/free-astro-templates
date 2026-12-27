@@ -399,46 +399,46 @@ instead.
 
 ## Verification checklist
 
-- [ ] Spec validated — `npx openspec validate --specs` passes (0 failed)
-- [ ] Section order matches the original 1:1 (top bar → branding → nav →
+- [x] Spec validated — `npx openspec validate --specs` passes (0 failed)
+- [x] Section order matches the original 1:1 (top bar → branding → nav →
       hero slider → subscribe badge → blog list ×3 → pagination → sidebar →
       footer columns → Instagram strip → footer bar → Component Dock
       credit)
-- [ ] Tokens wired through `@theme`: ink `#2f2f2f`, meta `#afafaf`,
+- [x] Tokens wired through `@theme`: ink `#2f2f2f`, meta `#afafaf`,
       description `#9d9d9d`, copyright `#b8b8b8`, header social `#bec4c9`,
       footer social `#74797e`, arrow `#3a3a3a`, search bg `#f5f5f5` /
       border `#d5d5d5`, pagination bg `#f0f0f0`, footer border `#d8d8d8`,
       lime accent `#9acd32` for the subscribe disc
-- [ ] Montserrat (400/500/600) + Dancing Script (400/700) loaded via
+- [x] Montserrat (400/500/600) + Dancing Script (400/700) loaded via
       Google Fonts `<link>` in the page head and resolving through
       `--font-sans` / `--font-script`
-- [ ] All shapes square (radius 0): slider dots/arrows, read-more button,
+- [x] All shapes square (radius 0): slider dots/arrows, read-more button,
       pagination squares, tag pills; search input has only a bottom border
       (the subscribe disc is the one circle)
-- [ ] Hero slider: 3 slides, square outline dots bottom-left (active
+- [x] Hero slider: 3 slides, square outline dots bottom-left (active
       filled), white square arrows visible md+, 5s autoplay with wrap
-- [ ] Subscribe badge: circular lime disc + avatar + script "Subscribe" +
+- [x] Subscribe badge: circular lime disc + avatar + script "Subscribe" +
       uppercase tagline, overlapping hero bottom-right
-- [ ] Blog post layout: centered header block (date → title → tags),
+- [x] Blog post layout: centered header block (date → title → tags),
       featured image, left-aligned excerpt, share row + 200px black
       read-more + comments count
-- [ ] Sidebar margin-top 290px on desktop (aligned with first post);
+- [x] Sidebar margin-top 290px on desktop (aligned with first post);
       about-me centered, recent posts, black tag pills, ad banner
-- [ ] Footer: 4 recent-post columns, 7-image Instagram strip, dark bar
+- [x] Footer: 4 recent-post columns, 7-image Instagram strip, dark bar
       (copyright left, social right, white hover), Component Dock credit
-- [ ] Placeholder images use `https://picsum.photos/seed/ivory-<n>/<w>/<h>`;
+- [x] Placeholder images use `https://picsum.photos/seed/ivory-<n>/<w>/<h>`;
       no assets copied from the original
-- [ ] Dark-mode toggle present per repo conventions (dark: variants)
-- [ ] Static-first — exactly TWO islands (`Navbar`, `HeroSlider`, both
+- [x] Dark-mode toggle present per repo conventions (dark: variants)
+- [x] Static-first — exactly TWO islands (`Navbar`, `HeroSlider`, both
       `client:load`); every other band is `.astro`
-- [ ] `npx astro check` clean for this app (0 errors / 0 warnings / 0
+- [x] `npx astro check` clean for this app (0 errors / 0 warnings / 0
       hints)
-- [ ] `npx eslint .` exit 0
-- [ ] `npx vitest run` all green with 100% statements/branches/functions/
+- [x] `npx eslint .` exit 0
+- [x] `npx vitest run` all green with 100% statements/branches/functions/
       lines (`.astro` files excluded from coverage — verified by
       `astro check` + the build-output test instead)
-- [ ] `npm run build` succeeds and emits `apps/ivory/dist/index.html`
-- [ ] Footer credits Component Dock with a link to
+- [x] `npm run build` succeeds and emits `apps/ivory/dist/index.html`
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit

@@ -1,0 +1,25 @@
+---
+/**
+ * SubscribeBadge — static circular lime disc overlapping the hero's
+ * bottom-right corner: photo avatar, script "Subscribe", uppercase
+ * tagline. The reference's absolute positioning (relative to the hero
+ * wrapper in index.astro) is kept 1:1.
+ */
+import { subscribe } from '../data'
+---
+
+<a
+  href="#subscribe"
+  aria-label="Subscribe to my YouTube channel"
+  class="absolute -bottom-[84px] right-6 z-20 flex h-40 w-40 flex-col items-center justify-center gap-1 rounded-full bg-lime text-center shadow-lg transition-transform hover:scale-105 dark:bg-lime-600"
+>
+  <img
+    src={`https://picsum.photos/seed/${subscribe.seed}/100/100`}
+    alt=""
+    class="h-14 w-14 rounded-full object-cover"
+  />
+  <span class="font-script text-2xl font-bold text-ink dark:text-gray-900">{subscribe.title}</span>
+  <span class="px-3 text-[9px] uppercase tracking-[0.15em] text-ink/70 dark:text-gray-800">
+    {subscribe.caption}
+  </span>
+</a>
