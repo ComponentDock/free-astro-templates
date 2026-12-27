@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Class-based dark mode (toggled on <html>) — Tailwind v4's default is
+   prefers-color-scheme; the Navbar island owns the flip, matching the
+   React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Gazette brand palette — measured from the reference design.
+     Bootstrap blue #007bff (chips, pagination, tag hover, btn-primary,
+     active dot), hover blue #3395ff, ink #000 (top bar, wordmark,
+     footer), body gray #6c757d, meta gray #b3b3b3, search input #212121
+     → #333333 on focus, surfaces #f7f7f7 (sidebar search) / #f2f2f2
+     (tags), borders #e6e6e6 (navbar, entries) / #efefef (blog card
+     bodies). */
+  --color-brand: #007bff;
+  --color-brand-hover: #3395ff;
+  --color-ink: #000000;
+  --color-body: #6c757d;
+  --color-meta: #b3b3b3;
+  --color-line: #e6e6e6;
+  --color-cardline: #efefef;
+  --color-surface: #f7f7f7;
+  --color-tag: #f2f2f2;
+  --color-search: #212121;
+  --color-searchfocus: #333333;
+
+  /* Josefin Sans (300/400/700) — Google Fonts via the page head; declared
+     after the shared tokens.css import so this app's font wins. */
+  --font-sans: 'Josefin Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  ::selection {
+    background: #007bff;
+    color: #fff;
+  }
+}

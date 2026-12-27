@@ -1,0 +1,60 @@
+---
+/**
+ * Page shell — Josefin Sans via Google Fonts (the reference's typeface),
+ * the static document title and the section composition. Two React
+ * islands ship: Navbar (burger + dropdowns + dark flip) and HeroSlider
+ * (autoplay + dots), both client:load. Every band around them is static
+ * `.astro`.
+ */
+import '../styles/global.css'
+import TopBar from '../components/TopBar.astro'
+import Navbar from '../components/Navbar'
+import HeroSlider from '../components/HeroSlider'
+import PhotoCards from '../components/PhotoCards.astro'
+import BlogSection from '../components/BlogSection.astro'
+import MorePosts from '../components/MorePosts.astro'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Gazette — Blog & Magazine'
+const description =
+  'Gazette — a minimalist editorial blog and magazine template with a featured-post slider, blog card grid, sidebar and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-ink transition-colors dark:bg-gray-950">
+    <TopBar />
+    <Navbar client:load />
+    <main>
+      <section id="home" class="bg-white dark:bg-gray-950">
+        <div class="mx-auto max-w-7xl px-6 pt-10">
+          <HeroSlider client:load />
+          <PhotoCards />
+        </div>
+      </section>
+      <div class="mx-auto grid max-w-7xl gap-14 px-6 pb-4 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <BlogSection />
+          <MorePosts />
+        </div>
+        <div class="lg:col-span-4 lg:pl-[5em]">
+          <Sidebar />
+        </div>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

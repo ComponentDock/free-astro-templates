@@ -1,0 +1,73 @@
+---
+/**
+ * BlogSection — "Lifestyle Category" heading, the six-card 2×3 grid
+ * (photo + #efefef body without top border) and the circular pagination.
+ * The reference's pagination buttons are no-ops, so this band is static
+ * markup — no island.
+ */
+import { blogPosts } from '../data'
+import Icon from './Icon.astro'
+
+const pages = [1, 2, 3]
+const pageClass =
+  'flex h-[60px] w-[60px] items-center justify-center rounded-full text-ink transition-colors hover:bg-brand hover:text-white dark:text-gray-200'
+const chevronLeft = ['m15 18-6-6 6-6']
+const chevronRight = ['m9 18 6-6-6-6']
+---
+
+<section aria-labelledby="lifestyle-heading" class="bg-white pb-14 dark:bg-gray-950">
+  <h2 id="lifestyle-heading" class="mb-4 font-sans text-2xl font-bold text-ink dark:text-white">
+    Lifestyle Category
+  </h2>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {blogPosts.map((post) => (
+      <article>
+        <a href="#home" class="group block transition-opacity hover:opacity-70">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/600/400`}
+            alt=""
+            class="h-[220px] w-full object-cover"
+          />
+          <div class="border border-t-0 border-cardline bg-white p-5 dark:border-gray-700 dark:bg-gray-900">
+            <p class="mb-5 flex flex-wrap items-center gap-2 text-[13px] text-meta dark:text-gray-400">
+              <span class="rounded bg-brand px-2 py-0.5 text-xs font-medium uppercase text-white">
+                {post.category}
+              </span>
+              {post.date}
+              <span class="flex items-center gap-1">
+                <Icon paths={['M7.9 20A9 9 0 1 0 4 16.1L2 22Z']} class="h-4 w-4" />
+                {post.comments}
+              </span>
+            </p>
+            <h3 class="font-sans text-lg leading-snug text-ink dark:text-gray-100">{post.title}</h3>
+          </div>
+        </a>
+      </article>
+    ))}
+  </div>
+
+  <nav aria-label="Pagination" class="mt-14 flex items-center justify-center gap-2">
+    <button type="button" aria-label="Previous page" class={pageClass}>
+      <Icon paths={chevronLeft} class="h-5 w-5" />
+    </button>
+    {pages.map((page) => (
+      <button
+        type="button"
+        aria-label={`Page ${page}`}
+        aria-current={page === 1 ? 'page' : undefined}
+        class={
+          pageClass +
+          (page === 1
+            ? ' bg-brand text-white hover:bg-brand hover:text-white dark:bg-brand dark:text-white'
+            : '')
+        }
+      >
+        {page}
+      </button>
+    ))}
+    <button type="button" aria-label="Next page" class={pageClass}>
+      <Icon paths={chevronRight} class="h-5 w-5" />
+    </button>
+  </nav>
+</section>

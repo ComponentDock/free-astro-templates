@@ -1,0 +1,30 @@
+---
+/**
+ * PhotoCards — the three 400px photo cards below the hero slider
+ * (static markup; the slider above them is the island). Chips, dates and
+ * headlines sit over a black overlay that deepens on hover.
+ */
+import { photoCards } from '../data'
+---
+
+<div class="grid gap-6 pb-14 pt-6 md:grid-cols-3">
+  {photoCards.map((card) => (
+    <a
+      href="#home"
+      class="group relative block h-[400px] bg-cover bg-center"
+      style={`background-image:url(https://picsum.photos/seed/${card.seed}/600/400)`}
+    >
+      <span
+        class="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/40"
+        aria-hidden="true"
+      />
+      <span class="relative z-10 flex h-full flex-col justify-end p-6">
+        <span class="w-fit rounded bg-brand px-2 py-0.5 text-xs font-medium uppercase text-white">
+          {card.category}
+        </span>
+        <span class="mt-3 text-[13px] uppercase tracking-[0.1em] text-white">{card.date}</span>
+        <span class="mt-2 font-sans text-xl font-bold text-white">{card.title}</span>
+      </span>
+    </a>
+  ))}
+</div>
