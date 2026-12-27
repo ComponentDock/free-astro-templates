@@ -1,0 +1,49 @@
+---
+/**
+ * Page shell — Poppins via Google Fonts (the reference's type), the
+ * static document title and the section composition. FOUR React
+ * islands ship: Navbar (Pages dropdown + mobile menu + persisted dark
+ * flip), CategorySection (card rotation), FashionSection (Load More)
+ * and Newsletter (zod validation, inside Footer.astro) — all
+ * `client:load`. Every band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import CategorySection from '../components/CategorySection'
+import TravelSection from '../components/TravelSection.astro'
+import FashionSection from '../components/FashionSection'
+import TeamSection from '../components/TeamSection.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Quill — Blog Template'
+const description =
+  'Quill — a clean magazine and blog landing template with a photo hero, category carousel, travel and fashion news grids, a team section and a newsletter footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-muted dark:bg-gray-950 dark:text-gray-300">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <CategorySection client:load />
+      <TravelSection />
+      <FashionSection client:load />
+      <TeamSection />
+    </main>
+    <Footer />
+  </body>
+</html>

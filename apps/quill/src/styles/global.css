@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Class-based dark mode (toggled on <html>) — Tailwind v4's default is
+   prefers-color-scheme; the Navbar island owns the flip, matching the
+   React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Quill brand palette — measured from the reference stylesheet
+     (css/main.min.css tokens): primary light blue #69B4FD, brand
+     gradient 45deg #62bdfc → #8490ff, ink #222222 (headings + footer
+     bg), muted #777777 (body text), soft #f9f9ff (alternate section
+     bg), chip #111111 (footer social chips). */
+  --color-brand: #69b4fd;
+  --color-brand-deep: #8490ff;
+  --color-ink: #222222;
+  --color-muted: #777777;
+  --color-soft: #f9f9ff;
+  --color-chip: #111111;
+
+  /* Poppins (the original bundles its font files; we load it via a
+     Google Fonts <link> in the page head — font assets are never
+     copied). Declared after the shared tokens.css import so this
+     app's font wins. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Brand gradient used by the hero overlay, the newsletter submit and
+   the footer social hover — extracted from the reference stylesheet
+   (linear-gradient(45deg, #62bdfc 0%, #8490ff 100%)). */
+@utility brand-gradient {
+  background-image: linear-gradient(45deg, #62bdfc 0%, #8490ff 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #222222;
+  }
+  ::selection {
+    background: #69b4fd;
+    color: #fff;
+  }
+}

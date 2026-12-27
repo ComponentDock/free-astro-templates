@@ -1,0 +1,46 @@
+---
+/**
+ * Hero — static `.astro` band (zero JS): full-height photo with the
+ * brand-gradient + #222/40 overlay, the story headline, and the meta
+ * bar (likes/comments left, author block right).
+ */
+import Icon from './Icon.astro'
+import { hero } from '../data'
+
+const heartPaths = [
+  'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z',
+]
+const messagePaths = ['M7.9 20A9 9 0 1 0 4 16.1L2 22Z']
+---
+
+<section class="relative flex min-h-[85vh] items-center justify-center overflow-hidden">
+  <img src={hero.image} alt={hero.imageAlt} class="absolute inset-0 h-full w-full object-cover" />
+  <div class="brand-gradient absolute inset-0 opacity-60" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-4xl px-4 pb-28 pt-36 text-center sm:px-6">
+    <h1 class="font-sans text-3xl font-semibold leading-tight text-white sm:text-5xl">
+      {hero.headline}
+    </h1>
+  </div>
+
+  <div class="absolute inset-x-0 bottom-0 z-10 border-t border-white/20 bg-black/40">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-sm text-white sm:flex-row sm:px-6">
+      <div class="flex items-center gap-6">
+        <span class="flex items-center gap-2">
+          <Icon paths={heartPaths} class="h-4 w-4" />
+          {hero.likes} Likes
+        </span>
+        <span class="flex items-center gap-2">
+          <Icon paths={messagePaths} class="h-4 w-4" />
+          {hero.comments} Comments
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <img src={hero.avatar} alt={hero.author} class="h-8 w-8 rounded-full object-cover" />
+        <span class="font-medium">{hero.author}</span>
+        <span class="text-white/70">{hero.date}</span>
+      </div>
+    </div>
+  </div>
+</section>

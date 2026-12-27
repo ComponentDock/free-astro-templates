@@ -1,0 +1,44 @@
+---
+/**
+ * TeamSection — static `.astro` band (zero JS): four portrait cards
+ * whose brand-tinted hover overlay (name + role) is pure CSS; the
+ * caption below repeats both.
+ */
+import { teamMembers } from '../data'
+---
+
+<section id="team" class="bg-soft py-30 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="font-sans text-3xl font-semibold text-ink dark:text-white">About Quill Team</h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted dark:text-gray-400">
+        The people behind the stories — editors, writers and photographers shaping the Quill
+        magazine every day.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {teamMembers.map((member) => (
+        <article class="group text-center">
+          <div class="relative overflow-hidden rounded-lg">
+            <img
+              src={`https://picsum.photos/seed/${member.seed}/400/500`}
+              alt={member.name}
+              class="aspect-[4/5] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 flex flex-col items-center justify-end gap-1 bg-brand/70 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span class="text-sm font-semibold tracking-wide text-white uppercase">
+                {member.name}
+              </span>
+              <span class="text-xs text-white/90">{member.role}</span>
+            </div>
+          </div>
+          <h3 class="mt-4 font-sans text-base font-semibold text-ink dark:text-white">
+            {member.name}
+          </h3>
+          <p class="mt-1 text-sm text-muted dark:text-gray-400">{member.role}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

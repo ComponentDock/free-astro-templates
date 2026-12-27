@@ -1,0 +1,80 @@
+---
+/**
+ * Footer — static `.astro` band (zero JS): Top Products / Newsletter /
+ * Instagram Feed widget columns, then the copyright bar with the stack
+ * parity line, four social chips and the Component Dock credit. The
+ * newsletter FORM is the only interactive part and ships as the
+ * `Newsletter` island (`client:load`) inside the newsletter column.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Newsletter from './Newsletter'
+import { footerProducts, instaImages, socialLabels, socialLinks } from '../data'
+---
+
+<footer class="bg-ink text-white dark:bg-gray-950">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-3">
+    <div>
+      <h2 class="text-sm font-semibold tracking-wide uppercase">Top Products</h2>
+      <ul class="mt-5 space-y-2.5">
+        {footerProducts.map((product) => (
+          <li>
+            <a href="#home" class="text-sm text-white/60 transition-colors hover:text-brand">
+              {product}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold tracking-wide uppercase">Newsletter</h2>
+      <p class="mt-5 text-sm text-white/60">
+        Stay updated with our latest news, travel tips and fashion reports.
+      </p>
+      <Newsletter client:load />
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold tracking-wide uppercase">Instagram Feed</h2>
+      <ul class="mt-5 grid grid-cols-2 gap-2">
+        {instaImages.map((image) => (
+          <li>
+            <a href="#home" class="block overflow-hidden rounded">
+              <img
+                src={`https://picsum.photos/seed/${image.seed}/300/300`}
+                alt={image.alt}
+                class="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6">
+      <p class="text-xs text-white/50">Copyright © 2026 Quill. All rights reserved.</p>
+      <p class="text-xs text-white/50">Made with Astro, Tailwind &amp; TypeScript</p>
+      <ul class="flex items-center gap-3" aria-label="Footer social links">
+        {socialLinks.map((name) => (
+          <li>
+            <a
+              href="#home"
+              aria-label={socialLabels[name]}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-chip text-white/70 transition-colors hover:brand-gradient hover:text-white"
+            >
+              <BrandIcon name={name} class="h-4 w-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
