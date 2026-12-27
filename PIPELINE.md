@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 200 (2026-12-27). Iteration 0 = bootstrap (reference port
+- **Iteration:** 201 (2026-12-28). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -99,19 +99,134 @@
   iteration 193 = `apps/memoir`; iteration 194 = `apps/feature`;
   iteration 195 = `apps/dispatch`; iteration 196 = `apps/inkwell`;
   iteration 197 = `apps/gazette`; iteration 198 = `apps/ivory`;
-  iteration 199 = `apps/marginalia`; iteration 200 = `apps/quill`.
-- **Current template:** `apps/quill` — DONE and marked `[x]` in
-  TEMPLATES.md. ONE line flipped ("Blogger", line 249 — one entry, one
-  demo URL `componentdock-demo-quill.surge.sh`; the React repo marks
-  the same line `[x]`).
-- **Next up (first `- [ ]`s):** 1. **Bona** →
-  `morsel` (componentdock-demo-morsel.surge.sh; line 250), 2. **Bounty**
-  → `trove` (componentdock-demo-trove.surge.sh; line 251), 3. **Bueno**
-  → `savory` (componentdock-demo-savory.surge.sh; line 252)
+  iteration 199 = `apps/marginalia`; iteration 200 = `apps/quill`;
+  iteration 201 = `apps/morsel`.
+- **Current template:** `apps/morsel` — DONE and marked `[x]` in
+  TEMPLATES.md. TWO lines flipped ("Bona", lines 250 and 1528 — same
+  source URL AND same demo URL `componentdock-demo-morsel.surge.sh`;
+  the React repo marks both lines `[x]`).
+- **Next up (first `- [ ]`s):** 1. **Bounty** →
+  `trove` (componentdock-demo-trove.surge.sh; line 251), 2. **Bueno**
+  → `savory` (componentdock-demo-savory.surge.sh; lines 252, 2936), 3.
+  **Callie** → `marlowe` (componentdock-demo-marlowe.surge.sh; lines
+  253, 356, 1781)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-27, iteration 200 — `apps/quill`)
+## Last gates (measured 2026-12-28, iteration 201 — `apps/morsel`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+23:45:03 → 00:41:11 = **56.1 min** (3,368 s; vitest `Start 00:32:08`,
+`Duration 541.65s`); ONE attempt, started after every source edit
+(Prettier + the post-Prettier rebuild + the needle census re-run
+included) — no mid-gate file changes; the TEMPLATES/README/PIPELINE
+bookkeeping below ran after the gate (markdown only, no gate step
+reads them):
+
+- `astro check`: **202 apps × 0 errors / 0 warnings / 0 hints** (202
+  `Result (N files)` blocks; zero non-zero diagnostics in the whole
+  log; morsel `Result (15 files)` 0/0/0 at 00:03:50; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check).
+- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line,
+  the run continued straight to build — the eslint section of the log
+  is empty).
+- `npm run build`: exit 0, **202 apps built** (202 `1 page(s) built`),
+  morsel built inside the gate at 00:27:24 → `dist/index.html` 37,071
+  B (the same size as the pre-gate build).
+- `vitest run`: **863 files, 4355/4355 passed**, coverage **100%** —
+  statements 9951/9951, branches 4167/4167, functions 4265/4265, lines
+  9189/9189, "No files with missing coverage" / **743 files fully
+  covered** + 1 empty file skipped.
+
+Scoped check (`npx vitest run apps/morsel
+--coverage.include='apps/morsel/src/**'`) re-run on the FINAL tree
+after the gate: **2 files, 12/12 tests** — 5 island tests (Newsletter:
+render; empty submit → "Please enter your email"; malformed → "Please
+enter a valid email"; valid → `role="status"` thanks with the input
+cleared AND the form kept mounted; error cleared on edit) + the
+build-output test (**7 tests**); scoped coverage **2 files
+(`Newsletter.tsx`, `data.ts`), 100% ×4** (statements 31/31, branches
+8/8, functions 4/4, lines 31/31, "No files with missing coverage").
+`data.ts` is covered through the island's own `subscribePlaceholder`
+import (every other consumer is `.astro`). Every build-output needle
+was pre-measured against the real `dist/` with the scratch
+`morsel_census.mjs` + `morsel_probe2.mjs` before the file was written;
+two needles were re-scoped to measured values before the first run
+(`>Categories<` = 2 — the nav link AND the footer h2; the social-circle
+count scoped past the island's own `rounded-full bg-brand` button) —
+the suite passed **12/12 on its first execution**.
+
+Spec `openspec/specs/template-morsel/spec.md` = **8 requirements / 15
+scenarios / 18-item checklist all ticked**; `npx openspec validate
+--specs` = **202 passed / 0 failed**; `npx prettier --check apps/morsel
+openspec/specs/template-morsel` clean; provenance sweeps (`grep -riE
+'colorlib'` over `apps/morsel` excl. node_modules/dist/.astro = 0
+files, over `apps/morsel/dist` = 0 hits, filename sweep = 0 files;
+`bona`/`free-react`/`jevelin`/`shufflehound` = 0 in the app; `Free
+React Templates` = 0 in the export); lockfile registers the workspace
+(`grep -c apps/morsel package-lock.json` = 2). Island split: exactly
+ONE `client:load` island — **Newsletter**, mounted inside
+`Footer.astro` — dist: 1 `<astro-island`, 1 `client="load"`, 1
+`props="{}"`, opts `{"name":"Newsletter"}`. Its zod v4 schema keeps
+the reference's two-tier messages with
+`z.string().min(1, 'Please enter your email').pipe(z.email({ message:
+'Please enter a valid email' }))` — the pipe was verified against the
+real zod 4.6.7 before use (empty → min message, malformed → email
+message, valid → OK); `z.string().email()` is deprecated in zod v4 and
+would surface an `astro check` hint. On success the form stays mounted
+with a cleared input below the `role="status"` line (the reference's
+shape — it does NOT unmount like quill's newsletter). Static `.astro`
+bands: Navbar (search field has no behaviour — plain markup), Slider
+(300 px `background-image` strip), Blog (all four card variants + the
+ten stats bars + Load More), PostDetail, Footer, BrandIcon, Icon — the
+reference wires no behaviour to any of them (hovers/focus are CSS).
+This template has NO dark mode (the reference ships none — no
+`@custom-variant dark`, no `dark:` classes, `:where(.dark` ×0 in the
+built CSS) and ships NO h1 (the reference has none — kept as a quirk).
+Export facts: `<title>Morsel</title>`; the meta description names the
+Astro stack; ONE Google Fonts link
+(`Maven+Pro:wght@400;500;600&family=Roboto:wght@300;400;500`,
+raw `&` — `&amp;` ×0 in the whole export, 2 preconnects);
+`<body class="min-h-screen bg-blog-bg font-sans text-ink">`;
+landmarks header ×1 / main ×1 / footer ×1 / nav ×2 (island-free:
+Primary + Footer categories); 1 `<section id="blog">`, 10 `<article>`,
+h2 ×2 (Categories, Subscribe), h3 ×10, h1 ×0; island SSR defaults:
+form `noValidate` ×1, `<input` ×2 (header search + subscribe email),
+`placeholder="Enter your email"` ×1 / `placeholder="Type of search"`
+×1, `subscribe-email` ×2 / `search-input` ×2 (label `for` + input id),
+`aria-label="Subscribe"` ×1, `role="status"`/`role="alert"`/
+`aria-invalid` = 0, thanks/error texts = 0; `localStorage` ×0; 2 inline
+`<script>` + 1 `<style>`, 0 `<script src>`. Exactly 11 aria-labels in
+document order (Primary, Search, Decorative banner, Footer social
+links, Facebook, Twitter, Instagram, Vimeo, Pinterest, Footer
+categories, Subscribe). **18 `<img>` + 1 banner `background-image` =
+19 `morsel-*` seed refs** (normal ×5, avatar ×8, big ×2, medium ×1,
+small ×2, banner ×1), `loading="lazy"` ×18, `rel="preload"` ×0 (the
+island renders no `<img>`). Anchors `#home` ×8 / `#blog` ×17 /
+`#categories` ×1 / `#features` ×1 (the reference's two dead nav
+anchors — quirk kept), `href="#"` ×0, `href="/" ×0`,
+`target="_blank"` ×1 (the Component Dock credit), componentdock ×1.
+Credit `Designed by <a href="https://www.componentdock.com/"` ×1 with
+its space (`Designed by<a` ×0), `>Component Dock<` ×1; © line `Morsel
+@ 2026. All rights reserved.`. Geometry **37 `<svg>` / 37
+`viewBox="0 0 24 24"` / 32 `stroke-width="2"` / 5
+`fill="currentColor"` / 11 `<circle>` (search lens + 10 eye lenses) /
+1 `<rect>` (the island's mail envelope) / 1 `width="24" height="24"`
+(island lucide Mail)** — 36 static (search ×1, stats bars ×30, brand
+marks ×5) + the island's Mail, `aria-hidden="true"` ×37 (every svg).
+Entities `&amp;` ×0, `&#39;` ×1 (Van Gogh's), `&quot;` ×6 (the
+island's opts JSON), `&#x27;` ×0; a 22-marker document-order run
+passes. Tokens compiled: `--color-brand:#498bf9` /
+`--color-peri:#c3d8f5` / `--color-blog-bg:#edf3f3` /
+`--color-input-bg:#f5f7f6` / `--color-ink:#444` (minified from
+#444444), `--font-sans:"Roboto"`, `--font-display:"Maven Pro"`,
+`font-weight:300`, `.bg-peri`; `#6366f1` ×0, `"Inter"` ×0; built CSS
+16,238 B. Note: PIPELINE.md is NOT prettier-clean at HEAD (legacy
+prose reflows on `prettier --write`) — do not format this file
+wholesale.
+
+## Previous gates (measured 2026-12-27, iteration 200 — `apps/quill`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 app tree, run as a background process, **GATE_EXIT=0**, 21:20:07 →
