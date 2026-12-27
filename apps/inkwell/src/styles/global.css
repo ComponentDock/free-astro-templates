@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* No shared React components are used by this template (the only island is
+   app-local), so no `@source` registration is needed — only the shared
+   tokens.css above ships cross-template values (`--font-sans` = Inter). */
+
+@theme {
+  /* Inkwell design tokens, carried 1:1 from the React reference's
+     `@theme` block: brand blue + hover step, light-gray page, slate
+     heading/body text, placeholder gray, input border, white card. */
+  --color-brand: #4a90d9;
+  --color-brand-dark: #3a7bc8;
+  --color-bg-page: #f5f7fa;
+  --color-text-heading: #2d3748;
+  --color-text-body: #4a5568;
+  --color-text-placeholder: #a0aec0;
+  --color-input-border: #e2e8f0;
+  --color-card: #ffffff;
+
+  /* The reference styles inputs with `text-text-primary` and the footer
+     with `text-text-muted` but declares neither token — both classes are
+     inert there and here (text inherits the body colour), kept verbatim so
+     the class strings match the reference 1:1. */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+}

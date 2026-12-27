@@ -1,0 +1,50 @@
+---
+import '../styles/global.css'
+import ContactForm from '../components/ContactForm'
+import Footer from '../components/Footer.astro'
+
+const title = 'Inkwell — Contact Form Template'
+const description =
+  'Inkwell — a minimalist two-column contact form template with an intro text column and a four-field contact card, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-bg-page">
+    <main>
+      <div class="mx-auto max-w-5xl px-4 py-16">
+        <div class="flex flex-col items-start gap-12 md:flex-row md:items-center">
+          <div class="w-full md:w-1/2">
+            <h2 class="mb-4 text-[32px] font-bold leading-tight text-text-heading">Get in Touch</h2>
+            <p class="mb-6 text-base leading-relaxed text-text-body">
+              We'd love to hear from you. Whether you have a question about our services, pricing,
+              or just want to say hello — our team is ready to help.
+            </p>
+            <p class="text-sm text-text-body">
+              Fill out the form and we'll get back to you within 24 hours.
+            </p>
+          </div>
+
+          <div class="w-full md:w-1/2">
+            <div class="rounded-xl bg-card p-8 shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
+              <ContactForm client:load />
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
