@@ -95,17 +95,66 @@
   `apps/pump`; iteration 186 = `apps/drapely`; iteration 187 =
   `apps/pose`; iteration 188 = `apps/catwalk`; iteration 189 =
   `apps/lustre`; iteration 190 = `apps/halcyon`;
-  iteration 191 = `apps/wedlock`; iteration 192 = `apps/shanti`.
-- **Current template:** `apps/shanti` — DONE and marked `[x]` in
-  TEMPLATES.md (the "Yogalax" line appears 3× — lines 238, 1819, 1974 —
+  iteration 191 = `apps/wedlock`; iteration 192 = `apps/shanti`;
+  iteration 193 = `apps/memoir`.
+- **Current template:** `apps/memoir` — DONE and marked `[x]` in
+  TEMPLATES.md (the "Andrea" line appears 3× — lines 242, 334, 1777 —
   one source URL, one demo URL, all marked together).
-- **Next up (first `- [ ]`s):** 1. **Andrea** → `memoir` (3 lines:
-  242, 334, 1777), 2. **Article** → `feature` (1 line: 243), 3. **Avision**
-  → `dispatch` (3 lines: 244, 346, 2273)
+- **Next up (first `- [ ]`s):** 1. **Article** → `feature` (1 line:
+  243), 2. **Avision** → `dispatch` (3 lines: 244, 346, 2273), 3.
+  **Axole** → `inkwell` (3 lines: 245, 552, 2462)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-27, iteration 192 — `apps/shanti`)
+## Last gates (measured 2026-12-27, iteration 193 — `apps/memoir`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+03:32:32 → 04:25:57 = **53.4 min** (3,205 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **194 apps × 0 errors / 0 warnings / 0 hints** (194
+  `Result (N files)` blocks — 194 each of `0 errors`/`0 warnings`/`0
+hints` and zero non-zero diagnostics in the whole log; memoir
+  `Result (18 files)` 0/0/0 at 03:50:07; `packages/ui` `tsc --noEmit`
+  clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2322, the run continued straight to build).
+- `npm run build`: exit 0, **194 apps built** (194 `1 page(s) built`),
+  memoir built inside the gate at 04:11:05 → `dist/index.html` 52,048 B
+  (the same size as the pre-gate build).
+- `vitest run`: **827 files, 4164/4164 passed**, coverage **100%** —
+  statements 9485/9485, branches 3955/3955, functions 4067/4067, lines
+  8768/8768, "No files with missing coverage" / **707 files fully
+  covered** (vitest `Start 04:15:59`, `Duration 596.59s`).
+
+Scoped pre/post-check (`npx vitest run apps/memoir
+--coverage.include='apps/memoir/src/**'`): **5 files, 27/27 tests,
+100% ×4** (statements 66/66, branches 30/30, functions 20/20, lines
+64/64, "No files with missing coverage" / "5 files fully covered") —
+20 island/unit tests (Sidebar 9, Pagination 3, WidgetNewsletter 3,
+Glyph 5) + the build-output test (**7 tests**); every build-output
+needle was pre-measured with the scratch `memoir_census.py` /
+`memoir_census2.py` / `memoir_census3.py` before the file was written.
+The suite needed ONE implementation fix on its first execution: the
+WidgetNewsletter draft omitted the `subscribed` ternary (the success
+branch cleared the input but never swapped in the `role="status"`
+thank-you) — caught by the ported React test, fixed at the root. Spec
+`openspec/specs/template-memoir/spec.md` = **8 requirements / 21
+scenarios / 14-item checklist all ticked**; `npx openspec validate
+--specs` = **194 passed / 0 failed**; `npx prettier --write apps/memoir
+openspec/specs/template-memoir` ran before the gate (`npx prettier
+--check` clean on the touched files); provenance sweeps
+(`grep -riE 'colorlib|andrea' apps/memoir` excl.
+node_modules/dist/.astro = 0 files, over `apps/memoir/dist` = 0 files,
+filename sweep = 0 files); lockfile registers the workspace (`grep -c
+apps/memoir package-lock.json` = 2). Island split: 3 `client:load`
+(Sidebar, Pagination, WidgetNewsletter) — the drawer toggle + subscribe
+validation, the active page and the card form validation are the only
+behaviour the design needs; blog list, widget column and footer are
+static `.astro` (hover states are CSS).
+
+## Previous gates (measured 2026-12-27, iteration 192 — `apps/shanti`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -15842,13 +15891,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Andrea** → `apps/memoir` (react demo: componentdock-demo-memoir.surge.sh; lines 242, 334, 1777)
-2. **Article** → `apps/feature` (react demo: componentdock-demo-feature.surge.sh; line 243)
-3. **Avision** → `apps/dispatch` (react demo: componentdock-demo-dispatch.surge.sh; lines 244, 346, 2273)
+1. **Article** → `apps/feature` (react demo: componentdock-demo-feature.surge.sh; line 243)
+2. **Avision** → `apps/dispatch` (react demo: componentdock-demo-dispatch.surge.sh; lines 244, 346, 2273)
+3. **Axole** → `apps/inkwell` (react demo: componentdock-demo-inkwell.surge.sh; lines 245, 552, 2462)
 
-2,473 entries not started (README status: total 2928 · done 455 ·
-wip 0 · todo 2473 — measured from `node scripts/readme-status.mjs`
-after marking Yogalax (shanti) done ×3; it is the three-pass duplicate case:
+2,470 entries not started (README status: total 2928 · done 458 ·
+wip 0 · todo 2470 — measured from `node scripts/readme-status.mjs`
+after marking Andrea (memoir) done ×3; it is the three-pass duplicate case:
 lines 224 AND 1668 both flipped `[x]` because they share the source URL
 AND the demo URL — same app, so the "first `- [ ]`" cannot point at an
 already-built template). Duplicate source entries are synced in
@@ -15877,6 +15926,13 @@ AND `shave` [ ] — `apps/shave` does not exist yet).
 
 - Orient: `git pull --rebase origin main`, read this file, then claim the
   first `- [ ]` in `TEMPLATES.md` (commit the `[~]` mark early).
+- **Scope prettier to the files you touched** (`apps/<name>` +
+  `openspec/specs/template-<name>`). `npx prettier --write
+openspec/specs` over the WHOLE directory silently rewrites unrelated
+  specs: a wrapped `+ Component Dock credit.` continuation line is
+  re-interpreted as a list marker and re-emitted as `- …`, changing the
+  document's semantics (iteration 193 caught it in 8 legacy specs and
+  reverted them — a bulk prettier run must never ride along in a commit).
 - **`FormEvent` is deprecated in this repo's `@types/react`** ("FormEvent
   doesn't actually exist" → `hint ts(6385)`); `astro check` must report
   0 hints, so type submit handlers as `SubmitEvent<HTMLFormElement>` —
