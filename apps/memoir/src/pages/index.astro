@@ -1,0 +1,57 @@
+---
+/**
+ * Page shell — ONE Google Fonts link (Abril Fatface logo + Lora headings +
+ * Poppins body, the reference's three families), the static document title
+ * and the section composition. The page ships the reference's default
+ * state: drawer closed off-canvas (open on desktop via `lg:translate-x-0`),
+ * page 1 active in the pagination, untouched newsletter forms (the Sidebar,
+ * Pagination and WidgetNewsletter islands hydrate client-side).
+ *
+ * THREE React islands ship (all `client:load`): Sidebar (hamburger drawer +
+ * subscribe validation), Pagination (active page) and WidgetNewsletter
+ * (card form validation). BlogList, Widgets and Footer are static
+ * `.astro` — the reference wires no behaviour to them (hover states are
+ * pure CSS), so islanding them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Sidebar from '../components/Sidebar'
+import BlogList from '../components/BlogList.astro'
+import Pagination from '../components/Pagination'
+import Widgets from '../components/Widgets.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Memoir — Lifestyle Blog'
+const description =
+  'Memoir — a clean editorial lifestyle blog template with a fixed sidebar, circular post thumbnails, pagination, and a widget sidebar, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="relative min-h-screen bg-white font-sans text-body-900">
+    <Sidebar client:load />
+    <main class="lg:pl-80">
+      <div class="flex flex-col gap-12 px-6 py-20 sm:px-10 lg:flex-row lg:px-12">
+        <div class="min-w-0 flex-1">
+          <BlogList />
+          <Pagination client:load />
+        </div>
+        <div class="w-full shrink-0 lg:w-80 xl:w-96">
+          <Widgets />
+        </div>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
