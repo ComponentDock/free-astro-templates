@@ -235,7 +235,7 @@
 - [x] **Vogue** — [colorlib](https://colorlib.com/wp/template/vogue/) · [react demo](https://componentdock-demo-lustre.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/vogue-free-template.jpg)
 - [x] **Wellspa** — [colorlib](https://colorlib.com/wp/template/wellspa/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wellspa-free-template.jpg) · [react demo](https://componentdock-demo-halcyon.surge.sh)
 - [x] **Wordpress Wedding Themes** — [colorlib](https://colorlib.com/wp/template/wordpress-wedding-themes/) · [react demo](https://componentdock-demo-wedlock.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wedding-wordpress-themes.jpg)
-- [~] **Yogalax** — [colorlib](https://colorlib.com/wp/template/yogalax/) · [react demo](https://componentdock-demo-shanti.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogalax-free-template.jpg)
+- [x] **Yogalax** — [colorlib](https://colorlib.com/wp/template/yogalax/) · [react demo](https://componentdock-demo-shanti.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogalax-free-template.jpg)
 
 ## Blog (60)
 
@@ -1816,7 +1816,7 @@
 - [ ] **Timezone** — [colorlib](https://colorlib.com/wp/template/timezone/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/timezone-free-template.jpg) · [react demo](https://componentdock-demo-chrono.surge.sh)
 
 - [x] **Topmodel** — [colorlib](https://colorlib.com/wp/template/topmodel/) · [react demo](https://componentdock-demo-catwalk.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/topmodel-free-template.jpg)
-- [~] **Yogalax** — [colorlib](https://colorlib.com/wp/template/yogalax/) · [react demo](https://componentdock-demo-shanti.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogalax-free-template.jpg)
+- [x] **Yogalax** — [colorlib](https://colorlib.com/wp/template/yogalax/) · [react demo](https://componentdock-demo-shanti.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogalax-free-template.jpg)
 
 ## Finance (24)
 
@@ -1971,7 +1971,7 @@
 - [ ] **Yogabest** — [colorlib](https://colorlib.com/wp/template/yogabest/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogabest-colorlib-template.jpg) · [react demo](https://componentdock-demo-zenbloom.surge.sh)
 - [ ] **Yogaflex** — [colorlib](https://colorlib.com/wp/template/yogaflex/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogaflex-free-template.jpg) · [react demo](https://componentdock-demo-vinyasa.surge.sh)
 - [ ] **Yogafun** — [colorlib](https://colorlib.com/wp/template/yogafun/) · [react demo](https://componentdock-demo-namastay.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogafun-free-template.jpg)
-- [~] **Yogalax** — [colorlib](https://colorlib.com/wp/template/yogalax/) · [react demo](https://componentdock-demo-shanti.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogalax-free-template.jpg)
+- [x] **Yogalax** — [colorlib](https://colorlib.com/wp/template/yogalax/) · [react demo](https://componentdock-demo-shanti.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogalax-free-template.jpg)
 - [ ] **Yogalife** — [colorlib](https://colorlib.com/wp/template/yogalife/) · [react demo](https://componentdock-demo-soulflow.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yogalife-free-template.jpg)
 - [ ] **Zacson** — [colorlib](https://colorlib.com/wp/template/zacson/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/zacson-free-template.jpg) · [react demo](https://componentdock-demo-justly.surge.sh)
 - [ ] **Zogin** — [colorlib](https://colorlib.com/wp/template/zogin/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/zogin-free-template.jpg) · [react demo](https://componentdock-demo-fitnest.surge.sh)

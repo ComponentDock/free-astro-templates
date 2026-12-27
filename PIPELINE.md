@@ -95,16 +95,73 @@
   `apps/pump`; iteration 186 = `apps/drapely`; iteration 187 =
   `apps/pose`; iteration 188 = `apps/catwalk`; iteration 189 =
   `apps/lustre`; iteration 190 = `apps/halcyon`;
-  iteration 191 = `apps/wedlock`.
-- **Current template:** `apps/wedlock` — DONE and marked `[x]` in
-  TEMPLATES.md (the "Wordpress Wedding Themes" line appears 2× — lines 237,
-  3192 — one source URL, one demo URL, both marked together).
-- **Next up (first `- [ ]`s):** 1. **Yogalax** → `shanti` (3 lines:
-  238, 1819, 1974), 2. **Andrea** → `memoir` (3 lines: 242, 334, 1777), 3. **Article** → `feature` (1 line: 243)
+  iteration 191 = `apps/wedlock`; iteration 192 = `apps/shanti`.
+- **Current template:** `apps/shanti` — DONE and marked `[x]` in
+  TEMPLATES.md (the "Yogalax" line appears 3× — lines 238, 1819, 1974 —
+  one source URL, one demo URL, all marked together).
+- **Next up (first `- [ ]`s):** 1. **Andrea** → `memoir` (3 lines:
+  242, 334, 1777), 2. **Article** → `feature` (1 line: 243), 3. **Avision**
+  → `dispatch` (3 lines: 244, 346, 2273)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-26, iteration 191 — `apps/wedlock`)
+## Last gates (measured 2026-12-27, iteration 192 — `apps/shanti`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+00:46:31 → 01:46:03 = **59.5 min** (3,572 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **193 apps × 0 errors / 0 warnings / 0 hints** (193
+  `Result (N files)` blocks — 193 each of `0 errors`/`0 warnings`/`0
+hints` lines and zero non-zero diagnostics in the whole log; shanti
+  `Result (28 files)` 0/0/0 at 01:11:13; `packages/ui` `tsc --noEmit`
+  clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2331, the run continued straight to build).
+- `npm run build`: exit 0, **193 apps built** (193 `1 page(s) built`),
+  shanti built inside the gate at 01:31:52 → `dist/index.html` 41,125 B
+  (the same size as the pre-gate build).
+- `vitest run`: **822 files, 4137/4137 passed**, coverage **100%** —
+  statements 9419/9419, branches 3925/3925, functions 4047/4047, lines
+  8704/8704, "No files with missing coverage" / 702 files fully covered +
+  1 empty file skipped (vitest `Start 01:35`, `Duration 633.82s`).
+
+Scoped pre/post-check (`npx vitest run apps/shanti/src
+--coverage.include='apps/shanti/src/**'`): **6 files, 23/23 tests,
+100% ×4** (statements 100/100, branches 52/52, functions 37/37, lines
+89/89, "No files with missing coverage" / "6 files fully covered") — 17
+island/unit tests (Navbar 3, Typewriter 2, Carousel 4, CounterStats 3,
+Glyph 5) + the build-output test (**6 tests**); every build-output needle
+was pre-measured with the scratch `shanti-census.py` / `shanti-probe*.py`
+before the file was written. The suite needed ONE needle correction on
+its first execution: Astro renders JSX expression boundaries as
+`“<!-- -->Shanti…` inside the blockquote, so the text pipeline strips
+`<!--.*?-->` BEFORE the tag regex (stripping tags first left the
+comment's inner space and broke `“Shanti completely transformed`);
+measured facts it caught: the © line precedes the credit strip in
+document order, "Enjoy All The Features"/"Get Started" belong to the
+FIRST pricing card (before the third card's title), the counter number
+precedes its label, `<li` substring-matches the five instagram `<line>`
+marks (26 list items / 31 raw), testimonial quotes ship as raw Unicode
+`“ ”` (`&ldquo;` count 0), slide five ("Emily Watson") is client-only
+(count 0 in the export), and the four islands × 6 `&quot;` + the nav
+Home underline's `content-[""]` (2) = 26.
+Spec `openspec/specs/template-shanti/spec.md` = **14 requirements / 21
+scenarios / 11-item checklist all ticked**; `npx openspec validate
+--specs` = **193 passed / 0 failed**; `npx prettier --write apps/shanti
+openspec/specs/template-shanti` ran before the gate and again at
+bookkeeping (`npx prettier --check` clean on the touched files);
+provenance sweeps (`grep -rilE 'colorlib|yogalax' apps/shanti` excl.
+node_modules/dist/.astro = 0 files, over `apps/shanti/dist` = 0 files,
+filename sweep = 0 files); lockfile registers the workspace (`grep -c
+apps/shanti package-lock.json` = 2). Island split: 4 `client:load`
+(Navbar, Typewriter, Carousel, CounterStats) — the typewriter/cursor,
+carousel state and viewport count-up are the only behaviour the design
+needs; hero/intro/services/programs/pricing/testimonial-heading/counter-
+band/blog/gallery/footer are static `.astro` (hover states are CSS).
+
+## Last gates (iteration 191 — `apps/wedlock`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -15785,13 +15842,13 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Medical Wordpress Themes** → `apps/medora` (react demo: componentdock-demo-medora.surge.sh)
-2. **Modelo** → `apps/allure` (react demo: componentdock-demo-allure.surge.sh)
-3. **Modist** → `apps/couture` (react demo: componentdock-demo-couture.surge.sh)
+1. **Andrea** → `apps/memoir` (react demo: componentdock-demo-memoir.surge.sh; lines 242, 334, 1777)
+2. **Article** → `apps/feature` (react demo: componentdock-demo-feature.surge.sh; line 243)
+3. **Avision** → `apps/dispatch` (react demo: componentdock-demo-dispatch.surge.sh; lines 244, 346, 2273)
 
-2,505 entries not started (README status: total 2928 · done 423 ·
-wip 0 · todo 2505 — measured from `node scripts/readme-status.mjs`
-after marking Makeupartist (gloss) done; it is the two-pass duplicate case:
+2,473 entries not started (README status: total 2928 · done 455 ·
+wip 0 · todo 2473 — measured from `node scripts/readme-status.mjs`
+after marking Yogalax (shanti) done ×3; it is the three-pass duplicate case:
 lines 224 AND 1668 both flipped `[x]` because they share the source URL
 AND the demo URL — same app, so the "first `- [ ]`" cannot point at an
 already-built template). Duplicate source entries are synced in

@@ -58,15 +58,15 @@ layout, colors, typography, and content types (no source-site assets copied).
 
 ## Design tokens
 
-| Token | Value | Evidence in the reference |
-| --- | --- | --- |
-| Brand mauve | `#d291bc` | links, buttons, active nav underline, service icon circles, checkmarks, blog day, price `$`, quote badge, carousel dot, gallery hover circle, gradient overlays, footer background |
-| Light mauve circle | `#f7ebf3` | 100px service icon circle backgrounds |
-| Dark band | `#090808` | counter band base |
-| Light section | `#f8f9fa` | services / pricing / blog section alternation |
-| Body grey | `#b3b3b3` / `#4d4d4d` | body copy / pricing feature list |
-| Headings | `#000` | headings, weight 200/300 thin display |
-| Font | `Work Sans` (200/300/400/500/600) | body + headings, Google Fonts `<link>` |
+| Token              | Value                             | Evidence in the reference                                                                                                                                                          |
+| ------------------ | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brand mauve        | `#d291bc`                         | links, buttons, active nav underline, service icon circles, checkmarks, blog day, price `$`, quote badge, carousel dot, gallery hover circle, gradient overlays, footer background |
+| Light mauve circle | `#f7ebf3`                         | 100px service icon circle backgrounds                                                                                                                                              |
+| Dark band          | `#090808`                         | counter band base                                                                                                                                                                  |
+| Light section      | `#f8f9fa`                         | services / pricing / blog section alternation                                                                                                                                      |
+| Body grey          | `#b3b3b3` / `#4d4d4d`             | body copy / pricing feature list                                                                                                                                                   |
+| Headings           | `#000`                            | headings, weight 200/300 thin display                                                                                                                                              |
+| Font               | `Work Sans` (200/300/400/500/600) | body + headings, Google Fonts `<link>`                                                                                                                                             |
 
 ## Requirements
 
@@ -343,26 +343,26 @@ Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for this spec.
-- [ ] `npx astro check` reports 0 errors / 0 warnings / 0 hints for
+- [x] `npx openspec validate --specs` passes for this spec.
+- [x] `npx astro check` reports 0 errors / 0 warnings / 0 hints for
       `apps/shanti`.
-- [ ] `npx eslint .` exits 0 with no diagnostics.
-- [ ] 100% Vitest coverage on `apps/shanti` island/unit code
+- [x] `npx eslint .` exits 0 with no diagnostics.
+- [x] 100% Vitest coverage on `apps/shanti` island/unit code
       (lines/functions/branches/statements); `.astro` files excluded by the
       coverage tool and verified by `astro check` + the build-output test.
-- [ ] `npm run build` succeeds and `dist/index.html` carries the required
+- [x] `npm run build` succeeds and `dist/index.html` carries the required
       sections, copy and footer credit (build-output test).
-- [ ] App renders all sections 1:1 in the order above (navbar → hero →
+- [x] App renders all sections 1:1 in the order above (navbar → hero →
       intro → services → programs → pricing → testimonials → counter →
       blog → gallery → footer).
-- [ ] Design tokens match the reference: mauve `#d291bc` brand, circle
+- [x] Design tokens match the reference: mauve `#d291bc` brand, circle
       `#f7ebf3`, dark `#090808`, light `#f8f9fa`, Work Sans 200–600.
-- [ ] Exactly four `client:load` islands (Navbar, Typewriter, Carousel,
+- [x] Exactly four `client:load` islands (Navbar, Typewriter, Carousel,
       CounterStats); everything else static.
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the
       commit text
-- [ ] Commit text records: source template (Yogalax), preview URL, design
+- [x] Commit text records: source template (Yogalax), preview URL, design
       tokens used, what differs (renames, placeholder images, island split).
