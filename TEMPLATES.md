@@ -241,7 +241,7 @@
 
 - [x] **Andrea** — [colorlib](https://colorlib.com/wp/template/andrea/) · [react demo](https://componentdock-demo-memoir.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/andrea-free-template.jpg)
 - [x] **Article** — [colorlib](https://colorlib.com/wp/template/article/) · [react demo](https://componentdock-demo-feature.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/article-free-template.jpg)
-- [~] **Avision** — [colorlib](https://colorlib.com/wp/template/avision/) · [react demo](https://componentdock-demo-dispatch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/avision-free-template.jpg)
+- [x] **Avision** — [colorlib](https://colorlib.com/wp/template/avision/) · [react demo](https://componentdock-demo-dispatch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/avision-free-template.jpg)
 - [ ] **Axole** — [colorlib](https://colorlib.com/wp/template/axole/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/axole-website-template.jpg) · [react demo](https://componentdock-demo-inkwell.surge.sh)
 - [ ] **Balita** — [colorlib](https://colorlib.com/wp/template/balita/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/balita-free-template.jpg) · [react demo](https://componentdock-demo-gazette.surge.sh)
 - [ ] **Blanca** — [colorlib](https://colorlib.com/wp/template/blanca/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/blanca-free-template.jpg) · [react demo](https://componentdock-demo-ivory.surge.sh)
@@ -343,7 +343,7 @@
 - [ ] **Arcwork** — [colorlib](https://colorlib.com/wp/template/arcwork/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/arcwork-free-template.jpg) · [react demo](https://componentdock-demo-ascendly.surge.sh)
 - [ ] **Ashion** — [colorlib](https://colorlib.com/wp/template/ashion/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/ashion-free-template.jpg) · [react demo](https://componentdock-demo-atelier.surge.sh)
 - [ ] **Aspiration** — [colorlib](https://colorlib.com/wp/template/aspiration/) · [react demo](https://componentdock-demo-kindred.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/aspiration-free-template.jpg)
-- [ ] **Avision** — [colorlib](https://colorlib.com/wp/template/avision/) · [react demo](https://componentdock-demo-dispatch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/avision-free-template.jpg)
+- [x] **Avision** — [colorlib](https://colorlib.com/wp/template/avision/) · [react demo](https://componentdock-demo-dispatch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/avision-free-template.jpg)
 - [ ] **Basketball** — [colorlib](https://colorlib.com/wp/template/basketball/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/basketball-free-template.jpg) · [react demo](https://componentdock-demo-swish.surge.sh)
 - [ ] **Beko** — [colorlib](https://colorlib.com/wp/template/beko/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/beko-free-template.jpg) · [react demo](https://componentdock-demo-arena.surge.sh)
 - [ ] **Bhost** — [colorlib](https://colorlib.com/wp/template/bhost/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/bhost-free-template.jpg) · [react demo](https://componentdock-demo-serverly.surge.sh)
@@ -2270,7 +2270,7 @@
 ## Magazine (34)
 
 - [ ] **Amin** — [colorlib](https://colorlib.com/wp/template/amin/) · [react demo](https://componentdock-demo-fragstorm.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/amin-free-template.jpg)
-- [ ] **Avision** — [colorlib](https://colorlib.com/wp/template/avision/) · [react demo](https://componentdock-demo-dispatch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/avision-free-template.jpg)
+- [x] **Avision** — [colorlib](https://colorlib.com/wp/template/avision/) · [react demo](https://componentdock-demo-dispatch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/avision-free-template.jpg)
 - [ ] **Awesome Magazine** — [colorlib](https://colorlib.com/wp/template/awesome-magazine/) · [react demo](https://componentdock-demo-headliner.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/awesomemagazine-free-template.jpg)
 - [ ] **Aznews** — [colorlib](https://colorlib.com/wp/template/aznews/) · [react demo](https://componentdock-demo-frontpage.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/aznews-free-template.jpg)
 - [ ] **Eden** — [colorlib](https://colorlib.com/wp/template/eden/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/eden-free-template.jpg) · [react demo](https://componentdock-demo-glossy.surge.sh)

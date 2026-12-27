@@ -96,16 +96,75 @@
   `apps/pose`; iteration 188 = `apps/catwalk`; iteration 189 =
   `apps/lustre`; iteration 190 = `apps/halcyon`;
   iteration 191 = `apps/wedlock`; iteration 192 = `apps/shanti`;
-  iteration 193 = `apps/memoir`; iteration 194 = `apps/feature`.
-- **Current template:** `apps/feature` — DONE and marked `[x]` in
-  TEMPLATES.md (the "Article" line appears ONCE — line 243 — one source
-  URL, one demo URL).
-- **Next up (first `- [ ]`s):** 1. **Avision** → `dispatch` (3 lines:
-  244, 346, 2273), 2. **Axole** → `inkwell` (3 lines: 245, 552, 2462), 3. **Balita** → `gazette` (react demo: componentdock-demo-gazette.surge.sh)
+  iteration 193 = `apps/memoir`; iteration 194 = `apps/feature`;
+  iteration 195 = `apps/dispatch`.
+- **Current template:** `apps/dispatch` — DONE and marked `[x]` in
+  TEMPLATES.md (the "Avision" line appears THREE times — lines 244, 346,
+  2273 — same source URL AND same react demo URL, so all three flipped
+  together).
+- **Next up (first `- [ ]`s):** 1. **Axole** → `inkwell` (3 lines: 245,
+  552, 2462), 2. **Balita** → `gazette` (react demo:
+  componentdock-demo-gazette.surge.sh; line 246), 3. **Blanca** → `ivory`
+  (react demo: componentdock-demo-ivory.surge.sh; line 247)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-27, iteration 194 — `apps/feature`)
+## Last gates (measured 2026-12-27, iteration 195 — `apps/dispatch`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+08:35:51 → 09:27:11 = **51.3 min** (3,080 s) — FIRST gate attempt
+passed, never weakened or re-run:
+
+- `astro check`: **196 apps × 0 errors / 0 warnings / 0 hints** (196
+  `Result (N files)` blocks — 196 each of `0 errors`/`0 warnings`/`0
+  hints`, zero non-zero diagnostics in the whole log; dispatch
+  `Result (30 files)` 0/0/0 at 08:43:09; `packages/ui` `tsc --noEmit`
+  clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
+  log line 2367, the run continued straight to build).
+- `npm run build`: exit 0, **196 apps built** (196 `1 page(s) built`),
+  dispatch built inside the gate at 09:11:01 → `dist/index.html` 62,507 B
+  (the same size as the pre-gate build).
+- `vitest run`: **846 files, 4247/4247 passed**, coverage **100%** —
+  statements 9712/9712, branches 4063/4063, functions 4167/4167, lines
+  8976/8976, "No files with missing coverage" / **727 files fully
+  covered** (vitest `Duration 515.08s`).
+
+Scoped pre/post-check (`npx vitest run apps/dispatch
+--coverage.enabled=false`): **11 files, 55/55 tests** — 48 island/unit
+tests (Navbar 7, HeroSlider 6, TaggedGrid 4, VideoSection 3,
+LatestArticles 4, PostCarousel 5, SubscribeForm 3, ArticleCard 6,
+SectionPanel 5, Glyph 3) + the build-output test (**7 tests**); scoped
+coverage (`--coverage.include='apps/dispatch/src/**'`) = **12 files,
+100% ×4** (statements 146/146, branches 78/78, functions 64/64, lines
+130/130, "No files with missing coverage" / 12 files fully covered).
+Every build-output needle was pre-measured with the scratch
+`dispatch_census.mjs` / `dispatch_probe2.mjs` / `dispatch_probe3.mjs` /
+`dispatch_probe4.mjs` against the real `dist/` before the file was
+written; the suite needed ONE correction on its first execution (the
+sidebar `<img>` seed order: the first ad ships BETWEEN the story and
+video carousels in document order — `25,26,33,29,30,34`, not
+`25,26,29,30,33,34`). Spec `openspec/specs/template-dispatch/spec.md` =
+**10 requirements / 23 scenarios / 15-item checklist all ticked**;
+`npx openspec validate --specs` = **196 passed / 0 failed**; `npx
+prettier --write apps/dispatch openspec/specs/template-dispatch` ran
+before the gate (`npx prettier --check` clean on the touched files);
+provenance sweeps (`grep -rilE 'colorlib' apps/dispatch` excl.
+node_modules/dist/.astro = 0 files, over `apps/dispatch/dist` = 0 hits,
+filename sweep = 0 files); lockfile registers the workspace
+(`grep -c apps/dispatch package-lock.json` = 2). Island split: TEN
+`client:load` instances of SEVEN components (Navbar — scroll background
++ dark flip + mobile drawer, HeroSlider — 6s autoplay + arrows + dots,
+TaggedGrid ×2 — pill filter + "more", VideoSection — active playlist
+row, LatestArticles — filter + Load More, PostCarousel ×3 — story/video/
+event windows, SubscribeForm — footer zod validation); the sidebar ad
+blocks, footer chrome and BrandIcon are static `.astro`. Gotchas
+recorded for the next run are appended to "Notes for the next run"
+below (script-stripped text pipeline, interleaved image preloads, zod v4
+`z.email()`, serialisable island props, `&#x27;` vs `&#39;`).
+
+## Previous gates (measured 2026-12-27, iteration 194 — `apps/feature`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **exit 0** (the `||`
@@ -15944,13 +16003,15 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Avision** → `apps/dispatch` (react demo: componentdock-demo-dispatch.surge.sh; lines 244, 346, 2273)
-2. **Axole** → `apps/inkwell` (react demo: componentdock-demo-inkwell.surge.sh; lines 245, 552, 2462)
-3. **Balita** → `apps/gazette` (react demo: componentdock-demo-gazette.surge.sh; line 246)
+1. **Axole** → `apps/inkwell` (react demo: componentdock-demo-inkwell.surge.sh; lines 245, 552, 2462)
+2. **Balita** → `apps/gazette` (react demo: componentdock-demo-gazette.surge.sh; line 246)
+3. **Blanca** → `apps/ivory` (react demo: componentdock-demo-ivory.surge.sh; line 247)
 
-2,469 entries not started (README status: total 2928 · done 459 ·
-wip 0 · todo 2469 — measured from `node scripts/readme-status.mjs`
-after marking Article (feature) done; "Article" appeared ONCE (line 243) so no duplicate sync was needed). Duplicate source entries are
+2,466 entries not started (README status: total 2928 · done 462 ·
+wip 0 · todo 2466 — measured from `node scripts/readme-status.mjs`
+after marking Avision (dispatch) done; "Avision" appeared THREE times
+(lines 244, 346, 2273) — same source URL AND same react demo URL — so
+all three flipped in one pass). Duplicate source entries are
 synced in ONE pass: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
 duplicate `[x]` immediately (181 stale duplicates were flipped at
@@ -16210,3 +16271,40 @@ openspec/specs` over the WHOLE directory silently rewrites unrelated
   (demo componentdock-demo-shearglow.surge.sh, lines 1524 and 1776 —
   both still open). Grouping by source alone would have flipped all
   three; group by demo URL.
+- **Build-output text pipeline MUST strip inline `<script>` bodies
+  FIRST** (dispatch): the export ships 3 inline scripts (head dark-
+  restore + island loader + hydration bootstrap, 106/135/4917 chars) whose
+  minified bodies contain copy-like fragments that otherwise sit between
+  the band markers and flip document-order assertions (dispatch's
+  "Don't Miss" moved from 489 → 5064 when scripts were left in). Strip
+  `<script[\s\S]*?</script>` before the comment/tag regex.
+- **Image preloads interleave with island content, not just the head**
+  (dispatch): every island SSR `<img>` gets `<link rel="preload"
+  as="image">` (28 for 29 island imgs — same-URL duplicates dedupe,
+  dispatch-21 appears twice as `<img>` but preloads once); static `.astro`
+  imgs (sidebar ads) are NOT preloaded. Assert `rel="preload"` = island
+  imgs − duplicates, and measure the exact href list before writing.
+- **Island props cannot be functions** (dispatch): the React
+  `PostCarousel(renderItem)` became a discriminated union on
+  `kind: 'story'|'video'|'event'` with the row markup switched inside the
+  component — serialisable props only; layout/cycling unchanged. Props
+  JSON appears in the export (`&quot;` scales with it — dispatch: 522)
+  and carries EVERY carousel/grid item, including rows outside the
+  visible window (seeds 27/28/31/32 ship in props but not in any `<img>`).
+- **zod v4 convention:** use `z.email({ message: '…' })` (apps/canter),
+  not the deprecated `z.string().email('…')` — same error message, no
+  deprecation surface.
+- **Apostrophe encodings differ per surface** (dispatch): Astro renders
+  heading TEXT with `&#x27;` (h2 "Don&#x27;t Miss") while island props
+  JSON uses `&#39;` ("Don&#39;t Miss") — count/assert each separately,
+  and decode BOTH in the text pipeline.
+- **Light-first dark restore without clobbering storage** (dispatch):
+  the Navbar declares the read-only restore effect FIRST
+  (`getItem('dispatch-dark') === 'true' → setDark(true)`) and the
+  persist/toggle effect SECOND, so mount writes 'false' transiently then
+  re-runs with the restored value — the test asserting a stored 'true'
+  ends green. Combined with the `<html lang="en">` + inline head script
+  pattern (apps/cura).
+- `new Set(...)` has `.size`, not `.length` — `toHaveLength` fails on it
+  in a build-output assertion (fixed in dispatch's draft before its
+  first run).
