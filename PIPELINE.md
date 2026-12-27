@@ -16581,3 +16581,10 @@ openspec/specs` over the WHOLE directory silently rewrites unrelated
   encoding before asserting it.
 - **Blanca is listed TWICE** (Blog line 247 + Portfolio line 2583) —
   both flipped this run by demo URL; the React repo marks both `[x]`.
+- **Commit the implementation BEFORE the bookkeeping commit** (ivory,
+  process slip): this run pushed `apps/ivory/` + lockfile inside
+  `aac52a6 chore: mark Blanca done … (iteration 198 bookkeeping)`
+  instead of a separate `feat: port ivory …` — the tree, gates and push
+  are all green, but the commit type mislabels 1.4k lines of app code.
+  Pushed history was NOT rewritten (force-push ban); the correct order is
+  claim `[~]` → `spec:` → `feat:` → `chore:` bookkeeping, four commits.
