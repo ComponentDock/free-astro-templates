@@ -1,0 +1,68 @@
+---
+/**
+ * Sidebar — static `.astro`: the gray panel stacks Top Stories, the first
+ * ad, Newest Videos, the square ad and Future Events. Only the three
+ * carousels are islands (`client:load`); the ad blocks are pure markup
+ * with no behaviour, so they ship zero JS.
+ */
+import PostCarousel from './PostCarousel'
+import { adImage, adSquareImage, futureEvents, newestVideos, topStories } from '../data'
+---
+
+<aside class="min-w-0">
+  <div class="rounded-md bg-chip p-6 transition-colors dark:bg-gray-900">
+    <PostCarousel
+      client:load
+      kind="story"
+      title="Top Stories"
+      items={topStories}
+      prevLabel="Previous stories"
+      nextLabel="Next stories"
+    />
+
+    <div class="relative mt-4 mb-12 h-[340px] overflow-hidden rounded-md">
+      <img src={adImage} alt="" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-black/30" aria-hidden="true"></div>
+      <div class="absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 p-8">
+        <span class="font-display text-4xl font-bold text-accent">-15%</span>
+        <a
+          href="#"
+          class="font-display text-sm font-medium uppercase tracking-wide text-white underline underline-offset-4 transition-colors hover:text-accent"
+        >
+          Shop the sale
+        </a>
+      </div>
+    </div>
+
+    <PostCarousel
+      client:load
+      kind="video"
+      title="Newest Videos"
+      items={newestVideos}
+      prevLabel="Previous videos"
+      nextLabel="Next videos"
+    />
+
+    <div class="relative mb-12 aspect-square overflow-hidden rounded-md">
+      <img src={adSquareImage} alt="" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <a
+          href="#"
+          class="font-display text-sm font-medium uppercase tracking-wide text-white underline underline-offset-4 transition-colors hover:text-accent"
+        >
+          Turbulent Mind
+        </a>
+      </div>
+    </div>
+
+    <PostCarousel
+      client:load
+      kind="event"
+      title="Future Events"
+      items={futureEvents}
+      prevLabel="Previous events"
+      nextLabel="Next events"
+    />
+  </div>
+</aside>

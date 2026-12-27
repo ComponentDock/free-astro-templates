@@ -1,0 +1,68 @@
+---
+/**
+ * Footer — static `.astro` chrome (wordmark, six social marks, copyright,
+ * credit line, the dark Subscribe panel) with ONE React island inside:
+ * SubscribeForm (email validation → error/success swap). The only
+ * behaviour the footer itself needs is that form; the social hovers are
+ * pure CSS.
+ *
+ * The copyright line adapts the reference's own pipeline credit to this
+ * repo's chrome ("… made with ♥ by Free Astro Template"); the separate
+ * credit line links the marketplace, per the binding rules.
+ */
+import BrandIcon from './BrandIcon.astro'
+import SubscribeForm from './SubscribeForm'
+
+const socials = [
+  { name: 'facebook', label: 'Facebook' },
+  { name: 'twitter', label: 'Twitter' },
+  { name: 'pinterest', label: 'Pinterest' },
+  { name: 'vimeo', label: 'Vimeo' },
+  { name: 'instagram', label: 'Instagram' },
+  { name: 'google', label: 'Google+' },
+] as const
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-dark transition-colors dark:bg-black">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[2fr_1fr] lg:px-16">
+    <div>
+      <a
+        href="#home"
+        class="font-display text-xl font-bold uppercase tracking-[0.075em] text-white"
+      >
+        dispatch
+      </a>
+      <ul class="mt-8 flex flex-wrap items-center gap-3">
+        {socials.map((social) => (
+          <li>
+            <a
+              href="#"
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10 font-display text-xs font-medium text-white/10">
+        Copyright © {year} All rights reserved | This template is made with ♥ by Free Astro Template
+      </p>
+    </div>
+    <div class="rounded-md bg-ink p-8 dark:bg-gray-900">
+      <h2 class="mb-4 font-display text-lg font-bold text-white">Subscribe</h2>
+      <p class="mb-6 font-display text-sm font-medium text-white/40">
+        Get the latest dispatches straight to your inbox.
+      </p>
+      <SubscribeForm client:load />
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,75 @@
+---
+/**
+ * Page shell — ONE Google Fonts link (Ubuntu display + Work Sans body,
+ * the reference's two families), the static document title and the
+ * section composition. The page ships the reference's default state:
+ * light theme, transparent (unscrolled) header, closed menus, slide 1
+ * visible, every grid on its "all" filter with no "more" row open,
+ * playlist row 1 active, carousels on their first window, untouched
+ * subscribe forms.
+ *
+ * An inline head script applies a STORED dark choice before first paint
+ * (`dispatch-dark` in localStorage) — the export itself stays light,
+ * matching the reference's default; the Navbar island restores the same
+ * choice on mount so hydration agrees with the emitted HTML.
+ *
+ * TEN React islands ship (all `client:load`): Navbar (scroll background
+ * + dark flip + mobile drawer), HeroSlider (autoplay + arrows + dots),
+ * TaggedGrid ×2 (pill filter + "more"), VideoSection (active playlist
+ * row), LatestArticles (filter + Load More), PostCarousel ×3 (story /
+ * video / event windows) and SubscribeForm (footer validation).
+ * Sidebar.astro's ad blocks and Footer.astro's chrome are static — the
+ * reference wires no other JS (hover states are pure CSS), so islanding
+ * them would ship JS the design does not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import HeroSlider from '../components/HeroSlider'
+import TaggedGrid from '../components/TaggedGrid'
+import VideoSection from '../components/VideoSection'
+import LatestArticles from '../components/LatestArticles'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+import { dontMissArticles, trendingArticles } from '../data'
+
+const title = 'Dispatch — Magazine & Lifestyle Blog'
+const description =
+  'Dispatch — a magazine and lifestyle blog template with a cinematic hero slider, tagged article grids, a dark video playlist, a carousels sidebar and a subscribe footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Work+Sans:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <script is:inline>
+      if (localStorage.getItem('dispatch-dark') === 'true') {
+        document.documentElement.classList.add('dark')
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-page font-sans text-muted transition-colors dark:bg-gray-950 dark:text-gray-300">
+    <Navbar client:load />
+    <HeroSlider client:load />
+    <main class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+      <div class="grid gap-14 py-16 lg:grid-cols-[3fr_1fr] lg:gap-12">
+        <div class="min-w-0">
+          <TaggedGrid client:load title="Don't Miss" articles={dontMissArticles} />
+          <TaggedGrid client:load title="What's Trending" articles={trendingArticles} />
+          <VideoSection client:load />
+          <LatestArticles client:load />
+        </div>
+        <Sidebar />
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
