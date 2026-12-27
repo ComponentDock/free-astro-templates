@@ -239,7 +239,7 @@
 
 ## Blog (60)
 
-- [ ] **Andrea** — [colorlib](https://colorlib.com/wp/template/andrea/) · [react demo](https://componentdock-demo-memoir.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/andrea-free-template.jpg)
+- [~] **Andrea** — [colorlib](https://colorlib.com/wp/template/andrea/) · [react demo](https://componentdock-demo-memoir.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/andrea-free-template.jpg)
 - [ ] **Article** — [colorlib](https://colorlib.com/wp/template/article/) · [react demo](https://componentdock-demo-feature.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/article-free-template.jpg)
 - [ ] **Avision** — [colorlib](https://colorlib.com/wp/template/avision/) · [react demo](https://componentdock-demo-dispatch.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/avision-free-template.jpg)
 - [ ] **Axole** — [colorlib](https://colorlib.com/wp/template/axole/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/axole-website-template.jpg) · [react demo](https://componentdock-demo-inkwell.surge.sh)
@@ -331,7 +331,7 @@
 - [ ] **Aid** — [colorlib](https://colorlib.com/wp/template/aid/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/aid-free-template.jpg) · [react demo](https://componentdock-demo-succor.surge.sh)
 - [ ] **Allfood** — [colorlib](https://colorlib.com/wp/template/allfood/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/allfood-free-template.jpg) · [react demo](https://componentdock-demo-bistro.surge.sh)
 - [ ] **Amor** — [colorlib](https://colorlib.com/wp/template/amor/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/amor-free-template.jpg) · [react demo](https://componentdock-demo-caritas.surge.sh)
-- [ ] **Andrea** — [colorlib](https://colorlib.com/wp/template/andrea/) · [react demo](https://componentdock-demo-memoir.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/andrea-free-template.jpg)
+- [~] **Andrea** — [colorlib](https://colorlib.com/wp/template/andrea/) · [react demo](https://componentdock-demo-memoir.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/andrea-free-template.jpg)
 - [ ] **Apart** — [colorlib](https://colorlib.com/wp/template/apart/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/apart-free-template.jpg) · [react demo](https://componentdock-demo-dwell.surge.sh)
 - [ ] **Appetizer** — [colorlib](https://colorlib.com/wp/template/appetizer/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/appetizer-free-template.jpg) · [react demo](https://componentdock-demo-palate.surge.sh)
 - [x] **Appli** — [colorlib](https://colorlib.com/wp/template/appli/) · [react demo](https://componentdock-demo-knotly.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/appli-free-template.jpg)
@@ -1774,7 +1774,7 @@
 ## Fashion (43)
 
 - [ ] **Akame** — [colorlib](https://colorlib.com/wp/template/akame/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/akame-free-template.jpg) · [react demo](https://componentdock-demo-shearglow.surge.sh)
-- [ ] **Andrea** — [colorlib](https://colorlib.com/wp/template/andrea/) · [react demo](https://componentdock-demo-memoir.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/andrea-free-template.jpg)
+- [~] **Andrea** — [colorlib](https://colorlib.com/wp/template/andrea/) · [react demo](https://componentdock-demo-memoir.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/andrea-free-template.jpg)
 - [ ] **Aroma** — [colorlib](https://colorlib.com/wp/template/aroma/) · [react demo](https://componentdock-demo-fragrance.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/aroma-free-template.jpg)
 - [ ] **Ashion** — [colorlib](https://colorlib.com/wp/template/ashion/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/ashion-free-template.jpg) · [react demo](https://componentdock-demo-atelier.surge.sh)
 - [ ] **Blog Wordpress Themes** — [colorlib](https://colorlib.com/wp/template/blog-wordpress-themes/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/blog-templates.jpg) · [react demo](https://componentdock-demo-marginalia.surge.sh)
