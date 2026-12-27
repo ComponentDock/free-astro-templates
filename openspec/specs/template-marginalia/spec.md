@@ -98,7 +98,10 @@ copied).
     the build-output test (see docs/verification.md).
 
 Marginalia lives in `apps/marginalia` and uses the shared
-`@free-astro-templates/ui` package (`cn`).
+`@free-astro-templates/ui` package — its `tokens.css` design-token base
+is imported by `src/styles/global.css` (the app's `@theme` overrides
+land after it). Conditional classes in the static bands use Astro's
+`class:list`, so no class-merging helper is needed.
 
 ## Requirements
 
@@ -259,45 +262,45 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] Spec validated — `npx openspec validate --specs` passes (0 failed)
-- [ ] App renders all sections 1:1 in the order above (navbar → hero →
+- [x] Spec validated — `npx openspec validate --specs` passes (0 failed)
+- [x] App renders all sections 1:1 in the order above (navbar → hero →
       blog feed → share rail → footer), composed as banner / main /
       contentinfo with `<title>Marginalia — Blog Template</title>`
-- [ ] Design tokens match the reference: near-black `#141414` header/
+- [x] Design tokens match the reference: near-black `#141414` header/
       hero overlay/footer, white content bg, `#222222` text, `#9b9b9b`
       meta, `#6b6b6b` excerpts; thin sans logo/headlines, italic serif
       accent word (Playfair Display italic), uppercase small meta;
       alternating card layout
-- [ ] Fonts (Montserrat + Playfair Display) loaded via Google Fonts
+- [x] Fonts (Montserrat + Playfair Display) loaded via Google Fonts
       `<link>`; no font or image assets copied from the original
-- [ ] All images are seeded picsum placeholders
+- [x] All images are seeded picsum placeholders
       (`picsum.photos/seed/marginalia-<n>/<w>/<h>`)
-- [ ] Static-first: exactly ONE React island (`Navbar`, `client:load`);
+- [x] Static-first: exactly ONE React island (`Navbar`, `client:load`);
       every other band is `.astro`
-- [ ] `npx astro check` clean for this app (0 errors / 0 warnings / 0
+- [x] `npx astro check` clean for this app (0 errors / 0 warnings / 0
       hints)
-- [ ] `npx eslint .` exit 0
-- [ ] `npx vitest run` all green with 100% statements/branches/
+- [x] `npx eslint .` exit 0
+- [x] `npx vitest run` all green with 100% statements/branches/
       functions/lines (`.astro` files excluded from coverage — verified
       by `astro check` + the build-output test instead)
-- [ ] `npm run build` succeeds and emits `apps/marginalia/dist/index.html`
-- [ ] Footer credits Component Dock with a link to
+- [x] `npm run build` succeeds and emits `apps/marginalia/dist/index.html`
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the
       commit
-- [ ] Navbar — search trigger left, centered "Marginalia", hamburger +
+- [x] Navbar — search trigger left, centered "Marginalia", hamburger +
       dark toggle right; search overlay and mobile menu open/close
       (island tests)
-- [ ] Hero — level-1 heading with the italic-serif accent word over a
+- [x] Hero — level-1 heading with the italic-serif accent word over a
       full-bleed photo with overlay, no CTA
-- [ ] Blog feed — uppercase meta row (author · date), bold title,
+- [x] Blog feed — uppercase meta row (author · date), bold title,
       excerpt, uppercase tags, speech-bubble comments count, alternating
       photo side
-- [ ] Share rail — fixed vertical social icon links with aria-labels
+- [x] Share rail — fixed vertical social icon links with aria-labels
       plus back-to-top
-- [ ] Footer — site name, nav links, social icons, copyright line
-- [ ] PR/commit text records: source template (ColorLib "Blog Wordpress
+- [x] Footer — site name, nav links, social icons, copyright line
+- [x] PR/commit text records: source template (ColorLib "Blog Wordpress
       Themes" roundup entry), preview URL unreachable (404; screenshot
       only, depicting the featured "Jevelin" theme recreated under the
       new name), design tokens used, what differs (name, placeholder

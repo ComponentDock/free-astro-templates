@@ -98,21 +98,77 @@
   iteration 191 = `apps/wedlock`; iteration 192 = `apps/shanti`;
   iteration 193 = `apps/memoir`; iteration 194 = `apps/feature`;
   iteration 195 = `apps/dispatch`; iteration 196 = `apps/inkwell`;
-  iteration 197 = `apps/gazette`; iteration 198 = `apps/ivory`.
-- **Current template:** `apps/ivory` — DONE and marked `[x]` in
-  TEMPLATES.md. TWO lines flipped (both Blanca, one demo URL — grouped by
-  `componentdock-demo-ivory.surge.sh`, never by name): line 247 (Blog) and
-  line 2583 (Portfolio).
-- **Next up (first `- [ ]`s):** 1. **Blog Wordpress Themes** →
-  `marginalia` (react demo: componentdock-demo-marginalia.surge.sh; line
-  248 — source appears FIVE times in TEMPLATES.md, flip every line
-  sharing the demo URL), 2. **Blogger** → `quill`
-  (componentdock-demo-quill.surge.sh; line 249), 3. **Bona** → `morsel`
-  (componentdock-demo-morsel.surge.sh; line 250)
+  iteration 197 = `apps/gazette`; iteration 198 = `apps/ivory`;
+  iteration 199 = `apps/marginalia`.
+- **Current template:** `apps/marginalia` — DONE and marked `[x]` in
+  TEMPLATES.md. FIVE lines flipped (all "Blog Wordpress Themes", one demo
+  URL — grouped by `componentdock-demo-marginalia.surge.sh`, never by
+  name): lines 248, 351, 1780, 1852, 2519 (the React repo marks the
+  same five `[x]`).
+- **Next up (first `- [ ]`s):** 1. **Blogger** →
+  `quill` (componentdock-demo-quill.surge.sh; line 249), 2. **Bona** →
+  `morsel` (componentdock-demo-morsel.surge.sh; line 250), 3. **Bounty**
+  → `trove` (componentdock-demo-trove.surge.sh; line 251)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-27, iteration 198 — `apps/ivory`)
+## Last gates (measured 2026-12-27, iteration 199 — `apps/marginalia`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+tree, run as a background process, **GATE_EXIT=0**, 18:53:25 → 19:50:00
+= **56.6 min** (tests 19:40:37 → 19:49:57, vitest `Duration 539.88s`);
+ONE attempt, started after all edits (prettier included) — no mid-gate
+file changes:
+
+- `astro check`: **200 apps × 0 errors / 0 warnings / 0 hints** (200
+  `Result (N files)` blocks; counts from the gate log: 200 × `0 errors`,
+  200 × `0 warnings`, 200 × `0 hints`, zero non-zero diagnostics;
+  marginalia `Result (15 files)` 0/0/0 at 19:11:00; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check).
+- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line, the
+  run continued straight to build; `grep -ci 'problem\|error\b'` over the
+  gate log = 0).
+- `npm run build`: exit 0, **200 apps built** (200 `1 page(s) built`),
+  marginalia built inside the gate at 19:35:32 → `dist/index.html`
+  22,876 B.
+- `vitest run`: **856 files, 4323/4323 passed**, coverage **100%** —
+  statements 9850/9850, branches 4127/4127, functions 4232/4232, lines
+  9095/9095, "No files with missing coverage" / **736 files fully
+  covered** (1 empty file skipped).
+
+Scoped check (`npx vitest run apps/marginalia
+--coverage.include='apps/marginalia/src/**'`) re-run on the FINAL tree
+after the gate: **2 files, 15/15 tests** — 6 Navbar (search trigger +
+centered wordmark + burger `aria-expanded`, search overlay open/close,
+mobile menu open/close incl. close-on-link, dark flip + persistence,
+persisted-preference restore) + 9 build-output; scoped coverage **2
+files (`data.ts`, `Navbar.tsx`), 100% ×4** (25/25 stmts, 16/16
+branches, 11/11 funcs, 23/23 lines, "No files with missing coverage").
+Every build-output needle was pre-measured against the real `dist/` with
+the scratch `marginalia_needles.mjs` before the file was written; the
+suite passed on its first execution.
+
+Spec `openspec/specs/template-marginalia/spec.md` = **8 requirements /
+12 scenarios / 18-item checklist all ticked**; `npx openspec validate
+--specs` = **200 passed / 0 failed**; `npx prettier --check
+apps/marginalia openspec/specs/template-marginalia` clean (Prettier
+reformatted `PostCard.astro` after the first build — the export needles
+were re-measured after the rebuild and all counts held); provenance
+sweeps (`grep -ric 'colorlib'` over `apps/marginalia` src + configs = 0
+hits, filename sweep = 0 files; `jevelin`/`shufflehound` = 0 in src;
+`Free React Templates` = 0 in the export); lockfile registers the
+workspace (`npm install` added the app to `package-lock.json`).
+Island split: exactly ONE `client:load` island (`Navbar` — search
+overlay + burger + dark flip with the light-first restore pattern) —
+dist: 1 `<astro-island`, 1 `client="load"`; Hero, BlogFeed, PostCard,
+ShareRail, Footer, BrandIcon and Icon are static `.astro`. The search
+strip and the mobile panel are island state and ship collapsed
+(`aria-label="Search"`, `placeholder="Search..."`, `aria-label="Mobile"`
+= 0 in the export; asserted in `Navbar.test.tsx` instead). Export: 5
+picsum occurrences (hero 1 + posts 4) — the island renders no `<img>`,
+so there is no preload inflation this time.
+
+## Previous gates (measured 2026-12-27, iteration 198 — `apps/ivory`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 tree, run as a background process, **GATE_EXIT=0**, 16:33:56 → 17:27:08
@@ -16195,17 +16251,21 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Blog Wordpress Themes** → `apps/marginalia` (react demo: componentdock-demo-marginalia.surge.sh; line 248 — the source appears FIVE times in TEMPLATES.md; flip every line that shares the demo URL)
-2. **Blogger** → `apps/quill` (react demo: componentdock-demo-quill.surge.sh; line 249)
-3. **Bona** → `apps/morsel` (react demo: componentdock-demo-morsel.surge.sh; line 250)
+1. **Blogger** → `apps/quill` (react demo: componentdock-demo-quill.surge.sh; line 249)
+2. **Bona** → `apps/morsel` (react demo: componentdock-demo-morsel.surge.sh; line 250)
+3. **Bounty** → `apps/trove` (react demo: componentdock-demo-trove.surge.sh; line 251)
 
-2,459 entries not started (README status: total 2928 · done 469 ·
-wip 0 · todo 2459 — measured from `node scripts/readme-status.mjs`
-after marking Blanca (ivory) done — TWO lines flipped this time, line
-247 (Blog) and line 2583 (Portfolio): the same source URL AND the same
-react demo `componentdock-demo-ivory.surge.sh`, so the demo-URL grouping
-flipped both; the React repo marks both `[x]`. The previous run's
-ONE-line flip was Balita (gazette): a single source entry behind a single
+2,454 entries not started (README status: total 2928 · done 474 ·
+wip 0 · todo 2454 — measured from `node scripts/readme-status.mjs`
+after marking Blog Wordpress Themes (marginalia) done — FIVE lines
+flipped this time (lines 248, 351, 1780, 1852, 2519): the same react
+demo `componentdock-demo-marginalia.surge.sh`, so the demo-URL grouping
+flipped all five; the React repo marks the same five `[x]`. The previous
+run's TWO-line flip was Blanca (ivory): lines 247 (Blog) and 2583
+(Portfolio), the same source URL AND the same react demo
+`componentdock-demo-ivory.surge.sh`, so the demo-URL grouping
+flipped both; the React repo marks both `[x]`. The run before that was
+the ONE-line flip of Balita (gazette): a single source entry behind a single
 demo URL so the grouping was a no-op; the run before that was Axole
 (inkwell): "Axole" ×3 (lines 245, 552, 2462: same source URL AND same
 react demo URL) plus line 1503 "Contact Form V11", a different source
@@ -16588,3 +16648,14 @@ openspec/specs` over the WHOLE directory silently rewrites unrelated
   are all green, but the commit type mislabels 1.4k lines of app code.
   Pushed history was NOT rewritten (force-push ban); the correct order is
   claim `[~]` → `spec:` → `feat:` → `chore:` bookkeeping, four commits.
+- **Blog Wordpress Themes is listed FIVE TIMES** (lines 248, 351, 1780,
+  1852, 2519 — one demo URL `componentdock-demo-marginalia.surge.sh`):
+  all five flipped `[~]` → `[x]` this run by demo-URL grouping, matching
+  the React repo's five `[x]`.
+- **Re-measure export needles after ANY prettier pass on a built app**
+  (marginalia): `npx prettier --write apps/<name>` reformatted
+  `PostCard.astro` after the first `astro build`, and a rebuild can
+  change whitespace in the export — re-run the scratch census
+  (`marginalia_needles.mjs` pattern) before trusting
+  `build-output.test.ts` (all counts held here, but the check is
+  mandatory: a reflow can split a `>text<` needle).
