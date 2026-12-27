@@ -1,0 +1,111 @@
+---
+/**
+ * Footer — the light-grey three-column band (Navigational / Recent Post /
+ * Tags) with the paraphrased copyright bar. The credit line links
+ * Component Dock (attribution chrome, see docs/conventions.md); the
+ * `{' '}` expression preserves the space before the link (Astro trims
+ * the whitespace that ends a line before an element). Static `.astro`.
+ */
+import Icon from './Icon.astro'
+import { tagPaths } from './glyphs'
+
+const year = new Date().getFullYear()
+
+const navLinks = ['Home', 'About Me', 'Blog', 'Travel', 'Lifestyle', 'Fashion', 'Health'] as const
+
+const footerPosts = [
+  { title: 'The Most Popular Leg Workout for Women', date: '22 Jan, 2017' },
+  { title: 'Popular Lifestyle with Fashion & Modeling', date: '20 Jan, 2017' },
+  { title: 'Video Post Travel with my Friends', date: '21 Jan, 2017' },
+  { title: '7 Tricks of Skateboarding For A Beginner', date: '19 Jan, 2017' },
+] as const
+
+const tags = [
+  'Modeling',
+  'Fashion',
+  'Life',
+  'Blog',
+  'Workout',
+  'Vacation',
+  'Travel',
+  'Exercise',
+  'Health',
+  'News',
+  'Model',
+  'Women',
+  'Animals',
+  'Nature',
+  'Art',
+  'Sea',
+  'Ocean',
+  'Office',
+  'Home',
+] as const
+---
+
+<footer class="bg-footer-100 py-28 dark:bg-gray-900">
+  <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+    <div class="grid gap-12 md:grid-cols-3">
+      <div>
+        <h3 class="mb-6 font-serif text-xl italic text-ink-heading dark:text-gray-100">
+          Navigational
+        </h3>
+        <ul class="space-y-3">
+          {navLinks.map((label) => (
+            <li>
+              <a
+                href="#"
+                class="text-ink-body transition-colors hover:text-brand-500 dark:text-gray-300"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-6 font-serif text-xl italic text-ink-heading dark:text-gray-100">
+          Recent Post
+        </h3>
+        <ul class="space-y-6">
+          {footerPosts.map((post) => (
+            <li>
+              <p class="text-[13px] text-gray-500">{post.date}</p>
+              <a
+                href="#"
+                class="font-serif text-ink-heading italic transition-colors hover:text-brand-500 dark:text-gray-100"
+              >
+                {post.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-6 font-serif text-xl italic text-ink-heading dark:text-gray-100">Tags</h3>
+        <ul class="flex flex-wrap gap-x-5 gap-y-3">
+          {tags.map((tag) => (
+            <li>
+              <a
+                href="#"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink-heading uppercase transition-colors hover:text-brand-500 dark:text-gray-100"
+              >
+                <Icon entries={tagPaths} class="h-3.5 w-3.5 text-brand-500" />
+                {tag}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="mt-16 border-t border-line-300 pt-8 text-center text-sm text-gray-500 dark:border-gray-700">
+      Copyright © {year} All rights reserved | Made with ♥ by{' '}
+      <a
+        href="https://www.componentdock.com/"
+        class="text-brand-500 underline-offset-4 hover:underline"
+      >
+        Component Dock
+      </a>
+    </div>
+  </div>
+</footer>

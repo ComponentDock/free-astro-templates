@@ -1,0 +1,204 @@
+---
+/**
+ * BlogList — the four static entries of the content column (no JS: hover
+ * states are pure CSS). Entry 1's two-image gallery is the ONE interactive
+ * piece and ships as the GalleryCarousel island inside the card; entries
+ * 2–3 carry single covers, entry 4 the video placeholder. Share rail,
+ * category row, meta row, drop-cap body and Continue Reading follow the
+ * reference 1:1.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+import GalleryCarousel from './GalleryCarousel'
+import { calendarPaths, messageCirclePaths, playPaths, share2Paths, userPaths } from './glyphs'
+
+const shareRail = [
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'Twitter', name: 'twitter' },
+  { label: 'Google', name: 'google' },
+] as const
+
+const entries = [
+  {
+    seed: 'feature-blog-1',
+    categories: ['Health', 'Workout'],
+    title: 'The Most Popular Leg Workout for Women',
+    date: 'January 21, 2017',
+    media: 'gallery',
+    body: 'full',
+  },
+  {
+    seed: 'feature-blog-2',
+    categories: ['Fashion', 'Lifestyle'],
+    title: 'Popular Lifestyle with Fashion & Modeling',
+    date: 'January 18, 2017',
+    media: 'image',
+    body: 'short',
+  },
+  {
+    seed: 'feature-blog-3',
+    categories: ['Model', 'Fashion'],
+    title: 'Fashion & Modeling',
+    date: 'January 15, 2017',
+    media: 'image',
+    body: 'short',
+  },
+  {
+    seed: 'feature-blog-4',
+    categories: ['Lifestyle', 'Travel'],
+    title: 'Video Post Travel with my Friends',
+    date: 'January 12, 2017',
+    media: 'video',
+    body: 'short',
+  },
+] as const
+---
+
+<div>
+  {entries.map((entry) => (
+    <article class="mb-16 border-b border-line-300 pb-12 last:border-b-0">
+      <div class="relative bg-card-100 py-8 dark:bg-gray-900">
+        <ul
+          aria-label="Share"
+          class="absolute top-0 -left-10 hidden flex-col items-center gap-3 md:flex"
+        >
+          <li>
+            <a
+              href="#"
+              aria-label="Share"
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-body shadow transition-colors hover:text-brand-500 dark:bg-gray-800 dark:text-gray-200"
+            >
+              <Icon entries={share2Paths} class="h-4 w-4" />
+            </a>
+          </li>
+          {shareRail.map((social) => (
+            <li>
+              <a
+                href="#"
+                aria-label={social.label}
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-body shadow transition-colors hover:text-brand-500 dark:bg-gray-800 dark:text-gray-200"
+              >
+                <BrandIcon name={social.name} class="h-4 w-4" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p class="mb-5 text-center font-serif text-[13px] font-semibold tracking-[0.3em] text-brand-500 uppercase">
+          {entry.categories.map((category, index) => (
+            <span>
+              {index > 0 && <span class="mx-2 text-ink-body"> | </span>}
+              <a href="#" class="transition-colors hover:text-brand-600">
+                {category}
+              </a>
+            </span>
+          ))}
+        </p>
+        <h2 class="mb-8 text-center font-serif text-[28px] italic text-ink-heading dark:text-gray-100">
+          <a href="#" class="transition-colors hover:text-brand-500">
+            {entry.title}
+          </a>
+        </h2>
+
+        {entry.media === 'gallery' ? (
+          <GalleryCarousel client:load />
+        ) : entry.media === 'video' ? (
+          <div class="relative h-[300px] md:h-[400px]">
+            <img
+              src={`https://picsum.photos/seed/${entry.seed}/900/400`}
+              alt=""
+              class="h-full w-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black/50 transition-colors duration-300 hover:bg-black/70"
+              aria-hidden="true"
+            />
+            <button
+              type="button"
+              aria-label="Play video"
+              class="absolute top-1/2 left-1/2 flex h-[90px] w-[90px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-500 text-white transition-transform hover:scale-110"
+            >
+              <Icon entries={playPaths} class="h-8 w-8" fill />
+            </button>
+          </div>
+        ) : (
+          <a href="#" class="block">
+            <img
+              src={`https://picsum.photos/seed/${entry.seed}/900/400`}
+              alt={entry.title}
+              loading="lazy"
+              class="h-[400px] w-full object-cover"
+            />
+          </a>
+        )}
+
+        <p class="my-5 text-center font-serif text-[13px] tracking-[0.16em] text-gray-500 uppercase">
+          <a href="#" class="inline-flex items-center gap-2 transition-colors hover:text-brand-500">
+            <Icon entries={calendarPaths} class="h-4 w-4" />
+            {entry.date}
+          </a>
+          <span class="mx-2">|</span>
+          <a href="#" class="inline-flex items-center gap-2 transition-colors hover:text-brand-500">
+            <Icon entries={userPaths} class="h-4 w-4" />
+            By Stephy
+          </a>
+          <span class="mx-2">|</span>
+          <a href="#" class="inline-flex items-center gap-2 transition-colors hover:text-brand-500">
+            <Icon entries={messageCirclePaths} class="h-4 w-4" />5 Comments
+          </a>
+        </p>
+
+        {entry.body === 'full' ? (
+          <div class="mb-16 text-ink-body">
+            <p class="first-letter:float-left first-letter:mr-4 first-letter:[font-family:Georgia,serif] first-letter:text-[110px] first-letter:leading-[90px] first-letter:text-black dark:first-letter:text-white">
+              Far far away, behind the word mountains, far from the countries Vokalia and
+              Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right
+              at the coast of the Semantics, a large language ocean. A small river named Duden flows
+              by their place and supplies it with the necessary regelialia.
+            </p>
+            <blockquote class="my-8 ml-12 font-serif italic text-ink-body">
+              A small river named Duden flows by their place and supplies it with the necessary
+              regelialia. It is a paradisematic country, in which roasted parts of sentences fly
+              into your mouth.
+            </blockquote>
+            <ol class="list-decimal space-y-2 pl-8">
+              <li>
+                When she reached the first hills of the Italic Mountains, she had a last view back
+                on the skyline of her hometown Bookmarksgrove.
+              </li>
+              <li>It is a paradisematic country, in which roasted parts of sentences fly.</li>
+            </ol>
+            <ul class="mt-4 list-disc space-y-2 pl-8">
+              <li>
+                When she reached the first hills of the Italic Mountains, she had a last view back
+                on the skyline of her hometown Bookmarksgrove.
+              </li>
+              <li>It is a paradisematic country, in which roasted parts of sentences fly.</li>
+            </ul>
+            <a
+              href="#"
+              class="mt-8 inline-block px-[30px] py-[10px] font-serif text-ink-heading italic transition-colors hover:text-brand-500 dark:text-gray-100"
+            >
+              Continue Reading
+            </a>
+          </div>
+        ) : (
+          <div class="mb-16 text-ink-body">
+            <p>
+              On her way she met a copy. The copy warned the Little Blind Text, that where it came
+              from it would have been rewritten a thousand times and everything that was left from
+              its origin would be the word &quot;and&quot;. But nothing the copy said could convince
+              her and so it didn&apos;t take long until a few insidious Copy Writers ambushed her.
+            </p>
+            <a
+              href="#"
+              class="mt-8 inline-block px-[30px] py-[10px] font-serif text-ink-heading italic transition-colors hover:text-brand-500 dark:text-gray-100"
+            >
+              Continue Reading
+            </a>
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</div>

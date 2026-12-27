@@ -1,0 +1,42 @@
+---
+/**
+ * Icon — renders a lucide geometry (paths / rect / circle) as an inline SVG.
+ * Static `.astro` markup; no JS. Geometries are extracted from the reference
+ * repo's lucide-react icon modules (v1.48.0) and shared with the islands
+ * through `glyphs.ts`. The static bands need calendar / user /
+ * message-circle / share-2 / play (blog entries), search / folder / tag /
+ * calendar / play (sidebar widgets) and tag (footer).
+ */
+import type { GlyphEntry } from './glyphs'
+
+interface Props {
+  entries: readonly GlyphEntry[]
+  class?: string
+  strokeWidth?: number
+  fill?: boolean
+}
+
+const { entries, class: className = 'h-5 w-5', strokeWidth = 2, fill = false } = Astro.props
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill={fill ? 'currentColor' : 'none'}
+  stroke={fill ? 'none' : 'currentColor'}
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {entries.map((entry) =>
+    'd' in entry ? (
+      <path d={entry.d}></path>
+    ) : entry.tag === 'rect' ? (
+      <rect {...entry.attrs}></rect>
+    ) : (
+      <circle {...entry.attrs}></circle>
+    ),
+  )}
+</svg>

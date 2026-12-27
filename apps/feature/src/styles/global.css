@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Shared components in packages/ui are outside this app's source tree, so their
+   classes must be registered explicitly (Tailwind 4 auto-detection only scans
+   from this stylesheet's project root). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode — REAL in this design: the Navbar island toggles the
+   `.dark` class on <html>, so every `dark:` variant in the markup fires. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `static` so every declared token ships in the built stylesheet even when no
+   class references it (Tailwind 4 prunes those) — the build test asserts the
+   orange palette.
+
+   This design's palette is re-declared 1:1 from the reference stylesheet:
+   brand orange #f6490d (links, active nav, hero badge, pagination, buttons,
+   sidebar underline) with hover shades #f75b26 / #dd3f08, gold #f7af1d accent,
+   body #333333, headings #4d4d4d, nav rgba(0,0,0,0.7), meta #808080,
+   surfaces #fff / #fafafa / #f6f6f6, borders #e6e6e6 / #d9d9d9 / #b3b3b3,
+   overlays rgba(0,0,0,0.1 / 0.3 / 0.5 / 0.7).
+
+   Declared AFTER the shared tokens.css import, so later @theme wins: the
+   shared Inter font stack is replaced by Open Sans (the shared indigo primary
+   scale is unused by this design and gets pruned from the built CSS). */
+@theme static {
+  --color-brand-400: #f75b26;
+  --color-brand-500: #f6490d;
+  --color-brand-600: #dd3f08;
+  --color-gold-400: #f7af1d;
+
+  --color-ink-body: #333333;
+  --color-ink-heading: #4d4d4d;
+  --color-ink-soft: rgba(0, 0, 0, 0.7);
+  --color-meta-500: #808080;
+
+  --color-card-100: #fafafa;
+  --color-footer-100: #f6f6f6;
+
+  --color-line-300: #e6e6e6;
+  --color-line-dash: #d9d9d9;
+  --color-line-page: #b3b3b3;
+
+  /* Grand Hotel (logo), Lora (headings), Open Sans (body), Fira Sans
+     (hero badge numbers) — Google Fonts via the page's single <link>. */
+  --font-display: 'Grand Hotel', cursive;
+  --font-serif: 'Lora', ui-serif, Georgia, serif;
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-numeral: 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #333333;
+  }
+  ::selection {
+    background: #f6490d;
+    color: #fff;
+  }
+}

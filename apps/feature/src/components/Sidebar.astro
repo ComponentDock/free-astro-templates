@@ -1,0 +1,278 @@
+---
+/**
+ * Sidebar — the widget column as static `.astro` markup (search, About Me,
+ * Recent Post, Categories, Video Post, Tags, Gallery, Blockquote,
+ * Paragraph), with ONE island at the bottom: Subscribe (newsletter form
+ * validation). Hover states are pure CSS; the reference wires no other JS
+ * to this column.
+ */
+import Icon from './Icon.astro'
+import BrandIcon from './BrandIcon.astro'
+import Subscribe from './Subscribe'
+import { calendarPaths, folderPaths, playPaths, searchPaths, tagPaths } from './glyphs'
+
+const tags = [
+  'Modeling',
+  'Fashion',
+  'Life',
+  'Blog',
+  'Workout',
+  'Vacation',
+  'Travel',
+  'Exercise',
+  'Health',
+  'News',
+  'Model',
+  'Women',
+  'Animals',
+  'Nature',
+  'Art',
+  'Sea',
+  'Ocean',
+  'Office',
+  'Home',
+] as const
+
+const recentPosts = [
+  {
+    seed: 'feature-recent-1',
+    title: 'The Most Popular Leg Workout for Women',
+    date: 'January 21, 2018',
+  },
+  {
+    seed: 'feature-recent-2',
+    title: 'Popular Lifestyle with Fashion & Modeling',
+    date: 'January 19, 2018',
+  },
+  {
+    seed: 'feature-recent-3',
+    title: 'Video Post Travel with my Friends',
+    date: 'January 17, 2018',
+  },
+  {
+    seed: 'feature-recent-4',
+    title: '7 Tricks of Skateboarding For A Beginner',
+    date: 'January 15, 2018',
+  },
+] as const
+
+const categories = ['Blog', 'Lifestyle', 'Travel', 'Fashion'] as const
+
+const aboutSocials = [
+  { label: 'Facebook', name: 'facebook' },
+  { label: 'Twitter', name: 'twitter' },
+  { label: 'Instagram', name: 'instagram' },
+  { label: 'Google', name: 'google' },
+] as const
+
+const gallerySeeds = [
+  'feature-gal-1',
+  'feature-gal-2',
+  'feature-gal-3',
+  'feature-gal-4',
+  'feature-gal-5',
+  'feature-gal-6',
+  'feature-gal-7',
+  'feature-gal-8',
+] as const
+---
+
+<aside class="min-w-0">
+  {/* Search */}
+  <div class="mb-20 bg-card-100 p-8 dark:bg-gray-900">
+    <form role="search" class="relative">
+      <label for="feature-search" class="sr-only">
+        Search
+      </label>
+      <input
+        id="feature-search"
+        type="text"
+        placeholder="Enter any key to search..."
+        class="w-full border-2 border-white bg-white py-3 pr-16 pl-4 text-lg outline-none transition-colors focus:border-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+      />
+      <button
+        type="submit"
+        aria-label="Search"
+        class="absolute top-0 right-0 flex h-full w-12 items-center justify-center bg-brand-500 text-white transition-colors hover:bg-brand-600"
+      >
+        <Icon entries={searchPaths} class="h-5 w-5" />
+      </button>
+    </form>
+  </div>
+
+  {/* About Me */}
+  <div class="mb-20">
+    <h3 class="mb-8 text-center font-serif text-xl italic text-ink-heading after:mx-auto after:mt-[15px] after:block after:h-[2px] after:w-[50px] after:bg-brand-500 dark:text-gray-100">
+      About Me
+    </h3>
+    <img
+      src="https://picsum.photos/seed/feature-about/350/350"
+      alt="Steph"
+      loading="lazy"
+      class="h-[350px] w-full object-cover"
+    />
+    <p class="mt-6 text-center text-ink-body">
+      Hi! My Name is <strong>Steph</strong> — a lifestyle writer sharing stories about fashion,
+      travel and everyday inspiration.
+    </p>
+    <ul class="mt-6 flex items-center justify-center gap-4">
+      {aboutSocials.map((social) => (
+        <li>
+          <a
+            href="#"
+            aria-label={social.label}
+            class="text-brand-500 transition-colors hover:text-brand-600"
+          >
+            <BrandIcon name={social.name} class="h-5 w-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* Recent Post */}
+  <div class="mb-20">
+    <h3 class="mb-8 text-center font-serif text-xl italic text-ink-heading after:mx-auto after:mt-[15px] after:block after:h-[2px] after:w-[50px] after:bg-brand-500 dark:text-gray-100">
+      Recent Post
+    </h3>
+    <ul class="space-y-12">
+      {recentPosts.map((post) => (
+        <li class="relative min-h-[100px] bg-card-100 p-4 dark:bg-gray-900">
+          <a href="#" class="absolute top-4 left-4 block h-[100px] w-[120px]">
+            <img
+              src={`https://picsum.photos/seed/${post.seed}/120/100`}
+              alt=""
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </a>
+          <div class="pl-[140px]">
+            <h4 class="font-serif text-[19px] leading-[1.4] italic text-ink-heading dark:text-gray-100">
+              <a href="#" class="transition-colors hover:text-brand-500">
+                {post.title}
+              </a>
+            </h4>
+            <span class="mt-2 inline-flex items-center gap-2 text-[13px] text-gray-500">
+              <Icon entries={calendarPaths} class="h-4 w-4" />
+              {post.date}
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* Categories */}
+  <div class="mb-20">
+    <h3 class="mb-8 text-center font-serif text-xl italic text-ink-heading after:mx-auto after:mt-[15px] after:block after:h-[2px] after:w-[50px] after:bg-brand-500 dark:text-gray-100">
+      Categories
+    </h3>
+    <ul>
+      {categories.map((category) => (
+        <li class="border-b border-dashed border-line-dash">
+          <a
+            href="#"
+            class="flex items-center gap-3 py-2.5 text-ink-heading transition-colors hover:text-brand-500 dark:text-gray-100"
+          >
+            <Icon entries={folderPaths} class="h-4 w-4 text-brand-500" />
+            {category}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* Video Post */}
+  <div class="mb-20">
+    <h3 class="mb-8 text-center font-serif text-xl italic text-ink-heading after:mx-auto after:mt-[15px] after:block after:h-[2px] after:w-[50px] after:bg-brand-500 dark:text-gray-100">
+      Video Post
+    </h3>
+    <div class="relative h-[250px]">
+      <img
+        src="https://picsum.photos/seed/feature-video/400/250"
+        alt=""
+        loading="lazy"
+        class="h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
+      <button
+        type="button"
+        aria-label="Play video"
+        class="absolute top-1/2 left-1/2 flex h-[70px] w-[70px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-500 text-white transition-transform hover:scale-110"
+      >
+        <Icon entries={playPaths} class="h-7 w-7" fill />
+      </button>
+    </div>
+  </div>
+
+  {/* Tags */}
+  <div class="mb-20">
+    <h3 class="mb-8 text-center font-serif text-xl italic text-ink-heading after:mx-auto after:mt-[15px] after:block after:h-[2px] after:w-[50px] after:bg-brand-500 dark:text-gray-100">
+      Tags
+    </h3>
+    <ul class="flex flex-wrap gap-x-5 gap-y-3">
+      {tags.map((tag) => (
+        <li>
+          <a
+            href="#"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink-heading uppercase transition-colors hover:text-brand-500 dark:text-gray-100"
+          >
+            <Icon entries={tagPaths} class="h-3.5 w-3.5 text-brand-500" />
+            {tag}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* Gallery */}
+  <div class="mb-20">
+    <h3 class="mb-8 text-center font-serif text-xl italic text-ink-heading after:mx-auto after:mt-[15px] after:block after:h-[2px] after:w-[50px] after:bg-brand-500 dark:text-gray-100">
+      Gallery
+    </h3>
+    <div class="grid grid-cols-2 gap-2">
+      {gallerySeeds.map((seed, index) => (
+        <a
+          href="#"
+          aria-label={`Gallery image ${index + 1}`}
+          class="group relative h-[170px] overflow-hidden"
+        >
+          <img
+            src={`https://picsum.photos/seed/${seed}/340/170`}
+            alt=""
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 flex items-center justify-center bg-black/0 text-white opacity-0 transition-all duration-300 group-hover:bg-black/30 group-hover:opacity-100">
+            <Icon entries={searchPaths} class="h-5 w-5" />
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  {/* Blockquote */}
+  <div class="mb-20">
+    <h3 class="mb-8 text-center font-serif text-xl italic text-ink-heading after:mx-auto after:mt-[15px] after:block after:h-[2px] after:w-[50px] after:bg-brand-500 dark:text-gray-100">
+      Blockquote
+    </h3>
+    <blockquote class="font-serif text-ink-body italic">
+      &ldquo;Little Blind Text didn&rsquo;t listen. She packed her seven versalia, put her initial
+      into the belt and made herself on the way.&rdquo;
+    </blockquote>
+  </div>
+
+  {/* Paragraph */}
+  <div class="mb-20">
+    <h3 class="mb-8 text-center font-serif text-xl italic text-ink-heading after:mx-auto after:mt-[15px] after:block after:h-[2px] after:w-[50px] after:bg-brand-500 dark:text-gray-100">
+      Paragraph
+    </h3>
+    <p class="text-ink-body">
+      A small river named Duden flows by their place and supplies it with the necessary regelialia.
+      It is a paradisematic country, in which roasted parts of sentences fly into your mouth.
+    </p>
+  </div>
+
+  {/* Subscribe (island) */}
+  <Subscribe client:load />
+</aside>

@@ -1,0 +1,64 @@
+---
+/**
+ * Page shell — ONE Google Fonts link (Grand Hotel logo + Lora headings +
+ * Open Sans body + Fira Sans badge numbers, the reference's four
+ * families), the static document title and the section composition. The
+ * page ships the reference's default state: light theme (the Navbar
+ * island flips `.dark` on <html>` when toggled), dropdown closed,
+ * slide 1 visible, page 1 active, untouched forms, no back-to-top.
+ *
+ * SIX React islands ship (all `client:load`): Navbar (dark flip + Blog
+ * dropdown), HeroSlider (carousel), GalleryCarousel (entry 1's two-image
+ * gallery, mounted inside BlogList), Pagination (active page),
+ * Subscribe (sidebar newsletter validation, mounted inside Sidebar) and
+ * BackToTop (scroll listener). BlogList, Sidebar, InstagramStrip and
+ * Footer are static `.astro` — the reference wires no other JS (hover
+ * states are pure CSS), so islanding them would ship JS the design does
+ * not need.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import HeroSlider from '../components/HeroSlider'
+import BlogList from '../components/BlogList.astro'
+import Pagination from '../components/Pagination'
+import Sidebar from '../components/Sidebar.astro'
+import InstagramStrip from '../components/InstagramStrip.astro'
+import Footer from '../components/Footer.astro'
+import BackToTop from '../components/BackToTop'
+
+const title = 'Feature — Editorial Blog'
+const description =
+  'Feature — an editorial lifestyle blog template with a hero slider, blog feed, widget sidebar, Instagram strip and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Open+Sans:wght@400;600;700&family=Fira+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-ink-body transition-colors dark:bg-gray-950 dark:text-gray-200">
+    <Navbar client:load />
+    <HeroSlider client:load />
+    <main class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+      <div class="grid gap-16 py-20 lg:grid-cols-[2fr_1fr] lg:gap-12">
+        <div class="min-w-0">
+          <BlogList />
+          <Pagination client:load />
+        </div>
+        <Sidebar />
+      </div>
+    </main>
+    <InstagramStrip />
+    <Footer />
+    <BackToTop client:load />
+  </body>
+</html>

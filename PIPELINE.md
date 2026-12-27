@@ -96,17 +96,70 @@
   `apps/pose`; iteration 188 = `apps/catwalk`; iteration 189 =
   `apps/lustre`; iteration 190 = `apps/halcyon`;
   iteration 191 = `apps/wedlock`; iteration 192 = `apps/shanti`;
-  iteration 193 = `apps/memoir`.
-- **Current template:** `apps/memoir` — DONE and marked `[x]` in
-  TEMPLATES.md (the "Andrea" line appears 3× — lines 242, 334, 1777 —
-  one source URL, one demo URL, all marked together).
-- **Next up (first `- [ ]`s):** 1. **Article** → `feature` (1 line:
-  243), 2. **Avision** → `dispatch` (3 lines: 244, 346, 2273), 3.
-  **Axole** → `inkwell` (3 lines: 245, 552, 2462)
+  iteration 193 = `apps/memoir`; iteration 194 = `apps/feature`.
+- **Current template:** `apps/feature` — DONE and marked `[x]` in
+  TEMPLATES.md (the "Article" line appears ONCE — line 243 — one source
+  URL, one demo URL).
+- **Next up (first `- [ ]`s):** 1. **Avision** → `dispatch` (3 lines:
+  244, 346, 2273), 2. **Axole** → `inkwell` (3 lines: 245, 552, 2462), 3. **Balita** → `gazette` (react demo: componentdock-demo-gazette.surge.sh)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-27, iteration 193 — `apps/memoir`)
+## Last gates (measured 2026-12-27, iteration 194 — `apps/feature`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **exit 0** (the `||`
+failure branch never fired), 06:06:46 → 06:58:14 = **~51.5 min** —
+FIRST gate attempt passed, never weakened or re-run:
+
+- `astro check`: **195 apps × 0 errors / 0 warnings / 0 hints** (195
+  `Result (N files)` blocks — 195 each of `0 errors`/`0 warnings`/`0
+hints`, zero non-zero diagnostics in the whole log; feature
+  `Result (26 files)` 0/0/0 at 06:16:01; `packages/ui` `tsc --noEmit`
+  clean).
+- `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line
+  at log line 2354, the run continued straight to build).
+- `npm run build`: exit 0, **195 apps built** (195 `1 page(s) built`),
+  feature built inside the gate at 06:43:00 → `dist/index.html` 91,703
+  B (the same size as the pre-gate build).
+- `vitest run`: **835 files, 4192/4192 passed**, coverage **100%** —
+  statements 9566/9566, branches 3985/3985, functions 4103/4103, lines
+  8846/8846, "No files with missing coverage" / **715 files fully
+  covered** (vitest `Start 06:49:56`, `Duration 497.58s`).
+
+Scoped pre/post-check (`npx vitest run apps/feature
+--coverage.enabled=false`): **8 files, 28/28 tests** — 21 island/unit
+tests (Navbar 3, HeroSlider 3, GalleryCarousel 2, Pagination 3,
+Subscribe 2, BackToTop 2, Glyph 6) + the build-output test (**7
+tests**); every build-output needle was pre-measured with the scratch
+`feature_census.mjs` / `feature_probe.mjs` / `feature_li.mjs` against
+the real `dist/` before the file was written. The suite needed TWO
+implementation fixes on its first execution: (1) `GalleryCarousel`'s
+`alt=""` image is not exposed to `getByRole('img')`, so the test queries
+`document.querySelector('img')` (the reference test had a non-empty
+alt); (2) the build-output h2/h4 copies carry `&amp;` (raw HTML, not
+the entity-decoded text pipeline) and the document-order marker walk
+must search from the previous marker's position (`indexOf(marker,
+previous+1)`) because "Video Post" / "About Me" / "Recent Post" appear
+both early (nav, entry titles) and later (widget headings). Spec
+`openspec/specs/template-feature/spec.md` = **11 requirements / 25
+scenarios / 14-item checklist all ticked**; `npx openspec validate
+--specs` = **195 passed / 0 failed**; `npx prettier --write apps/feature`
+ran before the gate (`npx prettier --check` clean on the touched files);
+provenance sweeps (`grep -ri colorlib apps/feature` excl.
+node_modules/dist = 0 hits, filename sweep = 0 files); lockfile
+registers the workspace (`git status` shows `package-lock.json` M).
+Island split: 6 `client:load` (Navbar, HeroSlider, GalleryCarousel,
+Pagination, Subscribe, BackToTop) — the dark flip + Blog dropdown, the
+hero carousel, entry 1's gallery, the active page, the newsletter
+validation and the scroll listener are the only behaviour the design
+needs; blog list, sidebar widgets, Instagram strip and footer are
+static `.astro` (hover states are CSS). Gotchas: `FormEvent` deprecation
+hit again (2 hints on the first `astro check`) → `SubmitEvent<
+HTMLFormElement>` fixed at the root; the `alt=""`-vs-`getByRole('img')`
+and entity-vs-text pitfalls above are recorded for the next run.
+
+## Previous gates (measured 2026-12-27, iteration 193 — `apps/memoir`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -15891,17 +15944,14 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Article** → `apps/feature` (react demo: componentdock-demo-feature.surge.sh; line 243)
-2. **Avision** → `apps/dispatch` (react demo: componentdock-demo-dispatch.surge.sh; lines 244, 346, 2273)
-3. **Axole** → `apps/inkwell` (react demo: componentdock-demo-inkwell.surge.sh; lines 245, 552, 2462)
+1. **Avision** → `apps/dispatch` (react demo: componentdock-demo-dispatch.surge.sh; lines 244, 346, 2273)
+2. **Axole** → `apps/inkwell` (react demo: componentdock-demo-inkwell.surge.sh; lines 245, 552, 2462)
+3. **Balita** → `apps/gazette` (react demo: componentdock-demo-gazette.surge.sh; line 246)
 
-2,470 entries not started (README status: total 2928 · done 458 ·
-wip 0 · todo 2470 — measured from `node scripts/readme-status.mjs`
-after marking Andrea (memoir) done ×3; it is the three-pass duplicate case:
-lines 224 AND 1668 both flipped `[x]` because they share the source URL
-AND the demo URL — same app, so the "first `- [ ]`" cannot point at an
-already-built template). Duplicate source entries are synced in
-ONE pass now: entries with the same ColorLib source URL AND the same
+2,469 entries not started (README status: total 2928 · done 459 ·
+wip 0 · todo 2469 — measured from `node scripts/readme-status.mjs`
+after marking Article (feature) done; "Article" appeared ONCE (line 243) so no duplicate sync was needed). Duplicate source entries are
+synced in ONE pass: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
 duplicate `[x]` immediately (181 stale duplicates were flipped at
 iteration 165 — previously only the first occurrence was marked, which

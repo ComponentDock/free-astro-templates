@@ -72,18 +72,18 @@ Post titles and sequential hero badge numbers 1–4.
   (12px uppercase, letter-spacing 0.16em); **Fira Sans** — hero number
   badges.
 - Brand: `--color-brand-400: #f75b26` (hover), `--color-brand-500:
-  #f6490d` (links, active nav, badges, pagination active, buttons,
+#f6490d` (links, active nav, badges, pagination active, buttons,
   sidebar underline), `--color-brand-600: #dd3f08` (hover), gold accent
   `--color-gold-400: #f7af1d` (hero Sparkle icon).
 - Ink: body `--color-ink-body: #333333`, headings `--color-ink-heading:
-  #4d4d4d`, nav `--color-ink-soft: rgba(0,0,0,0.7)`, meta
+#4d4d4d`, nav `--color-ink-soft: rgba(0,0,0,0.7)`, meta
   `--color-meta-500: #808080`.
 - Surfaces/borders: `--color-card-100: #fafafa` (blog cards, search,
   recent posts), `--color-footer-100: #f6f6f6`, `--color-line-300:
-  #e6e6e6` (entry dividers), `--color-line-dash: #d9d9d9` (category
+#e6e6e6` (entry dividers), `--color-line-dash: #d9d9d9` (category
   dividers), `--color-line-page: #b3b3b3` (pagination borders).
 - Fonts as tokens: `--font-display: 'Grand Hotel'`, `--font-serif:
-  'Lora'`, `--font-sans: 'Open Sans'`, `--font-numeral: 'Fira Sans'`.
+'Lora'`, `--font-sans: 'Open Sans'`, `--font-numeral: 'Fira Sans'`.
 - Class-based dark mode is REAL here (the Navbar island toggles `.dark`
   on `<html>`), so `@custom-variant dark (&:where(.dark, .dark *))` is
   declared and the `dark:` variants throughout the reference markup are
@@ -225,7 +225,7 @@ list.
 - **WHEN** it is inspected
 - **THEN** it SHALL show « (disabled on page 1), pages 1–4, and »
   (disabled on page 4) as square items (`border-radius: 2px`, `1px
-  solid #b3b3b3`)
+solid #b3b3b3`)
 - **AND** page 1 SHALL be active — orange background, white text — and
   clicking a page or arrow SHALL move the active page within 1–4
 
