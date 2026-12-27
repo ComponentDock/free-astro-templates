@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 191 (2026-12-26). Iteration 0 = bootstrap (reference port
+- **Iteration:** 196 (2026-12-27). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -97,19 +97,89 @@
   `apps/lustre`; iteration 190 = `apps/halcyon`;
   iteration 191 = `apps/wedlock`; iteration 192 = `apps/shanti`;
   iteration 193 = `apps/memoir`; iteration 194 = `apps/feature`;
-  iteration 195 = `apps/dispatch`.
-- **Current template:** `apps/dispatch` — DONE and marked `[x]` in
-  TEMPLATES.md (the "Avision" line appears THREE times — lines 244, 346,
-  2273 — same source URL AND same react demo URL, so all three flipped
-  together).
-- **Next up (first `- [ ]`s):** 1. **Axole** → `inkwell` (3 lines: 245,
-  552, 2462), 2. **Balita** → `gazette` (react demo:
-  componentdock-demo-gazette.surge.sh; line 246), 3. **Blanca** → `ivory`
-  (react demo: componentdock-demo-ivory.surge.sh; line 247)
+  iteration 195 = `apps/dispatch`; iteration 196 = `apps/inkwell`.
+- **Current template:** `apps/inkwell` — DONE and marked `[x]` in
+  TEMPLATES.md. FOUR lines flipped together (grouped by demo URL):
+  "Axole" appears three times — lines 245, 552, 2462 — same source URL
+  AND same react demo URL, plus line 1503 "Contact Form V11", a
+  DIFFERENT source URL but the SAME react demo
+  (`componentdock-demo-inkwell.surge.sh`). One demo backs both entries —
+  the React repo has both `[x]` (its inkwell was first built as Axole in
+  #209, then rebuilt as the Contact Form V11 design in #1064), so the
+  cross-source line flipped with the app it names.
+- **Next up (first `- [ ]`s):** 1. **Balita** → `gazette` (react demo:
+  componentdock-demo-gazette.surge.sh; line 246), 2. **Blanca** → `ivory`
+  (react demo: componentdock-demo-ivory.surge.sh; line 247), 3. **Blog
+  Wordpress Themes** → `marginalia` (react demo:
+  componentdock-demo-marginalia.surge.sh; line 248)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-27, iteration 195 — `apps/dispatch`)
+## Last gates (measured 2026-12-27, iteration 196 — `apps/inkwell`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+tree (footer `{' '}` fix + strengthened needle included), run as a
+background process, **GATE_EXIT=0**, 12:13:12 → 12:58:51 = **45.7 min**
+(2,739 s):
+
+- `astro check`: **197 apps × 0 errors / 0 warnings / 0 hints** (197
+  `Result (N files)` blocks — 197 each of `0 errors`/`0 warnings`/`0
+  hints`, zero non-zero diagnostics in the whole log; inkwell
+  `Result (8 files)` 0/0/0 at 12:25:52; `packages/ui` `tsc --noEmit`
+  clean).
+- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line at
+  log line 2182, the run continued straight to build).
+- `npm run build`: exit 0, **197 apps built** (197 `1 page(s) built`),
+  inkwell built inside the gate at line 4081 → `dist/index.html` 8,770 B
+  (the +1 B versus the pre-gate build is the restored footer space).
+- `vitest run`: **848 files, 4260/4260 passed**, coverage **100%** —
+  statements 9720/9720, branches 4063/4063, functions 4171/4171, lines
+  8983/8983, "No files with missing coverage" / **728 files fully
+  covered** (vitest `Duration 437.45s`).
+
+Scoped pre/post-check (`npx vitest run apps/inkwell
+--coverage.include='apps/inkwell/src/**'`): **2 files, 13/13 tests** —
+6 island tests (fields, button, landmark, sr-only labels, filling,
+submit-prevents-default) + 7 build-output tests; scoped coverage **1
+file (ContactForm.tsx), 100% ×4** (statements 8/8, branches 0/0,
+functions 4/4, lines 7/7, "No files with missing coverage"). Every
+build-output needle was pre-measured against the real `dist/` with the
+scratch `inkwell_census.mjs` before the test was written (and the footer
+needle was STRENGTHENED after attempt 2, below).
+
+**Gate history for this iteration (three attempts, honest record):**
+- **Attempt 1** (10:49:48 → 11:19:51, 30.0 min): **FAILED** — `npm run
+  check` returned 1: inkwell `astro check` reported **28 errors**
+  (`ts(2304)`/`ts(2582)` — `expect`/`it`/`describe` untyped in
+  `ContactForm.test.tsx`). Root cause: vitest `globals: true` satisfies
+  the runtime but not TypeScript; the pre-test `astro check` run had been
+  green, and ESLint/`vitest run` never catch it. Fixed with an explicit
+  `import { describe, expect, it } from 'vitest'` — no test disabled,
+  skipped or weakened.
+- **Attempt 2** (11:23:02 → 12:09:04, 46.0 min): GATE_EXIT=0, but a
+  post-gate audit of `dist/` found the footer shipping
+  `More templates at<a` (Astro/JSX strips the line-ending whitespace
+  before `<a>`; the build-output needle stopped at `More templates at`
+  so the gate could not see it). Root cause fixed (`{' '}` per the
+  existing gloss note) + needle strengthened to the joined string → the
+  tree changed, so attempt 3 was required.
+- **Attempt 3** = the numbers above (first attempt on the FINAL tree).
+
+Spec `openspec/specs/template-inkwell/spec.md` = **10 requirements / 17
+scenarios / 15-item checklist all ticked**; `npx openspec validate
+--specs` = **197 passed / 0 failed**; `npx prettier --write
+apps/inkwell openspec/specs/template-inkwell` ran before the gates
+(`--check` clean on both); provenance sweeps (`grep -rilE 'colorlib'
+apps/inkwell` excl. node_modules/dist/.astro = 0 files, over
+`apps/inkwell/dist` = 0 hits, filename sweep = 0 files); lockfile
+registers the workspace (`grep -c apps/inkwell package-lock.json` = 2).
+Island split: exactly ONE `client:load` island (`ContactForm` —
+controlled four-field state + preventDefault) + 7 build-output tests;
+the intro column, card wrapper and `Footer.astro` are static `.astro`
+(dist: 1 `<astro-island`, 1 `client="load"`). Gotchas from this run are
+appended to "Notes for the next run" below.
+
+## Previous gates (measured 2026-12-27, iteration 195 — `apps/dispatch`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -16003,15 +16073,18 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Axole** → `apps/inkwell` (react demo: componentdock-demo-inkwell.surge.sh; lines 245, 552, 2462)
-2. **Balita** → `apps/gazette` (react demo: componentdock-demo-gazette.surge.sh; line 246)
-3. **Blanca** → `apps/ivory` (react demo: componentdock-demo-ivory.surge.sh; line 247)
+1. **Balita** → `apps/gazette` (react demo: componentdock-demo-gazette.surge.sh; line 246)
+2. **Blanca** → `apps/ivory` (react demo: componentdock-demo-ivory.surge.sh; line 247)
+3. **Blog Wordpress Themes** → `apps/marginalia` (react demo: componentdock-demo-marginalia.surge.sh; line 248)
 
-2,466 entries not started (README status: total 2928 · done 462 ·
-wip 0 · todo 2466 — measured from `node scripts/readme-status.mjs`
-after marking Avision (dispatch) done; "Avision" appeared THREE times
-(lines 244, 346, 2273) — same source URL AND same react demo URL — so
-all three flipped in one pass). Duplicate source entries are
+2,462 entries not started (README status: total 2928 · done 466 ·
+wip 0 · todo 2462 — measured from `node scripts/readme-status.mjs`
+after marking Axole (inkwell) done; FOUR lines flipped in one pass —
+"Axole" ×3 (lines 245, 552, 2462: same source URL AND same react demo
+URL) plus line 1503 "Contact Form V11", a different source URL but the
+SAME react demo `componentdock-demo-inkwell.surge.sh` — the React repo
+marks both entries `[x]` for that one app, so grouping by demo URL
+flipped all four). Duplicate source entries are
 synced in ONE pass: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
 duplicate `[x]` immediately (181 stale duplicates were flipped at
@@ -16019,7 +16092,10 @@ iteration 165 — previously only the first occurrence was marked, which
 made the "first `- [ ]`" point at an already-built template). Caveat:
 one ColorLib source can back TWO different apps, so group by the demo
 URL, never by the name or the source alone (`barber/` → `crewcut` [x]
-AND `shave` [ ] — `apps/shave` does not exist yet).
+AND `shave` [ ] — `apps/shave` does not exist yet). The converse also
+holds (inkwell): ONE demo URL can back TWO different source entries —
+group by demo URL for those too, or a later run "claims" a template the
+repo has already built.
 
 ## Open decisions / blockers
 
@@ -16037,6 +16113,25 @@ AND `shave` [ ] — `apps/shave` does not exist yet).
 
 - Orient: `git pull --rebase origin main`, read this file, then claim the
   first `- [ ]` in `TEMPLATES.md` (commit the `[~]` mark early).
+- **`astro check` type-checks the test files too — vitest `globals: true`
+  satisfies the RUNTIME but not TypeScript** (inkwell gate attempt 1):
+  `src/**/*.test.tsx` must `import { describe, expect, it } from 'vitest'`
+  or every call is a `ts(2304)`/`ts(2582)` error (28 of them) and the gate
+  dies at `check`. ESLint and `vitest run` both stay green, so ONLY the
+  app's `astro check` catches it — and a check run BEFORE the tests exist
+  proves nothing: always re-run `npx astro check` for the app after adding
+  test files. Also: `npm run check --workspaces` CONTINUES past a failing
+  workspace and fails only at the end, so a gate log's tail can look clean
+  — grep the whole log for `npm error` before trusting it.
+- **Build-output needles must join across the element boundary when the
+  rendered SPACE matters** (inkwell gate attempt 2 passed WITH a broken
+  footer): `More templates at` + newline + `<a>` ships `at<a`, and a
+  needle that stops at `More templates at` cannot see it. Assert
+  `More templates at <a href="https://www.componentdock.com/"` (the
+  `{' '}` fix is in the gloss note below). Static `.astro` text also
+  ships apostrophes LITERALLY — `We'd` / `we'll` stay raw (no
+  `&#x27;`/`&#39;`), unlike island props JSON — so measure each surface
+  before writing the needle.
 - **Scope prettier to the files you touched** (`apps/<name>` +
   `openspec/specs/template-<name>`). `npx prettier --write
 openspec/specs` over the WHOLE directory silently rewrites unrelated

@@ -277,28 +277,28 @@ the commit; the footer SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] Spec validated — `npx openspec validate --specs` passes (0 failed)
-- [ ] Two-column layout — side by side ≥768px, stacked (intro first) below
-- [ ] Intro text column — "Get in Touch", intro copy, 24-hour note visible
-- [ ] Contact form with four controlled fields + `sr-only` labels and
+- [x] Spec validated — `npx openspec validate --specs` passes (0 failed)
+- [x] Two-column layout — side by side ≥768px, stacked (intro first) below
+- [x] Intro text column — "Get in Touch", intro copy, 24-hour note visible
+- [x] Contact form with four controlled fields + `sr-only` labels and
       visible placeholders
-- [ ] Form submission — default prevented, values kept, no page reload
-- [ ] Accessible form — `aria-label="Contact form"` resolves
-- [ ] Footer — "Component Dock" → `https://www.componentdock.com/`,
+- [x] Form submission — default prevented, values kept, no page reload
+- [x] Accessible form — `aria-label="Contact form"` resolves
+- [x] Footer — "Component Dock" → `https://www.componentdock.com/`,
       `target="_blank" rel="noopener noreferrer"`
-- [ ] Design tokens — `#4a90d9` / `#3a7bc8` / `#f5f7fa` / `#2d3748` /
+- [x] Design tokens — `#4a90d9` / `#3a7bc8` / `#f5f7fa` / `#2d3748` /
       `#4a5568` / `#a0aec0` / `#e2e8f0` / `#ffffff` in `@theme`, Inter
       loaded
-- [ ] Static-first — exactly ONE island (`ContactForm`, `client:load`);
+- [x] Static-first — exactly ONE island (`ContactForm`, `client:load`);
       intro, card and footer are `.astro`
-- [ ] `npx astro check` clean for this app (0 errors / 0 warnings / 0
+- [x] `npx astro check` clean for this app (0 errors / 0 warnings / 0
       hints)
-- [ ] `npx eslint .` exit 0
-- [ ] `npx vitest run` all green with 100% statements/branches/functions/
+- [x] `npx eslint .` exit 0
+- [x] `npx vitest run` all green with 100% statements/branches/functions/
       lines (`.astro` files excluded from coverage — verified by
       `astro check` + the build-output test instead)
-- [ ] `npm run build` succeeds and emits `apps/inkwell/dist/index.html`
-- [ ] No assets copied (this design uses no imagery); Inter via Google
+- [x] `npm run build` succeeds and emits `apps/inkwell/dist/index.html`
+- [x] No assets copied (this design uses no imagery); Inter via Google
       Fonts only
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
