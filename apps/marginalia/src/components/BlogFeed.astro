@@ -1,0 +1,16 @@
+---
+/**
+ * BlogFeed — static `.astro` band: the white feed section with the four
+ * alternating post cards (index parity drives the mirror).
+ */
+import { blogPosts } from '../data'
+import PostCard from './PostCard.astro'
+---
+
+<section id="blog" class="bg-white py-16 sm:py-20 dark:bg-gray-950">
+  <div class="mx-auto max-w-6xl space-y-16 px-6 sm:space-y-20">
+    {blogPosts.map((post, index) => (
+      <PostCard post={post} reversed={index % 2 === 1} />
+    ))}
+  </div>
+</section>

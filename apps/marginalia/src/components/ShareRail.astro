@@ -1,0 +1,32 @@
+---
+/**
+ * ShareRail — static `.astro` band: the fixed right-edge vertical stack
+ * of social share links (aria-labelled icon-only anchors) plus the
+ * back-to-top control. Hidden below `md`, like the reference.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import { socialLabels, socialLinks } from '../data'
+---
+
+<aside
+  aria-label="Share"
+  class="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center border border-gray-200 bg-white py-3 shadow-md md:flex dark:border-gray-800 dark:bg-gray-950"
+>
+  {socialLinks.map((name) => (
+    <a
+      href="#home"
+      aria-label={`Share on ${socialLabels[name]}`}
+      class="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-meta dark:text-gray-300 dark:hover:text-gray-500"
+    >
+      <BrandIcon name={name} class="h-4 w-4" />
+    </a>
+  ))}
+  <a
+    href="#home"
+    aria-label="Back to top"
+    class="mt-1 flex h-9 w-9 items-center justify-center border-t border-gray-200 text-ink transition-colors hover:text-meta dark:border-gray-800 dark:text-gray-300 dark:hover:text-gray-500"
+  >
+    <Icon paths={['m5 12 7-7 7 7', 'M12 19V5']} class="h-4 w-4" />
+  </a>
+</aside>

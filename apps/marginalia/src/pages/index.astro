@@ -1,0 +1,44 @@
+---
+/**
+ * Page shell — Montserrat + Playfair Display via Google Fonts (the
+ * reference's type), the static document title and the section
+ * composition. Exactly ONE React island ships: Navbar (search overlay +
+ * burger + dark flip), `client:load`. Every band around it is static
+ * `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import BlogFeed from '../components/BlogFeed.astro'
+import ShareRail from '../components/ShareRail.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Marginalia — Blog Template'
+const description =
+  'Marginalia — a monochrome editorial personal blog template with a dark header, photo hero, alternating post feed, share rail and footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-ink dark:bg-gray-950 dark:text-gray-100">
+    <Navbar client:load />
+    <main>
+      <Hero />
+      <BlogFeed />
+    </main>
+    <ShareRail />
+    <Footer />
+  </body>
+</html>

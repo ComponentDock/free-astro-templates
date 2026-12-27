@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Class-based dark mode (toggled on <html>) — Tailwind v4's default is
+   prefers-color-scheme; the Navbar island owns the flip, matching the
+   React pipeline. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Marginalia brand palette — measured from the reference roundup
+     screenshot (the live preview 404s; the capture depicts a featured
+     blog theme whose visual design is recreated under the new name).
+     Monochrome editorial scheme: charcoal #141414 (header bar, hero
+     overlay, footer), ink #222222 (headings, body text), meta #9b9b9b
+     (byline, tags, icons), description #6b6b6b (excerpts). The only
+     "accent" is the italic serif word in the hero headline. */
+  --color-charcoal: #141414;
+  --color-ink: #222222;
+  --color-meta: #9b9b9b;
+  --color-description: #6b6b6b;
+
+  /* Montserrat (thin sans: logo, headlines, meta) + Playfair Display
+     (italic serif accent word) — Google Fonts via the page head (the
+     original bundles its own font files; those are never copied).
+     Declared after the shared tokens.css import so this app's fonts
+     win. */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #222222;
+  }
+  ::selection {
+    background: #141414;
+    color: #fff;
+  }
+}

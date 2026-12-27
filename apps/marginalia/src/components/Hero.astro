@@ -1,0 +1,25 @@
+---
+/**
+ * Hero — static `.astro` band (no JS): the full-bleed photo with a
+ * charcoal/60 overlay and the centered headline whose accent word is
+ * set in italic serif. No CTA button (matches the reference).
+ */
+import { heroImage } from '../data'
+---
+
+<section
+  id="home"
+  class="relative flex min-h-[90vh] items-center justify-center overflow-hidden bg-charcoal"
+>
+  <img
+    src={heroImage.src}
+    alt={heroImage.alt}
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div aria-hidden="true" class="absolute inset-0 bg-charcoal/60"></div>
+  <div class="relative z-10 max-w-4xl px-6 py-24 text-center">
+    <h1 class="font-sans text-3xl font-light leading-tight text-white sm:text-5xl lg:text-6xl">
+      My personal journey for <em class="font-serif italic">inspiration</em>
+    </h1>
+  </div>
+</section>
