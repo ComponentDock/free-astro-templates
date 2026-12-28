@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Savory brand palette — measured from the reference stylesheet
+   (style.css tokens): sage/pistachio brand #b0c364 (preloader bg,
+   buttons, tags, hovers, footer underline), darker variant #a3b65a,
+   nav links #404040, post meta #7a7a7a, trending panel bg #dadfe5,
+   footer text #666666. */
+@theme {
+  --color-brand: #b0c364;
+  --color-brand-deep: #a3b65a;
+  --color-ink: #404040;
+  --color-meta: #7a7a7a;
+  --color-panel: #dadfe5;
+  --color-footer-text: #666666;
+
+  /* Montserrat (body — the only font-family in the reference stylesheet)
+     + Playfair Display (elegant Didone-style serif for the logo wordmark
+     and post titles, matching the marketing screenshot). Loaded via a
+     Google Fonts <link> in the page head — no font assets copied.
+     Declared after the shared tokens.css import so this app's fonts
+     win. */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #404040;
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: #b0c364;
+    color: #fff;
+  }
+}

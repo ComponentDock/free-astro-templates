@@ -1,0 +1,44 @@
+---
+/**
+ * BigPosts — static `.astro` band (zero JS): two alternating image /
+ * content rows with a square sage-green "Read More" link that turns
+ * black on hover (CSS only).
+ */
+import { bigPosts, postImage } from '../data'
+---
+
+<section aria-label="Featured recipes" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+  <div class="space-y-14">
+    {bigPosts.map((post, index) => (
+      <div
+        data-testid="big-post-row"
+        class={`flex flex-col items-center gap-8 md:flex-row ${
+          index % 2 === 1 ? 'md:flex-row-reverse' : ''
+        }`}
+      >
+        <div class="md:w-1/2">
+          <img
+            src={postImage(post.seed, 700, 600)}
+            alt={post.alt}
+            loading="lazy"
+            class="h-80 w-full object-cover"
+          />
+        </div>
+        <div class="text-center md:w-1/2 md:px-10">
+          <p class="text-xs font-semibold tracking-widest text-brand uppercase">{post.tag}</p>
+          <h3 class="mt-2 font-display text-2xl text-ink sm:text-3xl">{post.title}</h3>
+          <p class="mt-2 text-xs font-semibold tracking-widest text-meta uppercase">
+            {post.date} / By {post.author}
+          </p>
+          <p class="mt-4 text-sm leading-relaxed text-meta">{post.excerpt}</p>
+          <a
+            href="#home"
+            class="mt-6 inline-flex h-[50px] min-w-[160px] items-center justify-center rounded-none bg-brand px-8 text-sm font-medium text-white transition-colors hover:bg-black"
+          >
+            Read More
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

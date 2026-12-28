@@ -100,18 +100,95 @@
   iteration 195 = `apps/dispatch`; iteration 196 = `apps/inkwell`;
   iteration 197 = `apps/gazette`; iteration 198 = `apps/ivory`;
   iteration 199 = `apps/marginalia`; iteration 200 = `apps/quill`;
-  iteration 201 = `apps/morsel`; iteration 202 = `apps/trove`.
-- **Current template:** `apps/trove` — DONE and marked `[x]` in
-  TEMPLATES.md (one line: "Bounty", line 251).
-- **Next up (first `- [ ]`s):** 1. **Bueno** →
-  `savory` (componentdock-demo-savory.surge.sh; lines 252, 2936), 2.
-  **Callie** → `marlowe` (componentdock-demo-marlowe.surge.sh; lines
-  253, 356, 1781), 3. **Content** →
-  `chronicle` (componentdock-demo-chronicle.surge.sh; line 254)
+  iteration 201 = `apps/morsel`; iteration 202 = `apps/trove`;
+  iteration 203 = `apps/savory`.
+- **Current template:** `apps/savory` — DONE and marked `[x]` in
+  TEMPLATES.md (both lines carrying the savory demo URL: "Bueno",
+  lines 252 and 2936 — grouped by demo URL, not by name).
+- **Next up (first `- [ ]`s):** 1. **Callie** →
+  `marlowe` (componentdock-demo-marlowe.surge.sh; lines 253, 356,
+  1781), 2. **Content** → `chronicle`
+  (componentdock-demo-chronicle.surge.sh; line 254), 3. **Daren** →
+  `ledger` (componentdock-demo-ledger.surge.sh; line 255)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-28, iteration 202 — `apps/trove`)
+## Last gates (measured 2026-12-28, iteration 203 — `apps/savory`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+04:47:38 → 05:40:36 = **53.0 min** (3,178 s; vitest `Start 05:31:50`,
+`Duration 525.55s`); ONE attempt, started after every source edit
+(Prettier `--write apps/savory` + the post-Prettier rebuild + the
+three needle censuses included) — no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only, no gate step reads them):
+
+- `astro check`: **204 apps × 0 errors / 0 warnings / 0 hints** (the
+  gate's `npm run check` chain exited 0 across all 204 app
+  workspaces + `packages/ui` `tsc --noEmit`; savory re-checked
+  standalone after Prettier = `Result (23 files)` 0/0/0).
+- `eslint .`: exit 0, no diagnostics (the gate chain continued
+  straight from lint to build).
+- `npm run build`: exit 0, **204 apps built** (204 `1 page(s) built`),
+  savory built inside the gate at 05:28 → `dist/index.html` 37,387 B.
+- `npx vitest run`: **872 files, 4404/4404 passed**, coverage
+  **100%** — 10080/10080 stmts, 4209/4209 branches, 4315/4315 funcs,
+  9298/9298 lines ("No files with missing coverage", 752 files fully
+  covered, 1 empty file skipped); savory's six instrumented files all
+  100% (`data.ts` 13/13, `Hero.tsx` 8/8, `Navbar.tsx` 17/17 + 10
+  branches, `Preloader.tsx` 6/6 + 2, `SearchForm.tsx` 6/6 + 2,
+  `TrendingPanel.tsx` 8/8 + 6 branches; 31 tests = Preloader 3 +
+  SearchForm 3 + Navbar 6 + TrendingPanel 5 + Hero 5 + build-output
+  9).
+- Scoped extras: `npx openspec validate --specs` = **204 passed / 0
+  failed**; `npx prettier --check apps/savory
+  openspec/specs/template-savory` clean; provenance sweeps = 0
+  `colorlib` / 0 `bueno` (case-insensitive, content + filenames under
+  `apps/savory`), `surge.sh` 0 in the export; the lockfile registers
+  the new workspace (`grep -c 'free-astro-templates/savory'
+  package-lock.json` = 2).
+
+**Template (iteration 203):** `apps/savory` ← ColorLib "Bueno"
+(lines 252 + 2936 — both carry the savory demo URL, marked together)
+← React reference `free-react-templates/apps/savory`. Spec-first:
+`openspec/specs/template-savory/spec.md` committed alone (`8964a7b`,
+13 requirements / 17 scenarios / 12-item checklist; `openspec validate
+--specs` = 204 passed) before any implementation; the checklist was
+ticked after the green gate (same push as the implementation — this
+run's bookkeeping landed in the feat commit because `git add -A` was
+used once the tree was final). Port: static `.astro` bands (TopBar
+photo-overlay bar with `SocialIcons.astro`, CategoryCards 3 flip-box
+cards, BigPosts 2 alternating rows with square Read More links,
+PostGrid 9 cards, Sidebar ad + 5 recent rows, InstagramFeed 10-tile
+strip, Footer) + **FOUR React islands, all `client:load`: `Preloader`
+(1500 ms timed hide), `SearchForm` (input state + clear button +
+submit-prevented), `Navbar`** (Recipes mega menu with click-away close
++ hamburger — the trending panel ships INSIDE this island's fragment
+because Astro islands cannot share React state) **and `Hero`**
+(auto-advance 5 s carousel with prev/next wrap-around). Tokens in the
+app `@theme`: brand sage `#b0c364` (darker `#a3b65a`), ink `#404040`,
+meta `#7a7a7a`, panel `#dadfe5`, footer `#666666`; Montserrat +
+Playfair Display via one Google Fonts `<link>`; 37 seeded picsum imgs
++ 1 photo background + 7 island image preloads = 45 refs; the
+reference's "Treading Post" typo renders as "Trending Posts" (the
+React port's documented deviation, kept); footer line "made with ♥ by
+Free Astro Templates" + the `More templates at{' '}` Component Dock
+credit.
+
+**Commits pushed (origin/main):** `1d6f89e` claim → `8964a7b` spec →
+`feat: port savory (Bueno) to Astro (iteration 203)` — the feat
+commit carries the implementation AND the bookkeeping (TEMPLATES.md
+`[~]` → `[x]` on both Bueno lines, README status total 2928 · done
+480 · wip 0 · todo 2448, PIPELINE, spec checklist) because a single
+`git add -A` staged the final tree.
+
+**PIPELINE top-3 backlog:** 1. Callie → `marlowe` (253, 356, 1781),
+2. Content → `chronicle` (254), 3. Daren → `ledger` (255). Open
+decisions unchanged: Astro demo deploy target undecided; `AGENTS.md`
+still blocked by the runtime (rules live in README/docs).
+
+## Previous gates (measured 2026-12-28, iteration 202 — `apps/trove`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,

@@ -1,0 +1,25 @@
+---
+/**
+ * InstagramFeed — static `.astro` band (zero JS): a strip of ten square
+ * tiles, each a link with an accessible name.
+ */
+import { instaTiles, postImage } from '../data'
+---
+
+<section aria-label="Instagram feed" class="bg-panel/40">
+  <h2 class="sr-only">Instagram Feed</h2>
+  <ul class="grid grid-cols-5">
+    {instaTiles.map((tile) => (
+      <li>
+        <a href="#instagram" aria-label={tile.alt} class="block">
+          <img
+            src={postImage(tile.seed, 300, 300)}
+            alt={tile.alt}
+            loading="lazy"
+            class="aspect-square w-full object-cover"
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

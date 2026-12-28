@@ -1,0 +1,32 @@
+---
+/**
+ * CategoryCards — static `.astro` band (zero JS): three image cards with
+ * a centered white box that flips to sage green on hover (CSS only).
+ */
+import { categories, postImage } from '../data'
+---
+
+<section aria-label="Recipe categories" class="mx-auto max-w-7xl px-4 pt-14 pb-4 sm:px-6">
+  <div class="grid gap-6 md:grid-cols-3">
+    {categories.map((category) => (
+      <a href="#categories" class="group relative block overflow-hidden">
+        <img
+          src={postImage(category.seed, 600, 500)}
+          alt={category.alt}
+          loading="lazy"
+          class="h-80 w-full object-cover"
+        />
+        <div class="absolute inset-x-0 bottom-0 flex justify-center pb-6">
+          <div class="w-[calc(100%-60px)] bg-white py-4 text-center shadow-md transition-colors group-hover:bg-brand">
+            <p class="text-xs font-semibold tracking-widest text-brand uppercase transition-colors group-hover:text-white">
+              {category.tag}
+            </p>
+            <h3 class="mt-1 font-display text-xl text-ink transition-colors group-hover:text-white">
+              {category.title}
+            </h3>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

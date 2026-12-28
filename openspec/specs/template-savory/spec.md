@@ -364,39 +364,39 @@ Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-savory`.
-- [ ] All four gates run for real before push: `npx astro check` clean
+- [x] `npx openspec validate --specs` passes for `template-savory`.
+- [x] All four gates run for real before push: `npx astro check` clean
       (0 errors / 0 warnings / 0 hints), `npx eslint .` exit 0,
       `npx vitest run` green with 100% coverage, `npm run build` emits
       `apps/savory/dist/index.html`.
-- [ ] Section order matches the reference 1:1: preloader → top bar →
+- [x] Section order matches the reference 1:1: preloader → top bar →
       navbar → trending panel (inside the Navbar island) → hero
       carousel → category cards → big posts → post grid + sidebar →
       Instagram feed → footer.
-- [ ] Design tokens match the reference: brand sage green `#b0c364`
+- [x] Design tokens match the reference: brand sage green `#b0c364`
       (darker `#a3b65a`), nav `#404040`, meta `#7a7a7a`, trending
       panel `#dadfe5`, footer text `#666666`, white content; Montserrat
       300–700 + Playfair Display; square buttons (radius 0, 50px
       height, min-width 160px); uppercase 12px tags; post-title sizes
       30/24/18/14px.
-- [ ] Fonts (Montserrat + Playfair Display wordmark/titles) loaded via
+- [x] Fonts (Montserrat + Playfair Display wordmark/titles) loaded via
       Google Fonts `<link>`; no font or image assets copied from the
       original.
-- [ ] All images are seeded picsum placeholders
+- [x] All images are seeded picsum placeholders
       (`picsum.photos/seed/savory-<n>/<w>/<h>`).
-- [ ] Exactly FOUR React islands (`Preloader`, `SearchForm`, `Navbar`
+- [x] Exactly FOUR React islands (`Preloader`, `SearchForm`, `Navbar`
       — carrying the trending panel — and `Hero`, all `client:load`);
       every other band is `.astro`.
-- [ ] `npx astro check` clean for this app.
-- [ ] `npx vitest run` all green with 100% statements/branches/
+- [x] `npx astro check` clean for this app.
+- [x] `npx vitest run` all green with 100% statements/branches/
       functions/lines (`.astro` files excluded from coverage — verified
       by `astro check` + the build-output test instead).
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file
+- [x] No references to ColorLib (name, domain or URL) in any app file
       or filename — provenance stays in this spec, TEMPLATES.md and
       the commit text
-- [ ] Commit text records: source template (ColorLib "Bueno"),
+- [x] Commit text records: source template (ColorLib "Bueno"),
       design tokens used, what differs (name, placeholder images,
       "Treading Post" typo rendered as "Trending Posts", static/island
       split)

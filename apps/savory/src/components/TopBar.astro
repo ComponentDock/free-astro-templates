@@ -1,0 +1,22 @@
+---
+/**
+ * TopBar — static `.astro` band (zero JS): the dark photo-overlay social
+ * header. Social icons and both overlay layers are static; only the
+ * search form is hydrated as the `SearchForm` island (`client:load`).
+ */
+import SocialIcons from './SocialIcons.astro'
+import SearchForm from './SearchForm'
+---
+
+<section aria-label="Social header" class="relative bg-ink">
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-cover bg-center opacity-50"
+    style="background-image: url(https://picsum.photos/seed/savory-topbar/1600/300)"
+  ></div>
+  <div aria-hidden="true" class="absolute inset-0 bg-black/60"></div>
+  <div class="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <SocialIcons />
+    <SearchForm client:load />
+  </div>
+</section>
