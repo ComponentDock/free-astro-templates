@@ -225,8 +225,8 @@ www.componentdock.com; built CSS 20,386 B with the nine color tokens
 mode).
 
 **Commits pushed (origin/main):** `ab1760a` claim → `faf3399` spec →
-`feat: port marlowe (Callie) to Astro (iteration 204)` — the feat
-commit carries the implementation AND the bookkeeping (TEMPLATES.md
+`62a63c0` `feat: port marlowe (Callie) to Astro (iteration 204)` — the
+feat commit carries the implementation AND the bookkeeping (TEMPLATES.md
 `[~]` → `[x]` on all three Callie lines, README status total 2928 ·
 done 483 · wip 0 · todo 2445, PIPELINE, spec checklist) because a
 single `git add -A` staged the final tree.
