@@ -1,0 +1,49 @@
+---
+/**
+ * Page shell — Montserrat + PT Serif via Google Fonts (the
+ * reference's type), the static document title (the React port's
+ * `document.title` effect) and the section composition. Exactly TWO
+ * React islands ship: `Header` (`client:load` — the full-screen menu
+ * toggle) and `Testimonials` (`client:load` — the quote slider),
+ * both embedded where the static markup would otherwise sit. Every
+ * band around them is static `.astro`.
+ */
+import '../styles/global.css'
+import Header from '../components/Header'
+import Testimonials from '../components/Testimonials'
+import Hero from '../components/Hero.astro'
+import PostSection from '../components/PostSection.astro'
+import Footer from '../components/Footer.astro'
+import { posts } from '../data'
+
+const title = 'Rivulet — Photography Blog'
+const description =
+  'Rivulet — a dark minimalist photography blog template with a particle hero, full-screen photo post sections, a testimonials slider and a social footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="bg-navy font-sans text-white">
+    <Header client:load />
+    <main>
+      <Hero />
+      {posts.map((post) => (
+        <PostSection post={post} />
+      ))}
+      <Testimonials client:load />
+    </main>
+    <Footer />
+  </body>
+</html>

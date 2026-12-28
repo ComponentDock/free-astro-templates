@@ -320,38 +320,38 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-rivulet`.
-- [ ] App renders all five bands in the order above (header → hero →
+- [x] `npx openspec validate --specs` passes for `template-rivulet`.
+- [x] App renders all five bands in the order above (header → hero →
       five post sections → testimonials → footer).
-- [ ] Header is fixed with the droplet logo and the burger; the menu
+- [x] Header is fixed with the droplet logo and the burger; the menu
       opens full-screen with all six entries, closes on toggle and on
       entry click; `aria-expanded` flips both ways; no anchor is a
       dead `href="#"`; the header carries `id="home"`.
-- [ ] Hero shows the uppercase h1, the quote, exactly 22
+- [x] Hero shows the uppercase h1, the quote, exactly 22
       `animate-particle-drift` dots and the "Scroll down" pill.
-- [ ] Five post sections each have the seeded 1600 × 900 background,
+- [x] Five post sections each have the seeded 1600 × 900 background,
       the `bg-overlay/70` scrim, uppercase meta/title and the serif
       excerpt; READ MORE on all five, WATCH VIDEO only on posts 2
       and 4.
-- [ ] Testimonials shows the 270 px quote glyph, quote 1 with its
+- [x] Testimonials shows the 270 px quote glyph, quote 1 with its
       author, wrap-around Next/Previous and dot jumps with
       `aria-current` on the active dot.
-- [ ] Footer is `#191919` with the pulsing coral heart, the © line,
+- [x] Footer is `#191919` with the pulsing coral heart, the © line,
       the Component Dock `target="_blank"` credit, four `aria-label`
       socials and the fixed back-to-top anchor.
-- [ ] Tokens live in `@theme` (`#2b3344`, `#343451`, `#191919`,
+- [x] Tokens live in `@theme` (`#2b3344`, `#343451`, `#191919`,
       `#3b455b`, `#757b88`, `#e76f7d`, Montserrat, PT Serif) and the
       painted ones compile into the shipped CSS — asserted
       token-by-token by the build-output test.
-- [ ] Exactly TWO React islands (Header, Testimonials, both
+- [x] Exactly TWO React islands (Header, Testimonials, both
       `client:load`); every other band is static `.astro`.
-- [ ] All imagery is seeded picsum placeholders
+- [x] All imagery is seeded picsum placeholders
       (`picsum.photos/seed/rivulet-post-*`); no `<img>` ships and no
       assets were copied.
-- [ ] No app file mentions ColorLib, the source domain or the source
+- [x] No app file mentions ColorLib, the source domain or the source
       name; no copied assets.
-- [ ] `npx astro check` clean for this app.
-- [ ] `npx vitest run` all green with 100% statements/branches/
+- [x] `npx astro check` clean for this app.
+- [x] `npx vitest run` all green with 100% statements/branches/
       functions/lines (`.astro` files excluded from coverage — verified
       by `astro check` + the build-output test instead).
-- [ ] `npm run build` succeeds (dist/ produced).
+- [x] `npm run build` succeeds (dist/ produced).

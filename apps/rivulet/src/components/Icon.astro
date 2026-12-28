@@ -1,0 +1,73 @@
+---
+/**
+ * Icon — renders lucide geometry as an inline SVG. Static `.astro`
+ * markup; no JS. Geometries match the lucide-react glyphs the islands
+ * import (Menu/X in the header, ChevronLeft/ChevronRight in the
+ * testimonials slider) so the static bands — post action rows, footer
+ * credit and back-to-top — ship no icon package. `fill` switches the
+ * stroke glyph to a solid mark (the play button and the pulsing
+ * heart), exactly like the reference's `fill-current` classes.
+ */
+interface IconGlyph {
+  paths: string[]
+  circles: { cx: number; cy: number; r: number }[]
+  rects: { x: number; y: number; width: number; height: number; rx: number }[]
+}
+
+const glyphs = {
+  arrowright: {
+    paths: ['M5 12h14', 'm12 5 7 7-7 7'],
+    circles: [] as IconGlyph['circles'],
+    rects: [] as IconGlyph['rects'],
+  },
+  play: {
+    paths: ['M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'],
+    circles: [] as IconGlyph['circles'],
+    rects: [] as IconGlyph['rects'],
+  },
+  arrowup: {
+    paths: ['m5 12 7-7 7 7', 'M12 19V5'],
+    circles: [] as IconGlyph['circles'],
+    rects: [] as IconGlyph['rects'],
+  },
+  heart: {
+    paths: [
+      'M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5',
+    ],
+    circles: [] as IconGlyph['circles'],
+    rects: [] as IconGlyph['rects'],
+  },
+} satisfies Record<string, IconGlyph>
+
+interface Props {
+  name: keyof typeof glyphs
+  class?: string
+  /** Solid fill instead of the default hollow stroke (play, heart). */
+  fill?: boolean
+}
+
+const { name, class: className = 'h-4 w-4', fill = false } = Astro.props
+const glyph = glyphs[name]
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill={fill ? 'currentColor' : 'none'}
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {glyph.paths.map((d) => (
+    <path d={d} />
+  ))}
+  {(glyph.circles ?? []).map((c) => (
+    <circle cx={c.cx} cy={c.cy} r={c.r} />
+  ))}
+  {(glyph.rects ?? []).map((r) => (
+    <rect x={r.x} y={r.y} width={r.width} height={r.height} rx={r.rx} />
+  ))}
+</svg>

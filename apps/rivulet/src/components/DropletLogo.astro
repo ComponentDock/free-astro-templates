@@ -1,0 +1,23 @@
+---
+/**
+ * DropletLogo — the static twin of `DropletLogo.tsx` (which ships
+ * inside the Header island); identical markup so both halves of the
+ * page match. The size is a single `class` so the footer's enlarged
+ * mark (`h-14 w-14 border-[10px] border-white`) replaces the default
+ * instead of fighting it in the cascade.
+ */
+interface Props {
+  class?: string
+}
+
+const { class: className = 'h-10 w-10' } = Astro.props
+---
+
+<span
+  aria-hidden="true"
+  class={`inline-flex items-center justify-center rounded-full bg-sky-500 text-white ${className}`}
+>
+  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+    <path d="M12 2C7.2 7.2 4 11.4 4 15a8 8 0 0 0 16 0c0-3.6-3.2-7.8-8-13z" />
+  </svg>
+</span>

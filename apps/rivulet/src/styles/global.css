@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Rivulet brand palette (measured from the reference stylesheet):
+   - navy #2b3344 (page canvas + hero, testimonials headings)
+   - overlay #343451 (the post-section scrim at 70 %)
+   - footer #191919 (the near-black footer band)
+   - quote #3b455b (the giant decorative quote glyph)
+   - muted #757b88 (copyright line)
+   - accent #e76f7d (coral — pulsing footer heart, hovers, active dot) */
+@theme {
+  --color-navy: #2b3344;
+  --color-overlay: #343451;
+  --color-footer: #191919;
+  --color-quote: #3b455b;
+  --color-muted: #757b88;
+  --color-accent: #e76f7d;
+
+  /* Montserrat (headings + UI, heavy uppercase) + PT Serif (quotes,
+     excerpts) — Google Fonts via the page <link> (original font files
+     are NOT copied). Declared after the shared tokens.css import so
+     this app's fonts win. */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'PT Serif', Georgia, serif;
+
+  /* Lightweight animations: hero particle drift, pulsing footer heart,
+     scroll-pill bounce. */
+  --animate-particle-drift: particle-drift 5s ease-in-out infinite;
+  --animate-heart-pulse: heart-pulse 1s ease-in-out infinite;
+  --animate-scroll-bounce: scroll-bounce 1.6s ease-in-out infinite;
+
+  @keyframes particle-drift {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.15;
+    }
+    50% {
+      transform: translateY(-28px);
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes heart-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes scroll-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(6px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: #2b3344;
+    color: #ffffff;
+  }
+}

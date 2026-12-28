@@ -1,0 +1,54 @@
+---
+/**
+ * Footer — the near-black `#191919` band: droplet logo, the copyright
+ * line with the pulsing coral heart and the Component Dock credit,
+ * the four social marks, plus the fixed back-to-top anchor. Static
+ * `.astro` — the reference wires no behaviour to any of it.
+ */
+import { footerSocials, madeWithText, socialLabels } from '../data'
+import BrandIcon from './BrandIcon.astro'
+import DropletLogo from './DropletLogo.astro'
+import Icon from './Icon.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-footer">
+  <div class="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-6 px-6 py-10 text-center md:flex-row md:text-left">
+    <a href="#home" aria-label="Rivulet footer logo" class="transition-opacity hover:opacity-80">
+      <DropletLogo class="h-14 w-14 border-[10px] border-white" />
+    </a>
+    <p class="max-w-xl font-sans text-sm text-muted">
+      © {year} {madeWithText}{' '}
+      <Icon name="heart" class="animate-heart-pulse inline h-3.5 w-3.5 text-accent" fill /> by{' '}
+      <a
+        href="https://www.componentdock.com/"
+        target="_blank"
+        rel="noreferrer"
+        class="text-accent transition-colors hover:text-white"
+      >
+        Component Dock
+      </a>
+    </p>
+    <ul class="flex items-center gap-5">
+      {footerSocials.map((name) => (
+        <li>
+          <a
+            href="#home"
+            aria-label={socialLabels[name]}
+            class="text-white transition-colors hover:text-accent"
+          >
+            <BrandIcon name={name} class="h-5 w-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <a
+    href="#home"
+    aria-label="Back to top"
+    class="fixed right-5 bottom-5 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent"
+  >
+    <Icon name="arrowup" class="h-5 w-5" />
+  </a>
+</footer>

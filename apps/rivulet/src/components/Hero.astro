@@ -1,0 +1,47 @@
+---
+/**
+ * Hero — full-height navy band with the drifting particle overlay,
+ * the uppercase headline, the quote and the scroll pill. Static
+ * `.astro`: the reference wires no behaviour to any of it (the dots
+ * are CSS keyframes, the pill bounces on an animation).
+ */
+import { heroQuote, heroTitle, scrollLabel } from '../data'
+
+const PARTICLE_COUNT = 22
+const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+  left: (i * 37 + 11) % 100,
+  top: (i * 53 + 7) % 100,
+  size: 2 + (i % 3),
+  delay: `${(i % 7) * 0.6}s`,
+  duration: `${4 + (i % 5)}s`,
+}))
+---
+
+<section
+  aria-label="Hero"
+  class="relative flex min-h-screen flex-col items-center justify-center bg-navy px-4 text-center"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+    {particles.map((p) => (
+      <span
+        class="animate-particle-drift absolute rounded-full bg-white"
+        style={`left:${p.left}%;top:${p.top}%;width:${p.size}px;height:${p.size}px;animation-delay:${p.delay};animation-duration:${p.duration}`}
+      />
+    ))}
+  </div>
+  <div class="relative">
+    <h1 class="mx-auto max-w-5xl font-sans text-4xl font-bold uppercase leading-tight text-white md:text-[56px] md:leading-[60px]">
+      {heroTitle}
+    </h1>
+    <p class="mx-auto mt-10 max-w-[870px] font-sans text-xl font-normal text-white/70 md:text-[26px] md:leading-[35px]">
+      {heroQuote}
+    </p>
+  </div>
+  <div
+    role="img"
+    aria-label={scrollLabel}
+    class="animate-scroll-bounce absolute bottom-7 h-[60px] w-[35px] rounded-[25px] border border-white"
+  >
+    <span class="mx-auto mt-2 block h-2 w-2 rounded-full bg-white"></span>
+  </div>
+</section>

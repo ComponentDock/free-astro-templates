@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 205 (2026-12-28). Iteration 0 = bootstrap (reference port
+- **Iteration:** 207 (2026-12-28). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -102,18 +102,162 @@
   iteration 199 = `apps/marginalia`; iteration 200 = `apps/quill`;
   iteration 201 = `apps/morsel`; iteration 202 = `apps/trove`;
   iteration 203 = `apps/savory`; iteration 204 = `apps/marlowe`;
-  iteration 205 = `apps/chronicle`; iteration 206 = `apps/ledger`.
-- **Current template:** `apps/ledger` — DONE and marked `[x]` in
-  TEMPLATES.md (Daren appears twice — line 255 under Blog, line 374
-  under Bootstrap — one app for one design, ROW-MULTI: both rows
-  `[x]`).
-- **Next up (first `- [ ]`s):** 1. **Droppler** →
-  `rivulet` (componentdock-demo-rivulet.surge.sh; line 256), 2.
-  **Eden** → `glossy` (componentdock-demo-glossy.surge.sh;
-  line 257), 3. **Ednews** → `herald`
-  (componentdock-demo-herald.surge.sh; line 258) — duplicate-safe:
-  group by demo URL, never by name or source alone.
+  iteration 205 = `apps/chronicle`; iteration 206 = `apps/ledger`;
+  iteration 207 = `apps/rivulet`.
+- **Current template:** `apps/rivulet` — DONE and marked `[x]` in
+  TEMPLATES.md (Droppler appears twice — line 256 under Blog, line
+  2527 under Photography — one app for one design, ROW-MULTI: both
+  rows `[x]`).
+- **Next up (first `- [ ]`s):** 1. **Eden** →
+  `glossy` (componentdock-demo-glossy.surge.sh; line 257), 2.
+  **Ednews** → `herald` (componentdock-demo-herald.surge.sh;
+  line 258), 3. **Endgam** → `pixelpress`
+  (componentdock-demo-pixelpress.surge.sh; line 259) —
+  duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-28, iteration 207 — `apps/rivulet`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+15:26:05 → 16:24:08 = **58.1 min** (3,483 s; vitest `Start 16:14:20`,
+`Duration 587.40s`); ONE attempt, started after every source edit
+(Prettier `--write apps/rivulet openspec/specs/template-rivulet`
++ the post-Prettier rebuild + the six scratch census/probe scripts
+against the real `dist/` included) — no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only, no gate step reads them):
+
+- `astro check`: **208 apps × 0 errors / 0 warnings / 0 hints** (208
+  `Result (N files)` blocks, 208 × `0 errors` / `0 warnings` / `0
+  hints`, zero non-zero diagnostics in the whole log; rivulet
+  `Result (19 files)` 0/0/0 at 15:50:42; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check).
+- `eslint .`: exit 0, no diagnostics (0 `problem` matches in the log;
+  the chain continued straight to build).
+- `npm run build`: exit 0, **208 apps built** (208 `1 page(s) built`),
+  rivulet built inside the gate at 16:10:55 → `dist/index.html`
+  28,223 B (the same size as the pre-gate build).
+- `npx vitest run`: **892 files, 4495/4495 passed**, coverage
+  **100%** — 10290/10290 stmts, 4287/4287 branches, 4394/4394 funcs,
+  9489/9489 lines ("No files with missing coverage", **769 files
+  fully covered**; rivulet's four instrumented files all 100% —
+  scoped re-run on the final tree: 5 files, **22/22 tests**, 31/31
+  stmts, 8/8 branches, 14/14 funcs, 26/26 lines; 22 tests = Header 4
+  + Testimonials 5 + data 4 + DropletLogo 2 + build-output 7, green
+  on the first execution of the final file — zero needle corrections).
+
+Scoped extras: `npx openspec validate --specs` = **208 passed / 0
+failed**; `npx prettier --check apps/rivulet
+openspec/specs/template-rivulet TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` / 0 `droppler` (content + filenames
+under `apps/rivulet`, excl. node_modules/dist/.astro), 0 in
+`apps/rivulet/dist` (`colorlib|droppler|surge.sh|Free React
+Templates`), `free-react` 0 in `src`; lockfile registers the
+workspace (`grep -c 'apps/rivulet' package-lock.json` = 2).
+
+**Template (iteration 207):** `apps/rivulet` ← ColorLib "Droppler"
+(line 256 under Blog, listed a second time at line 2527 under
+Photography — both rows `[x]`, ROW-MULTI: one app standing for one
+design listed twice) ← React reference
+`free-react-templates/apps/rivulet`. Spec-first:
+`openspec/specs/template-rivulet/spec.md` committed alone (`23bce55`,
+8 requirements / 18 scenarios / 14-item checklist; `openspec
+validate --specs` = 208 passed) before any implementation; the
+checklist was ticked after the green gate and this run's bookkeeping
+landed in the feat commit (`git add -A` staged the final tree). Port:
+static `.astro` bands (Hero — 22 deterministic particle dots on
+`animate-particle-drift`, the uppercase h1, the `max-w-[870px]` quote
+and the `role="img"` "Scroll down" pill —, PostSection ×5 —
+`min-h-screen` with a seeded 1600 × 900 `bg-fixed` cover, the
+`bg-overlay/70` scrim, uppercase date/categories/h2, PT Serif excerpt,
+READ MORE with the arrow glyph and WATCH VIDEO with the circled play
+only on the two `hasVideo` posts —, Footer — droplet logo, the
+"© <year> All rights reserved | This template is made with ♥ by
+Component Dock" credit with the pulsing `#e76f7d` heart and
+`target="_blank"`, four `aria-label`ed social marks, the fixed
+back-to-top anchor —, `DropletLogo.astro`, `BrandIcon.astro`
+(footer-only — no island renders a brand mark) and `Icon.astro`
+arrowright/play/arrowup/heart with the installed lucide geometry) +
+**TWO React islands, both `client:load`: `Header`** (the entire
+`fixed inset-x-0 top-0 z-50` header — burger toggles the
+`fixed inset-0 bg-navy` `nav[aria-label="Menu"]` with the six
+entries, every entry closes it on click; the menu ships closed) and
+**`Testimonials`** (wrap-around prev/next + three dots with
+`aria-current`; the export ships quote 1). `DropletLogo.tsx` is the
+island's twin of the footer's `.astro` copy (`cn()` merges the
+footer's `h-14 w-14 border-[10px] border-white` over the default
+`h-10 w-10`; the `.astro` copy takes the size as one `class` so the
+cascade never fights it). Tokens in the app `@theme`: navy `#2b3344`,
+overlay `#343451`, footer `#191919`, quote `#3b455b`, muted
+`#757b88`, accent `#e76f7d`; Montserrat + PT Serif via one Google
+Fonts link; three `@keyframes` (`particle-drift`, `heart-pulse`,
+`scroll-bounce`) exposed as `--animate-*`; base layer paints `body`
+`#2b3344`/`#ffffff`; 5 seeded picsum backgrounds (no `<img>` ships
+at all); footer line "© 2026 All rights reserved | This template is
+made with ♥ by Component Dock".
+
+Build-output facts (asserted vs. the real `dist/`): title `Rivulet —
+Photography Blog`; the meta description names the Astro stack; ONE
+Google Fonts link (`Montserrat:wght@400;700&family=PT+Serif:ital,
+wght@0,400;0,700;1,400`, raw `&`, 2 preconnects);
+`<body class="bg-navy font-sans text-white">`; landmarks header ×1 /
+main ×1 / footer ×1 / **nav ×0** (the menu is client-only), section
+×7 (hero + 5 posts + testimonials), h1 ×1 (the hero headline), h2 ×5
+(post titles), h3 ×0, blockquote ×1, article/aside/form/input ×0,
+button ×6 (burger + prev/next + 3 dots), `<ul>` ×1 / `<li>` ×4 (the
+footer socials), 2 inline `<script>` + 1 `<style>`, 0 `<script src>`,
+`localStorage` ×0, `undefined` ×0; exactly TWO `<astro-island>`
+`client="load"` `props="{}"` (`Header`, `Testimonials`) with collapsed
+SSR state (`aria-label="Open menu"` ×1, `"Close menu"` ×0,
+`aria-label="Menu"` ×0, `aria-expanded` ×1,
+`fixed inset-x-0 top-0 z-50` ×1, `h-11 w-11` ×1, `CHRISTIAN
+LINDHOLM` ×1 with `JAY-Z`/`MIKE DAVISON` 0 — client-only —,
+`role="group"` ×1, `aria-roledescription="carousel"` ×1,
+`aria-current="true"` ×1 / `"false"` ×2, `Go to quote` ×3,
+`text-[270px]` ×1); hero `animate-particle-drift` ×22 +
+`animate-scroll-bounce` ×1 + `role="img"`/`Scroll down` ×1;
+posts `min-h-screen` ×6, `bg-cover bg-fixed bg-center` ×5,
+`background-image: url(https://picsum.photos` ×5, `bg-overlay/70` ×5,
+date ×5, `READ MORE` ×5, `WATCH VIDEO` ×2,
+`tracking-wide">` ×5 + `tracking-wide text-white/80` ×5; footer
+`bg-footer` ×1, `h-14 w-14 border-[10px] border-white` ×1,
+`bg-sky-500` ×2, the credit verbatim `made with <svg` … `</svg> by
+<a href="https://www.componentdock.com/"` with `>Component Dock<` ×1,
+`target="_blank"` ×1, `right-5 bottom-5` ×1, `animate-heart-pulse` ×1;
+anchors `href="#home"` ×14 (logo + 5×2 actions + footer chrome), 0
+`href="#"`, 0 `href="/"`, `id="home"` ×1; imagery `<img>` ×0,
+`picsum.photos/seed/` ×5 in order (rivulet-post-1…5), `loading="lazy"`
+0, `rel="preload"` 0; geometry **18 `<svg>` / 18
+`viewBox="0 0 24 24"` / 12 `stroke-width="2"` / 9
+`fill="currentColor"` / 9 `fill="none"` / 26 `<path>` / 0 `<circle>`
+/ 0 `<rect>`** (9 static lucide-geometry glyphs + 4 brand marks + 2
+droplets + 3 island lucide), `aria-hidden="true"` ×25 (16 svgs + 2
+droplet spans + 6 particle/scrim divs + the quote glyph); entities
+`&amp;` 0, `&quot;` ×14 (two islands' opts JSON + the quote's "wow"),
+`&#39;` ×2 (the one double-apostrophised post title), `©` ×1, `“` ×1;
+the exact **22-entry aria-label profile** in document order (Rivulet
+home, Open menu, Hero, Scroll down, the five post titles, Testimonials,
+Testimonial quotes, Previous quote, Go to quote 1/2/3, Next quote,
+Rivulet footer logo, Twitter, Linkedin, Dribbble, Instagram, Back to
+top); external hosts exactly fonts.googleapis.com, fonts.gstatic.com,
+picsum.photos, www.componentdock.com, www.w3.org; built CSS 14,026 B
+with the six tokens + `--font-sans:"Montserrat"` /
+`--font-serif:"PT Serif"` compiled, `particle-drift`/`heart-pulse`/
+`scroll-bounce` ×5 each, `:where(.dark` 0, `#6366f1` 0, `Inter` 0 (the
+design ships no dark mode).
+
+**Commits pushed (origin/main):** `fcd227f` claim → `23bce55` spec →
+`feat: port rivulet (Droppler) to Astro (iteration 207)` — the feat
+commit carries the implementation AND the bookkeeping (TEMPLATES.md
+`[~]` → `[x]` on both Droppler lines, README status total 2928 ·
+done 488 · wip 0 · todo 2440, PIPELINE, spec checklist) because a
+single `git add -A` staged the final tree.
+
+**PIPELINE top-3 backlog:** 1. Eden → `glossy` (257), 2. Ednews →
+`herald` (258), 3. Endgam → `pixelpress` (259). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime (rules live in README/docs).
 
 ## Last gates (measured 2026-12-28, iteration 206 — `apps/ledger`)
 
