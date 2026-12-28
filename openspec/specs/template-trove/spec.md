@@ -292,48 +292,48 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-trove`.
-- [ ] All four gates run for real before push: `npx astro check` clean
+- [x] `npx openspec validate --specs` passes for `template-trove`.
+- [x] All four gates run for real before push: `npx astro check` clean
       (0 errors / 0 warnings / 0 hints), `npx eslint .` exit 0,
       `npx vitest run` green with 100% coverage, `npm run build`
       emits `apps/trove/dist/index.html`.
-- [ ] Section order matches the reference 1:1: header-top (wordmark +
+- [x] Section order matches the reference 1:1: header-top (wordmark +
       search trigger) → nav → search overlay (toggled) → stories strip
       (6) → featured band (3) → post grid (8 cards) → pagination →
       sidebar (about/popular/categories/tags) → footer
       (about/newsletter/instafeed/socials + credit).
-- [ ] Brand tokens (gradient `#7c32ff → #c738d8`, `#415094`,
+- [x] Brand tokens (gradient `#7c32ff → #c738d8`, `#415094`,
       `#828bb2`, `#1e1c27` widget bg, `#000` footer) are in `@theme`
       and used via Tailwind classes; `brand-gradient` utility works.
-- [ ] Fonts Roboto + Rubik loaded via Google Fonts `<link>`; no font
+- [x] Fonts Roboto + Rubik loaded via Google Fonts `<link>`; no font
       or image assets copied from the original.
-- [ ] All images are seeded picsum placeholders
+- [x] All images are seeded picsum placeholders
       (`picsum.photos/seed/trove-*`).
-- [ ] Exactly TWO React islands (`Header`, `Newsletter`, both
+- [x] Exactly TWO React islands (`Header`, `Newsletter`, both
       `client:load`); every other band is `.astro`.
-- [ ] `npx astro check` clean for this app.
-- [ ] `npx vitest run` all green with 100% statements/branches/
+- [x] `npx astro check` clean for this app.
+- [x] `npx vitest run` all green with 100% statements/branches/
       functions/lines (`.astro` files excluded from coverage — verified
       by `astro check` + the build-output test instead).
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file
+- [x] No references to ColorLib (name, domain or URL) in any app file
       or filename — provenance stays in this spec, TEMPLATES.md and
       the commit
-- [ ] Navigation bar — wordmark, six nav entries (two with
+- [x] Navigation bar — wordmark, six nav entries (two with
       dropdowns), search trigger + toggleable gradient overlay
       (island tests)
-- [ ] Top stories strip — six story cards with thumbnails, titles,
+- [x] Top stories strip — six story cards with thumbnails, titles,
       uppercase dates and vertical dividers
-- [ ] Featured band — three cards with gradient overlay, author row
+- [x] Featured band — three cards with gradient overlay, author row
       and excerpt
-- [ ] Post grid and pagination — eight cards with overlapping detail
+- [x] Post grid and pagination — eight cards with overlapping detail
       panels + Previous/01/02/03/04/09/Next with the gradient active
       page
-- [ ] Sidebar widgets — About (Peter Anderson) / 8 popular posts /
+- [x] Sidebar widgets — About (Peter Anderson) / 8 popular posts /
       categories with counts / tag pills
-- [ ] Footer — About Us, Newsletter (island tests), 8-image Instagram
+- [x] Footer — About Us, Newsletter (island tests), 8-image Instagram
       grid, Follow Us socials, copyright + Component Dock credit
-- [ ] Commit text records: source template (ColorLib "Bounty"),
+- [x] Commit text records: source template (ColorLib "Bounty"),
       design tokens used, what differs (name, placeholder images,
       static/island split)

@@ -1,0 +1,49 @@
+---
+/**
+ * Icon — renders lucide geometry as an inline SVG. Static `.astro`
+ * markup; no JS. Geometries match the lucide-react glyphs (lucide
+ * 1.89.0) the islands import — Calendar / MessageCircle in the post
+ * meta rows, ChevronLeft / ChevronRight in the pagination.
+ */
+const glyphs = {
+  calendar: {
+    paths: ['M8 2v3', 'M16 2v3', 'M3 9h18'],
+    rects: [{ x: 3, y: 3, width: 18, height: 18, rx: 2 }],
+  },
+  message: {
+    paths: [
+      'M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719',
+    ],
+    rects: [],
+  },
+  'chevron-left': { paths: ['m15 18-6-6 6-6'], rects: [] },
+  'chevron-right': { paths: ['m9 18 6-6-6-6'], rects: [] },
+} as const
+
+interface Props {
+  name: keyof typeof glyphs
+  class?: string
+}
+
+const { name, class: className = 'h-4 w-4' } = Astro.props
+const glyph = glyphs[name]
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {glyph.paths.map((d) => (
+    <path d={d}></path>
+  ))}
+  {glyph.rects.map((rect) => (
+    <rect x={rect.x} y={rect.y} width={rect.width} height={rect.height} rx={rect.rx}></rect>
+  ))}
+</svg>

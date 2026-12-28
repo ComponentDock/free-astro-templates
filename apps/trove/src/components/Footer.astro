@@ -1,0 +1,75 @@
+---
+/**
+ * Footer — static `.astro` band (zero JS): black four-column footer
+ * (About Us, Newsletter, Instagram Feed, Follow Us) plus the
+ * footer-bottom row with the copyright and the Component Dock credit.
+ * The newsletter FORM is the only interactive part and ships as the
+ * `Newsletter` island (`client:load`) inside its column.
+ */
+import BrandIcon from './BrandIcon.astro'
+import Newsletter from './Newsletter'
+import { footerAbout, instaImages, socialLabels, socialLinks } from '../data'
+---
+
+<footer class="bg-night text-white">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <h2 class="mb-7 font-display text-base font-semibold text-white">About Us</h2>
+      <p class="text-sm leading-relaxed text-muted">{footerAbout}</p>
+    </div>
+
+    <div>
+      <h2 class="mb-7 font-display text-base font-semibold text-white">Newsletter</h2>
+      <p class="text-sm leading-relaxed text-muted">Stay updated with our latest trends</p>
+      <Newsletter client:load />
+    </div>
+
+    <div>
+      <h2 class="mb-7 font-display text-base font-semibold text-white">Instagram Feed</h2>
+      <ul class="grid grid-cols-4 gap-2">
+        {instaImages.map((image) => (
+          <li>
+            <a href="#home" class="block overflow-hidden" aria-label={image.alt}>
+              <img
+                src={`https://picsum.photos/seed/${image.seed}/90/90`}
+                alt=""
+                loading="lazy"
+                class="aspect-square w-full object-cover transition-transform duration-300 hover:scale-110"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="mb-7 font-display text-base font-semibold text-white">Follow Us</h2>
+      <p class="text-sm leading-relaxed text-muted">Let us be social</p>
+      <ul class="mt-5 flex gap-3" aria-label="Footer social links">
+        {socialLinks.map((name) => (
+          <li>
+            <a
+              href="#home"
+              aria-label={socialLabels[name]}
+              class="flex h-9 w-9 items-center justify-center text-white transition-colors hover:text-brand"
+            >
+              <BrandIcon name={name} class="h-4 w-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6">
+      <p class="text-xs text-white/50">Copyright © 2026 Trove. All rights reserved.</p>
+      <p class="text-xs text-white/50">
+        More templates at{' '}
+        <a href="https://www.componentdock.com/" class="text-brand underline underline-offset-4">
+          Component Dock
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 201 (2026-12-28). Iteration 0 = bootstrap (reference port
+- **Iteration:** 202 (2026-12-28). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -100,20 +100,86 @@
   iteration 195 = `apps/dispatch`; iteration 196 = `apps/inkwell`;
   iteration 197 = `apps/gazette`; iteration 198 = `apps/ivory`;
   iteration 199 = `apps/marginalia`; iteration 200 = `apps/quill`;
-  iteration 201 = `apps/morsel`.
-- **Current template:** `apps/morsel` — DONE and marked `[x]` in
-  TEMPLATES.md. TWO lines flipped ("Bona", lines 250 and 1528 — same
-  source URL AND same demo URL `componentdock-demo-morsel.surge.sh`;
-  the React repo marks both lines `[x]`).
-- **Next up (first `- [ ]`s):** 1. **Bounty** →
-  `trove` (componentdock-demo-trove.surge.sh; line 251), 2. **Bueno**
-  → `savory` (componentdock-demo-savory.surge.sh; lines 252, 2936), 3.
+  iteration 201 = `apps/morsel`; iteration 202 = `apps/trove`.
+- **Current template:** `apps/trove` — DONE and marked `[x]` in
+  TEMPLATES.md (one line: "Bounty", line 251).
+- **Next up (first `- [ ]`s):** 1. **Bueno** →
+  `savory` (componentdock-demo-savory.surge.sh; lines 252, 2936), 2.
   **Callie** → `marlowe` (componentdock-demo-marlowe.surge.sh; lines
-  253, 356, 1781)
+  253, 356, 1781), 3. **Content** →
+  `chronicle` (componentdock-demo-chronicle.surge.sh; line 254)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-28, iteration 201 — `apps/morsel`)
+## Last gates (measured 2026-12-28, iteration 202 — `apps/trove`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+02:08:19 → 02:58:08 = **49.8 min** (2,989 s; vitest `Duration
+605.98s`); ONE attempt, started after every source edit (Prettier
+`--write apps/trove` + the post-Prettier rebuild + the three needle
+censuses included) — no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only, no gate step reads them):
+
+- `astro check`: **203 apps × 0 errors / 0 warnings / 0 hints** (203
+  `Result (N files)` blocks, zero non-zero diagnostics in the whole
+  log; trove `Result (18 files)` 0/0/0 at 02:41:35; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check).
+- `eslint .`: exit 0, no diagnostics (the eslint section of the log is
+  empty — the run continued straight to build).
+- `npm run build`: exit 0, **203 apps built** (203 `1 page(s) built`),
+  trove built inside the gate at 02:56:54 → `dist/index.html` 49,056
+  B.
+- `npx vitest run`: **866 files, 4373/4373 passed**, coverage
+  **100%** — 10006/10006 stmts, 4189/4189 branches, 4281/4281 funcs,
+  9240/9240 lines (trove's three files: `Header.tsx` 17/17,
+  `Newsletter.tsx` 17/17, `data.ts` 17/17 lines; 18 tests = Header 5 +
+  Newsletter 5 + build-output 8, all green on their first full-suite
+  run after the Prettier rebuild).
+- Scoped extras: `npx openspec validate --specs` = **203 passed / 0
+  failed**; `npx prettier --check apps/trove openspec/specs/template-trove`
+  clean; provenance sweeps = 0 `colorlib` / 0 `bounty` (case-insensitive,
+  content + filenames under `apps/trove`), `surge.sh` 0 in the export;
+  repo-wide `prettier --check .` still reports the 98 pre-existing
+  dirty files it reported at HEAD (PIPELINE.md included — untouched
+  by this run's formatting status; TEMPLATES.md + README.md clean).
+
+**Template (iteration 202):** `apps/trove` ← ColorLib "Bounty"
+(line 251, one line — no duplicate demo URL) ← React reference
+`free-react-templates/apps/trove`. Spec-first: `openspec/specs/
+template-trove/spec.md` committed alone (`77d1999`, 9 requirements /
+13 scenarios / 18-item checklist; `openspec validate --specs` = 203
+passed) before any implementation; the checklist was ticked in the
+bookkeeping commit after the green gate. Port: static `.astro` bands
+(StoriesStrip 6 cards, FeaturedSlider 3 overlay cards, PostGrid 8
+cards with the overlapping white panels, Pagination with the gradient
+active page, Sidebar's four `bg-widget` widgets, Footer, BrandIcon,
+Icon with lucide 1.89.0 calendar/message/chevron geometry) + **TWO
+React islands, both `client:load`: `Header`** (search overlay toggle
++ Pages/Blog dropdowns — the reference's only header behaviour) and
+`Newsletter` (zod v4 `z.email({ message })`, one message for empty and
+malformed, and the reference's success shape: the form is REPLACED by
+`role="status"` "Thanks for subscribing!"). Tokens in the app
+`@theme`: brand `#7c32ff`, indigo-deep `#415094`, muted `#828bb2`,
+widget `#1e1c27`, night `#000000` + the `brand-gradient` utility
+(`linear-gradient(90deg, #7c32ff, #c738d8)`); Roboto + Rubik via one
+Google Fonts `<link>`; no dark variant (the reference declares one but
+uses no `dark:` class); 37 seeded picsum refs; `More templates at{' '}`
+keeps the credit's space in the exported HTML.
+
+**Commits pushed (origin/main):** `a777b1f` claim → `77d1999` spec →
+`3fd1693` style (spec formatting) → `feat: port trove (Bounty) to
+Astro (iteration 202)` → `chore: mark Bounty done -> trove (iteration
+202 bookkeeping)` (README status total 2928 · done 478 · wip 0 ·
+todo 2450).
+
+**PIPELINE top-3 backlog:** 1. Bueno → `savory` (252, 2936), 2.
+Callie → `marlowe` (253, 356, 1781), 3. Content → `chronicle` (254).
+Open decisions unchanged: Astro demo deploy target undecided;
+`AGENTS.md` still blocked by the runtime (rules live in README/docs).
+
+## Previous gates (measured 2026-12-28, iteration 201 — `apps/morsel`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,

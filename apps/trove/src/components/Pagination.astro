@@ -1,0 +1,47 @@
+---
+/**
+ * Pagination — static `.astro` (zero JS): Previous / 01 02 03 04 09 /
+ * Next as plain `#home` anchors; the active page carries the brand
+ * gradient, the others gain it on hover (CSS).
+ */
+import Icon from './Icon.astro'
+import { paginationPages } from '../data'
+---
+
+<nav aria-label="Blog pagination" class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+  <ul class="flex items-center justify-center gap-2">
+    <li>
+      <a
+        href="#home"
+        class="flex h-10 items-center gap-1 px-3 text-sm text-muted transition-colors hover:text-indigo-deep"
+      >
+        <Icon name="chevron-left" class="h-4 w-4" />
+        Previous
+      </a>
+    </li>
+    {paginationPages.map((page, index) => (
+      <li>
+        <a
+          href="#home"
+          aria-current={index === 0 ? 'page' : undefined}
+          class={
+            index === 0
+              ? 'flex h-10 w-10 items-center justify-center text-sm font-medium transition-colors brand-gradient text-white'
+              : 'flex h-10 w-10 items-center justify-center text-sm font-medium transition-colors text-muted hover:brand-gradient hover:text-white'
+          }
+        >
+          {page}
+        </a>
+      </li>
+    ))}
+    <li>
+      <a
+        href="#home"
+        class="flex h-10 items-center gap-1 px-3 text-sm text-muted transition-colors hover:text-indigo-deep"
+      >
+        Next
+        <Icon name="chevron-right" class="h-4 w-4" />
+      </a>
+    </li>
+  </ul>
+</nav>

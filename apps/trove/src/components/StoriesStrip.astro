@@ -1,0 +1,37 @@
+---
+/**
+ * StoriesStrip — static `.astro` band (zero JS): six story cards
+ * (thumbnail + title + uppercase date) with the reference's thin
+ * vertical dividers; the image zoom and title hover are CSS.
+ */
+import { stories } from '../data'
+---
+
+<section aria-label="Top stories" class="border-b border-gray-100 bg-white">
+  <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-y-6 px-4 py-8 sm:px-6 md:grid-cols-3 lg:grid-cols-6">
+    {stories.map((story, index) => (
+      <li
+        class={
+          index < stories.length - 1
+            ? 'border-r border-indigo-deep/15 px-5 first:pl-0 last:border-r-0'
+            : 'px-5 first:pl-0'
+        }
+      >
+        <a href="#home" class="group flex items-center gap-3">
+          <img
+            src={`https://picsum.photos/seed/${story.seed}/120/90`}
+            alt=""
+            loading="lazy"
+            class="h-[60px] w-20 shrink-0 object-cover transition-transform duration-300 group-hover:scale-110"
+          />
+          <div>
+            <h3 class="font-display text-sm leading-snug font-medium text-gray-800 transition-colors group-hover:text-brand">
+              {story.title}
+            </h3>
+            <p class="mt-1 text-[11px] tracking-widest text-muted uppercase">{story.date}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

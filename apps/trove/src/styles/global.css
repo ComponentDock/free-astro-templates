@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Trove brand palette — measured from the reference stylesheet
+   (css/main.css tokens): primary purple #7C32FF (wordmark, hovers,
+   selection), gradient end magenta #C738D8, deep indigo #415094
+   (post titles, nav hover, search-trigger icon, card shadow tint),
+   muted slate #828BB2 (body + meta text), widget charcoal #1E1C27
+   (sidebar widgets), night #000000 (footer bg). The reference
+   declares a class-based dark variant but uses no `dark:` class, so
+   this port declares no dark variant at all. */
+@theme {
+  --color-brand: #7c32ff;
+  --color-indigo-deep: #415094;
+  --color-muted: #828bb2;
+  --color-widget: #1e1c27;
+  --color-night: #000000;
+
+  /* Roboto (body) + Rubik (headings, wordmark) — the original bundles
+     its font files; we load them via a Google Fonts <link> in the page
+     head (font assets are never copied). Declared after the shared
+     tokens.css import so this app's fonts win. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Rubik', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Brand gradient used by the search overlay, the subscribe button, the
+   active/hover pagination page and tag/social hovers — extracted from
+   the reference stylesheet (linear-gradient(90deg, #7c32ff 0%,
+   #c738d8 100%)). */
+@utility brand-gradient {
+  background-image: linear-gradient(90deg, #7c32ff 0%, #c738d8 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #828bb2;
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: #7c32ff;
+    color: #fff;
+  }
+}
