@@ -1,0 +1,51 @@
+---
+/**
+ * HotPosts — the hero band: one large featured post (gradient overlay,
+ * pink uppercase tag, white title + meta) plus two stacked side posts.
+ * Static `.astro` — the reference wires no behaviour here (image zoom
+ * on hover is CSS).
+ */
+import { hotFeature, hotStacked, imgUrl } from '../data'
+---
+
+<section aria-label="Hot posts" class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+  <div class="grid gap-6 lg:grid-cols-3">
+    <article class="group relative overflow-hidden lg:col-span-2">
+      <img
+        src={imgUrl(hotFeature.seed, 800, 500)}
+        alt=""
+        class="aspect-[8/5] w-full object-cover transition-transform duration-[1600ms] group-hover:scale-110"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-t from-night/80 via-night/30 to-transparent"
+      ></div>
+      <div class="absolute inset-x-0 bottom-0 p-6">
+        <a href="#home" class="text-xs font-bold tracking-wide text-brand uppercase">
+          {hotFeature.category}
+        </a>
+        <h2 class="mt-2 text-2xl font-bold text-white">{hotFeature.title}</h2>
+        <p class="mt-2 text-xs text-white/80 uppercase">{hotFeature.meta}</p>
+      </div>
+    </article>
+
+    <div class="flex flex-col gap-6">
+      {hotStacked.map((post) => (
+        <article class="group flex gap-4">
+          <img
+            src={imgUrl(post.seed, 400, 250)}
+            alt=""
+            class="h-[130px] w-[45%] object-cover transition-transform duration-[1600ms] group-hover:scale-110"
+          />
+          <div class="flex flex-col justify-center">
+            <a href="#home" class="text-xs font-bold tracking-wide text-brand uppercase">
+              {post.category}
+            </a>
+            <h3 class="mt-1 text-base leading-snug font-bold text-ink">{post.title}</h3>
+            <p class="mt-1 text-xs text-meta uppercase">{post.meta}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

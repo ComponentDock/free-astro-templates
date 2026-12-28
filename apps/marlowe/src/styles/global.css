@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Marlowe brand palette — measured from the reference stylesheet:
+   - brand #ee4266 (hot pink/red: primary buttons, category tags, link
+     hovers, load-more, footer link hover)
+   - ink #323335 (body/headings) · meta #97989b (uppercase meta, footer
+     text) · line #e8eaed (rules, dashed newsletter borders) ·
+     secondary #353535 (secondary button) · night #1b1c1e (search
+     overlay, nav aside, footer bg, gradient overlay)
+   Social tile brand colors: #225b99 (Facebook), #00adf2 (Twitter),
+   #dc4d2d (Google+), #d341b2 (Instagram), #cc2127 (Pinterest). */
+@theme {
+  --color-brand: #ee4266;
+  --color-ink: #323335;
+  --color-meta: #97989b;
+  --color-line: #e8eaed;
+  --color-secondary: #353535;
+  --color-night: #1b1c1e;
+  --color-fb: #225b99;
+  --color-tw: #00adf2;
+  --color-gp: #dc4d2d;
+  --color-ig: #d341b2;
+  --color-pin: #cc2127;
+
+  /* Montserrat (headings/display) + Muli (body) — Google Fonts via the
+     page <link> (original font files are NOT copied). Declared after
+     the shared tokens.css import so this app's fonts win. */
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Muli', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #323335;
+    font-family: var(--font-sans);
+  }
+}

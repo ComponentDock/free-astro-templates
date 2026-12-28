@@ -331,30 +331,30 @@ own credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-marlowe`.
-- [ ] App renders all sections 1:1 in the order above (navbar → hot
+- [x] `npx openspec validate --specs` passes for `template-marlowe`.
+- [x] App renders all sections 1:1 in the order above (navbar → hot
       posts → post sections + sidebar → Instagram → footer).
-- [ ] Design tokens match the reference: brand `#ee4266`, ink
+- [x] Design tokens match the reference: brand `#ee4266`, ink
       `#323335`, meta `#97989b`, line `#e8eaed`, secondary `#353535`,
       night `#1b1c1e` (overlay/aside/footer), social tile colors
       `#225b99`/`#00adf2`/`#dc4d2d`/`#d341b2`; Montserrat (display) +
       Muli (body); flat square buttons with the inset-shadow hover
       pattern; uppercase pink category tags; uppercase grey meta.
-- [ ] Fonts (Montserrat + Muli) loaded via ONE Google Fonts `<link>`;
+- [x] Fonts (Montserrat + Muli) loaded via ONE Google Fonts `<link>`;
       no font or image assets copied from the original.
-- [ ] All images are seeded picsum placeholders
+- [x] All images are seeded picsum placeholders
       (`picsum.photos/seed/marlowe-*`); logo recreated as text
       wordmark; ad as a bordered placeholder box.
-- [ ] Exactly ONE React island (`Navbar`, `client:load`); every other
+- [x] Exactly ONE React island (`Navbar`, `client:load`); every other
       band is static `.astro`; newsletter forms are no-JS
       (`onsubmit="return false"`).
-- [ ] `npx astro check` clean for this app.
-- [ ] `npx vitest run` all green with 100% statements/branches/
+- [x] `npx astro check` clean for this app.
+- [x] `npx vitest run` all green with 100% statements/branches/
       functions/lines (`.astro` files excluded from coverage — verified
       by `astro check` + the build-output test instead).
-- [ ] `npm run build` succeeds (dist/ produced).
-- [ ] Footer credits Component Dock with a link to
+- [x] `npm run build` succeeds (dist/ produced).
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file
+- [x] No references to ColorLib (name, domain or URL) in any app file
       or filename — provenance stays in this spec, TEMPLATES.md and
       the commit

@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 202 (2026-12-28). Iteration 0 = bootstrap (reference port
+- **Iteration:** 204 (2026-12-28). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -101,19 +101,142 @@
   iteration 197 = `apps/gazette`; iteration 198 = `apps/ivory`;
   iteration 199 = `apps/marginalia`; iteration 200 = `apps/quill`;
   iteration 201 = `apps/morsel`; iteration 202 = `apps/trove`;
-  iteration 203 = `apps/savory`.
-- **Current template:** `apps/savory` — DONE and marked `[x]` in
-  TEMPLATES.md (both lines carrying the savory demo URL: "Bueno",
-  lines 252 and 2936 — grouped by demo URL, not by name).
-- **Next up (first `- [ ]`s):** 1. **Callie** →
-  `marlowe` (componentdock-demo-marlowe.surge.sh; lines 253, 356,
-  1781), 2. **Content** → `chronicle`
-  (componentdock-demo-chronicle.surge.sh; line 254), 3. **Daren** →
-  `ledger` (componentdock-demo-ledger.surge.sh; line 255)
-  — duplicate-safe: group by demo URL, never by name or source alone.
+  iteration 203 = `apps/savory`; iteration 204 = `apps/marlowe`.
+- **Current template:** `apps/marlowe` — DONE and marked `[x]` in
+  TEMPLATES.md (all three "Callie" lines — 253, 356, 1781 — grouped by
+  demo URL componentdock-demo-marlowe.surge.sh).
+- **Next up (first `- [ ]`s):** 1. **Content** →
+  `chronicle` (componentdock-demo-chronicle.surge.sh; line 254), 2.
+  **Daren** → `ledger` (componentdock-demo-ledger.surge.sh; line 255),
+  3. **Droppler** → `rivulet` (componentdock-demo-rivulet.surge.sh;
+  line 256) — duplicate-safe: group by demo URL, never by name or
+  source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-28, iteration 203 — `apps/savory`)
+## Last gates (measured 2026-12-28, iteration 204 — `apps/marlowe`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+07:18:55 → 08:12:55 = **54.0 min** (3,240 s; vitest `Start 08:04:23`,
+`Duration 510.82s`); ONE attempt, started after every source edit
+(Prettier `--write apps/marlowe` + the post-Prettier rebuild + the
+four scratch census/probe scripts against the real `dist/` included) —
+no mid-gate file changes; the TEMPLATES/README/PIPELINE/spec-checklist
+bookkeeping below ran after the gate (markdown only, no gate step
+reads them):
+
+- `astro check`: **205 apps × 0 errors / 0 warnings / 0 hints** (205
+  `Result (N files)` blocks, zero non-zero diagnostics in the whole
+  log — 0 `error ts(` lines; marlowe `Result (18 files)` 0/0/0 at
+  07:36:50; `packages/ui` `tsc --noEmit` clean in the same workspaces
+  check).
+- `eslint .`: exit 0, no diagnostics (the `> eslint .` line at log
+  line 2474, the run continued straight to build; 0 `problem`
+  matches in the log).
+- `npm run build`: exit 0, **205 apps built** (205 `1 page(s) built`),
+  marlowe built inside the gate at 07:59:19 → `dist/index.html`
+  45,865 B (the same size as the pre-gate build).
+- `npx vitest run`: **876 files, 4420/4420 passed**, coverage
+  **100%** — 10126/10126 stmts, 4218/4218 branches, 4329/4329 funcs,
+  9342/9342 lines ("No files with missing coverage", **755 files
+  fully covered**; marlowe's three instrumented files all 100% —
+  scoped re-run before the gate: 46/46 stmts, 9/9 branches, 14/14
+  funcs, 44/44 lines; 16 tests = Navbar 4 + BrandIcon 2 + data 2 +
+  build-output 8, green on the first execution of the final file and
+  again after the Prettier rebuild).
+
+Scoped extras: `npx openspec validate --specs` = **205 passed / 0
+failed**; `npx prettier --check apps/marlowe
+openspec/specs/template-marlowe TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` / 0 `callie` (content + filenames
+under `apps/marlowe`, excl. node_modules/dist/.astro), 0 in
+`apps/marlowe/dist`, `surge.sh` 0 and `Free React Templates` 0 in the
+export; lockfile registers the workspace (`grep -c
+'free-astro-templates/marlowe' package-lock.json` = 2).
+
+**Template (iteration 204):** `apps/marlowe` ← ColorLib "Callie"
+(lines 253, 356, 1781 — all three carry the marlowe demo URL, marked
+together, grouped by demo URL) ← React reference
+`free-react-templates/apps/marlowe`. Spec-first:
+`openspec/specs/template-marlowe/spec.md` committed alone (`faf3399`,
+11 requirements / 14 scenarios / 11-item checklist; `openspec
+validate --specs` = 205 passed) before any implementation; the
+checklist was ticked after the green gate (this run's bookkeeping
+landed in the feat commit because `git add -A` staged the final tree).
+Port: static `.astro` bands (HotPosts hero — 1 feature + 2 stacked;
+PostSections — 4 titled sections × 14 post rows + the static Load
+More button; Sidebar — sample-ad box, 3 brand-color social tiles, 5
+categories, dashed-border newsletter with rotated Mail watermark, 4
+popular rows; InstagramFeed — 6 tiles; Footer — 4 columns + bottom
+bar; `BrandIcon.astro` + `Icon.astro` mail/heart glyphs) + **ONE
+React island, `client:load`: `Navbar`** (search overlay + fixed aside
+menu toggles; the Lifestyle/Fashion dropdowns stay CSS
+`group-hover`, exactly as the reference wires them). The two
+newsletter forms ship `onsubmit="return false"` (the repo's no-JS
+form precedent — the reference only `preventDefault`s, no
+validation), so no second island exists. Tokens in the app `@theme`:
+brand `#ee4266`, ink `#323335`, meta `#97989b`, line `#e8eaed`,
+secondary `#353535`, night `#1b1c1e`, social tiles
+`#225b99`/`#00adf2`/`#dc4d2d`/`#d341b2` (+ pin `#cc2127`);
+Montserrat (display) + Muli (body) via ONE Google Fonts `<link>`;
+27 seeded picsum imgs (24 `loading="lazy"`); every internal anchor
+points `#home` (0 `href="#"` — the reference's dead anchor kept);
+footer line "Copyright © 2026 All rights reserved | This template is
+made with ♥ by Component Dock" (the reference's credit adapted to
+this recreation's branding).
+
+Build-output facts (asserted vs. the real `dist/`): title `Marlowe —
+Blog Template`; the meta description names the Astro stack; ONE
+Google Fonts link (`Montserrat:wght@400;700&family=Muli:wght@400;700`,
+raw `&`, 2 preconnects); `<body class="min-h-screen bg-white
+font-sans text-ink">`; landmarks header ×1 / main ×1 / footer ×1 /
+nav ×1 (the island's Main — the aside Menu panel is client-only),
+section ×6, article ×17, aside ×1, **h1 ×0** (the reference ships
+none — kept), h2 ×13, h3 ×20; exactly ONE `<astro-island>`
+`client="load"` `props="{}"` (opts `{"name":"Navbar","value":true}`)
+with collapsed SSR state (`aria-label="Open search"`/`"Open menu"` ×1
+each; overlay/aside/`type="search"`/`placeholder="Search…"`/
+`role="search"`/`aria-expanded` all 0; `invisible absolute top-full`
+×2 = the CSS dropdowns ship present in the markup); forms ×2 (both
+`onsubmit="return false"`, `sidebar-email`/`footer-email` ×2 each,
+`placeholder="Enter your email"` ×2, `>Subscribe<` ×2); 2 inline
+`<script>` + 1 `<style>`, 0 `<script src>`; 27 `<img>` + 27
+`picsum.photos/seed/` refs in document order (hot-feature, hot-1/2,
+recent ×5, life ×3, ft ×3, th ×3, pop ×4, insta ×6), 24
+`loading="lazy"` (rows + popular + insta — the hero ships eager);
+anchors `href="#home"` ×76, `href="#"` 0, `href="/"` 0,
+`target="_blank"` 0, `componentdock.com` ×1; geometry **18 `<svg>` /
+18 `viewBox="0 0 24 24"` / 7 `stroke-width="2"` (4 island lucide —
+Search + Menu + 2 chevrons — + 3 static Mail/Heart) / 11
+`fill="currentColor"` (brand marks: 4 island + 3 sidebar + 4 footer)
+/ 20 `<path>` / 2 `<rect>` (Mail envelopes) / 1 `<circle>` (search
+lens) / `aria-hidden="true"` ×25 (17 svgs + the hero gradient + 7
+rule spans); entities `&amp;` ×4 (the two `&`-bearing section titles
+— `Fashion &amp; Travel` and `Technology &amp; Health` — as aria-label
++ h2 each), `&quot;` ×6 (the one island's opts JSON), `&#39;` 0; the
+exact **25-entry aria-label profile** in document order (navbar
+socials ×4, Open search, Open menu, Main, Hot posts, Recent Posts,
+Lifestyle, Fashion &amp; Travel, Technology &amp; Health, Sidebar,
+Instagram, 6 tile labels, footer socials ×4, love); external hosts
+exactly fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+www.componentdock.com; built CSS 20,386 B with the nine color tokens
++ `--font-sans:"Muli"` / `--font-display:"Montserrat"` compiled,
+`:where(.dark` 0, `#6366f1` 0, `"Inter"` 0 (the design ships no dark
+mode).
+
+**Commits pushed (origin/main):** `ab1760a` claim → `faf3399` spec →
+`feat: port marlowe (Callie) to Astro (iteration 204)` — the feat
+commit carries the implementation AND the bookkeeping (TEMPLATES.md
+`[~]` → `[x]` on all three Callie lines, README status total 2928 ·
+done 483 · wip 0 · todo 2445, PIPELINE, spec checklist) because a
+single `git add -A` staged the final tree.
+
+**PIPELINE top-3 backlog:** 1. Content → `chronicle` (254), 2. Daren
+→ `ledger` (255), 3. Droppler → `rivulet` (256). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime (rules live in README/docs).
+
+## Previous gates (measured 2026-12-28, iteration 203 — `apps/savory`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
