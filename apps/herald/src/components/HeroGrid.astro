@@ -1,0 +1,62 @@
+---
+/**
+ * HeroGrid — bento hero grid: two tall cards (col-span-3) left, two
+ * wide cards (col-span-2) right, each a full-bleed picsum background
+ * with the bottom-to-top black gradient, an uppercase white headline
+ * and a meta row. Static `.astro` (hover states are CSS).
+ */
+import { heroCards, imgUrl } from '../data'
+import MetaRow from './MetaRow.astro'
+
+const tallCards = heroCards.filter((card) => card.tall)
+const wideCards = heroCards.filter((card) => !card.tall)
+---
+
+<section aria-label="Top stories" class="bg-primary">
+  <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-1 px-4 py-1 md:grid-cols-5">
+    <div class="flex flex-col gap-1 md:col-span-3">
+      {tallCards.map((card) => (
+        <a
+          href="#home"
+          class="group relative block overflow-hidden bg-cover bg-center md:min-h-[300px]"
+          style={`background-image: url(${imgUrl(card.seed, 600, 300)})`}
+        >
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80"
+          />
+          <div class="absolute right-0 bottom-0 left-0 p-5 text-white">
+            <h3 class="font-heading text-sm font-bold uppercase transition-colors group-hover:text-[#ccc]">
+              {card.title}
+            </h3>
+            <div class="mt-2">
+              <MetaRow meta={card.meta} class="text-white/80" />
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="flex flex-col gap-1 md:col-span-2">
+      {wideCards.map((card) => (
+        <a
+          href="#home"
+          class="group relative block overflow-hidden bg-cover bg-center md:min-h-[149px]"
+          style={`background-image: url(${imgUrl(card.seed, 600, 300)})`}
+        >
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80"
+          />
+          <div class="absolute right-0 bottom-0 left-0 p-5 text-white">
+            <h3 class="font-heading text-sm font-bold uppercase transition-colors group-hover:text-[#ccc]">
+              {card.title}
+            </h3>
+            <div class="mt-2">
+              <MetaRow meta={card.meta} class="text-white/80" />
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

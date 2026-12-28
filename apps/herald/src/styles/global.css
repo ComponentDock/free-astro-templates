@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Herald palette (measured from the reference stylesheet):
+   - primary navy #0c0e68 (section bg, buttons, title underlines,
+     dropdown hover) · nav navy #0a2d8b (nav bar + dropdown bg)
+   - dark navy #050658 (footer bottom bar)
+   - accent red #e3493d (BREAKING NEWS tag) · link blue #2458c5 (review
+     rating) · meta grey #888888
+   - social brand colors: FB #4270e8 · Twitter #39cbf0 · Google #f63f39 ·
+     RSS #edaa15 */
+@theme {
+  --color-primary: #0c0e68;
+  --color-primary-dark: #050658;
+  --color-nav: #0a2d8b;
+  --color-accent: #e3493d;
+  --color-linkblue: #2458c5;
+  --color-ash: #888888;
+  --color-fb: #4270e8;
+  --color-twtr: #39cbf0;
+  --color-gogl: #f63f39;
+  --color-rss: #edaa15;
+
+  /* Roboto (body 14px) + Encode Sans Expanded (headings) — Google Fonts via
+     the page <link> (original font files are NOT copied). Declared after the
+     shared tokens.css import so this app's fonts win. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Encode Sans Expanded', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-size: 14px;
+  }
+}

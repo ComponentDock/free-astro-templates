@@ -1,0 +1,36 @@
+---
+/**
+ * CategoryGrid — 2×2 grid of LIFESTYLE / BUSINESS / CULTURE / TECH
+ * cards: image, headline, meta, divider, three paragraphs. Static
+ * `.astro`.
+ */
+import { gridCategories, imgUrl } from '../data'
+import MetaRow from './MetaRow.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<div class="grid grid-cols-1 gap-[30px] md:grid-cols-2">
+  {gridCategories.map((category) => (
+    <div class="rounded-[3px] bg-white p-[30px] shadow-[1px_1px_4px_rgba(0,0,0,0.1)]">
+      <SectionTitle title={category.title} />
+      <img
+        src={imgUrl(category.seed, 400, 300)}
+        alt={category.headline}
+        loading="lazy"
+        class="w-full object-cover"
+      />
+      <a href="#home" class="mt-[30px] block">
+        <h4 class="font-heading text-base font-semibold text-[#111] transition-colors hover:text-primary">
+          {category.headline}
+        </h4>
+      </a>
+      <div class="mt-3">
+        <MetaRow meta={category.meta} />
+      </div>
+      <div class="my-4 border-t border-[#ddd]"></div>
+      {category.paragraphs.map((paragraph) => (
+        <p class="mb-2.5 text-sm leading-6 text-[#555]">{paragraph}</p>
+      ))}
+    </div>
+  ))}
+</div>

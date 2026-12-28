@@ -1,0 +1,27 @@
+---
+/**
+ * SectionTitle — the bottom-rule treatment: 1px #ccc line + 80×5px
+ * brand underline (`light` variant: #777 line + white bar on the navy
+ * sections). Static `.astro`.
+ */
+interface Props {
+  title: string
+  light?: boolean
+}
+
+const { title, light = false } = Astro.props
+---
+
+<div class="relative mb-[30px] pb-[15px]">
+  <h4 class:list={['font-heading text-lg font-semibold', light ? 'text-white' : 'text-[#111]']}>
+    {title}
+  </h4>
+  <span
+    aria-hidden="true"
+    class:list={['absolute bottom-0 left-0 h-px w-full', light ? 'bg-[#777]' : 'bg-[#ccc]']}
+  ></span>
+  <span
+    aria-hidden="true"
+    class:list={['absolute bottom-0 left-0 h-[5px] w-20', light ? 'bg-white' : 'bg-primary']}
+  ></span>
+</div>

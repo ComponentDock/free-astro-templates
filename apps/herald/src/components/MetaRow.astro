@@ -1,0 +1,40 @@
+---
+/**
+ * MetaRow — small grey meta row: date, author, comments, views with
+ * lucide-geometry icons. Static `.astro`; the optional author/comments
+ * fields follow the data, exactly as the reference renders them.
+ */
+import type { NewsMeta } from '../data'
+import Icon from './Icon.astro'
+
+interface Props {
+  meta: NewsMeta
+  class?: string
+}
+
+const { meta, class: className } = Astro.props
+const toneClass = className ?? 'text-ash'
+---
+
+<ul class:list={['flex flex-wrap items-center gap-4 text-xs', toneClass]}>
+  <li class="flex items-center gap-1.5">
+    <Icon name="clock" class="h-3.5 w-3.5" />
+    {meta.date}
+  </li>
+  {meta.author && (
+    <li class="flex items-center gap-1.5">
+      <Icon name="user" class="h-3.5 w-3.5" />
+      {meta.author}
+    </li>
+  )}
+  {meta.comments && (
+    <li class="flex items-center gap-1.5">
+      <Icon name="message" class="h-3.5 w-3.5" />
+      {meta.comments}
+    </li>
+  )}
+  <li class="flex items-center gap-1.5">
+    <Icon name="eye" class="h-3.5 w-3.5" />
+    {meta.views}
+  </li>
+</ul>

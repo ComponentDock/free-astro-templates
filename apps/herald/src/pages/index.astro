@@ -1,0 +1,81 @@
+---
+/**
+ * Page shell — Roboto + Encode Sans Expanded via Google Fonts (the
+ * reference's type), the static document title (the React port's
+ * `document.title` effect) and the section composition. Exactly TWO
+ * React islands ship: `NavBar` (`client:load` — the hamburger) and,
+ * inside SidebarTwo's NEWSLETTER card, `Newsletter` (`client:load` —
+ * email validation). Every band around them is static `.astro`; the
+ * dead `href="#"` anchors of the reference are normalized to
+ * `#home`, targeting this header's `id`.
+ */
+import '../styles/global.css'
+import NavBar from '../components/NavBar'
+import TopBar from '../components/TopBar.astro'
+import MiddleHeader from '../components/MiddleHeader.astro'
+import BreakingNews from '../components/BreakingNews.astro'
+import HeroGrid from '../components/HeroGrid.astro'
+import TodayFeatured from '../components/TodayFeatured.astro'
+import SidebarOne from '../components/SidebarOne.astro'
+import VideoSection from '../components/VideoSection.astro'
+import CategorySection from '../components/CategorySection.astro'
+import CategoryGrid from '../components/CategoryGrid.astro'
+import SidebarTwo from '../components/SidebarTwo.astro'
+import Footer from '../components/Footer.astro'
+import { politics, sport } from '../data'
+
+const title = 'Herald — News Template'
+const description =
+  'Herald — a classic navy news-portal template with a utility bar, photo ad banner, ten-item dropdown nav, breaking-news strip, bento hero grid, featured stories, video section and newsletter, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="bg-white font-sans text-[#111]">
+    <header id="home">
+      <TopBar />
+      <MiddleHeader />
+      <NavBar client:load />
+    </header>
+    <main>
+      <BreakingNews />
+      <HeroGrid />
+      <section class="mx-auto max-w-[1200px] px-4 py-[30px]">
+        <div class="grid grid-cols-1 gap-[30px] lg:grid-cols-12">
+          <div class="lg:col-span-8">
+            <TodayFeatured />
+          </div>
+          <div class="lg:col-span-4">
+            <SidebarOne />
+          </div>
+        </div>
+      </section>
+      <VideoSection />
+      <section class="mx-auto max-w-[1200px] px-4 py-[30px]">
+        <div class="grid grid-cols-1 gap-[30px] lg:grid-cols-12">
+          <div class="flex flex-col gap-[30px] lg:col-span-8">
+            <CategorySection category={politics} />
+            <CategorySection category={sport} />
+            <CategoryGrid />
+          </div>
+          <div class="lg:col-span-4">
+            <SidebarTwo />
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>

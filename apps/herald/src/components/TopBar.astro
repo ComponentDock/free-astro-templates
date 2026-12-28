@@ -1,0 +1,35 @@
+---
+/**
+ * TopBar — thin utility bar: location/weather + date/time left (li
+ * dividers), five social icon links right. Static `.astro`.
+ */
+import { dateLine, locationLine, socialLabels, timeLine, utilitySocials } from '../data'
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+---
+
+<div class="border-b border-[#ddd]">
+  <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 py-2 text-[13px]">
+    <ul class="flex flex-wrap items-center divide-x divide-[#ccc]">
+      <li class="flex items-center gap-1.5 pr-4">
+        <Icon name="cloud" class="h-4 w-4" />
+        {locationLine}
+      </li>
+      <li class="px-4">{dateLine}</li>
+      <li class="pl-4">{timeLine}</li>
+    </ul>
+    <ul class="flex items-center gap-4">
+      {utilitySocials.map((name) => (
+        <li>
+          <a
+            href="#home"
+            aria-label={socialLabels[name]}
+            class="text-ash transition-colors hover:text-primary"
+          >
+            <BrandIcon name={name} class="h-4 w-4" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,95 @@
+---
+/**
+ * SidebarOne — sidebar row 1: STAY CONNECT (four brand-color follower
+ * rows), RECENT NEWS (eight 100×100 items; the original reuses the
+ * STAY CONNECT heading here — renamed, as the React port does), and
+ * the review card with the blue rating link. Static `.astro`.
+ */
+import {
+  followerBrandClass,
+  followerRows,
+  imgUrl,
+  recentNews,
+  recentNewsTitle,
+  reviewCard,
+  socialLabels,
+  stayConnectTitle,
+} from '../data'
+import BrandIcon from './BrandIcon.astro'
+import MetaRow from './MetaRow.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<aside aria-label="Sidebar" class="flex flex-col gap-[30px]">
+  <div class="rounded-[3px] bg-white p-[30px] shadow-[1px_1px_4px_rgba(0,0,0,0.1)]">
+    <SectionTitle title={stayConnectTitle} />
+    <ul class="space-y-3 text-xs text-white">
+      {followerRows.map((row) => (
+        <li>
+          <a
+            href="#home"
+            aria-label={`${socialLabels[row.label]} followers`}
+            class:list={[
+              'flex items-center justify-between rounded-[5px] px-5 py-2.5 transition-colors hover:bg-primary',
+              followerBrandClass[row.brand],
+            ]}
+          >
+            <span class="flex items-center gap-3">
+              <span class="flex h-5 w-5 items-center justify-center rounded-[3px] bg-white text-[#111]">
+                <BrandIcon name={row.label} class="h-3 w-3" />
+              </span>
+              <span class="font-bold">{row.count}</span>
+            </span>
+            <span>followers</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="rounded-[3px] bg-white p-[30px] shadow-[1px_1px_4px_rgba(0,0,0,0.1)]">
+    <SectionTitle title={recentNewsTitle} />
+    <ul class="flex flex-col gap-5">
+      {recentNews.map((news) => (
+        <li class="flex gap-4">
+          <img
+            src={imgUrl(news.seed, 100, 100)}
+            alt={news.headline}
+            loading="lazy"
+            class="h-[100px] w-[100px] shrink-0 object-cover"
+          />
+          <div>
+            <a href="#home" class="block">
+              <h5 class="font-heading text-sm font-semibold text-[#111] transition-colors hover:text-primary">
+                {news.headline}
+              </h5>
+            </a>
+            <div class="mt-2">
+              <MetaRow meta={news.meta} />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="rounded-[3px] bg-white p-[30px] shadow-[1px_1px_4px_rgba(0,0,0,0.1)]">
+    <img
+      src={imgUrl(reviewCard.seed, 400, 300)}
+      alt={reviewCard.headline}
+      loading="lazy"
+      class="w-full object-cover"
+    />
+    <a href="#home" class="mt-4 block">
+      <h4 class="font-heading text-base font-semibold text-[#111] transition-colors hover:text-primary">
+        {reviewCard.headline}
+      </h4>
+    </a>
+    <div class="mt-3">
+      <MetaRow meta={reviewCard.meta} />
+    </div>
+    <a href="#home" class="mt-4 block text-sm font-semibold text-linkblue">
+      {reviewCard.rating}
+    </a>
+  </div>
+</aside>

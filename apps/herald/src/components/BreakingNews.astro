@@ -1,0 +1,39 @@
+---
+/**
+ * BreakingNews — red BREAKING NEWS tag, grey ticker headline, and the
+ * `role="search"` form (35px transparent input + icon submit). Static
+ * `.astro`: the reference's handler only suppressed a reload, so a
+ * plain GET form ships the same behaviour with zero JS.
+ */
+import { breakingHeadline, breakingLabel, searchPlaceholder } from '../data'
+import Icon from './Icon.astro'
+---
+
+<section class="bg-primary" aria-label="Breaking news">
+  <div class="mx-auto flex max-w-[1200px] flex-wrap items-center gap-4 px-4 py-2.5">
+    <a href="#home" class="inline-block bg-accent px-3 py-1.5 text-xs font-semibold text-white">
+      {breakingLabel}
+    </a>
+    <a href="#home" class="text-xs text-[#ccc] transition-colors hover:text-white">
+      {breakingHeadline}
+    </a>
+    <form role="search" class="ml-auto flex items-center">
+      <label for="breaking-search" class="sr-only">
+        {searchPlaceholder}
+      </label>
+      <input
+        id="breaking-search"
+        type="search"
+        placeholder={searchPlaceholder}
+        class="h-[35px] w-40 rounded-[3px] border border-[#777] bg-transparent px-3 text-xs text-[#eee] placeholder:text-[#999] focus:border-[#eee] focus:outline-none"
+      />
+      <button
+        type="submit"
+        aria-label={searchPlaceholder}
+        class="-ml-px flex h-[35px] w-10 items-center justify-center rounded-r-[3px] border border-l-0 border-[#777] text-[#eee] transition-colors hover:border-[#eee]"
+      >
+        <Icon name="search" class="h-4 w-4" />
+      </button>
+    </form>
+  </div>
+</section>
