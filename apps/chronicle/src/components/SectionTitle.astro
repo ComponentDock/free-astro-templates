@@ -1,0 +1,27 @@
+---
+/**
+ * SectionTitle — uppercase Jost title with the brand highlight bar
+ * behind the bottom 40% of the text (`.section-title::before` in the
+ * original). Static `.astro`.
+ */
+interface Props {
+  align?: 'left' | 'center'
+}
+
+const { align = 'left' } = Astro.props
+---
+
+<h2
+  class:list={[
+    'mb-8 font-sans text-[18px] font-bold tracking-[0.1rem] text-ink uppercase',
+    align === 'center' && 'text-center',
+  ]}
+>
+  <span class="relative isolate inline-block">
+    <slot />
+    <span
+      aria-hidden="true"
+      class="absolute right-[-10px] bottom-0 left-0 z-[-1] h-[40%] bg-brand"
+    ></span>
+  </span>
+</h2>

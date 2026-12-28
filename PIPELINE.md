@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 204 (2026-12-28). Iteration 0 = bootstrap (reference port
+- **Iteration:** 205 (2026-12-28). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -101,19 +101,146 @@
   iteration 197 = `apps/gazette`; iteration 198 = `apps/ivory`;
   iteration 199 = `apps/marginalia`; iteration 200 = `apps/quill`;
   iteration 201 = `apps/morsel`; iteration 202 = `apps/trove`;
-  iteration 203 = `apps/savory`; iteration 204 = `apps/marlowe`.
-- **Current template:** `apps/marlowe` — DONE and marked `[x]` in
-  TEMPLATES.md (all three "Callie" lines — 253, 356, 1781 — grouped by
-  demo URL componentdock-demo-marlowe.surge.sh).
-- **Next up (first `- [ ]`s):** 1. **Content** →
-  `chronicle` (componentdock-demo-chronicle.surge.sh; line 254), 2.
-  **Daren** → `ledger` (componentdock-demo-ledger.surge.sh; line 255),
-  3. **Droppler** → `rivulet` (componentdock-demo-rivulet.surge.sh;
-  line 256) — duplicate-safe: group by demo URL, never by name or
+  iteration 203 = `apps/savory`; iteration 204 = `apps/marlowe`;
+  iteration 205 = `apps/chronicle`.
+- **Current template:** `apps/chronicle` — DONE and marked `[x]` in
+  TEMPLATES.md (single "Content" line — 254 — no duplicate demo URL).
+- **Next up (first `- [ ]`s):** 1. **Daren** →
+  `ledger` (componentdock-demo-ledger.surge.sh; line 255), 2.
+  **Droppler** → `rivulet` (componentdock-demo-rivulet.surge.sh;
+  line 256), 3. **Eden** → `glossy` (componentdock-demo-glossy.surge.sh;
+  line 257) — duplicate-safe: group by demo URL, never by name or
   source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-28, iteration 204 — `apps/marlowe`)
+## Last gates (measured 2026-12-28, iteration 205 — `apps/chronicle`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+10:07:49 → 11:03:39 = **55.8 min** (3,350 s; vitest `Start 10:54:00`,
+`Duration 578.10s`); ONE attempt, started after every source edit
+(Prettier `--write apps/chronicle openspec/specs/template-chronicle`
++ the post-Prettier rebuild + the two scratch census scripts against
+the real `dist/` included) — no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only, no gate step reads them):
+
+- `astro check`: **206 apps × 0 errors / 0 warnings / 0 hints** (206
+  `Result (N files)` blocks, 0 `error ts(` lines in the whole log;
+  chronicle `Result (21 files)` 0/0/0 at 10:12:15; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check).
+- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line at
+  log line 2486, the run continued straight to build; 0 `problem`
+  matches in the log).
+- `npm run build`: exit 0, **206 apps built** (206 `1 page(s) built`),
+  chronicle built inside the gate at 10:44:05 → `dist/index.html`
+  30,907 B (the same size as the pre-gate build).
+- `npx vitest run`: **881 files, 4443/4443 passed**, coverage
+  **100%** — 10179/10179 stmts, 4240/4240 branches, 4354/4354 funcs,
+  9392/9392 lines ("No files with missing coverage", **759 files
+  fully covered**; chronicle's four instrumented files all 100% —
+  scoped re-run before the gate: 53/53 stmts, 22/22 branches, 25/25
+  funcs, 50/50 lines; 23 tests = Header 5 + HeroSlider 5 + BrandIcon
+  2 + data 3 + build-output 8, green on the first execution of the
+  final file).
+
+Scoped extras: `npx openspec validate --specs` = **206 passed / 0
+failed**; `npx prettier --check apps/chronicle
+openspec/specs/template-chronicle TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` (content + filenames under
+`apps/chronicle`, excl. node_modules/dist/.astro), 0 in
+`apps/chronicle/dist`, `surge.sh` 0 and `Free React Templates` 0 in
+the export; lockfile registers the workspace (`grep -c
+'free-astro-templates/chronicle' package-lock.json` = 2).
+
+**Template (iteration 205):** `apps/chronicle` ← ColorLib "Content"
+(line 254, one line — no duplicate demo URL) ← React reference
+`free-react-templates/apps/chronicle`. Spec-first:
+`openspec/specs/template-chronicle/spec.md` committed alone
+(`57c4b93`, 10 requirements / 16 scenarios / 16-item checklist;
+`openspec validate --specs` = 206 passed) before any implementation;
+the checklist was ticked after the green gate (this run's bookkeeping
+landed in the feat commit because `git add -A` staged the final tree).
+Port: static `.astro` bands (SectionTitle with the `bg-brand`
+highlight bar behind the bottom 40%, PostEntry vertical/horizontal
+variants — 9 horizontal rows use the 160px/30px-gap column —,
+HighlightSection 2 vertical + 3 horizontal rows, NewsletterCard
+sticky sidebar with `onsubmit="return false"`, CategorySections
+Lifestyle/Travel halves + 4 Food and Drink cards, Footer — 4 socials
++ copyright with the `aria-label="love"` heart + legal links —,
+`BrandIcon.astro` + `Icon.astro` heart glyph) + **TWO React islands,
+both `client:load`: `Header`** (top row + desktop nav + toggled
+panels in ONE island because the reference's `menuOpen` state is
+shared between its TopBar and NavMenu — search toggle expands the
+inline form, burger opens the fixed aside with the flattened
+dropdown/submenu entries + mobile search; the Categories dropdowns
+stay CSS `group-hover` incl. the nested Menu Two submenu) **and
+`HeroSlider`** (5 s auto-advance with wrap-around arrows + dot jumps).
+Tokens in the app `@theme`: brand `#c1a57b`, brand-light `#c9b18c`,
+ink `#000000` (compiles to `#000`), meta `#989898` (used at 70%),
+paper `#f0f0f0`, tile `#f8f9fa`, line `#e9ecef`; Jost + Playfair
+Display via one Google Fonts link; 17 seeded picsum imgs + 1 island
+preload = 18 refs (0 `loading="lazy"` — the reference ships none);
+every internal anchor points `#home` (55 × `href="#home"`, 0
+`href="#"` — the reference's dead anchors normalized per the repo
+convention); footer line "Copyright © 2026 All rights reserved | This
+template is made with ♥ by Component Dock" (the reference's credit
+adapted to this recreation's branding).
+
+Build-output facts (asserted vs. the real `dist/`): title `Chronicle —
+Blog Template`; the meta description names the Astro stack; ONE Google
+Fonts link (`Jost:wght@400;500;600;700&family=Playfair+Display:
+wght@400;500;700`, raw `&`, 2 preconnects); `<body class="min-h-screen
+bg-paper font-sans text-ink">`; landmarks header ×1 / main ×1 /
+footer ×1 / nav ×1 (the Header island's Main — the aside Menu panel
+is client-only), section ×4, article ×15, aside ×1 (the newsletter
+card), **h1 ×0** (the reference ships none — kept), h2 ×5 (hero slide
++ 4 section titles), h3 ×16 (15 post titles + newsletter), form ×1 /
+input ×1 (the newsletter; both island search forms ship collapsed),
+button ×8 (island 2 + hero 5 + submit); exactly TWO `<astro-island>`
+`client="load"` `props="{}"` (`Header` + `HeroSlider`) with collapsed
+SSR state (`aria-label="Open search"`/`"Open menu"` ×1 each; Close
+menu / Menu / Site search / Mobile search / `role="search"` /
+`type="search"` / the "Enter keyword and hit enter..." placeholder /
+`aria-expanded` all 0); hero SSR = slide 1 (`Featured posts`, prev +
+next arrows, 3 dots, `aria-current="true"` ×1); the desktop nav ships
+with its CSS dropdown (`invisible absolute top-full` ×1); 2 inline
+`<script>` + 1 `<style>`, 0 `<script src>`; 17 `<img>` + 18
+`picsum.photos/seed/` refs in document order (hero-1 ×2 — the `<img>`
++ the island preload —, v1, v2, h1–h3, newsletter, l1–l3, t1–t3,
+f1–f4), 0 `loading="lazy"`, hero-2/hero-3 = 0 (client-only);
+anchors `href="#home"` ×55, `href="#"` 0, `href="/"` 0,
+`target="_blank"` 0, `componentdock.com` ×1; geometry **14 `<svg>` /
+14 `viewBox="0 0 24 24"` / 7 `stroke-width="2"` (6 island lucide —
+Lock, Search, Menu, ChevronDown, 2 chevrons — + the footer Heart) /
+7 `fill="currentColor"` (brand marks: 3 hero share + 4 footer) / 16
+`<path>` / 1 `<rect>` (the Lock body) / 1 `<circle>` (the search
+lens) / `aria-hidden="true"` ×17 (13 svgs + 4 section-title highlight
+bars); entities `&amp;` ×1 (Terms &amp; Conditions), `&quot;` ×12 (two
+islands' opts JSON), `&#39;` 0, `©` ×1 / `&copy;` 0; the exact
+**21-entry aria-label profile** in document order (Open search, Open
+menu, Main, Featured posts, Facebook, Twitter, Pinterest, Previous /
+Next slide, Go to slide 1/2/3, Today's Highlight, Newsletter, More
+posts, Food and Drink, footer socials ×4, love); external hosts
+exactly fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+www.componentdock.com, www.w3.org (the SVG namespace); built CSS 17,604
+B with the seven color tokens + `--font-sans:"Jost"` /
+`--font-display:"Playfair Display"` compiled, `:where(.dark` 0,
+`#6366f1` 0, `"Inter"` 0 (the design ships no dark mode).
+
+**Commits pushed (origin/main):** `e382068` claim → `57c4b93` spec →
+`feat: port chronicle (Content) to Astro (iteration 205)` — the feat
+commit carries the implementation AND the bookkeeping (TEMPLATES.md
+`[~]` → `[x]`, README status total 2928 · done 484 · wip 0 · todo
+2444, PIPELINE, spec checklist) because a single `git add -A` staged
+the final tree.
+
+**PIPELINE top-3 backlog:** 1. Daren → `ledger` (255), 2. Droppler
+→ `rivulet` (256), 3. Eden → `glossy` (257). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime (rules live in README/docs).
+
+## Previous gates (measured 2026-12-28, iteration 204 — `apps/marlowe`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,
@@ -204,7 +331,7 @@ each; overlay/aside/`type="search"`/`placeholder="Search…"`/
 `picsum.photos/seed/` refs in document order (hot-feature, hot-1/2,
 recent ×5, life ×3, ft ×3, th ×3, pop ×4, insta ×6), 24
 `loading="lazy"` (rows + popular + insta — the hero ships eager);
-anchors `href="#home"` ×76, `href="#"` 0, `href="/"` 0,
+anchors `href="#home"` ×76, `href="#"` 0, `href="/"`,
 `target="_blank"` 0, `componentdock.com` ×1; geometry **18 `<svg>` /
 18 `viewBox="0 0 24 24"` / 7 `stroke-width="2"` (4 island lucide —
 Search + Menu + 2 chevrons — + 3 static Mail/Heart) / 11
@@ -231,10 +358,9 @@ feat commit carries the implementation AND the bookkeeping (TEMPLATES.md
 done 483 · wip 0 · todo 2445, PIPELINE, spec checklist) because a
 single `git add -A` staged the final tree.
 
-**PIPELINE top-3 backlog:** 1. Content → `chronicle` (254), 2. Daren
-→ `ledger` (255), 3. Droppler → `rivulet` (256). Open decisions
-unchanged: Astro demo deploy target undecided; `AGENTS.md` still
-blocked by the runtime (rules live in README/docs).
+**PIPELINE top-3 backlog (at iteration 204):** 1. Content →
+`chronicle` (254), 2. Daren → `ledger` (255), 3. Droppler →
+`rivulet` (256).
 
 ## Previous gates (measured 2026-12-28, iteration 203 — `apps/savory`)
 

@@ -1,0 +1,44 @@
+---
+/**
+ * Footer — centered footer: social icons (Facebook, Twitter, Linkedin,
+ * YouTube), copyright line with a heart, legal links. Static `.astro`.
+ * Mirrors `div.site-footer` in the original (padding-top 70px / bottom
+ * 30px, centered text). The reference's own credit is adapted to this
+ * recreation's Component Dock branding.
+ */
+import { footerLegalLinks, footerSocials, socialLabels } from '../data'
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="px-4 pt-[70px] pb-[30px] text-center sm:px-6">
+  <div class="mx-auto max-w-7xl">
+    <div class="flex items-center justify-center gap-4">
+      {footerSocials.map((name) => (
+        <a
+          href="#home"
+          aria-label={socialLabels[name]}
+          class="text-ink transition-colors hover:text-brand"
+        >
+          <BrandIcon name={name} class="h-5 w-5" />
+        </a>
+      ))}
+    </div>
+    <p class="mt-6 flex items-center justify-center gap-1 text-[15px] text-meta/70">
+      Copyright © {year} All rights reserved | This template is made with
+      <Icon name="heart" class="h-3.5 w-3.5 fill-[#dc3545] text-[#dc3545]" label="love" /> by{' '}
+      <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+        Component Dock
+      </a>
+    </p>
+    <div class="mt-4 flex items-center justify-center gap-5">
+      {footerLegalLinks.map((link) => (
+        <a href="#home" class="text-[15px] text-ink transition-colors hover:text-brand">
+          {link}
+        </a>
+      ))}
+    </div>
+  </div>
+</footer>

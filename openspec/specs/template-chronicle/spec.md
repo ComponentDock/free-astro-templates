@@ -325,42 +325,42 @@ own credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-chronicle`.
-- [ ] App renders all sections 1:1 in the order above (top bar → nav →
+- [x] `npx openspec validate --specs` passes for `template-chronicle`.
+- [x] App renders all sections 1:1 in the order above (top bar → nav →
       hero slider → Today's Highlight + newsletter card → Lifestyle/
       Travel → Food and Drink cards → footer).
-- [ ] Design tokens match the reference: brand tan `#c1a57b` (+
+- [x] Design tokens match the reference: brand tan `#c1a57b` (+
       `#c9b18c`), ink `#000000`, meta `#989898` at 70%, page bg
       `#f0f0f0`, tile `#f8f9fa`, line `#e9ecef`; Jost (body/nav/titles) + Playfair Display (headings); inputs height 45px with 2px
       `#f8f9fa` border.
-- [ ] Section titles: uppercase Jost 18px letter-spacing .1rem w700
+- [x] Section titles: uppercase Jost 18px letter-spacing .1rem w700
       with the `#c1a57b` highlight bar behind the bottom 40%.
-- [ ] Hero: full-height (100vh/min 560px) slides with centered white
+- [x] Hero: full-height (100vh/min 560px) slides with centered white
       card (max-width 500px, padding 40px, soft shadow), share tiles
       30×30 radius 4px bg `#f8f9fa`, "May 10, 2020 • 5 mins read"
       meta; carousel arrows + dots + 5 s auto-advance.
-- [ ] Horizontal post entries use a fixed ~160px image column with
+- [x] Horizontal post entries use a fixed ~160px image column with
       30px gap; vertical entries use image-top layout; post title
       20px serif black link; meta grey.
-- [ ] Sticky newsletter card: white, soft shadow, rounded image, email
+- [x] Sticky newsletter card: white, soft shadow, rounded image, email
       input + full-width Subscribe button, `onsubmit="return false"`.
-- [ ] Footer: centered socials (4 icons), copyright line with heart
+- [x] Footer: centered socials (4 icons), copyright line with heart
       (aria-label "love"), Terms & Conditions / Privacy Policy links.
-- [ ] Fonts (Jost + Playfair Display) loaded via ONE Google Fonts
+- [x] Fonts (Jost + Playfair Display) loaded via ONE Google Fonts
       `<link>`; no font or image assets copied from the original.
-- [ ] All images are seeded picsum placeholders
+- [x] All images are seeded picsum placeholders
       (`picsum.photos/seed/chronicle-*`); logo recreated as text
       wordmark "Chronicle.".
-- [ ] Exactly TWO React islands (`Header`, `HeroSlider`, both
+- [x] Exactly TWO React islands (`Header`, `HeroSlider`, both
       `client:load`); every other band is static `.astro`; the
       newsletter form is no-JS (`onsubmit="return false"`).
-- [ ] `npx astro check` clean for this app.
-- [ ] `npx vitest run` all green with 100% statements/branches/
+- [x] `npx astro check` clean for this app.
+- [x] `npx vitest run` all green with 100% statements/branches/
       functions/lines (`.astro` files excluded from coverage — verified
       by `astro check` + the build-output test instead).
-- [ ] `npm run build` succeeds (dist/ produced).
-- [ ] Footer credits Component Dock with a link to
+- [x] `npm run build` succeeds (dist/ produced).
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file
+- [x] No references to ColorLib (name, domain or URL) in any app file
       or filename — provenance stays in this spec, TEMPLATES.md and
       the commit

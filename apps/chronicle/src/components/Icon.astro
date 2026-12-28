@@ -1,0 +1,54 @@
+---
+/**
+ * Icon — renders lucide geometry as an inline SVG. Static `.astro`
+ * markup; no JS. Geometries match the lucide-react glyphs the islands
+ * import — Heart (the footer credit's love mark) — so the static
+ * bands ship no icon package.
+ */
+interface Rect {
+  x: number
+  y: number
+  width: number
+  height: number
+  rx: number
+}
+
+const glyphs: { heart: { paths: string[]; rects: Rect[] } } = {
+  heart: {
+    paths: [
+      'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z',
+    ],
+    rects: [],
+  },
+} as const
+
+interface Props {
+  name: keyof typeof glyphs
+  class?: string
+  /** Accessible label; when present the icon is NOT aria-hidden. */
+  label?: string
+}
+
+const { name, class: className = 'h-4 w-4', label } = Astro.props
+const glyph = glyphs[name]
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={label ? undefined : 'true'}
+  aria-label={label}
+>
+  {glyph.paths.map((d) => (
+    <path d={d}></path>
+  ))}
+  {glyph.rects.map((rect) => (
+    <rect x={rect.x} y={rect.y} width={rect.width} height={rect.height} rx={rect.rx}></rect>
+  ))}
+</svg>

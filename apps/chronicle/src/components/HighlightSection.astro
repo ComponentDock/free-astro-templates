@@ -1,0 +1,39 @@
+---
+/**
+ * HighlightSection — "Today's Highlight": two vertical post cards +
+ * three horizontal post rows on the left (col-span-9), sticky
+ * newsletter card on the right (col-span-3). Static `.astro`.
+ * Mirrors `div.section-latest` in the original.
+ */
+import { highlightHorizontal, highlightVertical } from '../data'
+import NewsletterCard from './NewsletterCard.astro'
+import PostEntry from './PostEntry.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<section aria-label="Today's Highlight" class="px-4 py-16 sm:px-6">
+  <div class="mx-auto max-w-7xl">
+    <SectionTitle>Today's Highlight</SectionTitle>
+    <div class="mt-8 grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-9 lg:pr-5">
+        <div class="grid gap-x-8 sm:grid-cols-2">
+          {highlightVertical.map((post) => (
+            <PostEntry post={post} />
+          ))}
+        </div>
+        <div class="mt-2">
+          {highlightHorizontal.map((post, i) => (
+            <PostEntry
+              post={post}
+              variant="horizontal"
+              class={i === highlightHorizontal.length - 1 ? 'mb-0' : undefined}
+            />
+          ))}
+        </div>
+      </div>
+      <div class="lg:col-span-3">
+        <NewsletterCard />
+      </div>
+    </div>
+  </div>
+</section>

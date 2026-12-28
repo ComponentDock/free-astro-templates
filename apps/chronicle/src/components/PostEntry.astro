@@ -1,0 +1,45 @@
+---
+/**
+ * PostEntry — a single post entry, either vertical (image on top, as
+ * in "Today's Highlight" first row and the Food and Drink cards) or
+ * horizontal (fixed 160px image column left, text right). Static
+ * `.astro`; hovers are CSS. Mirrors `.post-entry` / `.post-entry
+ * .horizontal` in the original.
+ */
+import { imgUrl, type Post } from '../data'
+
+interface Props {
+  post: Post
+  variant?: 'vertical' | 'horizontal'
+  class?: string
+}
+
+const { post, variant = 'vertical', class: className } = Astro.props
+const horizontal = variant === 'horizontal'
+const src = imgUrl(post.seed, horizontal ? 160 : 800, horizontal ? 160 : 500)
+---
+
+<article class:list={[horizontal ? 'mb-10 flex gap-[30px]' : 'mb-10', className]}>
+  <img
+    src={src}
+    alt=""
+    class:list={[
+      'object-cover',
+      horizontal ? 'h-[110px] w-[160px] flex-none' : 'mb-2.5 aspect-[8/5] w-full',
+    ]}
+  />
+  <div class:list={[horizontal && 'flex flex-col justify-center']}>
+    <a
+      href="#home"
+      class="text-xs font-bold tracking-wide text-brand uppercase transition-colors hover:text-ink"
+    >
+      {post.category}
+    </a>
+    <h3 class="mt-1 font-display text-xl leading-snug font-medium text-ink">
+      <a href="#home" class="text-ink transition-colors hover:text-brand">
+        {post.title}
+      </a>
+    </h3>
+    <p class="mt-1.5 text-sm text-meta/70">{post.meta}</p>
+  </div>
+</article>
