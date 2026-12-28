@@ -100,7 +100,7 @@ copied).
     keep the form mounted — the reference here replaces it).
   - zod v4: `z.string().email()` is deprecated and would surface an
     `astro check` hint, so the schema is `z.email({ message: 'Please
-    enter a valid email address.' })` — one message for empty and
+enter a valid email address.' })` — one message for empty and
     malformed input, matching the reference's single-tier message
     (verified against the installed zod before use).
   - lucide glyphs used by static markup (Calendar, MessageCircle,
