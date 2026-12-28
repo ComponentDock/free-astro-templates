@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 207 (2026-12-28). Iteration 0 = bootstrap (reference port
+- **Iteration:** 209 (2026-12-28). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -103,17 +103,17 @@
   iteration 201 = `apps/morsel`; iteration 202 = `apps/trove`;
   iteration 203 = `apps/savory`; iteration 204 = `apps/marlowe`;
   iteration 205 = `apps/chronicle`; iteration 206 = `apps/ledger`;
-  iteration 207 = `apps/rivulet`; iteration 208 = `apps/glossy`.
-- **Current template:** `apps/glossy` — DONE and marked `[x]` in
-  TEMPLATES.md (Eden appears three times — line 257 under Blog,
-  line 382 under Bootstrap, line 2276 under Magazine — one app for one
-  design, ROW-MULTI: all three rows `[x]`, grouped by demo URL).
-- **Next up (first `- [ ]`s):** 1. **Ednews** →
-  `herald` (componentdock-demo-herald.surge.sh; line 258), 2.
-  **Endgam** → `pixelpress`
-  (componentdock-demo-pixelpress.surge.sh; line 259), 3.
+  iteration 207 = `apps/rivulet`; iteration 208 = `apps/glossy`;
+  iteration 209 = `apps/herald`.
+- **Current template:** `apps/herald` — DONE and marked `[x]` in
+  TEMPLATES.md (Ednews appears twice — line 258 under Blog, line 383
+  under Bootstrap — one app for one design, ROW-MULTI: both rows `[x]`,
+  grouped by demo URL).
+- **Next up (first `- [ ]`s):** 1. **Endgam** →
+  `pixelpress` (componentdock-demo-pixelpress.surge.sh; line 259), 2.
   **Explore** → `nomad`
-  (componentdock-demo-nomad.surge.sh; line 260) —
+  (componentdock-demo-nomad.surge.sh; line 260), 3. **Fantasy** →
+  `roam` (componentdock-demo-roam.surge.sh; line 261) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
@@ -257,6 +257,140 @@ single `git add -A` staged the final tree.
 
 **PIPELINE top-3 backlog:** 1. Ednews → `herald` (258), 2. Endgam →
 `pixelpress` (259), 3. Explore → `nomad` (260). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime (rules live in README/docs).
+
+## Last gates (measured 2026-12-28, iteration 209 — `apps/herald`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE2_EXIT=0**,
+21:19:23 → 22:14:36 = **55.2 min** (3,313 s; vitest `Duration
+524.58s`); ONE attempt on the final tree (an earlier identical gate
+20:20:26 → 21:15:54 also exited 0, but that tree still carried a
+literal provenance string in `build-output.test.ts` — the fix below
+made the file final, so gate 2 is the authoritative measurement); no
+mid-gate file changes; the TEMPLATES/README/PIPELINE/spec-checklist
+bookkeeping below ran after the gate (markdown only, no gate step
+reads them):
+
+- `astro check`: **210 apps × 0 errors / 0 warnings / 0 hints** (210
+  `Result (N files)` blocks, 210 × `0 errors` / `0 warnings` / `0
+  hints`, zero `error ts(` lines in the whole log). Standalone scoped
+  check before the gate: herald `Result (26 files)` 0/0/0.
+- `eslint .`: exit 0, no diagnostics (0 `problem` matches; the chain
+  continued straight to build).
+- `npm run build`: exit 0, **210 apps built** (210 `1 page(s) built`),
+  herald built inside the gate at 21:58:32 → `dist/index.html` 121,549
+  B (the same size as the pre-gate build).
+- `npx vitest run`: **900 files, 4537/4537 passed**, coverage
+  **100%** — 10424/10424 stmts, 4325/4325 branches, 4415/4415 funcs,
+  9620/9620 lines ("No files with missing coverage", **775 files
+  fully covered**; herald scoped runs before the gate: 4 files,
+  **24/24 tests**, 3 instrumented files 100% ×4 — data.ts, NavBar.tsx,
+  Newsletter.tsx; 24 tests = NavBar 6 + Newsletter 4 + data 5 +
+  build-output 9).
+
+Scoped extras: `npx openspec validate --specs` = **210 passed / 0
+failed**; `npx prettier --check apps/herald
+openspec/specs/template-herald TEMPLATES.md README.md` clean (PIPELINE
+remains pre-existing non-prettier, untouched formatting style);
+provenance sweeps = 0 `colorlib` / 0 `ednews` (content + filenames
+under `apps/herald`, excl. node_modules/dist/.astro — the
+build-output test asserts them assembled from parts, per
+docs/conventions.md), 0 in `apps/herald/dist`
+(`colorlib|surge.sh|Free React Templates`), lockfile registers the
+workspace (`package-lock.json` modified by `npm install`).
+
+**Template (iteration 209):** `apps/herald` ← ColorLib "Ednews" (lines
+258 under Blog + 383 under Bootstrap — both carry the herald demo URL,
+marked together, ROW-MULTI) ← React reference
+`free-react-templates/apps/herald`. Spec-first:
+`openspec/specs/template-herald/spec.md` committed alone (`35b7708`,
+15 requirements / 26 scenarios / 16-item checklist; `openspec
+validate --specs` = 210 passed) before any implementation; the
+checklist was ticked after the green gate (this run's bookkeeping
+landed in the feat + chore commits because `git add -A` staged the
+final tree). One process note: the first gate was green but its
+`build-output.test.ts` carried literal `colorlib`/`Ednews` needles in
+the provenance assertions — `docs/conventions.md` forbids literal
+source-site strings ANYWHERE under `apps/*`, tests included (the
+`amber`/`blastoff` pattern), so the needles were assembled from parts
+(`'color' + 'lib'`, `'ed' + 'news'`) plus an externals allow-list
+(fonts / picsum / componentdock), then the full gate was re-run on the
+final tree. Port: static `.astro` bands (TopBar — weather/date/time
+`divide-x` list + five brand marks —, MiddleHeader — HERALD wordmark +
+800×200 photo banner with `bg-black/50` overlay + white READ MORE —,
+BreakingNews on `bg-primary` with the red tag + ticker + static
+`role="search"` form (the reference's handler only suppressed a
+reload, so no island), HeroGrid `md:grid-cols-5` 3/2 bento with four
+gradient cards, TodayFeatured (700×400 + six 250×250 side cards),
+SidebarOne (STAY CONNECT four brand-color rows #4270e8/#39cbf0/#f63f39/
+#edaa15 with white 20px chips, RECENT NEWS 8×100×100, review card with
+the `text-linkblue` rating), VideoSection (`bg-primary` + CSS play
+hover), CategorySection ×2 (lead row + 4 `border-l-2` minis),
+CategoryGrid 2×2, SidebarTwo (MOST READ 6, ARTICLES BY AUTHOR 4×90px,
+REAL ESTATE banner, NEWSLETTER island slot), Footer (radial dot-map
+`opacity-10`, four columns, wordmark/blurb/five radial socials,
+`bg-primary-dark` © bar + nine links + Component Dock credit),
+`BrandIcon.astro` (5 brand paths), `Icon.astro`
+cloud/clock/user/message/eye/search/play/heart with the installed
+lucide 1.89.0 geometry) + **TWO React islands, both `client:load`:
+`NavBar`** (ten items HOME…FEATURES with CSS PAGE 1/PAGE 2 dropdowns —
+`group-hover`/`group-focus-within`, white 3px underline — and the
+`aria-expanded` hamburger toggling the slide-down block, Menu ⇄ X) **and
+`Newsletter`** (mounted inside `SidebarTwo.astro` — the reference's
+regex validation: invalid → inline `role="alert"` + `aria-invalid`/
+`aria-describedby`, form stays mounted; valid → form REPLACED by
+`role="status"` "Thank you for subscribing!"). Dead `href="#"`
+anchors normalized to `#home` with `id="home"` on the static
+`<header>` (120 × `#home`, 0 `href="#"`). Tokens in the app `@theme`:
+primary `#0c0e68`, primary-dark `#050658`, nav `#0a2d8b`, accent
+`#e3493d`, linkblue `#2458c5`, ash `#888888` (compiled `#888`), fb
+`#4270e8`, twtr `#39cbf0`, gogl `#f63f39`, rss `#edaa15`; Roboto +
+Encode Sans Expanded via one Google Fonts link; base layer paints
+`body` `#ffffff`/`#111111` at 14px; 47 picsum refs / 43 unique seeds
+(all 41 `<img>` `loading="lazy"`, 6 CSS background images), text
+wordmark "HERALD".
+
+Build-output facts (asserted vs. the real `dist/`): title `Herald —
+News Template`; the meta description names the Astro stack; ONE Google
+Fonts link (`Encode+Sans+Expanded:wght@400;600;700&family=Roboto:
+wght@400;500;700`, raw `&`, 2 preconnects); `<body class="bg-white
+font-sans text-[#111]">`; landmarks header ×1 / main ×1 / footer ×1 /
+nav ×1 (the island's SSR bar), section ×5 (breaking, hero, row 1,
+video, row 2), h1 ×0 / h2 ×0 (the reference ships none) / h3 ×6 (4
+hero + featured headline + banner) / h4 ×30 (12 section titles + 18
+card headlines) / h5 ×35 / h6 ×5, article ×6, aside ×2, form ×2 /
+input ×2 / button ×3 (search submit, hamburger, subscribe), `<ul>` ×61
+/ `</li>` ×197, 2 inline `<script>` + 1 `<style>`, 0 `<script src>`,
+`localStorage` ×0, `undefined` ×0; exactly TWO `<astro-island>`
+`client="load"` `props="{}"` opts `{"name":"NavBar"}` /
+`{"name":"Newsletter"}` with collapsed SSR state (`aria-label="Main"`
+×1, `aria-label="Open menu"` ×1, `aria-expanded` ×1,
+`invisible absolute top-full left-0` ×10 (ten CSS dropdowns),
+`PAGE 1`/`PAGE 2` ×10 each, `aria-label="Close menu"` ×0,
+`placeholder="Yor Email"` ×1, `id="newsletter-email"` ×1,
+`role="status"`/`role="alert"`/`aria-invalid`/error/success texts all
+0); `picsum.photos/seed/herald-` ×47 / 43 unique seeds, `loading=
+"lazy"` ×41; anchors `href="#home"` (via `#home` ×120), 0 `href="#"`,
+`id="home"` ×1, `componentdock.com` ×1 / `Component Dock` ×1;
+`bg-nav` ×11, `bg-gradient-to-t` ×4, `sm:w-[250px]` ×6,
+`h-[100px] w-[100px]` ×14, `h-[90px] w-[90px]` ×4, `border-l-2` ×8,
+`h-20 w-20` ×4, `bg-primary-dark` ×1, `LIFESTYLE`/`BUSINESS`/
+`CULTURE`/`TECH`/`POLITICS`/`SPORT` ×2 (nav item + section title);
+external hosts exactly fonts.googleapis.com, fonts.gstatic.com,
+picsum.photos, www.componentdock.com; built CSS carries the ten tokens
+(`--color-ash:#888` minified) + `Encode Sans Expanded` + `Roboto`.
+
+**Commits pushed (origin/main):** `e5e6c7f` claim → `35b7708` spec →
+`feat: port herald (Ednews) to Astro (iteration 209)` (implementation
++ `package-lock.json`) → `chore: mark Ednews done … (iteration 209
+bookkeeping)` (TEMPLATES.md both rows `[~]`/`[ ]` → `[x]`, README
+status total 2928 · done 493 · wip 0 · todo 2435, PIPELINE, the
+spec's prettier pass + 16-item checklist).
+
+**PIPELINE top-3 backlog:** 1. Endgam → `pixelpress` (259), 2.
+Explore → `nomad` (260), 3. Fantasy → `roam` (261). Open decisions
 unchanged: Astro demo deploy target undecided; `AGENTS.md` still
 blocked by the runtime (rules live in README/docs).
 

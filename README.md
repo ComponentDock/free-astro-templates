@@ -22,7 +22,7 @@ and the Next.js twin; all three reuse the same assigned template names, so
 
 <!-- status:start -->
 
-- Checklist entries: 2928 · Done: 491 · In progress: 0 · Not started: 2437
+- Checklist entries: 2928 · Done: 493 · In progress: 0 · Not started: 2435
 
 <!-- status:end -->
 

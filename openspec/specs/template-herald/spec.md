@@ -8,15 +8,16 @@ date/time left, social icons right); a middle header with the logo on the
 left and a photo-backed ad banner with a white READ MORE button on the
 right; a solid navy ten-item dropdown nav (HOME … FEATURES) with a mobile
 hamburger; a breaking-news strip (red BREAKING NEWS tag + ticker headline
-+ search form) on the navy section; a bento hero grid of four gradient
-photo cards; a content row with a main column (TODAY FEATURED card + six
-side-thumbnail news cards) and a sidebar (STAY CONNECT social-follower
-rows, RECENT NEWS list, review card); a navy FEATURED VIDEO strip with
-four play-overlay cards; a second content row (POLITICS + SPORT cards, a
-2×2 LIFESTYLE/BUSINESS/CULTURE/TECH grid, and a sidebar of MOST READ,
-ARTICLES BY AUTHOR, a photo banner card and a NEWSLETTER form); and a
-navy footer (faint dot-map overlay, four link columns, bottom row with
-logo/blurb/socials, dark bottom bar with copyright + link list).
+
+- search form) on the navy section; a bento hero grid of four gradient
+  photo cards; a content row with a main column (TODAY FEATURED card + six
+  side-thumbnail news cards) and a sidebar (STAY CONNECT social-follower
+  rows, RECENT NEWS list, review card); a navy FEATURED VIDEO strip with
+  four play-overlay cards; a second content row (POLITICS + SPORT cards, a
+  2×2 LIFESTYLE/BUSINESS/CULTURE/TECH grid, and a sidebar of MOST READ,
+  ARTICLES BY AUTHOR, a photo banner card and a NEWSLETTER form); and a
+  navy footer (faint dot-map overlay, four link columns, bottom row with
+  logo/blurb/socials, dark bottom bar with copyright + link list).
 
 It is an Astro recreation of the ColorLib **"Ednews"** entry in
 TEMPLATES.md, built under a different name with the monorepo stack:
@@ -64,9 +65,9 @@ on top of it.
   4. Breaking news (static `.astro`, `bg-primary`): red
      `bg-accent` BREAKING NEWS tag, the grey ticker headline link, and
      the `role="search"` form (35px transparent input `border-[#777]`
-     + icon submit button). The reference's form only prevents a
-     reload — a static GET form is the same behaviour with zero JS, so
-     it ships as plain markup (no island).
+     - icon submit button). The reference's form only prevents a
+       reload — a static GET form is the same behaviour with zero JS, so
+       it ships as plain markup (no island).
   5. Hero grid (static `.astro`, `bg-primary`): `md:grid-cols-5` with a
      col-span-3 column of two tall cards and a col-span-2 column of two
      wide cards; each card is an `a` with a picsum background, the
@@ -459,45 +460,45 @@ line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-herald`.
-- [ ] App renders every band 1:1 in the order above (utility bar →
+- [x] `npx openspec validate --specs` passes for `template-herald`.
+- [x] App renders every band 1:1 in the order above (utility bar →
       middle header → nav island → breaking strip → hero grid →
       content row 1 → video strip → content row 2 → footer).
-- [ ] Utility bar shows the weather/date/time list and five social
+- [x] Utility bar shows the weather/date/time list and five social
       icons; middle header shows the HERALD wordmark + ad banner with
       READ MORE; no anchor is a dead `href="#"`; the static `<header>`
       carries `id="home"`.
-- [ ] Nav island shows the ten items with CSS PAGE 1/PAGE 2 dropdowns
+- [x] Nav island shows the ten items with CSS PAGE 1/PAGE 2 dropdowns
       and a hamburger toggling `aria-expanded` + Menu ⇄ X.
-- [ ] Breaking strip shows the red tag, ticker headline and the
+- [x] Breaking strip shows the red tag, ticker headline and the
       search form; hero grid is the 3/2 bento split with four gradient
       cards and meta rows.
-- [ ] Main column shows TODAY FEATURED + six 250×250 side cards;
+- [x] Main column shows TODAY FEATURED + six 250×250 side cards;
       sidebar 1 shows the four brand-color follower rows, eight
       RECENT NEWS items and the review card with the blue rating link.
-- [ ] FEATURED VIDEO ships four cards with the CSS play overlay;
+- [x] FEATURED VIDEO ships four cards with the CSS play overlay;
       POLITICS/SPORT cards have lead row + four left-border minis; the
       2×2 grid has four cards with three paragraphs each.
-- [ ] Sidebar 2 shows MOST READ (6), ARTICLES BY AUTHOR (4), the
+- [x] Sidebar 2 shows MOST READ (6), ARTICLES BY AUTHOR (4), the
       REAL ESTATE banner and the NEWSLETTER island (alert on invalid,
       status on valid).
-- [ ] Footer shows the four columns, the bottom row (wordmark, blurb,
+- [x] Footer shows the four columns, the bottom row (wordmark, blurb,
       five socials), the #050658 bar with © + nine links, and the
       Component Dock link.
-- [ ] Tokens live in `@theme` (`#0c0e68`, `#050658`, `#0a2d8b`,
+- [x] Tokens live in `@theme` (`#0c0e68`, `#050658`, `#0a2d8b`,
       `#e3493d`, `#2458c5`, `#888888`, `#4270e8`, `#39cbf0`,
       `#f63f39`, `#edaa15`; Roboto + Encode Sans Expanded) and compile
       into the shipped CSS — asserted token-by-token by the
       build-output test.
-- [ ] All images are seeded picsum placeholders
+- [x] All images are seeded picsum placeholders
       (`picsum.photos/seed/herald-*`, all `loading="lazy"`); logo
       recreated as the text wordmark "HERALD".
-- [ ] Exactly TWO React islands (NavBar, Newsletter, both
+- [x] Exactly TWO React islands (NavBar, Newsletter, both
       `client:load`); every other band is static `.astro`.
-- [ ] No app file mentions ColorLib, the source domain or the source
+- [x] No app file mentions ColorLib, the source domain or the source
       name; no copied assets.
-- [ ] `npx astro check` clean for this app.
-- [ ] `npx vitest run` all green with 100% statements/branches/
+- [x] `npx astro check` clean for this app.
+- [x] `npx vitest run` all green with 100% statements/branches/
       functions/lines (`.astro` files excluded from coverage — verified
       by `astro check` + the build-output test instead).
-- [ ] `npm run build` succeeds (dist/ produced).
+- [x] `npm run build` succeeds (dist/ produced).
