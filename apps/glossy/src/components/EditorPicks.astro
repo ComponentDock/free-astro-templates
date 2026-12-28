@@ -1,0 +1,42 @@
+---
+/**
+ * EditorPicks — centered heading, then the 6/6 split (featured card +
+ * two horizontal image-left rows), then the full-width ad banner
+ * placeholder. Static `.astro`.
+ */
+import {
+  advertisementLabel,
+  editorsPickFeatured,
+  editorsPickRows,
+  editorsPickTitle,
+  imgUrl,
+} from '../data'
+import PostCard from './PostCard.astro'
+import SectionHeading from './SectionHeading.astro'
+---
+
+<section aria-label={editorsPickTitle} class="bg-white">
+  <div class="mx-auto max-w-[1200px] px-4 py-16">
+    <SectionHeading title={editorsPickTitle} />
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <PostCard post={editorsPickFeatured} imageSize={[760, 520]} />
+      </div>
+      <div class="flex flex-col justify-between gap-10 lg:col-span-6">
+        {editorsPickRows.map((post) => (
+          <PostCard post={post} variant="horizontal" imageSize={[420, 300]} />
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-[1200px] px-4 pb-16">
+    <a href="#home" aria-label={advertisementLabel} class="block w-full">
+      <img
+        src={imgUrl('glossy-ad', 1200, 150)}
+        alt={advertisementLabel}
+        loading="lazy"
+        class="h-[150px] w-full object-cover"
+      />
+    </a>
+  </div>
+</section>

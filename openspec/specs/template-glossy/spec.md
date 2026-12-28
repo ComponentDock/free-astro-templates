@@ -71,10 +71,11 @@ mode"`, `aria-pressed`) which toggles `.dark` on
      category/date, h4, and the comment/like/view `<ul>` (MessageCircle
      "05 comment", Heart "0 like", Eye "1k view") — plus col-span 5
      two horizontal side posts (420×260).
-  6. Fashion News ×2 (`aria-label="Fashion News"` twice, static
-     `.astro`): a `md:grid-cols-3` card grid (3 posts, 500×340) and a
-     `md:grid-cols-2` latest-news grid (4 horizontal posts, 420×260),
-     each under its own SectionHeading.
+  6. Fashion News (ONE static `.astro` section with a single
+     `aria-label="Fashion News"` — the reference wraps both blocks in
+     one landmark): a `md:grid-cols-3` card grid (3 posts, 500×340)
+     and a `md:grid-cols-2` latest-news grid (4 horizontal posts,
+     420×260), each under its own SectionHeading.
   7. Footer (static `.astro` + the Newsletter island inside the fourth
      widget): `border-t border-borderline bg-white`, `pt-[115px]`
      4-column widget grid — About Us (blurb + `font-display text-2xl`
@@ -335,39 +336,39 @@ line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-glossy`.
-- [ ] App renders every band 1:1 in the order above (header top →
+- [x] `npx openspec validate --specs` passes for `template-glossy`.
+- [x] App renders every band 1:1 in the order above (header top →
       navbar → featured grid → editor picks + ad → travel news →
       fashion news ×2 → footer).
-- [ ] Header-top shows five brand marks, the centered wordmark and the
+- [x] Header-top shows five brand marks, the centered wordmark and the
       search/About/Subscribe cluster; no anchor is a dead `href="#"`;
       the static `<header>` carries `id="home"`.
-- [ ] Navbar shows the six entries with Home active in `#ff7a7f`, the
+- [x] Navbar shows the six entries with Home active in `#ff7a7f`, the
       Blog → Blog Details CSS dropdown, and the dark toggle flipping
       `.dark` on `<html>` with `aria-pressed` + Moon ⇄ Sun.
-- [ ] Featured grid is the 5/4/3 asymmetric split; Editor Picks shows
+- [x] Featured grid is the 5/4/3 asymmetric split; Editor Picks shows
       heading + featured card + two horizontal rows + full-width ad
       banner.
-- [ ] Travel News sits on `#fbf1f2` with the 70px circular "Play
+- [x] Travel News sits on `#fbf1f2` with the 70px circular "Play
       video" link and the comment/like/view counts; Fashion News ships
       the 3-card and 4-row blocks.
-- [ ] Footer shows the four widgets, the © line with the brand heart
+- [x] Footer shows the four widgets, the © line with the brand heart
       and the Component Dock link, and the four footer socials.
-- [ ] Newsletter rejects invalid input (inline `role="alert"`) and
+- [x] Newsletter rejects invalid input (inline `role="alert"`) and
       confirms a valid one (`role="status"`, form unmounted).
-- [ ] Tokens live in `@theme` (`#ff7a7f`, `#33353b`, `#797979`,
+- [x] Tokens live in `@theme` (`#ff7a7f`, `#33353b`, `#797979`,
       `#fbf1f2`, `#e8edf1`, `#f0e9ff`, `#999999`; Josefin Sans +
       Open Sans) and compile into the shipped CSS — asserted
       token-by-token by the build-output test.
-- [ ] All images are seeded picsum placeholders
+- [x] All images are seeded picsum placeholders
       (`picsum.photos/seed/glossy-*`, 18 refs, all `loading="lazy"`);
       logo recreated as the text wordmark "Glossy.".
-- [ ] Exactly TWO React islands (Navbar, Newsletter, both
+- [x] Exactly TWO React islands (Navbar, Newsletter, both
       `client:load`); every other band is static `.astro`.
-- [ ] No app file mentions ColorLib, the source domain or the source
+- [x] No app file mentions ColorLib, the source domain or the source
       name; no copied assets.
-- [ ] `npx astro check` clean for this app.
-- [ ] `npx vitest run` all green with 100% statements/branches/
+- [x] `npx astro check` clean for this app.
+- [x] `npx vitest run` all green with 100% statements/branches/
       functions/lines (`.astro` files excluded from coverage — verified
       by `astro check` + the build-output test instead).
-- [ ] `npm run build` succeeds (dist/ produced).
+- [x] `npm run build` succeeds (dist/ produced).

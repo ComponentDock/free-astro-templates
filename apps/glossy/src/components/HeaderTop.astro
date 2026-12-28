@@ -1,0 +1,49 @@
+---
+/**
+ * HeaderTop — the tall utility bar: five brand marks LEFT, the
+ * centered "Glossy." wordmark, and the search/About/Subscribe cluster
+ * RIGHT (100px line-height on md+). Static `.astro` — the reference
+ * wires no behaviour to any of it.
+ */
+import { headerSocials, siteName, socialLabels } from '../data'
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+---
+
+<div class="border-b border-borderline">
+  <div class="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-4 px-4 py-5 md:grid-cols-3 md:py-0 md:[line-height:100px]">
+    <ul class="flex items-center gap-4">
+      {headerSocials.map((name) => (
+        <li>
+          <a
+            href="#home"
+            aria-label={socialLabels[name]}
+            class="text-heading transition-colors hover:text-brand"
+          >
+            <BrandIcon name={name} class="h-[18px] w-[18px]" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href="#home" class="justify-self-center font-display text-3xl font-bold text-heading">
+      {siteName}
+    </a>
+    <div class="flex items-center gap-5 justify-self-start md:justify-self-end">
+      <a href="#home" aria-label="Search" class="text-heading transition-colors hover:text-brand">
+        <Icon name="search" class="h-5 w-5" />
+      </a>
+      <a
+        href="#home"
+        class="font-sans text-sm font-semibold text-heading transition-colors hover:text-brand"
+      >
+        About
+      </a>
+      <a
+        href="#home"
+        class="font-sans text-sm font-semibold text-heading transition-colors hover:text-brand"
+      >
+        Subscribe
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+---
+/**
+ * FashionNews — the two "Fashion News" blocks: a 3-column card grid
+ * and a 2-column latest-news row grid, each under its own centered
+ * heading (the reference reuses the same title for both). Static
+ * `.astro`.
+ */
+import { fashionNewsTitle, fashionPosts, latestPosts } from '../data'
+import PostCard from './PostCard.astro'
+import SectionHeading from './SectionHeading.astro'
+---
+
+<section aria-label={fashionNewsTitle} class="bg-white">
+  <div class="mx-auto max-w-[1200px] px-4 py-16">
+    <SectionHeading title={fashionNewsTitle} />
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+      {fashionPosts.map((post) => (
+        <PostCard post={post} variant="card" imageSize={[500, 340]} />
+      ))}
+    </div>
+  </div>
+  <div class="mx-auto max-w-[1200px] px-4 pb-16">
+    <SectionHeading title={fashionNewsTitle} />
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2">
+      {latestPosts.map((post) => (
+        <PostCard post={post} variant="horizontal" imageSize={[420, 260]} />
+      ))}
+    </div>
+  </div>
+</section>

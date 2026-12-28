@@ -1,0 +1,53 @@
+---
+/**
+ * Page shell — Josefin Sans + Open Sans via Google Fonts (the
+ * reference's type), the static document title (the React port's
+ * `document.title` effect) and the section composition. Exactly TWO
+ * React islands ship: `Navbar` (`client:load` — the dark toggle) and,
+ * inside the footer's Newsletter widget, `Newsletter`
+ * (`client:load` — email validation). Every band around them is
+ * static `.astro`; the dead `href="#"` anchors of the reference are
+ * normalized to `#home`, targeting this header's `id`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import HeaderTop from '../components/HeaderTop.astro'
+import FeaturedGrid from '../components/FeaturedGrid.astro'
+import EditorPicks from '../components/EditorPicks.astro'
+import TravelNews from '../components/TravelNews.astro'
+import FashionNews from '../components/FashionNews.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Glossy — Megazine Template'
+const description =
+  'Glossy — a clean white magazine template with a coral-accented header, an asymmetric featured grid, editor picks, a video travel band, fashion blocks and a newsletter footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="bg-white font-sans text-body">
+    <header id="home">
+      <HeaderTop />
+      <Navbar client:load />
+    </header>
+    <main>
+      <FeaturedGrid />
+      <EditorPicks />
+      <TravelNews />
+      <FashionNews />
+    </main>
+    <Footer />
+  </body>
+</html>

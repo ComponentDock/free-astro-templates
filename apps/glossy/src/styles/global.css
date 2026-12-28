@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Glossy palette (measured from the reference stylesheet):
+   - brand #ff7a7f (coral — category meta links, nav active/hover,
+     card-title hover, buttons, footer links)
+   - heading #33353b (Josefin Sans 600) · body #797979 (Open Sans)
+   - blush #fbf1f2 (the Travel News video band)
+   - borderline #e8edf1 (header-top + footer-bottom rules)
+   - inputborder #f0e9ff (newsletter input) · metagray #999999
+     (date/author meta)
+   The design ships no `dark:` styling — the navbar toggle only flips
+   the `.dark` class on <html>, exactly as the reference does, so no
+   `@custom-variant dark` is declared here. */
+@theme {
+  --color-brand: #ff7a7f;
+  --color-heading: #33353b;
+  --color-body: #797979;
+  --color-blush: #fbf1f2;
+  --color-borderline: #e8edf1;
+  --color-inputborder: #f0e9ff;
+  --color-metagray: #999999;
+
+  /* Josefin Sans (headings) + Open Sans (body/UI) — Google Fonts via
+     the page <link> (original font files are NOT copied). Declared
+     after the shared tokens.css import so this app's fonts win. */
+  --font-display: 'Josefin Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #797979;
+  }
+}

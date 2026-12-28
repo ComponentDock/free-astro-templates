@@ -103,18 +103,162 @@
   iteration 201 = `apps/morsel`; iteration 202 = `apps/trove`;
   iteration 203 = `apps/savory`; iteration 204 = `apps/marlowe`;
   iteration 205 = `apps/chronicle`; iteration 206 = `apps/ledger`;
-  iteration 207 = `apps/rivulet`.
-- **Current template:** `apps/rivulet` — DONE and marked `[x]` in
-  TEMPLATES.md (Droppler appears twice — line 256 under Blog, line
-  2527 under Photography — one app for one design, ROW-MULTI: both
-  rows `[x]`).
-- **Next up (first `- [ ]`s):** 1. **Eden** →
-  `glossy` (componentdock-demo-glossy.surge.sh; line 257), 2.
-  **Ednews** → `herald` (componentdock-demo-herald.surge.sh;
-  line 258), 3. **Endgam** → `pixelpress`
-  (componentdock-demo-pixelpress.surge.sh; line 259) —
+  iteration 207 = `apps/rivulet`; iteration 208 = `apps/glossy`.
+- **Current template:** `apps/glossy` — DONE and marked `[x]` in
+  TEMPLATES.md (Eden appears three times — line 257 under Blog,
+  line 382 under Bootstrap, line 2276 under Magazine — one app for one
+  design, ROW-MULTI: all three rows `[x]`, grouped by demo URL).
+- **Next up (first `- [ ]`s):** 1. **Ednews** →
+  `herald` (componentdock-demo-herald.surge.sh; line 258), 2.
+  **Endgam** → `pixelpress`
+  (componentdock-demo-pixelpress.surge.sh; line 259), 3.
+  **Explore** → `nomad`
+  (componentdock-demo-nomad.surge.sh; line 260) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-28, iteration 208 — `apps/glossy`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+17:58:55 → 18:55:53 = **57.0 min** (3,418 s; vitest
+`Duration 541.22s`); ONE attempt, started after every source edit
+(Prettier `--write apps/glossy openspec/specs/template-glossy` + the
+post-Prettier rebuild + the four scratch census/probe scripts against
+the real `dist/` included) — no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only, no gate step reads them):
+
+- `astro check`: **209 apps × 0 errors / 0 warnings / 0 hints** (209
+  `Result (N files)` blocks, 209 × `0 errors` / `0 warnings` / `0
+  hints`, zero `error ts(` lines in the whole log; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check). Standalone
+  scoped check before the gate: glossy `Result (17 files)` 0/0/0.
+- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line at
+  log line 2523, 0 `problem` matches; the chain continued straight to
+  build).
+- `npm run build`: exit 0, **209 apps built** (209 `1 page(s) built`),
+  glossy built inside the gate at 18:39:38 → `dist/index.html`
+  37,134 B (the same size as the pre-gate build).
+- `npx vitest run`: **896 files, 4513/4513 passed**, coverage
+  **100%** — 10345/10345 stmts, 4307/4307 branches, 4402/4402 funcs,
+  9543/9543 lines ("No files with missing coverage", **772 files
+  fully covered**; glossy scoped re-run on the final tree: 4 files,
+  **18/18 tests**, 3 instrumented files 100% ×4 — 55/55 stmts,
+  20/20 branches, 8/8 funcs, 54/54 lines; 18 tests = Navbar 3 +
+  Newsletter 4 + data 4 + build-output 7, green on the first
+  execution of the final file — zero needle corrections).
+
+Scoped extras: `npx openspec validate --specs` = **209 passed / 0
+failed**; `npx prettier --check apps/glossy
+openspec/specs/template-glossy TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` / 0 `eden` / 0 `free-react`
+(content + filenames under `apps/glossy`, excl.
+node_modules/dist/.astro), 0 in `apps/glossy/dist`
+(`colorlib|surge.sh|Free React Templates`), lockfile registers the
+workspace (`package-lock.json` modified by `npm install`).
+
+**Template (iteration 208):** `apps/glossy` ← ColorLib "Eden"
+(lines 257, 382, 2276 — all three carry the glossy demo URL, marked
+together, ROW-MULTI) ← React reference
+`free-react-templates/apps/glossy`. Spec-first:
+`openspec/specs/template-glossy/spec.md` committed alone (`4705326`,
+10 requirements / 17 scenarios / 16-item checklist; `openspec
+validate --specs` = 209 passed) before any implementation; the
+checklist was ticked after the green gate (this run's bookkeeping
+landed in the feat commit because `git add -A` staged the final tree).
+One spec correction before implementation: the design reference line
+claimed the Fashion News section ships `aria-label` twice — the
+reference wraps BOTH blocks in ONE `<section>` (measured: 4 regions),
+fixed in the spec before the gate. Port: static `.astro` bands
+(HeaderTop — five brand marks / centered wordmark / search +
+About + Subscribe on the 100px `md:[line-height:100px]` row —,
+FeaturedGrid 5/4/3, EditorPicks 6/6 + the full-width `glossy-ad`
+banner, TravelNews on `bg-blush` with the 70px circular "Play video"
+link + MessageCircle/Heart/Eye counts, FashionNews ONE section with
+the 3-card and 4-row blocks, SectionHeading with the
+`after:bg-brand` 70×2px underline, PostCard (default/center/
+horizontal variants), Footer — four widgets + © line with the brand
+heart and the Component Dock credit + four socials —,
+`BrandIcon.astro` (7 brand paths), `Icon.astro`
+search/play/message/heart/eye with the installed lucide 1.89.0
+geometry) + **TWO React islands, both `client:load`: `Navbar`** (the
+whole `nav[aria-label="Main"]` bar — six entries, Home `text-brand`,
+the Blog → Blog Details CSS `group-hover`/`group-focus-within`
+dropdown, and the `aria-pressed` dark toggle flipping `.dark` on
+`document.documentElement`; the reference ships no `dark:` styling
+and no persistence, so the class flip IS the behaviour) **and
+`Newsletter`** (mounted inside `Footer.astro` — the reference's
+regex validation: empty/malformed → inline `role="alert"`
+"Please enter a valid email address." wired via
+`aria-invalid`/`aria-describedby`, valid → the form REPLACED by
+`role="status"` "Thank you for subscribing!"). Dead `href="#"`
+anchors normalized to `#home` with `id="home"` on the static
+`<header>` (63 × `href="#home"`, 0 `href="#"`). Tokens in the app
+`@theme`: brand `#ff7a7f`, heading `#33353b`, body `#797979`, blush
+`#fbf1f2`, borderline `#e8edf1`, inputborder `#f0e9ff`, metagray
+`#999999`; Josefin Sans + Open Sans via one Google Fonts link; base
+layer paints `body` `#ffffff`/`#797979`; NO dark variant (no
+`@custom-variant`, no `dark:` classes — `:where(.dark` ×0 in the
+built CSS); 18 seeded picsum imgs (all `loading="lazy"`), text
+wordmark "Glossy.".
+
+Build-output facts (asserted vs. the real `dist/`): title `Glossy —
+Megazine Template`; the meta description names the Astro stack; ONE
+Google Fonts link (`Josefin+Sans:wght@400;600;700&family=Open+Sans:
+wght@400;600;700`, raw `&`, 2 preconnects); `<body class="bg-white
+font-sans text-body">`; landmarks header ×1 / main ×1 / footer ×1 /
+nav ×1 (the island's SSR bar), section ×4 (featured, editor, travel,
+fashion), h1 ×0 / h2 ×0 (the reference ships none) / h3 ×4 (the four
+section headings) / h4 ×21 (17 post titles + 4 widget titles),
+article ×17 (16 cards + the video post), aside ×0, form ×1 /
+input ×1 / button ×2 (dark toggle + subscribe), `<ul>` ×6 /
+`</li>` ×26 (17 bare + 9 classed), 2 inline `<script>` + 1
+`<style>`, 0 `<script src>`, `localStorage` ×0, `undefined` ×0;
+exactly TWO `<astro-island>` `client="load"` `props="{}"` opts
+`{"name":"Navbar"}`/`{"name":"Newsletter"}` with collapsed SSR state
+(`aria-label="Toggle dark mode"` ×1, `aria-pressed` ×1,
+`aria-label="Main"` ×1, `invisible absolute top-full left-0` ×1 (the
+CSS dropdown ships present), `aria-expanded` ×0, `Sun` ×0 (the
+light-mode glyph is client-only), `placeholder="Your Email Address"`
+×1, `id="newsletter-email"` ×1, `role="status"`/`role="alert"`/
+`aria-invalid`/error/success texts all 0); the exact **19-entry
+aria-label profile** in document order (Facebook, Twitter, Instagram,
+Skype, Vimeo, Search, Main, Toggle dark mode, Featured posts, Editor
+Picks, Advertisement, Travel News, Play video, Fashion News,
+Subscribe, Facebook, Twitter, Dribbble, Linkedin); seeds in document
+order (glossy-featured-large, glossy-featured-center,
+glossy-featured-stack-1/2, glossy-editors-featured,
+glossy-editors-row-1/2, glossy-ad, glossy-travel-video,
+glossy-travel-side-1/2, glossy-fashion-1…3, glossy-latest-1…4 = 18
+refs, 18 `<img>`, 18 `loading="lazy"`, 0 `rel="preload"`); anchors
+`href="#home"` ×63, 0 `href="#"`, 0 `href="/"`, `id="home"` ×1,
+`target="_blank"` ×1, `componentdock.com` ×1; geometry **18 `<svg>` /
+18 `viewBox="0 0 24 24"` / 9 `stroke-width="2"` (6 static + 3 island
+lucide) / 11 `fill="currentColor"` (9 brand marks + play + footer
+heart) / 7 `fill="none"` / 19 `<path>` / 2 `<circle>` (search lens +
+eye pupil) / 0 `<rect>`, `aria-hidden="true"` ×18 (every svg);
+entities `&amp;` ×2 (the two "Tours &amp; Travel" categories),
+`&quot;` ×12 (two islands' opts JSON), `&#39;` 0, `©` ×1, `&copy;`
+0; `Glossy.` ×2 (wordmark + About Us logo link); `text-brand` ×63;
+external hosts exactly fonts.googleapis.com, fonts.gstatic.com,
+picsum.photos, www.componentdock.com, www.w3.org; built CSS 15,947 B
+with the seven tokens (`--color-metagray:#999` minified) +
+`--font-sans:"Open Sans"` / `--font-display:"Josefin Sans"`
+compiled, `.bg-blush`/`.text-metagray`/`.group-hover\:text-brand`
+present, `:where(.dark` 0, `dark\:` 0, `#6366f1` 0, `Inter` 0.
+
+**Commits pushed (origin/main):** `87dfd21` claim → `4705326` spec →
+`feat: port glossy (Eden) to Astro (iteration 208)` — the feat
+commit carries the implementation AND the bookkeeping (TEMPLATES.md
+`[~]` → `[x]` on all three Eden lines, README status total 2928 ·
+done 491 · wip 0 · todo 2437, PIPELINE, spec checklist) because a
+single `git add -A` staged the final tree.
+
+**PIPELINE top-3 backlog:** 1. Ednews → `herald` (258), 2. Endgam →
+`pixelpress` (259), 3. Explore → `nomad` (260). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime (rules live in README/docs).
 
 ## Last gates (measured 2026-12-28, iteration 207 — `apps/rivulet`)
 

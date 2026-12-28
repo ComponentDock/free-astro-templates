@@ -1,0 +1,50 @@
+---
+/**
+ * PostCard — magazine post card: seeded image, coral uppercase
+ * category, Josefin heading, date/author meta line. Variants:
+ * `center` (text-center, featured middle card), `horizontal`
+ * (sm:flex-row image-left/details-right) and `stack`/`card` (the
+ * default vertical layout — the reference maps them for call-site
+ * clarity only). Static `.astro` — hovers are CSS.
+ */
+import { imgUrl } from '../data'
+import type { Post } from '../data'
+
+interface Props {
+  post: Post
+  imageSize?: [number, number]
+  variant?: 'default' | 'center' | 'stack' | 'horizontal' | 'card'
+  imageClassName?: string
+}
+
+const { post, imageSize = [350, 240], variant = 'default', imageClassName = '' } = Astro.props
+const [w, h] = imageSize
+const horizontal = variant === 'horizontal'
+const center = variant === 'center'
+---
+
+<article class:list={['group', horizontal && 'flex flex-col sm:flex-row', center && 'text-center']}>
+  <div class:list={[horizontal ? 'sm:w-2/5' : 'overflow-hidden']}>
+    <img
+      src={imgUrl(post.seed, w, h)}
+      alt={post.title}
+      loading="lazy"
+      class:list={['w-full object-cover', horizontal && 'h-full', imageClassName]}
+    />
+  </div>
+  <div class:list={[horizontal ? 'sm:w-3/5 sm:pl-6' : 'mt-4']}>
+    <div class:list={['flex items-center gap-3', center && 'justify-center']}>
+      <a href="#home" class="text-[11px] font-bold uppercase tracking-wide text-brand">
+        {post.category}
+      </a>
+    </div>
+    <a href="#home" class="mt-2 block">
+      <h4 class="font-display text-xl leading-6 font-semibold text-heading transition-colors group-hover:text-brand">
+        {post.title}
+      </h4>
+    </a>
+    <p class="mt-2 text-sm text-metagray">
+      {post.meta} · {post.author}
+    </p>
+  </div>
+</article>

@@ -1,0 +1,94 @@
+---
+/**
+ * Footer — white band over `border-t border-borderline`: the four
+ * widget columns (About Us + wordmark, Contact Info, Important Link,
+ * Newsletter) and the copyright bar with the brand-coloured heart,
+ * the Component Dock credit and four social marks. Static `.astro`
+ * except the Newsletter widget — the form is the ONE behavioural
+ * subtree, shipped as a `client:load` island inside the column.
+ */
+import {
+  aboutBlurb,
+  contactInfo,
+  footerSocials,
+  importantLinks,
+  madeWithText,
+  newsletterIntro,
+  siteName,
+  socialLabels,
+} from '../data'
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+import Newsletter from './Newsletter'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="border-t border-borderline bg-white">
+  <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-4 pt-[115px] pb-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <h4 class="mb-5 font-display text-xl font-semibold text-heading">About Us</h4>
+      <p class="text-sm leading-6 text-body">{aboutBlurb}</p>
+      <a href="#home" class="mt-5 block font-display text-2xl font-bold text-heading">
+        {siteName}
+      </a>
+    </div>
+    <div>
+      <h4 class="mb-5 font-display text-xl font-semibold text-heading">Contact Info</h4>
+      <ul class="space-y-3 text-sm text-body">
+        {contactInfo.map((row) => (
+          <li>
+            <span class="font-semibold text-heading">{row.label}: </span>
+            {row.value}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h4 class="mb-5 font-display text-xl font-semibold text-heading">Important Link</h4>
+      <ul class="space-y-3 text-sm text-body">
+        {importantLinks.map((link) => (
+          <li>
+            <a href="#home" class="transition-colors hover:text-brand">
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h4 class="mb-5 font-display text-xl font-semibold text-heading">Newsletter</h4>
+      <p class="text-sm leading-6 text-body">{newsletterIntro}</p>
+      <Newsletter client:load />
+    </div>
+  </div>
+
+  <div class="border-t border-borderline">
+    <div class="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-4 py-5 md:flex-row">
+      <p class="text-sm text-body">
+        © {year} {madeWithText} <Icon name="heart" class="inline h-3.5 w-3.5 text-brand" fill /> by{' '}
+        <a
+          href="https://www.componentdock.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="text-brand"
+        >
+          Component Dock
+        </a>
+      </p>
+      <ul class="flex items-center gap-4">
+        {footerSocials.map((name) => (
+          <li>
+            <a
+              href="#home"
+              aria-label={socialLabels[name]}
+              class="text-heading transition-colors hover:text-brand"
+            >
+              <BrandIcon name={name} class="h-[18px] w-[18px]" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>

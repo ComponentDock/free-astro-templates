@@ -1,0 +1,27 @@
+---
+/**
+ * FeaturedGrid — the asymmetric 5/4/3 featured band: one large card,
+ * one centered card, two stacked small cards in a justify-between
+ * column. Static `.astro`.
+ */
+import PostCard from './PostCard.astro'
+import { featuredCenter, featuredLarge, featuredStacked } from '../data'
+---
+
+<section aria-label="Featured posts" class="bg-white">
+  <div class="mx-auto max-w-[1200px] px-4 py-16">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <PostCard post={featuredLarge} imageSize={[760, 520]} />
+      </div>
+      <div class="lg:col-span-4">
+        <PostCard post={featuredCenter} variant="center" imageSize={[600, 520]} />
+      </div>
+      <div class="flex flex-col justify-between gap-8 lg:col-span-3">
+        {featuredStacked.map((post) => (
+          <PostCard post={post} variant="stack" imageSize={[420, 250]} />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

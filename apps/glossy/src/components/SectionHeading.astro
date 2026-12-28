@@ -1,0 +1,21 @@
+---
+/**
+ * SectionHeading — centered area heading: Josefin h3 with the 70×2px
+ * coral underline drawn by `after:`, then the shared subtitle. Static
+ * `.astro`.
+ */
+import { areaHeadingSubtitle } from '../data'
+
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+---
+
+<div class="mb-12 text-center">
+  <h3 class="relative inline-block pb-4 font-display text-3xl font-semibold text-heading after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:w-[70px] after:-translate-x-1/2 after:bg-brand">
+    {title}
+  </h3>
+  <p class="mx-auto mt-4 max-w-xl font-sans text-sm text-body">{areaHeadingSubtitle}</p>
+</div>
