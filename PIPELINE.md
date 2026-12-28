@@ -177,8 +177,8 @@ Free Astro Templates" + the `More templates at{' '}` Component Dock
 credit.
 
 **Commits pushed (origin/main):** `1d6f89e` claim → `8964a7b` spec →
-`feat: port savory (Bueno) to Astro (iteration 203)` — the feat
-commit carries the implementation AND the bookkeeping (TEMPLATES.md
+`7a3d4e3` `feat: port savory (Bueno) to Astro (iteration 203)` — the
+feat commit carries the implementation AND the bookkeeping (TEMPLATES.md
 `[~]` → `[x]` on both Bueno lines, README status total 2928 · done
 480 · wip 0 · todo 2448, PIPELINE, spec checklist) because a single
 `git add -A` staged the final tree.
