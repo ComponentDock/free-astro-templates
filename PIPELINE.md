@@ -249,11 +249,12 @@ tokens (`--font-sans:"Roboto"` compiled) + `.site-btn` + `@keyframes
 hero-rise`, `:where(.dark` 0, `#6366f1` 0, `Inter` 0.
 
 **Commits pushed (origin/main):** `231c7ab` claim → `99bc329` spec →
-`f4c9625` spec band-order correction → `feat: port pixelpress (Endgam)
+`f4c9625` spec band-order correction + the 15-item checklist tick →
+`feat: port pixelpress (Endgam)
 to Astro (iteration 210)` (implementation + `package-lock.json`) →
 `chore: mark Endgam done (iteration 210 bookkeeping)` (TEMPLATES.md
 both rows `[~]`/`[ ]` → `[x]`, README status total 2928 · done 495 ·
-wip 0 · todo 2433, PIPELINE, the spec's 15-item checklist).
+wip 0 · todo 2433, PIPELINE).
 
 **PIPELINE top-3 backlog:** 1. Explore → `nomad` (260), 2. Fantasy →
 `roam` (261), 3. Fantom → `flamingo` (262). Open decisions unchanged:
