@@ -17,14 +17,15 @@ over purple-tinted game art ("Game on!" in a giant 160px headline,
 subtext, white READ MORE button with the signature magenta offset-block
 shadow, magenta bottom border, "01/02" pagination); a deep-purple intro
 strip with three story teasers (date / category meta, headline, excerpt,
-READ MORE); a split featured section (left: full-height photo, right:
-white panel with a 60px headline); a blog section on a purple gradient —
+READ MORE); a blog section on a purple gradient —
 "Latest News" title with a filter row (Racing / Shooters / Strategy /
 Online), three large article cards (photo + meta + headline + excerpt +
 READ MORE) and a sidebar with a Trending widget (4 thumb+title items) and
 a Categories widget (6 links); a video promo section over a dark
 game-art background with a circular play button (YouTube popup) and
-"Promo video of the game"; a newsletter section on a purple gradient
+"Promo video of the game"; a split featured section (left: full-height
+photo, right: white panel with a 60px headline); a newsletter section on
+a purple gradient
 (email input + subscribe button); and a footer on a darker gradient with
 logo, menu, social icons and copyright.
 
@@ -305,8 +306,8 @@ description naming the Astro stack.
 - **WHEN** `dist/index.html` is inspected
 - **THEN** the title SHALL be "Pixelpress — Gaming Blog Template" and
   the meta description SHALL name Astro, Tailwind CSS and TypeScript
-- **AND** the band order SHALL be header → hero → intro → featured →
-  blog → video → newsletter → footer
+- **AND** the band order SHALL be header → hero → intro → blog →
+  video → featured → newsletter → footer
 - **AND** exactly FIVE `<astro-island>` components SHALL ship, all
   `client="load"` (Header, HeroSlider, BlogSection, VideoPromo,
   Newsletter)
@@ -358,39 +359,39 @@ the commit text.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-pixelpress`.
-- [ ] App renders every band 1:1 in the order above (header → hero →
-      intro → featured → blog → video → newsletter → footer).
-- [ ] Header shows the Follow-us row (5 aria-labelled chips), the navy
+- [x] `npx openspec validate --specs` passes for `template-pixelpress`.
+- [x] App renders every band 1:1 in the order above (header → hero →
+      intro → blog → video → featured → newsletter → footer).
+- [x] Header shows the Follow-us row (5 aria-labelled chips), the navy
       bar (wordmark + Login/Register + 5-item menu, HOME marker, Games
       CSS dropdown, glow shadow) and a hamburger toggling `aria-expanded` + Menu ⇄ X with the mobile Games submenu.
-- [ ] Hero is a 921px two-slide carousel: "Game on!" 64→160px, subtext,
+- [x] Hero is a 921px two-slide carousel: "Game on!" 64→160px, subtext,
       site-btn CTA to `#latest-news`, `hero-anim` stagger, magenta bottom
       border, wrap-around prev/next, 01/02 pagination with the active
       magenta chip.
-- [ ] Intro strip shows three teasers (Games / Playstation / Reviews)
+- [x] Intro strip shows three teasers (Games / Playstation / Reviews)
       with meta rows, headlines, excerpts and Read More links.
-- [ ] Featured split shows the `pixelpress-featured` photo panel and the
+- [x] Featured split shows the `pixelpress-featured` photo panel and the
       white panel with the 60px headline and dark Read More.
-- [ ] Blog band (`#latest-news`) shows Latest News + four filters with a
+- [x] Blog band (`#latest-news`) shows Latest News + four filters with a
       moving marker, three article cards and the sticky Trending (4) +
       Categories (6) sidebar.
-- [ ] Video band shows the 100px play button; pressing it opens the
+- [x] Video band shows the 100px play button; pressing it opens the
       `role="dialog"` YouTube modal, Escape/backdrop/Close dismiss it.
-- [ ] Newsletter validates email: alert + `aria-invalid` on bad input,
+- [x] Newsletter validates email: alert + `aria-invalid` on bad input,
       `role="status"` swap on good.
-- [ ] Footer shows wordmark, five menu links, five social chips,
+- [x] Footer shows wordmark, five menu links, five social chips,
       copyright and the Component Dock link (`target="_blank"`).
-- [ ] Tokens in `@theme` (`#b01ba5`, `#c313b7`, `#081624`, `#0c062e`,
+- [x] Tokens in `@theme` (`#b01ba5`, `#c313b7`, `#081624`, `#0c062e`,
       `#68647d`, `#251e2f`, Roboto) + the `.site-btn` class and
       `hero-rise` keyframes compile into the shipped CSS.
-- [ ] All images are seeded picsum (`picsum.photos/seed/pixelpress-*`);
+- [x] All images are seeded picsum (`picsum.photos/seed/pixelpress-*`);
       the logo is the text wordmark "Pixelpress"; no copied assets.
-- [ ] Exactly FIVE React islands (Header, HeroSlider, BlogSection,
+- [x] Exactly FIVE React islands (Header, HeroSlider, BlogSection,
       VideoPromo, Newsletter — all `client:load`); every other band is
       static `.astro`.
-- [ ] No app file mentions the source site, its domain or its name; no
+- [x] No app file mentions the source site, its domain or its name; no
       copied assets.
-- [ ] `npx astro check` clean for this app; `npx eslint .` 0 errors;
+- [x] `npx astro check` clean for this app; `npx eslint .` 0 errors;
       `npx vitest run` green with 100% coverage on shared/island code;
       `npm run build` produces `dist/`.
