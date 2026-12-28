@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 209 (2026-12-28). Iteration 0 = bootstrap (reference port
+- **Iteration:** 210 (2026-12-29). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -104,18 +104,161 @@
   iteration 203 = `apps/savory`; iteration 204 = `apps/marlowe`;
   iteration 205 = `apps/chronicle`; iteration 206 = `apps/ledger`;
   iteration 207 = `apps/rivulet`; iteration 208 = `apps/glossy`;
-  iteration 209 = `apps/herald`.
-- **Current template:** `apps/herald` — DONE and marked `[x]` in
-  TEMPLATES.md (Ednews appears twice — line 258 under Blog, line 383
-  under Bootstrap — one app for one design, ROW-MULTI: both rows `[x]`,
-  grouped by demo URL).
-- **Next up (first `- [ ]`s):** 1. **Endgam** →
-  `pixelpress` (componentdock-demo-pixelpress.surge.sh; line 259), 2.
-  **Explore** → `nomad`
-  (componentdock-demo-nomad.surge.sh; line 260), 3. **Fantasy** →
-  `roam` (componentdock-demo-roam.surge.sh; line 261) —
+  iteration 209 = `apps/herald`;
+  iteration 210 = `apps/pixelpress`.
+- **Current template:** `apps/pixelpress` — DONE and marked `[x]` in
+  TEMPLATES.md (Endgam appears twice — line 259 under Blog, line 1899
+  under Gaming, same demo URL — one app for one design, ROW-MULTI:
+  both rows `[x]`, grouped by demo URL).
+- **Next up (first `- [ ]`s):** 1. **Explore** →
+  `nomad` (componentdock-demo-nomad.surge.sh; line 260), 2.
+  **Fantasy** → `roam`
+  (componentdock-demo-roam.surge.sh; line 261), 3. **Fantom** →
+  `flamingo` (componentdock-demo-flamingo.surge.sh; line 262) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-29, iteration 210 — `apps/pixelpress`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+23:38:43 → 00:44:10 = **65.5 min** (3,927 s; vitest
+`Duration 646.51s`); ONE attempt on the final tree (Prettier
+`--write apps/pixelpress openspec/specs/template-pixelpress` reported
+every file unchanged before the gate) — no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only, no gate step reads them):
+
+- `astro check`: **211 apps × 0 errors / 0 warnings / 0 hints** (211
+  `Result (N files)` blocks, 0 `error ts(` lines in the whole log).
+  Standalone scoped check before the gate: pixelpress
+  `Result (24 files)` 0/0/0.
+- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line at
+  log line 2546, 0 `problem` matches; the chain continued straight to
+  build).
+- `npm run build`: exit 0, **211 apps built** (211 `1 page(s) built`),
+  pixelpress built inside the gate at 00:28:17 → `dist/index.html`
+  39,121 B (the same size as the pre-gate build).
+- `npx vitest run`: **908 files, 4578/4578 passed**, coverage
+  **100%** — 10522/10522 stmts, 4358/4358 branches, 4451/4451 funcs,
+  9711/9711 lines ("No files with missing coverage", **782 files fully
+  covered**; pixelpress scoped re-run on the final tree: 8 files,
+  **41/41 tests**, 7 files fully covered 100% ×4 — 98/98 stmts, 33/33
+  branches, 36/36 funcs, 91/91 lines; 41 tests = data 8 + Header 5 +
+  HeroSlider 3 + BlogSection 5 + VideoPromo 5 + Newsletter 4 +
+  BrandIcon 3 + build-output 8; the build-output suite passed green on
+  the first execution of the final file — every needle was
+  pre-measured with the scratch `pixelpress_census.mjs` against the
+  real `dist/`, three needles (island opts `&quot;` encoding, the
+  font-host counts, the `Read More` total) were corrected against that
+  census BEFORE the suite's first run).
+
+Scoped extras: `npx openspec validate --specs` = **211 passed / 0
+failed**; `npx prettier --check apps/pixelpress
+openspec/specs/template-pixelpress TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` / 0 `endgam` / 0 `free-react`
+(content + filenames under `apps/pixelpress`, excl.
+node_modules/dist/.astro), 0 in `apps/pixelpress/dist`
+(`colorlib|surge.sh|Free React Templates`), lockfile registers the
+workspace (`grep -c 'apps/pixelpress' package-lock.json` = 2).
+
+**Template (iteration 210):** `apps/pixelpress` ← ColorLib "Endgam"
+(lines 259 under Blog + 1899 under Gaming — both carry the pixelpress
+demo URL, marked together, ROW-MULTI) ← React reference
+`free-react-templates/apps/pixelpress`. Spec-first:
+`openspec/specs/template-pixelpress/spec.md` committed alone
+(`99bc329`, 12 requirements / 18 scenarios / 15-item checklist;
+`openspec validate --specs` = 211 passed) before any implementation;
+one spec correction before implementation (`f4c9625`): the drafted band
+order put featured before blog — the React reference ships blog →
+video → featured, so the order scenario and checklist were fixed
+against the reference first; the checklist was ticked after the green
+gate. Port: static `.astro` bands (IntroTeasers 3 teasers — TopMeta +
+ReadMore —, FeaturedSplit photo panel + white 60px headline panel,
+Footer wordmark/menu/5 social chips/copyright/Component Dock credit +
+`BrandIcon.astro`, `ReadMore.astro`, `TopMeta.astro`) + **FIVE React
+islands, all `client:load`: `Header`** (top Follow-us row + navy bar
+with wordmark/Login/5-item desktop menu — Home marker + CSS Game Single
+dropdown — and the `aria-expanded` hamburger toggling the
+`nav[aria-label="Mobile"]` block with the mobile Games submenu, Menu ⇄
+X), **`HeroSlider`** (two-slide wrap-around prev/next, 01/02 pagination
+with the active magenta chip, `hero-anim` 0/0.2/0.4s stagger, CTA to
+`#latest-news`), **`BlogSection`** (filter row — marker moves on click —
++ 3 cards + sticky Trending(4)/Categories(6) sidebar, SSR'd),
+**`VideoPromo`** (play → `role="dialog"` YouTube modal, closed by
+Escape/backdrop/Close button) and **`Newsletter`** (regex validation:
+invalid/empty → inline `role="alert"` + `aria-invalid`, form stays
+mounted; valid → form replaced by `role="status"` "Thanks for
+subscribing!"). Dead `href="#"` normalized to `#home` with `id="home"`
+on the header island (48 × `#home`, 0 dead). Tokens in the app
+`@theme`: magenta `#b01ba5`, magenta-bright `#c313b7`, navy `#081624`,
+deep-purple `#0c062e`, muted `#68647d`, ink `#251e2f`; Roboto (ital +
+400/500/700) via one Google Fonts link; `@layer components` `.site-btn`
+(offset block `9px 10px #b01ba5` + glow minified to `#e21ee43d`) and
+the `hero-rise` keyframes exposed as `.hero-anim`; base layer paints
+`body` `#ffffff`/`#111111` at 14px; 11 seeded picsum refs (7 `<img>`
+all `loading="lazy"` + 4 CSS background panels), text wordmark
+"Pixelpress"; `SubmitEvent` for the form handler (the React types
+deprecate `FormEvent` — archon/appmint pattern).
+
+Build-output facts (asserted vs. the real `dist/`): title `Pixelpress —
+Gaming Blog Template`; the meta description names the Astro stack; ONE
+Google Fonts link (`Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700`,
+raw `&`, `&amp;` ×1 in the whole export = "Gaming Tips & Tricks");
+`<body class="bg-white font-sans text-[#111]">`; landmarks header ×1 /
+main ×1 / footer ×1 / nav ×1 (the island's SSR'd desktop bar — the
+mobile block is client-only), section ×6 (hero, intro, blog, video,
+featured, newsletter), h1 ×0 / h2 ×4 (hero, Latest News, video,
+newsletter) / h3 ×7 (3 teasers + 3 cards + featured) / h4 ×2 (Trending,
+categories) / h5 ×4 / h6 ×0, article ×6, aside ×1, form ×1 / input ×1
+/ button ×9 (prev, next, burger, 4 filters, play, subscribe), `<ul>` ×8
+/ `</li>` ×35, 2 inline `<script>` + 1 `<style>`, 0 `<script src>`,
+`localStorage` ×0, `undefined` ×0; exactly FIVE `<astro-island>`
+`client="load"` `props="{}"` opts
+`{&quot;name&quot;:&quot;Header&quot;,&quot;value&quot;:true}` ×5
+(Header, HeroSlider, BlogSection, VideoPromo, Newsletter) with
+collapsed SSR state (`aria-label="Open menu"` ×1, Close menu/Mobile ×0,
+`role="dialog"`/`role="status"`/`role="alert"` ×0,
+`aria-invalid="false"` ×1, `pixelpress-hero-2` ×0, `youtube` ×0,
+`placeholder="ENTER YOUR E-MAIL"` ×1, `aria-label="Main"` ×1,
+`Game Single` ×1 = the CSS dropdown, `aria-roledescription="carousel"`
+×1); seeds in document order `pixelpress-hero-1, blog-1, blog-2,
+blog-3, trend-1…4, video, featured, featured` (11 refs; `<img>` ×7,
+`loading="lazy"` ×7, `rel="preload"` ×0); anchors `#home` ×48, 0
+`href="#"`, 0 `href="/"`, `id="home"` ×1, `target="_blank"` ×1,
+`componentdock.com` ×1 / `>Component Dock<` ×1, `More templates at <a`
+(space preserved), `Copyright © 2026 Pixelpress — Game news template`
+×1; band order asserted document-index-wise (hero → intro → blog →
+video → featured → newsletter → footer); `site-btn` ×2, `hero-anim` ×3,
+`after:bg-magenta` ×2 (Home marker + active filter), `bg-navy` ×2,
+`linear-gradient(45deg` ×1, `h-[921px]` ×1, `h-[757px]` ×1,
+`Read More` ×8; the exact **17-entry aria-label profile** in document
+order (Pinterest, Facebook, Twitter, Dribbble, Behance, Main, Open
+menu, Hero slides, Previous slide, Next slide, Play promo video, Email
+address, then the footer's Pinterest…Behance); geometry **22 `<svg>` /
+22 `viewBox="0 0 24 24"` / 12 `stroke-width="2"` (7 island lucide +
+island inline arrows + 4 static ReadMore arrows) / 10
+`fill="currentColor"` (10 brand chips) / 12 `fill="none"` / 32
+`<path>` / 0 `<circle>` / 0 `<rect>`, `aria-hidden="true"` ×26 (22
+svgs + hero scrim + video scrim + 2 featured panels); entities
+`&amp;` ×1, `&quot;` ×30 (five islands' opts JSON), `&#39;` ×1 (the
+featured headline), `©` ×1, `&copy;` 0; external hosts exactly
+fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+www.componentdock.com, www.w3.org; built CSS 21,069 B with the six
+tokens (`--font-sans:"Roboto"` compiled) + `.site-btn` + `@keyframes
+hero-rise`, `:where(.dark` 0, `#6366f1` 0, `Inter` 0.
+
+**Commits pushed (origin/main):** `231c7ab` claim → `99bc329` spec →
+`f4c9625` spec band-order correction → `feat: port pixelpress (Endgam)
+to Astro (iteration 210)` (implementation + `package-lock.json`) →
+`chore: mark Endgam done (iteration 210 bookkeeping)` (TEMPLATES.md
+both rows `[~]`/`[ ]` → `[x]`, README status total 2928 · done 495 ·
+wip 0 · todo 2433, PIPELINE, the spec's 15-item checklist).
+
+**PIPELINE top-3 backlog:** 1. Explore → `nomad` (260), 2. Fantasy →
+`roam` (261), 3. Fantom → `flamingo` (262). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime (rules live in README/docs).
 
 ## Last gates (measured 2026-12-28, iteration 208 — `apps/glossy`)
 
