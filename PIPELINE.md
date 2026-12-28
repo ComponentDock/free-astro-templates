@@ -150,8 +150,10 @@ the gate (markdown only, no gate step reads them):
 `free-react-templates/apps/trove`. Spec-first: `openspec/specs/
 template-trove/spec.md` committed alone (`77d1999`, 9 requirements /
 13 scenarios / 18-item checklist; `openspec validate --specs` = 203
-passed) before any implementation; the checklist was ticked in the
-bookkeeping commit after the green gate. Port: static `.astro` bands
+passed) before any implementation; the checklist was ticked after the
+green gate (same push as the implementation — this run's bookkeeping
+landed in the feat commit because `git add -A` was used once the tree
+was final). Port: static `.astro` bands
 (StoriesStrip 6 cards, FeaturedSlider 3 overlay cards, PostGrid 8
 cards with the overlapping white panels, Pagination with the gradient
 active page, Sidebar's four `bg-widget` widgets, Footer, BrandIcon,
@@ -169,10 +171,11 @@ uses no `dark:` class); 37 seeded picsum refs; `More templates at{' '}`
 keeps the credit's space in the exported HTML.
 
 **Commits pushed (origin/main):** `a777b1f` claim → `77d1999` spec →
-`3fd1693` style (spec formatting) → `feat: port trove (Bounty) to
-Astro (iteration 202)` → `chore: mark Bounty done -> trove (iteration
-202 bookkeeping)` (README status total 2928 · done 478 · wip 0 ·
-todo 2450).
+`3fd1693` style (spec formatting) → `88a2522` `feat: port trove
+(Bounty) to Astro (iteration 202)` — the feat commit carries the
+implementation AND the bookkeeping (TEMPLATES.md `[~]` → `[x]`, README
+status total 2928 · done 478 · wip 0 · todo 2450, PIPELINE, spec
+checklist) because a single `git add -A` staged the final tree.
 
 **PIPELINE top-3 backlog:** 1. Bueno → `savory` (252, 2936), 2.
 Callie → `marlowe` (253, 356, 1781), 3. Content → `chronicle` (254).
