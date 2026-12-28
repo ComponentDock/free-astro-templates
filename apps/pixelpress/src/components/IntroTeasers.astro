@@ -1,0 +1,24 @@
+---
+/**
+ * Deep-purple strip with three equal-width story teasers (static —
+ * no behaviour).
+ */
+import { introTeasers } from '../data'
+import TopMeta from './TopMeta.astro'
+import ReadMore from './ReadMore.astro'
+---
+
+<section class="intro-section bg-deep-purple px-4 py-[115px]">
+  <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-14 md:grid-cols-3">
+    {introTeasers.map((teaser) => (
+      <article>
+        <TopMeta date={teaser.date} category={teaser.category} />
+        <h3 class="mb-10 max-w-[370px] text-[26px] leading-snug font-medium text-white">
+          {teaser.title}
+        </h3>
+        <p class="mb-8 text-[15px] font-medium text-muted">{teaser.excerpt}</p>
+        <ReadMore />
+      </article>
+    ))}
+  </div>
+</section>

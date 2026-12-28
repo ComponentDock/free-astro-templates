@@ -1,0 +1,21 @@
+---
+/**
+ * Article meta row: "11.11.18 / in <Category>" with a magenta category
+ * link — white/60 on dark sections, muted on light panels (`dark`).
+ */
+interface Props {
+  date: string
+  category: string
+  /** Dark variant (muted text) for light panels, default light. */
+  dark?: boolean
+}
+
+const { date, category, dark = false } = Astro.props
+---
+
+<p class:list={['top-meta mb-5 text-[18px] font-medium', dark ? 'text-muted' : 'text-white/60']}>
+  {date} / in{' '}
+  <a href="#home" class="text-magenta transition-colors hover:text-magenta-bright">
+    {category}
+  </a>
+</p>

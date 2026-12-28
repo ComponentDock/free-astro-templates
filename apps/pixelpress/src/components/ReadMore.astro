@@ -1,0 +1,39 @@
+---
+/**
+ * Static italic bold "Read More" link with arrow — white on dark
+ * sections, ink on the white featured panel (`dark` prop).
+ */
+import { readMoreLabel } from '../data'
+
+interface Props {
+  label?: string
+  href?: string
+  /** Dark variant (ink text) for light panels, default white. */
+  dark?: boolean
+}
+
+const { label = readMoreLabel, href = '#home', dark = false } = Astro.props
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex items-center gap-2 text-[15px] font-bold italic transition-colors hover:text-magenta-bright',
+    dark ? 'text-ink' : 'text-white',
+  ]}
+>
+  {label}
+  <svg
+    viewBox="0 0 24 24"
+    class="h-4 w-4"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12h14"></path>
+    <path d="m12 5 7 7-7 7"></path>
+  </svg>
+</a>

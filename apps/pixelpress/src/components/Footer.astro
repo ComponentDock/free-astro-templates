@@ -1,0 +1,64 @@
+---
+/**
+ * Darkest-gradient footer: centered wordmark, menu, social chips,
+ * copyright and the Component Dock credit (static — no behaviour).
+ * The brand marks duplicate the island twin's paths (`.astro` files are
+ * not instrumented by the coverage provider).
+ */
+import {
+  copyrightPrefix,
+  copyrightSuffix,
+  footerMenu,
+  siteName,
+  socialLabels,
+  socials,
+} from '../data'
+import BrandIcon from './BrandIcon.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="footer-section bg-[linear-gradient(90deg,#330d38_0%,#190d36_100%)] px-4 pt-[100px] pb-10 text-center">
+  <a href="#home" class="text-[34px] font-bold tracking-wide text-white uppercase">
+    {siteName}
+  </a>
+  <ul class="footer-menu mx-auto mt-[62px] flex max-w-[1200px] flex-wrap items-center justify-center gap-6">
+    {footerMenu.map((item) => (
+      <li>
+        <a
+          href="#home"
+          class="text-[14px] font-bold tracking-wide text-white uppercase transition-colors hover:text-magenta-bright"
+        >
+          {item}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <ul class="footer-social mt-5 flex items-center justify-center gap-4">
+    {socials.map((name) => (
+      <li>
+        <a
+          href="#home"
+          aria-label={socialLabels[name]}
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-magenta"
+        >
+          <BrandIcon name={name} class="h-4 w-4" />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-10 text-[13px] text-white/50">
+    {copyrightPrefix} {year} {copyrightSuffix}
+  </p>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a
+      href="https://www.componentdock.com/"
+      class="underline underline-offset-4"
+      target="_blank"
+      rel="noreferrer"
+    >
+      Component Dock
+    </a>
+  </div>
+</footer>
