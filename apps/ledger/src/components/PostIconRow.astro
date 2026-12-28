@@ -1,0 +1,24 @@
+---
+/**
+ * Comment / like / share row with a top hairline (`.post_icon`) — the
+ * static twin of `PostIconRow.tsx` (which ships inside the PostList
+ * island); identical markup so both halves of the page match.
+ */
+import { postIconRow } from '../data'
+import Icon from './Icon.astro'
+---
+
+<ul class="mt-5 flex items-center gap-6 border-t border-hairline pt-5">
+  <li class="flex items-center gap-1.5 text-[13px] text-meta">
+    <Icon name="messagecircle" class="h-4 w-4 text-ink" />
+    {postIconRow[0]}
+  </li>
+  <li class="flex items-center gap-1.5 text-[13px] text-meta">
+    <Icon name="heart" class="h-4 w-4 text-ink" />
+    {postIconRow[1]}
+  </li>
+  <li class="flex items-center gap-1.5 text-[13px] text-meta">
+    <Icon name="share2" class="h-4 w-4 text-ink" />
+    {postIconRow[2]}
+  </li>
+</ul>

@@ -1,0 +1,59 @@
+---
+/**
+ * Page shell — Open Sans + Source Serif Pro via Google Fonts (the
+ * reference's type), the static document title (the React port's
+ * `document.title` effect) and the section composition. Exactly THREE
+ * React islands ship: `Header` (`client:load` — search expansion,
+ * mobile panel, Pages dropdown, sticky-past-50 px), `PostList`
+ * (`client:load` — LOADING MORE appends the second batch) and
+ * `NewsletterForm` (`client:load` — inline validation), all embedded
+ * where the static markup would otherwise sit. Every band around them
+ * is static `.astro`.
+ */
+import '../styles/global.css'
+import Header from '../components/Header'
+import PostList from '../components/PostList'
+import Banner from '../components/Banner.astro'
+import FeaturedPosts from '../components/FeaturedPosts.astro'
+import BorderDivider from '../components/BorderDivider.astro'
+import CategoryGrid from '../components/CategoryGrid.astro'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Ledger — Blog Template'
+const description =
+  'Ledger — an editorial blog/magazine template with a photographic two-panel hero, feature posts, a category grid, a post list with a widget sidebar and a dark newsletter footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+Pro:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-heading">
+    <Header client:load />
+    <main>
+      <Banner />
+      <FeaturedPosts />
+      <BorderDivider />
+      <CategoryGrid />
+      <BorderDivider />
+      <section aria-label="All posts" class="py-[100px]">
+        <div class="mx-auto grid max-w-[1200px] gap-12 px-4 lg:grid-cols-[1fr_340px]">
+          <PostList client:load />
+          <Sidebar />
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>

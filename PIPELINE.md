@@ -102,18 +102,138 @@
   iteration 199 = `apps/marginalia`; iteration 200 = `apps/quill`;
   iteration 201 = `apps/morsel`; iteration 202 = `apps/trove`;
   iteration 203 = `apps/savory`; iteration 204 = `apps/marlowe`;
-  iteration 205 = `apps/chronicle`.
-- **Current template:** `apps/chronicle` — DONE and marked `[x]` in
-  TEMPLATES.md (single "Content" line — 254 — no duplicate demo URL).
-- **Next up (first `- [ ]`s):** 1. **Daren** →
-  `ledger` (componentdock-demo-ledger.surge.sh; line 255), 2.
-  **Droppler** → `rivulet` (componentdock-demo-rivulet.surge.sh;
-  line 256), 3. **Eden** → `glossy` (componentdock-demo-glossy.surge.sh;
-  line 257) — duplicate-safe: group by demo URL, never by name or
-  source alone.
+  iteration 205 = `apps/chronicle`; iteration 206 = `apps/ledger`.
+- **Current template:** `apps/ledger` — DONE and marked `[x]` in
+  TEMPLATES.md (Daren appears twice — line 255 under Blog, line 374
+  under Bootstrap — one app for one design, ROW-MULTI: both rows
+  `[x]`).
+- **Next up (first `- [ ]`s):** 1. **Droppler** →
+  `rivulet` (componentdock-demo-rivulet.surge.sh; line 256), 2.
+  **Eden** → `glossy` (componentdock-demo-glossy.surge.sh;
+  line 257), 3. **Ednews** → `herald`
+  (componentdock-demo-herald.surge.sh; line 258) — duplicate-safe:
+  group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
-## Last gates (measured 2026-12-28, iteration 205 — `apps/chronicle`)
+## Last gates (measured 2026-12-28, iteration 206 — `apps/ledger`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+12:47:54 → 13:45:40 = **57.8 min** (3,466 s; vitest `Start 13:36:27`,
+`Duration 551.56s`); ONE attempt, started after every source edit
+(Prettier `--write apps/ledger openspec/specs/template-ledger`
++ the post-Prettier rebuild + the four scratch census scripts against
+the real `dist/` included) — no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only, no gate step reads them):
+
+- `astro check`: **207 apps × 0 errors / 0 warnings / 0 hints** (207
+  `Result (N files)` blocks, 0 `error ts(` lines in the whole log;
+  ledger `Result (24 files)` 0/0/0 at 13:04:25; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check).
+- `eslint .`: exit 0, no diagnostics (0 `problem` matches in the log).
+- `npm run build`: exit 0, **207 apps built** (207 `1 page(s) built`),
+  ledger built inside the gate at 13:36:26 → `dist/index.html`
+  47,462 B (the same size as the pre-gate build).
+- `npx vitest run`: **887 files, 4473/4473 passed**, coverage
+  **100%** — 10259/10259 stmts, 4279/4279 branches, 4380/4380 funcs,
+  9463/9463 lines ("No files with missing coverage", **765 files
+  fully covered**; ledger's six instrumented files all 100% —
+  scoped re-run before the gate: 80/80 stmts, 39/39 branches, 26/26
+  funcs, 71/71 lines; 30 tests = Header 7 + build-output 9 + data 5 +
+  NewsletterForm 4 + PostList 3 + BrandIcon 2).
+
+Scoped extras: `npx openspec validate --specs` = **207 passed / 0
+failed**; `npx prettier --check apps/ledger
+openspec/specs/template-ledger TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` (content + filenames under
+`apps/ledger`, excl. node_modules/dist/.astro), 0 in
+`apps/ledger/dist`, `surge.sh` 0 and `Free React Templates` 0 in
+the export; lockfile registers the workspace (`grep -c
+'free-astro-templates/ledger' package-lock.json` = 2).
+
+**Template (iteration 206):** `apps/ledger` ← ColorLib "Daren"
+(line 255 under Blog, listed a second time at line 374 under
+Bootstrap — both rows `[x]`, ROW-MULTI: one app standing for one
+design listed twice) ← React reference
+`free-react-templates/apps/ledger`. Spec-first:
+`openspec/specs/template-ledger/spec.md` committed alone (`5c976a8`,
+10 requirements / 24 scenarios / 18-item checklist; `openspec
+validate --specs` = 207 passed) before any implementation; the
+checklist was ticked after the green gate and this run's bookkeeping
+landed in the feat commit (`git add -A` staged the final tree).
+One scenario (the middle feature block's reversal direction) was
+corrected against the React reference before implementation; one
+checklist line (the token list) was tightened post-gate to name only
+the tokens the build-output test actually asserts. Port: static
+`.astro` bands (Banner — two gutters-free panels, the second card
+`bottom-[-96px] left-[23%]` at `lg` so the headline clips at the
+section edge —, FeaturedPosts with the middle block
+`flex flex-col-reverse md:flex-col`, BorderDivider ×2,
+CategoryGrid with `rounded-tr-[10px]` chips, Sidebar — four widgets
+with the `15×4`/`40×1` red underline pair, search form
+`onsubmit="return false"` —, Footer three columns + `mt-[83px]`
+copyright bar, `PostIconRow.astro` + `Icon.astro` glyph set
+MessageCircle/Heart/Share2/Search/Home/Headphones) + **THREE React
+islands, all `client:load`: `Header`** (focus-expanding search
+`w-0 → w-44`, burger panel, Pages dropdown with `aria-expanded`
+state, sticky-past-50 px — `window.scrollY + 1 > 50` toggles
+`fixed inset-x-0 top-0 z-50`; the dead `href="#"` anchors normalized
+to `#home` with `id="home"` on the header so the target exists),
+**`PostList`** (the five rows SSR'd; LOADING MORE appends the
+`moreListPosts` batch of five and the control disappears — the
+reference ships the control as a dead anchor, the spec's load-more
+scenario is the behaviour this island ships) and
+**`NewsletterForm`** (empty/malformed address → inline
+`role="alert"` + `aria-invalid="true"`, no confirmation; valid →
+the form is replaced by a `role="status"` message). Tokens in the
+app `@theme`: brand `#ef1313`, brand-tint `#ffe4e4`, ink `#2a2a2a`,
+heading `#2f373d`, meta `#8a8a8a`, muted `#888888`, author
+`#0a0a0a` (declared), footer-text `#8f8f8f`, input-text `#999999`,
+footer-bg `#111516`, dropdown `#fafafa`, line `#e9ecee`, hairline
+`#ecf0f2`, footer-border `#3b3f40`, footer-top `#41404f`; Open Sans
++ Source Serif Pro via one Google Fonts link; 16 seeded picsum refs
+(14 `<img>` all `loading="lazy"` + 2 inline `background-image`
+panels); footer line "© 2026 All rights reserved | This template is
+made with ♥ by Component Dock" (the reference's credit adapted to
+this recreation's branding, heart `aria-label="love"`).
+
+Build-output facts (asserted vs. the real `dist/`): title `Ledger —
+Blog Template`; the meta description names the Astro stack; ONE
+Google Fonts link (`Open+Sans:ital,wght@0,400;0,600;0,700;1,400&`
+`Source+Serif+Pro:wght@400;600;700`, raw `&`, 2 preconnects);
+`<body class="min-h-screen bg-white font-sans text-heading">`;
+landmarks header ×1 / main ×1 / footer ×1 / nav ×1, section ×4
+(story, featured posts, categories, all posts), article ×11 (3 + 3 +
+5), aside ×1 (the widget rail), **h1 ×0** (the reference ships none —
+kept), h2 ×2 (banner headlines), h3 ×18 (3 + 3 + 5 post titles + 3
+feeds + 4 widget titles), form ×2 (sidebar no-JS + the newsletter
+island), input ×3, button ×4 (burger, LOADING MORE, sidebar search,
+subscribe), `onsubmit="return false"` ×1; exactly THREE
+`<astro-island>` `client="load"` `props="{}"` (`Header`,
+`PostList`, `NewsletterForm`) with collapsed SSR state (`w-44` 0,
+mobile panel 0, `ledger-list-6` 0, `role="alert"`/`role="status"`/
+`aria-invalid` 0, `aria-expanded` ×2 = the Pages link + burger, the
+dropdown shell `shadow-[0_10px_30px_0_rgba(0,0,0,0.08)]` ×1); seeds
+banner-1, banner-2, feature-1…3, category-1…3, list-1…5, feed-1…3
+in document order (16 refs; `ledger-list-6`+ client-only); anchors
+`href="#home"` ×46, `href="#"` 0, `href="/"` 0, `target="_blank"` 0,
+`id="home"` ×1; geometry **45 `<svg>` / 45 `viewBox="0 0 24 24"` /
+42 `stroke-width="2"` / 3 `fill="currentColor"` (the brand marks) /
+51 `<path>` / 35 `<circle>` / 0 `<rect>`, `aria-hidden="true"` ×54
+(44 svgs + 2 divider divs + 8 underline rules); entities `&amp;` ×4
+(two eyebrows, one feature label, one pill), `&quot;` ×18 (three
+islands' opts JSON), `©` ×1, `&#39;` 0; 2 inline `<script>` + 1
+`<style>`, 0 `<script src>`; external hosts exactly
+`fonts.googleapis.com`, `fonts.gstatic.com`, `picsum.photos`,
+`www.componentdock.com`, `www.w3.org`; CSS carries the 14 painted
+tokens + both font families (minified: `--color-muted:#888`,
+`--color-input-text:#999`), the compiled arbitrary values
+(`rounded-tr-\[10px\]`, `rounded-tl-\[10px\]`, `bottom-\[-96px\]`,
+`w-\[1110px\]`, `max-w-\[90\%\]`, `45px_144px_50px_50px`) and no
+dark mode / `#6366f1` / `"Inter"`.
+
+## Previous gates (measured 2026-12-28, iteration 205 — `apps/chronicle`)
 
 Single `npm run gate` (`check && lint && build && test`) on the final
 formatted tree, run as a background process, **GATE_EXIT=0**,

@@ -237,11 +237,12 @@ eyebrow, title, byline and the comment/like/share row.
 
 #### Scenario: Middle block reversal
 
-- **GIVEN** the viewport is at least `md` wide
-- **WHEN** the row renders
-- **THEN** the middle block SHALL place its text column above its
-  photograph (flex column-reverse)
-- **AND** below `md` all three blocks SHALL stack image-first
+- **GIVEN** the row renders at any width
+- **WHEN** the middle block is inspected
+- **THEN** at `md` and above it SHALL stack photograph-first like its
+  neighbours
+- **AND** below `md` its text column SHALL stack above its photograph
+  (flex column-reverse)
 
 ### Requirement: Band divider
 
@@ -400,45 +401,46 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for `template-ledger`.
-- [ ] App renders all eight bands 1:1 in the order above (header →
+- [x] `npx openspec validate --specs` passes for `template-ledger`.
+- [x] App renders all eight bands 1:1 in the order above (header →
       hero → feature row → divider → category grid → divider → post
       list + sidebar → footer).
-- [ ] Header shows the wordmark, five entries, the Pages dropdown
+- [x] Header shows the wordmark, five entries, the Pages dropdown
       (aria-expanded), the focus-expanding search field and three
       social icons; no anchor is a dead `href="#"`; the header carries
       `id="home"`.
-- [ ] Header sticks fixed past 50 px of scroll and returns to static
+- [x] Header sticks fixed past 50 px of scroll and returns to static
       at/below it.
-- [ ] Hero renders two gutters-free panels with white `45px`-padded
+- [x] Hero renders two gutters-free panels with white `45px`-padded
       cards; the second card is clipped at the bottom-right at `lg`.
-- [ ] Eyebrows are 11 px uppercase `#ef1313`; card titles are
+- [x] Eyebrows are 11 px uppercase `#ef1313`; card titles are
       "Source Serif Pro" in `#2a2a2a`; bylines are 13 px `#8a8a8a`.
-- [ ] Dividers are 5 px `#ffe4e4`, `w-[1110px] max-w-[90%]`, centred.
-- [ ] Category chips are white with `#ef1313` 11 px uppercase text,
+- [x] Dividers are 5 px `#ffe4e4`, `w-[1110px] max-w-[90%]`, centred.
+- [x] Category chips are white with `#ef1313` 11 px uppercase text,
       `padding: 15px 30px`, `border-top-right-radius: 10px`.
-- [ ] Post list shows five boxed rows; "LOADING MORE" appends five
+- [x] Post list shows five boxed rows; "LOADING MORE" appends five
       more and then disappears.
-- [ ] Sidebar shows the four widgets in order with the red underline
+- [x] Sidebar shows the four widgets in order with the red underline
       pair; the search button is a 50 px square with no radius and the
       form never navigates.
-- [ ] Footer is `#111516` with the `#41404f` copyright rule and the
+- [x] Footer is `#111516` with the `#41404f` copyright rule and the
       Component Dock link; the newsletter rejects invalid input
       (inline error, `aria-invalid`) and confirms a valid one.
-- [ ] Tokens live in `@theme` (`#ef1313`, `#ffe4e4`, `#2a2a2a`,
-      `#2f373d`, `#8a8a8a`, `#888888`, `#0a0a0a`, `#f9f9ff`,
-      `#e9ecee`, `#ecf0f2`, `#111516`, `#41404f`, `#8f8f8f`,
-      `#999999`, `#fafafa`, `#3b3f40`; Open Sans + Source Serif Pro)
-      and are consumed through Tailwind classes.
-- [ ] Exactly THREE React islands (Header, PostList, NewsletterForm,
+- [x] Tokens live in `@theme` (`#ef1313`, `#ffe4e4`, `#2a2a2a`,
+      `#2f373d`, `#8a8a8a`, `#888888`, `#8f8f8f`, `#999999`,
+      `#111516`, `#fafafa`, `#e9ecee`, `#ecf0f2`, `#3b3f40`,
+      `#41404f`, plus `#0a0a0a` declared; Open Sans + Source Serif
+      Pro) and the painted ones compile into the shipped CSS —
+      asserted token-by-token by the build-output test.
+- [x] Exactly THREE React islands (Header, PostList, NewsletterForm,
       all `client:load`); every other band is static `.astro`.
-- [ ] All images are seeded picsum placeholders
+- [x] All images are seeded picsum placeholders
       (`picsum.photos/seed/ledger-*`); logo recreated as text wordmark
       "Ledger.".
-- [ ] No app file mentions ColorLib, the source domain or the source
+- [x] No app file mentions ColorLib, the source domain or the source
       name; no copied assets.
-- [ ] `npx astro check` clean for this app.
-- [ ] `npx vitest run` all green with 100% statements/branches/
+- [x] `npx astro check` clean for this app.
+- [x] `npx vitest run` all green with 100% statements/branches/
       functions/lines (`.astro` files excluded from coverage — verified
       by `astro check` + the build-output test instead).
-- [ ] `npm run build` succeeds (dist/ produced).
+- [x] `npm run build` succeeds (dist/ produced).

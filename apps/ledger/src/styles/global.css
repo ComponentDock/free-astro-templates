@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Ledger brand palette — measured from the reference stylesheet:
+   - brand #ef1313 (vivid red: category labels, LOADING MORE button,
+     sidebar search button, footer newsletter button, sidebar title
+     underline pair, link hovers)
+   - brand-tint #ffe4e4 (5px section divider bars + search input border)
+   - ink #2a2a2a (nav links, headlines, post titles, button hover fill)
+   - heading #2f373d (global headings/body) · author #0a0a0a
+   - meta #8a8a8a (bylines) · muted #888888 (category/tag links)
+   - footer-text #8f8f8f · input-text #999999
+   - footer-bg #111516 (dark footer) · dropdown #fafafa
+   - line #e9ecee (list card border) · hairline #ecf0f2 (post icon top
+     border) · footer-border #3b3f40 (newsletter input)
+   · footer-top #41404f (copyright top border) */
+@theme {
+  --color-brand: #ef1313;
+  --color-brand-tint: #ffe4e4;
+  --color-ink: #2a2a2a;
+  --color-heading: #2f373d;
+  --color-author: #0a0a0a;
+  --color-meta: #8a8a8a;
+  --color-muted: #888888;
+  --color-footer-text: #8f8f8f;
+  --color-input-text: #999999;
+  --color-footer-bg: #111516;
+  --color-dropdown: #fafafa;
+  --color-line: #e9ecee;
+  --color-hairline: #ecf0f2;
+  --color-footer-border: #3b3f40;
+  --color-footer-top: #41404f;
+
+  /* Open Sans (body, meta, buttons, inputs) + Source Serif Pro
+     (headings, nav links, category links) — Google Fonts via the page
+     <link> (original font files are NOT copied). Declared after the
+     shared tokens.css import so this app's fonts win. */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Source Serif Pro', Georgia, serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #2f373d;
+  }
+}

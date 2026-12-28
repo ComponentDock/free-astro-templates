@@ -1,0 +1,44 @@
+---
+/**
+ * Hero band — two cover-cropped photograph panels side by side with
+ * no gutter; each carries a white overlay card (45 px padding) with
+ * the red eyebrow, serif headline and byline. The second card is
+ * anchored `bottom-[-96px] left-[23%]` at `lg` so the headline is
+ * clipped by the section edge, exactly as the reference screenshot
+ * shows. Static `.astro` — no behaviour.
+ */
+import { bannerPosts, imgUrl } from '../data'
+---
+
+<section aria-label="Featured story" class="bg-white">
+  <div class="flex flex-col lg:flex-row lg:items-stretch">
+    {bannerPosts.map((post, index) => (
+      <div
+        role="img"
+        aria-label={post.title}
+        class={`relative h-[400px] bg-cover bg-center lg:h-[810px] ${
+          index === 0 ? 'lg:w-[36%]' : 'lg:ml-[0.5%] lg:w-[63.5%]'
+        }`}
+        style={`background-image: url(${imgUrl(post.seed, post.width, post.height)})`}
+      >
+        <div
+          class={`absolute bg-white ${
+            index === 0
+              ? 'inset-x-0 bottom-0 mx-auto max-w-[490px] p-[45px] text-center'
+              : 'right-0 bottom-0 left-[8%] p-[45px] lg:bottom-[-96px] lg:left-[23%] lg:p-[45px_144px_50px_50px]'
+          }`}
+        >
+          <a href="#home" class="block">
+            <h5 class="mb-3 text-[11px] font-bold uppercase tracking-wide text-brand">
+              {post.category}
+            </h5>
+            <h2 class="font-display text-2xl leading-[1.333] text-ink transition-colors hover:text-brand lg:text-[30px]">
+              {post.title}
+            </h2>
+            <p class="mt-4 text-[13px] text-meta">{post.meta}</p>
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

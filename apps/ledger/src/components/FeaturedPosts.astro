@@ -1,0 +1,34 @@
+---
+/**
+ * Feature row — three photograph-beside-text blocks in a
+ * `md:grid-cols-3` grid. The MIDDLE block reverses its stacking to
+ * text-above-image below `md` and returns to photograph-first at `md`
+ * (`flex flex-col-reverse md:flex-col`), matching the reference's
+ * `d-block d-sm-none d-lg-block` ordering. Static `.astro`.
+ */
+import { featuredPosts, imgUrl } from '../data'
+import PostIconRow from './PostIconRow.astro'
+---
+
+<section aria-label="Featured posts" class="bg-white">
+  <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-4 py-[70px] md:grid-cols-3">
+    {featuredPosts.map((post, index) => {
+      const isMiddle = index === 1
+      return (
+        <article class={isMiddle ? 'flex flex-col-reverse md:flex-col' : undefined}>
+          <img src={imgUrl(post.seed, 700, 470)} alt={post.title} class="w-full" loading="lazy" />
+          <div class={`mt-5 ${isMiddle ? 'md:px-[30px]' : ''}`}>
+            <h5 class="mb-3.5 text-[11px] font-semibold uppercase text-brand">{post.category}</h5>
+            <a href="#home">
+              <h3 class="font-display text-[18px] text-ink transition-colors hover:text-brand">
+                {post.title}
+              </h3>
+            </a>
+            <p class="mt-2 text-[13px] text-meta">{post.meta}</p>
+            <PostIconRow />
+          </div>
+        </article>
+      )
+    })}
+  </div>
+</section>

@@ -1,0 +1,125 @@
+---
+/**
+ * Sidebar — the four widgets in order (Search Objects, Popular
+ * Feeds, Categories, Popular Tags), each title over the red underline
+ * pair. Static `.astro`; the search form is a no-op
+ * (`onsubmit="return false"`) so submitting never navigates — no
+ * client JS ships for it.
+ */
+import {
+  feedPosts,
+  imgUrl,
+  popularTags,
+  sidebarCategories,
+  sidebarSearchPlaceholder,
+} from '../data'
+import Icon from './Icon.astro'
+---
+
+<aside aria-label="Sidebar" class="mt-12 lg:mt-0">
+  <div class="mb-14">
+    <div class="relative mb-11">
+      <h3 class="text-2xl font-semibold text-ink">Search Objects</h3>
+      <span aria-hidden="true" class="absolute bottom-[-13px] left-0 h-1 w-[15px] bg-brand"></span>
+      <span
+        aria-hidden="true"
+        class="absolute bottom-[-12px] left-[25px] h-px w-10 bg-brand"
+      ></span>
+    </div>
+    <form role="search" onsubmit="return false" class="flex">
+      <label for="sidebar-search" class="sr-only">
+        Search Keyword
+      </label>
+      <input
+        id="sidebar-search"
+        type="search"
+        placeholder={sidebarSearchPlaceholder}
+        class="h-[52px] flex-1 rounded-none border border-line px-4 text-[13px] text-input-text placeholder:text-input-text focus:border-line focus:outline-none"
+      />
+      <button
+        type="submit"
+        aria-label="Search"
+        class="ml-[10px] flex h-[52px] w-[50px] items-center justify-center bg-brand text-white transition-colors hover:bg-ink"
+      >
+        <Icon name="search" class="h-4 w-4" />
+      </button>
+    </form>
+  </div>
+
+  <div class="mb-14">
+    <div class="relative mb-11">
+      <h3 class="text-2xl font-semibold text-ink">Popular Feeds</h3>
+      <span aria-hidden="true" class="absolute bottom-[-13px] left-0 h-1 w-[15px] bg-brand"></span>
+      <span
+        aria-hidden="true"
+        class="absolute bottom-[-12px] left-[25px] h-px w-10 bg-brand"
+      ></span>
+    </div>
+    <ul class="flex flex-col gap-6">
+      {feedPosts.map((post) => (
+        <li class="flex gap-4">
+          <img
+            src={imgUrl(post.seed, 110, 110)}
+            alt={post.title}
+            class="h-[110px] w-[110px] shrink-0 object-cover"
+            loading="lazy"
+          />
+          <div class="my-[30px]">
+            <p class="text-[13px] text-meta">{post.meta}</p>
+            <a href="#home">
+              <h3 class="mt-2 font-display text-base text-ink transition-colors hover:text-brand">
+                {post.title}
+              </h3>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="mb-14">
+    <div class="relative mb-11">
+      <h3 class="text-2xl font-semibold text-ink">Categories</h3>
+      <span aria-hidden="true" class="absolute bottom-[-13px] left-0 h-1 w-[15px] bg-brand"></span>
+      <span
+        aria-hidden="true"
+        class="absolute bottom-[-12px] left-[25px] h-px w-10 bg-brand"
+      ></span>
+    </div>
+    <ul>
+      {sidebarCategories.map((category) => (
+        <li class="mb-3">
+          <a
+            href="#home"
+            class="font-display text-[18px] text-muted transition-colors hover:text-brand"
+          >
+            {category.name} ({category.count})
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div>
+    <div class="relative mb-11">
+      <h3 class="text-2xl font-semibold text-ink">Popular Tags</h3>
+      <span aria-hidden="true" class="absolute bottom-[-13px] left-0 h-1 w-[15px] bg-brand"></span>
+      <span
+        aria-hidden="true"
+        class="absolute bottom-[-12px] left-[25px] h-px w-10 bg-brand"
+      ></span>
+    </div>
+    <ul class="flex flex-wrap gap-3">
+      {popularTags.map((tag) => (
+        <li>
+          <a
+            href="#home"
+            class="inline-block border border-transparent bg-white px-4 py-2 text-[13px] text-muted transition-colors hover:border-brand"
+          >
+            {tag}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</aside>
