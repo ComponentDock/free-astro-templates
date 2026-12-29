@@ -111,6 +111,11 @@ describe('Header', () => {
     const reopened = screen.getByRole('navigation', { name: mobileMenuLabel })
     fireEvent.click(within(reopened).getByRole('link', { name: subscribeButtonLabel }))
     expect(screen.queryByRole('navigation', { name: mobileMenuLabel })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: menuToggleLabel }))
+    const third = screen.getByRole('navigation', { name: mobileMenuLabel })
+    fireEvent.click(within(third).getByRole('link', { name: pagesDropdownLabel }))
+    expect(screen.queryByRole('navigation', { name: mobileMenuLabel })).not.toBeInTheDocument()
   })
 
   it('renders the Menu glyph closed and the X glyph open', () => {
