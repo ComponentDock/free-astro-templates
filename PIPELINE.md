@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 215 (2026-12-29). Iteration 0 = bootstrap (reference port
+- **Iteration:** 216 (2026-12-29). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -107,19 +107,87 @@
   iteration 209 = `apps/herald`;
   iteration 210 = `apps/pixelpress`; iteration 211 = `apps/nomad`;
   iteration 212 = `apps/roam`; iteration 213 = `apps/flamingo`;
-  iteration 214 = `apps/feast`; iteration 215 = `apps/crumb`.
-- **Current template:** `apps/crumb` — DONE and marked `[x]` in
-  TEMPLATES.md (Foode line 264 under Blog — single row, its
-  `componentdock-demo-crumb.surge.sh` URL appears nowhere else; the
-  Cakes row at line 1856 carries `…-crumbs…`, a different URL).
-- **Next up (first `- [ ]`s):** 1. **Foodeiblog** →
-  `savor` (componentdock-demo-savor.surge.sh; lines 265 + 1864 —
-  Flavor 6 at line 1863 shares the savor demo URL and is already
-  `[x]`), 2. **Hikers** →
-  `trailhead` (componentdock-demo-trailhead.surge.sh; line 266),
-  3. **Ionize** → `volt` (componentdock-demo-volt.surge.sh; line 267) —
+  iteration 214 = `apps/feast`; iteration 215 = `apps/crumb`;
+  iteration 216 = `apps/savor`.
+- **Current template:** `apps/savor` — DONE and marked `[x]` in
+  TEMPLATES.md (Foodeiblog rows lines 265 under Blog AND 1864 — one
+  demo URL `componentdock-demo-savor.surge.sh`, so BOTH copies flipped
+  this run; Flavor 6 at line 1863 shares that demo URL and was already
+  `[x]`).
+- **Next up (first `- [ ]`s):** 1. **Hikers** →
+  `trailhead` (componentdock-demo-trailhead.surge.sh; line 266), 2.
+  **Ionize** → `volt` (componentdock-demo-volt.surge.sh; line 267), 3.
+  **Juli** → `saffron` (componentdock-demo-saffron.surge.sh; line 268) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-29, iteration 216 — `apps/savor`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, ≈62 min total (18:26:35 → ≈19:28;
+vitest `Start 19:17:59`, `Duration 607.28s`) on the final formatted
+tree; no mid-gate file changes. THREE attempts were needed — both
+failures were real and fixed at the root, never by weakening a gate:
+
+- attempt 1 → **GATE_EXIT=1 at `eslint .`**: `no-useless-escape` on
+  the `\"` inside the build-output anchor regex
+  (`/href="(#[^\"]*)"/g`); `astro check` had already passed 217×
+  0/0/0. Fixed by dropping the escape (commit `65c2e46`), pre-flight
+  `npx eslint apps/savor` = 0.
+- attempt 2 → **GATE_EXIT=1 at `vitest run`**: all **938 files /
+  4750 tests passed**, but global coverage was 99.99% statements /
+  99.97% functions — exactly one uncovered statement: savor
+  `Header.tsx:179`, the mobile Pages link's `onClick` (the test
+  clicked nav links and the subscribe link but never Pages). Fixed by
+  asserting that close path too (commit `c59b7e4`); pre-flight
+  `npx astro check`-w savor = 0/0/0.
+- attempt 3 → **GATE_EXIT=0** (all four green).
+
+Results of the passing gate:
+
+- `astro check`: **217 apps × 0 errors / 0 warnings / 0 hints** (217
+  `Result (N files)` blocks, 0 non-zero diagnostics in the whole log;
+  savor `Result (17 files)` 0/0/0).
+- `eslint .`: exit 0, no diagnostics.
+- `npm run build`: exit 0, **217 apps built** (217 `dist/index.html`
+  on disk); savor `dist/index.html` **42,893 B** (built 19:14 during
+  the gate's build step).
+- `npx vitest run`: **938 files, 4750/4750 passed**, coverage **100%**
+  — 10935/10935 stmts, 4481/4481 branches, 4578/4578 funcs,
+  10096/10096 lines, **807/807 files fully covered**
+  (`coverage/coverage-summary.json`); savor scoped re-run on the final
+  tree (`npx vitest run apps/savor/src`, which does NOT also match
+  `apps/savory`): 5 files, **28/28 tests** (data 8 + Header 6 +
+  HeroSlider 3 + Subscribe 3 + build-output 8), the build-output
+  suite's needles pre-measured with the scratch `savor_census.mjs`
+  against the real `dist/`.
+
+Scoped extras: `npx openspec validate --specs` = **217 passed / 0
+failed**; `npx prettier --check apps/savor
+openspec/specs/template-savor` clean; provenance sweeps = 0
+`colorlib` and 0 source-template word (content + filenames under
+`apps/savor/`; the build-output test assembles the word at runtime as
+`['foodei','blog'].join('')` per docs/verification.md — NOTE for the
+next run: `grep -ri foode apps/savor` matches that assembly prefix and
+is a FALSE POSITIVE, the sweep word is the full source-template name);
+lockfile registers the workspace (`grep -c '"apps/savor"'
+package-lock.json` = 2).
+
+**TDD red was actually executed this run** (better than iterations
+214/215): tests were authored first, `npx vitest run apps/savor` was
+run BEFORE any implementation file existed and failed 4/4 files on
+unresolved `./Header` / `./HeroSlider` / `./Subscribe` / `../data`
+imports, then the implementation turned them green (59/59).
+
+**Template (iteration 216):** `apps/savor` ← ColorLib "Foodeiblog"
+(the design source; TEMPLATES rows Foodeiblog lines 265 + 1864, both
+flipped this run by demo URL `componentdock-demo-savor.surge.sh`) ←
+React reference `free-react-templates/apps/savor`. Three React islands,
+all `client:load` (`Header` with Pages dropdown + slide-in mobile menu,
+`HeroSlider`, `Subscribe`); CategoryTiles, BlogGrid (3 card variants),
+Sidebar and Footer ship as static `.astro` with zero JS. Nav anchors
+normalized to real section ids (`#home`, `#categories`, `#blog`,
+`#about`, `#subscribe`, `#footer`) — zero `href="#"`.
 
 ## Last gates (measured 2026-12-29, iteration 215 — `apps/crumb`)
 
@@ -218,30 +286,31 @@ nav ×3 (island Primary + island Mobile + static pagination), section
 aside ×1, h1 ×1 (wordmark) / h2 ×8 / h3 ×10 / h4–h6 ×0, form ×2 /
 input ×2 / button ×10 (search, burger, prev/next, 5 indicators,
 subscribe), `<ul>` ×5 / `</li>` ×31, `</p>` ×27, 2 inline `<script>`
-+ 1 `<style>`, 0 `<script src>`, `localStorage` ×0, `undefined` ×0;
-exactly FOUR `<astro-island>` `client="load"` `props="{}"` opts
-`{"name":"Header|HeroSlider|FeaturedCarousel|Newsletter"}` ×1 each
-with collapsed SSR state (`aria-expanded="false"` ×1,
-`aria-pressed="true"` ×1 + `"false"` ×4, `role="status"` ×0,
-`Thanks for subscribing!` ×0, `role="search"` ×1); seeds in document
-order = 9 island preloads (hero 1–4, featured 1–5) + the stacked
-island `<img>`s + `crumb-post-1…5, crumb-about, crumb-latest-1…5,
+
+- 1 `<style>`, 0 `<script src>`, `localStorage` ×0, `undefined` ×0;
+  exactly FOUR `<astro-island>` `client="load"` `props="{}"` opts
+  `{"name":"Header|HeroSlider|FeaturedCarousel|Newsletter"}` ×1 each
+  with collapsed SSR state (`aria-expanded="false"` ×1,
+  `aria-pressed="true"` ×1 + `"false"` ×4, `role="status"` ×0,
+  `Thanks for subscribing!` ×0, `role="search"` ×1); seeds in document
+  order = 9 island preloads (hero 1–4, featured 1–5) + the stacked
+  island `<img>`s + `crumb-post-1…5, crumb-about, crumb-latest-1…5,
 crumb-ig-1…6` (35 refs / 26 unique; `<img>` ×26, `loading="lazy"`
-×17); anchors `#home` ×39, `#featured`/`#blog`/`#instagram`/`#about`/
-`#footer` ×2 each, every target id present, 0 `href="#"`, 0 `href="/"`;
-the exact **38-entry aria-label profile** in document order; geometry
-**28 `<svg>` / 19 `viewBox="0 0 24 24"` / 9 `viewBox="0 0 220 12"`
-(waves) / 14 `stroke-width="2"` / 14 `fill="currentColor"` (brand
-marks) / 14 `fill="none"` / 31 `<path>`, `aria-hidden="true"` ×30,
-`xmlns` ×5 (island lucide glyphs only); entities `&amp;` ×4,
-`&#39;` ×2 + `&#x27;` ×1 (React vs Astro escape the same apostrophe
-differently), `&quot;` ×24 (four islands' JSON), `©` ×1 (`&copy;`
-×0), `—` ×6; external hosts exactly fonts.googleapis.com (×2),
-fonts.gstatic.com, picsum.photos (×35), www.w3.org (×5),
-www.componentdock.com; built CSS carries `--color-primary-500:#e59f80`,
-`--color-ink:#191919`, `--font-serif:"Merriweather"`,
-`--font-sans:"Poppins"`, `Inter` 0, `#6366f1` 0, `:where(.dark` 0 (no
-dark mode).
+  ×17); anchors `#home` ×39, `#featured`/`#blog`/`#instagram`/`#about`/
+  `#footer` ×2 each, every target id present, 0 `href="#"`, 0 `href="/"`;
+  the exact **38-entry aria-label profile** in document order; geometry
+  **28 `<svg>` / 19 `viewBox="0 0 24 24"` / 9 `viewBox="0 0 220 12"`
+  (waves) / 14 `stroke-width="2"` / 14 `fill="currentColor"` (brand
+  marks) / 14 `fill="none"` / 31 `<path>`, `aria-hidden="true"` ×30,
+  `xmlns` ×5 (island lucide glyphs only); entities `&amp;` ×4,
+  `&#39;` ×2 + `&#x27;` ×1 (React vs Astro escape the same apostrophe
+  differently), `&quot;` ×24 (four islands' JSON), `©` ×1 (`&copy;`
+  ×0), `—` ×6; external hosts exactly fonts.googleapis.com (×2),
+  fonts.gstatic.com, picsum.photos (×35), www.w3.org (×5),
+  www.componentdock.com; built CSS carries `--color-primary-500:#e59f80`,
+  `--color-ink:#191919`, `--font-serif:"Merriweather"`,
+  `--font-sans:"Poppins"`, `Inter` 0, `#6366f1` 0, `:where(.dark` 0 (no
+  dark mode).
 
 **Commits pushed (origin/main):** `0ef116f` claim → `aa1a564` spec →
 `39e56dc` feat (implementation + `package-lock.json`) → `bafef10`
@@ -272,7 +341,7 @@ the gate (markdown only — no gate step reads them):
 - `astro check`: **215 apps × 0 errors / 0 warnings / 0 hints** (215
   `Result (N files)` blocks, 0 non-zero diagnostics in the whole log;
   feast `Result (19 files)` 0/0/0 at 10:49:42; `packages/ui` `tsc
-  --noEmit` clean in the same workspaces check).
+--noEmit` clean in the same workspaces check).
 - `eslint .`: exit 0, no diagnostics (0 `problem` matches; the chain
   continued straight to build).
 - `npm run build`: exit 0, **215 apps built** (215 `1 page(s) built`),
@@ -486,31 +555,32 @@ Blog Template`; `<body class="min-h-screen bg-white font-sans
 text-body">`; landmarks header ×1 / main ×1 / footer ×1 / nav ×3
 (Primary bar, mobile menu, pagination), section ×8 (featured, blog,
 search, author, popular, ad, categories, tags), article ×10 (4 featured
-+ 6 posts), aside ×1, h1 ×1 (wordmark) / h2 ×0 / h3 ×11 (3 widget
-titles + 4 popular + 4 footer columns) / h4 ×11 (4 featured + 6 posts +
-author) / h5–h6 ×0, form ×1 / input ×2 / button ×5 (Pages, search,
-burger, sidebar search, subscribe), `<ul>` ×7 / `</li>` ×38,
-`</p>` ×19, 2 inline `<script>` + 1 `<style>`, 0 `<script src>`;
-exactly TWO `<astro-island>` `client="load"` `props="{}"` opts
-`{"name":"Navbar|Newsletter"}` ×1 each with collapsed SSR state
-(`aria-expanded="false"` ×2 — the Pages trigger + the burger,
-`aria-haspopup="true"` ×1, `id="mobile-menu"` ×1 with the closed
-`bg-primary lg:hidden hidden` class, `role="alert"`/`role="status"`/
-`aria-invalid`/`newsletter-error` 0, error/success texts 0,
-`placeholder="Email Address"` ×1, `noValidate` ×1, `sr-only` ×2,
-`aria-current` ×2 — active Home + page 01); seeds in document order
-`flamingo-hero-1…4, flamingo-post-1…6, flamingo-author,
+
+- 6 posts), aside ×1, h1 ×1 (wordmark) / h2 ×0 / h3 ×11 (3 widget
+  titles + 4 popular + 4 footer columns) / h4 ×11 (4 featured + 6 posts +
+  author) / h5–h6 ×0, form ×1 / input ×2 / button ×5 (Pages, search,
+  burger, sidebar search, subscribe), `<ul>` ×7 / `</li>` ×38,
+  `</p>` ×19, 2 inline `<script>` + 1 `<style>`, 0 `<script src>`;
+  exactly TWO `<astro-island>` `client="load"` `props="{}"` opts
+  `{"name":"Navbar|Newsletter"}` ×1 each with collapsed SSR state
+  (`aria-expanded="false"` ×2 — the Pages trigger + the burger,
+  `aria-haspopup="true"` ×1, `id="mobile-menu"` ×1 with the closed
+  `bg-primary lg:hidden hidden` class, `role="alert"`/`role="status"`/
+  `aria-invalid`/`newsletter-error` 0, error/success texts 0,
+  `placeholder="Email Address"` ×1, `noValidate` ×1, `sr-only` ×2,
+  `aria-current` ×2 — active Home + page 01); seeds in document order
+  `flamingo-hero-1…4, flamingo-post-1…6, flamingo-author,
 flamingo-popular-1…4, flamingo-ad, flamingo-instagram-1…8` (24 refs /
-24 unique); band order asserted document-index-wise (home → posts →
-pages → categories → footer); reference classes `-mt-[100px]` ×6,
-`shadow-[…rgba(153,153,153,0.1)]` ×6, `group-hover:scale-105` ×10,
-`rounded-[45px]` ×1, `border-l-[3px] border-primary` ×3,
-`border-b-2 border-dotted border-line` ×7, `px-[13px] py-1.5` ×12,
-`h-20 w-20 shrink-0` ×4, `h-16 w-16` ×8, `h-[420px]` ×4, `w-[85%]` ×4,
-`gap-[30px]` ×1, `py-[34px]` ×1, `pb-[100px] pt-[150px]` ×1,
-`bg-hover-pink` ×12 / `hover:bg-hover-pink` ×10; built CSS carries
-`--color-primary:#ff2f92`, `--color-hover-pink:#cc2675`, Great Vibes,
-Open Sans, Roboto.
+  24 unique); band order asserted document-index-wise (home → posts →
+  pages → categories → footer); reference classes `-mt-[100px]` ×6,
+  `shadow-[…rgba(153,153,153,0.1)]` ×6, `group-hover:scale-105` ×10,
+  `rounded-[45px]` ×1, `border-l-[3px] border-primary` ×3,
+  `border-b-2 border-dotted border-line` ×7, `px-[13px] py-1.5` ×12,
+  `h-20 w-20 shrink-0` ×4, `h-16 w-16` ×8, `h-[420px]` ×4, `w-[85%]` ×4,
+  `gap-[30px]` ×1, `py-[34px]` ×1, `pb-[100px] pt-[150px]` ×1,
+  `bg-hover-pink` ×12 / `hover:bg-hover-pink` ×10; built CSS carries
+  `--color-primary:#ff2f92`, `--color-hover-pink:#cc2675`, Great Vibes,
+  Open Sans, Roboto.
 
 **Commits pushed (origin/main):** `9ddc297` spec → `7848c02` feat →
 `c43f840` fix (provenance needles) → `e5e92c1` bookkeeping → `7343f59`
@@ -578,31 +648,32 @@ hovering to `bg-section`, **`Footer.astro`** — newsletter island slot +
 4 `BrandIcon.astro` socials + `bg-white/60` copyright bar + "More
 templates at Component Dock" credit — all via **`Icon.astro`**
 calendar/message-circle with the installed lucide 1.89.0 geometry)
-+ **exactly FOUR React islands, all `client:load`: `Navbar`** (sticky
-white bar, 7 desktop links in `nav[aria-label="Primary"]`, search
-button, `aria-expanded` burger → `nav#mobile-menu[aria-label="Mobile"]`
-with Menu ⇄ X swap, link click closes it), **`Hero`** (three-slide
-5 s auto-advance wrap-around prev/next, 3 dots with `aria-current`,
-`id="home"`, `h-[618px]`/`sm:h-[752px]`, full-bleed picsum +
-`from-white/85 via-white/40 to-transparent` left wash, `mix-blend-
+
+- **exactly FOUR React islands, all `client:load`: `Navbar`** (sticky
+  white bar, 7 desktop links in `nav[aria-label="Primary"]`, search
+  button, `aria-expanded` burger → `nav#mobile-menu[aria-label="Mobile"]`
+  with Menu ⇄ X swap, link click closes it), **`Hero`** (three-slide
+  5 s auto-advance wrap-around prev/next, 3 dots with `aria-current`,
+  `id="home"`, `h-[618px]`/`sm:h-[752px]`, full-bleed picsum +
+  `from-white/85 via-white/40 to-transparent` left wash, `mix-blend-
 multiply` cutout, `lg:mr-[6%]` text column), **`Newsletter`** (regex
-validation: invalid/empty → `role="alert"` + `aria-invalid` +
-`aria-describedby`, form stays; valid → `role="status"` "Thanks for
-subscribing!" with the field cleared, form still mounted) and
-**`BackToTop`** (renders `null` until `scrollY > 400`, then the fixed
-round button → `scrollTo({ top: 0, behavior: 'smooth' })`; absent from
-the export by design). Dead `href="#"` normalized to real section ids:
-nav links map Home→`#home`, Category→`#categories`, Archive/Post
-Details→`#latest`, Pages→`#places`, Elements→`#popular`,
-Contact→`#footer`, content links → `#home`, footer socials →
-`#footer` (45 × `href="#home"`, 0 dead). Tokens `@theme`: primary
-`#f8b600`, ink `#081113`, body `#777777`, section `#f9f9ff`, footer
-`#f1f9ff`, aqua `#4cd3e3`, azure `#38a4ff`, sky `#52c5fd`, muted
-`#cccccc`, line `#dddddd`; Playfair Display 700 + Roboto 400/500 via
-one Google Fonts link; 25 seeded picsum refs (27 occurrences incl. 2
-island image preloads; 25 `<img>`, 23 `loading="lazy"` — the two hero
-images ship eager); `SubmitEvent` for the form handler (React types
-deprecate `FormEvent`).
+  validation: invalid/empty → `role="alert"` + `aria-invalid` +
+  `aria-describedby`, form stays; valid → `role="status"` "Thanks for
+  subscribing!" with the field cleared, form still mounted) and
+  **`BackToTop`** (renders `null` until `scrollY > 400`, then the fixed
+  round button → `scrollTo({ top: 0, behavior: 'smooth' })`; absent from
+  the export by design). Dead `href="#"` normalized to real section ids:
+  nav links map Home→`#home`, Category→`#categories`, Archive/Post
+  Details→`#latest`, Pages→`#places`, Elements→`#popular`,
+  Contact→`#footer`, content links → `#home`, footer socials →
+  `#footer` (45 × `href="#home"`, 0 dead). Tokens `@theme`: primary
+  `#f8b600`, ink `#081113`, body `#777777`, section `#f9f9ff`, footer
+  `#f1f9ff`, aqua `#4cd3e3`, azure `#38a4ff`, sky `#52c5fd`, muted
+  `#cccccc`, line `#dddddd`; Playfair Display 700 + Roboto 400/500 via
+  one Google Fonts link; 25 seeded picsum refs (27 occurrences incl. 2
+  island image preloads; 25 `<img>`, 23 `loading="lazy"` — the two hero
+  images ship eager); `SubmitEvent` for the form handler (React types
+  deprecate `FormEvent`).
 
 Build-output facts (asserted vs. the real `dist/`): title `Roam —
 Travel Blog Template`; `<body class="min-h-screen bg-white font-sans
@@ -725,25 +796,26 @@ comment 5) + **`Sidebar.astro`** — search widget with
 `onsubmit="return false"` (no client JS; `role="search"`), Destination
 6, Popular Articles 3, Tag Cloud 8, newsletter island, Archives 6,
 Paragraph — and **`Footer.astro`** 4 columns + `BrandIcon.astro` socials
-+ Component Dock credit, all via **`Icon.astro`**/**`BrandIcon.astro`**)
-+ **exactly THREE React islands, all `client:load`: `Navbar`** (scroll
-state transparent → fixed white past 80px, 4 desktop dropdowns with
-rotating chevrons + `aria-current="page"` Home marker, `aria-expanded`
-hamburger → `#mobile-menu` stacked list, link click closes the menu),
-**`Hero`** (two-slide wrap-around prev/next, dots with `aria-current`,
-`h-[750px]` `#home`, full-bleed picsum photo + 0.3 black scrim, 100px
-Abril Fatface watermark, coral rounded `rounded-[30px]` CTA → `#blog`),
-**`Newsletter`** (regex validation: invalid/empty → `role="alert"` +
-`aria-invalid`, form stays; valid → form replaced by `role="status"`).
-Dead-anchor hygiene: 0 `href="#"` / 0 `href="/"`, ids `#home`/`#blog`/
-`#sidebar`/`#footer` all present (`#sidebar` hrefs ship only inside the
-closed dropdowns — 0 in the export). Tokens `@theme`: coral `#ff895d`,
-sky `#78d5ef`, body `#666666`, muted `#b3b3b3`, footer `#141313`;
-Poppins 300–700 + Abril Fatface via one Google Fonts link; base layer
-body 16px/1.8/300; 16 seeded picsum refs (9 `<img>`, 8 `loading="lazy"`
-below the fold + 1 island avatar `rel="preload"` in `<head>` — the
-ivory preload lesson); `SubmitEvent` for the form handler (React types
-deprecate `FormEvent`).
+
+- Component Dock credit, all via **`Icon.astro`**/**`BrandIcon.astro`**)
+- **exactly THREE React islands, all `client:load`: `Navbar`** (scroll
+  state transparent → fixed white past 80px, 4 desktop dropdowns with
+  rotating chevrons + `aria-current="page"` Home marker, `aria-expanded`
+  hamburger → `#mobile-menu` stacked list, link click closes the menu),
+  **`Hero`** (two-slide wrap-around prev/next, dots with `aria-current`,
+  `h-[750px]` `#home`, full-bleed picsum photo + 0.3 black scrim, 100px
+  Abril Fatface watermark, coral rounded `rounded-[30px]` CTA → `#blog`),
+  **`Newsletter`** (regex validation: invalid/empty → `role="alert"` +
+  `aria-invalid`, form stays; valid → form replaced by `role="status"`).
+  Dead-anchor hygiene: 0 `href="#"` / 0 `href="/"`, ids `#home`/`#blog`/
+  `#sidebar`/`#footer` all present (`#sidebar` hrefs ship only inside the
+  closed dropdowns — 0 in the export). Tokens `@theme`: coral `#ff895d`,
+  sky `#78d5ef`, body `#666666`, muted `#b3b3b3`, footer `#141313`;
+  Poppins 300–700 + Abril Fatface via one Google Fonts link; base layer
+  body 16px/1.8/300; 16 seeded picsum refs (9 `<img>`, 8 `loading="lazy"`
+  below the fold + 1 island avatar `rel="preload"` in `<head>` — the
+  ivory preload lesson); `SubmitEvent` for the form handler (React types
+  deprecate `FormEvent`).
 
 Build-output facts (asserted vs. the real `dist/`): title `Nomad —
 Travel Blog Template`; `<body class="bg-white font-sans text-body">`;
@@ -861,22 +933,23 @@ dropdown — and the `aria-expanded` hamburger toggling the
 X), **`HeroSlider`** (two-slide wrap-around prev/next, 01/02 pagination
 with the active magenta chip, `hero-anim` 0/0.2/0.4s stagger, CTA to
 `#latest-news`), **`BlogSection`** (filter row — marker moves on click —
-+ 3 cards + sticky Trending(4)/Categories(6) sidebar, SSR'd),
-**`VideoPromo`** (play → `role="dialog"` YouTube modal, closed by
-Escape/backdrop/Close button) and **`Newsletter`** (regex validation:
-invalid/empty → inline `role="alert"` + `aria-invalid`, form stays
-mounted; valid → form replaced by `role="status"` "Thanks for
-subscribing!"). Dead `href="#"` normalized to `#home` with `id="home"`
-on the header island (48 × `#home`, 0 dead). Tokens in the app
-`@theme`: magenta `#b01ba5`, magenta-bright `#c313b7`, navy `#081624`,
-deep-purple `#0c062e`, muted `#68647d`, ink `#251e2f`; Roboto (ital +
-400/500/700) via one Google Fonts link; `@layer components` `.site-btn`
-(offset block `9px 10px #b01ba5` + glow minified to `#e21ee43d`) and
-the `hero-rise` keyframes exposed as `.hero-anim`; base layer paints
-`body` `#ffffff`/`#111111` at 14px; 11 seeded picsum refs (7 `<img>`
-all `loading="lazy"` + 4 CSS background panels), text wordmark
-"Pixelpress"; `SubmitEvent` for the form handler (the React types
-deprecate `FormEvent` — archon/appmint pattern).
+
+- 3 cards + sticky Trending(4)/Categories(6) sidebar, SSR'd),
+  **`VideoPromo`** (play → `role="dialog"` YouTube modal, closed by
+  Escape/backdrop/Close button) and **`Newsletter`** (regex validation:
+  invalid/empty → inline `role="alert"` + `aria-invalid`, form stays
+  mounted; valid → form replaced by `role="status"` "Thanks for
+  subscribing!"). Dead `href="#"` normalized to `#home` with `id="home"`
+  on the header island (48 × `#home`, 0 dead). Tokens in the app
+  `@theme`: magenta `#b01ba5`, magenta-bright `#c313b7`, navy `#081624`,
+  deep-purple `#0c062e`, muted `#68647d`, ink `#251e2f`; Roboto (ital +
+  400/500/700) via one Google Fonts link; `@layer components` `.site-btn`
+  (offset block `9px 10px #b01ba5` + glow minified to `#e21ee43d`) and
+  the `hero-rise` keyframes exposed as `.hero-anim`; base layer paints
+  `body` `#ffffff`/`#111111` at 14px; 11 seeded picsum refs (7 `<img>`
+  all `loading="lazy"` + 4 CSS background panels), text wordmark
+  "Pixelpress"; `SubmitEvent` for the form handler (the React types
+  deprecate `FormEvent` — archon/appmint pattern).
 
 Build-output facts (asserted vs. the real `dist/`): title `Pixelpress —
 Gaming Blog Template`; the meta description names the Astro stack; ONE
@@ -952,7 +1025,7 @@ the gate (markdown only, no gate step reads them):
 
 - `astro check`: **209 apps × 0 errors / 0 warnings / 0 hints** (209
   `Result (N files)` blocks, 209 × `0 errors` / `0 warnings` / `0
-  hints`, zero `error ts(` lines in the whole log; `packages/ui`
+hints`, zero `error ts(` lines in the whole log; `packages/ui`
   `tsc --noEmit` clean in the same workspaces check). Standalone
   scoped check before the gate: glossy `Result (17 files)` 0/0/0.
 - `eslint .`: exit 0, no diagnostics (the single `> eslint .` line at
@@ -1096,7 +1169,7 @@ reads them):
 
 - `astro check`: **210 apps × 0 errors / 0 warnings / 0 hints** (210
   `Result (N files)` blocks, 210 × `0 errors` / `0 warnings` / `0
-  hints`, zero `error ts(` lines in the whole log). Standalone scoped
+hints`, zero `error ts(` lines in the whole log). Standalone scoped
   check before the gate: herald `Result (26 files)` 0/0/0.
 - `eslint .`: exit 0, no diagnostics (0 `problem` matches; the chain
   continued straight to build).
@@ -1205,10 +1278,11 @@ picsum.photos, www.componentdock.com; built CSS carries the ten tokens
 
 **Commits pushed (origin/main):** `e5e6c7f` claim → `35b7708` spec →
 `feat: port herald (Ednews) to Astro (iteration 209)` (implementation
-+ `package-lock.json`) → `chore: mark Ednews done … (iteration 209
+
+- `package-lock.json`) → `chore: mark Ednews done … (iteration 209
 bookkeeping)` (TEMPLATES.md both rows `[~]`/`[ ]` → `[x]`, README
-status total 2928 · done 493 · wip 0 · todo 2435, PIPELINE, the
-spec's prettier pass + 16-item checklist).
+  status total 2928 · done 493 · wip 0 · todo 2435, PIPELINE, the
+  spec's prettier pass + 16-item checklist).
 
 **PIPELINE top-3 backlog:** 1. Endgam → `pixelpress` (259), 2.
 Explore → `nomad` (260), 3. Fantasy → `roam` (261). Open decisions
@@ -1222,29 +1296,30 @@ formatted tree, run as a background process, **GATE_EXIT=0**,
 15:26:05 → 16:24:08 = **58.1 min** (3,483 s; vitest `Start 16:14:20`,
 `Duration 587.40s`); ONE attempt, started after every source edit
 (Prettier `--write apps/rivulet openspec/specs/template-rivulet`
-+ the post-Prettier rebuild + the six scratch census/probe scripts
-against the real `dist/` included) — no mid-gate file changes; the
-TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
-the gate (markdown only, no gate step reads them):
 
-- `astro check`: **208 apps × 0 errors / 0 warnings / 0 hints** (208
+- the post-Prettier rebuild + the six scratch census/probe scripts
+  against the real `dist/` included) — no mid-gate file changes; the
+  TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+  the gate (markdown only, no gate step reads them):
+
+* `astro check`: **208 apps × 0 errors / 0 warnings / 0 hints** (208
   `Result (N files)` blocks, 208 × `0 errors` / `0 warnings` / `0
-  hints`, zero non-zero diagnostics in the whole log; rivulet
+hints`, zero non-zero diagnostics in the whole log; rivulet
   `Result (19 files)` 0/0/0 at 15:50:42; `packages/ui`
   `tsc --noEmit` clean in the same workspaces check).
-- `eslint .`: exit 0, no diagnostics (0 `problem` matches in the log;
+* `eslint .`: exit 0, no diagnostics (0 `problem` matches in the log;
   the chain continued straight to build).
-- `npm run build`: exit 0, **208 apps built** (208 `1 page(s) built`),
+* `npm run build`: exit 0, **208 apps built** (208 `1 page(s) built`),
   rivulet built inside the gate at 16:10:55 → `dist/index.html`
   28,223 B (the same size as the pre-gate build).
-- `npx vitest run`: **892 files, 4495/4495 passed**, coverage
+* `npx vitest run`: **892 files, 4495/4495 passed**, coverage
   **100%** — 10290/10290 stmts, 4287/4287 branches, 4394/4394 funcs,
   9489/9489 lines ("No files with missing coverage", **769 files
   fully covered**; rivulet's four instrumented files all 100% —
   scoped re-run on the final tree: 5 files, **22/22 tests**, 31/31
   stmts, 8/8 branches, 14/14 funcs, 26/26 lines; 22 tests = Header 4
-  + Testimonials 5 + data 4 + DropletLogo 2 + build-output 7, green
-  on the first execution of the final file — zero needle corrections).
+  - Testimonials 5 + data 4 + DropletLogo 2 + build-output 7, green
+    on the first execution of the final file — zero needle corrections).
 
 Scoped extras: `npx openspec validate --specs` = **208 passed / 0
 failed**; `npx prettier --check apps/rivulet
@@ -1365,20 +1440,21 @@ formatted tree, run as a background process, **GATE_EXIT=0**,
 12:47:54 → 13:45:40 = **57.8 min** (3,466 s; vitest `Start 13:36:27`,
 `Duration 551.56s`); ONE attempt, started after every source edit
 (Prettier `--write apps/ledger openspec/specs/template-ledger`
-+ the post-Prettier rebuild + the four scratch census scripts against
-the real `dist/` included) — no mid-gate file changes; the
-TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
-the gate (markdown only, no gate step reads them):
 
-- `astro check`: **207 apps × 0 errors / 0 warnings / 0 hints** (207
+- the post-Prettier rebuild + the four scratch census scripts against
+  the real `dist/` included) — no mid-gate file changes; the
+  TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+  the gate (markdown only, no gate step reads them):
+
+* `astro check`: **207 apps × 0 errors / 0 warnings / 0 hints** (207
   `Result (N files)` blocks, 0 `error ts(` lines in the whole log;
   ledger `Result (24 files)` 0/0/0 at 13:04:25; `packages/ui`
   `tsc --noEmit` clean in the same workspaces check).
-- `eslint .`: exit 0, no diagnostics (0 `problem` matches in the log).
-- `npm run build`: exit 0, **207 apps built** (207 `1 page(s) built`),
+* `eslint .`: exit 0, no diagnostics (0 `problem` matches in the log).
+* `npm run build`: exit 0, **207 apps built** (207 `1 page(s) built`),
   ledger built inside the gate at 13:36:26 → `dist/index.html`
   47,462 B (the same size as the pre-gate build).
-- `npx vitest run`: **887 files, 4473/4473 passed**, coverage
+* `npx vitest run`: **887 files, 4473/4473 passed**, coverage
   **100%** — 10259/10259 stmts, 4279/4279 branches, 4380/4380 funcs,
   9463/9463 lines ("No files with missing coverage", **765 files
   fully covered**; ledger's six instrumented files all 100% —
@@ -1435,11 +1511,12 @@ heading `#2f373d`, meta `#8a8a8a`, muted `#888888`, author
 `#0a0a0a` (declared), footer-text `#8f8f8f`, input-text `#999999`,
 footer-bg `#111516`, dropdown `#fafafa`, line `#e9ecee`, hairline
 `#ecf0f2`, footer-border `#3b3f40`, footer-top `#41404f`; Open Sans
-+ Source Serif Pro via one Google Fonts link; 16 seeded picsum refs
-(14 `<img>` all `loading="lazy"` + 2 inline `background-image`
-panels); footer line "© 2026 All rights reserved | This template is
-made with ♥ by Component Dock" (the reference's credit adapted to
-this recreation's branding, heart `aria-label="love"`).
+
+- Source Serif Pro via one Google Fonts link; 16 seeded picsum refs
+  (14 `<img>` all `loading="lazy"` + 2 inline `background-image`
+  panels); footer line "© 2026 All rights reserved | This template is
+  made with ♥ by Component Dock" (the reference's credit adapted to
+  this recreation's branding, heart `aria-label="love"`).
 
 Build-output facts (asserted vs. the real `dist/`): title `Ledger —
 Blog Template`; the meta description names the Astro stack; ONE
@@ -1483,22 +1560,23 @@ formatted tree, run as a background process, **GATE_EXIT=0**,
 10:07:49 → 11:03:39 = **55.8 min** (3,350 s; vitest `Start 10:54:00`,
 `Duration 578.10s`); ONE attempt, started after every source edit
 (Prettier `--write apps/chronicle openspec/specs/template-chronicle`
-+ the post-Prettier rebuild + the two scratch census scripts against
-the real `dist/` included) — no mid-gate file changes; the
-TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
-the gate (markdown only, no gate step reads them):
 
-- `astro check`: **206 apps × 0 errors / 0 warnings / 0 hints** (206
+- the post-Prettier rebuild + the two scratch census scripts against
+  the real `dist/` included) — no mid-gate file changes; the
+  TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+  the gate (markdown only, no gate step reads them):
+
+* `astro check`: **206 apps × 0 errors / 0 warnings / 0 hints** (206
   `Result (N files)` blocks, 0 `error ts(` lines in the whole log;
   chronicle `Result (21 files)` 0/0/0 at 10:12:15; `packages/ui`
   `tsc --noEmit` clean in the same workspaces check).
-- `eslint .`: exit 0, no diagnostics (the single `> eslint .` line at
+* `eslint .`: exit 0, no diagnostics (the single `> eslint .` line at
   log line 2486, the run continued straight to build; 0 `problem`
   matches in the log).
-- `npm run build`: exit 0, **206 apps built** (206 `1 page(s) built`),
+* `npm run build`: exit 0, **206 apps built** (206 `1 page(s) built`),
   chronicle built inside the gate at 10:44:05 → `dist/index.html`
   30,907 B (the same size as the pre-gate build).
-- `npx vitest run`: **881 files, 4443/4443 passed**, coverage
+* `npx vitest run`: **881 files, 4443/4443 passed**, coverage
   **100%** — 10179/10179 stmts, 4240/4240 branches, 4354/4354 funcs,
   9392/9392 lines ("No files with missing coverage", **759 files
   fully covered**; chronicle's four instrumented files all 100% —
@@ -1530,25 +1608,26 @@ variants — 9 horizontal rows use the 160px/30px-gap column —,
 HighlightSection 2 vertical + 3 horizontal rows, NewsletterCard
 sticky sidebar with `onsubmit="return false"`, CategorySections
 Lifestyle/Travel halves + 4 Food and Drink cards, Footer — 4 socials
-+ copyright with the `aria-label="love"` heart + legal links —,
-`BrandIcon.astro` + `Icon.astro` heart glyph) + **TWO React islands,
-both `client:load`: `Header`** (top row + desktop nav + toggled
-panels in ONE island because the reference's `menuOpen` state is
-shared between its TopBar and NavMenu — search toggle expands the
-inline form, burger opens the fixed aside with the flattened
-dropdown/submenu entries + mobile search; the Categories dropdowns
-stay CSS `group-hover` incl. the nested Menu Two submenu) **and
-`HeroSlider`** (5 s auto-advance with wrap-around arrows + dot jumps).
-Tokens in the app `@theme`: brand `#c1a57b`, brand-light `#c9b18c`,
-ink `#000000` (compiles to `#000`), meta `#989898` (used at 70%),
-paper `#f0f0f0`, tile `#f8f9fa`, line `#e9ecef`; Jost + Playfair
-Display via one Google Fonts link; 17 seeded picsum imgs + 1 island
-preload = 18 refs (0 `loading="lazy"` — the reference ships none);
-every internal anchor points `#home` (55 × `href="#home"`, 0
-`href="#"` — the reference's dead anchors normalized per the repo
-convention); footer line "Copyright © 2026 All rights reserved | This
-template is made with ♥ by Component Dock" (the reference's credit
-adapted to this recreation's branding).
+
+- copyright with the `aria-label="love"` heart + legal links —,
+  `BrandIcon.astro` + `Icon.astro` heart glyph) + **TWO React islands,
+  both `client:load`: `Header`** (top row + desktop nav + toggled
+  panels in ONE island because the reference's `menuOpen` state is
+  shared between its TopBar and NavMenu — search toggle expands the
+  inline form, burger opens the fixed aside with the flattened
+  dropdown/submenu entries + mobile search; the Categories dropdowns
+  stay CSS `group-hover` incl. the nested Menu Two submenu) **and
+  `HeroSlider`** (5 s auto-advance with wrap-around arrows + dot jumps).
+  Tokens in the app `@theme`: brand `#c1a57b`, brand-light `#c9b18c`,
+  ink `#000000` (compiles to `#000`), meta `#989898` (used at 70%),
+  paper `#f0f0f0`, tile `#f8f9fa`, line `#e9ecef`; Jost + Playfair
+  Display via one Google Fonts link; 17 seeded picsum imgs + 1 island
+  preload = 18 refs (0 `loading="lazy"` — the reference ships none);
+  every internal anchor points `#home` (55 × `href="#home"`, 0
+  `href="#"` — the reference's dead anchors normalized per the repo
+  convention); footer line "Copyright © 2026 All rights reserved | This
+  template is made with ♥ by Component Dock" (the reference's credit
+  adapted to this recreation's branding).
 
 Build-output facts (asserted vs. the real `dist/`): title `Chronicle —
 Blog Template`; the meta description names the Astro stack; ONE Google
@@ -1558,38 +1637,39 @@ bg-paper font-sans text-ink">`; landmarks header ×1 / main ×1 /
 footer ×1 / nav ×1 (the Header island's Main — the aside Menu panel
 is client-only), section ×4, article ×15, aside ×1 (the newsletter
 card), **h1 ×0** (the reference ships none — kept), h2 ×5 (hero slide
-+ 4 section titles), h3 ×16 (15 post titles + newsletter), form ×1 /
-input ×1 (the newsletter; both island search forms ship collapsed),
-button ×8 (island 2 + hero 5 + submit); exactly TWO `<astro-island>`
-`client="load"` `props="{}"` (`Header` + `HeroSlider`) with collapsed
-SSR state (`aria-label="Open search"`/`"Open menu"` ×1 each; Close
-menu / Menu / Site search / Mobile search / `role="search"` /
-`type="search"` / the "Enter keyword and hit enter..." placeholder /
-`aria-expanded` all 0); hero SSR = slide 1 (`Featured posts`, prev +
-next arrows, 3 dots, `aria-current="true"` ×1); the desktop nav ships
-with its CSS dropdown (`invisible absolute top-full` ×1); 2 inline
-`<script>` + 1 `<style>`, 0 `<script src>`; 17 `<img>` + 18
-`picsum.photos/seed/` refs in document order (hero-1 ×2 — the `<img>`
-+ the island preload —, v1, v2, h1–h3, newsletter, l1–l3, t1–t3,
-f1–f4), 0 `loading="lazy"`, hero-2/hero-3 = 0 (client-only);
-anchors `href="#home"` ×55, `href="#"` 0, `href="/"` 0,
-`target="_blank"` 0, `componentdock.com` ×1; geometry **14 `<svg>` /
-14 `viewBox="0 0 24 24"` / 7 `stroke-width="2"` (6 island lucide —
-Lock, Search, Menu, ChevronDown, 2 chevrons — + the footer Heart) /
-7 `fill="currentColor"` (brand marks: 3 hero share + 4 footer) / 16
-`<path>` / 1 `<rect>` (the Lock body) / 1 `<circle>` (the search
-lens) / `aria-hidden="true"` ×17 (13 svgs + 4 section-title highlight
-bars); entities `&amp;` ×1 (Terms &amp; Conditions), `&quot;` ×12 (two
-islands' opts JSON), `&#39;` 0, `©` ×1 / `&copy;` 0; the exact
-**21-entry aria-label profile** in document order (Open search, Open
-menu, Main, Featured posts, Facebook, Twitter, Pinterest, Previous /
-Next slide, Go to slide 1/2/3, Today's Highlight, Newsletter, More
-posts, Food and Drink, footer socials ×4, love); external hosts
-exactly fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
-www.componentdock.com, www.w3.org (the SVG namespace); built CSS 17,604
-B with the seven color tokens + `--font-sans:"Jost"` /
-`--font-display:"Playfair Display"` compiled, `:where(.dark` 0,
-`#6366f1` 0, `"Inter"` 0 (the design ships no dark mode).
+
+- 4 section titles), h3 ×16 (15 post titles + newsletter), form ×1 /
+  input ×1 (the newsletter; both island search forms ship collapsed),
+  button ×8 (island 2 + hero 5 + submit); exactly TWO `<astro-island>`
+  `client="load"` `props="{}"` (`Header` + `HeroSlider`) with collapsed
+  SSR state (`aria-label="Open search"`/`"Open menu"` ×1 each; Close
+  menu / Menu / Site search / Mobile search / `role="search"` /
+  `type="search"` / the "Enter keyword and hit enter..." placeholder /
+  `aria-expanded` all 0); hero SSR = slide 1 (`Featured posts`, prev +
+  next arrows, 3 dots, `aria-current="true"` ×1); the desktop nav ships
+  with its CSS dropdown (`invisible absolute top-full` ×1); 2 inline
+  `<script>` + 1 `<style>`, 0 `<script src>`; 17 `<img>` + 18
+  `picsum.photos/seed/` refs in document order (hero-1 ×2 — the `<img>`
+- the island preload —, v1, v2, h1–h3, newsletter, l1–l3, t1–t3,
+  f1–f4), 0 `loading="lazy"`, hero-2/hero-3 = 0 (client-only);
+  anchors `href="#home"` ×55, `href="#"` 0, `href="/"` 0,
+  `target="_blank"` 0, `componentdock.com` ×1; geometry **14 `<svg>` /
+  14 `viewBox="0 0 24 24"` / 7 `stroke-width="2"` (6 island lucide —
+  Lock, Search, Menu, ChevronDown, 2 chevrons — + the footer Heart) /
+  7 `fill="currentColor"` (brand marks: 3 hero share + 4 footer) / 16
+  `<path>` / 1 `<rect>` (the Lock body) / 1 `<circle>` (the search
+  lens) / `aria-hidden="true"` ×17 (13 svgs + 4 section-title highlight
+  bars); entities `&amp;` ×1 (Terms &amp; Conditions), `&quot;` ×12 (two
+  islands' opts JSON), `&#39;` 0, `©` ×1 / `&copy;` 0; the exact
+  **21-entry aria-label profile** in document order (Open search, Open
+  menu, Main, Featured posts, Facebook, Twitter, Pinterest, Previous /
+  Next slide, Go to slide 1/2/3, Today's Highlight, Newsletter, More
+  posts, Food and Drink, footer socials ×4, love); external hosts
+  exactly fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+  www.componentdock.com, www.w3.org (the SVG namespace); built CSS 17,604
+  B with the seven color tokens + `--font-sans:"Jost"` /
+  `--font-display:"Playfair Display"` compiled, `:where(.dark` 0,
+  `#6366f1` 0, `"Inter"` 0 (the design ships no dark mode).
 
 **Commits pushed (origin/main):** `e382068` claim → `57c4b93` spec →
 `feat: port chronicle (Content) to Astro (iteration 205)` — the feat
@@ -1703,16 +1783,17 @@ Search + Menu + 2 chevrons — + 3 static Mail/Heart) / 11
 lens) / `aria-hidden="true"` ×25 (17 svgs + the hero gradient + 7
 rule spans); entities `&amp;` ×4 (the two `&`-bearing section titles
 — `Fashion &amp; Travel` and `Technology &amp; Health` — as aria-label
-+ h2 each), `&quot;` ×6 (the one island's opts JSON), `&#39;` 0; the
-exact **25-entry aria-label profile** in document order (navbar
-socials ×4, Open search, Open menu, Main, Hot posts, Recent Posts,
-Lifestyle, Fashion &amp; Travel, Technology &amp; Health, Sidebar,
-Instagram, 6 tile labels, footer socials ×4, love); external hosts
-exactly fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
-www.componentdock.com; built CSS 20,386 B with the nine color tokens
-+ `--font-sans:"Muli"` / `--font-display:"Montserrat"` compiled,
-`:where(.dark` 0, `#6366f1` 0, `"Inter"` 0 (the design ships no dark
-mode).
+
+- h2 each), `&quot;` ×6 (the one island's opts JSON), `&#39;` 0; the
+  exact **25-entry aria-label profile** in document order (navbar
+  socials ×4, Open search, Open menu, Main, Hot posts, Recent Posts,
+  Lifestyle, Fashion &amp; Travel, Technology &amp; Health, Sidebar,
+  Instagram, 6 tile labels, footer socials ×4, love); external hosts
+  exactly fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+  www.componentdock.com; built CSS 20,386 B with the nine color tokens
+- `--font-sans:"Muli"` / `--font-display:"Montserrat"` compiled,
+  `:where(.dark` 0, `#6366f1` 0, `"Inter"` 0 (the design ships no dark
+  mode).
 
 **Commits pushed (origin/main):** `ab1760a` claim → `faf3399` spec →
 `62a63c0` `feat: port marlowe (Callie) to Astro (iteration 204)` — the
@@ -1755,11 +1836,11 @@ the gate (markdown only, no gate step reads them):
   9).
 - Scoped extras: `npx openspec validate --specs` = **204 passed / 0
   failed**; `npx prettier --check apps/savory
-  openspec/specs/template-savory` clean; provenance sweeps = 0
+openspec/specs/template-savory` clean; provenance sweeps = 0
   `colorlib` / 0 `bueno` (case-insensitive, content + filenames under
   `apps/savory`), `surge.sh` 0 in the export; the lockfile registers
   the new workspace (`grep -c 'free-astro-templates/savory'
-  package-lock.json` = 2).
+package-lock.json` = 2).
 
 **Template (iteration 203):** `apps/savory` ← ColorLib "Bueno"
 (lines 252 + 2936 — both carry the savory demo URL, marked together)
@@ -1776,17 +1857,18 @@ PostGrid 9 cards, Sidebar ad + 5 recent rows, InstagramFeed 10-tile
 strip, Footer) + **FOUR React islands, all `client:load`: `Preloader`
 (1500 ms timed hide), `SearchForm` (input state + clear button +
 submit-prevented), `Navbar`** (Recipes mega menu with click-away close
-+ hamburger — the trending panel ships INSIDE this island's fragment
-because Astro islands cannot share React state) **and `Hero`**
-(auto-advance 5 s carousel with prev/next wrap-around). Tokens in the
-app `@theme`: brand sage `#b0c364` (darker `#a3b65a`), ink `#404040`,
-meta `#7a7a7a`, panel `#dadfe5`, footer `#666666`; Montserrat +
-Playfair Display via one Google Fonts `<link>`; 37 seeded picsum imgs
-+ 1 photo background + 7 island image preloads = 45 refs; the
-reference's "Treading Post" typo renders as "Trending Posts" (the
-React port's documented deviation, kept); footer line "made with ♥ by
-Free Astro Templates" + the `More templates at{' '}` Component Dock
-credit.
+
+- hamburger — the trending panel ships INSIDE this island's fragment
+  because Astro islands cannot share React state) **and `Hero`**
+  (auto-advance 5 s carousel with prev/next wrap-around). Tokens in the
+  app `@theme`: brand sage `#b0c364` (darker `#a3b65a`), ink `#404040`,
+  meta `#7a7a7a`, panel `#dadfe5`, footer `#666666`; Montserrat +
+  Playfair Display via one Google Fonts `<link>`; 37 seeded picsum imgs
+- 1 photo background + 7 island image preloads = 45 refs; the
+  reference's "Treading Post" typo renders as "Trending Posts" (the
+  React port's documented deviation, kept); footer line "made with ♥ by
+  Free Astro Templates" + the `More templates at{' '}` Component Dock
+  credit.
 
 **Commits pushed (origin/main):** `1d6f89e` claim → `8964a7b` spec →
 `7a3d4e3` `feat: port savory (Bueno) to Astro (iteration 203)` — the
@@ -1795,8 +1877,7 @@ feat commit carries the implementation AND the bookkeeping (TEMPLATES.md
 480 · wip 0 · todo 2448, PIPELINE, spec checklist) because a single
 `git add -A` staged the final tree.
 
-**PIPELINE top-3 backlog:** 1. Callie → `marlowe` (253, 356, 1781),
-2. Content → `chronicle` (254), 3. Daren → `ledger` (255). Open
+**PIPELINE top-3 backlog:** 1. Callie → `marlowe` (253, 356, 1781), 2. Content → `chronicle` (254), 3. Daren → `ledger` (255). Open
 decisions unchanged: Astro demo deploy target undecided; `AGENTS.md`
 still blocked by the runtime (rules live in README/docs).
 
@@ -1848,16 +1929,17 @@ cards with the overlapping white panels, Pagination with the gradient
 active page, Sidebar's four `bg-widget` widgets, Footer, BrandIcon,
 Icon with lucide 1.89.0 calendar/message/chevron geometry) + **TWO
 React islands, both `client:load`: `Header`** (search overlay toggle
-+ Pages/Blog dropdowns — the reference's only header behaviour) and
-`Newsletter` (zod v4 `z.email({ message })`, one message for empty and
-malformed, and the reference's success shape: the form is REPLACED by
-`role="status"` "Thanks for subscribing!"). Tokens in the app
-`@theme`: brand `#7c32ff`, indigo-deep `#415094`, muted `#828bb2`,
-widget `#1e1c27`, night `#000000` + the `brand-gradient` utility
-(`linear-gradient(90deg, #7c32ff, #c738d8)`); Roboto + Rubik via one
-Google Fonts `<link>`; no dark variant (the reference declares one but
-uses no `dark:` class); 37 seeded picsum refs; `More templates at{' '}`
-keeps the credit's space in the exported HTML.
+
+- Pages/Blog dropdowns — the reference's only header behaviour) and
+  `Newsletter` (zod v4 `z.email({ message })`, one message for empty and
+  malformed, and the reference's success shape: the form is REPLACED by
+  `role="status"` "Thanks for subscribing!"). Tokens in the app
+  `@theme`: brand `#7c32ff`, indigo-deep `#415094`, muted `#828bb2`,
+  widget `#1e1c27`, night `#000000` + the `brand-gradient` utility
+  (`linear-gradient(90deg, #7c32ff, #c738d8)`); Roboto + Rubik via one
+  Google Fonts `<link>`; no dark variant (the reference declares one but
+  uses no `dark:` class); 37 seeded picsum refs; `More templates at{' '}`
+  keeps the credit's space in the exported HTML.
 
 **Commits pushed (origin/main):** `a777b1f` claim → `77d1999` spec →
 `3fd1693` style (spec formatting) → `88a2522` `feat: port trove
@@ -2020,14 +2102,15 @@ mobile menu open/close incl. link-click close; CategorySection 2: card
 anatomy + up/down rotation; FashionSection 2: initial grid + Load More
 appending four then removing itself; Newsletter 4: render, invalid
 email → `aria-invalid` + `role="alert"`, valid → `role="status"` swap
-+ form unmounted, error cleared on edit) + the build-output test
-(**7 tests**); scoped coverage **5 files, 100% ×4** (statements 70/70,
-branches 32/32, functions 29/29, lines 63/63, "No files with missing
-coverage" / 5 files fully covered). Every build-output needle was
-pre-measured against the real `dist/` with the scratch
-`quill_needles.mjs` / `quill_needles2.mjs` / `quill_needles3.mjs`
-before the test file was written; the suite passed **20/20 on its
-first execution** (zero needle corrections).
+
+- form unmounted, error cleared on edit) + the build-output test
+  (**7 tests**); scoped coverage **5 files, 100% ×4** (statements 70/70,
+  branches 32/32, functions 29/29, lines 63/63, "No files with missing
+  coverage" / 5 files fully covered). Every build-output needle was
+  pre-measured against the real `dist/` with the scratch
+  `quill_needles.mjs` / `quill_needles2.mjs` / `quill_needles3.mjs`
+  before the test file was written; the suite passed **20/20 on its
+  first execution** (zero needle corrections).
 
 **Pre-gate fix (root cause; the gate itself was never weakened):**
 quill's first scoped `astro check` after the four test files were
@@ -2164,14 +2247,15 @@ Scoped check (`npx vitest run apps/ivory
 --coverage.include='apps/ivory/src/**'`) re-run on the FINAL tree after
 the gate: **3 files, 22/22 tests** — 4 Navbar (links + `aria-current`,
 mobile panel open/close incl. `aria-expanded`, close-on-link, dark flip)
-+ 5 HeroSlider (slide 1 content + active dot, 5s autoplay via fake
-timers, dot jump, forward wrap, backward wrap) + 13 build-output tests;
-scoped coverage **3 files (`data.ts`, `Navbar.tsx`, `HeroSlider.tsx`),
-100% ×4** (46/46 stmts, 22/22 branches, 19/19 funcs, 39/39 lines, "No
-files with missing coverage"). Every build-output needle was pre-measured
-against the real `dist/` with the scratch `ivory_census.mjs` +
-`ivory_needles.mjs` before the file was written; the suite passed on its
-first execution.
+
+- 5 HeroSlider (slide 1 content + active dot, 5s autoplay via fake
+  timers, dot jump, forward wrap, backward wrap) + 13 build-output tests;
+  scoped coverage **3 files (`data.ts`, `Navbar.tsx`, `HeroSlider.tsx`),
+  100% ×4** (46/46 stmts, 22/22 branches, 19/19 funcs, 39/39 lines, "No
+  files with missing coverage"). Every build-output needle was pre-measured
+  against the real `dist/` with the scratch `ivory_census.mjs` +
+  `ivory_needles.mjs` before the file was written; the suite passed on its
+  first execution.
 
 Spec `openspec/specs/template-ivory/spec.md` = **11 requirements / 19
 scenarios / 19-item checklist all ticked**; `npx openspec validate
@@ -2206,7 +2290,7 @@ tree, run as a background process, **GATE_EXIT=0**, 14:20:39 → 15:06:41
 
 - `astro check`: **198 apps × 0 errors / 0 warnings / 0 hints** (198
   `Result (N files)` blocks — 198 each of `0 errors`/`0 warnings`/`0
-  hints`, zero non-zero diagnostics in the whole log; gazette
+hints`, zero non-zero diagnostics in the whole log; gazette
   `Result (18 files)` 0/0/0 at 14:31:03; `packages/ui` `tsc --noEmit`
   clean).
 - `eslint .`: exit 0, no diagnostics (the single `> eslint .` line, the
@@ -2271,7 +2355,7 @@ background process, **GATE_EXIT=0**, 12:13:12 → 12:58:51 = **45.7 min**
 
 - `astro check`: **197 apps × 0 errors / 0 warnings / 0 hints** (197
   `Result (N files)` blocks — 197 each of `0 errors`/`0 warnings`/`0
-  hints`, zero non-zero diagnostics in the whole log; inkwell
+hints`, zero non-zero diagnostics in the whole log; inkwell
   `Result (8 files)` 0/0/0 at 12:25:52; `packages/ui` `tsc --noEmit`
   clean).
 - `eslint .`: exit 0, no diagnostics (the single `> eslint .` line at
@@ -2295,8 +2379,9 @@ scratch `inkwell_census.mjs` before the test was written (and the footer
 needle was STRENGTHENED after attempt 2, below).
 
 **Gate history for this iteration (three attempts, honest record):**
+
 - **Attempt 1** (10:49:48 → 11:19:51, 30.0 min): **FAILED** — `npm run
-  check` returned 1: inkwell `astro check` reported **28 errors**
+check` returned 1: inkwell `astro check` reported **28 errors**
   (`ts(2304)`/`ts(2582)` — `expect`/`it`/`describe` untyped in
   `ContactForm.test.tsx`). Root cause: vitest `globals: true` satisfies
   the runtime but not TypeScript; the pre-test `astro check` run had been
@@ -2335,7 +2420,7 @@ passed, never weakened or re-run:
 
 - `astro check`: **196 apps × 0 errors / 0 warnings / 0 hints** (196
   `Result (N files)` blocks — 196 each of `0 errors`/`0 warnings`/`0
-  hints`, zero non-zero diagnostics in the whole log; dispatch
+hints`, zero non-zero diagnostics in the whole log; dispatch
   `Result (30 files)` 0/0/0 at 08:43:09; `packages/ui` `tsc --noEmit`
   clean).
 - `eslint .`: exit 0 with no diagnostics (the single `> eslint .` line at
@@ -2372,14 +2457,15 @@ node_modules/dist/.astro = 0 files, over `apps/dispatch/dist` = 0 hits,
 filename sweep = 0 files); lockfile registers the workspace
 (`grep -c apps/dispatch package-lock.json` = 2). Island split: TEN
 `client:load` instances of SEVEN components (Navbar — scroll background
-+ dark flip + mobile drawer, HeroSlider — 6s autoplay + arrows + dots,
-TaggedGrid ×2 — pill filter + "more", VideoSection — active playlist
-row, LatestArticles — filter + Load More, PostCarousel ×3 — story/video/
-event windows, SubscribeForm — footer zod validation); the sidebar ad
-blocks, footer chrome and BrandIcon are static `.astro`. Gotchas
-recorded for the next run are appended to "Notes for the next run"
-below (script-stripped text pipeline, interleaved image preloads, zod v4
-`z.email()`, serialisable island props, `&#x27;` vs `&#39;`).
+
+- dark flip + mobile drawer, HeroSlider — 6s autoplay + arrows + dots,
+  TaggedGrid ×2 — pill filter + "more", VideoSection — active playlist
+  row, LatestArticles — filter + Load More, PostCarousel ×3 — story/video/
+  event windows, SubscribeForm — footer zod validation); the sidebar ad
+  blocks, footer chrome and BrandIcon are static `.astro`. Gotchas
+  recorded for the next run are appended to "Notes for the next run"
+  below (script-stripped text pipeline, interleaved image preloads, zod v4
+  `z.email()`, serialisable island props, `&#x27;` vs `&#39;`).
 
 ## Previous gates (measured 2026-12-27, iteration 194 — `apps/feature`)
 
@@ -18220,16 +18306,18 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Foodeiblog** → `apps/savor` (react demo: componentdock-demo-savor.surge.sh; line 265)
-2. **Hikers** → `apps/trailhead` (react demo: componentdock-demo-trailhead.surge.sh; line 266)
-3. **Ionize** → `apps/volt` (react demo: componentdock-demo-volt.surge.sh; line 267)
+1. **Hikers** → `apps/trailhead` (react demo: componentdock-demo-trailhead.surge.sh; line 266)
+2. **Ionize** → `apps/volt` (react demo: componentdock-demo-volt.surge.sh; line 267)
+3. **Juli** → `apps/saffron` (react demo: componentdock-demo-saffron.surge.sh; line 268)
 
-2,422 entries not started (README status: total 2928 · done 506 ·
-wip 0 · todo 2422 — measured from `node scripts/readme-status.mjs`
-after marking Foode (crumb, iteration 215) done — ONE line flipped
-this time (line 264 under Blog; its `componentdock-demo-crumb.surge.sh`
-URL appears nowhere else, so only the Foode row moved). The run before
-that (iteration 214, feast) flipped three rows by demo URL (Foodblog
+2,420 entries not started (README status: total 2928 · done 508 ·
+wip 0 · todo 2420 — measured from `node scripts/readme-status.mjs`
+after marking Foodeiblog (savor, iteration 216) done — TWO lines
+flipped this time (lines 265 under Blog + 1864, one demo URL
+`componentdock-demo-savor.surge.sh`, ROW-MULTI; Flavor 6 at line 1863
+shares that URL but was already `[x]`). The run before that (iteration
+215, crumb) flipped ONE line (Foode 264). The run before that
+(iteration 214, feast) flipped three rows by demo URL (Foodblog
 line 263 + Flatter lines 1083/1862, ROW-MULTI).
 The run before that (iteration 212, roam) flipped Fantasy's TWO rows the
 same way — lines 261 under Blog and 3066 under Travel, one demo URL,
@@ -18547,7 +18635,7 @@ openspec/specs` over the WHOLE directory silently rewrites unrelated
   `<script[\s\S]*?</script>` before the comment/tag regex.
 - **Image preloads interleave with island content, not just the head**
   (dispatch): every island SSR `<img>` gets `<link rel="preload"
-  as="image">` (28 for 29 island imgs — same-URL duplicates dedupe,
+as="image">` (28 for 29 island imgs — same-URL duplicates dedupe,
   dispatch-21 appears twice as `<img>` but preloads once); static `.astro`
   imgs (sidebar ads) are NOT preloaded. Assert `rel="preload"` = island
   imgs − duplicates, and measure the exact href list before writing.
@@ -18587,9 +18675,8 @@ openspec/specs` over the WHOLE directory silently rewrites unrelated
   (2 gates, 1 cause; fixed by removing the param, not by suppressing).
 - **Measure needles with a node script, never `grep -o` in a shell
   loop** (ivory): bracket patterns (`w-[284px]`) written in a `for p in
-  ...` list lose their backslashes and silently become character
-  classes — `w-[284px]` counted 23 instead of 1, `lg:mt-[290px]` counted
-  0. The scratch `ivory_needles.mjs` (split/length counting) is the
+...` list lose their backslashes and silently become character
+  classes — `w-[284px]` counted 23 instead of 1, `lg:mt-[290px]` counted 0. The scratch `ivory_needles.mjs` (split/length counting) is the
   reliable pattern; write it before `build-output.test.ts`.
 - **One island `<img>` = TWO occurrences** (ivory): Astro emits
   `<link rel="preload" as="image">` for island SSR images (static `.astro`

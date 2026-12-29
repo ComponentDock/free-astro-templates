@@ -337,29 +337,35 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes
-- [ ] `apps/savor` created with package `@free-astro-templates/savor`
-- [ ] TDD: tests written first (red), then implementation (green)
-- [ ] 100% coverage lines/functions/branches/statements on instrumented
+- [x] `npm run spec:validate` passes (217 passed / 0 failed)
+- [x] `apps/savor` created with package `@free-astro-templates/savor`
+- [x] TDD: tests written first and the RED state executed before the
+      implementation (`npx vitest run apps/savor` → 4 test files failed
+      on unresolved `./Header` / `./HeroSlider` / `./Subscribe` /
+      `../data` imports), then implementation → green (5 files,
+      28/28 tests)
+- [x] 100% coverage lines/functions/branches/statements on instrumented
       files (islands + data; `.astro` excluded per docs/verification.md
-      and verified by the build-output test)
-- [ ] Design tokens in `@theme`: primary scale `#f4952f … #7a3f10`
+      and verified by the build-output test) — gate measured
+      10935/10935 stmts, 4481/4481 branches, 4578/4578 funcs,
+      10096/10096 lines, 807/807 files fully covered
+- [x] Design tokens in `@theme`: primary scale `#f4952f … #7a3f10`
       (primary-500 `#f4952f`), ink `#111111`, body `#444444`, muted
       `#888888`, soft `#f5f5f5`, chip `#ebebeb`, line `#e1e1e1`;
       Nunito Sans + Unna via Google Fonts
-- [ ] Section order matches the original 1:1 (see Design reference)
-- [ ] Hero carousel with square date block + orange category + serif
+- [x] Section order matches the original 1:1 (see Design reference)
+- [x] Hero carousel with square date block + orange category + serif
       title; circular arrows are the only rounded controls (plus the
       two author/avatar photos)
-- [ ] Exactly three islands (`Header`, `HeroSlider`, `Subscribe`), all
+- [x] Exactly three islands (`Header`, `HeroSlider`, `Subscribe`), all
       `client:load`; static bands ship no JS
-- [ ] Placeholder images via `picsum.photos/seed/savor-*`; no assets
+- [x] Placeholder images via `picsum.photos/seed/savor-*`; no assets
       copied; brand icons inline SVG
-- [ ] `npx astro check` clean · `npx eslint .` 0 errors ·
+- [x] `npx astro check` clean · `npx eslint .` 0 errors ·
       `npx vitest run` all pass with 100% coverage · `npm run build`
-      succeeds
-- [ ] Footer credits Component Dock with a link to
+      succeeds (gate3, GATE_EXIT=0)
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) or to the source
+- [x] No references to ColorLib (name, domain or URL) or to the source
       template name in any app file or filename — provenance stays in
       this spec, TEMPLATES.md and the commit
