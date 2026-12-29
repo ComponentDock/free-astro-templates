@@ -340,13 +340,13 @@ instead.
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes.
-- [ ] `npx astro check` clean (0 errors) for `apps/roam`.
-- [ ] `npx eslint .` exits 0.
-- [ ] `npx vitest run` all pass with 100% lines/functions/branches/
+- [x] `npm run spec:validate` passes.
+- [x] `npx astro check` clean (0 errors) for `apps/roam`.
+- [x] `npx eslint .` exits 0.
+- [x] `npx vitest run` all pass with 100% lines/functions/branches/
       statements coverage (islands + data instrumented; `.astro` excluded
       per docs/verification.md and verified by the build-output test).
-- [ ] `npm run build` succeeds and emits `apps/roam/dist/index.html`.
+- [x] `npm run build` succeeds and emits `apps/roam/dist/index.html`.
 - [ ] Visual fidelity: sticky white navbar (Roam + TRAVEL BLOG, 7 links,
       search + hamburger), 3-slide hero (meta row, Playfair headline, white
       wash, photo cutout, prev/next + dots), six-card scrolling category
@@ -354,16 +354,16 @@ instead.
       hover titles, seven pale-blue popular rows, pale-blue footer
       (newsletter, 4 socials, copyright bar, Component Dock credit) match
       the reference 1:1.
-- [ ] Design tokens in `@theme`: primary `#f8b600`, ink `#081113`, body
+- [x] Design tokens in `@theme`: primary `#f8b600`, ink `#081113`, body
       `#777777`, section `#f9f9ff`, footer `#f1f9ff`, aqua `#4cd3e3`,
       azure `#38a4ff`, sky `#52c5fd`, muted `#cccccc`, line `#dddddd`;
       Playfair Display + Roboto via Google Fonts.
-- [ ] Placeholder images use `picsum.photos/seed/roam-*` (backgrounds,
+- [x] Placeholder images use `picsum.photos/seed/roam-*` (backgrounds,
       cutout, cards, thumbs); icons are inline SVG (lucide geometry for
       static bands, lucide-react inside islands); no source assets copied.
-- [ ] Exactly four islands (`Navbar`, `Hero`, `Newsletter`, `BackToTop`),
+- [x] Exactly four islands (`Navbar`, `Hero`, `Newsletter`, `BackToTop`),
       all `client:load`; static bands ship no JS.
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
