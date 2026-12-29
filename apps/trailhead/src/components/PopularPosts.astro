@@ -1,0 +1,57 @@
+---
+import Chip from './Chip.astro'
+import { imgUrl, popularFeatured, popularHeading, popularRows } from '../data'
+---
+
+<!-- Popular Posts: one large card + three compact rows -->
+<section id="popular" class="mx-auto max-w-6xl px-4 sm:px-6">
+  <h2 class="font-serif text-2xl font-bold text-ink">{popularHeading}</h2>
+  <div class="mt-6 grid gap-8 lg:grid-cols-2">
+    <!-- Left: large featured post -->
+    <a href="#home" class="group block">
+      <img
+        src={imgUrl(popularFeatured.seed, 700, 420)}
+        alt=""
+        class="w-full rounded object-cover"
+      />
+      <div class="mt-4">
+        <Chip label={popularFeatured.chipLabel} category={popularFeatured.category} />
+        <h3 class="mt-2 font-serif text-2xl font-bold leading-snug text-ink transition-colors group-hover:text-primary">
+          {popularFeatured.title}
+        </h3>
+        <p class="mt-2 flex items-center gap-2 text-[13px] text-meta">
+          <span class="flex h-[30px] w-[30px] items-center justify-center overflow-hidden rounded-full border border-soft">
+            <img
+              src={imgUrl(`${popularFeatured.seed}-avatar`, 60, 60)}
+              alt=""
+              class="h-full w-full object-cover"
+            />
+          </span>
+          {popularFeatured.author} &ndash; {popularFeatured.date}
+        </p>
+        <p class="mt-3 text-[15px] leading-relaxed text-entry">{popularFeatured.excerpt}</p>
+      </div>
+    </a>
+
+    <!-- Right: three compact rows -->
+    <div class="space-y-6">
+      {popularRows.map((post) => (
+        <a href="#home" class="group flex items-center gap-4">
+          <div class="order-1 mr-4">
+            <Chip label={post.chipLabel} category={post.category} />
+            <h3 class="mt-2 font-serif text-lg font-bold leading-snug text-ink transition-colors group-hover:text-primary">
+              {post.title}
+            </h3>
+            <p class="mt-1 text-[13px] text-meta">{post.date}</p>
+            <p class="mt-2 text-sm leading-relaxed text-entry">{post.excerpt}</p>
+          </div>
+          <img
+            src={imgUrl(post.seed, 300, 200)}
+            alt=""
+            class="order-2 h-[120px] w-[150px] shrink-0 rounded object-cover transition-opacity group-hover:opacity-50"
+          />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

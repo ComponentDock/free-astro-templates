@@ -1,0 +1,27 @@
+---
+import Chip from './Chip.astro'
+import { featuredEntries, featuredLabel, imgUrl } from '../data'
+---
+
+<!-- Featured strip: three small post links in a bordered rounded box -->
+<section id="featured" aria-label={featuredLabel} class="mx-auto max-w-6xl px-4 sm:px-6">
+  <div class="rounded border border-soft p-4">
+    <div class="grid gap-6 md:grid-cols-3">
+      {featuredEntries.map((entry) => (
+        <a href="#home" class="group flex items-center gap-4">
+          <img
+            src={imgUrl(entry.seed, 220, 150)}
+            alt=""
+            class="h-[110px] w-[110px] shrink-0 rounded object-cover transition-opacity group-hover:opacity-50"
+          />
+          <span>
+            <Chip label={entry.chipLabel} category={entry.category} />
+            <span class="mt-2 block font-serif text-base font-bold leading-snug text-ink transition-colors group-hover:text-primary">
+              {entry.title}
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

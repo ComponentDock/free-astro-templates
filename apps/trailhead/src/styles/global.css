@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+/* Shared ui classes (cn) live outside the app root — Tailwind 4
+   auto-detection stops at the app folder, so register them. */
+@source '../../../../packages/ui/src';
+
+/* Trailhead palette — measured from the reference stylesheet:
+   - brand blue #2f89fc (active nav, nav hover, dropdown top border,
+     subscribe button) → primary
+   - ink #000 (logo, nav, headings, social-icon circles)
+   - body #808080 (weight 300) · entry #666666 · meta #b3b3b3
+   - surfaces: white page, #edf0f5 (soft), #d9d9d9 (view-all bg),
+     #bfbfbf (view-all hover)
+   - chips: Nature green #28a745 · Travel red #dc3545 · Lifestyle
+     amber #ffc107 · Sports blue #007bff
+   - footer #333333, links #999999, paragraph #737373 */
+@theme {
+  --color-primary: #2f89fc;
+  /* primary scale so shared Button/ButtonLink (bg-primary-600) render brand blue */
+  --color-primary-50: #eaf4ff;
+  --color-primary-100: #d4e8fe;
+  --color-primary-200: #a9d2fd;
+  --color-primary-300: #7bb8fb;
+  --color-primary-400: #51a1fa;
+  --color-primary-500: #2f89fc;
+  --color-primary-600: #1f76e8;
+  --color-primary-700: #0d5fc9;
+  --color-primary-800: #0b4c9e;
+  --color-primary-900: #093a78;
+  --color-ink: #000000;
+  --color-body: #808080;
+  --color-entry: #666666;
+  --color-meta: #b3b3b3;
+  --color-soft: #edf0f5;
+  --color-faint: #d9d9d9;
+  --color-fainter: #bfbfbf;
+  --color-nature: #28a745;
+  --color-travel: #dc3545;
+  --color-lifestyle: #ffc107;
+  --color-sports: #007bff;
+  --color-footer: #333333;
+  --color-footer-link: #999999;
+  --color-footer-text: #737373;
+
+  /* Muli (Google Fonts via index.astro) — the reference's only font. */
+  --font-sans: 'Muli', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-weight: 300;
+  }
+}

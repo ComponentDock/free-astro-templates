@@ -1,0 +1,103 @@
+---
+import BrandIcon from './BrandIcon.astro'
+import Subscribe from './Subscribe'
+import {
+  aboutHeading,
+  aboutText,
+  componentDockName,
+  componentDockUrl,
+  connectHeading,
+  footerCopyright,
+  footerCredit,
+  footerCreditUrl,
+  imgUrl,
+  quickMenuHeading,
+  quickMenuLeft,
+  quickMenuRight,
+  socialLabels,
+  socialLinks,
+} from '../data'
+
+const year = new Date().getFullYear()
+---
+
+<!-- Dark footer: About + Quick Menu + Subscribe island + Connect bar -->
+<footer id="footer" class="bg-footer">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-12">
+    {/* About Us */}
+    <div class="md:col-span-4">
+      <h3 class="text-base font-bold text-white">{aboutHeading}</h3>
+      <p class="mt-4 text-sm leading-relaxed text-footer-text">{aboutText}</p>
+    </div>
+
+    {/* Quick Menu — two link columns */}
+    <div class="md:col-span-3 md:ml-auto">
+      <h3 class="text-base font-bold text-white">{quickMenuHeading}</h3>
+      <div class="mt-4 flex gap-10">
+        <ul class="space-y-2.5">
+          {quickMenuLeft.map((label) => (
+            <li>
+              <a href="#home" class="text-sm text-footer-link transition-colors hover:text-white">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul class="space-y-2.5">
+          {quickMenuRight.map((label) => (
+            <li>
+              <a href="#home" class="text-sm text-footer-link transition-colors hover:text-white">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    {/* Subscribe (React island) */}
+    <div class="md:col-span-4">
+      <h3 class="text-base font-bold text-white">Subscribe</h3>
+      <Subscribe client:load />
+    </div>
+  </div>
+
+  {/* Connect With Us + copyright bar */}
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-8 sm:px-6 md:flex-row">
+      <div>
+        <h3 class="text-base font-bold text-white">{connectHeading}</h3>
+        <div class="mt-4 flex items-center gap-2">
+          {socialLinks.map((name) => (
+            <a
+              href="#home"
+              aria-label={socialLabels[name]}
+              class="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-meta"
+            >
+              <BrandIcon name={name} class="h-3.5 w-3.5" />
+            </a>
+          ))}
+        </div>
+      </div>
+      <img
+        src={imgUrl('trailhead-footer', 300, 120)}
+        alt=""
+        class="hidden rounded object-cover md:block"
+      />
+      <div class="text-right">
+        <p class="text-sm text-footer-text">{footerCopyright(year)}</p>
+        <p class="mt-1 text-sm text-footer-text">
+          <a href={footerCreditUrl} class="underline underline-offset-4">
+            {footerCredit}
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href={componentDockUrl} class="underline underline-offset-4">
+      {componentDockName}
+    </a>
+  </div>
+</footer>

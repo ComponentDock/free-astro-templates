@@ -1,0 +1,15 @@
+---
+import { brandPaths, type SocialName } from '../data'
+
+interface Props {
+  name: SocialName
+  class?: string
+}
+
+/** Inline SVG brand glyph (fill=currentColor, viewBox 0 0 24 24). */
+const { name, class: className = 'h-5 w-5' } = Astro.props
+---
+
+<svg viewBox="0 0 24 24" class={className} fill="currentColor" aria-hidden="true">
+  <path d={brandPaths[name]} />
+</svg>
