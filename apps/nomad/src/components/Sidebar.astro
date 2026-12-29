@@ -1,0 +1,121 @@
+---
+/**
+ * Sidebar — six static widgets (search, Destination, Popular Articles,
+ * Tag Cloud, Archives, Paragraph) plus the newsletter island. The search
+ * form only needs `onsubmit="return false"` so submitting never
+ * navigates — no client JS ships; the newsletter ships the page's third
+ * island because it validates the email.
+ */
+import { archives, destinations, popularArticles, tags } from '../data'
+import Icon from './Icon.astro'
+import Newsletter from './Newsletter'
+
+const searchPath = 'm21 21-4.34-4.34'
+---
+
+<div class="sidebar">
+  {/* Search */}
+  <div class="sidebar-box mb-10 bg-[#fafafa] p-2.5">
+    <form role="search" onsubmit="return false" class="flex items-center">
+      <input
+        type="text"
+        placeholder="Type a keyword and hit enter"
+        aria-label="Search keywords"
+        class="w-full bg-transparent px-3 py-2 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none"
+      />
+      <button
+        type="submit"
+        aria-label="Search"
+        class="shrink-0 rounded p-2 text-gray-500 transition-colors hover:text-coral"
+      >
+        <Icon paths={[searchPath]} circles={[{ cx: 11, cy: 11, r: 8 }]} class="h-5 w-5" />
+      </button>
+    </form>
+  </div>
+
+  {/* Destination */}
+  <div class="sidebar-box mb-10">
+    <h3 class="mb-6 border-b-2 border-gray-100 pb-3 text-lg font-semibold text-black">
+      Destination
+    </h3>
+    <ul class="space-y-2">
+      {destinations.map((item) => (
+        <li>
+          <a
+            href="#blog"
+            class="group flex items-baseline justify-between text-body transition-colors hover:text-coral"
+          >
+            <span>{item.label}</span>
+            <span class="text-sm text-muted">({item.count})</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* Popular Articles */}
+  <div class="sidebar-box mb-10">
+    <h3 class="mb-6 border-b-2 border-gray-100 pb-3 text-lg font-semibold text-black">
+      Popular Articles
+    </h3>
+    <div class="space-y-6">
+      {popularArticles.map((item) => (
+        <a href="#blog" class="group flex gap-4">
+          <img src={item.thumb} alt="" loading="lazy" class="h-20 w-20 shrink-0 object-cover" />
+          <div>
+            <h4 class="mb-1 text-lg leading-snug font-light text-black transition-colors group-hover:text-coral">
+              {item.title}
+            </h4>
+            <p class="text-xs text-muted">{item.meta}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  {/* Tag Cloud */}
+  <div class="sidebar-box mb-10">
+    <h3 class="mb-6 border-b-2 border-gray-100 pb-3 text-lg font-semibold text-black">Tag Cloud</h3>
+    <div class="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <a
+          href="#blog"
+          class="border border-gray-300 px-2.5 py-1 text-[11px] tracking-wide text-black uppercase transition-colors hover:border-black"
+        >
+          {tag}
+        </a>
+      ))}
+    </div>
+  </div>
+
+  {/* Newsletter (island — email validation) */}
+  <Newsletter client:load />
+
+  {/* Archives */}
+  <div class="sidebar-box mb-10">
+    <h3 class="mb-6 border-b-2 border-gray-100 pb-3 text-lg font-semibold text-black">Archives</h3>
+    <ul class="space-y-2">
+      {archives.map((item) => (
+        <li>
+          <a
+            href="#blog"
+            class="flex items-baseline justify-between text-body transition-colors hover:text-coral"
+          >
+            <span>{item.label}</span>
+            <span class="text-sm text-muted">({item.count})</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* Paragraph */}
+  <div class="sidebar-box">
+    <h3 class="mb-6 border-b-2 border-gray-100 pb-3 text-lg font-semibold text-black">Paragraph</h3>
+    <p class="text-sm leading-relaxed text-body">
+      Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there
+      live the blind texts. Separated they live in Bookmarksgrove right at the coast of the
+      Semantics, a large language ocean.
+    </p>
+  </div>
+</div>

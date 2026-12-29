@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Nomad palette (measured from the reference stylesheet):
+   - coral #ff895d (primary accent: CTA buttons, newsletter subs-wrap bg,
+     active nav link, hovers) · light blue #78d5ef (focus rings only)
+   - body text #666666 on white · headings black #000000
+   - muted meta #b3b3b3 · search box bg #fafafa
+   - watermark serif words #e6e6e6 (hero) / #ebebeb (blog cards)
+   - footer bg #141313 */
+@theme {
+  --color-coral: #ff895d;
+  --color-sky: #78d5ef;
+  --color-body: #666666;
+  --color-muted: #b3b3b3;
+  --color-footer: #141313;
+
+  /* Poppins (body, weight 300) + Abril Fatface (watermark words) — Google
+     Fonts via the page <link> (original font files are NOT copied).
+     Declared after the shared tokens.css import so this app's fonts win. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Abril Fatface', cursive;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #666666;
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+}
