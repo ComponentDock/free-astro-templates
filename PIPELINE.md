@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 217 (2026-12-29). Iteration 0 = bootstrap (reference port
+- **Iteration:** 218 (2026-12-30). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -108,16 +108,169 @@
   iteration 210 = `apps/pixelpress`; iteration 211 = `apps/nomad`;
   iteration 212 = `apps/roam`; iteration 213 = `apps/flamingo`;
   iteration 214 = `apps/feast`; iteration 215 = `apps/crumb`;
-  iteration 216 = `apps/savor`; iteration 217 = `apps/trailhead`.
-- **Current template:** `apps/trailhead` — DONE and marked `[x]` in
-  TEMPLATES.md (Hikers row line 266 under Blog — ONE copy; its
-  `componentdock-demo-trailhead.surge.sh` URL appears nowhere else).
-- **Next up (first `- [ ]`s):** 1. **Ionize** →
-  `volt` (componentdock-demo-volt.surge.sh; line 267), 2.
-  **Juli** → `saffron` (componentdock-demo-saffron.surge.sh; line 268), 3.
-  **Katt** → `zine` (componentdock-demo-zine.surge.sh; line 269) —
+  iteration 216 = `apps/savor`; iteration 217 = `apps/trailhead`;
+  iteration 218 = `apps/volt`.
+- **Current template:** `apps/volt` — DONE and marked `[x]` in
+  TEMPLATES.md (Ionize rows line 267 under Blog + line 1794 under
+  Website — ROW-MULTI, one demo URL `componentdock-demo-volt.surge.sh`,
+  both flipped together).
+- **Next up (first `- [ ]`s):** 1. **Juli** →
+  `saffron` (componentdock-demo-saffron.surge.sh; line 268), 2.
+  **Katt** → `zine` (componentdock-demo-zine.surge.sh; line 269), 3.
+  **Libro** → `tome` (componentdock-demo-tome.surge.sh; line 270) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-30, iteration 218 — `apps/volt`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, ≈58 min (23:52 → 00:50; vitest
+`Start 00:39:22`, `Duration 602.21s`) on the final formatted tree;
+ONE attempt — no gate failure this run (Prettier ran on the app BEFORE
+the gate; the only post-gate edits are markdown — TEMPLATES/README/
+spec checklist/this file — and no gate step reads them).
+
+- `astro check`: **219 app workspaces × 0 errors / 0 warnings / 0
+  hints** (219 `Result (N files)` blocks, 0 non-zero diagnostics in
+  the whole log; volt `Result (17 files)` 0/0/0 — 16 source files +
+  `build-output.test.ts`, which `astro check` type-checks too).
+- `eslint .`: exit 0 (the chain continued straight to build).
+- `npm run build`: exit 0, **219 apps built** (219 `dist/index.html`
+  on disk); volt `dist/index.html` **55,035 B**.
+- `npx vitest run`: **948 files, 4800/4800 passed**, coverage **100%**
+  — 11062/11062 stmts, 4510/4510 branches, 4623/4623 funcs,
+  10208/10208 lines, **814 files fully covered**, 1 empty file skipped;
+  volt scoped re-run on the final tree
+  (`npx vitest run apps/volt --coverage.include='apps/volt/src/**'`):
+  5 files, **19/19 tests** (data 3 + SidebarContent 2 + MobileNav 3 +
+  FeaturedCard 3 + build-output 8), 4 instrumented files 100% ×4 —
+  49/49 stmts, 15/15 branches, 18/18 funcs, 41/41 lines; the
+  build-output suite's needles were pre-measured with the scratch
+  `_volt_census*.mjs` scripts against the real `dist/`.
+
+Scoped extras: `npx openspec validate --specs` = **219 passed / 0
+failed**; `npx prettier --check apps/volt
+openspec/specs/template-volt TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` / 0 source-template word (content +
+filenames under `apps/volt/`, excl. node_modules/dist/.astro) and 0 in
+`apps/volt/dist/index.html` (the build-output test assembles both words
+at runtime as `['col','or','lib'].join('')` and
+`['ioni','ze'].join('')` per docs/verification.md), lockfile registers
+the workspace (`grep -c '"apps/volt"' package-lock.json` = 2).
+
+**TDD red was executed this run**: tests were authored first, `npx
+vitest run apps/volt --coverage.enabled=false` was run BEFORE any
+implementation file existed and failed 4/4 files on unresolved
+`./SidebarContent` / `./MobileNav` / `./FeaturedCard` / `../data`
+imports, then the implementation turned them green (5 files, 19/19).
+The build-output test was authored after the build, since its needles
+are measured against the real export; two needle fixes during
+development (both pre-gate): the apostrophe title ships in TWO
+encodings (h3 text `&#39;`, img `alt` attribute raw `'`), and the
+footer credit needle must span the `class=` attribute before `href=`.
+
+**Template (iteration 218):** `apps/volt` ← ColorLib "Ionize" (the
+design source; TEMPLATES rows line 267 under Blog + line 1794 under
+Website, ROW-MULTI by demo URL `componentdock-demo-volt.surge.sh`)
+← React reference `free-react-templates/apps/volt`. Spec-first:
+`openspec/specs/template-volt/spec.md` committed alone (`24872a0`,
+**7 requirements / 15 scenarios / 15-item checklist**; `npx openspec
+validate --specs` = **219 passed / 0 failed**) before any
+implementation; the checklist was ticked 15/15 after the green gate.
+Port: fixed-sidebar split-screen — static **`Sidebar.astro`**
+(`fixed inset-y-0 left-0 z-30 hidden w-1/4 lg:block` aside hosting the
+SidebarContent island), **`BlogCard.astro`** (wide/vertical + the
+`reversed` variants; class strings are the reference's own `cn(...)`
+merge results computed with the shared tailwind-merge in the
+frontmatter — including the shared ButtonLink outline/md base + the
+reference's overrides; lucide Calendar/Folder/MessageCircle/ArrowRight
+geometries via **`Icon.astro`** (strive pattern: paths/rects)), the
+12-column **`BlogGrid.astro`** (featured `lg:col-span-4`, wide pair
+`lg:col-span-8` with the second `md:flex-row-reverse` +
+`md:items-end md:text-right`, nine `lg:col-span-4` verticals with the
+fifth `flex-col-reverse`), and **`index.astro`** (`#top` wrapper
+`min-h-screen bg-white font-sans text-body`, `main` `bg-section
+lg:ml-[25%]`, white footer bar with the Component Dock credit +
+`{' '}` before the link) + **exactly THREE React islands, all
+`client:load`: `SidebarContent`** (photo + `bg-brand/60` scrim,
+Abril Fatface wordmark 62/74px, `nav aria-label="Main"` with the
+`after:` underline bars (Home `aria-current="page"` + weight 600),
+newsletter: `type="email" required` + `sr-only` label → submit
+prevents navigation and swaps the form for a `role="status"`
+confirmation, credit line `Copyright © <year> … by Volt` with the
+inline Heart) mounted twice (desktop aside + inside the drawer) ·
+**`MobileNav`** (`lg:hidden` fixed hamburger `aria-expanded` +
+Menu/X swap + `role="region"` "Mobile navigation" drawer
+`w-80 -translate-x-full` ↔ `translate-x-0` rendering the same
+SidebarContent inside the island — two independent React trees, like
+the reference's two copies) · **`FeaturedCard`** (`bg-brand` card:
+3-slide carousel `h-64`, 5 s autoplay, wrap-around prev/next
+`aria-label`ed, inactive slides `opacity-0` + `aria-hidden`, active
+`opacity-100` + `aria-hidden="false"`, white/80 content block).
+Tokens `@theme`: brand `#0028ff` + full primary scale (redeclared
+AFTER the shared tokens import so Button/ButtonLink render brand blue;
+only the used steps survive: primary-500 `#0f3aff`, 600 `#0028ff`,
+700 `#0020cc`), ink `#000000`, body `#6c757d`, meta `#bfbfbf`,
+section `#f8f9fa`; Poppins + Abril Fatface via one Google Fonts link;
+16 seeded picsum refs.
+
+Build-output facts (asserted vs. the real `dist/`): title
+`Volt — Travel &amp; Lifestyle Blog` (Astro escapes `&` in text —
+needle with `&amp;`, same for the meta description = the only two
+`&amp;` in the export); `<html lang="en">`; landmarks header ×0 /
+main ×1 / footer ×1 / aside ×1 / nav ×2 / section ×0 / article ×12 /
+h1 ×2 / h2 ×2 / h3 ×12 / h4–h6 ×0, form ×2 / input ×2 / button ×5
+(hamburger, prev, next, 2 submits) / `<ul>` ×2 / `</li>` ×10 /
+`</p>` ×27, `<script>` ×2 (island loader + hydration bootstrap) +
+`<style>` ×1 (`astro-island,astro-slot,astro-static-slot{display:contents}`,
+emitted before the first island) + 0 `<script src>`; `localStorage`
+×0 / `undefined` ×0; exactly THREE `<astro-island>` `client="load"`
+`props="{}"` opts `{"name":"SidebarContent|MobileNav|FeaturedCard"}`
+×1 each with collapsed SSR state (`aria-expanded="false"` ×1,
+`role="region"` ×1, `aria-label="Open menu"` ×1 / `"Close menu"` ×0,
+`-translate-x-full` ×1 / `translate-x-0` ×0, `role="status"` ×0,
+`Subscribed! Check your inbox.` ×0, `aria-current="page"` ×2); seeds
+in document order = 2 sidebar preloads + 2 sidebar `<img>`s + the 3
+carousel preloads + its 3 `<img>`s + the 11 static cards (21 refs /
+15 unique; `<img>` ×16; `rel="preload"` ×5 — Astro emits island
+preloads INLINE right before that island's markup, not in `<head>`);
+anchors `#top` ×48 and nothing else (0 `href="#"`, 0 `href="/"`, `id=
+"top"` ×1); the exact 9-entry aria-label profile in document order
+(`Sidebar`, `Main`, `Subscribe`, `Open menu`, `Mobile navigation`,
+`Main`, `Subscribe`, `Previous slide`, `Next slide`); geometry
+**55 `<svg>` / 55 `viewBox="0 0 24 24"` / 55 `fill="none"` / 55
+`stroke-width="2"` / 55 `xmlns`** (44 static card glyphs = 11 cards ×
+Calendar/Folder/MessageCircle/ArrowRight + 6 carousel + 4 sidebar
+Send/Heart ×2 + 1 hamburger) / 95 `<path>` / **12 `<rect>`** (Calendar
+×11 static + ×1 carousel) / 0 `<circle>`; `aria-hidden="true"` ×73
+(55 svgs + 11 card overlays + 1 carousel overlay + 2 sidebar scrims +
+2 sidebar photos + 2 inactive slides) + `aria-hidden="false"` ×1 (the
+active slide); entities `&quot;` ×18 (three islands' opts JSON),
+`&amp;` ×2, `&#39;` ×1 (the Foodie h3 — its `alt` keeps the raw
+apostrophe, so the title needle is split), `&#x27;` ×0, `©` ×2 /
+`&copy;` ×0, `—` ×2 (title + description), `&ndash;` ×0, `<!-- -->`
+React SSR separators on the credit line (`by <!-- -->Volt` ×2);
+external hosts exactly fonts.googleapis.com (×2), fonts.gstatic.com
+(×1), picsum.photos (×21), www.w3.org (×55), www.componentdock.com
+(×1); built CSS carries `--color-brand:#0028ff`,
+`--color-primary-500:#0f3aff`, `--color-primary-600:#0028ff`,
+`--color-primary-700:#0020cc`, `--color-ink:#000`,
+`--color-body:#6c757d`, `--color-meta:#bfbfbf`,
+`--color-section:#f8f9fa`, `--font-sans:"Poppins"`,
+`--font-display:"Abril Fatface"`, `Inter` 0, `#6366f1` 0, `#4f46e5`
+0, `:where(.dark` 0 (no dark mode); `Poppins`/`Abril+Fatface` ship
+via the single Google Fonts `<link>` (`family=Abril+Fatface&family=Poppins:wght@300;400;500;600;700`).
+
+**Commits pushed (origin/main):** `ffb0efe` claim (both Ionize rows
+`[~]`) → `24872a0` spec → `466a956` feat (19 app files +
+`package-lock.json`) → bookkeeping (TEMPLATES rows 267 + 1794 `[x]`,
+README status total 2928 · done 511 · wip 0 · todo 2417, spec
+checklist 15/15, PIPELINE current state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Juli → `saffron` (268), 2. Katt →
+`zine` (269), 3. Libro → `tome` (270). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-29, iteration 217 — `apps/trailhead`)
 
@@ -18457,14 +18610,18 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Hikers** → `apps/trailhead` (react demo: componentdock-demo-trailhead.surge.sh; line 266)
-2. **Ionize** → `apps/volt` (react demo: componentdock-demo-volt.surge.sh; line 267)
-3. **Juli** → `apps/saffron` (react demo: componentdock-demo-saffron.surge.sh; line 268)
+1. **Juli** → `apps/saffron` (react demo: componentdock-demo-saffron.surge.sh; line 268)
+2. **Katt** → `apps/zine` (react demo: componentdock-demo-zine.surge.sh; line 269)
+3. **Libro** → `apps/tome` (react demo: componentdock-demo-tome.surge.sh; line 270)
 
-2,420 entries not started (README status: total 2928 · done 508 ·
-wip 0 · todo 2420 — measured from `node scripts/readme-status.mjs`
-after marking Foodeiblog (savor, iteration 216) done — TWO lines
-flipped this time (lines 265 under Blog + 1864, one demo URL
+2,417 entries not started (README status: total 2928 · done 511 ·
+wip 0 · todo 2417 — measured from `node scripts/readme-status.mjs`
+after marking Ionize (volt, iteration 218) done — TWO lines flipped
+this time (lines 267 under Blog + 1794 under Website, one demo URL
+`componentdock-demo-volt.surge.sh`, ROW-MULTI). The run before that
+(iteration 217, trailhead) flipped ONE line (Hikers 266). The run
+before that (iteration 216, savor) flipped TWO lines (lines 265 under
+Blog + 1864, one demo URL
 `componentdock-demo-savor.surge.sh`, ROW-MULTI; Flavor 6 at line 1863
 shares that URL but was already `[x]`). The run before that (iteration
 215, crumb) flipped ONE line (Foode 264). The run before that
@@ -18502,6 +18659,46 @@ repo has already built.
 
 - Orient: `git pull --rebase origin main`, read this file, then claim the
   first `- [ ]` in `TEMPLATES.md` (commit the `[~]` mark early).
+- **Astro escapes `&` in rendered text** (volt): the title ships
+  `<title>Volt — Travel &amp; Lifestyle Blog</title>` and the meta
+  description too — the export's only two `&amp;` — where the React
+  index.html keeps a raw `&`. Needle with `&amp;`.
+- **One title, two encodings** (volt): a post title with an apostrophe
+  ships as `&#39;` in the h3 TEXT but raw `'` in the `img alt`
+  attribute, so `count(title)` is 1+1, not 2 — measure each surface
+  before asserting.
+- **Island `<link rel="preload">` ships INLINE, right before that
+  island's markup** (volt: 2 sidebar preloads at body offsets 6k/11k,
+  the 3 carousel preloads just before them) — never assume they sit in
+  `<head>`; measure the merged document-order seed list.
+- **Unused `@theme` steps are pruned from the built CSS** (volt:
+  `--color-primary-50/100/…/900` are absent, only the used 500/600/700
+  + brand survive) — assert the used declarations, or declare
+  `@theme static` when a test must see an unused token (makerly).
+- **React island SSR inserts `<!-- -->` between adjacent text nodes**
+  (volt's credit line ships `by <!-- -->Volt` ×2) — assert what
+  actually ships, not the JSX source's plain text.
+- **The export carries one `<style>`** = Astro's
+  `astro-island,astro-slot,astro-static-slot{display:contents}` rule,
+  emitted immediately before the first `<astro-island>` (plus the 2
+  inline scripts: island loader + hydration bootstrap).
+- **Static `.astro` buttons/links: compute the class merge with `cn()`
+  in the frontmatter** (the real shared tailwind-merge) instead of
+  hand-writing the resolved string — see `BlogCard.astro`'s
+  `readMoreClass`, which reproduces the shared ButtonLink outline/md
+  base + the reference's overrides exactly.
+- **`md:flex-row` is a substring of `md:flex-row-reverse`** — assert
+  the longer needle (and `flex-col-reverse`) rather than the bare
+  prefix when counting reversed cards.
+- **Extracting lucide geometry:** the `__iconData` object literal ends
+  with `};` on its own line — a regex ending at `}\n` silently misses
+  it (`NO iconData`); match `(\{[\s\S]*?\});` and follow any
+  re-export shim (see the check-circle-2 note below).
+- If an app ships a fixed sidebar (`w-1/4` rail + `lg:ml-[25%]` main),
+  the desktop copy and the mobile drawer are TWO renders of one island
+  component (volt `SidebarContent`) — count every needle ×2 (h1, form,
+  nav, credit) and remember the drawer lives INSIDE the `MobileNav`
+  island, so it is not a fourth `<astro-island>`.
 - **Never spell the source design's name inside `apps/*` — not even in a
   negative assertion** (gazette): an `expect(...).not.toContain('<source>')`
   line in `build-output.test.ts` put the string under the app tree and

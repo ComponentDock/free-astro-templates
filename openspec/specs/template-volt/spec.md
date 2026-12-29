@@ -352,42 +352,55 @@ executed red before the implementation exists, and all four gates
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes (219 passed / 0 failed)
-- [ ] `apps/volt` created with package `@free-astro-templates/volt`
-- [ ] TDD: tests written first and the RED state executed before the
-      implementation (`npx vitest run apps/volt` → unresolved
-      `./SidebarContent` / `./MobileNav` / `./FeaturedCard` / `../data`
-      imports), then implementation → green (5 files)
-- [ ] 100% coverage lines/functions/branches/statements on instrumented
+- [x] `npm run spec:validate` passes (219 passed / 0 failed)
+- [x] `apps/volt` created with package `@free-astro-templates/volt`
+- [x] TDD: tests written first and the RED state executed before the
+      implementation (`npx vitest run apps/volt` → 4 test files failed
+      on unresolved `./SidebarContent` / `./MobileNav` /
+      `./FeaturedCard` / `../data` imports), then implementation →
+      green (5 files, 19/19 tests)
+- [x] 100% coverage lines/functions/branches/statements on instrumented
       files (islands + data; `.astro` excluded per docs/verification.md
-      and verified by the build-output test)
-- [ ] Design tokens in `@theme`: primary scale `#0028ff … #001470`
-      (primary-600 `#0028ff`), brand `#0028ff`, ink `#000000`, body
-      `#6c757d`, meta `#bfbfbf`, section `#f8f9fa`; Poppins +
-      Abril Fatface via Google Fonts; shared indigo `#4f46e5` absent
+      and verified by the build-output test) — gate measured
+      11062/11062 stmts, 4510/4510 branches, 4623/4623 funcs,
+      10208/10208 lines, 814/814 files fully covered; volt scoped:
+      4 files 100% ×4 (49 stmts / 15 branches / 18 funcs / 41 lines)
+- [x] Design tokens in `@theme`: primary scale `#0028ff … #001470`
+      (primary-600 `#0028ff`, primary-500 `#0f3aff`, primary-700
+      `#0020cc` — only the used steps survive the build), brand
+      `#0028ff`, ink `#000000`, body `#6c757d`, meta `#bfbfbf`,
+      section `#f8f9fa`; Poppins + Abril Fatface via one Google Fonts
+      `<link>`; shared indigo `#4f46e5`/`#6366f1` and `Inter` absent
       from the built CSS
-- [ ] Section layout matches the original 1:1 (fixed `w-1/4` sidebar,
-      `lg:ml-[25%]` main/footer, 12-column grid: featured `col-span-4`,
-      wide pair `col-span-8`, nine `col-span-4` verticals)
-- [ ] Featured carousel: 3 slides, prev/next wrap-around, 5 s
-      autoplay, inactive slides `aria-hidden`, solid-blue content block
-- [ ] Card hover flip to `#0028ff` (pure CSS) with the 70% image
-      overlay and scale-up; reversed wide card + one reversed vertical
-      card
-- [ ] Newsletter submit → `role="status"` confirmation replacing the
-      form, in BOTH sidebar instances (desktop + drawer)
-- [ ] Mobile drawer: `role="region"` "Mobile navigation",
+- [x] Section layout matches the original 1:1 (fixed `w-1/4` aside,
+      `lg:ml-[25%]` main/footer, `lg:grid-cols-12`: featured
+      `lg:col-span-4`, wide pair `lg:col-span-8`, nine `lg:col-span-4`
+      verticals; second wide card `md:flex-row-reverse` +
+      `md:items-end md:text-right`, fifth vertical `flex-col-reverse`)
+- [x] Featured carousel: 3 slides, prev/next wrap-around, 5 s
+      autoplay, inactive slides `aria-hidden` (1 `aria-hidden="false"`
+      for the active slide), solid-blue content block
+- [x] Card hover flip to `#0028ff` (pure CSS) with the 70% image
+      overlay and scale-up (11 cards)
+- [x] Newsletter submit → `role="status"` confirmation replacing the
+      form, in BOTH sidebar instances (desktop + drawer) — collapsed in
+      the export, asserted in the island tests
+- [x] Mobile drawer: `role="region"` "Mobile navigation",
       `-translate-x-full` ↔ `translate-x-0`, toggle label/`aria-expanded`
       swap
-- [ ] Placeholder images via `picsum.photos/seed/volt-<n>/<w>/<h>`;
-      no assets copied
-- [ ] Exactly THREE `client:load` islands (SidebarContent,
-      MobileNav, FeaturedCard); all other bands static `.astro`
-- [ ] Anchor hygiene: 0 `href="#"`, 0 `href="/"`, `#top` present on
-      the root wrapper
-- [ ] After the green gate: TEMPLATES.md Ionize (lines 267 + 1794,
-      same demo URL) `[~]` → `[x]` + README status regenerated +
-      PIPELINE record
-- [ ] No references to ColorLib (name, domain or URL) or the source
+- [x] Placeholder images via `picsum.photos/seed/volt-<n>/<w>/<h>`
+      (16 `<img>`, 15 unique seeds, 5 island preloads in document
+      order); no assets copied; `loading="lazy"` 0
+- [x] Exactly THREE `client:load` islands (SidebarContent, MobileNav,
+      FeaturedCard), 3 `<astro-island>` elements each `props="{}"`;
+      all other bands static `.astro` (55 svgs, 0 `<script src>`,
+      2 inline scripts)
+- [x] Anchor hygiene: 0 `href="#"`, 0 `href="/"`, all 48 internal
+      links target `#top` (present on the root wrapper)
+- [x] After the green gate: TEMPLATES.md Ionize (lines 267 + 1794,
+      same demo URL) `[~]` → `[x]` + README status (total 2928 · done
+      511 · wip 0 · todo 2417) + PIPELINE record
+- [x] No references to ColorLib (name, domain or URL) or the source
       template name in any app file or filename — provenance stays in
-      this spec, TEMPLATES.md and the commit text
+      this spec, TEMPLATES.md and the commit text (sweeps: 0/0 in
+      content + filenames, 0 in dist)
