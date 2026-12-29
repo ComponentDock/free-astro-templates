@@ -1,0 +1,12 @@
+---
+/**
+ * WidgetTitle — the serif h2 used by every sidebar widget (ported
+ * from the reference's shared widget heading).
+ */
+interface Props {
+  title: string
+}
+const { title } = Astro.props
+---
+
+<h2 class="font-serif text-2xl font-bold text-ink">{title}</h2>

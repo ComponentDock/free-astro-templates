@@ -1,0 +1,86 @@
+---
+/**
+ * Footer — static band: Instagram strip (avatar block + six square
+ * tiles), wordmark + socials row, copyright bar, and the Component
+ * Dock credit line. No JS.
+ */
+import {
+  brandName,
+  brandPaths,
+  componentDockName,
+  componentDockUrl,
+  footerCopyright,
+  instagramFollowers,
+  instagramHandle,
+  instagramHeading,
+  instagramTiles,
+  imgUrl,
+  socialLabels,
+  socialLinks,
+} from '../data'
+
+const year = new Date().getFullYear()
+---
+
+<footer id="footer" class="bg-soft">
+  <!-- Instagram strip -->
+  <section aria-label={instagramHeading} class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+    <div class="flex items-center justify-center gap-3">
+      <img
+        src={imgUrl('savor-avatar', 60, 60)}
+        alt=""
+        loading="lazy"
+        class="h-[60px] w-[60px] rounded-full object-cover"
+      />
+      <div>
+        <h2 class="font-serif text-lg font-bold text-ink">{instagramHandle}</h2>
+        <p class="text-xs font-bold uppercase tracking-[2px] text-meta">{instagramFollowers}</p>
+      </div>
+    </div>
+    <div class="mt-6 grid grid-cols-3 gap-1 md:grid-cols-6">
+      {instagramTiles.map((seed) => (
+        <img
+          src={imgUrl(seed, 300, 305)}
+          alt=""
+          loading="lazy"
+          class="aspect-square w-full object-cover"
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- Footer text: wordmark + social -->
+  <div class="mx-auto max-w-6xl px-4 py-12 text-center sm:px-6">
+    <a href="#home" class="inline-block">
+      <h2 class="font-serif text-4xl font-bold italic text-ink transition-colors hover:text-primary">
+        {brandName}
+      </h2>
+    </a>
+    <div class="mt-5 flex items-center justify-center gap-5">
+      {socialLinks.map((name) => (
+        <a
+          href="#home"
+          aria-label={socialLabels[name]}
+          class="text-meta transition-colors hover:text-primary"
+        >
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
+            <path d={brandPaths[name]} />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Copyright bar -->
+  <div class="border-t border-line">
+    <p class="mx-auto max-w-6xl px-4 py-5 text-center text-sm text-meta">
+      {`© ${year} ${brandName}. ${footerCopyright}`}
+    </p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href={componentDockUrl} class="underline underline-offset-4">
+      {componentDockName}
+    </a>
+  </div>
+</footer>

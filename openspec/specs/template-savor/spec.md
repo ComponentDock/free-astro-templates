@@ -65,11 +65,10 @@ Geometry: square corners everywhere except the two circular hero arrows
   add a footer row with category + Share2 icon; centered Load More on
   `bg-chip`) + sidebar (`#about` About Me: 160px circle photo + italic
   serif blurb; Follow: 6 icons; Featured Posts: large + 4-item list;
-  Categories: 4 links with counts; `#subscribe` Subscribe: email form) ·
-  5. Footer (`#footer`: Instagram strip — 60px avatar + `@savorblog`
-  + followers + 6 square tiles `grid-cols-3 md:grid-cols-6`; wordmark +
-  6 socials; `© <year> Savor. All rights reserved.` bar; Component Dock
-  credit line).
+  Categories: 4 links with counts; `#subscribe` Subscribe: email form) · 5. Footer (`#footer`: Instagram strip — 60px avatar + `@savorblog`
+  - followers + 6 square tiles `grid-cols-3 md:grid-cols-6`; wordmark +
+    6 socials; `© <year> Savor. All rights reserved.` bar; Component Dock
+    credit line).
 - **Nav anchors normalized to real section ids** (the source links to
   inner pages this recreation does not ship): Home → `#home`, Recipes →
   `#blog`, Dinner → `#categories`, Desserts → `#categories`; dropdown:
@@ -105,9 +104,9 @@ wordmark and social icons.
   the left, hidden from `lg` up
 - **AND `nav[aria-label="Primary"]` SHALL list Home, Recipes, Dinner,
   Desserts and Pages in uppercase `text-[13px] font-bold
-  tracking-[1px]`, hidden below `lg`
+tracking-[1px]`, hidden below `lg`
 - **AND the Pages item SHALL be a button (`aria-label="Toggle pages
-  dropdown"`, `aria-expanded="false"` in the export) that toggles a
+dropdown"`, `aria-expanded="false"` in the export) that toggles a
   dropdown of five sub-links (Categories Grid, Categories List, Single
   Post, About, Contact) pointing at real section ids
 - **AND `form[role="search"]` SHALL show a search input

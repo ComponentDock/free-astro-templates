@@ -1,0 +1,30 @@
+---
+/**
+ * CategoryTiles — static band: four square category tiles with a CSS
+ * hover reveal (name + post count over `bg-black/40`, photo scales).
+ * The reference links each tile to its category page; this single-page
+ * recreation points them at the blog feed instead (no dead anchors).
+ */
+import { categories, categoriesLabel, imgUrl } from '../data'
+---
+
+<section id="categories" aria-label={categoriesLabel} class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+    {categories.map((category) => (
+      <a href="#blog" class="group relative block aspect-square overflow-hidden">
+        <img
+          src={imgUrl(category.seed, 400, 400)}
+          alt=""
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <h2 class="font-serif text-2xl font-bold text-white">{category.name}</h2>
+          <p class="mt-1 text-xs font-bold uppercase tracking-[2px] text-white/80">
+            {category.posts}
+          </p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

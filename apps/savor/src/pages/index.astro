@@ -1,0 +1,57 @@
+---
+/**
+ * Page shell — Nunito Sans + Unna via one Google Fonts link (the
+ * reference's two families), the static document title and the section
+ * composition. Exactly THREE React islands ship, all `client:load`:
+ * `Header` (Pages dropdown + mobile menu + search suppression),
+ * `HeroSlider` (prev/next carousel) and `Subscribe` (mounted inside
+ * the static sidebar). CategoryTiles, BlogGrid, Sidebar and Footer are
+ * static `.astro` — the reference wires no other JS (hover states are
+ * pure CSS), so islanding them would ship JS the design does not need.
+ *
+ * Anchor targets: hero `#home`, category tiles `#categories`, feed
+ * `#blog`, sidebar About `#about`, sidebar Subscribe `#subscribe`,
+ * footer `#footer` — every nav link resolves to one of these.
+ */
+import '../styles/global.css'
+import Header from '../components/Header'
+import HeroSlider from '../components/HeroSlider'
+import CategoryTiles from '../components/CategoryTiles.astro'
+import BlogGrid from '../components/BlogGrid.astro'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Savor — Food Magazine Blog'
+const description =
+  'Savor — a food magazine blog template with a hero slider, category tiles, a mixed-variant blog feed with sidebar widgets, an Instagram strip and a social footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Unna:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-body">
+    <Header client:load />
+    <main>
+      <HeroSlider client:load />
+      <CategoryTiles />
+      <div class="mx-auto grid max-w-6xl gap-14 px-4 pb-20 sm:px-6 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <BlogGrid />
+        </div>
+        <Sidebar />
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

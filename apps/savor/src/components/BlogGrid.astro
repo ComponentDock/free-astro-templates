@@ -1,0 +1,102 @@
+---
+/**
+ * BlogGrid — static band: six post cards in three variants (standard
+ * photo card with a category + share footer row, plain bordered text
+ * card, small thumbnail card) plus the centered Load More button.
+ * No JS: hover states are pure CSS.
+ */
+import { blogLabel, blogPosts, imgUrl, loadMoreLabel, shareLabel } from '../data'
+---
+
+<section id="blog" aria-label={blogLabel}>
+  <div class="grid gap-10 sm:grid-cols-2">
+    {blogPosts.map((post) => {
+      if (post.variant === 'plain') {
+        return (
+          <article class="border border-line p-6">
+            <p class="text-xs font-bold uppercase tracking-[2px] text-primary">{post.date}</p>
+            <h3 class="mt-1 font-serif text-xl font-bold leading-snug text-ink transition-colors hover:text-primary">
+              {post.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed">{post.excerpt}</p>
+            <p class="mt-3 text-xs font-bold uppercase tracking-[2px] text-meta">{post.byline}</p>
+          </article>
+        )
+      }
+      if (post.variant === 'small') {
+        return (
+          <article class="flex items-start gap-4">
+            <img
+              src={imgUrl(post.seed, 220, 220)}
+              alt=""
+              loading="lazy"
+              class="h-[110px] w-[110px] shrink-0 object-cover"
+            />
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[2px] text-primary">{post.date}</p>
+              <h3 class="mt-1 font-serif text-lg font-bold leading-snug text-ink transition-colors hover:text-primary">
+                {post.title}
+              </h3>
+              <p class="mt-1 text-sm leading-relaxed line-clamp-2">{post.excerpt}</p>
+              <p class="mt-2 text-xs font-bold uppercase tracking-[2px] text-meta">{post.byline}</p>
+            </div>
+          </article>
+        )
+      }
+      return (
+        <article class="group">
+          <img
+            src={imgUrl(post.seed, 600, 420)}
+            alt=""
+            loading="lazy"
+            class="h-56 w-full object-cover"
+          />
+          <div class="pt-5">
+            <p class="text-xs font-bold uppercase tracking-[2px] text-primary">{post.date}</p>
+            <h3 class="mt-1 font-serif text-xl font-bold leading-snug text-ink transition-colors hover:text-primary">
+              {post.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed">{post.excerpt}</p>
+            <p class="mt-3 text-xs font-bold uppercase tracking-[2px] text-meta">{post.byline}</p>
+            <div class="mt-4 flex items-center justify-between border-t border-line pt-4">
+              <span class="text-xs font-bold uppercase tracking-[2px] text-meta">
+                {post.category}
+              </span>
+              <a
+                href="#home"
+                aria-label={shareLabel}
+                class="text-meta transition-colors hover:text-primary"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      )
+    })}
+  </div>
+
+  <div class="mt-14 text-center">
+    <button
+      type="button"
+      class="bg-chip px-8 py-3 text-sm font-bold uppercase tracking-[1px] text-ink transition-colors hover:bg-primary hover:text-white sm:px-[125px]"
+    >
+      {loadMoreLabel}
+    </button>
+  </div>
+</section>
