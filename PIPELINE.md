@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 216 (2026-12-29). Iteration 0 = bootstrap (reference port
+- **Iteration:** 217 (2026-12-29). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -108,18 +108,169 @@
   iteration 210 = `apps/pixelpress`; iteration 211 = `apps/nomad`;
   iteration 212 = `apps/roam`; iteration 213 = `apps/flamingo`;
   iteration 214 = `apps/feast`; iteration 215 = `apps/crumb`;
-  iteration 216 = `apps/savor`.
-- **Current template:** `apps/savor` — DONE and marked `[x]` in
-  TEMPLATES.md (Foodeiblog rows lines 265 under Blog AND 1864 — one
-  demo URL `componentdock-demo-savor.surge.sh`, so BOTH copies flipped
-  this run; Flavor 6 at line 1863 shares that demo URL and was already
-  `[x]`).
-- **Next up (first `- [ ]`s):** 1. **Hikers** →
-  `trailhead` (componentdock-demo-trailhead.surge.sh; line 266), 2.
-  **Ionize** → `volt` (componentdock-demo-volt.surge.sh; line 267), 3.
-  **Juli** → `saffron` (componentdock-demo-saffron.surge.sh; line 268) —
+  iteration 216 = `apps/savor`; iteration 217 = `apps/trailhead`.
+- **Current template:** `apps/trailhead` — DONE and marked `[x]` in
+  TEMPLATES.md (Hikers row line 266 under Blog — ONE copy; its
+  `componentdock-demo-trailhead.surge.sh` URL appears nowhere else).
+- **Next up (first `- [ ]`s):** 1. **Ionize** →
+  `volt` (componentdock-demo-volt.surge.sh; line 267), 2.
+  **Juli** → `saffron` (componentdock-demo-saffron.surge.sh; line 268), 3.
+  **Katt** → `zine` (componentdock-demo-zine.surge.sh; line 269) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-29, iteration 217 — `apps/trailhead`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, ≈63 min (21:08 → 22:10:39;
+vitest `Start 22:01:04`, `Duration 573.68s`) on the final formatted
+tree; ONE attempt — no gate failure this run (Prettier `--write` on the
+app + spec, the post-Prettier rebuild and the scoped re-run were done
+BEFORE the gate; no mid-gate source edits — the TEMPLATES/README
+bookkeeping below is markdown only and no gate step reads it).
+
+- `astro check`: **218 app workspaces × 0 errors / 0 warnings / 0
+  hints** (every polled `Result (N files)` block clean; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check; the `&&` chain
+  reached lint, so no workspace failed). Standalone scoped check before
+  the gate: trailhead `Result (19 files)` 0/0/0.
+- `eslint .`: exit 0 (the chain continued straight to build).
+- `npm run build`: exit 0, **218 apps built** (218 `dist/index.html` on
+  disk); trailhead `dist/index.html` **46,998 B** (built 21:59 during
+  the gate's build step).
+- `npx vitest run`: **943 files, 4781/4781 passed**, coverage **100%**
+  — 11013/11013 stmts, 4495/4495 branches, 4605/4605 funcs,
+  10167/10167 lines, **810 files fully covered**, 1 empty file skipped;
+  trailhead scoped re-run on the final tree: 5 files, **31/31 tests**
+  (data 9 + Header 6 + HeroSlider 4 + Subscribe 4 + build-output 8),
+  4 instrumented files 100% ×4 — 71/71 lines; the build-output suite
+  passed on the first execution of the final file, every needle
+  pre-measured with the scratch `_census.mjs` against the real `dist/`.
+
+Scoped extras: `npx openspec validate --specs` = **218 passed / 0
+failed**; `npx prettier --check apps/trailhead
+openspec/specs/template-trailhead TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` / 0 source-template word (content +
+filenames under `apps/trailhead/`, excl. node_modules/dist/.astro) and
+0 in `apps/trailhead/dist/index.html` (`colorlib|hikers|surge|free-react`;
+the build-output test assembles both words at runtime as
+`['col','or','lib'].join('')` and `['hik','ers'].join('')` per
+docs/verification.md), lockfile registers the workspace (`grep -c
+'"apps/trailhead"' package-lock.json` = 2).
+
+**TDD red was executed this run**: tests were authored first, `npx
+vitest run apps/trailhead` was run BEFORE any implementation file
+existed and failed 4/4 files on unresolved `./Header` / `./HeroSlider` /
+`./Subscribe` / `../data` imports, then the implementation turned them
+green (the build-output test was authored after the build, since its
+needles are measured against the real export). Two needle/impl fixes
+during development, all before the gate: the hero `<img>` order test
+(photo, avatar per slide) and `md:grid-cols-12` ×2 (retro + footer
+grid); plus `id="featured"` added to the strip so every nav target id
+exists.
+
+**Template (iteration 217):** `apps/trailhead` ← ColorLib "Hikers" (the
+design source; the single TEMPLATES row is Hikers line 266 under Blog —
+its demo URL appears nowhere else) ← React reference
+`free-react-templates/apps/trailhead`. Spec-first:
+`openspec/specs/template-trailhead/spec.md` committed alone (`9f492c5`,
+**10 requirements / 14 scenarios / 16-item checklist**; `npx openspec
+validate --specs` = **218 passed / 0 failed**) before any
+implementation; the checklist was ticked 16/16 after the green gate.
+Port: static `.astro` bands (**`FeaturedStrip.astro`** — `rounded
+border border-soft p-4` box, `md:grid-cols-3`, 110px rounded thumbs
+fading on hover, chip + serif title —, **`RetroLayout.astro`**
+`#highlights` — `md:grid-cols-12`: left `col-span-5` one 400px tall
+card, right `col-span-7` one 300px medium + two 220px cards in
+`sm:grid-cols-2`, each with a `from-black/80` bottom scrim, chip, white
+serif title, `text-white/50` date —, **`PopularPosts.astro`** `#popular`
+— h2 + `lg:grid-cols-2`: large card with 30px avatar byline + excerpt,
+three compact rows (`order-1` text / `order-2` 150×120 thumb fading on
+hover) —, **`CategoryColumns.astro`** `#categories` —
+`md:grid-cols-2 xl:grid-cols-4`, Sports/Travel/Lifestyle/Nature: h2 +
+grey View All pill + large card + three 100×70 rows —, **`Footer.astro`**
+`#footer` — About + Quick Menu two columns + the `Subscribe` island slot
+- Connect bar (heading + 5 social circles + 300×120 photo + copyright
+  and the Component Dock credit link) + "More templates at Component
+  Dock" line, all via **`Chip.astro`** and **`BrandIcon.astro`** (5
+  brand paths from `data.brandPaths`)) + **exactly THREE React islands,
+  all `client:load`: `Header`** (logo + 5 social circles + burger
+  `aria-expanded`; centered `nav[aria-label="Primary"]` with the
+  Inspiration button dropdown — `border-t-2 border-primary`, closes on
+  sub-link —; the SSR'd slide-in drawer `role="dialog"` `aria-label=
+  "Mobile menu"` with close control, nav + sub-links + socials, every
+  link closes it) · **`HeroSlider`** (`#home`, 2 stacked 1600×800
+  photos 420/560px with `bg-black/60` scrim, `duration-700` block/hidden
+  swap, chip + white serif title + 30px avatar byline, 50px circular
+  prev/next wrap-around) · **`Subscribe`** (mounted in the static
+  footer column; submit prevents navigation and appends
+  `role="status"` "Thanks for subscribing!" UNDER the still-mounted
+  form — the reference's behaviour; `type="email" required` + `sr-only`
+  label). Nav anchors normalized to real section ids: Homepage →
+  `#home`, Lifestyle → `#popular`, Technology → `#featured`, Latest →
+  `#categories`, Inspiration + its 4 sub-links → `#highlights`, all
+  content/footer/social links → `#home`; section ids `home featured
+  highlights popular categories footer`; 0 `href="#"` / 0 `href="/"`.
+  Tokens `@theme`: primary `#2f89fc` (+ scale … `#093a78`), ink `#000`,
+  body `#808080`, entry `#666666`, meta `#b3b3b3`, soft `#edf0f5`,
+  faint `#d9d9d9`, fainter `#bfbfbf`, nature `#28a745`, travel
+  `#dc3545`, lifestyle `#ffc107`, sports `#007bff`, footer `#333333`,
+  footer-link `#999999`, footer-text `#737373`; Muli 300/400/700/900
+  via one Google Fonts link; base layer paints `body` white / `#808080`
+  weight 300; 33 seeded picsum refs (33 `<img>`, 0 `loading="lazy"` —
+  the reference ships none, 4 `rel="preload"` island hero images).
+
+Build-output facts (asserted vs. the real `dist/`): title `Trailhead —
+Hiking Blog`; the meta description names the Astro stack;
+`<body class="min-h-screen bg-white font-sans text-body">`; landmarks
+header ×1 / main ×1 / footer ×1 / nav ×2 (island Primary + SSR'd
+drawer), section ×5 (hero, featured, highlights, popular, categories),
+article ×0 / aside ×0, **h1 ×0** (the reference ships none), h2 ×7 /
+h3 ×16 / h4–h6 ×0, form ×1 / input ×1 / button ×6 (burger, dropdown
+toggle, prev, next, drawer close, subscribe), `<ul>` ×3 / `</li>` ×17,
+`</p>` ×26, 2 inline `<script>` + 1 `<style>`, 0 `<script src>`,
+`localStorage` ×0, `undefined` ×0; exactly THREE `<astro-island>`
+`client="load"` `props="{}"` opts `{"name":"Header|HeroSlider|Subscribe"}`
+×1 each with collapsed SSR state (`aria-expanded="false"` ×2,
+`role="dialog"` ×1 with `aria-label="Mobile menu"`/`"Close menu"`
+×1 each, `role="status"` ×0, `Thanks for subscribing!` ×0, `shadow-lg`
+×0, `w-44` ×0, `required` ×1, `type="email"` ×1, `sr-only` ×1); seeds
+in document order = 4 island preloads (hero-1, hero-1-avatar, hero-2,
+hero-2-avatar) + the same 4 island `<img>`s + feat 1–3, retro 1–4,
+popular-1 + avatar, popular-2…4, sports/travel/lifestyle/nature 1–4
+each, footer (37 refs / 33 unique; `<img>` ×33); anchors `#home` ×57,
+`#highlights` ×5, `#popular`/`#featured`/`#categories` ×2 each, 0
+`href="#"`, 0 `href="/"`, every target id present; the exact
+**24-entry aria-label profile** in document order (header socials ×5,
+Toggle menu, Primary, Mobile menu, Close menu, Mobile, drawer socials
+×5, Featured stories, Previous slide, Next slide, Featured posts, Photo
+highlights, Categories, footer socials ×5); geometry **20 `<svg>` / 20
+`viewBox="0 0 24 24"` / 15 `fill="currentColor"` (15 brand glyphs: 5
+header + 5 drawer + 5 footer) / 5 `fill="none"` + 5 `stroke-width="2"`
++ 5 `xmlns` (island lucide: Menu, ChevronDown, X, the two hero
+chevrons) / 23 `<path>` / 0 `<circle>` / 0 `<rect>`,
+`aria-hidden="true"` ×26 (20 svgs + 2 hero scrims + 4 retro gradients);
+entities `&amp;` 0, `&#39;` 0, `&quot;` ×18 (three islands' opts JSON),
+`©` ×1 / `&copy;` 0, `—` ×5, `&ndash;` ×5 (static bylines — the
+islands render the en-dash character); external hosts exactly
+fonts.googleapis.com (×2), fonts.gstatic.com, picsum.photos (×37),
+www.w3.org (×5), www.componentdock.com (×2); built CSS carries
+`--color-primary:#2f89fc`, `--color-ink:#000`, `--color-body:gray`
+(#808080 minified to the keyword), `--color-footer:#333`,
+`--color-nature:#28a745`…`--color-sports:#007bff`,
+`--font-sans:"Muli"`, `Inter` 0, `#6366f1` 0, `:where(.dark` 0 (no
+dark mode).
+
+**Commits pushed (origin/main):** `48cfe0d` claim → `9f492c5` spec →
+`cd1fb23` feat (implementation + `package-lock.json`) → bookkeeping
+(TEMPLATES.md `[~]` → `[x]`, README status total 2928 · done 509 ·
+wip 0 · todo 2419, PIPELINE current state + this gates section, spec
+checklist 16/16).
+
+**PIPELINE top-3 backlog:** 1. Ionize → `volt` (267), 2. Juli →
+`saffron` (268), 3. Katt → `zine` (269). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime (rules live in README/docs).
 
 ## Last gates (measured 2026-12-29, iteration 216 — `apps/savor`)
 

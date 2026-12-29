@@ -367,37 +367,50 @@ run build`) run for real on the final tree before every push.
 
 ## Verification checklist
 
-- [x] `npm run spec:validate` passes
+- [x] `npm run spec:validate` passes (218 passed / 0 failed)
 - [x] `apps/trailhead` created with package `@free-astro-templates/trailhead`
-- [ ] TDD: tests written first (red), then implementation (green)
-- [ ] 100% coverage lines/functions/branches/statements on instrumented
+- [x] TDD: tests written first and the RED state executed before the
+      implementation (`npx vitest run apps/trailhead` → 4 test files
+      failed on unresolved `./Header` / `./HeroSlider` / `./Subscribe` /
+      `../data` imports), then implementation → green (5 files, 31/31
+      tests)
+- [x] 100% coverage lines/functions/branches/statements on instrumented
       files (islands + data; `.astro` excluded per docs/verification.md
-      and verified by the build-output test)
-- [ ] Design tokens in `@theme`: primary scale `#2f89fc … #093a78`
+      and verified by the build-output test) — gate measured
+      11013/11013 stmts, 4495/4495 branches, 4605/4605 funcs,
+      10167/10167 lines, 810/810 files fully covered; trailhead scoped:
+      4 files 100% ×4 (71 lines)
+- [x] Design tokens in `@theme`: primary scale `#2f89fc … #093a78`
       (primary-500 `#2f89fc`), ink `#000000`, body `#808080`, entry
       `#666666`, meta `#b3b3b3`, soft `#edf0f5`, faint `#d9d9d9`,
       fainter `#bfbfbf`, nature `#28a745`, travel `#dc3545`, lifestyle
       `#ffc107`, sports `#007bff`, footer `#333333`, footer-link
       `#999999`, footer-text `#737373`; Muli via Google Fonts
-- [ ] Section order matches the original 1:1 (see Design reference)
-- [ ] Hero slider with slide switching and accessible controls
+- [x] Section order matches the original 1:1 (see Design reference)
+      — build-output asserts the id order home → featured → highlights →
+      popular → categories → footer
+- [x] Hero slider with slide switching and accessible controls
       (aria-labels); overlay + chip + white serif title + avatar byline
-- [ ] Category chips colored per category, uppercase, letter-spaced,
-      radius 4px
-- [ ] Retro layout cards with gradient overlays and bottom-left titles;
-      hentry radius 4px
-- [ ] Radii: 4px on chips/cards; 50% circles only for social icons,
-      author avatars, and slider arrows
-- [ ] Footer `#333333` with white headings, two quick-menu columns,
+- [x] Category chips colored per category, uppercase, letter-spaced,
+      radius 4px (29 `tracking-[0.2em]` chips in the export)
+- [x] Retro layout cards with gradient overlays and bottom-left titles;
+      hentry radius 4px (4 `bg-gradient-to-t` / `from-black/80` scrims)
+- [x] Radii: 4px on chips/cards; 50% circles only for social icons,
+      author avatars, and slider arrows (`rounded-full` ×20 = 15 socials + 3 avatars + 2 arrows)
+- [x] Footer `#333333` with white headings, two quick-menu columns,
       Subscribe island (prevented default + status confirmation), 5
       social icons, Component Dock credit
-- [ ] Placeholder images via `picsum.photos/seed/trailhead-<n>/<w>/<h>`;
-      no assets copied; brand glyphs as inline SVG
-- [ ] Exactly THREE `client:load` islands (Header, HeroSlider,
+- [x] Placeholder images via `picsum.photos/seed/trailhead-<n>/<w>/<h>`;
+      no assets copied; brand glyphs as inline SVG (33 images, 33
+      unique seeds, 4 island preloads)
+- [x] Exactly THREE `client:load` islands (Header, HeroSlider,
       Subscribe); all other bands static `.astro`
-- [ ] Anchor hygiene: 0 `href="#"`, 0 `href="/"`, every target id present
-- [ ] After the green gate: TEMPLATES.md Hikers (line 266) `[~]` →
-      `[x]` + README status + PIPELINE record
-- [ ] No references to ColorLib (name, domain or URL) or the source
+- [x] Anchor hygiene: 0 `href="#"`, 0 `href="/"`, every target id
+      present (57× #home, 5× #highlights, 2× each #popular #featured
+      #categories)
+- [x] After the green gate: TEMPLATES.md Hikers (line 266) `[~]` →
+      `[x]` + README status (total 2928 · done 509 · wip 0 · todo 2419) + PIPELINE record
+- [x] No references to ColorLib (name, domain or URL) or the source
       template name in any app file or filename — provenance stays in
-      this spec, TEMPLATES.md and the commit text
+      this spec, TEMPLATES.md and the commit text (sweeps: 0/0 in
+      content + filenames, 0 in dist)
