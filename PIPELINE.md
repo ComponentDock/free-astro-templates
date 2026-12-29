@@ -105,18 +105,170 @@
   iteration 205 = `apps/chronicle`; iteration 206 = `apps/ledger`;
   iteration 207 = `apps/rivulet`; iteration 208 = `apps/glossy`;
   iteration 209 = `apps/herald`;
-  iteration 210 = `apps/pixelpress`; iteration 211 = `apps/nomad`.
-- **Current template:** `apps/nomad` — DONE and marked `[x]` in
-  TEMPLATES.md (Explore appears three times — lines 260 under Blog, 392
-  and 2475 — same demo URL, ROW-MULTI: all three rows `[x]`, grouped by
+  iteration 210 = `apps/pixelpress`; iteration 211 = `apps/nomad`;
+  iteration 212 = `apps/roam`.
+- **Current template:** `apps/roam` — DONE and marked `[x]` in
+  TEMPLATES.md (Fantasy appears twice — lines 261 under Blog and 3066
+  under Travel — same demo URL, ROW-MULTI: both rows `[x]`, grouped by
   demo URL).
-- **Next up (first `- [ ]`s):** 1. **Fantasy** →
-  `roam` (componentdock-demo-roam.surge.sh; line 261), 2.
-  **Fantom** → `flamingo`
-  (componentdock-demo-flamingo.surge.sh; line 262), 3. **Foodblog** →
-  `feast` (componentdock-demo-feast.surge.sh; line 263) —
+- **Next up (first `- [ ]`s):** 1. **Fantom** →
+  `flamingo` (componentdock-demo-flamingo.surge.sh; line 262), 2.
+  **Foodblog** → `feast`
+  (componentdock-demo-feast.surge.sh; line 263), 3. **Foode** →
+  `crumb` (componentdock-demo-crumb.surge.sh; line 264) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-29, iteration 212 — `apps/roam`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+04:50:53 → 05:43:41 = **52.8 min** (3,168 s; vitest
+`Duration 565.24s`); ONE attempt on the final tree (Prettier
+`--write apps/roam openspec/specs/template-roam` reformatted 5 `.astro`
+files + 2 test files → the app was rebuilt, the full needle census
+re-run against the new export — byte-identical counts — and the scoped
+suite re-run green before the gate; no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only, no gate step reads them):
+
+- `astro check`: **213 apps × 0 errors / 0 warnings / 0 hints** (213
+  `Result (N files)` blocks, 0 non-zero diagnostics in the whole log).
+  Standalone scoped check before the gate: roam `Result (21 files)`
+  0/0/0; inside the gate roam reported `Result (22 files)` 0/0/0 at
+  05:13:01; `packages/ui` `tsc --noEmit` clean in the same workspaces
+  check.
+- `eslint .`: exit 0, no diagnostics (the chain continued straight to
+  build; 0 `problem` matches in the log).
+- `npm run build`: exit 0, **213 apps built** (213 `1 page(s) built`),
+  roam built inside the gate at 05:31:15 → `dist/index.html` 55,816 B
+  (the same size as the pre-gate build).
+- `npx vitest run`: **919 files, 4642/4642 passed**, coverage
+  **100%** — 10653/10653 stmts, 4422/4422 branches, 4502/4502 funcs,
+  9829/9829 lines ("No files with missing coverage", **791 files fully
+  covered**); roam scoped re-run on the final tree: 6 files,
+  **32/32 tests**, 5 instrumented files 100% ×4 — 72/72 stmts, 22/22
+  branches, 25/25 funcs, 67/67 lines; 32 tests = data 8 + Navbar 3 +
+  Hero 5 + Newsletter 5 + BackToTop 3 + build-output 8, the
+  build-output suite green on the first execution of the final file —
+  every needle pre-measured with the scratch `roam_census.mjs` /
+  `roam_census2.mjs` against the real `dist/`.
+
+Scoped extras: `npx openspec validate --specs` = **213 passed / 0
+failed**; `npx prettier --check apps/roam
+openspec/specs/template-roam TEMPLATES.md README.md` clean; provenance
+sweeps = 0 `colorlib` (content + filenames under `apps/roam`, excl.
+node_modules/dist/.astro; `free-react`/`fantasy` 0 in `src`), 0 in
+`apps/roam/dist` (`colorlib|surge.sh|free-react`), lockfile registers
+the workspace (`grep -c '"apps/roam"' package-lock.json` = 2).
+
+**Template (iteration 212):** `apps/roam` ← ColorLib "Fantasy" (lines
+261 under Blog + 3066 under Travel — one demo URL, both marked together,
+ROW-MULTI) ← React reference `free-react-templates/apps/roam`.
+Spec-first: `openspec/specs/template-roam/spec.md` committed alone
+(`f06bd23`, **13 requirements / 18 scenarios / 12-item checklist**;
+`npx openspec validate --specs` = **213 passed / 0 failed**) before any
+implementation; the checklist was ticked 11/12 after the green gate
+(visual fidelity left unticked — no browser pass this run; the React
+reference carried the visual review upstream). Port: static `.astro`
+bands (**`CategoryCarousel.astro`** — `pt-[150px]` heading + six-card
+`overflow-x-auto` row with the `lg:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]`
+gutter —, **`LatestPosts.astro`** 4 overlay cards + Load More link,
+**`PlacesGrid.astro`** six cards with the reference offsets
+(`md:mt-[480px]` ×1 / `md:mt-[240px]` ×2 / `md:mt-0` ×3) and
+hover-reveal titles, **`PopularPosts.astro`** seven `bg-footer` rows
+hovering to `bg-section`, **`Footer.astro`** — newsletter island slot +
+4 `BrandIcon.astro` socials + `bg-white/60` copyright bar + "More
+templates at Component Dock" credit — all via **`Icon.astro`**
+calendar/message-circle with the installed lucide 1.89.0 geometry)
++ **exactly FOUR React islands, all `client:load`: `Navbar`** (sticky
+white bar, 7 desktop links in `nav[aria-label="Primary"]`, search
+button, `aria-expanded` burger → `nav#mobile-menu[aria-label="Mobile"]`
+with Menu ⇄ X swap, link click closes it), **`Hero`** (three-slide
+5 s auto-advance wrap-around prev/next, 3 dots with `aria-current`,
+`id="home"`, `h-[618px]`/`sm:h-[752px]`, full-bleed picsum +
+`from-white/85 via-white/40 to-transparent` left wash, `mix-blend-
+multiply` cutout, `lg:mr-[6%]` text column), **`Newsletter`** (regex
+validation: invalid/empty → `role="alert"` + `aria-invalid` +
+`aria-describedby`, form stays; valid → `role="status"` "Thanks for
+subscribing!" with the field cleared, form still mounted) and
+**`BackToTop`** (renders `null` until `scrollY > 400`, then the fixed
+round button → `scrollTo({ top: 0, behavior: 'smooth' })`; absent from
+the export by design). Dead `href="#"` normalized to real section ids:
+nav links map Home→`#home`, Category→`#categories`, Archive/Post
+Details→`#latest`, Pages→`#places`, Elements→`#popular`,
+Contact→`#footer`, content links → `#home`, footer socials →
+`#footer` (45 × `href="#home"`, 0 dead). Tokens `@theme`: primary
+`#f8b600`, ink `#081113`, body `#777777`, section `#f9f9ff`, footer
+`#f1f9ff`, aqua `#4cd3e3`, azure `#38a4ff`, sky `#52c5fd`, muted
+`#cccccc`, line `#dddddd`; Playfair Display 700 + Roboto 400/500 via
+one Google Fonts link; 25 seeded picsum refs (27 occurrences incl. 2
+island image preloads; 25 `<img>`, 23 `loading="lazy"` — the two hero
+images ship eager); `SubmitEvent` for the form handler (React types
+deprecate `FormEvent`).
+
+Build-output facts (asserted vs. the real `dist/`): title `Roam —
+Travel Blog Template`; `<body class="min-h-screen bg-white font-sans
+text-body">`; landmarks header ×1 / main ×1 / footer ×1 / nav ×2
+(the island's desktop bar + mobile menu), section ×5 (hero, category,
+latest, places, popular), article ×23 (6+4+6+7), aside ×0, h1 ×1 /
+h2 ×5 (4 section titles + newsletter) / h3 ×29 (6 cat + 4 latest +
+6 places overlay + 6 places titles + 7 popular) / h4–h6 ×0, form ×1 /
+input ×1 / button ×8 (search, burger, prev, next, 3 dots, subscribe),
+`<ul>` ×2 / `</li>` ×14, `</p>` ×8, 2 inline `<script>` + 1
+`<style>`, 0 `<script src>`, `localStorage` ×0, `undefined` ×0;
+exactly FOUR `<astro-island>` `client="load"` `props="{}"` opts
+`{"name":"Navbar|Hero|Newsletter|BackToTop"}` ×1 each with collapsed
+SSR state (`aria-expanded="false"` ×1, `id="mobile-menu"` ×1 with the
+closed `border-t border-line bg-white lg:hidden hidden` class,
+`role="alert"`/`role="status"`/`aria-invalid`/`newsletter-error` 0,
+error/success texts 0, `placeholder="Enter Email"` ×1, `noValidate`
+×1, `aria-current` ×1, `Go to slide` ×3, `Back to top` ×0,
+`Wander Beyond the Map`/`Where the Road Ends` ×0 — client-only);
+seeds in document order `roam-hero-1, roam-hero-1-cutout` (head
+preloads) then the same two in the island markup, `roam-cat-1…6,
+roam-latest-1…4, roam-place-1…6, roam-popular-1…7` (27 refs / 25
+unique; `<img>` ×25, `loading="lazy"` ×23, `rel="preload"` ×2);
+anchors `href="#home"` ×45, `#footer` ×6, `#latest` ×4, `#categories`
+×2, `#places` ×2, `#popular` ×2, 0 `href="#"`, 0 `href="/"`,
+`componentdock.com` ×1 / `>Component Dock<` ×1 / `More templates at`
+×1, `©` ×1 / `&copy;` ×0; band order asserted document-index-wise
+(home → categories → latest → places → popular → footer);
+`Read More` ×17, `Load More Posts` ×1, `md:mt-[480px]` ×1 /
+`md:mt-[240px]` ×2 / `md:mt-0` ×3, `w-72 shrink-0` ×6,
+`h-64 w-full` ×16, `h-20 w-20 shrink-0` ×7, `bg-black/40` ×16,
+`bg-black/0` ×6, `group-hover:scale-105` ×16, `pt-[150px]` ×1,
+`from-white/85` ×1, `mix-blend-multiply` ×1, the exact **19-entry
+aria-label profile** in document order (Primary, Search, Toggle menu,
+Mobile, Featured posts, Previous slide, Next slide, Go to slide 1/2/3,
+Travel categories, Latest blog posts, Different places, Popular posts,
+Subscribe, Facebook, Twitter, Dribbble, Behance); geometry **45
+`<svg>` / 45 `viewBox="0 0 24 24"` / 41 `stroke-width="2"` / 4
+`fill="currentColor"` (brand glyphs) / 41 `fill="none"` / 84 `<path>` /
+1 `<circle>` (island search lens) / 18 `<rect>` (17 calendars + the
+island hero calendar), `aria-hidden="true"` ×45; entities `&amp;` 0,
+`&quot;` ×24 (four islands' opts JSON), `&#39;` 0; external hosts
+exactly fonts.googleapis.com, fonts.gstatic.com, picsum.photos,
+www.componentdock.com, www.w3.org (`www.w3.org` ×41 — every svg EXCEPT
+the 4 brand marks, which ship without `xmlns`); built CSS 21,348 B
+carries `--color-primary:#f8b600`, `--color-ink:#081113`,
+`--color-body:#777` (minified), `--color-footer:#f1f9ff`,
+`--color-aqua:#4cd3e3`, `--font-sans:"Roboto"`,
+`--font-display:"Playfair Display"`, `Inter` 0, `#6366f1` 0,
+`:where(.dark` 0 (no dark mode).
+
+**Commits pushed (origin/main):** `9cb6d0d` claim → `f06bd23` spec →
+`feat: port roam (Fantasy) to Astro (iteration 212)` (implementation +
+`package-lock.json`) → `chore: mark Fantasy done (iteration 212
+bookkeeping)` (TEMPLATES.md both rows → `[x]`, README status total
+2928 · done 500 · wip 0 · todo 2428, PIPELINE) → `docs: tick
+template-roam spec checklist` (11/12 — visual fidelity left unticked,
+no browser pass this run).
+
+**PIPELINE top-3 backlog:** 1. Fantom → `flamingo` (262), 2. Foodblog →
+`feast` (263), 3. Foode → `crumb` (264). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime (rules live in README/docs).
 
 ## Last gates (measured 2026-12-29, iteration 211 — `apps/nomad`)
 
