@@ -121,6 +121,139 @@
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
+## Last gates (measured 2026-12-29, iteration 215 — `apps/crumb`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, ≈57 min total (~13:36 → 14:33;
+vitest `Start 14:23:41`, `Duration 557.85s`) on the final formatted
+tree; ONE attempt (Prettier `--write apps/crumb` + the post-Prettier
+rebuild + the scratch `crumb_census.mjs` needle census against the
+real `dist/` included before the gate; no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only — no gate step reads them):
+
+- `astro check`: **216 apps × 0 errors / 0 warnings / 0 hints** (216
+  `Result (N files)` blocks, 0 non-zero diagnostics in the whole log;
+  crumb `Result (21 files)` 0/0/0; a post-gate standalone re-run
+  `npm run check` = `CHECK_EXIT=0`, same 216 blocks; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check).
+- `eslint .`: exit 0, no diagnostics.
+- `npm run build`: exit 0, **216 apps built** (216
+  `dist/index.html` on disk); crumb `dist/index.html` **44,547 B**
+  (built at 14:14 during the gate's build step).
+- `npx vitest run`: **933 files, 4722/4722 passed**, coverage **100%**
+  — 10853/10853 stmts, 4473/4473 branches, 4554/4554 funcs, 10020/10020
+  lines ("No files with missing coverage", **802 files fully
+  covered**, 1 empty file skipped); crumb scoped re-run on the final
+  tree: 6 files, **29/29 tests** (data 11 + Header 4 + HeroSlider 3 +
+  FeaturedCarousel 3 + Newsletter 3 + build-output 5), coverage 100%
+  on all five instrumented files — the build-output suite passed on
+  the first execution of the final file, every needle pre-measured
+  with the scratch `crumb_census.mjs` against the real `dist/`.
+
+Scoped extras: `npx openspec validate --specs` = **216 passed / 0
+failed**; `npx prettier --check apps/crumb
+openspec/specs/template-crumb TEMPLATES.md README.md` clean; provenance
+sweeps = 0 `colorlib` and 0 source-template word (content +
+filenames, repo-wide under `apps/`; the build-output needles assemble
+the words at runtime per docs/verification.md), lockfile registers the
+workspace (`grep -c '"apps/crumb"' package-lock.json` = 2).
+
+**Template (iteration 215):** `apps/crumb` ← ColorLib "Foode" (the
+design source; the single TEMPLATES row is Foode line 264 under Blog —
+its `componentdock-demo-crumb.surge.sh` URL appears nowhere else; the
+Cakes row at line 1856 carries `…-crumbs…`, a different URL) ← React
+reference `free-react-templates/apps/crumb`. Spec-first:
+`openspec/specs/template-crumb/spec.md` committed alone (`aa1a564`,
+**12 requirements / 19 scenarios / 12-item checklist**; `npx openspec
+validate --specs` = **216 passed / 0 failed**) before any
+implementation; the checklist was ticked 11/12 after the green gate
+(the one unticked line is the TDD red-run wording — tests were authored
+before the implementation and went green on first execution (21/21),
+but the red state was never executed as a separate run). Port: static `.astro`
+bands (**`BlogList.astro`** — 5 posts: 50% thumbnail + 44% content,
+uppercase terracotta meta, italic byline with views/comments,
+Continue Reading, `WavyDivider` between posts, `Newer`/`Older`
+`bg-ink` pagination —, **`Sidebar.astro`** — `#about` widget (200px
+circle photo + Dancing-Script-style italic signature + bio), Subscribe
+& Follow 7 inline-SVG brand marks, Latest Posts 5 items (77px
+thumbs), the `Newsletter` island slot, Popular Tags 8 `bg-chip`
+chips, each widget titled by h2 + `WavyDivider` via
+**`WidgetTitle.astro`** —, **`InstagramStrip.astro`** — heading +
+`@crumbblog` + 6 square tiles —, **`Footer.astro`** — 7 labeled
+social links + `Copyright © <year> All rights reserved | Made with ♥
+by Crumb` + Component Dock credit —, **`WavyDivider.astro`** — the
+220×12 `text-primary` wave) + **exactly FOUR React islands, all
+`client:load`: `Header`** (search form `role="search"` with
+preventDefault, 7 top-bar socials, serif-italic "Crumb" h1 → `#home`,
+`nav[aria-label="Primary"]` 6 uppercase links, burger
+`aria-expanded="false"` → `nav[aria-label="Mobile"]` mounted+hidden,
+link click closes it) · **`HeroSlider`** (`#home`, 4 stacked
+`crumb-hero-N` photos with `duration-700` opacity crossfade,
+uppercase meta + white serif title, prev/next chevrons, wrap-around) ·
+**`FeaturedCarousel`** (`#featured`, 5 photos with `duration-500`
+crossfade + `bg-panel` 01–05 indicator buttons, `aria-pressed`
+follows selection, indicator 1 pressed in the export) ·
+**`Newsletter`** (mounted inside `Sidebar.astro`; submit prevents
+navigation and replaces the form with `role="status"` "Thanks for
+subscribing!"; input `type="email" required` — native validation
+gates empty submits, matching the reference). Nav anchors normalized
+to the real section ids (Home → `#home`, Pages → `#featured`,
+Categories → `#blog`, Travel → `#instagram`, About → `#about`,
+Contact → `#footer`); 0 `href="#"` / 0 `href="/"`. Tokens `@theme`:
+primary scale `#fdf3ef · #fbe7de · #f7cfbe · #f0b49c · #eaa688 ·
+#e59f80 · #d98760 · #c06e4b · #9c5739 · #7d452e` (primary-500
+`#e59f80`), ink `#191919`, body `#595959`, meta `#a6a6a6`, mist
+`#bbbbbb`, soft `#f2f4f5`, chip `#ebebeb`, panel `#f8f2ef`;
+Merriweather + Poppins + Dancing Script via one Google Fonts link;
+`@source` registers `packages/ui`; 26 seeded picsum refs (26 `<img>`,
+17 `loading="lazy"`, 9 `rel="preload"` — Astro preloads the islands'
+SSR images: 4 hero + 5 featured).
+
+Build-output facts (asserted vs. the real `dist/`): title `Crumb —
+Food &amp; Lifestyle Blog`; `<body class="min-h-screen bg-white
+font-sans text-body">`; landmarks header ×1 / main ×1 / footer ×1 /
+nav ×3 (island Primary + island Mobile + static pagination), section
+×9 (hero, featured, blog, 5 sidebar widgets, instagram), article ×5 /
+aside ×1, h1 ×1 (wordmark) / h2 ×8 / h3 ×10 / h4–h6 ×0, form ×2 /
+input ×2 / button ×10 (search, burger, prev/next, 5 indicators,
+subscribe), `<ul>` ×5 / `</li>` ×31, `</p>` ×27, 2 inline `<script>`
++ 1 `<style>`, 0 `<script src>`, `localStorage` ×0, `undefined` ×0;
+exactly FOUR `<astro-island>` `client="load"` `props="{}"` opts
+`{"name":"Header|HeroSlider|FeaturedCarousel|Newsletter"}` ×1 each
+with collapsed SSR state (`aria-expanded="false"` ×1,
+`aria-pressed="true"` ×1 + `"false"` ×4, `role="status"` ×0,
+`Thanks for subscribing!` ×0, `role="search"` ×1); seeds in document
+order = 9 island preloads (hero 1–4, featured 1–5) + the stacked
+island `<img>`s + `crumb-post-1…5, crumb-about, crumb-latest-1…5,
+crumb-ig-1…6` (35 refs / 26 unique; `<img>` ×26, `loading="lazy"`
+×17); anchors `#home` ×39, `#featured`/`#blog`/`#instagram`/`#about`/
+`#footer` ×2 each, every target id present, 0 `href="#"`, 0 `href="/"`;
+the exact **38-entry aria-label profile** in document order; geometry
+**28 `<svg>` / 19 `viewBox="0 0 24 24"` / 9 `viewBox="0 0 220 12"`
+(waves) / 14 `stroke-width="2"` / 14 `fill="currentColor"` (brand
+marks) / 14 `fill="none"` / 31 `<path>`, `aria-hidden="true"` ×30,
+`xmlns` ×5 (island lucide glyphs only); entities `&amp;` ×4,
+`&#39;` ×2 + `&#x27;` ×1 (React vs Astro escape the same apostrophe
+differently), `&quot;` ×24 (four islands' JSON), `©` ×1 (`&copy;`
+×0), `—` ×6; external hosts exactly fonts.googleapis.com (×2),
+fonts.gstatic.com, picsum.photos (×35), www.w3.org (×5),
+www.componentdock.com; built CSS carries `--color-primary-500:#e59f80`,
+`--color-ink:#191919`, `--font-serif:"Merriweather"`,
+`--font-sans:"Poppins"`, `Inter` 0, `#6366f1` 0, `:where(.dark` 0 (no
+dark mode).
+
+**Commits pushed (origin/main):** `0ef116f` claim → `aa1a564` spec →
+`39e56dc` feat (implementation + `package-lock.json`) → `bafef10`
+bookkeeping (TEMPLATES.md `[~]` → `[x]`, README status total 2928 ·
+done 506 · wip 0 · todo 2422, PIPELINE current state) → docs (spec
+checklist + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Foodeiblog → `savor` (265 + 1864), 2.
+Hikers → `trailhead` (266), 3. Ionize → `volt` (267). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime (rules live in README/docs).
+
 ## Last gates (measured 2026-12-29, iteration 214 — `apps/feast`)
 
 Single `npm run gate` (`check && lint && build && test`) run as a
@@ -18087,16 +18220,17 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Foodblog** → `apps/feast` (react demo: componentdock-demo-feast.surge.sh; line 263)
-2. **Foode** → `apps/crumb` (react demo: componentdock-demo-crumb.surge.sh; line 264)
-3. **Foodeiblog** → `apps/savor` (react demo: componentdock-demo-savor.surge.sh; line 265)
+1. **Foodeiblog** → `apps/savor` (react demo: componentdock-demo-savor.surge.sh; line 265)
+2. **Hikers** → `apps/trailhead` (react demo: componentdock-demo-trailhead.surge.sh; line 266)
+3. **Ionize** → `apps/volt` (react demo: componentdock-demo-volt.surge.sh; line 267)
 
-2,426 entries not started (README status: total 2928 · done 502 ·
-wip 0 · todo 2426 — measured from `node scripts/readme-status.mjs`
-after marking Fantom (flamingo) done — TWO lines flipped this time
-(lines 262 under Blog and 1786 under Fashion): the same ColorLib source
-URL AND the same react demo `componentdock-demo-flamingo.surge.sh`, so
-the demo-URL grouping flipped both; the React repo marks both `[x]`).
+2,422 entries not started (README status: total 2928 · done 506 ·
+wip 0 · todo 2422 — measured from `node scripts/readme-status.mjs`
+after marking Foode (crumb, iteration 215) done — ONE line flipped
+this time (line 264 under Blog; its `componentdock-demo-crumb.surge.sh`
+URL appears nowhere else, so only the Foode row moved). The run before
+that (iteration 214, feast) flipped three rows by demo URL (Foodblog
+line 263 + Flatter lines 1083/1862, ROW-MULTI).
 The run before that (iteration 212, roam) flipped Fantasy's TWO rows the
 same way — lines 261 under Blog and 3066 under Travel, one demo URL,
 `componentdock-demo-roam.surge.sh`.

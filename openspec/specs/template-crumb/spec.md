@@ -338,9 +338,12 @@ credit line, the recreation SHALL credit Component Dock
 ## Verification checklist
 
 - [x] `npm run spec:validate` passes
-- [ ] `apps/crumb` created with package `@free-astro-templates/crumb`
-- [ ] TDD: tests written first (red), then implementation (green)
-- [ ] 100% coverage lines/functions/branches/statements on instrumented
+- [x] `apps/crumb` created with package `@free-astro-templates/crumb`
+- [ ] TDD: tests written first (red), then implementation (green) —
+      tests WERE authored before the implementation files, but the red
+      state was never executed as a separate run (first execution was
+      already green: 21/21)
+- [x] 100% coverage lines/functions/branches/statements on instrumented
       files (islands + data; `.astro` excluded per docs/verification.md
       and verified by the build-output test)
 - [x] Design tokens in `@theme`: primary scale `#e59f80 … #7d452e`
@@ -348,19 +351,19 @@ credit line, the recreation SHALL credit Component Dock
       `#a6a6a6`, mist `#bbbbbb`, soft `#f2f4f5`, chip `#ebebeb`, panel
       `#f8f2ef`; Merriweather + Poppins + Dancing Script via Google
       Fonts
-- [ ] Section order matches the original 1:1 (see Design reference)
-- [ ] Wavy divider between blog posts and under widget titles; circular
+- [x] Section order matches the original 1:1 (see Design reference)
+- [x] Wavy divider between blog posts and under widget titles; circular
       About photo; square buttons and chips — only the About photo is
       rounded
-- [ ] Exactly four islands (`Header`, `HeroSlider`, `FeaturedCarousel`,
+- [x] Exactly four islands (`Header`, `HeroSlider`, `FeaturedCarousel`,
       `Newsletter`), all `client:load`; static bands ship no JS
-- [ ] Placeholder images via `picsum.photos/seed/crumb-*`; no assets
+- [x] Placeholder images via `picsum.photos/seed/crumb-*`; no assets
       copied; brand icons inline SVG
-- [ ] `npx astro check` clean · `npx eslint .` 0 errors ·
+- [x] `npx astro check` clean · `npx eslint .` 0 errors ·
       `npx vitest run` all pass with 100% coverage · `npm run build`
       succeeds
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) or to the source
+- [x] No references to ColorLib (name, domain or URL) or to the source
       template name in any app file or filename — provenance stays in
       this spec, TEMPLATES.md and the commit
