@@ -1,0 +1,54 @@
+---
+/**
+ * Page shell — Poppins + Abril Fatface via Google Fonts (the
+ * reference's typefaces), the static document title and the fixed
+ * sidebar composition. Two React islands ship: MobileNav (hamburger +
+ * off-canvas drawer) and, via Sidebar.astro / BlogGrid.astro, the
+ * SidebarContent and FeaturedCard islands — all client:load. Every
+ * other band is static `.astro`.
+ */
+import '../styles/global.css'
+import Sidebar from '../components/Sidebar.astro'
+import MobileNav from '../components/MobileNav'
+import BlogGrid from '../components/BlogGrid.astro'
+
+const title = 'Volt — Travel & Lifestyle Blog'
+const description =
+  'Volt — a travel & lifestyle blog template with a fixed photo sidebar, newsletter signup, featured post carousel and a masonry blog grid. Built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans text-body">
+      <Sidebar />
+      <MobileNav client:load />
+      <main class="min-h-screen bg-section lg:ml-[25%]">
+        <BlogGrid />
+      </main>
+      <footer class="border-t border-black/10 bg-white py-6 text-center text-[13px] text-body lg:ml-[25%]">
+        <p>
+          More templates at{' '}
+          <a
+            class="font-semibold text-brand underline-offset-4 hover:underline"
+            href="https://www.componentdock.com/"
+          >
+            Component Dock
+          </a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

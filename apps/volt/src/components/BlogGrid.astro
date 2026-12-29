@@ -1,0 +1,32 @@
+---
+/**
+ * BlogGrid — the 12-column masonry arrangement: featured carousel card
+ * (island) in the left column, the two wide cards stacked in the
+ * right column (second one reversed), then the nine vertical cards in
+ * three-up rows (the fifth reversed). Static `.astro` except the
+ * FeaturedCard island.
+ */
+import BlogCard from './BlogCard.astro'
+import FeaturedCard from './FeaturedCard'
+import { verticalPosts, widePosts } from '../data'
+---
+
+<div class="mx-auto max-w-6xl px-6 py-12 lg:py-16">
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <FeaturedCard client:load />
+    </div>
+
+    <div class="flex flex-col gap-6 lg:col-span-8">
+      {widePosts.map((post, i) => (
+        <BlogCard post={post} variant="wide" reversed={i === 1} />
+      ))}
+    </div>
+
+    {verticalPosts.map((post, i) => (
+      <div class="lg:col-span-4">
+        <BlogCard post={post} reversed={i === 4} />
+      </div>
+    ))}
+  </div>
+</div>

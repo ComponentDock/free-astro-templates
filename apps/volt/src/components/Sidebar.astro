@@ -1,0 +1,13 @@
+---
+/**
+ * Sidebar — the fixed desktop rail (`hidden lg:block`, w-1/4) that hosts
+ * the SidebarContent island: photo + blue scrim, wordmark, nav,
+ * newsletter (behaviour → island) and credit. The same SidebarContent
+ * renders again inside the MobileNav drawer.
+ */
+import SidebarContent from './SidebarContent'
+---
+
+<aside aria-label="Sidebar" class="fixed inset-y-0 left-0 z-30 hidden w-1/4 lg:block">
+  <SidebarContent client:load />
+</aside>

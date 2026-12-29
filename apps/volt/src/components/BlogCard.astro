@@ -1,0 +1,95 @@
+---
+/**
+ * BlogCard — the static blog card (wide / vertical, optional reverse).
+ * No behaviour: the hover flip to solid brand blue is pure CSS, so the
+ * card ships as `.astro` markup. Class strings are the reference's own
+ * `cn(...)` merge results, resolved with the repo's shared tailwind-merge
+ * in the frontmatter (the ButtonLink string is its outline/md base plus
+ * the reference's overrides). Icons are lucide geometries via Icon.astro.
+ */
+import { cn } from '@free-astro-templates/ui'
+import { imgUrl, type BlogPost } from '../data'
+import Icon from './Icon.astro'
+
+interface Props {
+  post: BlogPost
+  variant?: 'wide' | 'vertical'
+  reversed?: boolean
+}
+
+const { post, variant = 'vertical', reversed = false } = Astro.props
+const isWide = variant === 'wide'
+
+const articleClass = cn(
+  'group flex h-full bg-white transition-colors duration-300 hover:bg-brand',
+  isWide ? 'flex-col md:flex-row' : 'flex-col',
+  reversed && (isWide ? 'md:flex-row-reverse' : 'flex-col-reverse'),
+)
+
+const mediaClass = cn('relative overflow-hidden', isWide ? 'md:w-1/2' : 'h-[340px] w-full')
+
+const textClass = cn('flex flex-1 flex-col p-6', isWide && reversed && 'md:items-end md:text-right')
+
+/** Shared ButtonLink (variant outline, size md) merged with the overrides. */
+const readMoreClass = cn(
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium',
+  'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+  'border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800',
+  'h-10 px-4 text-sm',
+  'mt-auto h-auto w-fit rounded-none border-0 bg-transparent px-0 text-brand transition-colors hover:bg-transparent group-hover:bg-transparent group-hover:text-white',
+)
+
+/* lucide geometry: Calendar (paths + rect), Folder, MessageCircle, ArrowRight */
+const calendarPaths = ['M8 2v3', 'M16 2v3', 'M3 9h18']
+const calendarRects = [{ x: 3, y: 3, width: 18, height: 18, rx: 2 }]
+const folderPaths = [
+  'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+]
+const messagePaths = [
+  'M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719',
+]
+const arrowPaths = ['M5 12h14', 'm12 5 7 7-7 7']
+---
+
+<article class={articleClass}>
+  <div class={mediaClass}>
+    <img
+      src={imgUrl(post.seed, isWide ? 800 : 600, isWide ? 600 : 340)}
+      alt={post.title}
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-brand opacity-0 transition-opacity duration-300 group-hover:opacity-70"
+    ></div>
+  </div>
+
+  <div class={textClass}>
+    <h3 class="mb-2 font-sans text-xl font-normal text-ink transition-colors group-hover:text-white">
+      <a href="#top" class="focus-visible:outline-none focus-visible:underline">
+        {post.title}
+      </a>
+    </h3>
+    <p class="mb-4 flex flex-wrap gap-x-2.5 gap-y-1 text-[13px] text-meta transition-colors group-hover:text-white/80">
+      <span class="inline-flex items-center gap-1.5">
+        <Icon paths={calendarPaths} rects={calendarRects} class="h-3.5 w-3.5" />
+        {post.date}
+      </span>
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 text-ink transition-colors group-hover:text-white/80"
+      >
+        <Icon paths={folderPaths} class="h-3.5 w-3.5" />
+        {post.category}
+      </a>
+      <span class="inline-flex items-center gap-1.5">
+        <Icon paths={messagePaths} class="h-3.5 w-3.5" />
+        {post.comments} Comment
+      </span>
+    </p>
+    <p class="mb-4 text-body transition-colors group-hover:text-white/80">{post.excerpt}</p>
+    <a href="#top" class={readMoreClass}>
+      Read More <Icon paths={arrowPaths} class="h-4 w-4" />
+    </a>
+  </div>
+</article>
