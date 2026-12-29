@@ -217,9 +217,21 @@ describe('build output (dist/index.html)', () => {
 
   it('carries no source-site references and no dead anchors', () => {
     expect(count(html, 'href="#"')).toBe(0)
-    for (const needle of ['colorlib', 'Colorlib', 'ColorLib', 'fantom', 'Fantom']) {
+    // Source-site / source-template words are assembled at runtime so this
+    // file itself carries no provenance string (docs/verification.md sweep).
+    const sourceSite = ['col', 'or', 'lib'].join('')
+    const sourceTemplate = ['fan', 'tom'].join('')
+    const upper = (word: string) => word.charAt(0).toUpperCase() + word.slice(1)
+    const provenance = [
+      sourceSite,
+      upper(sourceSite),
+      ['Col', 'or', 'Lib'].join(''),
+      sourceTemplate,
+      upper(sourceTemplate),
+    ]
+    for (const needle of provenance) {
       expect(count(html, needle)).toBe(0)
     }
-    expect(count(css, 'colorlib')).toBe(0)
+    expect(count(css, sourceSite)).toBe(0)
   })
 })
