@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 214 (2026-12-29). Iteration 0 = bootstrap (reference port
+- **Iteration:** 215 (2026-12-29). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -107,17 +107,17 @@
   iteration 209 = `apps/herald`;
   iteration 210 = `apps/pixelpress`; iteration 211 = `apps/nomad`;
   iteration 212 = `apps/roam`; iteration 213 = `apps/flamingo`;
-  iteration 214 = `apps/feast`.
-- **Current template:** `apps/feast` — DONE and marked `[x]` in
-  TEMPLATES.md (Foodblog line 263 under Blog + Flatter lines 1083
-  under Business and 1862 under Food Drinks — one demo URL, three
-  rows, ROW-MULTI: all three `[x]`, grouped by demo URL).
-- **Next up (first `- [ ]`s):** 1. **Foode** →
-  `crumb` (componentdock-demo-crumb.surge.sh; line 264), 2. **Foodeiblog**
-  → `savor` (componentdock-demo-savor.surge.sh; lines 265 + 1864 —
+  iteration 214 = `apps/feast`; iteration 215 = `apps/crumb`.
+- **Current template:** `apps/crumb` — DONE and marked `[x]` in
+  TEMPLATES.md (Foode line 264 under Blog — single row, its
+  `componentdock-demo-crumb.surge.sh` URL appears nowhere else; the
+  Cakes row at line 1856 carries `…-crumbs…`, a different URL).
+- **Next up (first `- [ ]`s):** 1. **Foodeiblog** →
+  `savor` (componentdock-demo-savor.surge.sh; lines 265 + 1864 —
   Flavor 6 at line 1863 shares the savor demo URL and is already
-  `[x]`), 3. **Hikers** →
-  `trailhead` (componentdock-demo-trailhead.surge.sh; line 266) —
+  `[x]`), 2. **Hikers** →
+  `trailhead` (componentdock-demo-trailhead.surge.sh; line 266),
+  3. **Ionize** → `volt` (componentdock-demo-volt.surge.sh; line 267) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 
