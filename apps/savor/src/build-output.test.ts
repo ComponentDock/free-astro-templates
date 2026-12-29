@@ -199,7 +199,7 @@ describe('build output (dist/index.html)', () => {
   it('anchors every internal link at a real section, with a tidy aria-label profile', () => {
     expect(count(html, 'href="#"')).toBe(0)
     expect(count(html, 'href="/"')).toBe(0)
-    const anchors = [...html.matchAll(/href="(#[^\"]*)"/g)].map((m) => m[1]!)
+    const anchors = [...html.matchAll(/href="(#[^"]*)"/g)].map((m) => m[1]!)
     const tally: Record<string, number> = {}
     for (const anchor of anchors) tally[anchor] = (tally[anchor] || 0) + 1
     expect(tally).toEqual({
