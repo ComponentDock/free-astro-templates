@@ -1,0 +1,140 @@
+---
+/**
+ * Sidebar band — pill search box, author widget, popular-posts list,
+ * ad banner, post categories and the tag cloud. Static `.astro`
+ * markup (the search input is plain chrome in the reference).
+ */
+import {
+  adAlt,
+  adImage,
+  author,
+  authorSocials,
+  categories,
+  imgUrl,
+  popularPosts,
+  searchLabel,
+  searchPlaceholder,
+  socialLabels,
+  tags,
+} from '../data'
+import BrandIcon from './BrandIcon.astro'
+import Icon from './Icon.astro'
+
+const widgetTitle =
+  'mb-[30px] border-l-[3px] border-primary py-[6px] pl-[13px] font-heading text-lg text-heading'
+---
+
+<aside class="space-y-[50px]">
+  {/* Pill search box */}
+  <section aria-label="Search">
+    <div class="relative">
+      <label for="search-input" class="sr-only">
+        {searchPlaceholder}
+      </label>
+      <input
+        id="search-input"
+        type="search"
+        placeholder={searchPlaceholder}
+        class="h-11 w-full rounded-[45px] border border-line pl-5 pr-12 text-sm text-heading placeholder:text-muted focus:border-primary focus:outline-none"
+      />
+      <button
+        type="button"
+        aria-label={searchLabel}
+        class="absolute top-0 right-0 flex h-11 w-11 items-center justify-center text-heading transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
+      >
+        <Icon class="h-4 w-4" circles={[{ cx: 11, cy: 11, r: 8 }]} paths={['m21 21-4.3-4.3']} />
+      </button>
+    </div>
+  </section>
+
+  {/* Author widget */}
+  <section aria-label="Author" class="text-center">
+    <img
+      src={author.avatar}
+      alt={author.name}
+      loading="lazy"
+      class="mx-auto h-24 w-24 rounded-full object-cover"
+    />
+    <h4 class="mt-4 font-heading text-lg text-heading">{author.name}</h4>
+    <p class="mt-1 text-sm">{author.role}</p>
+    <div class="mt-3 flex justify-center gap-5">
+      {authorSocials.map((social) => (
+        <a
+          href="#footer"
+          aria-label={socialLabels[social]}
+          class="text-heading transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <BrandIcon name={social} />
+        </a>
+      ))}
+    </div>
+    <p class="mt-4 text-sm leading-6">{author.bio}</p>
+  </section>
+
+  {/* Popular posts */}
+  <section aria-label="Popular posts">
+    <h3 class={widgetTitle}>Popular Posts</h3>
+    <ul class="space-y-6">
+      {popularPosts.map((post) => (
+        <li class="flex items-center gap-4">
+          <img
+            src={imgUrl(post.seed, 80, 80)}
+            alt=""
+            loading="lazy"
+            class="h-20 w-20 shrink-0 object-cover"
+          />
+          <div>
+            <h3 class="font-heading text-base leading-5 text-heading">
+              <a
+                href="#posts"
+                class="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {post.title}
+              </a>
+            </h3>
+            <p class="mt-1 text-xs text-meta">{post.time}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* Ad banner */}
+  <section aria-label="Advertisement">
+    <img src={adImage} alt={adAlt} loading="lazy" class="w-full" />
+  </section>
+
+  {/* Post categories */}
+  <section id="categories" aria-label="Categories">
+    <h3 class={widgetTitle}>Post Categories</h3>
+    <ul>
+      {categories.map(({ label, count }) => (
+        <li class="border-b-2 border-dotted border-line transition-colors hover:border-primary">
+          <a
+            href="#posts"
+            aria-label={`${label} ${String(count).padStart(2, '0')}`}
+            class="flex items-center justify-between py-3 text-sm text-body transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
+          >
+            <span>{label}</span>
+            <span>{String(count).padStart(2, '0')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* Tag cloud */}
+  <section aria-label="Tags">
+    <h3 class={widgetTitle}>Tag Clouds</h3>
+    <div class="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <a
+          href="#posts"
+          class="border border-line bg-white px-[13px] py-1.5 text-sm text-body transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {tag}
+        </a>
+      ))}
+    </div>
+  </section>
+</aside>

@@ -1,0 +1,74 @@
+---
+/**
+ * Blog band — the 12-column listing: 6 posts on the left column
+ * (2 full + 2 half + 2 full) with numbered pagination, and the widget
+ * sidebar on the right. Static `.astro` markup.
+ */
+import { cn } from '@free-astro-templates/ui'
+import { blogPosts, nextLabel, paginationPages, previousLabel } from '../data'
+import Icon from './Icon.astro'
+import PostCard from './PostCard.astro'
+import Sidebar from './Sidebar.astro'
+
+const fullPosts = blogPosts.filter((post) => !post.small)
+const smallPosts = blogPosts.filter((post) => post.small)
+---
+
+<section id="posts" aria-label="Blog posts" class="bg-white pb-[120px]">
+  <div class="mx-auto max-w-7xl gap-14 px-4 sm:px-6 lg:grid lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <div class="space-y-24">
+        <PostCard post={fullPosts[0]!} />
+        <PostCard post={fullPosts[1]!} />
+        <div class="grid gap-14 md:grid-cols-2">
+          <PostCard post={smallPosts[0]!} />
+          <PostCard post={smallPosts[1]!} />
+        </div>
+        <PostCard post={fullPosts[2]!} />
+        <PostCard post={fullPosts[3]!} />
+      </div>
+
+      {/* Pagination */}
+      <nav id="pages" aria-label="Pagination" class="mt-16 flex justify-center">
+        <ul class="flex items-center gap-1.5">
+          <li>
+            <a
+              href="#pages"
+              class="flex items-center gap-1 px-3 py-2 text-xs text-meta transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Icon class="h-3.5 w-3.5" paths={['m15 18-6-6 6-6']} />
+              {previousLabel}
+            </a>
+          </li>
+          {paginationPages.map((page, index) => (
+            <li>
+              <a
+                href="#pages"
+                aria-current={index === 0 ? 'page' : undefined}
+                class={cn(
+                  'px-3.5 py-2 text-xs text-meta transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                  index === 0 && 'bg-primary text-white hover:text-white',
+                )}
+              >
+                {page}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href="#pages"
+              class="flex items-center gap-1 px-3 py-2 text-xs text-meta transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {nextLabel}
+              <Icon class="h-3.5 w-3.5" paths={['m9 18 6-6-6-6']} />
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-16 lg:col-span-4 lg:mt-0">
+      <Sidebar />
+    </div>
+  </div>
+</section>

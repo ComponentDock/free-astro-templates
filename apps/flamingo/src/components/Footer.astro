@@ -1,0 +1,77 @@
+---
+/**
+ * Footer band — dark background: About Us column, the newsletter island,
+ * the Instagram feed grid and the social row, then the copyright bar and
+ * the Component Dock credit. All static `.astro` markup around the one
+ * mounted island.
+ */
+import {
+  aboutText,
+  copyrightText,
+  creditText,
+  followHeading,
+  footerSocials,
+  imgUrl,
+  instagramSeeds,
+  socialLabels,
+} from '../data'
+import BrandIcon from './BrandIcon.astro'
+import Newsletter from './Newsletter'
+
+const columnTitle = 'mb-7 font-heading text-base font-semibold text-white'
+---
+
+<footer id="footer" class="bg-footer pb-[100px] pt-[150px]">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-12">
+    <div class="lg:col-span-3">
+      <h3 class={columnTitle}>About Us</h3>
+      <p class="max-w-[235px] text-sm leading-6">{aboutText}</p>
+    </div>
+
+    <div class="lg:col-span-4">
+      <Newsletter client:load />
+    </div>
+
+    <div class="lg:col-span-3">
+      <h3 class={columnTitle}>Instagram Feed</h3>
+      <ul class="flex flex-wrap">
+        {instagramSeeds.map((seed) => (
+          <li class="m-[5px] h-16 w-16 overflow-hidden">
+            <img
+              src={imgUrl(seed, 64, 64)}
+              alt="Instagram post"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="lg:col-span-2">
+      <h3 class={columnTitle}>{followHeading}</h3>
+      <div class="flex gap-5">
+        {footerSocials.map((social) => (
+          <a
+            href="#footer"
+            aria-label={socialLabels[social]}
+            class="text-white transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <BrandIcon name={social} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-16 text-center">
+    <p class="text-sm">{copyrightText}</p>
+    <p class="mt-2 text-sm">{creditText}</p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

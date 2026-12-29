@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Flamingo palette (measured from the reference stylesheet):
+   - primary #ff2f92 (nav bar, category pill borders, active pagination,
+     newsletter arrow, tag-cloud hover, widget-title left border)
+   - hover pink #cc2675 (nav item hover/active background)
+   - heading #222222 (headings, footer background)
+   - body #777777 · meta #999999 · muted #cccccc · line #eeeeee */
+@theme {
+  --color-primary: #ff2f92;
+  --color-hover-pink: #cc2675;
+  --color-heading: #222222;
+  --color-body: #777777;
+  --color-meta: #999999;
+  --color-muted: #cccccc;
+  --color-line: #eeeeee;
+  --color-footer: #222222;
+
+  /* Roboto 500 (headings, nav, pills) + Open Sans (body) + Great Vibes
+     (script wordmark) — Google Fonts via the page <link> (original font
+     files are NOT copied). Declared after the shared tokens.css import so
+     this app's fonts win. */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+}
