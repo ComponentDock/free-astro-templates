@@ -1,0 +1,50 @@
+---
+/**
+ * Places band — six cards with the reference's staggered `md:mt-*`
+ * offsets and hover-reveal overlay titles. Hover is CSS, so the band is
+ * static `.astro` markup.
+ */
+import { imgUrl, placeCards, readMoreLabel } from '../data'
+---
+
+<section id="places" aria-label="Different places" class="bg-white py-[120px]">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <h2 class="mb-[50px] max-w-[510px] font-display text-5xl leading-tight font-bold text-ink">
+      Let Us Find Your Places Within a Sec.
+    </h2>
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      {placeCards.map((place) => (
+        <article class:list={['text-center', place.offset]}>
+          <div class="group relative overflow-hidden bg-ink">
+            <img
+              src={imgUrl(place.seed, 600, 450)}
+              alt=""
+              loading="lazy"
+              class="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/40">
+              <h3 class="px-4 font-display text-2xl font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">
+                {place.title}
+              </h3>
+            </div>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold text-ink">
+            <a
+              href="#home"
+              class="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              {place.title}
+            </a>
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-body">{place.excerpt}</p>
+          <a
+            href="#home"
+            class="mt-3 inline-block text-[15px] font-medium text-ink transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            {readMoreLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

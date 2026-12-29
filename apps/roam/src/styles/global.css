@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Roam palette (measured from the reference stylesheet):
+   - primary #f8b600 (buttons, "Read More" hovers, link hovers, active dot)
+   - ink #081113 (headings, dark text)
+   - body #777777 (paragraph text on white)
+   - section #f9f9ff (light accent surfaces, popular-row hover)
+   - footer #f1f9ff (footer background + popular-post row tiles)
+   - aqua/azure/sky #4cd3e3 / #38a4ff / #52c5fd (decorative meta accents)
+   - muted/line #cccccc / #dddddd (borders, meta text) */
+@theme {
+  --color-primary: #f8b600;
+  --color-ink: #081113;
+  --color-body: #777777;
+  --color-section: #f9f9ff;
+  --color-footer: #f1f9ff;
+  --color-aqua: #4cd3e3;
+  --color-azure: #38a4ff;
+  --color-sky: #52c5fd;
+  --color-muted: #cccccc;
+  --color-line: #dddddd;
+
+  /* Playfair Display (headings) + Roboto (body) — Google Fonts via the
+     page <link> (original font files are NOT copied). Declared after the
+     shared tokens.css import so this app's fonts win. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #777777;
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+}

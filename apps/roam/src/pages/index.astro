@@ -1,0 +1,54 @@
+---
+/**
+ * Page shell — Playfair Display + Roboto via Google Fonts (the
+ * reference's type), the static document title and the section
+ * composition. Exactly FOUR React islands ship, all `client:load`:
+ * `Navbar` (mobile menu), `Hero` (three-slide carousel), `Newsletter`
+ * (email validation, mounted in the footer) and `BackToTop` (scroll
+ * visibility). Every band around them is static `.astro`; anchor targets
+ * live on the hero (`#home`), category row (`#categories`), latest posts
+ * (`#latest`), places grid (`#places`), popular posts (`#popular`) and
+ * footer (`#footer`).
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import BackToTop from '../components/BackToTop'
+import CategoryCarousel from '../components/CategoryCarousel.astro'
+import LatestPosts from '../components/LatestPosts.astro'
+import PlacesGrid from '../components/PlacesGrid.astro'
+import PopularPosts from '../components/PopularPosts.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Roam — Travel Blog Template'
+const description =
+  'Roam — an editorial travel blog template with a hero carousel, category and post grids, place highlights and a newsletter footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-body">
+    <Navbar client:load />
+    <main>
+      <Hero client:load />
+      <CategoryCarousel />
+      <LatestPosts />
+      <PlacesGrid />
+      <PopularPosts />
+    </main>
+    <Footer />
+    <BackToTop client:load />
+  </body>
+</html>
