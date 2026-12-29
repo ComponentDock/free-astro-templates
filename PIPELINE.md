@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 210 (2026-12-29). Iteration 0 = bootstrap (reference port
+- **Iteration:** 213 (2026-12-29). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -106,18 +106,134 @@
   iteration 207 = `apps/rivulet`; iteration 208 = `apps/glossy`;
   iteration 209 = `apps/herald`;
   iteration 210 = `apps/pixelpress`; iteration 211 = `apps/nomad`;
-  iteration 212 = `apps/roam`.
-- **Current template:** `apps/roam` — DONE and marked `[x]` in
-  TEMPLATES.md (Fantasy appears twice — lines 261 under Blog and 3066
-  under Travel — same demo URL, ROW-MULTI: both rows `[x]`, grouped by
+  iteration 212 = `apps/roam`; iteration 213 = `apps/flamingo`.
+- **Current template:** `apps/flamingo` — DONE and marked `[x]` in
+  TEMPLATES.md (Fantom appears twice — lines 262 under Blog and 1786
+  under Fashion — same demo URL, ROW-MULTI: both rows `[x]`, grouped by
   demo URL).
-- **Next up (first `- [ ]`s):** 1. **Fantom** →
-  `flamingo` (componentdock-demo-flamingo.surge.sh; line 262), 2.
-  **Foodblog** → `feast`
-  (componentdock-demo-feast.surge.sh; line 263), 3. **Foode** →
-  `crumb` (componentdock-demo-crumb.surge.sh; line 264) —
+- **Next up (first `- [ ]`s):** 1. **Foodblog** →
+  `feast` (componentdock-demo-feast.surge.sh; line 263), 2. **Foode** →
+  `crumb` (componentdock-demo-crumb.surge.sh; line 264), 3. **Foodeiblog**
+  → `savor` (componentdock-demo-savor.surge.sh; line 265) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-29, iteration 213 — `apps/flamingo`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 08:09:31 → 08:59:42 = **50.2 min**
+(3,011 s; vitest `Duration 472.30s`) on the final formatted tree. TWO
+gate runs were needed: run #1 (07:12:34 → 08:04:29, 51.9 min) was
+itself green, but the post-gate provenance sweep then caught `colorlib`
+literals inside the new `build-output.test.ts` negative assertion —
+the exact gazette lesson from "Notes for the next run" — so the
+needles were rewritten to assemble the source-site/source-template
+words at runtime, the scoped suite was re-run green (4 files, 25/25),
+and run #2 above measured the final tree. Prettier `--write` on the
+app + spec ran before run #2; the TEMPLATES/README/spec-checklist
+bookkeeping ran after run #2 (markdown only — no gate step reads them).
+
+- `astro check`: **214 apps × 0 errors / 0 warnings / 0 hints** (214
+  `Result (N files)` blocks, zero non-zero diagnostics in the whole
+  log). flamingo reported `Result (18 files)` 0/0/0 at 08:18:28;
+  `packages/ui` `tsc --noEmit` clean in the same workspaces check.
+- `eslint .`: exit 0, no diagnostics (0 `problem` matches in the log).
+- `npm run build`: exit 0, **214 apps built** (214 `1 page(s) built`);
+  flamingo built at 08:44:54 → `dist/index.html` **54,212 B**.
+- `npx vitest run`: **923 files, 4667/4667 passed**, coverage
+  **100%** — 10708/10708 stmts, 4446/4446 branches, 4514/4514 funcs,
+  9882/9882 lines ("No files with missing coverage", **794 files fully
+  covered**); flamingo scoped re-run on the final tree: 4 files,
+  **25/25 tests** (data 11 + Navbar 4 + Newsletter 5 + build-output 5)
+  — the build-output suite green on the first execution of the final
+  file, every needle pre-measured with the scratch `flamingo_census.mjs`
+  / `flamingo_census2.mjs` against the real `dist/`.
+
+Scoped extras: `npx openspec validate --specs` = **214 passed / 0
+failed**; `npx prettier --check apps/flamingo
+openspec/specs/template-flamingo TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` and 0 `fantom` under `apps/`
+(content, incl. `apps/flamingo/dist`; `surge.sh`/`free-react` 0 in
+dist), lockfile registers the workspace (`grep -c '"apps/flamingo"'
+package-lock.json` = 2).
+
+**Template (iteration 213):** `apps/flamingo` ← ColorLib "Fantom"
+(lines 262 under Blog + 1786 under Fashion — one demo URL, both marked
+together, ROW-MULTI) ← React reference
+`free-react-templates/apps/flamingo`. Spec-first:
+`openspec/specs/template-flamingo/spec.md` committed alone (`9ddc297`,
+**10 requirements / 15 scenarios / 11-item checklist**;
+`npx openspec validate --specs` = **214 passed / 0 failed**) before any
+implementation; the checklist was ticked 10/11 after the green gate
+(visual fidelity left unticked — no browser pass this run; the React
+reference carried the visual review upstream). Port: static `.astro`
+bands (**`Hero.astro`** four 420px featured cards with the
+`rgba(42,20,112,0.5)` overlay lightening to `…0.35` on hover, `snap-x`
+row → 2-up/4-up grid, **`PostCard.astro`** the photo + white card
+overlapping `-mt-[100px]` with `shadow-[0_10px_20px_0_rgba(153,153,153,0.1)]`,
+**`BlogSection.astro`** 12-column listing (2 full / 2 half / 2 full)
+plus the `#pages` pagination with the magenta active page,
+**`Sidebar.astro`** pill search + author + 4 popular + ad + 7 dotted
+`#categories` rows + 12 tag pills, **`Footer.astro`** About Us +
+newsletter island slot + 8-thumb Instagram grid + 4 `BrandIcon.astro`
+socials + copyright bar + "More templates at Component Dock" credit,
+all via **`Icon.astro`** calendar/message-circle/chevron/search
+geometry) + **exactly TWO React islands, both `client:load`: `Navbar`**
+(two-row header: Great Vibes 44px wordmark wrapped in the page's single
+`h1`, magenta `#ff2f92` bar with 5 uppercase links in
+`nav[aria-label="Primary"]`, Home `aria-current="page"` on
+`bg-hover-pink`, the `aria-haspopup` Pages dropdown with Blog Details ·
+Elements, search button, `aria-expanded` burger →
+`nav#mobile-menu[aria-label="Mobile"]` with Menu ⇄ X swap and the
+closed `bg-primary lg:hidden hidden` SSR class, link click closes it)
+and **`Newsletter`** (regex validation: invalid/empty → `role="alert"` +
+`aria-invalid` + `aria-describedby`, form stays; valid → `role="status"`
+"Thanks for subscribing!" with the field cleared, form still mounted).
+Dead `href="#"` normalized to real section ids (0 `href="#"` in the
+export): nav Home→`#home`, Category→`#categories`, Archive→`#posts`,
+Pages→`#pages`, Contact→`#footer`; dropdown + all content links →
+`#posts`; pagination → `#pages`; author/footer socials → `#footer`.
+Tokens `@theme`: primary `#ff2f92`, hover pink `#cc2675`, heading
+`#222222`, body `#777777`, meta `#999999`, muted `#cccccc`, line
+`#eeeeee`, footer `#222222`; Great Vibes + Open Sans 400/500 + Roboto
+500 via one Google Fonts link; 24 seeded picsum refs (24 `<img>`, 20
+`loading="lazy"` — the four featured photos ship eager, `rel="preload"`
+×0 because no island carries an image).
+
+Build-output facts (asserted vs. the real `dist/`): title `Flamingo —
+Blog Template`; `<body class="min-h-screen bg-white font-sans
+text-body">`; landmarks header ×1 / main ×1 / footer ×1 / nav ×3
+(Primary bar, mobile menu, pagination), section ×8 (featured, blog,
+search, author, popular, ad, categories, tags), article ×10 (4 featured
++ 6 posts), aside ×1, h1 ×1 (wordmark) / h2 ×0 / h3 ×11 (3 widget
+titles + 4 popular + 4 footer columns) / h4 ×11 (4 featured + 6 posts +
+author) / h5–h6 ×0, form ×1 / input ×2 / button ×5 (Pages, search,
+burger, sidebar search, subscribe), `<ul>` ×7 / `</li>` ×38,
+`</p>` ×19, 2 inline `<script>` + 1 `<style>`, 0 `<script src>`;
+exactly TWO `<astro-island>` `client="load"` `props="{}"` opts
+`{"name":"Navbar|Newsletter"}` ×1 each with collapsed SSR state
+(`aria-expanded="false"` ×2 — the Pages trigger + the burger,
+`aria-haspopup="true"` ×1, `id="mobile-menu"` ×1 with the closed
+`bg-primary lg:hidden hidden` class, `role="alert"`/`role="status"`/
+`aria-invalid`/`newsletter-error` 0, error/success texts 0,
+`placeholder="Email Address"` ×1, `noValidate` ×1, `sr-only` ×2,
+`aria-current` ×2 — active Home + page 01); seeds in document order
+`flamingo-hero-1…4, flamingo-post-1…6, flamingo-author,
+flamingo-popular-1…4, flamingo-ad, flamingo-instagram-1…8` (24 refs /
+24 unique); band order asserted document-index-wise (home → posts →
+pages → categories → footer); reference classes `-mt-[100px]` ×6,
+`shadow-[…rgba(153,153,153,0.1)]` ×6, `group-hover:scale-105` ×10,
+`rounded-[45px]` ×1, `border-l-[3px] border-primary` ×3,
+`border-b-2 border-dotted border-line` ×7, `px-[13px] py-1.5` ×12,
+`h-20 w-20 shrink-0` ×4, `h-16 w-16` ×8, `h-[420px]` ×4, `w-[85%]` ×4,
+`gap-[30px]` ×1, `py-[34px]` ×1, `pb-[100px] pt-[150px]` ×1,
+`bg-hover-pink` ×12 / `hover:bg-hover-pink` ×10; built CSS carries
+`--color-primary:#ff2f92`, `--color-hover-pink:#cc2675`, Great Vibes,
+Open Sans, Roboto.
+
+**Commits pushed (origin/main):** `9ddc297` spec → `7848c02` feat →
+`c43f840` fix (provenance needles) → `e5e92c1` bookkeeping → `7343f59`
+docs (checklist) → PIPELINE record (this section).
 
 ## Last gates (measured 2026-12-29, iteration 212 — `apps/roam`)
 
@@ -17823,28 +17939,20 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Blogger** → `apps/quill` (react demo: componentdock-demo-quill.surge.sh; line 249)
-2. **Bona** → `apps/morsel` (react demo: componentdock-demo-morsel.surge.sh; line 250)
-3. **Bounty** → `apps/trove` (react demo: componentdock-demo-trove.surge.sh; line 251)
+1. **Foodblog** → `apps/feast` (react demo: componentdock-demo-feast.surge.sh; line 263)
+2. **Foode** → `apps/crumb` (react demo: componentdock-demo-crumb.surge.sh; line 264)
+3. **Foodeiblog** → `apps/savor` (react demo: componentdock-demo-savor.surge.sh; line 265)
 
-2,454 entries not started (README status: total 2928 · done 474 ·
-wip 0 · todo 2454 — measured from `node scripts/readme-status.mjs`
-after marking Blog Wordpress Themes (marginalia) done — FIVE lines
-flipped this time (lines 248, 351, 1780, 1852, 2519): the same react
-demo `componentdock-demo-marginalia.surge.sh`, so the demo-URL grouping
-flipped all five; the React repo marks the same five `[x]`. The previous
-run's TWO-line flip was Blanca (ivory): lines 247 (Blog) and 2583
-(Portfolio), the same source URL AND the same react demo
-`componentdock-demo-ivory.surge.sh`, so the demo-URL grouping
-flipped both; the React repo marks both `[x]`. The run before that was
-the ONE-line flip of Balita (gazette): a single source entry behind a single
-demo URL so the grouping was a no-op; the run before that was Axole
-(inkwell): "Axole" ×3 (lines 245, 552, 2462: same source URL AND same
-react demo URL) plus line 1503 "Contact Form V11", a different source
-URL but the
-SAME react demo `componentdock-demo-inkwell.surge.sh` — the React repo
-marks both entries `[x]` for that one app, so grouping by demo URL
-flipped all four). Duplicate source entries are
+2,426 entries not started (README status: total 2928 · done 502 ·
+wip 0 · todo 2426 — measured from `node scripts/readme-status.mjs`
+after marking Fantom (flamingo) done — TWO lines flipped this time
+(lines 262 under Blog and 1786 under Fashion): the same ColorLib source
+URL AND the same react demo `componentdock-demo-flamingo.surge.sh`, so
+the demo-URL grouping flipped both; the React repo marks both `[x]`).
+The run before that (iteration 212, roam) flipped Fantasy's TWO rows the
+same way — lines 261 under Blog and 3066 under Travel, one demo URL,
+`componentdock-demo-roam.surge.sh`.
+Duplicate source entries are
 synced in ONE pass: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
 duplicate `[x]` immediately (181 stale duplicates were flipped at
