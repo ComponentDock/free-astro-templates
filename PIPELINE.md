@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 213 (2026-12-29). Iteration 0 = bootstrap (reference port
+- **Iteration:** 214 (2026-12-29). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -106,17 +106,165 @@
   iteration 207 = `apps/rivulet`; iteration 208 = `apps/glossy`;
   iteration 209 = `apps/herald`;
   iteration 210 = `apps/pixelpress`; iteration 211 = `apps/nomad`;
-  iteration 212 = `apps/roam`; iteration 213 = `apps/flamingo`.
-- **Current template:** `apps/flamingo` — DONE and marked `[x]` in
-  TEMPLATES.md (Fantom appears twice — lines 262 under Blog and 1786
-  under Fashion — same demo URL, ROW-MULTI: both rows `[x]`, grouped by
-  demo URL).
-- **Next up (first `- [ ]`s):** 1. **Foodblog** →
-  `feast` (componentdock-demo-feast.surge.sh; line 263), 2. **Foode** →
-  `crumb` (componentdock-demo-crumb.surge.sh; line 264), 3. **Foodeiblog**
-  → `savor` (componentdock-demo-savor.surge.sh; line 265) —
+  iteration 212 = `apps/roam`; iteration 213 = `apps/flamingo`;
+  iteration 214 = `apps/feast`.
+- **Current template:** `apps/feast` — DONE and marked `[x]` in
+  TEMPLATES.md (Foodblog line 263 under Blog + Flatter lines 1083
+  under Business and 1862 under Food Drinks — one demo URL, three
+  rows, ROW-MULTI: all three `[x]`, grouped by demo URL).
+- **Next up (first `- [ ]`s):** 1. **Foode** →
+  `crumb` (componentdock-demo-crumb.surge.sh; line 264), 2. **Foodeiblog**
+  → `savor` (componentdock-demo-savor.surge.sh; lines 265 + 1864 —
+  Flavor 6 at line 1863 shares the savor demo URL and is already
+  `[x]`), 3. **Hikers** →
+  `trailhead` (componentdock-demo-trailhead.surge.sh; line 266) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-29, iteration 214 — `apps/feast`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 10:41:07 → 11:34:44 = **53.6 min**
+(3,217 s; vitest `Start 11:26:08`, `Duration 515.62s`) on the final
+formatted tree; ONE attempt (Prettier `--write apps/feast
+openspec/specs/template-feast` + the post-Prettier rebuild + the
+scratch `feast_census.mjs` needle census against the real `dist/`
+included before the gate; one pre-gate fix: the anchor tally in
+`build-output.test.ts` needed `m[1]!` under `noUncheckedIndexedAccess`
+— caught by a standalone `astro check`, and one test needle corrected
+against the census; no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only — no gate step reads them):
+
+- `astro check`: **215 apps × 0 errors / 0 warnings / 0 hints** (215
+  `Result (N files)` blocks, 0 non-zero diagnostics in the whole log;
+  feast `Result (19 files)` 0/0/0 at 10:49:42; `packages/ui` `tsc
+  --noEmit` clean in the same workspaces check).
+- `eslint .`: exit 0, no diagnostics (0 `problem` matches; the chain
+  continued straight to build).
+- `npm run build`: exit 0, **215 apps built** (215 `1 page(s) built`),
+  feast built at 11:18:14 → `dist/index.html` **34,597 B** (the same
+  size as the pre-gate build).
+- `npx vitest run`: **927 files, 4693/4693 passed**, coverage **100%**
+  — 10768/10768 stmts, 4460/4460 branches, 4530/4530 funcs, 9942/9942
+  lines ("No files with missing coverage", **797 files fully
+  covered**); feast scoped re-run on the final tree: 4 files, **26/26
+  tests** (data 9 + Navbar 5 + Newsletter 4 + build-output 8),
+  coverage 100% — 60/60 stmts, 14/14 branches, 16/16 funcs, 60/60
+  lines; the build-output suite passed on the first execution of the
+  final file after the one needle correction.
+
+Scoped extras: `npx openspec validate --specs` = **215 passed / 0
+failed**; `npx prettier --check apps/feast
+openspec/specs/template-feast` clean; provenance sweeps = 0 `colorlib`
+(repo-wide under `apps/`) and 0 source-template names under
+`apps/feast` (content + filenames + `dist`; the build-output needles
+assemble the words at runtime per docs/verification.md), lockfile
+registers the workspace (`grep -c '"apps/feast"' package-lock.json` =
+2).
+
+**Template (iteration 214):** `apps/feast` ← ColorLib "Flatter" (the
+design source; the TEMPLATES rows are Foodblog line 263 under Blog +
+Flatter lines 1083 under Business and 1862 under Food Drinks — one demo
+URL, three rows, ROW-MULTI) ← React reference
+`free-react-templates/apps/feast`. Spec-first:
+`openspec/specs/template-feast/spec.md` committed alone (`8615f45`,
+**13 requirements / 18 scenarios / 11-item checklist**; `npx openspec
+validate --specs` = **215 passed / 0 failed**) before any
+implementation; the checklist was ticked 10/11 after the green gate
+(visual fidelity left unticked — no browser pass this run; the React
+reference carried the visual review upstream). Port: static `.astro`
+bands (**`Hero.astro`** — `min-h-[600px]` navy panel with the dimmed
+`feast-hero-1` 1920×800 photo at `opacity-50`, the `whitespace-pre-line`
+"Food Catering\nService." h1 and the white 1440×60 zigzag bottom edge
+—, **`Services.astro`** — heading + lead + six cards with
+`bg-primary-100` circular badges carrying `text-primary-500`
+lucide-geometry glyphs (gift · cake · party-popper · calendar ·
+briefcase · truck) via **`Icon.astro`** —, **`VideoBanner.astro`** —
+navy band with the `rotate-180` top zigzag, "Watch Video" and the
+`h-20 w-20` circled play button —, **`PopularOrders.astro`** — six
+meal cards: photo + `bg-primary-500` price chip + `h3` + five-item
+ingredient list + full-width Order Now button —,
+**`Testimonials.astro`** — three `bg-navy-light` cards (64px round
+avatar + name + role + quote) —, **`Brands.astro`** — eight grayscale
+`feast-brand-N` logos in the 3/4/6-column grid —, **`Footer.astro`**
+— four `#home` link columns + newsletter island slot + `border-t
+border-gray-800` copyright bar ("© 2026 Feast. All rights reserved.
+More templates at Component Dock") + four inline-SVG social marks) +
+**exactly TWO React islands, both `client:load`: `Navbar`** (sticky
+`shadow-sm` header: wordmark `aria-label="Feast home"` → `#home`,
+`nav[aria-label="Main navigation"]` with 4 uppercase links + the
+Blog/Pages click dropdowns — lists absent while closed,
+`aria-expanded="false"` ×2 — Contact → `#footer`, the outlined Custom
+Order `Button` from `packages/ui`, burger `aria-label` "Open menu" ⇄
+"Close menu" → `nav[aria-label="Mobile navigation"]` with the five
+links + full-width CTA, link click closes it; the mobile block is
+absent while closed) and **`Newsletter`** (the form is replaced by
+`role="status"` "Thanks for subscribing!" for any non-whitespace
+address; an empty/whitespace submit is suppressed silently and the
+form stays — the reference's behaviour; `SubmitEvent` for the React
+types). Nav anchors normalized to the real section ids (About →
+`#home`, Contact → `#footer`, dropdown items → `#menu` / `#gallery`);
+0 `href="#"` / 0 `href="/"`. Tokens `@theme`: primary scale `#fef3f0 ·
+#fde2d8 · #fac3b0 · #f5987a · #ef6d42 · #e8511b · #d13e12 · #ae3010 ·
+#8c2814 · #722414` (primary-500 `#e8511b`), navy `#020c26`,
+navy-light `#0a1a3a`; Josefin Sans 400/500/600/700 via one Google
+Fonts link; `@source` registers `packages/ui` (the Button classes);
+18 seeded picsum refs (18 `<img>`, 17 `loading="lazy"` — the hero
+photo ships eager, `rel="preload"` ×0).
+
+Build-output facts (asserted vs. the real `dist/`): title `Feast —
+Catering Service Template`; `<body class="min-h-screen bg-white
+font-sans text-gray-900">`; landmarks header ×1 / main ×1 / footer ×1
+/ nav ×1 (the island's desktop bar — the mobile block is client-only),
+section ×6 (hero, services, video, orders, feedback, brands), article
+×0 / aside ×0, h1 ×1 (hero) / h2 ×5 / h3 ×20 (6 services + 6 meals +
+3 testimonials + 4 columns + newsletter) / h4–h6 ×0, form ×1 / input
+×1 / button ×12 (Blog, Pages, burger, CTA, play, 6 orders, subscribe),
+`<ul>` ×10 / `</li>` ×46, `</p>` ×17, 2 inline `<script>` + 1
+`<style>`, 0 `<script src>`, `localStorage` ×0, `undefined` ×0;
+exactly TWO `<astro-island>` `client="load"` `props="{}"` opts
+`{"name":"Navbar|Newsletter"}` ×1 each with collapsed SSR state
+(`aria-expanded="false"` ×3 — Blog trigger + Pages trigger + burger,
+`aria-label="Mobile navigation"` ×0, `Single Post` ×0,
+`role="alert"`/`role="status"`/`aria-invalid` ×0, `Thanks for
+subscribing` ×0, `placeholder="Your email address"` ×1,
+`id="feast-newsletter-email"` ×1, `noValidate` ×0 (the reference ships
+none), `sr-only` ×1, `aria-current` ×0, `aria-controls` ×0); seeds in
+document order `feast-hero-1, feast-meal-1…6, feast-avatar-1…3,
+feast-brand-1…8` (18 refs / 18 unique; `<img>` ×18, `loading="lazy"`
+×17); anchors `href="#home"` ×22 (logo + About + 16 footer links + 4
+socials), `#services`/`#menu`/`#gallery`/`#footer` ×1 each, 0
+`href="#"`, 0 `href="/"`, `target="_blank"` ×1, every target id
+present; the exact **9-entry aria-label profile** in document order
+(Feast home, Main navigation, Open menu, Play video, Subscribe,
+Facebook, Twitter, Dribbble, Behance); geometry **18 `<svg>` / 15
+`viewBox="0 0 24 24"` / 3 `viewBox="0 0 1440 60"` (zigzags) / 11
+`stroke-width="2"` / 4 `fill="currentColor"` (socials) / 14
+`fill="none"` / 44 `<path>` / 2 `<circle>` (truck wheels) / 3 `<rect>`
+(gift box, calendar, briefcase), `aria-hidden="true"` ×18, `xmlns` ×14
+(every svg except the 4 social marks); entities `&amp;` ×2 (the two
+`&`-bearing ingredient lists), `&quot;` ×12 (two islands' opts JSON),
+`&#39;` ×3 (the three interpolated testimonial quotes), `©` ×0
+(`&copy;` ×1), `—` ×2 (title + description); external hosts exactly
+fonts.googleapis.com (×2 — preconnect + stylesheet), fonts.gstatic.com,
+picsum.photos (×18), www.componentdock.com, www.w3.org (×14); built
+CSS **22,601 B** carries `--color-primary-500:#e8511b`,
+`--color-primary-100:#fde2d8`, `--color-navy:#020c26`,
+`--color-navy-light:#0a1a3a`, `--font-sans:"Josefin Sans"` + the
+shared ui Button classes (`disabled\:opacity-50`,
+`focus-visible\:ring`), `Inter` 0, `#6366f1` 0, `:where(.dark` 0 (no
+dark mode).
+
+**Commits pushed (origin/main):** `a644bd0` claim → `8615f45` spec →
+`e6e09a0` feat (implementation + `package-lock.json`) → bookkeeping
+(TEMPLATES.md three rows `[~]` → `[x]`, README status total 2928 ·
+done 505 · wip 0 · todo 2423, PIPELINE) → docs (spec checklist).
+
+**PIPELINE top-3 backlog:** 1. Foode → `crumb` (264), 2. Foodeiblog →
+`savor` (265 + 1864), 3. Hikers → `trailhead` (266). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime (rules live in README/docs).
 
 ## Last gates (measured 2026-12-29, iteration 213 — `apps/flamingo`)
 
