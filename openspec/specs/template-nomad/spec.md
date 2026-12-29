@@ -45,8 +45,7 @@ in Abril Fatface (100px) sitting absolutely behind headings.
   decorative watermark words `Abril Fatface` (100px). Google Fonts via the
   page `<link>` (original font files are NOT copied).
 - **Section order (1:1):** 1. Navbar (transparent → fixed white on scroll;
-  logo "Nomad" + Home · Post · Archives · Pages · Contact, four dropdowns) ·
-  2. Hero slider (two slides: watermark word "Europe"/"USA", headline,
+  logo "Nomad" + Home · Post · Archives · Pages · Contact, four dropdowns) · 2. Hero slider (two slides: watermark word "Europe"/"USA", headline,
   excerpt, author row, coral rounded CTA, full-bleed photo, black 0.3
   overlay, prev/next controls, bottom dots) · 3. Intro (centered 34px
   weight-300 statement with `<strong>` emphasis) · 4. Blog section (five
@@ -311,13 +310,13 @@ instead.
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes.
-- [ ] `npx astro check` clean (0 errors) for `apps/nomad`.
-- [ ] `npx eslint .` exits 0.
-- [ ] `npx vitest run` all pass with 100% lines/functions/branches/
+- [x] `npm run spec:validate` passes.
+- [x] `npx astro check` clean (0 errors) for `apps/nomad`.
+- [x] `npx eslint .` exits 0.
+- [x] `npx vitest run` all pass with 100% lines/functions/branches/
       statements coverage (islands + data instrumented; `.astro` excluded
       per docs/verification.md and verified by the build-output test).
-- [ ] `npm run build` succeeds and emits `apps/nomad/dist/index.html`.
+- [x] `npm run build` succeeds and emits `apps/nomad/dist/index.html`.
 - [ ] Visual fidelity: transparent navbar (logo + 5-link menu with 4
       dropdowns, white→fixed-white scroll state), 2-slide hero (author row,
       Abril Fatface watermark, headline, excerpt, coral rounded CTA,
@@ -327,20 +326,20 @@ instead.
       (search, Destination, Popular Articles, Tag Cloud, coral newsletter,
       Archives, Paragraph), dark footer (4 columns + copyright) match the
       reference 1:1.
-- [ ] Design tokens in `@theme`: coral `#ff895d`, light blue `#78d5ef`,
+- [x] Design tokens in `@theme`: coral `#ff895d`, light blue `#78d5ef`,
       body text `#666666`, headings `#000000`, muted `#b3b3b3`, footer
       `#141313`, search bg `#fafafa`, watermarks `#e6e6e6` / `#ebebeb`;
       Poppins + Abril Fatface via Google Fonts.
-- [ ] Buttons: coral `#ff895d` "Continue Reading" (rounded in the hero,
+- [x] Buttons: coral `#ff895d` "Continue Reading" (rounded in the hero,
       default radius on cards), white "Subscribe" on the coral newsletter
       widget; bordered uppercase tags in the Tag Cloud.
-- [ ] Placeholder images use `picsum.photos/seed/nomad-<n>/<w>/<h>` (hero
+- [x] Placeholder images use `picsum.photos/seed/nomad-<n>/<w>/<h>` (hero
       photos, blog photos, avatars, thumbs); icons are inline SVG (lucide
       geometry for static bands, lucide-react inside islands); no source
       assets copied.
-- [ ] Exactly three islands (`Navbar`, `Hero`, `Newsletter`), all
+- [x] Exactly three islands (`Navbar`, `Hero`, `Newsletter`), all
       `client:load`; static bands ship no JS.
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
