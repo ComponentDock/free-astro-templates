@@ -1,0 +1,80 @@
+---
+/**
+ * Footer — static band: four link columns + the newsletter island
+ * slot, then the copyright bar with the Component Dock credit and the
+ * four social marks. The island owns only the form/status subtree.
+ */
+import Newsletter from './Newsletter'
+import {
+  componentDockName,
+  componentDockUrl,
+  creditLead,
+  copyrightBrand,
+  footerLinks,
+  newsletterBlurb,
+  newsletterHeading,
+  socials,
+} from '../data'
+
+const year = new Date().getFullYear()
+---
+
+<footer id="footer" class="bg-navy">
+  <div class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+      {footerLinks.map((column) => (
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-300">
+            {column.title}
+          </h3>
+          <ul class="mt-4 space-y-2 text-sm">
+            {column.links.map((link) => (
+              <li>
+                <a href="#home" class="text-gray-400 transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-300">
+          {newsletterHeading}
+        </h3>
+        <p class="mt-4 text-sm text-gray-400">{newsletterBlurb}</p>
+        <Newsletter client:load />
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-gray-800">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-gray-400 sm:flex-row lg:px-8">
+      <p>
+        &copy; {year} {copyrightBrand} {creditLead}{' '}
+        <a
+          href={componentDockUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-primary-400 hover:text-primary-300"
+        >
+          {componentDockName}
+        </a>
+      </p>
+      <div class="flex gap-4">
+        {socials.map((social) => (
+          <a
+            href="#home"
+            aria-label={social.label}
+            class="text-gray-400 transition-colors hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
+              <path d={social.path}></path>
+            </svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+/**
+ * Brands — static band: heading + lead and the eight grayscale logo
+ * placeholders (seeded picsum stand-ins — never copied brand assets),
+ * colorizing on hover.
+ */
+import { brands, imgUrl } from '../data'
+---
+
+<section id="gallery" class="bg-white py-20">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mb-16 text-center">
+      <h2 class="text-3xl font-bold text-gray-900">Brands love to take Our Services</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-gray-500">
+        Trusted by leading companies across industries. We've partnered with hundreds of brands to
+        deliver exceptional catering experiences.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-8 md:grid-cols-4 lg:grid-cols-6">
+      {brands.map((brand) => (
+        <div class="flex items-center justify-center">
+          <img
+            src={imgUrl(brand.seed, 120, 60)}
+            alt={brand.alt}
+            class="h-12 w-auto object-contain opacity-60 grayscale transition-opacity hover:opacity-100"
+            loading="lazy"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

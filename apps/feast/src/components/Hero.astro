@@ -1,0 +1,46 @@
+---
+/**
+ * Hero — static band: the dimmed seeded photo behind the two-line
+ * headline and description, closed by the white zigzag border (the
+ * reference renders its first slide only — no slider behaviour, so no
+ * island).
+ */
+import { slides } from '../data'
+
+const slide = slides[0]!
+---
+
+<section
+  id="home"
+  class="relative flex min-h-[600px] items-center justify-center overflow-hidden bg-navy"
+>
+  <img
+    src={slide.image}
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover opacity-50"
+    loading="eager"
+  />
+
+  <div class="relative z-10 px-4 text-center text-white">
+    <h1 class="whitespace-pre-line font-sans text-5xl font-bold leading-tight md:text-6xl">
+      {slide.heading}
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-300">{slide.description}</p>
+  </div>
+
+  <!-- Zigzag bottom border -->
+  <div class="absolute bottom-0 left-0 right-0">
+    <svg
+      viewBox="0 0 1440 60"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="w-full"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 60L40 40L80 60L120 40L160 60L200 40L240 60L280 40L320 60L360 40L400 60L440 40L480 60L520 40L560 60L600 40L640 60L680 40L720 60L760 40L800 60L840 40L880 60L920 40L960 60L1000 40L1040 60L1080 40L1120 60L1160 40L1200 60L1240 40L1280 60L1320 40L1360 60L1400 40L1440 60V0H0V60Z"
+        fill="white"
+      ></path>
+    </svg>
+  </div>
+</section>

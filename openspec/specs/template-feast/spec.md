@@ -54,22 +54,20 @@ reference's `font-family`) for everything.
 - **Section order (1:1):** 1. Sticky header (wordmark "Feast" ·
   About · Services · Menu · Gallery · Blog dropdown (Blog, Single Post)
   · Pages dropdown (Elements) · Contact · outlined "Custom Order" CTA ·
-  hamburger → mobile menu with the same links + full-width CTA) ·
-  2. Hero (`#home`: `min-h-[600px]` navy panel, dimmed 1920×800 photo
+  hamburger → mobile menu with the same links + full-width CTA) · 2. Hero (`#home`: `min-h-[600px]` navy panel, dimmed 1920×800 photo
   `opacity-50`, "Food Catering\nService." h1 + description, white
   zigzag bottom border) · 3. Services (`#services`: heading + lead +
   6 icon cards in a 1/2/3 grid) · 4. Video banner (navy, zigzag top
-  rotated 180° + zigzag bottom, "Watch Video" + circled play button) ·
-  5. Popular Orders (`#menu`: heading + lead + 6 meal cards — photo,
+  rotated 180° + zigzag bottom, "Watch Video" + circled play button) · 5. Popular Orders (`#menu`: heading + lead + 6 meal cards — photo,
   `$` price chip, name, 5-item ingredient list, full-width "Order Now!"
   button) · 6. Testimonials (navy band, 3 `navy-light` cards: 64px
   round avatar + name + role + quote) · 7. Brands (`#gallery`: heading
-  + lead + 8 grayscale logos, 3/4/6 columns) · 8. Footer (`#footer`:
-  navy, 4 link columns + newsletter island, `border-t border-gray-800`
-  copyright bar with "© 2026 Feast. All rights reserved. More templates
-  at Component Dock" + four `aria-label`ed social marks).
+  - lead + 8 grayscale logos, 3/4/6 columns) · 8. Footer (`#footer`:
+    navy, 4 link columns + newsletter island, `border-t border-gray-800`
+    copyright bar with "© 2026 Feast. All rights reserved. More templates
+    at Component Dock" + four `aria-label`ed social marks).
 - **Buttons:** outlined navy "Custom Order" (`border-navy text-navy
-  hover:bg-navy hover:text-white`, `rounded-lg`), solid
+hover:bg-navy hover:text-white`, `rounded-lg`), solid
   `bg-primary-500` "Order Now!" full-width, circled `border-white/30`
   play button hovering to primary, square newsletter submit button
   (`bg-primary-600`).
@@ -122,7 +120,7 @@ toggle are behaviour, not markup.
 - **WHEN** the user clicks the hamburger button
 - **THEN** its label SHALL swap "Open menu" ⇄ "Close menu",
   `aria-expanded` SHALL follow, and a `nav[aria-label="Mobile
-  navigation"]` block SHALL render the four links + Contact + a
+navigation"]` block SHALL render the four links + Contact + a
   full-width Custom Order button
 - **AND** activating any link inside the mobile menu SHALL close it
 
@@ -220,7 +218,7 @@ markup: heading + lead and eight grayscale logo placeholders.
 - **WHEN** it loads
 - **THEN** eight `picsum.photos/seed/feast-brand-N/120/60` images
   (alt "Brand 1" … "Brand 8", `loading="lazy"`, `opacity-60
-  grayscale` → `opacity-100` on hover) SHALL render in a 3/4/6-column
+grayscale` → `opacity-100` on hover) SHALL render in a 3/4/6-column
   grid
 
 ### Requirement: Footer with newsletter and Component Dock link

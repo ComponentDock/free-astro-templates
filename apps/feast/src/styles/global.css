@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+/* Shared ui classes (Button/ButtonLink) live outside the app root —
+   Tailwind 4 auto-detection stops at the app folder, so register them. */
+@source '../../../../packages/ui/src';
+
+/* Feast palette — warm red-orange primary scale, deep navy surfaces
+   (measured from the reference stylesheet):
+   - primary-500 #e8511b (price chips, icon glyphs, hover accents,
+     newsletter send button)
+   - navy #020c26 (hero, video banner, testimonials, footer)
+   - navy-light #0a1a3a (testimonial cards) */
+@theme {
+  --color-primary-50: #fef3f0;
+  --color-primary-100: #fde2d8;
+  --color-primary-200: #fac3b0;
+  --color-primary-300: #f5987a;
+  --color-primary-400: #ef6d42;
+  --color-primary-500: #e8511b;
+  --color-primary-600: #d13e12;
+  --color-primary-700: #ae3010;
+  --color-primary-800: #8c2814;
+  --color-primary-900: #722414;
+
+  --color-navy: #020c26;
+  --color-navy-light: #0a1a3a;
+
+  /* Josefin Sans (the reference's type) — Google Fonts via the page
+     <link> (original font files are NOT copied). Declared after the
+     shared tokens.css import so this app's font wins. */
+  --font-sans: 'Josefin Sans', ui-sans-serif, system-ui, sans-serif;
+}
