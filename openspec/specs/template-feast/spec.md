@@ -346,13 +346,13 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes.
-- [ ] `npx astro check` clean (0 errors) for `apps/feast`.
-- [ ] `npx eslint .` exits 0.
-- [ ] `npx vitest run` all pass with 100% lines/functions/branches/
+- [x] `npm run spec:validate` passes.
+- [x] `npx astro check` clean (0 errors) for `apps/feast`.
+- [x] `npx eslint .` exits 0.
+- [x] `npx vitest run` all pass with 100% lines/functions/branches/
       statements coverage (islands + data instrumented; `.astro` excluded
       per docs/verification.md and verified by the build-output test).
-- [ ] `npm run build` succeeds and emits `apps/feast/dist/index.html`.
+- [x] `npm run build` succeeds and emits `apps/feast/dist/index.html`.
 - [ ] Visual fidelity: sticky white header (Feast wordmark, uppercase
       nav with Blog/Pages dropdowns, outlined Custom Order CTA,
       hamburger mobile menu), hero ("Food Catering Service." over a
@@ -362,17 +362,17 @@ credit line, the recreation SHALL credit Component Dock
       band with 3 avatar cards, 8-logo grayscale brand strip, navy
       footer (4 link columns + newsletter + copyright + Component Dock
       credit + 4 socials) match the reference 1:1.
-- [ ] Design tokens in `@theme`: primary scale `#fef3f0 … #722414`
+- [x] Design tokens in `@theme`: primary scale `#fef3f0 … #722414`
       (primary-500 `#e8511b`), navy `#020c26`, navy-light `#0a1a3a`;
       Josefin Sans (400/500/600/700) via Google Fonts.
-- [ ] Placeholder images use `picsum.photos/seed/feast-*` (hero, 6
+- [x] Placeholder images use `picsum.photos/seed/feast-*` (hero, 6
       meals, 3 avatars, 8 brands); icons are inline SVG (lucide
       geometry for static bands, lucide-react inside islands); no
       source assets copied (wordmark is styled text).
-- [ ] Exactly two islands (`Navbar`, `Newsletter`), both `client:load`;
+- [x] Exactly two islands (`Navbar`, `Newsletter`), both `client:load`;
       static bands ship no JS.
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) or to either
+- [x] No references to ColorLib (name, domain or URL) or to either
       source template name in any app file or filename — provenance
       stays in this spec, TEMPLATES.md and the commit
