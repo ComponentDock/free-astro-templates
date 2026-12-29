@@ -323,13 +323,13 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes.
-- [ ] `npx astro check` clean (0 errors) for `apps/flamingo`.
-- [ ] `npx eslint .` exits 0.
-- [ ] `npx vitest run` all pass with 100% lines/functions/branches/
+- [x] `npm run spec:validate` passes.
+- [x] `npx astro check` clean (0 errors) for `apps/flamingo`.
+- [x] `npx eslint .` exits 0.
+- [x] `npx vitest run` all pass with 100% lines/functions/branches/
       statements coverage (islands + data instrumented; `.astro` excluded
       per docs/verification.md and verified by the build-output test).
-- [ ] `npm run build` succeeds and emits `apps/flamingo/dist/index.html`.
+- [x] `npm run build` succeeds and emits `apps/flamingo/dist/index.html`.
 - [ ] Visual fidelity: two-row header (Great Vibes "Flamingo" wordmark
       on white + magenta `#ff2f92` nav with uppercase links, `#cc2675`
       hover, Pages dropdown, search icon, hamburger), featured row (4
@@ -350,8 +350,8 @@ credit line, the recreation SHALL credit Component Dock
       source assets copied (wordmark recreated as styled text).
 - [x] Exactly two islands (`Navbar`, `Newsletter`), both `client:load`;
       static bands ship no JS.
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the
       commit
