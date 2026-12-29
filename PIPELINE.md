@@ -105,18 +105,146 @@
   iteration 205 = `apps/chronicle`; iteration 206 = `apps/ledger`;
   iteration 207 = `apps/rivulet`; iteration 208 = `apps/glossy`;
   iteration 209 = `apps/herald`;
-  iteration 210 = `apps/pixelpress`.
-- **Current template:** `apps/pixelpress` — DONE and marked `[x]` in
-  TEMPLATES.md (Endgam appears twice — line 259 under Blog, line 1899
-  under Gaming, same demo URL — one app for one design, ROW-MULTI:
-  both rows `[x]`, grouped by demo URL).
-- **Next up (first `- [ ]`s):** 1. **Explore** →
-  `nomad` (componentdock-demo-nomad.surge.sh; line 260), 2.
-  **Fantasy** → `roam`
-  (componentdock-demo-roam.surge.sh; line 261), 3. **Fantom** →
-  `flamingo` (componentdock-demo-flamingo.surge.sh; line 262) —
+  iteration 210 = `apps/pixelpress`; iteration 211 = `apps/nomad`.
+- **Current template:** `apps/nomad` — DONE and marked `[x]` in
+  TEMPLATES.md (Explore appears three times — lines 260 under Blog, 392
+  and 2475 — same demo URL, ROW-MULTI: all three rows `[x]`, grouped by
+  demo URL).
+- **Next up (first `- [ ]`s):** 1. **Fantasy** →
+  `roam` (componentdock-demo-roam.surge.sh; line 261), 2.
+  **Fantom** → `flamingo`
+  (componentdock-demo-flamingo.surge.sh; line 262), 3. **Foodblog** →
+  `feast` (componentdock-demo-feast.surge.sh; line 263) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-29, iteration 211 — `apps/nomad`)
+
+Single `npm run gate` (`check && lint && build && test`) on the final
+formatted tree, run as a background process, **GATE_EXIT=0**,
+~02:15:45 → 03:20:30 = **~64.8 min** (~3,885 s; vitest
+`Duration 671.07s`); ONE attempt on the final tree (Prettier
+`--write apps/nomad openspec/specs/template-nomad` reported clean
+`--check` before the gate) — no mid-gate file changes; the
+TEMPLATES/README/PIPELINE/spec-checklist bookkeeping below ran after
+the gate (markdown only, no gate step reads them):
+
+- `astro check`: **212 apps × 0 errors / 0 warnings / 0 hints** (every
+  `Result (N files)` block clean; `packages/ui` `tsc --noEmit` clean;
+  the chain reached lint, so no workspace failed). Standalone scoped
+  check before the gate: nomad `Result (18 files)` 0/0/0 — after the
+  one mid-implementation fix: React types deprecate `FormEvent`, so the
+  newsletter handler is typed `SubmitEvent<HTMLFormElement>` (archon
+  pattern).
+- `eslint .`: exit 0, no diagnostics (the chain continued straight to
+  build).
+- `npm run build`: exit 0, **212 apps built**; nomad built inside the
+  gate → `dist/index.html` 43,395 B.
+- `npx vitest run`: **913 files, 4610/4610 passed**, coverage
+  **100%** — 10581/10581 stmts, 4400/4400 branches, 4477/4477 funcs,
+  9762/9762 lines ("No files with missing coverage", **786 files fully
+  covered**, 1 empty file skipped); nomad scoped re-run on the final
+  tree: 5 files, **32/32 tests** — data 8 + Navbar 8 + Hero 4 +
+  Newsletter 4 + build-output 8; the build-output suite passed green on
+  the first execution of the final file — every needle pre-measured
+  with the scratch `nomad_census.mjs` against the real `dist/`, and two
+  needles (the search icon's missing `<circle>`, the minified
+  `--color-body:#666`) corrected against that census before the suite's
+  first run.
+
+Scoped extras: `npx openspec validate --specs` = **212 passed / 0
+failed**; `npx prettier --check apps/nomad
+openspec/specs/template-nomad TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` (content + filenames under
+`apps/nomad`, excl. node_modules/dist/.astro; 0 in
+`apps/nomad/dist/index.html` for `colorlib|surge.sh|free-react`),
+lockfile registers the workspace (`grep -c '"apps/nomad"'
+package-lock.json` = 2).
+
+**Template (iteration 211):** `apps/nomad` ← ColorLib "Explore"
+(lines 260 + 392 + 2475 — one demo URL, all three marked together,
+ROW-MULTI) ← React reference `free-react-templates/apps/nomad`.
+Spec-first: `openspec/specs/template-nomad/spec.md` committed alone
+(`e545b87`, **10 requirements / 19 scenarios / 12-item checklist**;
+`npx openspec validate --specs` = **212 passed / 0 failed**) before any
+implementation; the checklist was ticked 11/12 after the green gate
+(visual fidelity left unticked — no browser pass this run; the React
+reference carried the visual review upstream). Port: static `.astro`
+bands (**`Intro.astro`** centered 34px statement, **`BlogSection.astro`**
+5 cards with inline-lucide `Icon.astro` counters (heart 3 · eye 100 ·
+comment 5) + **`Sidebar.astro`** — search widget with
+`onsubmit="return false"` (no client JS; `role="search"`), Destination
+6, Popular Articles 3, Tag Cloud 8, newsletter island, Archives 6,
+Paragraph — and **`Footer.astro`** 4 columns + `BrandIcon.astro` socials
++ Component Dock credit, all via **`Icon.astro`**/**`BrandIcon.astro`**)
++ **exactly THREE React islands, all `client:load`: `Navbar`** (scroll
+state transparent → fixed white past 80px, 4 desktop dropdowns with
+rotating chevrons + `aria-current="page"` Home marker, `aria-expanded`
+hamburger → `#mobile-menu` stacked list, link click closes the menu),
+**`Hero`** (two-slide wrap-around prev/next, dots with `aria-current`,
+`h-[750px]` `#home`, full-bleed picsum photo + 0.3 black scrim, 100px
+Abril Fatface watermark, coral rounded `rounded-[30px]` CTA → `#blog`),
+**`Newsletter`** (regex validation: invalid/empty → `role="alert"` +
+`aria-invalid`, form stays; valid → form replaced by `role="status"`).
+Dead-anchor hygiene: 0 `href="#"` / 0 `href="/"`, ids `#home`/`#blog`/
+`#sidebar`/`#footer` all present (`#sidebar` hrefs ship only inside the
+closed dropdowns — 0 in the export). Tokens `@theme`: coral `#ff895d`,
+sky `#78d5ef`, body `#666666`, muted `#b3b3b3`, footer `#141313`;
+Poppins 300–700 + Abril Fatface via one Google Fonts link; base layer
+body 16px/1.8/300; 16 seeded picsum refs (9 `<img>`, 8 `loading="lazy"`
+below the fold + 1 island avatar `rel="preload"` in `<head>` — the
+ivory preload lesson); `SubmitEvent` for the form handler (React types
+deprecate `FormEvent`).
+
+Build-output facts (asserted vs. the real `dist/`): title `Nomad —
+Travel Blog Template`; `<body class="bg-white font-sans text-body">`;
+landmarks header ×1 / main ×1 / footer ×1 / nav ×1 (the island's SSR'd
+desktop bar), section ×3 (hero, intro, blog), article ×5, aside ×1,
+h1 ×2 (hero slide + intro) / h2 ×4 / h3 ×12 (hero author + 5 card
+titles + 6 widget headings) / h4 ×8 / h5 ×0 / h6 ×0, form ×2 / input ×2
+/ button ×15 (4 desktop dropdowns + burger + 4 mobile + prev/next/2
+dots + search + subscribe), `<ul>` ×7 / `</li>` ×37, 2 inline
+`<script>` + 1 `<style>`, 0 `<script src>`, `localStorage` ×0,
+`undefined` ×0; exactly THREE `<astro-island>` `client="load"`
+`props="{}"` (Navbar, Hero, Newsletter) with collapsed SSR state
+(`data-variant="transparent"` ×1 / `solid` ×0, `aria-expanded="false"`
+×9, `role="alert"`/`role="status"` ×0, `aria-invalid="false"` ×1,
+`nomad-hero-2` ×0, `aria-label="Main"` ×1, `Go to slide` ×2, the
+hidden `#mobile-menu` block SSR'd); seeds in document order
+`nomad-author (head preload), nomad-hero-1, nomad-author, nomad-blog-1…
+5, nomad-author, nomad-pop-1…3` (16 refs; `<img>` ×9, `loading="lazy"`
+×8, `rel="preload"` ×1); anchors `#home` ×1 (the logo — dropdowns ship
+closed), `#footer` ×5 (Contact ×2 + 3 socials), 0 `href="#"`,
+`componentdock.com` ×1 / `>Component Dock<` ×1 / `More templates at` ×1,
+`&copy; 2026 Nomad &mdash; Travel blog template` ×1; band order
+asserted document-index-wise (hero → intro → blog → footer);
+`Continue Reading` ×6, `text-[100px]` ×6, `bg-coral` ×10, the exact
+**33-entry aria-label profile** in document order; geometry **33
+`<svg>` / 33 `viewBox="0 0 24 24"` / 30 `stroke-width="2"` / 3
+`fill="currentColor"` (brand glyphs) / 30 `fill="none"` / 35 `<path>` /
+7 `<circle>` (5 eyes + search + map pin) / 1 `<rect>` (mail),
+`aria-hidden="true"` ×40; entities `&amp;` ×2, `&copy;` ×1, `©` ×0;
+external hosts exactly fonts.googleapis.com, fonts.gstatic.com,
+picsum.photos, www.componentdock.com, www.w3.org; built CSS carries
+`--color-coral:#ff895d`, `--color-body:#666` (minified),
+`--color-muted:#b3b3b3`, `--font-sans:"Poppins"`,
+`--font-display:"Abril Fatface"`, `.text-body`, `font-weight:300`,
+`line-height:1.8`; `Inter` 0, `#6366f1` 0, `:where(.dark` 0 (the
+unused `--color-sky`/`--color-footer` tokens are not emitted — Tailwind
+4 only ships referenced vars).
+
+**Commits pushed (origin/main):** `90bab8f` claim → `e545b87` spec →
+`feat: port nomad (Explore) to Astro (iteration 211)`
+(implementation + `package-lock.json`) → `chore: mark Explore done
+(iteration 211 bookkeeping)` (TEMPLATES.md three rows → `[x]`, README
+status total 2928 · done 498 · wip 0 · todo 2430, PIPELINE) →
+`docs: tick template-nomad spec checklist` (11/12 — visual fidelity
+left unticked, no browser pass this run).
+
+**PIPELINE top-3 backlog:** 1. Fantasy → `roam` (261), 2. Fantom →
+`flamingo` (262), 3. Foodblog → `feast` (263). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime (rules live in README/docs).
 
 ## Last gates (measured 2026-12-29, iteration 210 — `apps/pixelpress`)
 
