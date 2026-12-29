@@ -1,0 +1,44 @@
+---
+/**
+ * Footer — static band: seven labeled social links, the centered
+ * copyright bar and the Component Dock credit line. No JS.
+ */
+import {
+  componentDockName,
+  componentDockUrl,
+  footerCopyright,
+  footerCredit,
+  socialLabels,
+  socialLinks,
+} from '../data'
+
+const year = new Date().getFullYear()
+---
+
+<footer id="footer" class="mt-[60px] border-t border-chip">
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+      {socialLinks.map((name) => (
+        <li>
+          <a
+            href="#home"
+            class="text-[13px] font-medium uppercase tracking-[2px] text-body transition-colors hover:text-primary"
+          >
+            {socialLabels[name]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="border-t border-chip">
+    <p class="mx-auto max-w-6xl px-4 py-5 text-center text-sm text-meta">
+      {`Copyright © ${year} ${footerCopyright} | ${footerCredit}`}
+    </p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href={componentDockUrl} class="underline underline-offset-4">
+      {componentDockName}
+    </a>
+  </div>
+</footer>

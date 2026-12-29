@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+/* Shared ui classes (cn) live outside the app root — Tailwind 4
+   auto-detection stops at the app folder, so register them. */
+@source '../../../../packages/ui/src';
+
+/* Crumb palette — measured from the reference stylesheet:
+   - terracotta/salmon #e59f80 (dates, categories, link hovers, search
+     icon, newsletter submit, hero title hover) → primary-500
+   - ink #191919 (dark text, Newer/Older buttons) · body #595959
+     (excerpts) · meta #a6a6a6 (bylines, views/comments)
+   - surfaces: soft #f2f4f5 (newsletter input), chip #ebebeb (tag chips
+     + header borders), panel #f8f2ef (featured indicator panel) */
+@theme {
+  --color-primary-50: #fdf3ef;
+  --color-primary-100: #fbe7de;
+  --color-primary-200: #f7cfbe;
+  --color-primary-300: #f0b49c;
+  --color-primary-400: #eaa688;
+  --color-primary-500: #e59f80;
+  --color-primary-600: #d98760;
+  --color-primary-700: #c06e4b;
+  --color-primary-800: #9c5739;
+  --color-primary-900: #7d452e;
+  --color-primary: #e59f80;
+
+  --color-ink: #191919;
+  --color-body: #595959;
+  --color-meta: #a6a6a6;
+  --color-mist: #bbbbbb;
+  --color-soft: #f2f4f5;
+  --color-chip: #ebebeb;
+  --color-panel: #f8f2ef;
+
+  /* Merriweather (serif headings, 300/400 + italics) · Poppins
+     (body/meta, 300–600) · Dancing Script (wordmark + About
+     signature) — all via the Google Fonts <link> in index.astro. */
+  --font-serif: 'Merriweather', ui-serif, Georgia, serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Dancing Script', cursive;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+}

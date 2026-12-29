@@ -1,0 +1,26 @@
+---
+/**
+ * InstagramStrip — static band: heading, handle and six square tiles.
+ * No JS.
+ */
+import { instagramHandle, instagramHeading, instagramLabel, instagramTiles, imgUrl } from '../data'
+---
+
+<section id="instagram" aria-label={instagramLabel} class="py-16">
+  <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+    <h2 class="font-serif text-2xl font-light text-ink">{instagramHeading}</h2>
+    <p class="mt-1 text-[13px] font-medium uppercase tracking-[2px] text-primary">
+      {instagramHandle}
+    </p>
+  </div>
+  <div class="mt-8 grid grid-cols-3 gap-1 md:grid-cols-6">
+    {instagramTiles.map((seed) => (
+      <img
+        src={imgUrl(seed, 300, 300)}
+        alt=""
+        loading="lazy"
+        class="aspect-square w-full object-cover"
+      />
+    ))}
+  </div>
+</section>

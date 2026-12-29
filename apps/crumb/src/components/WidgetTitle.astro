@@ -1,0 +1,16 @@
+---
+/**
+ * WidgetTitle — serif widget heading followed by the wavy divider.
+ * Static `.astro`; used by every sidebar widget.
+ */
+import WavyDivider from './WavyDivider.astro'
+
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+---
+
+<h2 class="font-serif text-xl font-normal text-ink">{title}</h2>
+<WavyDivider />
