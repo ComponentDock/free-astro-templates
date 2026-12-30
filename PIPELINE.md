@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 219 (2026-12-30). Iteration 0 = bootstrap (reference port
+- **Iteration:** 220 (2026-12-30). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -109,17 +109,178 @@
   iteration 212 = `apps/roam`; iteration 213 = `apps/flamingo`;
   iteration 214 = `apps/feast`; iteration 215 = `apps/crumb`;
   iteration 216 = `apps/savor`; iteration 217 = `apps/trailhead`;
-  iteration 218 = `apps/volt`; iteration 219 = `apps/saffron`.
-- **Current template:** `apps/saffron` — DONE and marked `[x]` in
-  TEMPLATES.md (Juli rows line 268 under Blog + line 2483 under
-  Website — ROW-MULTI, one demo URL `componentdock-demo-saffron.surge.sh`,
-  both flipped together).
-- **Next up (first `- [ ]`s):** 1. **Katt** →
-  `zine` (componentdock-demo-zine.surge.sh; line 269), 2.
-  **Libro** → `tome` (componentdock-demo-tome.surge.sh; line 270), 3.
-  **Lifeleck** → `ochre` (componentdock-demo-ochre.surge.sh; line 271) —
-  duplicate-safe: group by demo URL, never by name or source alone.
+  iteration 218 = `apps/volt`; iteration 219 = `apps/saffron`;
+  iteration 220 = `apps/zine`.
+- **Current template:** `apps/zine` — DONE and marked `[x]` in
+  TEMPLATES.md (Katt rows line 269 under Blog + line 1551 + line 2607 —
+  THREE copies, ROW-MULTI, one demo URL
+  `componentdock-demo-zine.surge.sh`, all three flipped together).
+- **Next up (first `- [ ]`s):** 1. **Libro** →
+  `tome` (componentdock-demo-tome.surge.sh; line 270), 2.
+  **Lifeleck** → `ochre` (componentdock-demo-ochre.surge.sh; line 271), 3. **Magazine** → `lede` (componentdock-demo-lede.surge.sh; line 272)
+  — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-30, iteration 220 — `apps/zine`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, ≈58 min (05:18 → 06:16; vitest
+`Start 06:06:43`, `Duration 552.41s`) on the final formatted tree;
+ONE attempt, no mid-gate source edits (Prettier `--write apps/zine
+openspec/specs/template-zine` + the post-Prettier rebuild + the two
+scratch census scripts ran BEFORE the gate; the only post-gate edits
+are markdown — TEMPLATES/README/spec checklist/this file — and no
+gate step reads them).
+
+- `astro check`: **221 app workspaces × 0 errors / 0 warnings / 0
+  hints** (221 `Result (N files)` blocks, zero non-zero diagnostics in
+  the whole log; zine `Result (15 files)` 0/0/0).
+- `eslint .`: exit 0 (the chain continued straight to build).
+- `npm run build`: exit 0, **221 apps built** (221 `1 page(s) built`);
+  zine `dist/index.html` **21,144 B**.
+- `npx vitest run`: **958 files, 4855/4855 passed**, coverage **100%**
+  — 11190/11190 stmts, 4546/4546 branches, 4676/4676 funcs,
+  10326/10326 lines, **823 files fully covered**; zine scoped re-run on
+  the final tree (`npx vitest run apps/zine
+--coverage.include='apps/zine/src/**'`): 4 files, **21/21 tests**
+  (data 5 + Navbar 4 + HeroSlider 4 + build-output 8), 3 instrumented
+  files 100% ×4 — 41/41 stmts, 18/18 branches, 18/18 funcs, 35/35
+  lines; the build-output suite's needles were pre-measured with the
+  scratch `_zine_census.mjs` / `_zine_census2.mjs` scripts against the
+  real `dist/`.
+
+Scoped extras: `npx openspec validate --specs` = **221 passed / 0
+failed**; `npx prettier --check apps/zine
+openspec/specs/template-zine TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` / 0 `katt` (content + filenames +
+`dist/` under `apps/zine/`, excl. node_modules/.astro; the build-output
+test assembles both words at runtime as `['col','or','lib'].join('')`
+and `['ka','tt'].join('')` per docs/verification.md), lockfile
+registers the workspace (`grep -c '"apps/zine"' package-lock.json` =
+2).
+
+**TDD red was executed this run**: tests were authored first, `npx
+vitest run apps/zine --coverage.enabled=false` was run BEFORE any
+implementation file existed and failed 3/3 files on unresolved
+`./Navbar` / `./HeroSlider` / `./data` imports, then the
+implementation turned them green (4 files, 21/21). The build-output
+suite's needles were pre-measured against the real export; three
+needle/impl fixes during development, all pre-gate: (1)
+`max-w-[1170px]` ×4 not ×3 — the hero island's overlay container
+carries it too; (2) image-row titles appear ×2 (h3 + `img` alt) while
+text-row titles appear once; (3) a scanner self-trap — the literal
+strings `'--color-primary:'` and `'animate-pulse'` INSIDE
+`build-output.test.ts` were picked up by Tailwind's candidate scanner
+and forced the bare token / the pulse utility into the stylesheet
+(first seen as a mid-run gate failure); both needles are now assembled
+at runtime (rebuild hash-verified: the bare token dropped out again),
+and one footer whitespace fix (`</svg> by` on one line, matching the
+reference's JSX text node) before the gate.
+
+**Template (iteration 220):** `apps/zine` ← ColorLib "Katt" (the
+design source; TEMPLATES rows line 269 under Blog + line 1551 + line
+2607 — THREE copies, one demo URL `componentdock-demo-zine.surge.sh`,
+ROW-MULTI, all three flipped together) ← React reference
+`free-react-templates/apps/zine`. Spec-first:
+`openspec/specs/template-zine/spec.md` committed alone (`d1e85ff`,
+**7 requirements / 15 scenarios / 16-item checklist**; `npx openspec
+validate --specs` = **221 passed / 0 failed**) before any
+implementation; the checklist was ticked 16/16 after the green gate.
+Port: dark editorial blog — static **`BlogList.astro`** (six rows in a
+`space-y-12` column: two text-only `bg-white` bands with the serif
+title + `viewBox="0 0 96 12"` zigzag bottom-left, four image rows
+alternating `md:flex-row` / `md:flex-row-reverse` with photo
+`md:w-2/3` + content `md:w-1/3`, each with the 11px `tracking-[5px]`
+uppercase category tag), static **`LoadMore.astro`** (full-width
+`bg-overlay` cream block anchor → `#top` — the shared primary/md
+ButtonLink base cn()-merged with the reference's overrides in the
+frontmatter), static **`SocialLinks.astro`** (4 brand SVG paths from
+`data.ts brandPaths`), static **`Footer.astro`** (credit-link column
+→ https://www.componentdock.com/ + centered uppercase wordmark + 4
+socials + the copyright line with the lucide-1.89.0 heart geometry
+rendered inline, `</svg> by Component Dock` text node matched to the
+reference) — and **exactly TWO React islands, both `client:load`:
+`Navbar`** (square `bg-brand` "Z" logo box + wordmark → `#top`,
+dark-mode toggle `aria-pressed` starting `true` with the Sun glyph and
+the `.dark` class flip on `<html>` — no `dark:` utilities ship, so the
+class flip IS the behaviour, glossy precedent — and the hamburger whose
+three cream bars cn-merge into a brand-yellow X while open, opening
+the `aria-label="Main menu"` full-screen `bg-overlay/95` overlay with
+Home/About/Contact, Home `aria-current="page"`, link click closes) ·
+**`HeroSlider`** (`section aria-label="Featured post"`,
+`h-[70vh] min-h-[480px]`, 3 stacked 1600×900 slides with a
+`duration-500` opacity crossfade, inactive `opacity-0` +
+`aria-hidden`, "Design" tag + the `&`-bearing headline, circular
+prev/next chevrons (hover brand), 3 bottom-left dots with
+`aria-current` on the active — no autoplay, matching the reference).
+Tokens `@theme`: brand `#f5de87` + primary scale 50–900 redeclared
+after the shared tokens import (only 500/600/700 survive —
+referenced by the shared ui source), charcoal `#2f2f2b`, overlay `#3a3a37`,
+overlay-hover `#464642`, cream `#faf8f3`, footer `#50504c`, heart
+`#e76f7d`; Montserrat (sans + display) + PT Serif via ONE Google
+Fonts link; `@custom-variant dark` kept (repo convention); 7 seeded
+picsum refs. Deviations from the React reference: none — the port is
+1:1 (copy, layout and behaviour), and the footer heart ships as a
+plain glyph exactly as the reference renders it.
+
+Build-output facts (asserted vs. the real `dist/`): title `Zine —
+Blog Template` (em dash); the meta description names the Astro stack;
+`<html lang="en">`; landmarks header ×1 / main ×1 / footer ×1 / nav ×0
+(the full-screen menu ships closed) / section ×2 / article ×9 (3 hero
+slides + 6 rows) / aside ×0, **h1 ×0** (the reference ships none) /
+h2 ×1 / h3 ×6 / h4–h6 ×0, form ×0 / input ×0 / button ×7 (dark
+toggle, hamburger, prev, next, 3 dots), `<ul>` ×1 / `</li>` ×4
+(`<li` = 11 with `<link`×7) / `</p>` ×9, `<script>` ×2 (island loader
+
+- hydration bootstrap) + `<style>` ×1
+  (`astro-island,astro-slot,astro-static-slot{display:contents}`) + 0
+  `<script src>`; `localStorage` ×0 / `undefined` ×0; exactly TWO
+  `<astro-island>` `client="load"` `props="{}"` opts
+  `{"name":"Navbar"|"HeroSlider"}` ×1 each with collapsed SSR state
+  (`aria-expanded="false"` ×1, `aria-label="Open menu"` ×1 / `"Close
+menu"` ×0 / `"Main menu"` ×0, `mt-52` ×0, `aria-pressed="true"` ×1 /
+  `"false"` ×0, `aria-current="page"` ×0, prev/next ×1 each,
+  `aria-current="true"` ×1 + `"false"` ×2, `role="status"` ×0);
+  seeds in document order = 3 hero preloads + the same 3 hero `<img>`s +
+  `zine-p3, p4, p5, p7` (10 refs / 7 unique; `<img>` ×7;
+  `rel="preload"` ×3; `loading="lazy"` ×0 — the reference ships none);
+  anchors `{#top:6}` with `id="top"` ×1, 0 `href="#"`, 0 `href="/"`;
+  the exact **14-entry aria-label profile** in document order (Zine,
+  Toggle dark mode, Open menu, Featured post, Previous slide, Next
+  slide, Go to slide 1/2/3, Blog posts, Twitter, Linkedin, Dribbble,
+  Instagram); geometry **10 `<svg>` / 8 `viewBox="0 0 24 24"` + 2
+  `viewBox="0 0 96 12"` / 4 `xmlns` (heart + Sun + 2 chevrons) / 6
+  `fill="none"` / 4 `fill="currentColor"` (brand icons) / 4
+  `stroke-width="2"` + 2 `stroke-width="3"` (zigzags) / 17 `<path>` /
+  1 `<circle>` (Sun disc) / 0 `<rect>` / 0 `<line>`,
+  `aria-hidden="true"` ×12 (4 brand + 2 zigzags + heart + Sun + 2
+  chevrons + 2 inactive slides) + `"false"` ×1 (active slide);
+  entities `&quot;` ×12 (two islands' opts JSON), `&amp;` ×1 (the hero
+  headline), `&#39;` ×0, `<!-- -->` ×0, `—` ×2 (title + description),
+  `©` ×1 / `&copy;` ×0; external hosts exactly fonts.googleapis.com
+  (×2), fonts.gstatic.com (×1), www.w3.org (×4), picsum.photos (×10),
+  www.componentdock.com (×1); built CSS carries `--color-brand:#f5de87`,
+  `--color-charcoal:#2f2f2b`, `--color-overlay:#3a3a37`,
+  `--color-overlay-hover:#464642`, `--color-cream:#faf8f3`,
+  `--color-footer:#50504c`, `--color-heart:#e76f7d`,
+  `--font-sans:"Montserrat"`, `--font-display:"Montserrat"`,
+  `--font-serif:"PT Serif"`, `--color-primary-500/600/700` (declaration
+- `var()` reference each, from the shared ui candidates), bare
+  `--color-primary:` ×0, `#6366f1` ×0, `#4f46e5` ×0, `Inter` ×0;
+  `:where(.dark` ×16 — the custom variant compiles the shared ui
+  `dark:` candidates into unused rules (no markup carries them);
+  `animate-pulse` ×0.
+
+**Commits pushed (origin/main):** `12e2e9c` claim (all three Katt
+rows `[~]`) → `d1e85ff` spec → `81b4135` feat (implementation +
+`package-lock.json`) → bookkeeping (TEMPLATES rows 269 + 1551 + 2607
+`[x]`, README status total 2928 · done 516 · wip 0 · todo 2412, spec
+checklist 16/16, PIPELINE current state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Libro → `tome` (270), 2. Lifeleck →
+`ochre` (271), 3. Magazine → `lede` (272). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-30, iteration 219 — `apps/saffron`)
 
@@ -494,6 +655,7 @@ hover) —, **`CategoryColumns.astro`** `#categories` —
 `md:grid-cols-2 xl:grid-cols-4`, Sports/Travel/Lifestyle/Nature: h2 +
 grey View All pill + large card + three 100×70 rows —, **`Footer.astro`**
 `#footer` — About + Quick Menu two columns + the `Subscribe` island slot
+
 - Connect bar (heading + 5 social circles + 300×120 photo + copyright
   and the Component Dock credit link) + "More templates at Component
   Dock" line, all via **`Chip.astro`** and **`BrandIcon.astro`** (5
@@ -502,7 +664,7 @@ grey View All pill + large card + three 100×70 rows —, **`Footer.astro`**
   `aria-expanded`; centered `nav[aria-label="Primary"]` with the
   Inspiration button dropdown — `border-t-2 border-primary`, closes on
   sub-link —; the SSR'd slide-in drawer `role="dialog"` `aria-label=
-  "Mobile menu"` with close control, nav + sub-links + socials, every
+"Mobile menu"` with close control, nav + sub-links + socials, every
   link closes it) · **`HeroSlider`** (`#home`, 2 stacked 1600×800
   photos 420/560px with `bg-black/60` scrim, `duration-700` block/hidden
   swap, chip + white serif title + 30px avatar byline, 50px circular
@@ -514,7 +676,7 @@ grey View All pill + large card + three 100×70 rows —, **`Footer.astro`**
   `#home`, Lifestyle → `#popular`, Technology → `#featured`, Latest →
   `#categories`, Inspiration + its 4 sub-links → `#highlights`, all
   content/footer/social links → `#home`; section ids `home featured
-  highlights popular categories footer`; 0 `href="#"` / 0 `href="/"`.
+highlights popular categories footer`; 0 `href="#"` / 0 `href="/"`.
   Tokens `@theme`: primary `#2f89fc` (+ scale … `#093a78`), ink `#000`,
   body `#808080`, entry `#666666`, meta `#b3b3b3`, soft `#edf0f5`,
   faint `#d9d9d9`, fainter `#bfbfbf`, nature `#28a745`, travel
@@ -551,19 +713,20 @@ Toggle menu, Primary, Mobile menu, Close menu, Mobile, drawer socials
 highlights, Categories, footer socials ×5); geometry **20 `<svg>` / 20
 `viewBox="0 0 24 24"` / 15 `fill="currentColor"` (15 brand glyphs: 5
 header + 5 drawer + 5 footer) / 5 `fill="none"` + 5 `stroke-width="2"`
-+ 5 `xmlns` (island lucide: Menu, ChevronDown, X, the two hero
-chevrons) / 23 `<path>` / 0 `<circle>` / 0 `<rect>`,
-`aria-hidden="true"` ×26 (20 svgs + 2 hero scrims + 4 retro gradients);
-entities `&amp;` 0, `&#39;` 0, `&quot;` ×18 (three islands' opts JSON),
-`©` ×1 / `&copy;` 0, `—` ×5, `&ndash;` ×5 (static bylines — the
-islands render the en-dash character); external hosts exactly
-fonts.googleapis.com (×2), fonts.gstatic.com, picsum.photos (×37),
-www.w3.org (×5), www.componentdock.com (×2); built CSS carries
-`--color-primary:#2f89fc`, `--color-ink:#000`, `--color-body:gray`
-(#808080 minified to the keyword), `--color-footer:#333`,
-`--color-nature:#28a745`…`--color-sports:#007bff`,
-`--font-sans:"Muli"`, `Inter` 0, `#6366f1` 0, `:where(.dark` 0 (no
-dark mode).
+
+- 5 `xmlns` (island lucide: Menu, ChevronDown, X, the two hero
+  chevrons) / 23 `<path>` / 0 `<circle>` / 0 `<rect>`,
+  `aria-hidden="true"` ×26 (20 svgs + 2 hero scrims + 4 retro gradients);
+  entities `&amp;` 0, `&#39;` 0, `&quot;` ×18 (three islands' opts JSON),
+  `©` ×1 / `&copy;` 0, `—` ×5, `&ndash;` ×5 (static bylines — the
+  islands render the en-dash character); external hosts exactly
+  fonts.googleapis.com (×2), fonts.gstatic.com, picsum.photos (×37),
+  www.w3.org (×5), www.componentdock.com (×2); built CSS carries
+  `--color-primary:#2f89fc`, `--color-ink:#000`, `--color-body:gray`
+  (#808080 minified to the keyword), `--color-footer:#333`,
+  `--color-nature:#28a745`…`--color-sports:#007bff`,
+  `--font-sans:"Muli"`, `Inter` 0, `#6366f1` 0, `:where(.dark` 0 (no
+  dark mode).
 
 **Commits pushed (origin/main):** `48cfe0d` claim → `9f492c5` spec →
 `cd1fb23` feat (implementation + `package-lock.json`) → bookkeeping
@@ -18855,8 +19018,8 @@ repo has already built.
   `<head>`; measure the merged document-order seed list.
 - **Unused `@theme` steps are pruned from the built CSS** (volt:
   `--color-primary-50/100/…/900` are absent, only the used 500/600/700
-  + brand survive) — assert the used declarations, or declare
-  `@theme static` when a test must see an unused token (makerly).
+  - brand survive) — assert the used declarations, or declare
+    `@theme static` when a test must see an unused token (makerly).
 - **React island SSR inserts `<!-- -->` between adjacent text nodes**
   (volt's credit line ships `by <!-- -->Volt` ×2) — assert what
   actually ships, not the JSX source's plain text.
