@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* The Subscribe island renders the shared Button — register the ui
+   classes as candidates so its utilities compile (repo convention). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (repo convention, docs/conventions.md) — kept
+   because the reference stylesheet declares the same variant (its root
+   element ships `dark:bg-gray-900`). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Newsprint palette — measured from the reference stylesheet (see the
+   spec's design-token table):
+   - accent orange #f79918 — nav hover/active, active dot, footer CTA
+     heading, social hover, subscribe button
+   - dark teal #10495c — footer widget headings, success text
+   - headings #212529 (Poppins 700) · body text #888888 (Poppins 14px 400)
+   - page bg white; soft #f8f9fa (subscribe band, social circles);
+     line #dee2e6 (borders)
+   - sticky navbar bg #000 past 60px scroll
+   - font: Poppins (400/500/600/700) via Google Fonts in index.astro */
+@theme {
+  --color-accent: #f79918;
+  --color-teal: #10495c;
+  --color-ink: #212529;
+  --color-body: #888888;
+  --color-soft: #f8f9fa;
+  --color-line: #dee2e6;
+  /* primary scale so shared Button/ButtonLink (bg-primary-600) render the
+     accent orange */
+  --color-primary: #f79918;
+  --color-primary-50: #fef4e6;
+  --color-primary-100: #fde8cc;
+  --color-primary-200: #fbd099;
+  --color-primary-300: #f9b866;
+  --color-primary-400: #f7a03f;
+  --color-primary-500: #f79918;
+  --color-primary-600: #f79918;
+  --color-primary-700: #d97f0e;
+  --color-primary-800: #b5650b;
+  --color-primary-900: #8f4f09;
+
+  /* Poppins (body + headings) via Google Fonts <link> in index.astro. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #888888;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 14px;
+  }
+}

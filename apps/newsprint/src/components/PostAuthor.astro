@@ -1,0 +1,19 @@
+---
+/**
+ * PostAuthor — circular avatar + author name byline (static band twin of
+ * the island-only React helper; same markup as the reference).
+ */
+import { imgUrl, type Post } from '../data'
+
+interface Props {
+  post: Post
+  class?: string
+}
+
+const { post, class: className = '' } = Astro.props
+---
+
+<div class={`flex items-center gap-2 ${className}`}>
+  <img src={imgUrl(post.avatar, 40, 40)} alt="" class="h-10 w-10 rounded-full object-cover" />
+  <span class="text-sm text-body">{post.author}</span>
+</div>

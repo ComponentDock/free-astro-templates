@@ -1,0 +1,23 @@
+---
+/**
+ * PostMeta — category tags + date row above post headlines (static band
+ * twin of the island-only React helper; same markup as the reference).
+ */
+import type { Post } from '../data'
+
+interface Props {
+  post: Post
+  class?: string
+}
+
+const { post, class: className = '' } = Astro.props
+---
+
+<p class={`text-xs uppercase tracking-wider text-body ${className}`}>
+  {post.categories.map((category) => (
+    <a href="#top" class="mr-1 font-medium text-accent transition-colors hover:text-teal">
+      {category}
+    </a>
+  ))}
+  <span aria-hidden="true">·</span> {post.date}
+</p>
