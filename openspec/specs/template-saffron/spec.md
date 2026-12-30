@@ -342,38 +342,38 @@ markup.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes (0 failed)
-- [ ] `apps/saffron` created (package `@free-astro-templates/saffron`,
+- [x] `npx openspec validate --specs` passes (0 failed)
+- [x] `apps/saffron` created (package `@free-astro-templates/saffron`,
       same skeleton as the other Astro apps)
-- [ ] TDD: tests written first (red — files fail on missing island
+- [x] TDD: tests written first (red — files fail on missing island
       modules), then implementation (green)
-- [ ] 100% coverage lines/functions/branches/statements on the
+- [x] 100% coverage lines/functions/branches/statements on the
       instrumented sources (`data.ts` + the four islands); `.astro`
       files excluded per docs/verification.md and verified by
       `astro check` + the build-output test
-- [ ] `npx astro check` clean (0 errors / 0 warnings / 0 hints)
-- [ ] `npx eslint .` exit 0; `npm run build` emits `dist/index.html`
-- [ ] `npx vitest run` all green including `src/build-output.test.ts`
+- [x] `npx astro check` clean (0 errors / 0 warnings / 0 hints)
+- [x] `npx eslint .` exit 0; `npm run build` emits `dist/index.html`
+- [x] `npx vitest run` all green including `src/build-output.test.ts`
       (needles pre-measured against the real `dist/`)
-- [ ] Tokens: brand `#ffad4d`, midnight `#29333c`, ink `#444444`, body
+- [x] Tokens: brand `#ffad4d`, midnight `#29333c`, ink `#444444`, body
       `#555555`, date `#999999`, muted `#888888`, rule `#dddddd`;
       Roboto + Maven Pro + Dancing Script via ONE Google Fonts link
-- [ ] Section order matches the reference 1:1 (header → hero → blog +
+- [x] Section order matches the reference 1:1 (header → hero → blog +
       sidebar → instagram strip → footer)
-- [ ] Header island: welcome bar (greeting + email left, search + 5
+- [x] Header island: welcome bar (greeting + email left, search + 5
       social icons right), centered Saffron wordmark + "PERSONAL BLOG"
       tagline, centered uppercase nav (HOME dropdown with nested
       category submenu, FEATURED, ABOUT, CATEGORIES, CONTACT); mobile
       hamburger toggles the menu; search submit does not navigate
-- [ ] Hero island: 2 full-bleed slides (1600×800) with
+- [x] Hero island: 2 full-bleed slides (1600×800) with
       `rgba(0,0,0,0.6)` card (radius 3px) — orange TRAVEL chip,
       letter-spaced bold headline, date; accessible prev/next +
       indicators + 6 s autoplay; slide 2 headline paraphrased
-- [ ] Blog list (static): posts 1-2 full width, posts 3-6 in 2-col
+- [x] Blog list (static): posts 1-2 full width, posts 3-6 in 2-col
       grid, post 7 split card; each with category chip, share / likes /
       comments meta, italic date, title (orange hover), excerpt, white
       READ MORE (orange border, soft shadow); LOAD OLDER POSTS button
-- [ ] Sidebar (static + 2 islands): about-author card with
+- [x] Sidebar (static + 2 islands): about-author card with
       upward-overlapping portrait, script signature, orange READ MORE
       with sliding underline; SearchForm island (underline field, no
       navigation); dark newsletter box (white heading + orange
@@ -381,16 +381,16 @@ markup.
       category images with orange name bars; 4 latest posts with 80px
       thumbnails; Advertisement + DISCOVER overlay; 3×2 Instagram grid;
       7 tag pills
-- [ ] Footer: 7-image "Follow me © instagram" strip (top border
+- [x] Footer: 7-image "Follow me © instagram" strip (top border
       `#ccc`); dark footer with copyright (year + heart + Component
       Dock credit link) and 5 right-aligned social icons
-- [ ] Radii: 1px buttons/chips, 3px slider card + author portrait;
+- [x] Radii: 1px buttons/chips, 3px slider card + author portrait;
       nothing else rounded
-- [ ] Placeholder images via `picsum.photos/seed/saffron-*`; logo as
+- [x] Placeholder images via `picsum.photos/seed/saffron-*`; logo as
       text wordmark; lucide geometry + inline SVG brand icons; no
       assets copied
-- [ ] Demo typos fixed ("througn" → "throw", tag "fasinon" →
+- [x] Demo typos fixed ("througn" → "throw", tag "fasinon" →
       "fashion"); slide-2 headline paraphrased
-- [ ] After green gates: TEMPLATES.md Juli rows 268 + 2483 `[x]`,
+- [x] After green gates: TEMPLATES.md Juli rows 268 + 2483 `[x]`,
       README status regenerated, PIPELINE.md updated; HEAD ==
       origin/main

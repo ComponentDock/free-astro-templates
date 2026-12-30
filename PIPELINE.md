@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 218 (2026-12-30). Iteration 0 = bootstrap (reference port
+- **Iteration:** 219 (2026-12-30). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -109,17 +109,168 @@
   iteration 212 = `apps/roam`; iteration 213 = `apps/flamingo`;
   iteration 214 = `apps/feast`; iteration 215 = `apps/crumb`;
   iteration 216 = `apps/savor`; iteration 217 = `apps/trailhead`;
-  iteration 218 = `apps/volt`.
-- **Current template:** `apps/volt` — DONE and marked `[x]` in
-  TEMPLATES.md (Ionize rows line 267 under Blog + line 1794 under
-  Website — ROW-MULTI, one demo URL `componentdock-demo-volt.surge.sh`,
+  iteration 218 = `apps/volt`; iteration 219 = `apps/saffron`.
+- **Current template:** `apps/saffron` — DONE and marked `[x]` in
+  TEMPLATES.md (Juli rows line 268 under Blog + line 2483 under
+  Website — ROW-MULTI, one demo URL `componentdock-demo-saffron.surge.sh`,
   both flipped together).
-- **Next up (first `- [ ]`s):** 1. **Juli** →
-  `saffron` (componentdock-demo-saffron.surge.sh; line 268), 2.
-  **Katt** → `zine` (componentdock-demo-zine.surge.sh; line 269), 3.
-  **Libro** → `tome` (componentdock-demo-tome.surge.sh; line 270) —
+- **Next up (first `- [ ]`s):** 1. **Katt** →
+  `zine` (componentdock-demo-zine.surge.sh; line 269), 2.
+  **Libro** → `tome` (componentdock-demo-tome.surge.sh; line 270), 3.
+  **Lifeleck** → `ochre` (componentdock-demo-ochre.surge.sh; line 271) —
   duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-30, iteration 219 — `apps/saffron`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, ≈61 min (02:24:23 → 03:25:12) on
+the final formatted tree; ONE attempt — no gate failure this run
+(Prettier ran on the app BEFORE the gate; the only post-gate edits are
+markdown — TEMPLATES/README/spec checklist/this file — and no gate
+step reads them).
+
+- `astro check`: **220 app workspaces × 0 errors / 0 warnings / 0
+  hints** (220 `Result (N files)` blocks, every one 0/0/0 in the whole
+  log; saffron `Result (21 files)` 0/0/0 — its 20 source/test files +
+  `astro.config.mjs`).
+- `eslint .`: exit 0 (the chain continued straight to build).
+- `npm run build`: exit 0, **220 apps built** (220 `dist/index.html`
+  on disk); saffron `dist/index.html` **59,892 B**.
+- `npx vitest run`: **954 files, 4834/4834 passed**, coverage **100%**
+  — 11149/11149 stmts, 4528/4528 branches, 4658/4658 funcs,
+  10291/10291 lines, **820 files fully covered**, 0 missing; saffron
+  scoped re-run on the final tree
+  (`npx vitest run apps/saffron --coverage.include='apps/saffron/src/**'`):
+  6 files, **34/34 tests** (data 8 + Navbar 9 + Hero 5 + SearchForm 2 +
+  NewsletterForm 2 + build-output 8), 6 instrumented files 100% ×4 —
+  87/87 stmts, 18/18 branches, 35/35 funcs, 83/83 lines; the
+  build-output suite's needles were pre-measured with the scratch
+  `_saffron_census.mjs` script against the real `dist/` (and the
+  `<li>` substring decomposition with `_saffron_li.mjs`).
+
+Scoped extras: `npx openspec validate --specs` = **220 passed / 0
+failed**; `npx prettier --check apps/saffron
+openspec/specs/template-saffron TEMPLATES.md README.md` clean;
+provenance sweeps = 0 `colorlib` / 0 source-template word (content +
+filenames under `apps/saffron/`, excl. node_modules/dist/.astro) and 0
+in `apps/saffron/dist/index.html` (the build-output test assembles both
+words at runtime as `['col','or','lib'].join('')` and
+`['ju','li'].join('')` per docs/verification.md), lockfile registers
+the workspace (`grep -c '"apps/saffron"' package-lock.json` = 2).
+
+**TDD red was executed this run**: tests were authored first, `npx
+vitest run apps/saffron --coverage.enabled=false` was run BEFORE any
+implementation file existed and failed 5/5 files on unresolved
+`./SearchForm` / `./NewsletterForm` / `./Navbar` / `./Hero` / `./data`
+imports, then the implementation turned them green (6 files, 34/34).
+The build-output test was authored after the first build, since its
+needles are measured against the real export; one needle fix during
+development (pre-gate): `count(html, '<li')` is 81, not 61 — the
+substring also matches the 6 `<link>` and 14 `<line>` tags (decomposed
+with a scratch script rather than guessed).
+
+**Template (iteration 219):** `apps/saffron` ← ColorLib "Juli" (the
+design source; TEMPLATES rows line 268 under Blog + line 2483 under
+Website, ROW-MULTI by demo URL `componentdock-demo-saffron.surge.sh`)
+← React reference `free-react-templates/apps/saffron`. Spec-first:
+`openspec/specs/template-saffron/spec.md` committed alone (`10f2cbc`,
+**6 requirements / 15 scenarios / 18-item checklist**; `npx openspec
+validate --specs` = **220 passed / 0 failed**) before any
+implementation; the checklist was ticked 18/18 after the green gate.
+Port: three-row header blog — static **`BlogPosts.astro`** (2
+full-width 1000×600 cards + 4-card `md:grid-cols-2` grid + the split
+card, each with the orange category chip, Share/likes/comments meta via
+lucide geometry through **`Icon.astro`** (share-2 circles+lines, heart,
+message-square), italic date, orange-hover title, excerpt, white READ
+MORE with the soft shadow; LOAD OLDER POSTS = the shared primary/md
+ButtonLink base cn()-merged with the reference's overrides in the
+frontmatter), static **`Sidebar.astro`** (8 widgets: about-author card
+with the upward-overlapping portrait + script signature + sliding-
+underline READ MORE, `id="categories"` widget, latest posts, ad,
+3×2 instagram grid, tag pills — with the two form islands mounted
+inside), static **`InstagramStrip.astro`** (7 photos) and
+**`Footer.astro`** (dark `#29333c` bar, heart glyph, Component Dock
+credit with `{' '}` before the link), plus **`SocialLinks.astro`**
+(brand SVG paths shared with the island via `data.ts` `brandIcons`) —
+and **exactly FOUR React islands, all `client:load`: `Navbar`** (whole
+header: italic welcome bar + `mailto:` + search that must not navigate +
+5 social icons, script wordmark "Saffron" / "PERSONAL BLOG" tagline,
+desktop nav with the Home dropdown (aria-haspopup + nested category
+submenu) + hamburger Menu/X swap → mobile panel) · **`Hero`** (2-slide
+carousel, 6 s autoplay, wrap-around prev/next, bar indicators, inactive
+slide `aria-hidden`) · **`SearchForm`** (underline field, submit
+prevented) · **`NewsletterForm`** (submit swaps the form for a
+`role="status"` confirmation — repo island precedent, the React
+reference keeps the form visible instead). Tokens `@theme`: brand
+`#ffad4d` + full primary scale redeclared after the shared tokens
+import (only used steps survive: 500 `#ff7b11` / 600 `#ffad4d`),
+midnight `#29333c`, ink `#444` (shorthand in the build), body `#555`,
+date `#999`, muted `#888`, rule `#ddd`; Roboto + Maven Pro + Dancing
+Script via ONE Google Fonts link; 32 seeded picsum refs.
+
+Two deviations from the React reference, both recorded here: the
+sidebar search form carries `role="search"` (the reference's header
+form has it and the sidebar form did not — the island's test asserts
+the role), and `id="categories"` was added to the sidebar categories
+section so the nav's `#categories` link resolves (the reference ships
+that anchor dead; the volt `id="featured"` precedent). The 15 social
+`href="#"` links are kept as the reference ships them (the build test
+asserts exactly 15, blastoff precedent).
+
+Build-output facts (asserted vs. the real `dist/`): title `Saffron —
+Lifestyle Blog Template` (em dash unescaped in `<title>`); `<html
+lang="en">`; landmarks header ×1 / main ×1 / footer ×1 / aside ×1 /
+nav ×1 (the mobile panel ships closed) / section ×11 / article ×7 /
+h1 ×1 / h2 ×10 / h3 ×11 / h4–h6 ×0, form ×3 / input ×3 / button ×9 /
+ul ×14 / `</li>` ×61 (`<li` = 81 with `<link`×6 + `<line`×14) /
+`</p>` ×23, `<script>` ×2 (island loader + hydration bootstrap) +
+`<style>` ×1 (`astro-island,astro-slot,astro-static-slot{display:contents}`) +
+0 `<script src>`; `localStorage` ×0 / `undefined` ×0; exactly FOUR
+`<astro-island>` `client="load"` `props="{}"` `&quot;name&quot;` ×1
+each (Navbar/Hero/SearchForm/NewsletterForm) with collapsed SSR state
+(`aria-expanded="false"` ×2 / `"true"` ×0, `Open menu` ×1 / `Close
+menu` ×0, `Mobile navigation` ×0, `Home submenu` ×0 + `min-w-[200px]`
+×0, `role="status"` ×0 + confirmation ×0, `aria-current="true"` ×1,
+`role="search"` ×2); seeds in document order = 2 hero preloads + 2
+hero `<img>`s + 30 static images (34 refs / 32 unique; `<img>` ×32;
+`rel="preload"` ×2 — only the island's SSR images are preloaded;
+`loading="lazy"` ×29 — every static image but the author portrait);
+anchors tally `{#main:1, #:15, #top:1, #blog:72, #about:1,
+#categories:5, #footer:1}` with all six named `id=` targets ×1; the
+exact 48-entry aria-label profile in document order (header Search +
+5 socials → Open menu → Main navigation → Featured stories → Slide
+1/2 of 2 → prev/next → 2 indicators → Latest stories → Sidebar →
+About the author + 5 socials → Search articles ×2 → Newsletter → 5
+widget titles + 6 sidebar instagram photos → Tags → Follow me ©
+instagram + 7 strip photos → footer 5 socials); geometry **43 `<svg>`
+/ 43 `viewBox="0 0 24 24"` / 28 `xmlns`+`fill="none"`+`stroke-width="2"`
+(21 post-meta + footer heart + 6 island lucide) / 15 `fill-current`
+brand icons / 38 `<path>` / 23 `<circle>` / 14 `<line>` / 0 `<rect>`;
+`aria-hidden="true"` ×46 + `"false"` ×1 (active slide); entities
+`&quot;` ×24 (4 islands × 6), `&amp;` ×0, `&#39;` ×0, `<!-- -->` ×0,
+`—` ×6, `©` ×3, `&copy;` ×0; external hosts exactly
+fonts.googleapis.com (×2), fonts.gstatic.com (×1), www.w3.org (×28),
+picsum.photos (×34), www.componentdock.com (×1); built CSS carries
+`--color-brand:#ffad4d`, `--color-midnight:#29333c`, `--color-ink:#444`,
+`--color-body:#555`, `--color-date:#999`, `--color-muted:#888`,
+`--color-rule:#ddd`, `--font-sans:"Roboto"`, `--font-body:"Maven Pro"`,
+`--font-script:"Dancing Script"`, `--color-primary-500:#ff7b11`,
+`--color-primary-600:#ffad4d`; `#6366f1` 0, `#4f46e5` 0, `Inter` 0,
+`:where(.dark` 0 (no dark mode); fonts ship via the single Google
+Fonts `<link>`
+(`family=Dancing+Script:wght@600&family=Maven+Pro:wght@400;500&family=Roboto:wght@300;400;500`).
+
+**Commits pushed (origin/main):** `03da066` claim (both Juli rows
+`[~]`) → `10f2cbc` spec → feat (app + `package-lock.json`) →
+bookkeeping (TEMPLATES rows 268 + 2483 `[x]`, README status total 2928
+· done 513 · wip 0 · todo 2415, spec checklist 18/18, PIPELINE current
+state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Katt → `zine` (269), 2. Libro → `tome`
+(270), 3. Lifeleck → `ochre` (271). Open decisions unchanged: Astro
+demo deploy target undecided; `AGENTS.md` still blocked by the runtime
+— rules live in README/docs.
 
 ## Last gates (measured 2026-12-30, iteration 218 — `apps/volt`)
 
@@ -18610,14 +18761,17 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Juli** → `apps/saffron` (react demo: componentdock-demo-saffron.surge.sh; line 268)
-2. **Katt** → `apps/zine` (react demo: componentdock-demo-zine.surge.sh; line 269)
-3. **Libro** → `apps/tome` (react demo: componentdock-demo-tome.surge.sh; line 270)
+1. **Katt** → `apps/zine` (react demo: componentdock-demo-zine.surge.sh; line 269)
+2. **Libro** → `apps/tome` (react demo: componentdock-demo-tome.surge.sh; line 270)
+3. **Lifeleck** → `apps/ochre` (react demo: componentdock-demo-ochre.surge.sh; line 271)
 
-2,417 entries not started (README status: total 2928 · done 511 ·
-wip 0 · todo 2417 — measured from `node scripts/readme-status.mjs`
-after marking Ionize (volt, iteration 218) done — TWO lines flipped
-this time (lines 267 under Blog + 1794 under Website, one demo URL
+2,415 entries not started (README status: total 2928 · done 513 ·
+wip 0 · todo 2415 — measured from `node scripts/readme-status.mjs`
+after marking Juli (saffron, iteration 219) done — TWO lines flipped
+this time (lines 268 under Blog + 2483 under Website, one demo URL
+`componentdock-demo-saffron.surge.sh`, ROW-MULTI). The run before that
+(iteration 218, volt) flipped TWO lines (lines 267 under Blog + 1794
+under Website, one demo URL
 `componentdock-demo-volt.surge.sh`, ROW-MULTI). The run before that
 (iteration 217, trailhead) flipped ONE line (Hikers 266). The run
 before that (iteration 216, savor) flipped TWO lines (lines 265 under
@@ -18659,6 +18813,34 @@ repo has already built.
 
 - Orient: `git pull --rebase origin main`, read this file, then claim the
   first `- [ ]` in `TEMPLATES.md` (commit the `[~]` mark early).
+- **Build-test `@theme` needles must use the MINIFIED hex** (saffron):
+  lightningcss shorthand-normalises the built CSS — assert
+  `--color-ink:#444`, `--color-body:#555`, `--color-rule:#ddd` (not the
+  authored 6-digit forms); only non-shorthandable values like
+  `#ffad4d`/`#29333c` survive as written.
+- **`count(html, '<li')` counts substrings of `<link` and `<line>`**
+  (saffron: 81 = 61 real lis + 6 `<link>` + 14 `<line>`) — assert the
+  real `</li>` count for the semantic number, and decompose any
+  suspicious `<tag` total with a scratch script instead of guessing.
+- **Text with `uppercase` CSS ships as authored** (saffron): the
+  "PERSONAL BLOG" tagline exports as `Personal Blog` and is uppercased
+  visually — needle the source casing, not the rendered one.
+- **`src/test/setup.ts` (`import '@testing-library/jest-dom/vitest'`)
+  is REQUIRED for `astro check`** (saffron: 49 × ts(2339)
+  `toBeInTheDocument`/`toHaveAttribute` without it) — it exists in every
+  app but is easy to forget in a new one; runtime is unaffected (the
+  root `test/setup.ts` handles that), so only the app's `astro check`
+  catches it.
+- **Only island SSR images get `<link rel="preload">`** (saffron: the
+  hero's 2 images, even though they are not `loading="lazy"`) — static
+  images are never preloaded, including eager ones like the author
+  portrait; count preloads = island images − duplicate URLs.
+- **Small reference deviations are OK when recorded** (saffron): added
+  `role="search"` to the sidebar search form (the header form already
+  had one) and `id="categories"` to the categories widget so the nav
+  anchor resolves (dead in the reference — volt `id="featured"`
+  precedent); `href="#"` social rows were KEPT as the reference ships
+  them (assert the exact tally, blastoff precedent).
 - **Astro escapes `&` in rendered text** (volt): the title ships
   `<title>Volt — Travel &amp; Lifestyle Blog</title>` and the meta
   description too — the export's only two `&amp;` — where the React
