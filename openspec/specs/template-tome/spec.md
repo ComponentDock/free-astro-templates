@@ -304,38 +304,38 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes (0 failed)
-- [ ] `apps/tome` created (package `@free-astro-templates/tome`, same
+- [x] `npx openspec validate --specs` passes (0 failed)
+- [x] `apps/tome` created (package `@free-astro-templates/tome`, same
       skeleton as the other Astro apps)
-- [ ] TDD: tests written first (red — files fail on missing island
+- [x] TDD: tests written first (red — files fail on missing island
       modules), then implementation (green)
-- [ ] 100% coverage lines/functions/branches/statements on the
+- [x] 100% coverage lines/functions/branches/statements on the
       instrumented sources (`data.ts` + the three island modules);
       `.astro` files excluded per docs/verification.md and verified by
       `astro check` + the build-output test
-- [ ] `npx astro check` clean (0 errors / 0 warnings / 0 hints)
-- [ ] `npx eslint .` exit 0; `npm run build` emits `dist/index.html`
-- [ ] `npx vitest run` all green including `src/build-output.test.ts`
+- [x] `npx astro check` clean (0 errors / 0 warnings / 0 hints)
+- [x] `npx eslint .` exit 0; `npm run build` emits `dist/index.html`
+- [x] `npx vitest run` all green including `src/build-output.test.ts`
       (needles pre-measured against the real `dist/`)
-- [ ] Tokens: brand `#ee76ad`, cyan `#29bae4`, body `#737373`,
+- [x] Tokens: brand `#ee76ad`, cyan `#29bae4`, body `#737373`,
       line `#cccccc`; Work Sans + Playfair Display via ONE Google
       Fonts link
-- [ ] Section order matches the reference 1:1 (fixed header →
+- [x] Section order matches the reference 1:1 (fixed header →
       `lg:flex` main: sticky hero left / blog grid + pagination right)
-- [ ] Header island: spaced uppercase wordmark → `#top`; hamburger
+- [x] Header island: spaced uppercase wordmark → `#top`; hamburger
       `aria-expanded` + label swap, bars animate to X
-- [ ] Slide-out panel (in the Header island): `Main menu` nav,
+- [x] Slide-out panel (in the Header island): `Main menu` nav,
       gradient cyan→brand, six display links, Home current, close via
       button / link click / Escape; SSR'd closed with the Component
       Dock credit line in the export
-- [ ] Hero island: 2 slides (900×1200) with 5 s autoplay wrap-around,
+- [x] Hero island: 2 slides (900×1200) with 5 s autoplay wrap-around,
       category tag + reference headline, 2 dots with `aria-current`
-- [ ] Blog grid (static): 8 cards, two-column `sm:grid-cols-2`,
+- [x] Blog grid (static): 8 cards, two-column `sm:grid-cols-2`,
       pink meta line, display titles, excerpts verbatim
-- [ ] Pagination (static): prev/next chevron circles + 5 pages, page
+- [x] Pagination (static): prev/next chevron circles + 5 pages, page
       1 current
-- [ ] Placeholder images via `picsum.photos/seed/tome-*`; lucide
+- [x] Placeholder images via `picsum.photos/seed/tome-*`; lucide
       geometry (inline static, `lucide-react` in the island); no
       assets copied
-- [ ] After green gates: TEMPLATES.md Libro row 270 `[x]`, README
+- [x] After green gates: TEMPLATES.md Libro row 270 `[x]`, README
       status regenerated, PIPELINE.md updated; HEAD == origin/main

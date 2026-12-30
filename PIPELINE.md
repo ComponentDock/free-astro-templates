@@ -110,16 +110,184 @@
   iteration 214 = `apps/feast`; iteration 215 = `apps/crumb`;
   iteration 216 = `apps/savor`; iteration 217 = `apps/trailhead`;
   iteration 218 = `apps/volt`; iteration 219 = `apps/saffron`;
-  iteration 220 = `apps/zine`.
-- **Current template:** `apps/zine` — DONE and marked `[x]` in
-  TEMPLATES.md (Katt rows line 269 under Blog + line 1551 + line 2607 —
-  THREE copies, ROW-MULTI, one demo URL
-  `componentdock-demo-zine.surge.sh`, all three flipped together).
-- **Next up (first `- [ ]`s):** 1. **Libro** →
-  `tome` (componentdock-demo-tome.surge.sh; line 270), 2.
-  **Lifeleck** → `ochre` (componentdock-demo-ochre.surge.sh; line 271), 3. **Magazine** → `lede` (componentdock-demo-lede.surge.sh; line 272)
+  iteration 220 = `apps/zine`; iteration 221 = `apps/tome`.
+- **Current template:** `apps/tome` — DONE and marked `[x]` in
+  TEMPLATES.md (Libro row line 270 under Blog — ONE copy, single demo
+  URL `componentdock-demo-tome.surge.sh`).
+- **Next up (first `- [ ]`s):** 1. **Lifeleck** →
+  `ochre` (componentdock-demo-ochre.surge.sh; line 271), 2.
+  **Magazine** → `lede` (componentdock-demo-lede.surge.sh; line 272), 3. **Magdesign** → `newsprint`
+  (componentdock-demo-newsprint.surge.sh; line 273)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-30, iteration 221 — `apps/tome`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 07:56:25 → 08:53:59 = **57.6 min**
+(vitest `Start 08:43:39`, `Duration 619.35s`) on the final formatted
+tree; **ONE attempt** — no gate failure this run (Prettier `--write
+apps/tome openspec/specs/template-tome` + the post-Prettier rebuild +
+the `_tome_census.mjs` / `_tome_classes.mjs` / `_tome_copy.mjs` needle
+censuses against the real `dist/` all ran BEFORE the gate; the only
+post-gate edits are markdown — TEMPLATES/README/spec checklist/this
+file — and no gate step reads them).
+
+- `astro check`: **222 app workspaces × 0 errors / 0 warnings / 0
+  hints** (222 `Result (N files)` blocks, 0 `error ts(` lines in the
+  whole log; tome `Result (15 files)` 0/0/0 at 08:26:22).
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued
+  straight to build).
+- `npm run build`: exit 0, **222 apps built** (222 `1 page(s) built`);
+  tome `dist/index.html` **25,170 B** (built 08:42:00 during the
+  gate's build step).
+- `npx vitest run`: **963 files, 4880/4880 passed**, coverage **100%**
+  — 11237/11237 stmts, 4566/4566 branches, 4695/4695 funcs,
+  10364/10364 lines, **827 files fully covered**, "No files with
+  missing coverage"; tome scoped re-run on the final tree
+  (`npx vitest run apps/tome --coverage.include='apps/tome/src/**'`):
+  5 files, **25/25 tests** (data 5 + Header 3 + SlideOutNav 6 +
+  HeroSlider 3 + build-output 8), 4 instrumented files 100% ×4 —
+  47/47 stmts, 20/20 branches, 19/19 funcs, 38/38 lines; the
+  build-output suite's needles were pre-measured with the scratch
+  `_tome_census.mjs` / `_tome_classes.mjs` / `_tome_copy.mjs` scripts
+  against the real `dist/` and passed on the first execution of the
+  final file.
+
+Scoped extras: `npx openspec validate --specs` = **222 passed / 0
+failed**; `npx prettier --check apps/tome
+openspec/specs/template-tome TEMPLATES.md README.md PIPELINE.md`
+clean; provenance sweeps = 0 `colorlib` / 0 source-template word
+(content + filenames + `dist/` under `apps/tome/`, excl.
+node_modules/.astro — the build-output test assembles both words at
+runtime as `['col','or','lib'].join('')` and `['li','bro'].join('')`
+per docs/verification.md), lockfile registers the workspace
+(`grep -c '"apps/tome"' package-lock.json` = 2).
+
+**TDD red was executed this run**: tests were authored first, `npx
+vitest run apps/tome --coverage.enabled=false` was run BEFORE any
+implementation file existed and failed 4/4 files on unresolved
+`./Header` / `./SlideOutNav` / `./HeroSlider` / `./data` imports, then
+the implementation turned them green (5 files, 25/25). Two test fixes
+during development, both pre-gate: the open hamburger and the panel's
+close control share the accessible name "Close menu" (disambiguated
+via `aria-expanded`), and the panel drops `aria-hidden` entirely while
+open (React renders `undefined` as an absent attribute).
+
+**Template (iteration 221):** `apps/tome` ← ColorLib "Libro" (the
+design source; the single TEMPLATES row is Libro line 270 under Blog —
+its demo URL appears nowhere else; ROW-SINGLE) ← React reference
+`free-react-templates/apps/tome`. Spec-first:
+`openspec/specs/template-tome/spec.md` committed alone (`1a8f30f`,
+**7 requirements / 13 scenarios / 16-item checklist**; `npx openspec
+validate --specs` = **222 passed / 0 failed**) before any
+implementation; the checklist was ticked 16/16 after the green gate.
+Port: split-screen fashion blog — static **`BlogGrid.astro`**
+(`section aria-label="Blog entries"`, `sm:grid-cols-2`
+`gap-x-8 gap-y-14`): eight cards each with a 600×400 seeded photo
+link (`h-56`, `group-hover:scale-110`), the uppercase `tracking-[2px]`
+pink `date · author` meta line, the `font-display text-[28px]` title
+link (black → brand on group hover) and the `text-sm font-light`
+excerpt —, static **`Pagination.astro`** (`nav
+aria-label="Pagination"`): prev/next circular buttons with inline
+lucide 1.89.0 chevron geometry + five numbered `h-10 w-10` page
+circles, page 1 `aria-current="page"` on `border-transparent
+bg-brand text-white` (the reference's buttons carry no handlers, so
+they ship static) — and **exactly TWO React islands, both
+`client:load`: `Header`** (one island for the fixed bar AND the
+slide-out panel, because they share the menu open state: the
+`fixed inset-x-0 top-0 z-50` bar with the `tracking-[5px]` uppercase
+"Tome" wordmark → `#top` + the circular `bg-white/90` hamburger whose
+three bars cn-merge into an X (`aria-expanded`, "Open menu" ⇄ "Close
+menu") · the `nav[aria-label="Main menu"]` panel
+`w-1/2 bg-gradient-to-br from-cyan to-brand` with the rounded X close
+control, six `font-display text-3xl` links (Home
+`aria-current="page"`, underline bars `scale-x-0` →
+`group-hover:scale-x-100`, link click closes) and the copyright line
+"Copyright © <year>. All rights reserved | This template is made with
+♥ by Component Dock" (lucide Heart + the credit link) · Escape closes)
+· **`HeroSlider`** (`section aria-label="Featured slides"`,
+`h-[70vh] lg:sticky lg:top-0 lg:h-screen lg:w-[44%]`, one 900×1200
+seeded photo whose `alt` is the slide headline, `bg-black/40` scrim,
+bordered uppercase category tag + `font-display` h1, 5000 ms autoplay
+wrap-around, 2 dots `aria-label="Go to slide N"` with `aria-current`,
+active dot `bg-brand`). Tokens `@theme`: brand `#ee76ad` + primary
+scale 50–900 redeclared after the shared tokens import (nothing
+references `primary-*`, so the whole scale — including the shared
+indigo — is dropped from the build), cyan `#29bae4`, body `#737373`,
+line `#cccccc` (minified `#ccc`), loader `#f96d00` (declared by the
+reference, unused → dropped); Work Sans 300/400/500 + Playfair Display
+400/500/600 via ONE Google Fonts link; `@custom-variant dark` kept
+(repo convention) but no `@source packages/ui` (the app uses `cn`
+only, no shared component classes — the 19-app precedent); 10 seeded
+picsum refs.
+
+**One documented deviation from the React reference:** the reference
+unmounts `SlideOutNav` while closed (`if (!open) return null`), so its
+Component Dock credit line can never appear in a static export; the
+build-output contract (docs/verification.md) requires that link in
+`dist/`. The panel therefore ships **SSR'd in its closed state** —
+`-translate-x-full`, `aria-hidden="true"` and `inert=""` (React 19
+boolean), `translate-x-0`/interactive only when open. Visible design
+and behaviour are unchanged (off-screen until the hamburger is
+pressed; Escape/link-click still close it); only the closed-state DOM
+differs. Recorded in the spec's "Recreation decisions".
+
+Build-output facts (asserted vs. the real `dist/`): title `Tome —
+Blog Template` (em dash); the meta description names the Astro stack;
+`<html lang="en">`; `id="top"` ×1; landmarks header ×1 / main ×1 /
+**footer ×0** (the reference ships no footer element — the credit
+lives in the panel) / nav ×2 (panel + pagination) / section ×2 /
+article ×8 / aside ×0, h1 ×1 (hero headline) / h2 ×0 / h3 ×8 / h4–h6
+×0, form ×0 / input ×0 / button ×11 (hamburger, panel close, 2 dots,
+prev, 5 pages, next), `<ul>` ×2 / `<li` ×18 (13 lis + 5 `<link`) /
+`</li>` ×13 / `</p>` ×18, `<script>` ×2 (island loader + hydration
+bootstrap) + `<style>` ×1 (`astro-island,astro-slot,astro-static-slot{display:contents}`)
+
+- 0 `<script src>`; `localStorage` ×0 / `undefined` ×0; exactly TWO
+  `<astro-island>` `client="load"` `props="{}"`
+  opts `{&quot;name&quot;:&quot;Header&quot;|&quot;HeroSlider&quot;}` ×1 each
+  with collapsed SSR state (`aria-expanded="false"` ×1, `Open menu` ×1,
+  `Close menu` ×1, `Main menu` ×1, `-translate-x-full` ×1,
+  `inert=""` ×1, `translate-x-0` ×0, `aria-hidden="true"` ×20 /
+  `"false"` ×0, `aria-current="page"` ×2 — Home + page 1 —
+  `aria-current="true"` ×1 + `"false"` ×1, `role="status"` ×0); seeds
+  in document order = the hero preload + the hero `<img>` +
+  `tome-b1…b8` (10 refs / 9 unique; `<img>` ×9; `rel="preload"` ×1 —
+  Astro preloads the island's SSR image; `loading="lazy"` ×0 — the
+  reference ships none); anchors `{#top:39}` with `id="top"` ×1, 0
+  `href="#"`, 0 `href="/"`; the exact **16-entry aria-label profile**
+  in document order (Tome, Open menu, Main menu, Close menu, Featured
+  slides, Go to slide 1/2, Blog entries, Pagination, Previous page,
+  Page 1–5, Next page); geometry **4 `<svg>` / 4 `viewBox="0 0 24 24"`
+  / 4 `xmlns` / 4 `fill="none"` / 4 `stroke-width="2"` / 5 `<path>`
+  (X ×2 + heart + 2 chevrons) / 0 `<circle>` / 0 `<rect>` / 0 `<line>`
+  / 0 `fill="currentColor"`, `aria-hidden="true"` ×20 (panel nav + X +
+  heart + 6 underline bars + hero scrim + 2 chevrons + 8 meta dots);
+  entities `&quot;` ×12 (two islands' opts JSON), `&amp;` ×2 (the hero
+  headline in text AND img alt), `&#39;` ×0, `<!-- -->` ×6 (React SSR
+  text separators in the copyright line), `—` ×4 (title + description +
+  two excerpts), `©` ×1 / `&copy;` ×0; external hosts exactly
+  fonts.googleapis.com (×2), fonts.gstatic.com (×1), www.w3.org (×4),
+  www.componentdock.com (×1), picsum.photos (×10); built CSS **19,847
+  B** carries `--color-brand:#ee76ad`, `--color-cyan:#29bae4`,
+  `--color-body:#737373`, `--color-line:#ccc` (minified), `--font-sans:
+"Work Sans"`, `--font-display:"Playfair Display"`, bare
+  `--color-primary:` ×0, `--color-loader:` ×0, `--color-primary-*` ×0
+  (assembled needles — the iteration-220 scanner self-trap), `#6366f1`
+  ×0, `#4f46e5` ×0, `Inter` ×0, `:where(.dark` ×0 (no shared ui source
+  → no `dark:` candidates), `animate-pulse` ×0 (assembled).
+
+**Commits pushed (origin/main):** `c6dfc3e` claim (Libro row `[~]`) →
+`1a8f30f` spec → `5ac8344` feat (19 app files + `package-lock.json`)
+→ bookkeeping (TEMPLATES row 270 `[x]`, README status total 2928 ·
+done 517 · wip 0 · todo 2411, PIPELINE current state + this gates
+section) → docs (spec checklist 16/16).
+
+**PIPELINE top-3 backlog:** 1. Lifeleck → `ochre` (271), 2. Magazine
+→ `lede` (272), 3. Magdesign → `newsprint` (273). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-30, iteration 220 — `apps/zine`)
 
