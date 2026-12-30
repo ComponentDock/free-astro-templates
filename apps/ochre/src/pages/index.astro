@@ -1,0 +1,59 @@
+---
+/**
+ * Page shell — Lora + Cardo via Google Fonts (the reference's
+ * typefaces), the static document title and the white single-page
+ * composition. ONE React island ships: Navbar (sticky bar with the
+ * dark-mode toggle and the hamburger → mobile menu, client:load). The
+ * banner, blog grid, sidebar, load-more, pagination, social strip and
+ * footer are all static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Banner from '../components/Banner.astro'
+import BlogGrid from '../components/BlogGrid.astro'
+import LoadMore from '../components/LoadMore.astro'
+import Pagination from '../components/Pagination.astro'
+import Sidebar from '../components/Sidebar.astro'
+import SocialConnect from '../components/SocialConnect.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Ochre — Blog Template'
+const description =
+  'Ochre — a minimal lifestyle & fashion blog template with a three-column banner, a two-column post grid, a sidebar, an Instagram-style social strip and a light footer. Built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Lora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans text-body dark:bg-gray-900">
+      <Navbar client:load />
+      <main>
+        <Banner />
+        <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6">
+          <div class="grid gap-14 lg:grid-cols-3">
+            <div class="lg:col-span-2">
+              <BlogGrid />
+              <LoadMore />
+              <Pagination />
+            </div>
+            <Sidebar />
+          </div>
+        </div>
+        <SocialConnect />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

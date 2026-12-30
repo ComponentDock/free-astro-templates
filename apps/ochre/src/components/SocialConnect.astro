@@ -1,0 +1,40 @@
+---
+/**
+ * Social connect — six square Instagram-style tiles with the hover
+ * overlay and camera mark (static markup, zero JS; the reference's tiles
+ * are `#top` anchors with accessible "Instagram tile N" labels).
+ */
+import { brandPaths, imgUrl, socialTileLabel, socialTiles } from '../data'
+---
+
+<section aria-label="Instagram" class="mt-20">
+  <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+    {socialTiles.map((tile, i) => (
+      <li>
+        <a
+          href="#top"
+          aria-label={socialTileLabel(i + 1)}
+          class="group relative block overflow-hidden"
+        >
+          <img
+            src={imgUrl(tile.seed, 300, 300)}
+            alt=""
+            class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-110"
+          />
+          <span
+            aria-hidden="true"
+            class="absolute inset-0 flex items-center justify-center bg-black/0 text-white transition-colors duration-300 group-hover:bg-black/40"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="h-8 w-8 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            >
+              <path d={brandPaths.instagram}></path>
+            </svg>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

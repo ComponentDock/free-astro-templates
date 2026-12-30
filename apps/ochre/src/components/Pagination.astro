@@ -1,0 +1,40 @@
+---
+/**
+ * Plain-text pagination row — Previous (disabled) · 1 2 3 · Next, all
+ * `#top` anchors. Static markup, zero JS (the reference's links carry no
+ * handlers). Page 1 is the active page; cn() computes the reference's own
+ * merge result in the frontmatter.
+ */
+import { cn } from '@free-astro-templates/ui'
+
+const pages = [1, 2, 3] as const
+const nextLabel = 'Next'
+const baseClass =
+  'text-xl text-ink transition-colors hover:text-brand dark:text-gray-200 dark:hover:text-brand'
+---
+
+<nav aria-label="Pagination" class="mt-10">
+  <ul class="flex items-center justify-center gap-4">
+    <li>
+      <a href="#top" aria-disabled="true" tabindex="-1" class="text-xl text-muted">
+        Previous
+      </a>
+    </li>
+    {pages.map((page) => (
+      <li>
+        <a
+          href="#top"
+          aria-current={page === 1 ? 'page' : undefined}
+          class={cn(baseClass, page === 1 && 'text-brand')}
+        >
+          {page}
+        </a>
+      </li>
+    ))}
+    <li>
+      <a href="#top" class={baseClass}>
+        {nextLabel}
+      </a>
+    </li>
+  </ul>
+</nav>
