@@ -1,0 +1,26 @@
+---
+/**
+ * Footer social links — four brand marks (Twitter, Linkedin, Dribbble,
+ * Instagram) as inline SVG paths from data.ts (icon libraries no longer
+ * ship brand marks). Static `.astro` markup, no JS.
+ */
+import { brandPaths, footerSocials } from '../data'
+---
+
+<ul class="flex items-center justify-center gap-5">
+  {footerSocials.map((name) => (
+    <li>
+      <a
+        href="#top"
+        aria-label={name}
+        class="inline-flex h-9 w-9 items-center justify-center text-footer transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+          {brandPaths[name].map((d) => (
+            <path d={d}></path>
+          ))}
+        </svg>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+/* Shared ui classes (cn) live outside the app root — Tailwind 4
+   auto-detection stops at the app folder, so register them. */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (repo convention, docs/conventions.md). The
+   reference ships no `dark:` utilities — the island's `.dark` class
+   flip on <html> IS the behaviour; the page paints charcoal either way. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Zine palette — measured from the reference stylesheet:
+   - pale yellow #f5de87 (logo box, hamburger X, active dot, zigzag,
+     hover) → brand; the primary scale is redeclared after the shared
+     tokens import so shared Button/ButtonLink render brand yellow
+   - charcoal #2f2f2b (page bg) · overlay #3a3a37 (menu, load-more;
+     hover #464642) · cream #faf8f3 (wordmark, load-more text, bars)
+   - text: body #aaa6a0 · row-title ink #121212 · footer #50504c ·
+     heart #e76f7d. Type: Montserrat (sans + display) + PT Serif
+     (text-only row titles), via one Google Fonts link. */
+@theme {
+  --color-brand: #f5de87;
+  /* primary scale so shared Button/ButtonLink render brand yellow */
+  --color-primary: #f5de87;
+  --color-primary-50: #fefcec;
+  --color-primary-100: #fbf7d8;
+  --color-primary-200: #f8efb0;
+  --color-primary-300: #f6e88e;
+  --color-primary-400: #f5e287;
+  --color-primary-500: #f5e087;
+  --color-primary-600: #f5de87;
+  --color-primary-700: #d9c05f;
+  --color-primary-800: #b79e3f;
+  --color-primary-900: #937f2b;
+  --color-charcoal: #2f2f2b;
+  --color-overlay: #3a3a37;
+  --color-overlay-hover: #464642;
+  --color-cream: #faf8f3;
+  --color-footer: #50504c;
+  --color-heart: #e76f7d;
+
+  /* Montserrat (main + display) · PT Serif (sparingly), loaded from
+     Google Fonts in index.astro — no bundled font files. */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'PT Serif', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  body {
+    background: #2f2f2b;
+    color: #aaa6a0;
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+}

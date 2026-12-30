@@ -1,0 +1,26 @@
+---
+/**
+ * Load more — the full-width `bg-overlay` block anchor with cream text
+ * (no radius, hover `#464642`). The shared primary/md ButtonLink base
+ * is cn()-merged with the reference's overrides in the frontmatter
+ * (saffron/volt precedent), then rendered as plain `.astro` markup —
+ * no JS.
+ */
+import { cn } from '@free-astro-templates/ui'
+import { loadMoreLabel } from '../data'
+
+/** Shared ButtonLink (primary variant, size md) merged with the overrides. */
+const loadMoreClass = cn(
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium',
+  'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+  'bg-primary-600 text-white hover:bg-primary-700 focus-visible:ring-primary-500/40',
+  'h-10 px-4 text-sm',
+  'block h-auto w-full rounded-none bg-overlay py-6 text-center text-xl text-cream hover:bg-overlay-hover hover:text-cream focus-visible:ring-brand/50',
+)
+---
+
+<div class="mx-auto max-w-[1170px]">
+  <a href="#top" class={loadMoreClass}>
+    {loadMoreLabel}
+  </a>
+</div>

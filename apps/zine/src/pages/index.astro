@@ -1,0 +1,51 @@
+---
+/**
+ * Page shell — Montserrat + PT Serif via Google Fonts (the
+ * reference's typefaces), the static document title and the charcoal
+ * single-column composition. TWO React islands ship: Navbar (dark-mode
+ * toggle + hamburger full-screen menu) and HeroSlider (3-slide
+ * carousel), both client:load. Every other band — the six editorial
+ * rows, the load-more button and the footer — is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import HeroSlider from '../components/HeroSlider'
+import BlogList from '../components/BlogList.astro'
+import LoadMore from '../components/LoadMore.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Zine — Blog Template'
+const description =
+  'Zine — a dark creative blog template with a full-screen menu, a three-slide photo hero, alternating editorial post rows and a block load-more button, built with Astro, Tailwind CSS and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-charcoal font-sans text-[#aaa6a0]">
+      <Navbar client:load />
+      <main>
+        <HeroSlider client:load />
+        <div class="pt-28">
+          <BlogList />
+          <div class="mt-16">
+            <LoadMore />
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

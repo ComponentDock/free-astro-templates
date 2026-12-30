@@ -1,0 +1,53 @@
+---
+/**
+ * Footer — three columns (Component Dock credit link, centered Zine
+ * wordmark, four social icons) + the centered copyright line with the
+ * small pulsing-heart glyph (installed lucide heart geometry, filled
+ * `#e76f7d`). Static `.astro` markup, no JS.
+ */
+import { brandName, creditBrand, creditLabel, creditPrefix } from '../data'
+import SocialLinks from './SocialLinks.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="mt-40 pb-16 text-footer">
+  <div class="mx-auto flex max-w-[1170px] flex-col items-center gap-10 px-6 md:flex-row md:justify-between">
+    <div class="md:w-2/5">
+      <a
+        href="https://www.componentdock.com/"
+        target="_blank"
+        rel="noreferrer"
+        class="text-base text-footer transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+      >
+        {creditLabel}
+      </a>
+    </div>
+    <p class="font-display text-2xl font-semibold uppercase tracking-[0.2em] text-cream">
+      {brandName}
+    </p>
+    <div class="md:w-2/5">
+      <SocialLinks />
+    </div>
+  </div>
+
+  <div class="mt-14 text-center text-sm">
+    <p>
+      {brandName} © {year}. {creditPrefix}{' '}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="inline h-3 w-3 fill-heart text-heart"
+        aria-hidden="true"
+      >
+        <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path>
+      </svg>{' '}
+      by {creditBrand}
+    </p>
+  </div>
+</footer>
