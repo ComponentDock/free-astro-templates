@@ -110,16 +110,189 @@
   iteration 214 = `apps/feast`; iteration 215 = `apps/crumb`;
   iteration 216 = `apps/savor`; iteration 217 = `apps/trailhead`;
   iteration 218 = `apps/volt`; iteration 219 = `apps/saffron`;
-  iteration 220 = `apps/zine`; iteration 221 = `apps/tome`.
-- **Current template:** `apps/tome` — DONE and marked `[x]` in
-  TEMPLATES.md (Libro row line 270 under Blog — ONE copy, single demo
-  URL `componentdock-demo-tome.surge.sh`).
-- **Next up (first `- [ ]`s):** 1. **Lifeleck** →
-  `ochre` (componentdock-demo-ochre.surge.sh; line 271), 2.
-  **Magazine** → `lede` (componentdock-demo-lede.surge.sh; line 272), 3. **Magdesign** → `newsprint`
-  (componentdock-demo-newsprint.surge.sh; line 273)
+  iteration 220 = `apps/zine`; iteration 221 = `apps/tome`; iteration 222 =
+  `apps/ochre`.
+- **Current template:** `apps/ochre` — DONE and marked `[x]` in
+  TEMPLATES.md (Lifeleck rows lines 271 + 441 under Blog — ROW-MULTI by
+  demo URL `componentdock-demo-ochre.surge.sh`).
+- **Next up (first `- [ ]`s):** 1. **Magazine** →
+  `lede` (componentdock-demo-lede.surge.sh; line 272), 2.
+  **Magdesign** → `newsprint` (componentdock-demo-newsprint.surge.sh; line
+  273), 3. **Meranda** → `newswire` (componentdock-demo-newswire.surge.sh;
+  line 274)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-30, iteration 222 — `apps/ochre`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 10:37:53 → 11:34:17 = **56.4 min**
+(vitest `Start 11:24:17`, `Duration 599.62s`) on the final formatted
+tree; **ONE attempt** — no gate failure this run (Prettier `--write
+apps/ochre openspec/specs/template-ochre` + the post-Prettier rebuild —
+byte-identical export, `index.html` md5 `950711d5…` and the CSS hash
+unchanged — + the scoped re-run + a standalone `astro check` all ran
+BEFORE the gate; the only post-gate edits are markdown — TEMPLATES/
+README/spec checklist/this file — and no gate step reads them).
+
+- `astro check`: **223 app workspaces × 0 errors / 0 warnings / 0
+  hints** (223 `Result (N files)` blocks, 0 `error ts(` lines in the
+  whole log; ochre `Result (16 files)` 0/0/0 at 10:58:12; `packages/ui`
+  `tsc --noEmit` clean in the same workspaces check).
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued straight
+  to build).
+- `npm run build`: exit 0, **223 apps built** (223 `1 page(s) built`);
+  ochre `dist/index.html` **40,794 B**.
+- `npx vitest run`: **966 files, 4903/4903 passed**, coverage **100%**
+  — 11292/11292 stmts, 4580/4580 branches, 4710/4710 funcs, 10415/10415
+  lines, **829 files fully covered**, 1 empty file skipped, "No files
+  with missing coverage"; ochre scoped re-run on the final tree
+  (`npx vitest run apps/ochre --coverage.include='apps/ochre/src/**'`):
+  3 files, **23/23 tests** (data 8 + Navbar 7 + build-output 8), 2
+  instrumented files 100% ×4 — 55/55 stmts, 14/14 branches, 15/15
+  funcs, 51/51 lines.
+
+Scoped extras: `npx openspec validate --specs` = **223 passed / 0
+failed**; `npx prettier --check apps/ochre
+openspec/specs/template-ochre TEMPLATES.md README.md PIPELINE.md`
+clean; provenance sweeps = 0 `colorlib` / 0 `lifeleck` (content +
+filenames under `apps/ochre/`, excl. node_modules/dist/.astro — and 0 of
+both, 0 `surge`, 0 `free-react` in `apps/ochre/dist/index.html`; the
+build-output test assembles both words at runtime as
+`['col','or','lib'].join('')` and `['life','leck'].join('')` per
+docs/verification.md), lockfile registers the workspace
+(`grep -c '"apps/ochre"' package-lock.json` = 2).
+
+**TDD red was executed this run**: tests were authored first, `npx
+vitest run apps/ochre --coverage.enabled=false` was run BEFORE any
+implementation file existed → **1 failed | 1 passed** (Navbar.test.tsx
+failed on the unresolved `./Navbar` import; data.test.ts's 8 tests
+already passed against the untouched port of `data.ts`), then the
+implementation turned them green (3 files, 23/23). Four needle/impl
+fixes during development, all pre-gate: (1) the meta-description needle
+ships `&amp;` (Astro escapes the reference's raw `&`); (2) the section
+order needle `Instagram` matched the meta description at offset 285 —
+now `<section aria-label="Instagram"` (the header/footer socials carry
+the same label too); (3) `h-4 w-4` is ×11 (4 header socials + 3
+sidebar/footer icons + 4 footer socials), not ×0 — miscounted from a
+per-icon sizing assumption; (4) the anchor tally needed `m[1]!` under
+`noUncheckedIndexedAccess`, caught by a standalone `astro check`.
+
+**Template (iteration 222):** `apps/ochre` ← ColorLib "Lifeleck" (the
+design source; TEMPLATES rows line 271 + line 441 under Blog — one demo
+URL `componentdock-demo-ochre.surge.sh`, ROW-MULTI, both flipped
+together) ← React reference `free-react-templates/apps/ochre`.
+Spec-first: `openspec/specs/template-ochre/spec.md` committed alone
+(`0fb6bb2`, **10 requirements / 12 scenarios / 15-item checklist**;
+`npx openspec validate --specs` = **223 passed / 0 failed**) before any
+implementation; the checklist was ticked 15/15 after the green gate.
+Port: minimalist rust-orange lifestyle blog — static **`Banner.astro`**
+(3 posts, `md:grid-cols-3`, each photo `h-72 md:h-80` with the
+overlapping white card `-mt-16 max-w-[320px]`: orange category line +
+`font-display text-xl` h2 + "Posted on" date), static
+**`BlogGrid.astro`** (`sm:grid-cols-2`, 8 posts, cards `-mt-10
+max-w-[300px]`, h3 titles, `h-56 w-full` photos), static
+**`LoadMore.astro`** (the shared primary/md ButtonLink base cn()-merged
+with the reference's overrides — `rounded-none bg-brand px-14 py-3.5
+text-white hover:bg-ink hover:text-white` — in the frontmatter, rendered
+as a plain anchor, saffron/volt/zine precedent), static
+**`Pagination.astro`** (Previous `aria-disabled tabIndex=-1` + pages 1–3
+with page 1 `aria-current="page"` on `text-brand` + Next, all `#top`),
+static **`Sidebar.astro`** (`role="search"` form with inline lucide
+search geometry, Categories with the `after:` underline bar, Popular
+Feeds `h-16 w-16` thumbnails, Subscribe arrow form), static
+**`SocialConnect.astro`** (6 tiles, `Instagram tile N` labels,
+`group-hover:scale-110` + `group-hover:bg-black/40` camera overlay) and
+static **`Footer.astro`** (4 widget columns with the `after:w-8
+after:bg-brand` heading bars, newsletter arrow form, copyright line
+"Copyright © <year> Ochre. All rights reserved | This template is made
+with ♥ by Component Dock" — inline lucide Heart with `fill-brand`, the
+credit link `target="_blank"` — + 4 `fill="currentColor"` brand marks)
+— and **exactly ONE React island, `client:load`: `Navbar`** (sticky
+`sticky top-0 z-40` bar: serif "Ochre" wordmark → `#top`,
+`nav[aria-label="Main"]` with Home `aria-current="page"`, search icon
+button, Moon/Sun dark toggle, 4 brand socials behind `lg:flex`, the
+`md:hidden` hamburger `aria-expanded` "Open menu" ⇄ "Close menu" →
+`nav[aria-label="Mobile"]` that mounts/unmounts exactly like the
+reference, link click closes it). Tokens `@theme`: brand `#fc4600` +
+primary scale 50–900 redeclared after the shared tokens import (only
+500/600/700 survive — the Load More button's `bg-primary-600` /
+`hover:bg-primary-700` / `ring-primary-500/40`), ink `#2a2a2a`, body
+`#888888`, muted `#999999`, line `#eeeeee`, soft/footer `#f7f7f7`;
+Lora (sans + display) + Cardo via ONE Google Fonts link; `@custom-variant
+dark` kept (the reference ships `dark:` utilities throughout —
+`:where(.dark` ×10 in the build), no `@source` (cn-only app, 19-app
+precedent); 20 seeded picsum refs.
+
+Two documented deviations from the React reference: (1) the reference
+reads `localStorage` in a `useState` initializer, which would crash the
+static SSR — the island reads `ochre-theme` in a mount-only effect and
+applies it after hydration, so the export always ships the light default
+and hydration stays deterministic (tressly precedent; behaviour after
+load is identical); (2) the React `index.html` ships no `id="top"`, so
+all 50 `#top` anchors are dead there — the page wrapper carries
+`id="top"` here (volt `id="featured"` / trailhead precedent), 0
+`href="/"`, 0 dead targets.
+
+Build-output facts (asserted vs. the real `dist/`): title `Ochre —
+Blog Template` (em dash); the meta description names the Astro stack and
+ships `&amp;` (Astro escapes it); `<html lang="en">`; `id="top"` ×1;
+landmarks header ×1 / main ×1 / footer ×1 / nav ×2 (island Main +
+Pagination — the mobile menu unmounts while closed) / section ×3
+(Featured posts, Blog posts, Instagram) / article ×11 (3 banner + 8
+posts) / aside ×1, **h1 ×0** (the reference ships none) / h2 ×3 / h3 ×12
+/ h4 ×7 / h5–h6 ×0, form ×3 / input ×3 / button ×6 (search, dark
+toggle, hamburger, 3 submit arrows), `<ul>` ×8 / `<li` ×40 (36 lis + 4
+`<link`) / `</li>` ×36 / `</p>` ×28, `<script>` ×2 (island loader +
+hydration bootstrap) + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`) +
+0 `<script src>`; `localStorage` ×0 / `undefined` ×0; exactly ONE
+`<astro-island>` `client="load"` `props="{}"` `&quot;name&quot;:&quot;Navbar&quot;`
+×1 with collapsed SSR state (`aria-expanded="false"` ×1,
+`Open menu` ×1, `Close menu` ×0, `aria-label="Mobile"` ×0,
+`aria-current="page"` ×2 — Home + page 1 —, `aria-disabled="true"` ×1,
+`role="search"` ×1, `role="status"` ×0, `aria-hidden="true"` ×21 = one
+per svg, `&quot;` ×6); seeds in document order = banner 1–3, p1–p8,
+feed 1–3, social 1–6 (20 refs / 20 unique; `<img>` ×20;
+`rel="preload"` ×0 — the island carries no images; `loading="lazy"` ×0
+— the reference ships none); anchors `{#top:50}` with `id="top"` ×1, 0
+`href="#"`, 0 `href="/"`; the exact **30-entry aria-label profile** in
+document order (Ochre, Main, Search, Toggle dark mode, Facebook, X,
+Instagram, Pinterest, Open menu, Featured posts, Blog posts, Pagination,
+Sidebar, Search posts, Submit search, Email address, Subscribe,
+Instagram, Instagram tile 1–6, Newsletter email, Join newsletter,
+Facebook, X, Instagram, Pinterest); geometry **21 `<svg>` / 21
+`viewBox="0 0 24 24"` / 7 `xmlns`+`fill="none"`+`stroke-width="2"`+
+`stroke-linecap="round"` (the lucide-geometry set: 3 island —
+`lucide-menu`/`lucide-moon`/`lucide-search` ×1 each — + sidebar search
+
+- 2 arrow-right + the copyright heart) / 14 `fill="currentColor"` brand
+  marks (4 header + 4 footer + 6 strip) / 25 `<path>` / 2 `<circle>` (the
+  two search lenses) / 0 `<rect>` / 0 `<line>`; entities `&amp;` ×1 (the
+  meta description), `&#39;` ×2 (the two "doesn't" paragraphs, Astro's
+  escaping), `<!-- -->` ×0 (static markup), `—` ×2 (title + description),
+  `©` ×1 / `&copy;` ×0; external hosts exactly fonts.googleapis.com
+  (×2), fonts.gstatic.com (×1), www.w3.org (×7), picsum.photos (×20),
+  www.componentdock.com (×1); built CSS **18,240 B** carries
+  `--color-brand:#fc4600`, `--color-ink:#2a2a2a`, `--color-body:#888`,
+  `--color-muted:#999`, `--color-line:#eee`, `--color-soft:#f7f7f7`,
+  `--color-black:#000`, `--color-white:#fff`, `--font-sans:"Lora"`,
+  `--font-display:"Lora"`, `--color-primary-500:#fc5c16` /
+  `-600:#fc4600` / `-700:#d63a00` (3 declarations + 3 `var()` references
+  = 6), bare `--color-primary:` ×0, `--font-serif` ×0 (Cardo ships via
+  the fonts `<link>` only), `#6366f1` ×0, `#4f46e5` ×0, `Inter` ×0,
+  `:where(.dark` ×10, `animate-pulse` ×0 (assembled needles).
+
+**Commits pushed (origin/main):** `8d51f1f` claim (both Lifeleck rows
+`[~]`) → `0fb6bb2` spec → `6ffe7e7` feat (implementation +
+`package-lock.json`) → bookkeeping (TEMPLATES rows 271 + 441 `[x]`,
+README status total 2928 · done 519 · wip 0 · todo 2409, spec
+checklist 15/15, PIPELINE current state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Magazine → `lede` (272), 2. Magdesign →
+`newsprint` (273), 3. Meranda → `newswire` (274). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still blocked
+by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-30, iteration 221 — `apps/tome`)
 

@@ -28,7 +28,7 @@ island for the interactive header.
   nav, search icon + dark-mode toggle + social icons right, hamburger below
   `md`). Hero banner: 3 equal image columns; each has an overlapping white
   text card pulled up over the bottom of the image (`-mt-16`, `max-width:
-  320px`) with an orange category line ("Fashion / Life style"), a serif h2
+320px`) with an orange category line ("Fashion / Life style"), a serif h2
   title, and a gray "Posted on …" date line. Below: a 2-column blog grid (8
   entries) with the same overlapping white card pattern (`-mt-10`,
   `max-width: 300px`), a right sidebar (search box, Categories list, Popular
@@ -76,8 +76,9 @@ React components only inside islands).
 ## Design tokens
 
 <!-- brand-claim:2026-10-23 -->
-| Token | Value | Evidence in the reference |
-| --- | --- | --- |
+
+| Token                       | Value     | Evidence in the reference                                                                                                                              |
+| --------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Brand (stated in this prep) | `#fc4600` | live sheet paints it ×44 — `background-color` on `.btn_1`; style.css (152,893 B, sha256 84578427ca0e) · <https://preview.colorlib.com/theme/lifeleck/> |
 
 Recorded so the palette is machine-readable: the prep already states this colour in its design notes, and this row carries the same value with the live-sheet evidence.
@@ -254,27 +255,27 @@ Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `apps/ochre` exists with package name `@free-astro-templates/ochre`
-- [ ] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
+- [x] `apps/ochre` exists with package name `@free-astro-templates/ochre`
+- [x] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
       integrations (no server adapter)
-- [ ] Fonts Lora (400/700) + Cardo (400/700) via Google Fonts `<link>` in
+- [x] Fonts Lora (400/700) + Cardo (400/700) via Google Fonts `<link>` in
       `index.astro`
-- [ ] Brand orange `#fc4600`, dark `#2a2a2a`, footer `#f7f7f7`, gray
+- [x] Brand orange `#fc4600`, dark `#2a2a2a`, footer `#f7f7f7`, gray
       `#888888`, muted `#999999`, line `#eeeeee` defined in `@theme`
-- [ ] Section order matches the reference 1:1 (header → banner (3) → blog
+- [x] Section order matches the reference 1:1 (header → banner (3) → blog
       grid (8, 2-col) + sidebar (search/categories/feeds/subscribe) → load
       more + pagination → social strip (6 tiles) → footer (4 widgets))
-- [ ] Overlapping white card pattern on banner and post cards
-- [ ] Exactly ONE React island (`Navbar`, `client:load`); all other bands
+- [x] Overlapping white card pattern on banner and post cards
+- [x] Exactly ONE React island (`Navbar`, `client:load`); all other bands
       are static `.astro` with zero JS
-- [ ] `.astro` files excluded from coverage; verified by `astro check` +
+- [x] `.astro` files excluded from coverage; verified by `astro check` +
       `src/build-output.test.ts` (docs/verification.md)
-- [ ] TDD red executed before implementation
-- [ ] Four gates pass: `npx astro check` · `npx eslint .` ·
+- [x] TDD red executed before implementation
+- [x] Four gates pass: `npx astro check` · `npx eslint .` ·
       `npx vitest run` (100% coverage) · `npm run build`
-- [ ] TEMPLATES.md: mark BOTH Lifeleck copies (lines 271 and 441) `[~]` →
+- [x] TEMPLATES.md: mark BOTH Lifeleck copies (lines 271 and 441) `[~]` →
       `[x]`
-- [ ] `npm run readme:status` regenerates README Templates status table
+- [x] `npm run readme:status` regenerates README Templates status table
 - [x] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
