@@ -111,17 +111,195 @@
   iteration 216 = `apps/savor`; iteration 217 = `apps/trailhead`;
   iteration 218 = `apps/volt`; iteration 219 = `apps/saffron`;
   iteration 220 = `apps/zine`; iteration 221 = `apps/tome`; iteration 222 =
-  `apps/ochre`.
-- **Current template:** `apps/ochre` — DONE and marked `[x]` in
-  TEMPLATES.md (Lifeleck rows lines 271 + 441 under Blog — ROW-MULTI by
-  demo URL `componentdock-demo-ochre.surge.sh`).
-- **Next up (first `- [ ]`s):** 1. **Magazine** →
-  `lede` (componentdock-demo-lede.surge.sh; line 272), 2.
-  **Magdesign** → `newsprint` (componentdock-demo-newsprint.surge.sh; line
-  273), 3. **Meranda** → `newswire` (componentdock-demo-newswire.surge.sh;
-  line 274)
+  `apps/ochre`; iteration 223 = `apps/lede`.
+- **Current template:** `apps/lede` — DONE and marked `[x]` in
+  TEMPLATES.md (Magazine rows lines 272 + 2280 — ROW-MULTI by demo URL
+  `componentdock-demo-lede.surge.sh`).
+- **Next up (first `- [ ]`s):** 1. **Magdesign** →
+  `newsprint` (componentdock-demo-newsprint.surge.sh; line 273), 2.
+  **Meranda** → `newswire` (componentdock-demo-newswire.surge.sh; line
+  274), 3. **Miniblog** → `tidbit` (componentdock-demo-tidbit.surge.sh;
+  line 275)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-30, iteration 223 — `apps/lede`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 13:31:23 → 14:30:24 = **59.0 min**
+(vitest `Start 14:21:14`, `Duration 550.29s`) on the final formatted
+tree; **ONE attempt** — no gate failure this run (Prettier `--write
+apps/lede openspec/specs/template-lede` + the post-Prettier rebuild +
+the `_lede_census.mjs` / `_lede_census2.mjs` needle censuses against
+the real `dist/` all ran BEFORE the gate; the only post-gate edits are
+markdown — TEMPLATES/README/spec checklist/this file — and no gate step
+reads them).
+
+- `astro check`: **224 app workspaces × 0 errors / 0 warnings / 0
+  hints** (224 `Result (N files)` blocks, 0 `error ts(` lines in the
+  whole log; lede `Result (29 files)` 0/0/0 at 13:48:28).
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued
+  straight to build).
+- `npm run build`: exit 0, **224 apps built** (224 `1 page(s) built`);
+  lede `dist/index.html` **64,667 B** (built 14:14 during the gate's
+  build step).
+- `npx vitest run`: **970 files, 4929/4929 passed**, coverage **100%**
+  — 11368/11368 stmts, 4602/4602 branches, 4728/4728 funcs,
+  10486/10486 lines, **832 files fully covered**, 1 empty file skipped,
+  "No files with missing coverage"; lede scoped re-run on the final tree
+  (`npx vitest run apps/lede --coverage.include='apps/lede/src/**'`):
+  4 files, **26/26 tests** (data 10 + Navbar 5 + Newsletter 3 +
+  build-output 8), 3 instrumented files 100% ×4 — 76/76 stmts, 22/22
+  branches, 18/18 funcs, 71/71 lines.
+
+Scoped extras: `npx openspec validate --specs` = **224 passed / 0
+failed**; `npx prettier --check apps/lede
+openspec/specs/template-lede TEMPLATES.md README.md` clean; provenance
+sweeps = 0 `colorlib` (content + filenames under `apps/lede/`, excl.
+node_modules/dist/.astro — the build-output test assembles the word at
+runtime as `['col','or','lib'].join('')` per docs/verification.md); the
+source template's name occurs in `apps/lede/` only inside the two
+mandated copy strings (title + meta description — the spec's documented
+carve-out: 0 in the stylesheet, 0 in any filename, each asserted
+exactly once in the export), lockfile registers the workspace
+(`grep -c '"apps/lede"' package-lock.json` = 2).
+
+**TDD red was executed this run**: tests were authored first, `npx
+vitest run apps/lede --coverage.enabled=false` was run BEFORE any
+implementation file existed → **3 files failed** (Navbar.test.tsx,
+Newsletter.test.tsx and data.test.ts, all on unresolved `./Navbar` /
+`./Newsletter` / `./data` imports), then the implementation turned them
+green (the build-output suite was authored after the first build, since
+its needles are measured against the real export). Two defects were
+caught by the pre-gate scoped runs, both fixed before the gate: (1)
+`navHref`'s unreachable fallback branch left Navbar at 96.96% line
+coverage — replaced with a total `navHrefs` lookup record; (2) the hero
+section was missing `id="home"` (the nav's Home target) and the
+meta-description needle needed `&amp;` (Astro escapes the reference's
+raw `&`).
+
+**Template (iteration 223):** `apps/lede` ← ColorLib "Magazine" (the
+design source; TEMPLATES rows line 272 + line 2280 — one demo URL
+`componentdock-demo-lede.surge.sh`, ROW-MULTI, both flipped together)
+← React reference `free-react-templates/apps/lede`. Spec-first:
+`openspec/specs/template-lede/spec.md` committed alone (`aa4d276`,
+**10 requirements / 12 scenarios / 14-item checklist**; `npx openspec
+validate --specs` = **224 passed / 0 failed**) before any
+implementation; the checklist was ticked 14/14 after the green gate.
+Port: news-magazine layout — static **`TopBar.astro`** (navy bar, 4
+brand glyphs → `#social`, phone + `mailto:` with inline lucide
+phone/mail geometry), **`LogoStrip.astro`** (round L badge + wordmark →
+`#top`, 728×90 ad → `#ad`), **`TopPosts.astro`** (hero
+`lg:grid-cols-3`: feature `h-72 md:h-[480px]` + 2 stacked
+`h-48 md:h-56`, each with a `bg-black/40` scrim, TagPill, white title
+h3/h4 and PostMeta; section `id="home"`), **`NewsTicker.astro`**
+(accent "Breaking News:" label + headline → `#archive`),
+**`LatestNews.astro`** (`id="archive"`, 4 PostRows, first row
+`id="post"`), **`AdWidget.astro`** (`id="ad"`, 728×90),
+**`PopularPosts.astro`** (scrim feature + `md:grid-cols-2` pair),
+**`RelevantStories.astro`** (`id="category"`, 3 rows, the reference's
+"Relavent" typo kept), sidebar via **`Sidebar.astro`** (`id="sidebar"`:
+**`EditorsPick.astro`** feature + 3 minis, a 300×250 ad → `#ad`, the
+Newsletter island, **`MostPopular.astro`** 4 minis,
+**`SocialNetworks.astro`** `id="social"` with per-row ids
+facebook/twitter/youtube/rss), **`Footer.astro`** (`id="footer"`: 4
+widget columns → `#top`, "Instragram Feed" grid `id="instagram"` 8
+tiles, the copyright line with the accent heart, 4 glyphs → `#social`,
+"More templates at Component Dock" credit link) plus shared
+**`SectionTitle.astro`** / **`TagPill.astro`** / **`PostMeta.astro`**
+(inline lucide user/calendar/message geometry) / **`PostRow.astro`** /
+**`BrandIcon.astro`** (6 glyphs; Dribbble the stroked variant) — and
+**exactly TWO React islands, both `client:load`: `Navbar`** (nav links
+via the total `navHrefs` normalization, the "Post Types" click dropdown
+`aria-expanded` + `aria-haspopup`, the `role="search"` form, the
+`lg:hidden` hamburger "Open menu" ⇄ "Close menu" → `role="region"`
+"Mobile menu" panel that mounts/unmounts like the reference, every link
+closes it) and **`Newsletter`** (non-empty trimmed address → the form
+is replaced by `role="status"` "Thanks! You are now subscribed.";
+empty submit suppressed and the form stays — the reference's
+behaviour; `SubmitEvent` for the React types). Tokens `@theme`: navy
+`#04091e`, full primary scale 50–900 redeclared after the shared
+tokens import (only 500/600 `#f6214b` + 700 `#d40f38` survive — tag
+pills, subscribe button, focus rings), heading `#222222`, body
+`#777777`, page `#ecf0f1`, social tones fb `#4c63a2` / tw `#69c9ff` /
+yt `#c41713` / rss `#f17300`; Poppins 300/400/500/600 via ONE Google
+Fonts link; `@custom-variant dark` kept (the reference declares it, but
+no `dark:` utilities compile — `:where(.dark` ×0), no `@source`
+(cn-only app); 32 seeded picsum refs.
+
+**Anchor normalization (documented deviation):** the reference ships
+dead anchors; the port targets real ids — wrapper `#top`, TopPosts
+`#home`, Latest News `#archive` (nav + ticker), the first row `#post`
+(27 content links), Relevant Stories `#category`, Sidebar `#sidebar`
+(nav About), Footer `#footer` (nav Contact), AdWidget `#ad`,
+SocialNetworks `#social` (top-bar + footer glyphs) with per-row
+`#facebook/#twitter/#youtube/#rss`, footer grid `#instagram` —
+0 `href="#"`, 0 `href="/"`, every target present. Provenance
+carve-out: the source name exists in the export only inside the
+mandated title + meta description.
+
+Build-output facts (asserted vs. the real `dist/`): title `Lede — News
+Magazine Template`; the meta description names the Astro stack and
+ships `&amp;`; `<html lang="en">`; `id="top"` ×1; landmarks header ×1 /
+main ×1 / footer ×1 / nav ×1 (the mobile menu unmounts) / section ×8 /
+article ×13 (3 hero + 4 latest + 3 popular + 3 relevant) / aside ×1,
+**h1 ×0** / h2 ×7 / h3 ×2 / h4 ×17 / h5 ×0 / h6 ×7, form ×2 / input ×2
+/ button ×4 (Post Types, hamburger, search submit, subscribe),
+`<ul>` ×11 / `<li` ×53 (49 lis + 4 `<link`) / `</li>` ×49 /
+`</p>` ×34, `<script>` ×2 (island loader + hydration bootstrap) +
+`<style>` ×1 (`astro-island,astro-slot,astro-static-slot{display:contents}`)
+
+- 0 `<script src>`; `localStorage` ×0 / `undefined` ×0; exactly TWO
+  `<astro-island>` `client="load"` `props="{}"` opts
+  `{"name":"Navbar"|"Newsletter"}` ×1 each with collapsed SSR state
+  (`aria-expanded="false"` ×2, `Open menu` ×1, `Close menu` ×0,
+  `Mobile menu` ×0, `role="region"` ×0, `role="search"` ×1,
+  `aria-haspopup="true"` ×1, `role="status"` ×0, success text ×0,
+  `Subcribe` ×1, `<!--astro:end-->` ×2); seeds in document order =
+  ad-1, hero-1…3, news-1…4, ad-2, pop-1…3, rel-1…3, side-1…4, side-ad,
+  pop-4…7, ig-1…8 (32 refs / 32 unique; `<img>` ×32; `rel="preload"` ×0
+  — neither island carries an image; `loading="lazy"` ×0 — the reference
+  ships none); anchors `{#post:27, #top:17, #social:8, #instagram:8,
+#ad:3, #archive:2, #home:1, #category:1, #sidebar:1, #footer:1,
+#facebook:1, #twitter:1, #youtube:1, #rss:1}` (73 total, every target
+  id present, 0 `href="#"` / 0 `href="/"`); the exact **26-entry
+  aria-label profile** in document order (top-bar socials ×4, Lede,
+  Advertisement, Main navigation, Open menu, Search, Search Keyword,
+  Search, Top posts, Latest News, Advertisement, Popular Posts, Relavent
+  Stories, Sidebar, Editor's Pick, Advertisement, Newsletter, Most
+  Popular, Social Networks, footer socials ×4); geometry **60 `<svg>` /
+  60 `viewBox="0 0 24 24"` / 48 `xmlns` (all but the 12 brand marks) /
+  50 `fill="none"` (48 lucide-geometry + 2 dribbble) /
+  10 `fill="currentColor"` / 50 `stroke-width="2"` /
+  48 `stroke-linecap="round"` / 164 `<path>` / 17 `<circle>` (14 user +
+  2 dribbble + 1 search lens) / 15 `<rect>` (14 calendar + 1 mail) /
+  0 `<line>`, `aria-hidden="true"` ×72 + `"false"` ×0; entities `&amp;`
+  ×1, `&#39;` ×1 (the "Editor's Pick" heading text), `&quot;` ×12 (two
+  islands), `<!-- -->` ×0, `—` ×2 (title + description), `©` ×1 /
+  `&copy;` ×0; external hosts exactly fonts.googleapis.com (×2),
+  fonts.gstatic.com (×1), www.w3.org (×48), picsum.photos (×32),
+  www.componentdock.com (×1); built CSS **17,994 B** carries
+  `--color-navy:#04091e`, `--color-primary-500:#f6214b`,
+  `--color-primary-600:#f6214b`, `--color-primary-700:#d40f38`,
+  `--color-heading:#222`, `--color-body:#777`, `--color-page:#ecf0f1`,
+  `--color-fb:#4c63a2` … `--color-rss:#f17300`,
+  `--font-sans:"Poppins"`, bare `--color-primary:` ×0 (assembled),
+  `--color-primary-50:`/`-900:` ×0 (declared but unused → dropped),
+  `--color-primary-` ×9 (3 declarations + 6 var() references, assembled),
+  `--font-display` ×0, `--color-brand` ×0, `:where(.dark` ×0, `#6366f1`
+  ×0, `#4f46e5` ×0, `Inter` ×0, `animate-pulse` ×0 (assembled needles).
+
+**Commits pushed (origin/main):** `de49f4f` claim (both Magazine rows
+`[~]`) → `aa4d276` spec → `cbd9096` feat (implementation +
+`package-lock.json`) → bookkeeping (TEMPLATES rows 272 + 2280 `[x]`,
+README status total 2928 · done 521 · wip 0 · todo 2407, spec
+checklist 14/14 + the provenance carve-out, PIPELINE current state +
+this gates section).
+
+**PIPELINE top-3 backlog:** 1. Magdesign → `newsprint` (273), 2.
+Meranda → `newswire` (274), 3. Miniblog → `tidbit` (275). Open
+decisions unchanged: Astro demo deploy target undecided; `AGENTS.md`
+still blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-30, iteration 222 — `apps/ochre`)
 

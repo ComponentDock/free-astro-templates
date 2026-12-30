@@ -88,13 +88,13 @@ Lede lives in `apps/lede` and uses shared code from `packages/ui` (`cn` in
 
 <!-- brand-claim:2026-10-23 -->
 
-| Token                  | Value                                                                 | Evidence in the reference                                                                                     |
-| ---------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Navy (header/footer)   | `#04091e`                                                             | React `src/index.css` `--color-navy`, measured from the original stylesheet                                    |
-| Accent (pills/buttons) | `#f6214b` (primary-500/600)                                           | React `src/index.css` `--color-primary-600`, measured from the original stylesheet                             |
-| Heading / body / page  | `#222222` / `#777777` / `#ecf0f1`                                     | React `src/index.css` `--color-heading` / `--color-body` / `--color-page`                                      |
-| Social row tones       | fb `#4c63a2` · tw `#69c9ff` · yt `#c41713` · rss `#f17300`            | React `src/index.css` `--color-fb/tw/yt/rss`                                                                  |
-| Font                   | Poppins 300/400/500/600 (body weight 300)                             | React `index.html` Google Fonts `<link>`                                                                       |
+| Token                  | Value                                                      | Evidence in the reference                                                          |
+| ---------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Navy (header/footer)   | `#04091e`                                                  | React `src/index.css` `--color-navy`, measured from the original stylesheet        |
+| Accent (pills/buttons) | `#f6214b` (primary-500/600)                                | React `src/index.css` `--color-primary-600`, measured from the original stylesheet |
+| Heading / body / page  | `#222222` / `#777777` / `#ecf0f1`                          | React `src/index.css` `--color-heading` / `--color-body` / `--color-page`          |
+| Social row tones       | fb `#4c63a2` · tw `#69c9ff` · yt `#c41713` · rss `#f17300` | React `src/index.css` `--color-fb/tw/yt/rss`                                       |
+| Font                   | Poppins 300/400/500/600 (body weight 300)                  | React `index.html` Google Fonts `<link>`                                           |
 
 ## Requirements
 
@@ -145,7 +145,7 @@ two stacked cards, each with a dark scrim, tag pill, title and meta line.
 - **GIVEN** the page is rendered
 - **WHEN** the "Top posts" section is displayed
 - **THEN** it SHALL show the feature card (`lg:col-span-2`, `h-72
-  md:h-[480px]`) and two stacked cards (`h-48 md:h-56`) in a
+md:h-[480px]`) and two stacked cards (`h-48 md:h-56`) in a
   `lg:grid-cols-3` grid
 - **AND** each card SHALL carry the tag pill "Food Habit", the title and
   the meta line (author / date / N Comments) over a `bg-black/40` scrim
@@ -265,38 +265,48 @@ included. Provenance lives only in this spec, `TEMPLATES.md` and the commit
 text; where the source paints its own credit line, the recreation SHALL credit
 Component Dock (`https://www.componentdock.com/`) instead.
 
+**Documented carve-out:** the source template's name appears in exactly two
+mandated copy strings — the document title "Lede — News Magazine Template"
+and the meta description's "news & magazine template" — both ported verbatim
+from the reference's own copy (the title is asserted by the Page composition
+requirement). The build-output test asserts each occurs exactly once in the
+export (0 in the stylesheet, 0 in any filename under `apps/lede/`); any
+further occurrence is a violation.
+
 #### Scenario: Clean provenance
 
 - **GIVEN** the template is implemented from this spec
 - **WHEN** every non-test file under `apps/lede/` is inspected
 - **THEN** none SHALL contain the source site's name, domain or a URL
   pointing at it
+- **AND** the source template's name SHALL appear only inside the two
+  mandated copy strings (title + meta description)
 - **AND** the footer credit SHALL link to `https://www.componentdock.com/`
 
 ## Verification checklist
 
-- [ ] `apps/lede` exists with package name `@free-astro-templates/lede`
-- [ ] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
+- [x] `apps/lede` exists with package name `@free-astro-templates/lede`
+- [x] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
       integrations (no server adapter)
-- [ ] Poppins 300/400/500/600 via Google Fonts `<link>` in `index.astro`
-- [ ] Navy `#04091e`, accent `#f6214b`, heading `#222222`, body `#777777`,
+- [x] Poppins 300/400/500/600 via Google Fonts `<link>` in `index.astro`
+- [x] Navy `#04091e`, accent `#f6214b`, heading `#222222`, body `#777777`,
       page `#ecf0f1` and the 4 social tones defined in `@theme`
-- [ ] Section order matches the reference 1:1 (top bar → logo strip → nav →
+- [x] Section order matches the reference 1:1 (top bar → logo strip → nav →
       hero (1+2 cards) → ticker → 8-col main (latest/ad/popular/relevant) +
       4-col sidebar (editor's pick/ad/newsletter/most popular/social) →
       footer (4 widgets + 8 instagram tiles + credit))
-- [ ] Exactly TWO React islands (`Navbar`, `Newsletter`, both `client:load`);
+- [x] Exactly TWO React islands (`Navbar`, `Newsletter`, both `client:load`);
       all other bands are static `.astro` with zero JS
-- [ ] Every internal anchor resolves (0 `href="#"`, 0 `href="/"`, 0 dead
+- [x] Every internal anchor resolves (0 `href="#"`, 0 `href="/"`, 0 dead
       targets — normalized per the spec's anchor table)
-- [ ] `.astro` files excluded from coverage; verified by `astro check` +
+- [x] `.astro` files excluded from coverage; verified by `astro check` +
       `src/build-output.test.ts` (docs/verification.md)
-- [ ] TDD red executed before implementation
-- [ ] Four gates pass: `npx astro check` · `npx eslint .` ·
+- [x] TDD red executed before implementation
+- [x] Four gates pass: `npx astro check` · `npx eslint .` ·
       `npx vitest run` (100% coverage) · `npm run build`
-- [ ] TEMPLATES.md: mark BOTH Magazine copies (lines 272 and 2280) `[~]` →
+- [x] TEMPLATES.md: mark BOTH Magazine copies (lines 272 and 2280) `[~]` →
       `[x]`
-- [ ] `npm run readme:status` regenerates README Templates status table
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] `npm run readme:status` regenerates README Templates status table
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
