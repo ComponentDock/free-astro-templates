@@ -279,10 +279,11 @@ bootstrap) + `<style>` ×1 (`astro-island,astro-slot,astro-static-slot{display:c
   → no `dark:` candidates), `animate-pulse` ×0 (assembled).
 
 **Commits pushed (origin/main):** `c6dfc3e` claim (Libro row `[~]`) →
-`1a8f30f` spec → `5ac8344` feat (19 app files + `package-lock.json`)
-→ bookkeeping (TEMPLATES row 270 `[x]`, README status total 2928 ·
-done 517 · wip 0 · todo 2411, PIPELINE current state + this gates
-section) → docs (spec checklist 16/16).
+`1a8f30f` spec → `5ac8344` feat (19 app files + `package-lock.json`) →
+`d639b36` bookkeeping (TEMPLATES row 270 `[x]`, README status total
+2928 · done 517 · wip 0 · todo 2411, PIPELINE current state + this
+gates section, spec checklist 16/16 — the checklist tick landed in the
+same commit as the bookkeeping).
 
 **PIPELINE top-3 backlog:** 1. Lifeleck → `ochre` (271), 2. Magazine
 → `lede` (272), 3. Magdesign → `newsprint` (273). Open decisions
