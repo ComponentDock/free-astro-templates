@@ -1,0 +1,63 @@
+---
+/**
+ * Page shell — Roboto + Maven Pro + Dancing Script via Google Fonts
+ * (the reference's typefaces), the static document title, the skip
+ * link and the two-column blog/sidebar composition. FOUR React islands
+ * ship: Navbar (welcome bar + dropdown + mobile menu), Hero (2-slide
+ * carousel) and, via Sidebar.astro, the SearchForm and NewsletterForm
+ * islands — all client:load. Every other band is static `.astro`.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import BlogPosts from '../components/BlogPosts.astro'
+import Sidebar from '../components/Sidebar.astro'
+import InstagramStrip from '../components/InstagramStrip.astro'
+import Footer from '../components/Footer.astro'
+import { skipLabel, siteName } from '../data'
+
+const title = 'Saffron — Lifestyle Blog Template'
+const description =
+  'Saffron — a warm lifestyle blog template with a three-row header, a two-slide photo hero, a mixed-layout article list and a widget-rich sidebar, built with Astro, Tailwind CSS and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Maven+Pro:wght@400;500&family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="min-h-screen bg-white font-sans">
+      <a
+        href="#main"
+        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+      >
+        {skipLabel}
+      </a>
+      <Navbar client:load />
+      <main id="main">
+        <h1 class="sr-only">{siteName} — travel and lifestyle stories</h1>
+        <Hero client:load />
+        <div class="mx-auto flex max-w-6xl flex-col gap-[50px] px-4 pb-[40px] pt-[70px] lg:flex-row">
+          <div class="lg:w-2/3">
+            <BlogPosts />
+          </div>
+          <aside aria-label="Sidebar" class="lg:w-1/3">
+            <Sidebar />
+          </aside>
+        </div>
+        <InstagramStrip />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

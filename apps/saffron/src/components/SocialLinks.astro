@@ -1,0 +1,34 @@
+---
+/**
+ * SocialLinks (static) — the brand icon row for the sidebar's about
+ * card and the footer. The Navbar island uses the identical React
+ * `SocialLinks.tsx`; both draw the shared `brandIcons` paths from
+ * `data.ts`. Icon libraries no longer ship brand marks, so the glyphs
+ * are inline SVG.
+ */
+import { cn } from '@free-astro-templates/ui'
+import { brandIcons, socialLinks } from '../data'
+
+interface Props {
+  class?: string
+  itemClass?: string
+}
+
+const { class: className, itemClass } = Astro.props
+---
+
+<ul class={cn('flex items-center', className)}>
+  {socialLinks.map((social) => (
+    <li>
+      <a
+        href={social.href}
+        aria-label={social.label}
+        class={cn('inline-flex transition-colors hover:text-brand', itemClass)}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+          <path d={brandIcons[social.brand]}></path>
+        </svg>
+      </a>
+    </li>
+  ))}
+</ul>

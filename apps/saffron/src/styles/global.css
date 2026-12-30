@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+/* Shared ui classes (cn) live outside the app root — Tailwind 4
+   auto-detection stops at the app folder, so register them. */
+@source '../../../../packages/ui/src';
+
+/* Saffron palette — measured from the reference stylesheet:
+   - brand orange #FFAD4D (chips, buttons, category name bars, hover
+     text) → brand; the primary scale is redeclared after the shared
+     tokens import so shared Button/ButtonLink render brand orange, not
+     the shared indigo
+   - dark slate #29333C → midnight (newsletter box + footer)
+   - heading ink #444444, body #555555, post dates #999999, muted
+     #888888, rules #DDD. Type: Roboto (UI), Maven Pro (paragraphs),
+     Dancing Script (wordmark + signature), via one Google Fonts link. */
+@theme {
+  --color-brand: #ffad4d;
+  --color-midnight: #29333c;
+  --color-ink: #444444;
+  --color-body: #555555;
+  --color-date: #999999;
+  --color-muted: #888888;
+  --color-rule: #dddddd;
+
+  /* primary scale so shared Button/ButtonLink render brand orange */
+  --color-primary: #ffad4d;
+  --color-primary-50: #fff8ed;
+  --color-primary-100: #ffefd4;
+  --color-primary-200: #ffdba9;
+  --color-primary-300: #ffc072;
+  --color-primary-400: #ff9a39;
+  --color-primary-500: #ff7b11;
+  --color-primary-600: #ffad4d;
+  --color-primary-700: #cc7000;
+
+  /* Loaded from Google Fonts in index.astro — no bundled font files. */
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Maven Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Dancing Script', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  ::selection {
+    background: #ffad4d;
+    color: #fff;
+  }
+}

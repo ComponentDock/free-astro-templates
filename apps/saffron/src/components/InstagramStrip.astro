@@ -1,0 +1,25 @@
+---
+/**
+ * InstagramStrip — the static "Follow me © instagram" band above the
+ * footer: centered heading + 7 equally sized photos. No behaviour.
+ */
+import { imgUrl, instagramStripSeeds, instagramStripTitle } from '../data'
+---
+
+<section aria-label={instagramStripTitle} class="mt-[40px] border-t border-[#cccccc]">
+  <h2 class="py-5 text-center text-[1.2rem] font-medium text-ink">{instagramStripTitle}</h2>
+  <ul class="grid grid-cols-4 sm:grid-cols-7">
+    {instagramStripSeeds.map((seed, index) => (
+      <li>
+        <a href="#blog" aria-label={`Instagram photo ${index + 1}`} class="block">
+          <img
+            src={imgUrl(seed, 300, 400)}
+            alt=""
+            loading="lazy"
+            class="aspect-[3/4] w-full object-cover"
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

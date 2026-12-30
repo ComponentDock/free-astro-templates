@@ -1,0 +1,159 @@
+---
+/**
+ * Sidebar — the eight stacked widgets, static `.astro` markup except
+ * the two forms that own behaviour: SearchForm (submit must not
+ * navigate) and NewsletterForm (submit swaps to a role="status"
+ * confirmation) ship as client:load islands.
+ */
+import SearchForm from './SearchForm'
+import NewsletterForm from './NewsletterForm'
+import SocialLinks from './SocialLinks.astro'
+import {
+  advertisementLabel,
+  advertisementSeed,
+  authorBio,
+  authorName,
+  authorReadMore,
+  authorSeed,
+  authorSignature,
+  categoryCards,
+  imgUrl,
+  instagramSideSeeds,
+  latestPosts,
+  newsletterHeading,
+  sideTitles,
+  tags,
+} from '../data'
+
+const sectionTitle =
+  'mb-[30px] text-[1.4rem] font-medium leading-tight text-ink after:mt-3 after:block after:h-[2px] after:w-10 after:bg-brand'
+
+const chip =
+  'rounded-[1px] bg-brand px-[10px] py-[4px] text-[0.7rem] font-medium uppercase tracking-[2px] text-white'
+---
+
+<div class="flex flex-col gap-[50px]">
+  <section aria-label="About the author">
+    <div
+      id="about"
+      class="mt-[30px] px-[30px] pb-[30px] text-center shadow-[0_10px_40px_rgba(0,0,0,0.18)]"
+    >
+      <div class="mx-auto -mt-[15px] mb-5 w-[150px] -translate-y-[30px] overflow-hidden rounded-[3px] shadow-[0_0_30px_rgba(0,0,0,0.1)]">
+        <img src={imgUrl(authorSeed, 200, 200)} alt="" class="h-full w-full object-cover" />
+      </div>
+      <SocialLinks class="justify-center gap-2 text-muted" itemClass="px-2" />
+      <h2 class="mb-4 mt-5 text-[1.4rem] font-medium text-ink">{authorName}</h2>
+      <p class="font-body text-[0.95rem] leading-[1.6] text-body">{authorBio}</p>
+      <p class="mt-5 font-script text-[1.9rem] leading-none text-ink">{authorSignature}</p>
+      <a
+        href="#blog"
+        class="group relative mt-5 inline-block text-[0.85rem] font-medium uppercase tracking-[2px] text-brand"
+      >
+        {authorReadMore}
+        <span class="absolute inset-x-0 bottom-0 h-px bg-brand transition-transform duration-200 group-hover:translate-x-full"></span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-label="Search articles">
+    <SearchForm client:load />
+  </section>
+
+  <section aria-label="Newsletter" class="bg-midnight px-[30px] py-[30px]">
+    <h2 class="text-[1.2rem] font-medium text-white">{newsletterHeading}</h2>
+    <NewsletterForm client:load />
+  </section>
+
+  <section id="categories" aria-label={sideTitles.categories}>
+    <h2 class={sectionTitle}>{sideTitles.categories}</h2>
+    <div class="flex flex-col gap-5">
+      {categoryCards.map((card) => (
+        <a href="#categories" class="group relative block">
+          <img
+            src={imgUrl(card.seed, 400, 150)}
+            alt=""
+            loading="lazy"
+            class="h-[110px] w-full object-cover"
+          />
+          <span class="absolute inset-x-0 bottom-0 bg-brand px-5 py-[7px] text-[0.85rem] font-medium uppercase tracking-[1px] text-white">
+            {card.name}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section aria-label={sideTitles.latest}>
+    <h2 class={sectionTitle}>{sideTitles.latest}</h2>
+    <div class="flex flex-col gap-5">
+      {latestPosts.map((item) => (
+        <div class="flex gap-5">
+          <img
+            src={imgUrl(item.seed, 150, 200)}
+            alt=""
+            loading="lazy"
+            class="h-[80px] w-[80px] shrink-0 object-cover"
+          />
+          <div>
+            <span class={chip}>{item.category}</span>
+            <h3 class="mt-1 text-[1rem] font-medium leading-snug text-ink">
+              <a href="#blog" class="transition-colors hover:text-brand">
+                {item.title}
+              </a>
+            </h3>
+            <p class="mt-1 text-[0.8rem] italic text-muted">{item.date}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-label={sideTitles.advertisement}>
+    <h2 class={sectionTitle}>{sideTitles.advertisement}</h2>
+    <a href="#blog" class="relative block">
+      <img
+        src={imgUrl(advertisementSeed, 400, 500)}
+        alt=""
+        loading="lazy"
+        class="h-full w-full object-cover"
+      />
+      <span class="absolute inset-x-[25%] bottom-[30px] border border-white py-[13px] text-center text-[0.85rem] uppercase tracking-[2px] text-white transition-colors hover:border-brand hover:text-brand">
+        {advertisementLabel}
+      </span>
+    </a>
+  </section>
+
+  <section aria-label={sideTitles.instagram}>
+    <h2 class={sectionTitle}>{sideTitles.instagram}</h2>
+    <ul class="grid grid-cols-3 gap-x-[5px] gap-y-[5px]">
+      {instagramSideSeeds.map((seed, index) => (
+        <li>
+          <a href="#blog" aria-label={`Instagram photo ${index + 1}`} class="block">
+            <img
+              src={imgUrl(seed, 150, 150)}
+              alt=""
+              loading="lazy"
+              class="aspect-square w-full object-cover"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-label={sideTitles.tags}>
+    <h2 class={sectionTitle}>{sideTitles.tags}</h2>
+    <ul class="flex flex-wrap gap-[5px]">
+      {tags.map((tag) => (
+        <li>
+          <a
+            href="#blog"
+            class="block rounded-[1px] border border-rule px-[15px] py-[10px] text-[0.85rem] text-body transition-colors hover:border-brand hover:text-brand"
+          >
+            {tag}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
