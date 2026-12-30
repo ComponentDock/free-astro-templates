@@ -1,0 +1,64 @@
+---
+/**
+ * Page shell — Cabin + B612 Mono via Google Fonts (the reference's
+ * typefaces), the static document title and the white single-page
+ * composition. THREE React islands ship: TopBar (mobile menu toggle +
+ * controlled search, client:load), HeroCarousel (bar-dot/arrow slide
+ * switching, client:load) and Subscribe (email validation → status
+ * swap, client:load). The desktop nav, editorial bands and footer are
+ * static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import TopBar from '../components/TopBar'
+import Navbar from '../components/Navbar.astro'
+import HeroCarousel from '../components/HeroCarousel'
+import EditorsPick from '../components/EditorsPick.astro'
+import TrendingList from '../components/TrendingList.astro'
+import FeaturedPost from '../components/FeaturedPost.astro'
+import CategoryColumns from '../components/CategoryColumns.astro'
+import RecentNews from '../components/RecentNews.astro'
+import PopularPosts from '../components/PopularPosts.astro'
+import Pagination from '../components/Pagination.astro'
+import Subscribe from '../components/Subscribe'
+import Footer from '../components/Footer.astro'
+
+const title = 'Newswire — News Template'
+const description =
+  "Newswire — a clean editorial news & magazine template with a hero carousel, editor's pick, trending and popular numbered lists, category columns, a newsletter subscribe section and a minimal footer. Built with Astro, Tailwind CSS, and TypeScript."
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Cabin:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans text-body">
+      <header class="sticky top-0 z-40 bg-white">
+        <TopBar client:load />
+        <Navbar />
+      </header>
+      <main>
+        <HeroCarousel client:load />
+        <EditorsPick />
+        <TrendingList />
+        <FeaturedPost />
+        <CategoryColumns />
+        <RecentNews />
+        <PopularPosts />
+        <Pagination />
+        <Subscribe client:load />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

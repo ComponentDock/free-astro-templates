@@ -1,0 +1,55 @@
+---
+/**
+ * Trending — numbered post entries (01–04) + "See All Trends" accent
+ * link (static, zero JS).
+ */
+import { trendingPosts } from '../data'
+import PostMeta from './PostMeta.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<section aria-label="Trending stories" class="bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-12 lg:px-6">
+    <SectionTitle>Trending</SectionTitle>
+    <ul class="mt-8 space-y-7">
+      {trendingPosts.map((post, index) => (
+        <li class="flex items-start gap-6">
+          <span aria-hidden="true" class="w-[50px] shrink-0 text-3xl leading-none text-[#cccccc]">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div>
+            <h3 class="text-lg font-bold leading-snug text-ink">
+              <a href="#top" class="transition-colors hover:text-accent">
+                {post.title}
+              </a>
+            </h3>
+            <div class="mt-1.5">
+              <PostMeta post={post} />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8">
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1 text-[0.83rem] uppercase tracking-wide text-accent transition-colors hover:text-ink"
+      >
+        See All Trends
+        <svg
+          viewBox="0 0 24 24"
+          class="h-3 w-3"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+    </p>
+  </div>
+</section>

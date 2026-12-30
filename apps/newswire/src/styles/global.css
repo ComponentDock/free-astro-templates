@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* The TopBar and Subscribe islands render the shared Button — register the
+   ui classes as candidates so its utilities compile (repo convention). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (repo convention, docs/conventions.md) — kept
+   because the reference stylesheet declares the same variant. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Newswire palette — measured from the reference stylesheet (see the
+   spec's design-token table):
+   - accent lime #8bc34a — caption/more links, active nav underline,
+     hero dots, button hover, success text
+   - ink #000 (wordmark, headlines, dark buttons) · body #808080
+   - light bg #f8f9fa (hero panel, featured panel, subscribe band)
+   - line #dee2e6 (borders) · pill inputs/buttons radius 30px
+   - fonts: Cabin (body/headings) + B612 Mono (nav) via Google Fonts */
+@theme {
+  --color-accent: #8bc34a;
+  --color-ink: #000000;
+  --color-body: #808080;
+  --color-soft: #f8f9fa;
+  --color-line: #dee2e6;
+  /* primary scale so shared Button/ButtonLink (bg-primary-600) render the
+     accent lime */
+  --color-primary: #8bc34a;
+  --color-primary-50: #f7fbf0;
+  --color-primary-100: #edf7de;
+  --color-primary-200: #dbefbd;
+  --color-primary-300: #c2e496;
+  --color-primary-400: #a7d76c;
+  --color-primary-500: #8bc34a;
+  --color-primary-600: #7cb342;
+  --color-primary-700: #689a38;
+  --color-primary-800: #54792f;
+  --color-primary-900: #445f27;
+
+  /* Cabin (body + headings) and B612 Mono (nav) via Google Fonts <link>. */
+  --font-sans: 'Cabin', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'B612 Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #808080;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 15px;
+  }
+}

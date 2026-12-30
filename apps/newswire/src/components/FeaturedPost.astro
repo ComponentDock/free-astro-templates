@@ -1,0 +1,28 @@
+---
+/**
+ * Featured post — standalone light-background horizontal half-post panel
+ * (static, zero JS).
+ */
+import { featuredPost, imgUrl } from '../data'
+import PostMeta from './PostMeta.astro'
+---
+
+<section aria-label="Featured post" class="bg-white">
+  <div class="mx-auto grid max-w-6xl items-stretch bg-soft lg:grid-cols-2">
+    <img
+      src={imgUrl(featuredPost.seed, 900, 600)}
+      alt=""
+      class="h-64 w-full object-cover lg:h-full"
+    />
+    <div class="flex flex-col justify-center p-6 lg:p-12">
+      <h2 class="text-2xl font-bold leading-tight text-ink">
+        <a href="#top" class="transition-colors hover:text-accent">
+          {featuredPost.title}
+        </a>
+      </h2>
+      <div class="mt-3">
+        <PostMeta post={featuredPost} />
+      </div>
+    </div>
+  </div>
+</section>

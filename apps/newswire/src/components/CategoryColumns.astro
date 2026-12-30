@@ -1,0 +1,42 @@
+---
+/**
+ * Politics + Business category columns, each with a heading and three
+ * post entries (static, zero JS).
+ */
+import { categoryColumns, imgUrl } from '../data'
+import PostMeta from './PostMeta.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<section aria-label="Category news" class="bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-12 lg:px-6">
+    <div class="grid gap-12 lg:grid-cols-2">
+      {categoryColumns.map((column) => (
+        <div>
+          <SectionTitle>{column.heading}</SectionTitle>
+          <ul class="mt-8 space-y-7">
+            {column.posts.map((post) => (
+              <li class="flex items-start gap-4">
+                <img
+                  src={imgUrl(post.seed, 120, 90)}
+                  alt=""
+                  class="h-[90px] w-[120px] shrink-0 object-cover"
+                />
+                <div>
+                  <h3 class="font-bold leading-snug text-ink">
+                    <a href="#top" class="transition-colors hover:text-accent">
+                      {post.title}
+                    </a>
+                  </h3>
+                  <div class="mt-1.5">
+                    <PostMeta post={post} />
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+/**
+ * Editor's Pick — one large post card + a list of smaller post rows
+ * (static, zero JS).
+ */
+import { editorsPickMain, editorsPickRows, imgUrl } from '../data'
+import PostMeta from './PostMeta.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<section aria-label="Editor's Pick" class="bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-12 lg:px-6">
+    <SectionTitle>Editor's Pick</SectionTitle>
+    <div class="mt-8 grid gap-10 lg:grid-cols-2">
+      <article>
+        <img src={imgUrl(editorsPickMain.seed, 600, 400)} alt="" class="h-64 w-full object-cover" />
+        <h3 class="mt-5 text-xl font-bold leading-snug text-ink">
+          <a href="#top" class="transition-colors hover:text-accent">
+            {editorsPickMain.title}
+          </a>
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-body">{editorsPickMain.excerpt}</p>
+        <div class="mt-3">
+          <PostMeta post={editorsPickMain} />
+        </div>
+      </article>
+
+      <ul class="flex flex-col justify-center gap-7">
+        {editorsPickRows.map((post) => (
+          <li>
+            <h3 class="text-lg font-bold leading-snug text-ink">
+              <a href="#top" class="transition-colors hover:text-accent">
+                {post.title}
+              </a>
+            </h3>
+            <div class="mt-1.5">
+              <PostMeta post={post} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+/**
+ * Pagination — numbered control, first page marked as the current page
+ * (static, zero JS).
+ */
+const pages = [1, 2, 3, 4] as const
+---
+
+<nav aria-label="Pagination" class="bg-white">
+  <ul class="mx-auto flex max-w-6xl items-center gap-1 px-4 pb-10 lg:px-6">
+    {pages.map((page) => {
+      const current = page === 1
+      return (
+        <li>
+          <a
+            href="#top"
+            aria-current={current ? 'page' : undefined}
+            class={
+              current
+                ? 'inline-block px-3 py-2 text-[0.89rem] font-medium text-ink transition-colors'
+                : 'inline-block px-3 py-2 text-[0.89rem] text-[#b3b3b3] transition-colors hover:text-ink'
+            }
+          >
+            {page}
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+</nav>

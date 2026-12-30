@@ -1,0 +1,28 @@
+---
+/**
+ * Desktop navigation bar — static markup, zero JS (the reference's nav
+ * has no handlers): B612 Mono uppercase links with a lime active
+ * underline on Home.
+ */
+import { navLinks } from '../data'
+---
+
+<nav aria-label="Main" class="hidden border-b border-line bg-white font-mono lg:block">
+  <ul class="mx-auto flex max-w-6xl items-center gap-7 px-4 lg:px-6">
+    {navLinks.map((link) => (
+      <li>
+        <a
+          href="#top"
+          aria-current={link === 'Home' ? 'page' : undefined}
+          class={
+            link === 'Home'
+              ? 'inline-block border-b-2 border-accent py-4 text-[0.8rem] uppercase tracking-wide text-ink transition-colors'
+              : 'inline-block border-b-2 border-transparent py-4 text-[0.8rem] uppercase tracking-wide text-ink/60 transition-colors hover:border-accent hover:text-ink'
+          }
+        >
+          {link}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
