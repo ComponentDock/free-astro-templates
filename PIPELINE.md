@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 220 (2026-12-30). Iteration 0 = bootstrap (reference port
+- **Iteration:** 225 (2026-12-30). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -112,17 +112,118 @@
   iteration 218 = `apps/volt`; iteration 219 = `apps/saffron`;
   iteration 220 = `apps/zine`; iteration 221 = `apps/tome`; iteration 222 =
   `apps/ochre`; iteration 223 = `apps/lede`; iteration 224 =
-  `apps/newsprint`.
-- **Current template:** `apps/newsprint` — DONE and marked `[x]` in
-  TEMPLATES.md (Magdesign rows lines 273 + 605 + 2282 — ROW-MULTI ×3 by
-  demo URL `componentdock-demo-newsprint.surge.sh`).
-- **Next up (first `- [ ]`s):** 1. **Meranda** →
-  `newswire` (componentdock-demo-newswire.surge.sh; line 274), 2.
-  **Miniblog** → `tidbit` (componentdock-demo-tidbit.surge.sh; line
-  275), 3. **Moose** → `antler` (componentdock-demo-antler.surge.sh;
-  line 276)
+  `apps/newsprint`; iteration 225 = `apps/newswire`.
+- **Current template:** `apps/newswire` — DONE and marked `[x]` in
+  TEMPLATES.md (Meranda rows lines 274 + 2287 — ROW-MULTI ×2 by
+  demo URL `componentdock-demo-newswire.surge.sh`).
+- **Next up (first `- [ ]`s):** 1. **Miniblog** →
+  `tidbit` (componentdock-demo-tidbit.surge.sh; line 275), 2.
+  **Moose** → `antler` (componentdock-demo-antler.surge.sh;
+  line 276), 3. **Newsbit** →
+  `bullion` (componentdock-demo-bullion.surge.sh; line 277)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-30, iteration 225 — `apps/newswire`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 19:46:55 → 20:38:56 = **52.0 min**
+(vitest `Start 20:29:52`, `Duration 543.55s`) on the final formatted
+tree; **ONE attempt** — no gate failure this run (prettier `--write
+apps/newswire openspec/specs/template-newswire` + the post-prettier
+rebuild + the `_newswire_census.mjs` needle census against the real
+`dist/` all ran BEFORE the gate; the only post-gate edits are markdown —
+TEMPLATES/README/spec checklist/this file — and no gate step reads them).
+
+- `astro check`: **226 app workspaces × 0 errors / 0 warnings / 0
+  hints** (226 `Result` blocks, 0 `error ts(` lines in the log;
+  newswire `Result (27 files)` 0/0/0)
+- `eslint .`: exit 0 (no output) · `npm run build`: exit 0, **226 apps
+  built**; newswire `dist/index.html` **48,909 B**
+- `npx vitest run`: **983 files, 4994/4994 passed**, coverage **100%**
+  — 11507/11507 stmts, 4668/4668 branches, 4784/4784 funcs, 10618/10618
+  lines, **847 files fully covered**, "No files with missing coverage"
+  (1 empty file skipped); newswire scoped: 6 files **28/28**, 6 files
+  fully covered (61/61 stmts · 22/22 branches · 21/21 funcs · 60/60
+  lines)
+- TDD red executed before implementation: `npx vitest run apps/newswire
+--coverage.enabled=false` → **5 test files failed** on unresolved
+  `./TopBar` / `./HeroCarousel` / `../data` imports, then green (6
+  files, 28/28) after the port
+- Extras: openspec **226/0** · prettier clean (app + spec + TEMPLATES +
+  README) · `_newswire_census.mjs` needle census stable across the
+  post-prettier rebuild · provenance sweeps 0 source site / 0 source
+  name (content + filenames + `dist/`) · lockfile registers the new
+  workspace
+
+Build-output facts (asserted vs. the real `dist/`): title `Newswire —
+News Template`; the meta description names the Astro stack and carries
+the page's only `&amp;`; `<html lang="en">`; `id="top"` ×1 +
+`id="subscribe"` ×1; landmarks header ×1 / main ×1 / footer ×1 / nav ×2
+(desktop + pagination — the mobile menu unmounts) / section ×8 /
+article ×1 (the Editor's Pick card) / aside ×0, **h1 ×0** / h2 ×9 /
+h3 ×22 / h4–h6 ×0, form ×2 / input ×2 / button ×8 (hamburger, 3 dots,
+2 arrows, search submit, send submit), `<ul>` ×9 / `<li` ×41 (36 lis +
+5 `<link`) / `</li>` ×36 / `</p>` ×31, `<script>` ×2 (island loader +
+hydration bootstrap) + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`) + 0
+`<script src>`, `<link>` ×5 (2 preconnects + font stylesheet + bundled
+CSS + 1 image preload); `localStorage` ×0 / `undefined` ×0; exactly
+THREE `<astro-island>` `client="load"` `props="{}"` opts
+`{"name":"TopBar"|"HeroCarousel"|"Subscribe"}` ×1 each with collapsed
+SSR state (`aria-expanded="false"` ×1, `Open menu` ×1, `Close menu` ×0,
+`aria-label="Mobile"` ×0, `role="status"`/`role="alert"` ×0, both
+messages ×0, `aria-current="page"` ×2 (Home + pagination 1),
+`rel="preload"` ×1 (the carousel's SSR image), `loading="lazy"` ×0,
+`noValidate` ×1, `text-red-600` ×0, `<!--astro:end-->` ×3, `&quot;`
+×18); seeds in document order = hero-1 (preload) + hero-1 (img) +
+edit-main + featured + politics-1…3 + business-1…3 (10 refs / 9 unique;
+`<img>` ×9; `picsum.photos` ×10 — Trending/Recent/Popular rows are
+text-only in this design); anchors `{#top: 90}` with 0 `href="#"` / 0
+`href="/"`; the exact **21-entry aria-label profile** in document order
+(Open menu, 3 header socials, Search, Main, Featured stories, Go to
+slide 1/2/3, Previous slide, Next slide, Editor's Pick, Trending
+stories, Featured post, Category news, Recent news, Popular posts,
+Pagination, Newsletter Subscribe, Send); geometry **34 `<svg>` / 34
+`viewBox="0 0 24 24"` / 31 stroke icons `fill="none"` +
+`stroke-width="2"` + `stroke-linecap="round"` (25 static — 23 stars +
+2 arrows — + 6 island lucide glyphs) / 6 `xmlns` (the island lucide
+glyphs only) / 3 `fill="currentColor"` brand marks / 39 `<path>` (23
+stars + 4 arrow paths + island lucide paths + 3 brand marks) / 1
+`<circle>` (the search lens) / 0 `<rect>` / 0 `<line>`,
+`aria-hidden="true"` ×91 (34 svgs + 8 index numbers + 48 meta dots +
+the footer heart) + `"false"` ×0; entities `&amp;` ×1 (the meta
+description only), `&#x27;` ×1 (React-escaped island caption
+`Editor&#x27;s Pick`), `&#39;` ×0, `&apos;` ×0, `&quot;` ×18 (three
+islands), `<!-- -->` ×2 (React SSR text separators in the island's meta
+row), `—` ×2 (title + description), `©` ×1 / `&copy;` ×0; external
+hosts exactly fonts.googleapis.com (×2), fonts.gstatic.com (×1),
+www.w3.org (×6), picsum.photos (×10), www.componentdock.com (×1);
+built CSS **20,846 B** carries `--color-accent:#8bc34a`,
+`--color-ink:#000`, `--color-body:gray` (the `#808080` token minifies
+to its named color), `--color-soft:#f8f9fa`, `--color-line:#dee2e6`,
+`--font-sans:"Cabin"`, `--font-mono:"B612 Mono"`,
+`--color-primary-500:#8bc34a` + `--color-primary-600:#7cb342` +
+`--color-primary-700:#689a38` (3 declarations + 3 var() references =
+6), bare `--color-primary:` ×0, `--color-primary-50:`/`-900:` ×0,
+`:where(.dark` ×16 (ui source candidates), `#6366f1` ×0, `#4f46e5` ×0,
+`Inter` ×0, `animate-pulse` ×0 (assembled needles).
+
+**Lesson (newswire):** a bare `surge` provenance needle is UNSAFE in
+this design — the copy headline "The Quiet Resurgence of Local
+Newsrooms" contains the substring ×2; assert `surge.sh` (the actual
+deploy-URL shape) instead of the bare word.
+
+**Commits pushed (origin/main):** `a55fa0e` claim (both Meranda rows
+`[~]`) → `479f563` spec → `cdb287a` feat (implementation +
+`package-lock.json`) → bookkeeping (TEMPLATES rows 274 + 2287 `[x]`,
+README status total 2928 · done 526 · wip 0 · todo 2402, spec
+checklist 14/14, PIPELINE current state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Miniblog → `tidbit` (275), 2. Moose →
+`antler` (276), 3. Newsbit → `bullion` (277). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-30, iteration 224 — `apps/newsprint`)
 

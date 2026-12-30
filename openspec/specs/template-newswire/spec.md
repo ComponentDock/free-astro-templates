@@ -350,26 +350,26 @@ template's name SHALL occur zero times anywhere under `apps/newswire/`.
 
 ## Verification checklist
 
-- [ ] `apps/newswire` exists with package name `@free-astro-templates/newswire`
-- [ ] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
+- [x] `apps/newswire` exists with package name `@free-astro-templates/newswire`
+- [x] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
       integrations (no server adapter)
-- [ ] Cabin + B612 Mono via Google Fonts `<link>` in `index.astro`
-- [ ] Accent `#8bc34a`, ink `#000000`, body `#808080`, soft `#f8f9fa`,
+- [x] Cabin + B612 Mono via Google Fonts `<link>` in `index.astro`
+- [x] Accent `#8bc34a`, ink `#000000`, body `#808080`, soft `#f8f9fa`,
       line `#dee2e6` and the primary scale defined in `@theme`
-- [ ] Section order matches the reference 1:1 (header → hero carousel →
+- [x] Section order matches the reference 1:1 (header → hero carousel →
       Editor's Pick → Trending → featured panel → Politics/Business →
       Recent News → Popular Posts → Pagination → Subscribe → footer)
-- [ ] Exactly THREE React islands (`TopBar`, `HeroCarousel`, `Subscribe`,
+- [x] Exactly THREE React islands (`TopBar`, `HeroCarousel`, `Subscribe`,
       all `client:load`); all other bands are static `.astro` with zero JS
-- [ ] Every internal anchor resolves (0 `href="#"`, 0 `href="/"`, 0 dead
+- [x] Every internal anchor resolves (0 `href="#"`, 0 `href="/"`, 0 dead
       targets — wrapper `id="top"` per the spec's anchor notes)
-- [ ] `.astro` files excluded from coverage; verified by `astro check` +
+- [x] `.astro` files excluded from coverage; verified by `astro check` +
       `src/build-output.test.ts` (docs/verification.md)
-- [ ] TDD red executed before implementation
-- [ ] Four gates pass: `npx astro check` · `npx eslint .` ·
+- [x] TDD red executed before implementation
+- [x] Four gates pass: `npx astro check` · `npx eslint .` ·
       `npx vitest run` (100% coverage) · `npm run build`
-- [ ] TEMPLATES.md: mark BOTH Meranda copies (lines 274, 2287) `[~]` → `[x]`
-- [ ] `npm run readme:status` regenerates README Templates status table
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] TEMPLATES.md: mark BOTH Meranda copies (lines 274, 2287) `[~]` → `[x]`
+- [x] `npm run readme:status` regenerates README Templates status table
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
