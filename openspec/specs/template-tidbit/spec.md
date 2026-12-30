@@ -254,34 +254,34 @@ Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `apps/tidbit` exists with package name `@free-astro-templates/tidbit`
-- [ ] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
+- [x] `apps/tidbit` exists with package name `@free-astro-templates/tidbit`
+- [x] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
       integrations (no server adapter)
-- [ ] Muli (300/400/700) via Google Fonts `<link>` in `index.astro`
-- [ ] Accent `#2f89fc`, hover `#046df4`, ink `#000000`, body `#808080`,
+- [x] Muli (300/400/700) via Google Fonts `<link>` in `index.astro`
+- [x] Accent `#2f89fc`, hover `#046df4`, ink `#000000`, body `#808080`,
       meta `#b3b3b3`, soft `#f8f9fa`, footer `#333333` and the primary scale
       defined in `@theme`
-- [ ] Section order matches the reference 1:1 (header → hero grid → Recent
+- [x] Section order matches the reference 1:1 (header → hero grid → Recent
       Posts + pagination → retro layout → subscribe → footer)
-- [ ] Exactly TWO React islands (`Navbar`, `Subscribe`, both `client:load`);
+- [x] Exactly TWO React islands (`Navbar`, `Subscribe`, both `client:load`);
       all other bands are static `.astro` with zero JS
-- [ ] Square buttons (radius 0), rounded post images (4px), category pills
+- [x] Square buttons (radius 0), rounded post images (4px), category pills
       (2px 10px, .2em tracking, .6rem, white text on bg-* colors), 40px
       circular pagination with active accent circle
-- [ ] Hero/retro cards: image + dark bottom gradient + white headline + date;
+- [x] Hero/retro cards: image + dark bottom gradient + white headline + date;
       off-canvas mobile menu with dark backdrop
-- [ ] Every internal anchor resolves (0 `href="#"`, 0 `href="/"`, 0 dead
+- [x] Every internal anchor resolves (0 `href="#"`, 0 `href="/"`, 0 dead
       targets — wrapper `id="top"` per the spec's anchor notes)
-- [ ] Placeholder images are seeded picsum (no copied assets); icons from
+- [x] Placeholder images are seeded picsum (no copied assets); icons from
       lucide-react geometry / inline SVG for brands
-- [ ] `.astro` files excluded from coverage; verified by `astro check` +
+- [x] `.astro` files excluded from coverage; verified by `astro check` +
       `src/build-output.test.ts` (docs/verification.md)
-- [ ] TDD red executed before implementation
-- [ ] Four gates pass: `npx astro check` · `npx eslint .` ·
+- [x] TDD red executed before implementation
+- [x] Four gates pass: `npx astro check` · `npx eslint .` ·
       `npx vitest run` (100% coverage) · `npm run build`
-- [ ] TEMPLATES.md: mark ALL THREE Miniblog copies (lines 275, 456, 1171)
+- [x] TEMPLATES.md: mark ALL THREE Miniblog copies (lines 275, 456, 1171)
       `[~]` → `[x]`
-- [ ] `npm run readme:status` regenerates README Templates status table
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] `npm run readme:status` regenerates README Templates status table
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit

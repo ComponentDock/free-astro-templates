@@ -112,17 +112,120 @@
   iteration 218 = `apps/volt`; iteration 219 = `apps/saffron`;
   iteration 220 = `apps/zine`; iteration 221 = `apps/tome`; iteration 222 =
   `apps/ochre`; iteration 223 = `apps/lede`; iteration 224 =
-  `apps/newsprint`; iteration 225 = `apps/newswire`.
-- **Current template:** `apps/newswire` — DONE and marked `[x]` in
-  TEMPLATES.md (Meranda rows lines 274 + 2287 — ROW-MULTI ×2 by
-  demo URL `componentdock-demo-newswire.surge.sh`).
-- **Next up (first `- [ ]`s):** 1. **Miniblog** →
-  `tidbit` (componentdock-demo-tidbit.surge.sh; line 275), 2.
-  **Moose** → `antler` (componentdock-demo-antler.surge.sh;
-  line 276), 3. **Newsbit** →
-  `bullion` (componentdock-demo-bullion.surge.sh; line 277)
+  `apps/newsprint`; iteration 225 = `apps/newswire`; iteration 226 =
+  `apps/tidbit`.
+- **Current template:** `apps/tidbit` — DONE and marked `[x]` in
+  TEMPLATES.md (Miniblog rows lines 275 + 456 + 1171 — ROW-MULTI ×3 by
+  demo URL `componentdock-demo-tidbit.surge.sh`).
+- **Next up (first `- [ ]`s):** 1. **Moose** →
+  `antler` (componentdock-demo-antler.surge.sh; line 276), 2.
+  **Newsbit** → `bullion` (componentdock-demo-bullion.surge.sh;
+  line 277), 3. **Newsflex** →
+  `bulletin` (componentdock-demo-bulletin.surge.sh; line 278)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-30, iteration 226 — `apps/tidbit`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 22:01:33 → 22:54:01 = **52.5 min**
+(vitest `Start 22:45:26`, `Duration 514.15s`) on the final formatted
+tree, **ONE attempt** — no gate failure this run (prettier `--write
+apps/tidbit openspec/specs/template-tidbit` + the post-prettier rebuild
+(byte-identical `dist/index.html`, 35,184 B) + the scoped re-run + the
+`_tidbit_census.mjs` needle census against the real `dist/` all ran
+BEFORE the gate; the only post-gate edits are markdown — TEMPLATES/README/
+spec checklist/this file — and no gate step reads them).
+
+- `astro check`: **227 app workspaces × 0 errors / 0 warnings / 0
+  hints** (227 `Result` blocks, 0 `error ts(` lines in the whole log;
+  tidbit `Result (18 files)` 0/0/0 at 22:29:23)
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued straight
+  to build) · `npm run build`: exit 0, **227 apps built** (227
+  `page(s) built`); tidbit `dist/index.html` **35,184 B** (22:43)
+- `npx vitest run`: **987 files, 5022/5022 passed**, coverage **100%**
+  — 11568/11568 stmts, 4694/4694 branches, 4800/4800 funcs, 10677/10677
+  lines, **850 files fully covered** (1 empty file skipped), "No files
+  with missing coverage"; tidbit scoped re-run on the final tree
+  (`npx vitest run apps/tidbit --coverage.include='apps/tidbit/src/**'`):
+  4 files, **28/28 tests** (data 9 + Navbar 7 + Subscribe 4 +
+  build-output 8), 3 instrumented files 100% ×4 — 61/61 stmts, 26/26
+  branches, 16/16 funcs, 59/59 lines, "No files with missing coverage"
+- TDD red executed before implementation: `npx vitest run apps/tidbit
+--coverage.enabled=false` → **3 test files failed** on unresolved
+  `./data` / `./Navbar` / `./Subscribe` imports, then green (4 files,
+  28/28) after the port. One `astro check` red during development, fixed
+  at the root: the test files' jest-dom matchers were untyped (32
+  ts(2339) errors) — solved with the repo convention
+  `src/test/setup.ts` importing `@testing-library/jest-dom/vitest`
+  (module augmentation included by tsconfig), then 0/0/0.
+- Extras: openspec **227/0** · prettier clean (app + spec + TEMPLATES +
+  README + PIPELINE) · `_tidbit_census.mjs` needle census against the
+  real `dist/` · provenance sweeps 0 `colorlib` / 0 `miniblog` (content
+  - filenames + `dist/`, excl. node_modules — the reference's copy never
+    names the source, so NO carve-out: 0 occurrences anywhere, asserted by
+    the build-output test assembled words `['col','or','lib'].join('')` /
+    `['Mini','blog'].join('')` per docs/verification.md) · lockfile
+    registers the workspace (`grep -c '"apps/tidbit"' package-lock.json`
+    = 2)
+
+Build-output facts (asserted vs. the real `dist/`): title `Tidbit —
+Blog Template`; the meta description names the Astro stack (no `&` →
+`&amp;` ×0); `<html lang="en">`; `id="top"` ×1; landmarks header ×1 /
+main ×1 / footer ×1 / nav ×2 (island Main + Pagination — the mobile menu
+and search row unmount) / section ×4 / article ×9 (the Recent Posts
+cards) / aside ×0, **h1 ×0** / h2 ×20 (5 hero + heading + 9 cards + 4
+retro + subscribe) / h3 ×2 (footer) / h4–h6 ×0, form ×1 / input ×1 /
+button ×3 (search toggle, hamburger, Subscribe), `<ul>` ×3 / `<li` ×18
+(14 lis + 4 `<link`) / `</li>` ×14 / `</p>` ×30, `<script>` ×2 (island
+loader + hydration bootstrap) + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`) + 0
+`<script src>`, `<link>` ×4 (2 preconnects + font stylesheet + bundled
+CSS); `localStorage` ×0 / `undefined` ×0; exactly TWO `<astro-island>`
+`client="load"` `props="{}"` opts
+`{"name":"Navbar"|"Subscribe"}` ×1 each with collapsed SSR state
+(`aria-expanded="false"` ×2, `Open menu` ×1, `Close menu` ×0,
+`aria-label="Menu"` ×0, `aria-label="Mobile"` ×0, `role="search"` ×0,
+`type="search"` ×0, `role="status"`/`role="alert"` ×0, both messages
+×0, `noValidate` ×1, `text-red-600` ×0, `rel="preload"` ×0 — neither
+island carries an image, `loading="lazy"` ×0, `aria-current="page"` ×2
+(Home + pagination 1), `<!--astro:end-->` ×2, `&quot;` ×12); seeds in
+document order = hero-1…5 + post-1/author-1 … post-9/author-9 +
+retro-1…4 (27 refs / 27 unique; `<img>` ×27; no preloads); anchors
+`{#top: 60}` with 0 `href="#"` / 0 `href="/"`; the exact **11-entry
+aria-label profile** in document order (Main, Open search, Open menu,
+Featured posts, Pagination, Retro layout, Facebook, Twitter, Instagram,
+RSS, Email); geometry **8 `<svg>` / 8 `viewBox="0 0 24 24"` / 2 `xmlns`
+(the island lucide glyphs only) / 3 `fill="none"` + `stroke-width="2"` +
+`stroke-linecap="round"` (2 island + the footer heart) / 5
+`fill="currentColor"` footer brand marks / 10 `<path>` (5 brand + heart +
+search path + 3 menu bars) / 1 `<circle>` (the search lens) / 0 `<rect>`
+/ 0 `<line>`, `aria-hidden="true"` ×18 (8 svgs + 9 gradient scrims + the
+pagination ellipsis) + `aria-hidden="false"` ×0; entities `&amp;` ×0,
+`&#39;` ×0, `&quot;` ×12 (two islands), `<!-- -->` ×0 (static markup
+only), `—` ×11 (title + description + 9 bylines), `©` ×1 / `&copy;` ×0;
+external hosts exactly fonts.googleapis.com (×2), fonts.gstatic.com
+(×1), www.w3.org (×2), picsum.photos (×27), www.componentdock.com (×1);
+built CSS **24,245 B** carries `--color-accent:#2f89fc`,
+`--color-ink:#000`, `--color-body:gray` (the #808080 token minifies to
+its named color), `--color-meta:#b3b3b3`, `--color-soft:#f8f9fa`,
+`--color-footer:#333` (minified shorthand), `--font-sans:"Muli"`,
+`--color-primary-500/600:#2f89fc` + `--color-primary-700:#046df4`
+(3 declarations + 4 var() references = 7), bare `--color-primary:` ×0,
+`--color-primary-50:`/`-900:` ×0, `:where(.dark` ×16 (ui source
+candidates), `#6366f1` ×0, `#4f46e5` ×0, `Inter` ×0, `animate-pulse` ×0
+(assembled needles).
+
+**Commits pushed (origin/main):** `12b740b` claim (all three Miniblog
+rows `[~]`) → `8c156e2` spec → feat (implementation +
+`package-lock.json`) → bookkeeping (TEMPLATES rows 275 + 456 + 1171
+`[x]`, README status total 2928 · done 529 · wip 0 · todo 2399, spec
+checklist 17/17, PIPELINE current state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Moose → `antler` (276), 2. Newsbit →
+`bullion` (277), 3. Newsflex → `bulletin` (278). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still blocked
+by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-30, iteration 225 — `apps/newswire`)
 
