@@ -320,43 +320,43 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes (0 failed)
-- [ ] `apps/zine` created (package `@free-astro-templates/zine`, same
+- [x] `npx openspec validate --specs` passes (0 failed)
+- [x] `apps/zine` created (package `@free-astro-templates/zine`, same
       skeleton as the other Astro apps)
-- [ ] TDD: tests written first (red — files fail on missing island
+- [x] TDD: tests written first (red — files fail on missing island
       modules), then implementation (green)
-- [ ] 100% coverage lines/functions/branches/statements on the
+- [x] 100% coverage lines/functions/branches/statements on the
       instrumented sources (`data.ts` + the two islands); `.astro`
       files excluded per docs/verification.md and verified by
       `astro check` + the build-output test
-- [ ] `npx astro check` clean (0 errors / 0 warnings / 0 hints)
-- [ ] `npx eslint .` exit 0; `npm run build` emits `dist/index.html`
-- [ ] `npx vitest run` all green including `src/build-output.test.ts`
+- [x] `npx astro check` clean (0 errors / 0 warnings / 0 hints)
+- [x] `npx eslint .` exit 0; `npm run build` emits `dist/index.html`
+- [x] `npx vitest run` all green including `src/build-output.test.ts`
       (needles pre-measured against the real `dist/`)
-- [ ] Tokens: brand `#f5de87`, charcoal `#2f2f2b`, overlay `#3a3a37`,
+- [x] Tokens: brand `#f5de87`, charcoal `#2f2f2b`, overlay `#3a3a37`,
       overlay-hover `#464642`, cream `#faf8f3`, footer `#50504c`, heart
       `#e76f7d`; Montserrat + PT Serif via ONE Google Fonts link
-- [ ] Section order matches the reference 1:1 (fixed header → hero
+- [x] Section order matches the reference 1:1 (fixed header → hero
       slider → blog rows → load more → footer)
-- [ ] Header island: "Z" logo box + wordmark → `#top`; dark-mode
+- [x] Header island: "Z" logo box + wordmark → `#top`; dark-mode
       toggle (Sun while dark, `aria-pressed` true, `.dark` on `<html>`);
       hamburger animates to yellow X and opens the `Main menu`
       full-screen overlay (Home/About/Contact, Home current, link click
       closes)
-- [ ] Hero island: 3 stacked 1600×900 slides with opacity crossfade +
+- [x] Hero island: 3 stacked 1600×900 slides with opacity crossfade +
       `aria-hidden` inactive slides; "Design" tag + reference headline;
       prev/next chevrons + 3 dots (`aria-current` on active), wrap
       around, no autoplay
-- [ ] Blog list (static): 6 rows — 2 text-only (serif title + zigzag) + 4 image rows (left/right alternating), uppercase spaced category
+- [x] Blog list (static): 6 rows — 2 text-only (serif title + zigzag) + 4 image rows (left/right alternating), uppercase spaced category
       tags
-- [ ] Load more (static): full-width `bg-overlay` cream block anchor →
+- [x] Load more (static): full-width `bg-overlay` cream block anchor →
       `#top`, ButtonLink base cn()-merged with the reference overrides
-- [ ] Footer (static): credit link column + centered wordmark + 4
+- [x] Footer (static): credit link column + centered wordmark + 4
       brand-icon socials; copyright line with heart glyph and Component
       Dock credit
-- [ ] Placeholder images via `picsum.photos/seed/zine-*`; logo as text
+- [x] Placeholder images via `picsum.photos/seed/zine-*`; logo as text
       wordmark; lucide geometry + inline SVG brand icons; no assets
       copied
-- [ ] After green gates: TEMPLATES.md Katt rows 269 + 1551 + 2607
+- [x] After green gates: TEMPLATES.md Katt rows 269 + 1551 + 2607
       `[x]`, README status regenerated, PIPELINE.md updated; HEAD ==
       origin/main
