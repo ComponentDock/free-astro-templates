@@ -1,0 +1,38 @@
+---
+/**
+ * MostPopular — the sidebar widget: navy pill heading (12px 20px
+ * override) + a white card with four mini rows (80×60 thumb, h6 title,
+ * date / comments line). Static, zero JS.
+ */
+import { imgUrl, mostPopularRows, mostPopularTitle } from '../data'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<section aria-label={mostPopularTitle} class="mb-7">
+  <SectionTitle text={mostPopularTitle} class="px-5 py-3" />
+  <ul class="mt-4 flex flex-col gap-4 bg-white p-4">
+    {mostPopularRows.map((post) => (
+      <li class="flex items-center gap-3">
+        <img
+          src={imgUrl(post.seed, 80, 60)}
+          alt=""
+          aria-hidden="true"
+          class="h-[60px] w-20 shrink-0 object-cover"
+        />
+        <div>
+          <h6 class="text-sm font-normal leading-snug text-heading">
+            <a
+              href="#post"
+              class="transition-colors hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60"
+            >
+              {post.title}
+            </a>
+          </h6>
+          <p class="mt-1 text-xs font-light text-body">
+            {post.meta.date} / {post.meta.comments} Comments
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

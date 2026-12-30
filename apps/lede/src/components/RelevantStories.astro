@@ -1,0 +1,20 @@
+---
+/**
+ * RelevantStories — the main-column section (the reference's
+ * "Relavent Stories" typo kept verbatim): navy pill heading + three
+ * PostRows. Carries `id="category"` (the nav's Category link). Static,
+ * zero JS.
+ */
+import { relevantStoriesRows, relevantStoriesTitle } from '../data'
+import PostRow from './PostRow.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<section aria-label={relevantStoriesTitle} id="category" class="mt-7">
+  <SectionTitle text={relevantStoriesTitle} />
+  <div class="mt-5 flex flex-col gap-8">
+    {relevantStoriesRows.map((post) => (
+      <PostRow post={post} />
+    ))}
+  </div>
+</section>

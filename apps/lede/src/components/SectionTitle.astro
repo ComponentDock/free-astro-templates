@@ -1,0 +1,24 @@
+---
+/**
+ * SectionTitle — the navy uppercase pill heading (dark navy bg, white
+ * 14px 600 uppercase text; padding 10px 25px, sidebar widgets override
+ * to 12px 20px via `class`, tailwind-merge style via cn). Static, zero JS.
+ */
+import { cn } from '@free-astro-templates/ui'
+
+interface Props {
+  text: string
+  class?: string
+}
+
+const { text, class: className } = Astro.props
+---
+
+<h2
+  class={cn(
+    'inline-block bg-navy px-[25px] py-2.5 text-sm font-semibold uppercase text-white',
+    className,
+  )}
+>
+  {text}
+</h2>

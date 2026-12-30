@@ -1,0 +1,72 @@
+---
+/**
+ * Page shell — Poppins (300/400/500/600) via Google Fonts (the
+ * reference's typeface), the static document title and the light gray
+ * single-page composition. TWO React islands ship: Navbar (nav bar with
+ * the Post Types dropdown + hamburger → mobile menu, client:load) and
+ * Newsletter (submit → status swap, client:load). Top bar, logo strip,
+ * hero, ticker, main-column sections, sidebar widgets and footer are
+ * all static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import TopBar from '../components/TopBar.astro'
+import LogoStrip from '../components/LogoStrip.astro'
+import TopPosts from '../components/TopPosts.astro'
+import NewsTicker from '../components/NewsTicker.astro'
+import LatestNews from '../components/LatestNews.astro'
+import AdWidget from '../components/AdWidget.astro'
+import PopularPosts from '../components/PopularPosts.astro'
+import RelevantStories from '../components/RelevantStories.astro'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Lede — News Magazine Template'
+const description =
+  'Lede — a news & magazine template with a navy header, breaking-news ticker, latest/popular post columns and a full sidebar of widgets. Built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-page font-sans text-body">
+      <header>
+        <TopBar />
+        <LogoStrip />
+        <Navbar client:load />
+      </header>
+      <main>
+        <TopPosts />
+        <div class="mx-auto max-w-6xl px-5">
+          <NewsTicker />
+        </div>
+        <div class="mx-auto max-w-6xl px-5 pt-10 pb-16">
+          <div class="grid gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-8">
+              <LatestNews />
+              <AdWidget />
+              <PopularPosts />
+              <RelevantStories />
+            </div>
+            <div class="lg:col-span-4">
+              <Sidebar />
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

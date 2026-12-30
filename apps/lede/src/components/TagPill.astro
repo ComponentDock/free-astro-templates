@@ -1,0 +1,20 @@
+---
+/**
+ * TagPill — the pink-red category pill (#f6214b bg, white 300 text,
+ * padding 4px 30px). Static, zero JS.
+ */
+import { cn } from '@free-astro-templates/ui'
+
+interface Props {
+  label: string
+  class?: string
+}
+
+const { label, class: className } = Astro.props
+---
+
+<span
+  class={cn('inline-block bg-primary-600 px-[30px] py-1 text-xs font-light text-white', className)}
+>
+  {label}
+</span>

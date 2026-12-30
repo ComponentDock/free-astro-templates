@@ -1,0 +1,21 @@
+---
+/**
+ * NewsTicker — the breaking-news strip (white, "Breaking News:" in the
+ * accent color + the headline link). The reference's `#breaking` anchor
+ * is dead; the port points it at `#archive` (the Latest News section).
+ * Static, zero JS.
+ */
+import { breakingNewsHeadline, breakingNewsLabel } from '../data'
+---
+
+<div class="bg-white px-5 py-3">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-2">
+    <span class="font-medium text-primary-600">{breakingNewsLabel}</span>
+    <a
+      href="#archive"
+      class="text-xs font-light text-heading transition-colors hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60"
+    >
+      {breakingNewsHeadline}
+    </a>
+  </div>
+</div>

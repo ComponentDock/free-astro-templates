@@ -1,0 +1,115 @@
+---
+/**
+ * Footer — the navy footer (`id="footer"`, the nav's Contact target):
+ * four link columns (3/2/2/2 spans → `#top`) + the "Instragram Feed"
+ * 4×2 tile grid (`id="instagram"`), then the copyright bar with the
+ * accent heart and the four brand glyphs (→ `#social`), and the
+ * Component Dock credit line. Static, zero JS.
+ */
+import {
+  brandName,
+  copyrightBrand,
+  copyrightLine,
+  copyrightPrefix,
+  footerWidgets,
+  imgUrl,
+  instagramFeedTitle,
+  instagramTiles,
+} from '../data'
+import BrandIcon from './BrandIcon.astro'
+
+const footerSocials = [
+  { label: 'Facebook', href: '#social' },
+  { label: 'Twitter', href: '#social' },
+  { label: 'Dribbble', href: '#social' },
+  { label: 'Behance', href: '#social' },
+] as const
+
+const columnSpan = ['lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2'] as const
+
+type GlyphName = 'facebook' | 'twitter' | 'dribbble' | 'behance' | 'youtube' | 'rss'
+const year = new Date().getFullYear()
+---
+
+<footer id="footer" class="bg-navy px-5 pb-10 pt-20 text-white md:pt-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      {footerWidgets.map((widget, index) => (
+        <div class={columnSpan[index] ?? 'lg:col-span-3'}>
+          <h4 class="mb-8 text-base font-semibold text-white">{widget.title}</h4>
+          <ul class="flex flex-col gap-4">
+            {widget.links.map((link) => (
+              <li>
+                <a
+                  href="#top"
+                  class="text-sm font-light text-body transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60"
+                >
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div class="lg:col-span-3">
+        <h4 class="mb-8 text-base font-semibold text-white">{instagramFeedTitle}</h4>
+        <ul class="grid grid-cols-4 gap-0" id="instagram">
+          {instagramTiles.map((tile) => (
+            <li>
+              <a
+                href="#instagram"
+                class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60"
+              >
+                <img
+                  src={imgUrl(tile.seed, 90, 90)}
+                  alt={`${brandName} Instagram photo ${tile.seed}`}
+                  class="h-16 w-full object-cover md:h-[90px]"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
+      <p class="text-sm font-light text-white">
+        {copyrightPrefix} {year} {copyrightLine}{' '}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="inline text-primary-600"
+          aria-hidden="true"
+          set:html='<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'
+        />{' '}
+        {copyrightBrand}
+      </p>
+      <ul class="flex items-center gap-4">
+        {footerSocials.map((social) => (
+          <li>
+            <a
+              href={social.href}
+              aria-label={social.label}
+              class="block text-white transition-colors hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60"
+            >
+              <BrandIcon name={social.label.toLowerCase() as GlyphName} class="h-4 w-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

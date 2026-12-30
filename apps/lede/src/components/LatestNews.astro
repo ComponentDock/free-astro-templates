@@ -1,0 +1,19 @@
+---
+/**
+ * LatestNews — the 8-column main-column section: navy pill heading +
+ * four PostRows; the section carries `id="archive"` (nav + ticker) and
+ * the first row carries `id="post"` (all content links). Static, zero JS.
+ */
+import { latestNewsRows, latestNewsTitle } from '../data'
+import PostRow from './PostRow.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<section aria-label={latestNewsTitle} id="archive">
+  <SectionTitle text={latestNewsTitle} />
+  <div class="mt-5 flex flex-col gap-8">
+    {latestNewsRows.map((post, index) => (
+      <PostRow post={post} id={index === 0 ? 'post' : undefined} />
+    ))}
+  </div>
+</section>

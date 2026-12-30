@@ -1,0 +1,17 @@
+---
+/**
+ * AdWidget — the 728×90 in-page advertisement block (`id="ad"`, the
+ * target of both ad anchors). Static, zero JS.
+ */
+import { adLabel, imgUrl } from '../data'
+---
+
+<div class="my-7" id="ad">
+  <a
+    href="#ad"
+    aria-label={adLabel}
+    class="block h-[90px] w-full bg-page transition-colors hover:bg-page/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60"
+  >
+    <img src={imgUrl('lede-ad-2', 728, 90)} alt={adLabel} class="h-full w-full object-cover" />
+  </a>
+</div>

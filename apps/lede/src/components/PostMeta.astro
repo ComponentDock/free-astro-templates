@@ -1,0 +1,79 @@
+---
+/**
+ * PostMeta — author / date / comments line (#777 12px 300), lucide
+ * geometry (user, calendar-days, message-circle) rendered inline at
+ * size 13. Callers override color via `class` / `iconClass`.
+ */
+import { cn } from '@free-astro-templates/ui'
+import type { PostMeta as PostMetaData } from '../data'
+
+interface Props {
+  meta: PostMetaData
+  class?: string
+  iconClass?: string
+}
+
+const { meta, class: className, iconClass } = Astro.props
+
+const userPaths =
+  '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
+const calendarPaths =
+  '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>'
+const messagePaths = '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'
+---
+
+<p
+  class={cn('flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-light text-body', className)}
+>
+  <span class="inline-flex items-center gap-1.5">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class={iconClass}
+      aria-hidden="true"
+      set:html={userPaths}
+    />
+    {meta.author}
+  </span>
+  <span class="inline-flex items-center gap-1.5">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class={iconClass}
+      aria-hidden="true"
+      set:html={calendarPaths}
+    />
+    {meta.date}
+  </span>
+  <span class="inline-flex items-center gap-1.5">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class={iconClass}
+      aria-hidden="true"
+      set:html={messagePaths}
+    />
+    {meta.comments} Comments
+  </span>
+</p>

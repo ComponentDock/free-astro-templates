@@ -1,0 +1,45 @@
+---
+/**
+ * SocialNetworks — the sidebar widget: navy pill heading + four colored
+ * rows (fb/tw/yt/rss tones). Each row `<li>` carries the id its CTA
+ * links to (`#facebook` … `#rss`); the section itself is `id="social"`,
+ * the normalized target of the top-bar/footer glyph links. Static, zero
+ * JS.
+ */
+import { cn } from '@free-astro-templates/ui'
+import { socialNetworksTitle, socialRows } from '../data'
+import BrandIcon from './BrandIcon.astro'
+import SectionTitle from './SectionTitle.astro'
+
+const rowTone = {
+  fb: 'bg-fb',
+  tw: 'bg-tw',
+  yt: 'bg-yt',
+  rss: 'bg-rss',
+} as const
+
+type GlyphName = 'facebook' | 'twitter' | 'dribbble' | 'behance' | 'youtube' | 'rss'
+---
+
+<section aria-label={socialNetworksTitle} id="social" class="mb-7">
+  <SectionTitle text={socialNetworksTitle} class="px-5 py-3" />
+  <ul class="mt-4 flex flex-col gap-3">
+    {socialRows.map((row) => (
+      <li
+        id={row.label.toLowerCase()}
+        class={cn('flex items-center justify-between px-4 py-2 text-white', rowTone[row.tone])}
+      >
+        <span class="inline-flex items-center gap-3 text-xs font-light">
+          <BrandIcon name={row.label.toLowerCase() as GlyphName} class="h-4 w-4" />
+          {row.label} · {row.count}
+        </span>
+        <a
+          href={`#${row.label.toLowerCase()}`}
+          class="border-l border-white/40 pl-3 text-xs font-medium text-white transition-colors hover:text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+        >
+          {row.cta}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,33 @@
+---
+/**
+ * Sidebar — the 4-column rail (`id="sidebar"`, the nav's About target):
+ * Editor's Pick, the 300×250 ad (→ `#ad`), the Newsletter ISLAND
+ * (client:load — submit swaps the form for a status line), Most Popular
+ * and Social Networks. Everything but the island is static, zero JS.
+ */
+import { adLabel, imgUrl } from '../data'
+import EditorsPick from './EditorsPick.astro'
+import MostPopular from './MostPopular.astro'
+import Newsletter from './Newsletter'
+import SocialNetworks from './SocialNetworks.astro'
+---
+
+<aside aria-label="Sidebar" id="sidebar" class="mt-10 lg:mt-0">
+  <EditorsPick />
+  <div class="mb-7">
+    <a
+      href="#ad"
+      aria-label={adLabel}
+      class="block h-[250px] w-full bg-page transition-colors hover:bg-page/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60"
+    >
+      <img
+        src={imgUrl('lede-side-ad', 300, 250)}
+        alt={adLabel}
+        class="h-full w-full object-cover"
+      />
+    </a>
+  </div>
+  <Newsletter client:load />
+  <MostPopular />
+  <SocialNetworks />
+</aside>
