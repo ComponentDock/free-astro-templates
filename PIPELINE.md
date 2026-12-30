@@ -111,17 +111,197 @@
   iteration 216 = `apps/savor`; iteration 217 = `apps/trailhead`;
   iteration 218 = `apps/volt`; iteration 219 = `apps/saffron`;
   iteration 220 = `apps/zine`; iteration 221 = `apps/tome`; iteration 222 =
-  `apps/ochre`; iteration 223 = `apps/lede`.
-- **Current template:** `apps/lede` — DONE and marked `[x]` in
-  TEMPLATES.md (Magazine rows lines 272 + 2280 — ROW-MULTI by demo URL
-  `componentdock-demo-lede.surge.sh`).
-- **Next up (first `- [ ]`s):** 1. **Magdesign** →
-  `newsprint` (componentdock-demo-newsprint.surge.sh; line 273), 2.
-  **Meranda** → `newswire` (componentdock-demo-newswire.surge.sh; line
-  274), 3. **Miniblog** → `tidbit` (componentdock-demo-tidbit.surge.sh;
-  line 275)
+  `apps/ochre`; iteration 223 = `apps/lede`; iteration 224 =
+  `apps/newsprint`.
+- **Current template:** `apps/newsprint` — DONE and marked `[x]` in
+  TEMPLATES.md (Magdesign rows lines 273 + 605 + 2282 — ROW-MULTI ×3 by
+  demo URL `componentdock-demo-newsprint.surge.sh`).
+- **Next up (first `- [ ]`s):** 1. **Meranda** →
+  `newswire` (componentdock-demo-newswire.surge.sh; line 274), 2.
+  **Miniblog** → `tidbit` (componentdock-demo-tidbit.surge.sh; line
+  275), 3. **Moose** → `antler` (componentdock-demo-antler.surge.sh;
+  line 276)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-30, iteration 224 — `apps/newsprint`)
+
+Two `npm run gate` runs (`check && lint && build && test` as background
+processes) on the formatted tree: **attempt 1 GATE_EXIT=0** (16:11:25 →
+17:05:05 = 53.7 min) but its newsprint `astro check` Result block carried
+**2 hints** (ts(6385) `'FormEvent' is deprecated` in `Subscribe.tsx` —
+printed as warning lines, counted in the hints bucket), so it was fixed
+at the root (switched to `SubmitEvent`, the lede convention; scoped
+re-checks 0/0/0 + 37/37 green), and **attempt 2 GATE_EXIT=0** —
+**17:12:58 → 18:08:20 = 55.4 min** (vitest `Start 17:58:47`,
+`Duration 572.40s`) — was run on the final tree and is the reported
+gate. Pre-gate work: Prettier `--write apps/newsprint
+openspec/specs/template-newsprint` + post-Prettier rebuild (byte-identical
+`dist/index.html`, 31,761 B) + the scoped re-runs + the
+`_newsprint_census.mjs` needle census against the real `dist/`; the only
+post-gate edits are markdown — TEMPLATES/README/spec checklist/this file
+— and no gate step reads them.
+
+- `astro check`: **225 app workspaces × 0 errors / 0 warnings / 0
+  hints** (225 `Result (N files)` blocks, 0 `error|warning|hint ts(`
+  lines in the whole log; newsprint `Result (26 files)` 0/0/0 at
+  17:32:33).
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued straight
+  to build).
+- `npm run build`: exit 0, **225 apps built** (225 `1 page(s) built`);
+  newsprint `dist/index.html` **31,761 B** (built 17:53:58 during the
+  gate's build step).
+- `npx vitest run`: **977 files, 4966/4966 passed**, coverage **100%**
+  — 11446/11446 stmts, 4646/4646 branches, 4763/4763 funcs, 10558/10558
+  lines, **841 files fully covered**, "No files with missing coverage";
+  newsprint scoped re-run on the final tree
+  (`npx vitest run apps/newsprint --coverage.include='apps/newsprint/src/**'`):
+  7 files, **37/37 tests** (data 9 + Navbar 7 + TrendingSlider 2 +
+  PopularSlider 2 + Subscribe 4 + shared 5 + build-output 8), 9
+  instrumented files 100% ×4 — 78/78 stmts, 44/44 branches, 35/35 funcs,
+  72/72 lines; the build-output suite's needles were pre-measured with
+  the scratch `_newsprint_census.mjs` script against the real export and
+  passed on the first execution.
+
+Scoped extras: `npx openspec validate --specs` = **225 passed / 0
+failed**; `npx prettier --check apps/newsprint
+openspec/specs/template-newsprint TEMPLATES.md README.md PIPELINE.md`
+clean; provenance sweeps = 0 `colorlib` / 0 source-template word
+(content + filenames + `dist/` under `apps/newsprint/`, excl.
+node_modules — the reference's copy never names the source, so there is
+NO carve-out: 0 occurrences anywhere, asserted by the build-output test
+assembled words `['col','or','lib'].join('')` / `['Mag','design'].join('')`
+per docs/verification.md), lockfile registers the workspace
+(`grep -c '"apps/newsprint"' package-lock.json` = 2).
+
+**TDD red was executed this run**: tests were authored first, `npx
+vitest run apps/newsprint --coverage.enabled=false` was run BEFORE any
+implementation file existed → **6 files failed** (data/Navbar/
+TrendingSlider/PopularSlider/Subscribe/shared, all on unresolved `./data`
+/ `./Navbar` / … imports), then the implementation turned them green
+(6 files, 29/29); the build-output suite was authored after the first
+build, since its needles are measured against the real export (7 files,
+37/37). Two `astro check` reds during development, both fixed at the
+root: the page's frontmatter was missing its opening `---` (12 parse
+errors) and the four islands needed `export default` (4 errors — the
+repo's island convention).
+
+**Template (iteration 224):** `apps/newsprint` ← ColorLib "Magdesign"
+(the design source; TEMPLATES rows line 273 + line 605 + line 2282 —
+THREE copies, one demo URL `componentdock-demo-newsprint.surge.sh`,
+ROW-MULTI, all three flipped together) ← React reference
+`free-react-templates/apps/newsprint`. Spec-first:
+`openspec/specs/template-newsprint/spec.md` committed alone (`5044ff3`,
+**10 requirements / 14 scenarios / 14-item checklist**; `npx openspec
+validate --specs` = **225 passed / 0 failed**) before any implementation;
+the checklist was ticked 14/14 after the green gate. Port: clean light
+magazine — static **`FeaturedGrid.astro`** (`aria-label="Featured posts"`,
+`md:grid-cols-3`, 3:2 photos with `group-hover:scale-105`, PostMeta +
+h3 title + PostAuthor), static **`CategoryBlock.astro`**
+(`aria-label="Categories"`, Sports/Business `md:grid-cols-2`, 3 rows each
+with `h-20 w-20` thumbs), static **`Footer.astro`** (accent h2 "Newsprint
+Magazine" CTA, three widget columns with teal `text-xs` h3 headings,
+4 `bg-soft` social circles, `border-t` copyright bar "Copyright © <year>
+All rights reserved" + Terms/Privacy links, "More templates at Component
+Dock" credit link), plus the static twins **`PostMeta.astro` /
+`PostAuthor.astro` / `BrandIcon.astro`** (same markup as the island-only
+React helpers) — and **exactly FOUR React islands, all `client:load`:
+`Navbar`** (sticky header: pill search input + `sr-only` label, centered
+`aria-label="Newsprint"` wordmark → `#top`, 4 social circles,
+`aria-current="page"` Home, the "Categories" click dropdown
+`aria-expanded` → Travel/Food/Technology/Business, the accent Subscribe
+pill → `#subscribe`, `md:hidden` hamburger "Open menu" ⇄ "Close menu" →
+`nav[aria-label="Mobile"]` that mounts/unmounts like the reference (every
+link closes it), and the passive scroll listener flipping
+`bg-white` ⇄ `bg-black shadow-[4px_0_20px…]` past 60px) ·
+**`TrendingSlider`** (SectionHeading `id="trending-heading"`, one
+`lg:grid-cols-2` feature card — 900×600 photo, PostMeta, h3, excerpt,
+PostAuthor — + 3 `h-2 w-2` dots `aria-label`ed "Show trending slide N"
+with `aria-current` + active `bg-accent`, sr-only "Slide N of 3") ·
+**`PopularSlider`** (SectionHeading `id="popular-heading"`, `pageSize`
+2 of 4 rows, circular prev/next chevrons `disabled` at the edges) ·
+**`Subscribe`** (regex validation → `role="alert"` error / `role="status"`
+"Thank you for subscribing to the newsletter!" with the input cleared,
+invalid-then-valid recovery, shared `Button` from `packages/ui` with the
+reference's hover overrides, `noValidate`). Tokens `@theme`: accent
+`#f79918`, teal `#10495c`, ink `#212529`, body `#888888`, soft
+`#f8f9fa`, line `#dee2e6` + the full primary scale redeclared after the
+shared tokens import (only 500/600 `#f79918` + 700 `#d97f0e` survive —
+the Button base/hover/ring; bare `--color-primary` unused → dropped);
+Poppins 400/500/600/700 via ONE Google Fonts link, base layer paints
+body white / `#888888` 14px weight 400; `@source` registers
+`packages/ui` (the Subscribe island's Button); `@custom-variant dark`
+kept (the root ships `dark:bg-gray-900` → `:where(.dark` ×16 from the ui
+candidates); 20 seeded picsum refs.
+
+**Anchor normalization (documented deviation):** the reference ships
+`href="#top"` everywhere with no `id="top"`, and dead `aria-labelledby`
+`trending-heading` / `featured-heading` / `popular-heading`. The port:
+wrapper `id="top"` (all content/nav/dropdown/footer links), `#subscribe`
+×1 (the section's real id), heading ids on the two SectionHeadings, and
+the featured section switches to `aria-label="Featured posts"` (it renders
+no heading) — 0 `href="#"`, 0 `href="/"`, every target present.
+
+Build-output facts (asserted vs. the real `dist/`): title `Newsprint —
+Magazine Template`; the meta description names the Astro stack and ships
+`&amp;`; `<html lang="en">`; `id="top"` ×1; landmarks header ×1 / main ×1
+/ footer ×1 / nav ×1 (the mobile menu unmounts) / section ×5 / article ×12
+(1 trending + 3 featured + 2 popular + 6 category) / aside ×0, **h1 ×0**
+/ h2 ×6 / h3 ×15 / h4–h6 ×0, form ×1 / input ×2 / button ×8 (hamburger,
+Categories, 3 dots, 2 arrows, submit), `<ul>` ×10 / `<li` ×43 (35 lis +
+8 `<link`) / `</li>` ×35 / `</p>` ×18, `<script>` ×2 (island loader +
+hydration bootstrap) + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`) + 0
+`<script src>`, `<link>` ×8 (3 fonts + 1 stylesheet + 4 image preloads);
+`localStorage` ×0 / `undefined` ×0; exactly FOUR `<astro-island>`
+`client="load"` `props="{}"` opts
+`{"name":"Navbar"|"TrendingSlider"|"PopularSlider"|"Subscribe"}` ×1
+each with collapsed SSR state (`aria-expanded="false"` ×2, `Open menu` ×1,
+`Close menu` ×0, `aria-label="Mobile"` ×0, `role="status"`/`role="alert"`
+×0, both messages ×0, `Slide 2 of 3` ×0, `aria-current="page"` ×1 +
+`aria-current="true"` ×1, `disabled=""` ×1, `noValidate` ×1,
+`<!--astro:end-->` ×4, `&quot;` ×24); seeds in document order =
+trend-1, avatar-1 (preloads) + the same 2 `<img>`s + feat-1…3 + avatars
+1–3 + pop-1, pop-2 (preloads) + the same 2 `<img>`s + sport-1…3 +
+biz-1…3 (20 refs / 15 unique; `<img>` ×16; `rel="preload"` ×4 — Astro
+preloads each island's SSR images inline; `loading="lazy"` ×0 — the
+reference ships none); anchors `{#top:62, #subscribe:1}` with `id="top"`
+×1 + `id="subscribe"` ×1, 0 `href="#"` / 0 `href="/"`; the exact
+**19-entry aria-label profile** in document order (Newsprint, 4 header
+socials, Open menu, Main, Trending slides, Show trending slide 1/2/3,
+Featured posts, Most popular navigation, Previous posts, Next posts,
+Categories, 4 footer socials); geometry **13 `<svg>` / 13
+`viewBox="0 0 24 24"` / 5 `xmlns`+`fill="none"`+`stroke-width="2"`+
+`stroke-linecap="round"` (the lucide glyphs — Search, Menu, ChevronDown,
+2 chevrons; the X is client-only) / 8 `fill="currentColor"` brand marks /
+15 `<path>` (8 brand + 1 search + 3 menu + 3 chevrons) / 1 `<circle>`
+(the search lens) / 0 `<rect>` / 0 `<line>`, `aria-hidden="true"` ×27 (13
+svgs + 12 meta dots + 2 heading rules) + `"false"` ×0; entities `&amp;`
+×3 (meta description + 2 "Terms &amp; Conditions"), `&#39;` ×0,
+`&quot;` ×24 (four islands), `<!-- -->` ×3 (React SSR text separators in
+the island meta rows), `—` ×3 (title + description + footer CTA),
+`©` ×1 / `&copy;` ×0; external hosts exactly fonts.googleapis.com (×2),
+fonts.gstatic.com (×1), www.w3.org (×5), picsum.photos (×20),
+www.componentdock.com (×1); built CSS **24,047 B** carries
+`--color-accent:#f79918`, `--color-teal:#10495c`, `--color-ink:#212529`,
+`--color-body:#888`, `--color-soft:#f8f9fa`, `--color-line:#dee2e6`,
+`--font-sans:"Poppins"`, `--color-primary-500/600:#f79918` +
+`--color-primary-700:#d97f0e` (3 declarations + 3 var() references = 6),
+bare `--color-primary:` ×0, `--color-primary-50:`/`-900:` ×0, `:where(.dark`
+×16 (ui source candidates), `#6366f1` ×0, `#4f46e5` ×0, `Inter` ×0,
+`animate-pulse` ×0 (assembled needles).
+
+**Commits pushed (origin/main):** `8dbb699` claim (all three Magdesign
+rows `[~]`) → `5044ff3` spec → `6192c74` feat (implementation +
+`package-lock.json`) → `0a0596c` fix (SubmitEvent) → bookkeeping
+(TEMPLATES rows 273 + 605 + 2282 `[x]`, README status total 2928 ·
+done 524 · wip 0 · todo 2404, spec checklist 14/14, PIPELINE current
+state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Meranda → `newswire` (274), 2. Miniblog
+→ `tidbit` (275), 3. Moose → `antler` (276). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-30, iteration 223 — `apps/lede`)
 

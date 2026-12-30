@@ -291,30 +291,30 @@ carve-out: the source template's name SHALL occur zero times anywhere under
 
 ## Verification checklist
 
-- [ ] `apps/newsprint` exists with package name
+- [x] `apps/newsprint` exists with package name
       `@free-astro-templates/newsprint`
-- [ ] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
+- [x] `astro.config.mjs` sets `output: 'static'` with the react + tailwindcss
       integrations (no server adapter)
-- [ ] Poppins 400/500/600/700 via Google Fonts `<link>` in `index.astro`
-- [ ] Accent `#f79918`, teal `#10495c`, ink `#212529`, body `#888888`,
+- [x] Poppins 400/500/600/700 via Google Fonts `<link>` in `index.astro`
+- [x] Accent `#f79918`, teal `#10495c`, ink `#212529`, body `#888888`,
       soft `#f8f9fa`, line `#dee2e6` and the primary scale defined in `@theme`
-- [ ] Section order matches the reference 1:1 (header → Trending (1 card +
+- [x] Section order matches the reference 1:1 (header → Trending (1 card +
       dots) → 3-card featured grid → Most Popular (2 rows + arrows) →
       Sports/Business categories → Subscribe → footer (CTA + 3 widgets +
       socials + copyright + credit))
-- [ ] Exactly FOUR React islands (`Navbar`, `TrendingSlider`,
+- [x] Exactly FOUR React islands (`Navbar`, `TrendingSlider`,
       `PopularSlider`, `Subscribe`, all `client:load`); all other bands are
       static `.astro` with zero JS
-- [ ] Every internal anchor resolves (0 `href="#"`, 0 `href="/"`, 0 dead
+- [x] Every internal anchor resolves (0 `href="#"`, 0 `href="/"`, 0 dead
       targets — normalized per the spec's anchor notes)
-- [ ] `.astro` files excluded from coverage; verified by `astro check` +
+- [x] `.astro` files excluded from coverage; verified by `astro check` +
       `src/build-output.test.ts` (docs/verification.md)
-- [ ] TDD red executed before implementation
-- [ ] Four gates pass: `npx astro check` · `npx eslint .` ·
+- [x] TDD red executed before implementation
+- [x] Four gates pass: `npx astro check` · `npx eslint .` ·
       `npx vitest run` (100% coverage) · `npm run build`
-- [ ] TEMPLATES.md: mark ALL THREE Magdesign copies (lines 273, 605, 2282)
+- [x] TEMPLATES.md: mark ALL THREE Magdesign copies (lines 273, 605, 2282)
       `[~]` → `[x]`
-- [ ] `npm run readme:status` regenerates README Templates status table
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] `npm run readme:status` regenerates README Templates status table
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
