@@ -58,7 +58,7 @@ Display (headings).
   2. Hero slider (React `HeroSlider` → **island `HeroSlider`,
      client:load**): `section aria-label="Featured slides"`,
      `relative h-[70vh] overflow-hidden bg-black lg:sticky lg:top-0
-     lg:h-screen lg:w-[44%]` — one 900×1200 seeded photo
+lg:h-screen lg:w-[44%]` — one 900×1200 seeded photo
      (`object-cover`, `alt` = the slide headline) that swaps on a 5 s
      autoplay interval (wrap-around), a `bg-black/40` scrim, the
      lower-left bordered uppercase category tag (Fashion / Model) and
@@ -86,8 +86,7 @@ Display (headings).
   pagination border **`#cccccc`**; loader orange `#f96d00` (declared by
   the reference, unused by the markup). The primary scale 50–900 is
   redeclared after the shared tokens import so shared Button/ButtonLink
-  classes would render brand pink. Type: **Work Sans** (body, weight
-  300) + **Playfair Display** (headings/display), both via ONE Google
+  classes would render brand pink. Type: **Work Sans** (body, weight 300) + **Playfair Display** (headings/display), both via ONE Google
   Fonts `<link>` (font files NOT copied).
 - **Recreation decisions:** photos → seeded picsum placeholders
   (`picsum.photos/seed/tome-<seed>/<w>/<h>` — `tome-hero-1..2` at
@@ -141,7 +140,7 @@ reference typefaces, and a Component Dock credit link.
 - **GIVEN** the app stylesheet is built
 - **WHEN** the CSS is inspected
 - **THEN** it SHALL define `--color-brand: #ee76ad`, `--color-cyan:
-  #29bae4`, `--color-body: #737373`, `--color-line` (minified
+#29bae4`, `--color-body: #737373`, `--color-line` (minified
   `#cccccc`), plus `--font-sans` (Work Sans) and `--font-display`
   (Playfair Display)
 - **AND** the primary scale SHALL be redeclared after the shared tokens

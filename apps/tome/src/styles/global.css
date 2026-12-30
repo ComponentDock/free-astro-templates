@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Class-based dark mode (repo convention, docs/conventions.md). The
+   reference ships no `dark:` utilities — the declaration is kept for
+   consistency with the other apps. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tome palette — measured from the reference stylesheet:
+   - brand pink #ee76ad (meta lines, active page, hover) → brand; the
+     primary scale is redeclared after the shared tokens import so
+     shared Button/ButtonLink render brand pink
+   - cyan #29bae4 (the slide-out panel's gradient partner)
+   - body/excerpt gray #737373 · headings black · pagination border
+     #cccccc · loader orange #f96d00 (declared by the reference,
+     unused by the markup)
+   - fonts: Work Sans (body, weight 300) + Playfair Display (headings),
+     via Google Fonts <link> in index.astro. */
+@theme {
+  --color-brand: #ee76ad;
+  /* primary scale so shared Button/ButtonLink render brand pink */
+  --color-primary: #ee76ad;
+  --color-primary-50: #fef3f8;
+  --color-primary-100: #fde7f1;
+  --color-primary-200: #fbcfe2;
+  --color-primary-300: #f8a8c9;
+  --color-primary-400: #f37aab;
+  --color-primary-500: #ee76ad;
+  --color-primary-600: #ee76ad;
+  --color-primary-700: #d14f88;
+  --color-primary-800: #b03a6e;
+  --color-primary-900: #8f2f5a;
+  --color-cyan: #29bae4;
+  --color-body: #737373;
+  --color-line: #cccccc;
+  --color-loader: #f96d00;
+
+  /* Work Sans (body) · Playfair Display (headings), loaded from
+     Google Fonts in index.astro — no bundled font files. */
+  --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #737373;
+    font-family: var(--font-sans);
+    font-weight: 300;
+  }
+}

@@ -1,0 +1,77 @@
+---
+/**
+ * Circular pagination row — static markup, zero JS (the reference's
+ * buttons carry no handlers). Chevron geometry from lucide 1.89.0,
+ * rendered inline; page 1 is the active page.
+ */
+import { cn } from '@free-astro-templates/ui'
+import { activePage, nextPageLabel, pageCount, pageLabel, prevPageLabel } from '../data'
+---
+
+<nav aria-label="Pagination" class="px-6 pb-20 lg:px-12">
+  <ul class="flex items-center justify-center gap-2.5">
+    <li>
+      <button
+        type="button"
+        aria-label={prevPageLabel}
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-black transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-5 w-5"
+          aria-hidden="true"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+    </li>
+    {Array.from({ length: pageCount }, (_, i) => i + 1).map((page) => (
+      <li>
+        <button
+          type="button"
+          aria-label={pageLabel(page)}
+          aria-current={page === activePage ? 'page' : undefined}
+          class={cn(
+            'h-10 w-10 rounded-full border text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
+            page === activePage
+              ? 'border-transparent bg-brand text-white'
+              : 'border-line text-black hover:border-brand hover:text-brand',
+          )}
+        >
+          {page}
+        </button>
+      </li>
+    ))}
+    <li>
+      <button
+        type="button"
+        aria-label={nextPageLabel}
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-black transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-5 w-5"
+          aria-hidden="true"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </li>
+  </ul>
+</nav>

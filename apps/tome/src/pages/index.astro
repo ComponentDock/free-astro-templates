@@ -1,0 +1,47 @@
+---
+/**
+ * Page shell — Work Sans + Playfair Display via Google Fonts (the
+ * reference's typefaces), the static document title and the white
+ * split-screen composition. TWO React islands ship: Header (fixed bar
+ * + slide-out navigation, shared menu state) and HeroSlider (2-slide
+ * autoplay carousel), both client:load. The eight-entry blog grid and
+ * the pagination row are static `.astro`.
+ */
+import '../styles/global.css'
+import Header from '../components/Header'
+import HeroSlider from '../components/HeroSlider'
+import BlogGrid from '../components/BlogGrid.astro'
+import Pagination from '../components/Pagination.astro'
+
+const title = 'Tome — Blog Template'
+const description =
+  'Tome — a fashion blog template with a slide-out navigation menu, a two-slide photo hero and an eight-entry article grid with pagination, built with Astro, Tailwind CSS and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Work+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans text-body">
+      <Header client:load />
+      <main class="lg:flex">
+        <HeroSlider client:load />
+        <div class="w-full lg:w-[56%]">
+          <BlogGrid />
+          <Pagination />
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
