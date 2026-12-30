@@ -1,0 +1,87 @@
+---
+import { cn } from '@free-astro-templates/ui'
+import { imgUrl, retroPosts } from '../data'
+import CategoryPill from './CategoryPill.astro'
+
+// Retro band card: photo + dark bottom gradient + category pill + headline + date.
+function cardClass(tall = false): string {
+  return cn('group relative block overflow-hidden', tall ? 'h-full min-h-[464px]' : 'h-56')
+}
+
+const [travel, nature, sports, lifestyle] = retroPosts
+---
+
+<section aria-label="Retro layout" class="bg-soft">
+  <div class="mx-auto max-w-6xl px-4 py-14 lg:px-6 lg:py-20">
+    <div class="grid gap-4 md:grid-cols-12">
+      <div class="md:order-2 md:col-span-5">
+        <a href="#top" class={cardClass(true)}>
+          <img
+            src={imgUrl(travel.seed, 600, 900)}
+            alt=""
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
+            aria-hidden="true"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-5">
+            <div class="mb-3 ml-5 flex flex-wrap gap-2">
+              {travel.categories.map((category) => (
+                <CategoryPill label={category.label} color={category.color} />
+              ))}
+            </div>
+            <h2 class="text-lg font-bold leading-snug text-white">{travel.title}</h2>
+            <span class="mt-1 block text-sm text-white/50">{travel.date}</span>
+          </div>
+        </a>
+      </div>
+      <div class="md:order-1 md:col-span-7">
+        <a href="#top" class={cn(cardClass(), 'mb-4')}>
+          <img
+            src={imgUrl(nature.seed, 600, 400)}
+            alt=""
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
+            aria-hidden="true"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-5">
+            <div class="mb-3 ml-5 flex flex-wrap gap-2">
+              {nature.categories.map((category) => (
+                <CategoryPill label={category.label} color={category.color} />
+              ))}
+            </div>
+            <h2 class="text-base font-bold leading-snug text-white">{nature.title}</h2>
+            <span class="mt-1 block text-sm text-white/50">{nature.date}</span>
+          </div>
+        </a>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {[sports, lifestyle].map((post) => (
+            <a href="#top" class={cardClass()}>
+              <img
+                src={imgUrl(post.seed, 600, 400)}
+                alt=""
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
+                aria-hidden="true"
+              />
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <div class="mb-3 ml-5 flex flex-wrap gap-2">
+                  {post.categories.map((category) => (
+                    <CategoryPill label={category.label} color={category.color} />
+                  ))}
+                </div>
+                <h2 class="text-base font-bold leading-snug text-white">{post.title}</h2>
+                <span class="mt-1 block text-sm text-white/50">{post.date}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+---
+import {
+  brandName,
+  connectHeading,
+  footerAboutHeading,
+  footerAboutText,
+  footerCategoryLinks,
+  footerNavLinks,
+  socials,
+} from '../data'
+import BrandIcon from './BrandIcon.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-footer">
+  <div class="mx-auto max-w-6xl px-4 py-16 lg:px-6 lg:py-20">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h3 class="mb-4 text-base font-bold text-white">{footerAboutHeading}</h3>
+        <p class="text-sm leading-relaxed text-[#737373]">{footerAboutText}</p>
+      </div>
+      <div class="md:col-span-3 md:ml-auto">
+        <div class="flex gap-8">
+          <ul class="space-y-2.5">
+            {footerNavLinks.map((link) => (
+              <li>
+                <a href="#top" class="text-sm text-[#999999] transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul class="space-y-2.5">
+            {footerCategoryLinks.map((link) => (
+              <li>
+                <a href="#top" class="text-sm text-[#999999] transition-colors hover:text-white">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <h3 class="mb-4 text-base font-bold text-white">{connectHeading}</h3>
+        <div class="flex gap-2">
+          {socials.map((social) => (
+            <a
+              href="#top"
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent"
+            >
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-white/10 pt-6 text-center text-sm text-[#737373]">
+      <p>
+        Copyright © {year} All rights reserved | This template is made with{' '}
+        <svg
+          viewBox="0 0 24 24"
+          class="inline h-3.5 w-3.5 text-red-500"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+        </svg>{' '}
+        by {brandName}
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,29 @@
+---
+import type { PillColor } from '../data'
+
+interface Props {
+  label: string
+  color: PillColor
+  class?: string
+}
+
+const { label, color, class: className = '' } = Astro.props
+
+const pillClasses: Record<PillColor, string> = {
+  primary: 'bg-[#2f89fc]',
+  danger: 'bg-[#dc3545]',
+  success: 'bg-[#28a745]',
+  warning: 'bg-[#ffc107]',
+  secondary: 'bg-[#6c757d]',
+}
+---
+
+<span
+  class:list={[
+    'inline-block rounded px-2.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white',
+    pillClasses[color],
+    className,
+  ]}
+>
+  {label}
+</span>
