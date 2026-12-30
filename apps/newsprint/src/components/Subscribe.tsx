@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { Button } from '@free-astro-templates/ui'
 
 const subscribeLabel = 'Subscribe'
@@ -22,7 +22,7 @@ export function Subscribe() {
   const [error, setError] = useState<string | null>(null)
   const [subscribed, setSubscribed] = useState(false)
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!isValidEmail(email)) {
       setError(invalidEmailMessage)
