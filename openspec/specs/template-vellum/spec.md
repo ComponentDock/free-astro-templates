@@ -303,46 +303,46 @@ source-site provenance strings.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for this spec
-- [ ] App typechecks (`npx astro check` clean for `apps/vellum`)
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for
+- [x] `npx openspec validate --specs` passes for this spec
+- [x] App typechecks (`npx astro check` clean for `apps/vellum`)
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for
       the app's instrumented source (Navbar island + `data.ts`;
       `.astro` files are excluded from the coverage tool and
       verified by `astro check` + the build-output test)
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/vellum`)
-- [ ] Section order matches the reference 1:1 (fixed header → gradient
+- [x] Build succeeds (`npm run build -w @free-astro-templates/vellum`)
+- [x] Section order matches the reference 1:1 (fixed header → gradient
       hero → nine-entry article list → pagination → cocoa footer)
-- [ ] Design tokens from the reference used in `@theme` (brand #ffd369,
+- [x] Design tokens from the reference used in `@theme` (brand #ffd369,
       flare #f200ff, ember #ffba42, ink #000000, coal #343a40, cocoa
       #3c312e, Poppins via Google Fonts)
-- [ ] Header island: "Vellum." wordmark → `#top`, Home/Articles/Team/
+- [x] Header island: "Vellum." wordmark → `#top`, Home/Articles/Team/
       Contact nav, scroll > 80px → white bar + shadow + text flip,
       mobile menu with all four links and its close paths
-- [ ] Static hero (`id="top"`): seeded 1600×900 photo + 45°
+- [x] Static hero (`id="top"`): seeded 1600×900 photo + 45°
       magenta→amber gradient overlay, "Hello! Welcome to" subheading,
       "Vellum blog" `h1`, reference paragraph, mouse scroll anchor →
       `#blog`
-- [ ] Static article list (`id="blog"`): nine split cards (800×400
+- [x] Static article list (`id="blog"`): nine split cards (800×400
       image, category, 40px title link, share icons with the desktop
       hover reveal, `date | read-time` meta)
-- [ ] Static pagination: prev + pages 1–5 + next, page 1
+- [x] Static pagination: prev + pages 1–5 + next, page 1
       `aria-current="page"` in brand gold, all → `#blog`
-- [ ] Static footer shell (`#3c312e`): wordmark + blurb + share icons,
+- [x] Static footer shell (`#3c312e`): wordmark + blurb + share icons,
       "latest News", "Information", "Have a Questions?" columns, bottom
       bar with copyright and Component Dock credit link
-- [ ] Placeholder images are seeded picsum (no copied assets); lucide
+- [x] Placeholder images are seeded picsum (no copied assets); lucide
       geometry inline SVG in static components, lucide-react in the
       island
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       exactly one collapsed island, image seeds, anchor targets and the
       Component Dock footer link
-- [ ] TEMPLATES.md updated by the implementer (`[~]` → `[x]` on the
+- [x] TEMPLATES.md updated by the implementer (`[~]` → `[x]` on the
       Readit row)
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to the source site or source template name in any
+- [x] No references to the source site or source template name in any
       app file or filename — provenance stays in this spec, TEMPLATES.md
       and the commit
-- [ ] No shared `Button` renders (all controls are plain anchors), so
+- [x] No shared `Button` renders (all controls are plain anchors), so
       no `@source packages/ui` and no primary scale ship

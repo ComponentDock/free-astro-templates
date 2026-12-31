@@ -119,18 +119,204 @@
   `apps/journal`; iteration 232 =
   `apps/persona`; iteration 233 =
   `apps/sonder`; iteration 234 =
-  `apps/lantern`.
-- **Current template:** `apps/lantern` — DONE and marked `[x]` in
-  TEMPLATES.md (Quitelight — THREE rows, lines 283 + 483 + 2293 —
-  ROW-MULTI by demo URL `componentdock-demo-lantern.surge.sh`, all
-  three flipped together).
-- **Next up (first `- [ ]`s):** 1. **Readit** →
-  `vellum` (componentdock-demo-vellum.surge.sh; line 284), 2.
-  **Revive** → `rekindle` (componentdock-demo-rekindle.surge.sh;
-  line 285), 3. **Ruft** →
-  `odyssey` (componentdock-demo-odyssey.surge.sh; line 286)
+  `apps/lantern`; iteration 235 = `apps/vellum`.
+- **Current template:** `apps/vellum` — DONE and marked `[x]` in
+  TEMPLATES.md (Readit — ONE row, line 284 — ROW-SINGLE).
+- **Next up (first `- [ ]`s):** 1. **Revive** →
+  `rekindle` (componentdock-demo-rekindle.surge.sh; line 285), 2.
+  **Ruft** → `odyssey` (componentdock-demo-odyssey.surge.sh;
+  line 286), 3. **Sasha** →
+  `sojourn` (componentdock-demo-sojourn.surge.sh; line 287)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-31, iteration 235 — `apps/vellum`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, ended **22:34:51** (vitest
+`Start 22:24:56`, `Duration 594.11s`) on the final formatted tree,
+**ONE attempt** — no gate failure this run (Prettier `--write
+apps/vellum openspec/specs/template-vellum` + `--check` clean, the
+needle census re-census and the scoped re-run all ran BEFORE the
+gate; the only post-gate edits are markdown — TEMPLATES/README/spec
+checklist/this file — and no gate step reads them). CAVEAT: the
+runtime truncated the gate's log head (200,359 chars retained, first
+surviving line 21:54:06), so `GATE_START` is not in the log — the
+launch is pinned at ≈21:37 (first poll's `Uptime: 201s` against the
+21:40:47 output tail) → **≈58 min total**; every count below comes
+from the retained tail (the stored `proc_6e1b2a427458.json`).
+
+- `astro check`: **236 app workspaces × 0 errors / 0 warnings / 0
+  hints** — 125 retained `Result` blocks each 0/0/0, **0** `error ts(`
+  lines, **0** nonzero `- N errors` lines, and the `&&` chain reached
+  lint/build (proof for the head the runtime dropped); vellum
+  `Result (14 files)` **0/0/0** at 22:09:38 (scoped runs before the
+  gate: 13 files 0/0/0 after the components, 14 files 0/0/0 after the
+  build-output test)
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued
+  straight to build) · `npm run build`: exit 0, **236 apps built**
+  (236 `astro build` runs + 236 `page(s) built`); vellum
+  `dist/index.html` **49,867 B** (byte-stable across the Prettier
+  pass + rebuild — md5 `3a74801df99e90e34941d8bcaeca16f8`, bundle
+  `index.ykKdqZg7.css` **17,363 B**; a rebuild with the test file
+  present yields the identical CSS hash, so the test file adds no
+  candidates)
+- `npx vitest run`: **1032 files, 5319/5319 passed**, coverage
+  **100%** — 12342/12342 stmts, 4991/4991 branches, 5037/5037 funcs,
+  11400/11400 lines, **892 files fully covered** (1 empty file
+  skipped), "No files with missing coverage"; vellum scoped re-run on
+  the final tree (`npx vitest run apps/vellum
+--coverage.include='apps/vellum/src/**'`): **3 files, 25/25 tests**
+  (data 6 + Navbar 6 + build-output 13), 2 instrumented files **100%
+  ×2** — 39/39 stmts, 14/14 branches, 9/9 funcs, 36/36 lines
+- TDD red executed before implementation: `npx vitest run apps/vellum
+--coverage.enabled=false` → **1 test file failed** on the
+  unresolved `./Navbar` import (data.test.ts already green, 6/6),
+  then green (3 files, 25/25) after the port. No `astro check` red —
+  clean on the first try and again after Prettier; no `eslint` red.
+- Extras: openspec **236/0** · prettier clean (app + spec) · needle
+  census (`_vellum_census.mjs`) against the real `dist/` before
+  writing `build-output.test.ts` and re-run after the Prettier pass +
+  rebuild (all counts held, byte-stable) · provenance sweeps 0
+  `colorlib` / 0 `readit` (content + filenames, excl.
+  node_modules/dist/.astro — NO carve-out: 0 occurrences anywhere,
+  asserted by the build-output test's assembled words
+  `['col','or','lib'].join('')` / `['Rea','dit'].join('')` per
+  docs/verification.md) · lockfile registers the workspace (= 2)
+
+**Template (iteration 235):** `apps/vellum` ← ColorLib "Readit" (the
+design source; TEMPLATES row line 284 — ONE copy, one demo URL
+`componentdock-demo-vellum.surge.sh`, ROW-SINGLE) ← React reference
+`free-react-templates/apps/vellum`. Spec-first:
+`openspec/specs/template-vellum/spec.md` committed alone (`7c88763`,
+**7 requirements / 15 scenarios / 18-item checklist**; `npx openspec
+validate --specs` = **236 passed / 0 failed**) before any
+implementation; checklist ticked 18/18 after the green gate. Port:
+single-page blog — static **`Hero.astro`** (`id="top"`
+`aria-label="Welcome"`, seeded 1600×900 photo under the 45°
+`#f200ff → #ffba42` gradient at `opacity-80`, white `h2` "Hello!
+Welcome to" + `h1` "Vellum blog" + reference paragraph, mouse-shaped
+scroll anchor → `#blog` with the bouncing dot + ChevronDown — zero
+JS), static **`BlogList.astro`** (`id="blog"`, nine split cards
+`md:grid-cols-12`: linked 800×400 image with `group-hover:scale-105`
+on `md:col-span-8`, text column on `md:col-span-4` — category
+`text-black/30`, `h2` 40px title link → brand, share icons,
+`date | read-time` meta), static **`SocialIcons.astro`** (three
+simple-icons brand paths; `hoverReveal` prop → `lg:opacity-0
+lg:group-hover:opacity-100` in the list, always visible in the
+footer), static **`Pagination.astro`** (`aria-label="Pagination"`,
+ChevronLeft + pages 1–5 (page 1 `aria-current="page"` + `bg-brand`) +
+ChevronRight, seven `#blog` anchors, 40×40 bordered squares), static
+**`Footer.astro`** (`bg-cocoa #3c312e`, four columns — wordmark →
+`#top` + blurb + share icons, "latest News" ×2, "Information" ×4,
+"Have a Questions?" address / `tel:` / `mailto:` each with a
+brand-colored MapPin/Phone/Mail glyph — over the bar "Copyright © All
+rights reserved |" + underlined "This template is made with ♥ by
+Component Dock" → `https://www.componentdock.com/`) — and **exactly
+ONE React island, `client:load`: `Navbar`** (fixed bar: "Vellum."
+wordmark → `#top`, desktop Home/Articles/Team/Contact, scroll
+`> 80px` → `bg-white shadow-md` + `text-ink` flip from `bg-coal`,
+hamburger "Open menu" ⇄ "Close menu" (`aria-expanded`) → the
+unmounting mobile panel whose links close it on click). Tokens
+`@theme`: brand `#ffd369`, flare `#f200ff`, ember `#ffba42`, ink
+`#000000`, coal `#343a40`, cocoa `#3c312e`; **Google Fonts ships
+Poppins 400/500/700**; `html { scroll-behavior: smooth }` +
+`::selection` brand gold; **no `@source packages/ui` and no primary
+scale** — no island renders a shared component and every control is a
+plain anchor (bullion precedent); `@custom-variant dark` kept (repo
+convention); 10 unique seeded picsum refs (hero + 9 articles, none
+lazy).
+
+**Anchor normalization (documented deviation):** every link resolves
+— `#main` (skip link ×1), `#blog` (scroll anchor + 9 image + 9 title
+
+- 7 pagination = 26), `#top` (header wordmark + 4 nav links, footer
+  wordmark + 2 news + 4 info, 30 share icons = 42) with each id present
+  exactly ×1 (`#top` on the hero, `#blog` on the list, `#main` on
+  `<main>`); 0 `href="#"`, 0 `href="/"`. Second: the reference's
+  `document.title` effect becomes the static `<title>`. Third: the
+  footer's phone href keeps the reference's masked `tel:+239****9210`.
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Vellum — Blog Template`; meta description names the Astro stack;
+`&amp;` ×2 (only the footer's escaped `[&_a]` arbitrary-variant class
+names — the font URL ships unescaped); `<html lang="en">`; `id="top"`
+×1 + `id="main"` ×1 + `id="blog"` ×1; landmarks header ×1 / main ×1 /
+footer ×1 / nav ×2 (island Main navigation + Pagination — the mobile
+panel unmounts) / section ×2 (Welcome + Blog) / article ×9 / aside
+×0, **h1 ×1** / h2 ×14 (hero subheading + 9 titles + 4 footer) /
+h3–h6 ×0, form ×0 / input ×0 / button ×1 (hamburger), `<ul>` ×4 /
+`</li>` ×16 (7 pagination + 2 news + 4 info + 3 contact) / raw `<li`
+×20 (16 lis + 4 `<link>` tags share the prefix) / `</p>` ×13 / `<img`
+×10 / `<svg` ×37 (36 static — 27 list share + 3 footer share +
+2 pagination chevrons + hero chevron + 3 contact glyphs — + 1 island)
+with `www.w3.org` ×1 (the island Menu glyph only — static `.astro`
+svgs ship no xmlns) / `<script>` ×2 + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`); 0
+`<script src>` / `<link>` ×4 (2 preconnects + font stylesheet +
+bundled CSS); `localStorage` ×0 / `undefined` ×0; exactly ONE
+`<astro-island>` `client="load"` ×1 `props="{}"` ×1
+`{&quot;name&quot;:&quot;Navbar&quot;}`, `&quot;` ×6,
+`<!--astro:end-->` ×1, collapsed SSR state (`aria-expanded="false"`
+×1 / `"true"` ×0, `Open menu` ×1 / `Close menu` ×0,
+`aria-label="Mobile"` ×0, `role="dialog"` / `role="status"` /
+`role="alert"` ×0, `bg-coal` ×1 + `bg-white shadow-md` ×0 (client
+only), `aria-current` ×1 (page 1), `rel="preload"` ×0 /
+`loading="lazy"` ×0); copy `Vellum` ×5, `Hello! Welcome to` ×1,
+`Vellum blog` ×1, `Scroll down to the blog` ×1, `Illustration` ×10,
+`min read` ×9, `11/13/2019 | 12 min read` ×1, `latest News` ×1,
+`Information` ×1, `Have a Questions?` ×1, `Previous page` /
+`Next page` ×1, `>Copyright © All rights reserved<` ×1, `©` ×1 /
+`&copy;` ×0, `made with ♥ by Component Dock` ×1; anchors
+`{#top: 42, #blog: 26, #main: 1, fonts.googleapis.com: 1,
+fonts.gstatic.com: 1, font css2 URL: 1, tel: 1, mailto: 1,
+componentdock: 1}` = 75 total, every hash target id present ×1; the
+exact **47-entry aria-label profile** in document order (Main
+navigation, Open menu, Welcome, Scroll down to the blog, Blog, 9 ×
+[title + 3 share labels], Pagination, Previous page, Next page, 3
+footer shares); 10 unique `picsum.photos/seed/vellum-…` refs in
+document order (vellum-hero 1600×900 → vellum-1…9 800×400), no other
+image host; fonts `Poppins` ×1 in the stylesheet href; built CSS
+**17,363 B** carries `--color-brand:#ffd369`, `--color-ink:#000`,
+`--color-coal:#343a40`, `--color-cocoa:#3c312e`, `--font-sans:` +
+`"Poppins"` (assembled `Inter` ×0, `#6366f1` ×0, `#4f46e5` ×0),
+assembled `--color-flare:` / `--color-ember:` ×0 (declared in
+`@theme`, used only as the hero's literal hex → Tailwind drops them),
+assembled `--color-primary` ×0 (no shared Button renders),
+`:where(.dark` ×0 (no `@source packages/ui`), `shadow-md` ×1 +
+`bg-coal` ×1 (the island's rules compile), assembled `animate-pulse`
+×0.
+
+**Amendment (spec):** the Design-tokens → Palette scenario originally
+asserted the built CSS carries `--color-flare` / `--color-ember`; the
+measured export shows them dropped (the reference ships the gradient
+as literal inline hex, so nothing references the tokens). The spec was
+reworded — tokens stay declared in `@theme`, the built CSS carries the
+four used tokens — BEFORE the green gate; no gate assertion was
+weakened (the census measured reality first).
+
+**Lesson (vellum):** the build-output test file is itself scanned by
+Tailwind — TWO self-traps fired and were caught by diffing the bundle
+against a rebuild with the test file moved aside: (1) the raw needle
+`'text-[40px]'` emitted a NEW `.text-[40px]{font-size:40px}` rule
+(only `md:text-[40px]` is real) → assemble it `['text-[', '40px]']`;
+(2) the bare English word "inline" inside a comment ("literal inline
+hex") emitted `.inline{display:inline}` → reword the comment. After
+both fixes the test-present rebuild is hash-identical to the
+test-absent build (`index.ykKdqZg7.css`).
+
+**Commits pushed (origin/main):** `553d8a8` claim (Readit row `[~]`)
+→ `7c88763` spec (18-item checklist) → `71115c3` feat (16 app files
+
+- spec palette amendment + `package-lock.json`) → bookkeeping
+  (TEMPLATES line 284 `[x]`, README status total 2928 · done 551 ·
+  wip 0 · todo 2377, spec checklist 18/18, PIPELINE iteration 235 +
+  this gates section).
+
+**Top-3 backlog after this run:** 1. Revive → `rekindle` (285), 2.
+Ruft → `odyssey` (286), 3. Sasha → `sojourn` (287). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-31, iteration 234 — `apps/lantern`)
 
