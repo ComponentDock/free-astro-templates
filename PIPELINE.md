@@ -116,17 +116,211 @@
   `apps/tidbit`; iteration 227 =
   `apps/antler`; iteration 228 = `apps/bullion`; iteration 229 =
   `apps/bulletin`; iteration 230 = `apps/glyph`; iteration 231 =
-  `apps/journal`.
-- **Current template:** `apps/journal` — DONE and marked `[x]` in
-  TEMPLATES.md (Original row line 280 — ROW-SINGLE by demo URL
-  `componentdock-demo-journal.surge.sh`).
-- **Next up (first `- [ ]`s):** 1. **Personal Wordpress Themes** →
-  `persona` (componentdock-demo-persona.surge.sh; line 281), 2.
-  **Philosophy** → `sonder` (componentdock-demo-sonder.surge.sh;
-  line 282), 3. **Quitelight** →
-  `lantern` (componentdock-demo-lantern.surge.sh; line 283)
+  `apps/journal`; iteration 232 =
+  `apps/persona`.
+- **Current template:** `apps/persona` — DONE and marked `[x]` in
+  TEMPLATES.md (Personal Wordpress Themes — FIVE rows, lines 281 +
+  1561 + 2497 + 2625 + 2867 — ROW-MULTI by demo URL
+  `componentdock-demo-persona.surge.sh`, all five flipped together).
+- **Next up (first `- [ ]`s):** 1. **Philosophy** →
+  `sonder` (componentdock-demo-sonder.surge.sh; line 282), 2.
+  **Quitelight** → `lantern` (componentdock-demo-lantern.surge.sh;
+  line 283), 3. **Readit** →
+  `vellum` (componentdock-demo-vellum.surge.sh; line 284)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-31, iteration 232 — `apps/persona`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 13:50:35 → 14:54:25 = **63.8 min**
+(vitest `Start 14:44:34`, `Duration 590.94s`) on the final formatted
+tree, **ONE attempt** — no gate failure this run (Prettier `--write
+apps/persona openspec/specs/template-persona` + the post-prettier
+rebuild (byte-stable: persona `dist/index.html` **29,873 B**, bundle
+back to `index.DVW2Vt7P.css` **28,113 B** — identical to the census
+build) + the `_persona_census*.mjs` needle censuses against the real
+`dist/` + the scoped re-run all ran BEFORE the gate; the only post-gate
+edits are markdown — TEMPLATES/README/spec checklist/this file — and no
+gate step reads them).
+
+- `astro check`: **233 app workspaces × 0 errors / 0 warnings / 0
+  hints** (233 `Result` blocks, 233 `- 0 errors` lines, 0 nonzero, 0
+  `error ts(` lines in the whole log; persona `Result (19 files)`
+  0/0/0 at 14:16:28)
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued straight
+  to build) · `npm run build`: exit 0, **233 apps built** (233
+  `page(s) built`); persona `dist/index.html` **29,873 B**
+- `npx vitest run`: **1020 files, 5226/5226 passed**, coverage **100%**
+  — 12164/12164 stmts, 4912/4912 branches, 4986/4986 funcs, 11234/11234
+  lines, **883 files fully covered** (1 empty file skipped), "No files
+  with missing coverage"; persona scoped re-run on the final tree
+  (`npx vitest run apps/persona --coverage.include='apps/persona/src/**'`):
+  5 files, **39/39 tests** (build-output 13 + data 11 + Header 6 +
+  ContactForm 6 + glyphs 3), 4 instrumented files 100% ×4 — 91/91
+  stmts, 21/21 branches, 16/16 funcs, 88/88 lines
+- TDD red executed before implementation: `npx vitest run apps/persona
+--coverage.enabled=false` → **3 test files failed** on unresolved
+  `./data` / `./Header` / `./ContactForm` imports, then green. One
+  `astro check` red during development (149 errors): eight `.astro`
+  files carried a leading block comment BEFORE the opening `---` fence,
+  so the frontmatter parsed as an expression ("Cannot find name …",
+  "Left side of comma operator") — fixed at the root by moving the
+  fence to line 1; plus 2 `FormEvent` deprecation hints → `SubmitEvent`
+  (lede convention). Clean twice after (19 files 0/0/0).
+- Extras: openspec **233/0** · prettier clean (app + spec) · needle
+  censuses (`_persona_census.mjs` / `_persona_census2.mjs` /
+  `_persona_census3.mjs`) against the real `dist/` before writing the
+  build-output test, re-run after the Prettier pass + rebuild
+  (byte-stable) · provenance sweeps 0 `colorlib` / 0 `brooklyn` /
+  0 `personal wordpress themes` (content + filenames, excl.
+  node_modules/dist/.astro — NO carve-out: 0 occurrences anywhere,
+  asserted by the build-output test assembled words
+  `['col','or','lib'].join('')` / `['Brook','lyn'].join('')` /
+  `['Personal Wordpress',' Themes'].join('')` per docs/verification.md)
+  · lockfile registers the workspace (= 2)
+
+**Template (iteration 232):** `apps/persona` ← ColorLib "Personal
+Wordpress Themes" (the design source; TEMPLATES rows line 281 + 1561 +
+2497 + 2625 + 2867 — FIVE copies, one demo URL
+`componentdock-demo-persona.surge.sh`, ROW-MULTI, all five flipped
+together) ← React reference `free-react-templates/apps/persona`.
+Spec-first: `openspec/specs/template-persona/spec.md` committed alone
+(`e75f147`, **12 requirements / 17 scenarios / 17-item checklist**;
+`npx openspec validate --specs` = **233 passed / 0 failed**) before any
+implementation; checklist ticked 17/17 after the green gate. Port:
+single-page personal branding — static **`Hero.astro`** (`#home`, full
+-bleed seeded photo `scale-110 blur-sm` under a `bg-navy/20` scrim,
+3-line bold white headline "Personal Website / WordPress / Themes",
+white pill CTA "Say hello" → `#contact` with the inline ArrowRight
+glyph, hover → accent) containing the static **`ActionBar.astro`**
+(fixed left navy strip, five white icon buttons — Price/Home/Share/
+Download/Add to collection — each `aria-label` + `title`, `lg:flex`
+only), static **`Services.astro`** (`bg-mist`, 3 cards with frost icon
+tiles: Palette/PenTool/Sparkles), static **`Projects.astro`** (white
+band, `md:grid-cols-2` numbered 01–06 cards, the "Download template"
+CTA a plain `<button>` carrying the shared Button's tailwind-merge
+result — base + primary + md + the reference's overrides, no JS),
+static **`Clients.astro`** (six grayscale 160×80 seeded logos,
+`hover:grayscale-0`), static **`Experience.astro`** (`bg-frost`,
+accent-line `<ol>` timeline, four entries newest first), static
+**`Contact.astro`** (heading + intro + the Mail/Phone/MapPin detail
+rows with `mailto:`/`tel:` — the form column mounts the island) and
+static **`Footer.astro`** (`bg-navy`, wordmark → `#home`, six section
+links, "Copyright © 2026 … Template made with ♥ by" + inline heart +
+"Component Dock" → `https://www.componentdock.com/`) plus
+**`glyphs.ts`** (13 lucide fragments rendered via `set:html`, covered
+by `glyphs.test.ts`) — and **exactly TWO React islands, both
+`client:load`: `Header`** (fixed transparent bar: wordmark + tagline,
+uppercase dot-separated menu with `aria-hidden` bullets, scroll
+`> 80px` → `bg-navy/90` + `backdrop-blur` + `shadow-lg` — the
+`scrolled ? 'text-white' : 'text-white'` ternary kept from the
+reference — hamburger "Open menu" ⇄ "Close menu" (`aria-expanded`
+toggle) → `role="dialog"` "Menu" that unmounts on toggle/link click,
+listener removed on unmount) and **`ContactForm`** (name/email/message
+with `useId` labels, `noValidate`, `SubmitEvent`, shared `Button`
+submit → `role="alert"` "Please fill in all fields…" on empty name /
+bad email / empty message, valid submit replaces the form with
+`role="status"` success, error→success recovery). Tokens `@theme`:
+accent `#1a73e8`, accent-dark `#1557b0`, navy `#1c1e26`, ink `#111827`,
+body `#374151`, meta `#4b5563`, mist `#f8fafc`, frost `#f0f4ff`, full
+primary scale (only 500 `#2378e8` / 600 `#1a73e8` / 700 `#1557b0`
+survive — the shared Button; bare `--color-primary` and the unused
+steps drop out), system sans-serif stack via the shared tokens import
+
+- app override — **NO Google Fonts link ships** (the reference imports
+  no webfont), body line-height 1.6, `html { scroll-behavior: smooth }`;
+  `@source` registers `packages/ui` → `:where(.dark` ×16 (the island's
+  Button); `@custom-variant dark` kept (repo convention); 7 seeded
+  picsum refs (persona-1 + 6 client logos, all unique).
+
+**Anchor normalization (documented deviation):** the reference's links
+all resolve in the port — every nav/footer/hero anchor targets a real
+section id (`#home` ×4, `#services`/`#projects`/`#clients`/
+`#experience` ×2 each, `#contact` ×3) with each `id` present ×1, plus
+the wrapper `id="top"` — 0 `href="#"`, 0 `href="/"`, all 18 anchors
+live. Second: the action bar is static markup (buttons with accessible
+names but no behaviour — the reference's buttons are decorative too).
+Third: the Projects CTA ships as a static `<button type="button">` with
+the shared Button's merged class set instead of the React component
+(static sections never ship JS). Fourth: the contact details list is
+static `.astro`; only the form is an island.
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Persona — Personal Branding Website Template`; meta description names
+the Astro stack (0 `&amp;` anywhere); `<html lang="en">`; `id="top"` ×1;
+landmarks header ×1 / main ×1 / footer ×1 / nav ×2 (island Main +
+Footer — the dialog unmounts) / section ×6 / article ×9 (3 services +
+6 projects) / aside ×1 (action bar), **h1 ×1** (hero) / h2 ×5 / h3 ×13
+/ h4–h6 ×0, form ×1 / input ×2 / textarea ×1 / button ×13 (5 action
+bar + header toggle + 6 project CTAs + submit), `<ul>` ×3 /
+`</li>` ×19 / `<li` ×22 (19 lis + 1 `<link` + 2 `<line` glyphs) /
+`</p>` ×23, `<script>` ×2 + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`) + 0
+`<script src>`, `<link>` ×1 (bundled CSS only — NO font links);
+`localStorage` ×0 / `undefined` ×0; exactly TWO `<astro-island>`
+`client="load"` ×1 each `props="{}"` opts
+`{"name":"Header"}` / `{"name":"ContactForm"}`, `&quot;` ×12,
+`<!--astro:end-->` ×2, collapsed SSR state (`aria-expanded="false"` ×1,
+`Open menu` ×1 / `Close menu` ×0, `role="dialog"` ×0, `bg-navy/95` ×0,
+`bg-transparent` ×1 + `transition-colors duration-300` ×1,
+`role="status"`/`role="alert"` ×0 + both messages ×0, `noValidate` ×1,
+`aria-current` ×0, `rel="preload"`/`loading="lazy"` ×0, assembled
+`text-red-600` ×0); seeds in document order persona-1,
+persona-client-1…6 (7 refs / 7 unique; `<img` ×7, `alt=""` ×1 +
+`alt="Client ` ×6, no preloads, `persona-project` ×0 — showcase cards
+are text-only); anchors `{#home:4, #contact:3, #services:2, #projects:2,
+#clients:2, #experience:2, mailto:1, tel:1, componentdock:1}` (18 total,
+every target id present ×1, 0 `href="#"` / 0 `href="/"`) with the exact
+**15-entry aria-label profile** in document order (Main, Open menu,
+Personal Website, Quick actions, Price, Home, Share, Download, Add to
+collection, Services, Projects, Clients, Experience, Contact, Footer);
+geometry **14 `<svg>` / 14 `viewBox="0 0 24 24"` / 14 `xmlns` /
+14 `fill="none"` + `stroke-width="2"` + linecap + linejoin (13 static —
+5 action bar + hero arrow + 3 services + 3 details + footer heart — +
+the island Menu glyph) / 5 `fill="currentColor"` (the tag circle + 4
+palette circles) / 24 `<path>` / 11 `<circle>` / 1 `<rect>` (mail) /
+2 `<line>` (share), `aria-hidden="true"` ×25 (14 svgs + hero img + scrim
+
+- 5 bullets + 4 timeline dots); entities `&amp;` ×0, `&#39;` ×0,
+  `&quot;` ×12, `<!-- -->` ×0 (static markup only), `—` ×8 (title +
+  description + intro + 4 periods + success copy), `©` ×1 / `&copy;` ×0;
+  external hosts exactly picsum.photos (×7) + www.componentdock.com (×1),
+  `www.w3.org` (×14), fonts.googleapis.com/fonts.gstatic.com ×0; built
+  CSS **28,113 B** carries `--color-accent:#1a73e8`,
+  `--color-accent-dark:#1557b0`, `--color-navy:#1c1e26`,
+  `--color-ink:#111827`, `--color-body:#374151`, `--color-meta:#4b5563`,
+  `--color-mist:#f8fafc`, `--color-frost:#f0f4ff`, `--font-sans:` ×1 +
+  `ui-sans-serif` ×1 (system stack; `Inter` ×0), `--color-primary-500/600/
+700` (3 declarations + 3 var references = 6), `.bg-primary-600{` ×1 +
+  assembled `bg-primary-700` ×1 (the Button hover rule), assembled bare
+  `--color-primary:` ×0 + `--color-primary-50:`/`-900:` ×0 +
+  `var(--color-primary)` ×0 (all assembled needles),
+  `:where(.dark` ×16 (ui source candidates), `#6366f1` ×0, `#4f46e5` ×0,
+  assembled `animate-pulse` ×0.
+
+**Lesson (persona):** TWO scanner/parser self-traps beyond the
+iteration-228 pair — (1) a `.astro` file whose leading block comment
+sits BEFORE the opening `---` fence makes `astro check` parse the
+frontmatter as an expression → 149 cascading errors ("Cannot find name
+'actionBarItems'", "Left side of comma operator"); the fence must be
+line 1, comment inside; (2) raw utility-name needles in
+`build-output.test.ts` (`bg-primary-700`, `ring-primary-500`) made the
+candidate scanner emit NEW rules (`.bg-primary-700{}` ×1,
+`.ring-primary-500{}` ×1) into the stylesheet on rebuild — assert them
+assembled (`['bg-primary-', '700'].join('')`) exactly like the
+`--color-*` needles (fixed, rebuilt, counts returned to 1 / 2).
+
+**Commits pushed (origin/main):** `6efee12` claim (all five
+Personal Wordpress Themes rows `[~]`) → `e75f147` spec (17-item
+checklist) → `c370f86` feat (23 app files + `package-lock.json`) →
+bookkeeping (TEMPLATES five rows `[x]`, README status total 2928 ·
+done 543 · wip 0 · todo 2385, spec checklist 17/17, PIPELINE iteration
+232 + this gates section).
+
+**Top-3 backlog after this run:** 1. Philosophy → `sonder` (282), 2. Quitelight → `lantern` (283), 3. Readit → `vellum` (284). Open
+decisions unchanged: Astro demo deploy target undecided; `AGENTS.md`
+still blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-31, iteration 231 — `apps/journal`)
 
@@ -157,11 +351,11 @@ so all 232 workspace checks exited 0.
   with missing coverage"; journal scoped re-run on the final tree
   (`npx vitest run apps/journal --coverage.include='apps/journal/src/**'`):
   7 files, **43/43 tests** (data 6 + TopBar 4 + Navbar 9 + HeroSlider 6
-  + NewsletterForm 4 + InstagramFeed 6 + build-output 8), 10
-  instrumented files 100% ×4 — 185/185 stmts, 80/80 branches, 76/76
-  funcs, 166/166 lines
+  - NewsletterForm 4 + InstagramFeed 6 + build-output 8), 10
+    instrumented files 100% ×4 — 185/185 stmts, 80/80 branches, 76/76
+    funcs, 166/166 lines
 - TDD red executed before implementation: `npx vitest run apps/journal
-  --coverage.enabled=false` → **5 test files failed** on unresolved
+--coverage.enabled=false` → **5 test files failed** on unresolved
   `./TopBar` / `./Navbar` / `./HeroSlider` / `./NewsletterForm` /
   `./InstagramFeed` imports (data.test.ts already green, 6/6), then
   green (6 files, 35/35 before the build-output test; 7 files, 43/43
@@ -210,31 +404,32 @@ static twin **`BrandIcon.astro`** (six brand paths, `ink` / `muted`
 tones) — and **exactly FIVE React island mounts, all `client:load`
 (five components): `TopBar`** ("Breaking News" black pill + five
 rotating headlines every 3000ms + six socials) · **`Navbar`** (logo area
-+ sticky nav — `scrollY > 100` → white bg + `0 5px 15px` shadow + 100→70
-px height flip, Subscribe → the `NewsletterModal`, Pages / Catagory
-(two-level) / Megamenu (4 columns × 5 items) dropdowns with
-`aria-expanded`/`aria-haspopup`, expanding search "Search something...",
-hamburger → `role="dialog"` mobile menu with accordion sections that
-unmounts on every close path) · **`HeroSlider`** (three 670px photo
-slides, black "lifestyle" pill + 40px uppercase headline on a black bar,
-prev/next at 7% `#cbcbcb` → `#0d0d0d`, 4000ms autoplay wrapping at both
-ends, timer cleared on unmount) · **`NewsletterForm`** (sidebar mount,
-40px input; the modal renders the same component at the 60px variant
-inside the Navbar island; regex validation → `role="alert"` /
-`role="status"`, input cleared, error→success recovery) ·
-**`InstagramFeed`** ( seven squares, 4 visible, prev/next + 5000ms
-autoplay wrapping, indigo `bg-accent/95` hover overlay with the inline
-instagram glyph, `data-testid` track/overlay). Tokens `@theme`: accent
-`#30336b`, ink `#000`, nearblack `#0d0d0d`, body `#4f4d4d`, meta
-`#878787`, tag `#a1a1a1`, line `#dcdcdc`, hairline `#e1e1e1`, chip
-`#c5c5c5`, input `#787878`, search `#bbbec1`, full primary scale (only
-500/600 `#30336b` + 700 `#26285a` survive the shared Button; bare
-`--color-primary` and the unused steps drop out), Open Sans 300/400/600/
-700 + italic 400 via ONE Google Fonts link, body line-height 1.7;
-`@source` registers `packages/ui` → `:where(.dark` ×16 (the sidebar
-island renders the Button); `@custom-variant dark` kept (repo
-convention); 32 seeded picsum refs (22 `<img>` + 10 island image
-preloads), 22 unique seeds.
+
+- sticky nav — `scrollY > 100` → white bg + `0 5px 15px` shadow + 100→70
+  px height flip, Subscribe → the `NewsletterModal`, Pages / Catagory
+  (two-level) / Megamenu (4 columns × 5 items) dropdowns with
+  `aria-expanded`/`aria-haspopup`, expanding search "Search something...",
+  hamburger → `role="dialog"` mobile menu with accordion sections that
+  unmounts on every close path) · **`HeroSlider`** (three 670px photo
+  slides, black "lifestyle" pill + 40px uppercase headline on a black bar,
+  prev/next at 7% `#cbcbcb` → `#0d0d0d`, 4000ms autoplay wrapping at both
+  ends, timer cleared on unmount) · **`NewsletterForm`** (sidebar mount,
+  40px input; the modal renders the same component at the 60px variant
+  inside the Navbar island; regex validation → `role="alert"` /
+  `role="status"`, input cleared, error→success recovery) ·
+  **`InstagramFeed`** ( seven squares, 4 visible, prev/next + 5000ms
+  autoplay wrapping, indigo `bg-accent/95` hover overlay with the inline
+  instagram glyph, `data-testid` track/overlay). Tokens `@theme`: accent
+  `#30336b`, ink `#000`, nearblack `#0d0d0d`, body `#4f4d4d`, meta
+  `#878787`, tag `#a1a1a1`, line `#dcdcdc`, hairline `#e1e1e1`, chip
+  `#c5c5c5`, input `#787878`, search `#bbbec1`, full primary scale (only
+  500/600 `#30336b` + 700 `#26285a` survive the shared Button; bare
+  `--color-primary` and the unused steps drop out), Open Sans 300/400/600/
+  700 + italic 400 via ONE Google Fonts link, body line-height 1.7;
+  `@source` registers `packages/ui` → `:where(.dark` ×16 (the sidebar
+  island renders the Button); `@custom-variant dark` kept (repo
+  convention); 32 seeded picsum refs (22 `<img>` + 10 island image
+  preloads), 22 unique seeds.
 
 **Build-output facts (asserted vs. the real `dist/`):** title `Journal —
 Lifestyle Blog Template`; meta description names the Astro stack (0
@@ -246,51 +441,52 @@ instagram) / article ×5 / aside ×1, **h1 ×0** / h2 ×2 / h3 ×10 / h4–h6
 2 Read More + search submit + newsletter submit), `<ul>` ×3 / `<li` ×30
 (16 lis + 14 `<link`) / `</li>` ×16 / `</p>` ×27, `<script>` ×2 +
 `<style>` ×1 (`astro-island,astro-slot,astro-static-slot{display:contents}`)
-+ 0 `<script src>`, `<link>` ×14 (2 preconnects + font stylesheet +
-bundled CSS + 10 island `rel="preload" as="image"` — 3 hero + 7
-instagram), `loading="lazy"` ×12; exactly FIVE `<astro-island>`
-`client="load"` ×1 each — TopBar + Navbar + HeroSlider + InstagramFeed
-`props="{}"`,
-NewsletterForm `props="{&quot;variant&quot;:[0,&quot;sidebar&quot;]}"` ×1,
-`opts {"name":"TopBar"|"Navbar"|"HeroSlider"|"InstagramFeed"|
+
+- 0 `<script src>`, `<link>` ×14 (2 preconnects + font stylesheet +
+  bundled CSS + 10 island `rel="preload" as="image"` — 3 hero + 7
+  instagram), `loading="lazy"` ×12; exactly FIVE `<astro-island>`
+  `client="load"` ×1 each — TopBar + Navbar + HeroSlider + InstagramFeed
+  `props="{}"`,
+  NewsletterForm `props="{&quot;variant&quot;:[0,&quot;sidebar&quot;]}"` ×1,
+  `opts {"name":"TopBar"|"Navbar"|"HeroSlider"|"InstagramFeed"|
 "NewsletterForm"}`, `&quot;` ×34, `<!--astro:end-->` ×5, collapsed SSR
-state (`aria-expanded="false"` ×4, `aria-haspopup` ×3, `Open menu` ×1 /
-`Close menu` ×0, `role="dialog"` ×0 / `aria-modal` ×0, `Hello World!`
-×1 + the other four ticker lines ×0, modal copy ×0, `Search
+  state (`aria-expanded="false"` ×4, `aria-haspopup` ×3, `Open menu` ×1 /
+  `Close menu` ×0, `role="dialog"` ×0 / `aria-modal` ×0, `Hello World!`
+  ×1 + the other four ticker lines ×0, modal copy ×0, `Search
 something...` ×0, dropdown contents ×0 (`Coming Soon`/`Single Post`/
-`Headline 1`/`Breakfast Ideas`/`>Fashion<` all ×0),
-`role="status"`/`role="alert"` ×0 + both messages ×0,
-`aria-current="page"` ×1, `noValidate` ×1, `text-red-600` ×0
-(assembled)); seeds in document order hero-1…3 ×2 (preload + img),
-cat-1…2, post-1…5, ad, latest-1…4, ig-1…7 ×2 (32 refs / 22 unique;
-`<img>` ×22, `alt="` ×22); anchors `{#top: 34}` with `id="top"` ×1, 0
-`href="#"` / 0 `href="/"` with the exact **33-entry aria-label profile**
-in document order (6 top-bar socials, Main, Search, Open menu, Featured
-posts, Previous/Next slide, Magazine intro, Latest posts, 5 post labels,
-Sidebar, Search the blog, Subscribe to my newsletter, Advertisement,
-Latest Posts, Tags, Follow us @ Instagram, Previous/Next photos, Footer,
-6 footer socials); geometry **22 `<svg>` / 22 `viewBox="0 0 24 24"` /
-9 `xmlns`** (the island lucide glyphs only — static `.astro` svgs ship
-no xmlns) / 10 `fill="none"` + `stroke-width="2"` + linecap + linejoin
-(9 island lucide + the static heart) / 12 `fill="currentColor"` (6
-top-bar + 6 footer brand marks) / 24 `<path>` / 1 `<circle>` (the
-search lens) / 0 `<rect>` / 0 `<line>`, `aria-hidden="true"` ×28 (22
-svgs + 6 grey line divs); entities `&amp;` ×0, `&#39;` ×0, `&#x27;` ×1
-(React SSR escapes the hero headline's apostrophe), `&quot;` ×34,
-`<!-- -->` ×0 (static markup only), `—` ×2 (title + description), `©` ×1
-/ `&copy;` ×0; external hosts exactly fonts.googleapis.com (×2),
-fonts.gstatic.com (×1), www.w3.org (×9), picsum.photos (×32),
-www.componentdock.com (×1); built CSS **25,929 B** carries
-`--color-accent:#30336b`, `--color-ink:#000`, `--color-nearblack:#0d0d0d`,
-`--color-body:#4f4d4d`, `--color-meta:#878787`, `--color-tag:#a1a1a1`,
-`--color-line:#dcdcdc`, `--color-hairline:#e1e1e1`,
-`--color-chip:#c5c5c5`, `--color-input:#787878`,
-`--color-search:#bbbec1`, `--font-sans:"Open Sans"`,
-`--color-primary-500/600/700` (3 declarations + 3 var() references = 6,
-from the shared Button), `bg-primary-600` ×1, bare `--color-primary:`
-×0 + `--color-primary-50:`/`-900:` ×0 + `var(--color-primary)` ×0 (all
-assembled needles), `:where(.dark` ×16 (ui source candidates),
-`#6366f1` ×0, `#4f46e5` ×0, `Inter` ×0, `animate-pulse` ×0 (assembled).
+  `Headline 1`/`Breakfast Ideas`/`>Fashion<` all ×0),
+  `role="status"`/`role="alert"` ×0 + both messages ×0,
+  `aria-current="page"` ×1, `noValidate` ×1, `text-red-600` ×0
+  (assembled)); seeds in document order hero-1…3 ×2 (preload + img),
+  cat-1…2, post-1…5, ad, latest-1…4, ig-1…7 ×2 (32 refs / 22 unique;
+  `<img>` ×22, `alt="` ×22); anchors `{#top: 34}` with `id="top"` ×1, 0
+  `href="#"` / 0 `href="/"` with the exact **33-entry aria-label profile**
+  in document order (6 top-bar socials, Main, Search, Open menu, Featured
+  posts, Previous/Next slide, Magazine intro, Latest posts, 5 post labels,
+  Sidebar, Search the blog, Subscribe to my newsletter, Advertisement,
+  Latest Posts, Tags, Follow us @ Instagram, Previous/Next photos, Footer,
+  6 footer socials); geometry **22 `<svg>` / 22 `viewBox="0 0 24 24"` /
+  9 `xmlns`** (the island lucide glyphs only — static `.astro` svgs ship
+  no xmlns) / 10 `fill="none"` + `stroke-width="2"` + linecap + linejoin
+  (9 island lucide + the static heart) / 12 `fill="currentColor"` (6
+  top-bar + 6 footer brand marks) / 24 `<path>` / 1 `<circle>` (the
+  search lens) / 0 `<rect>` / 0 `<line>`, `aria-hidden="true"` ×28 (22
+  svgs + 6 grey line divs); entities `&amp;` ×0, `&#39;` ×0, `&#x27;` ×1
+  (React SSR escapes the hero headline's apostrophe), `&quot;` ×34,
+  `<!-- -->` ×0 (static markup only), `—` ×2 (title + description), `©` ×1
+  / `&copy;` ×0; external hosts exactly fonts.googleapis.com (×2),
+  fonts.gstatic.com (×1), www.w3.org (×9), picsum.photos (×32),
+  www.componentdock.com (×1); built CSS **25,929 B** carries
+  `--color-accent:#30336b`, `--color-ink:#000`, `--color-nearblack:#0d0d0d`,
+  `--color-body:#4f4d4d`, `--color-meta:#878787`, `--color-tag:#a1a1a1`,
+  `--color-line:#dcdcdc`, `--color-hairline:#e1e1e1`,
+  `--color-chip:#c5c5c5`, `--color-input:#787878`,
+  `--color-search:#bbbec1`, `--font-sans:"Open Sans"`,
+  `--color-primary-500/600/700` (3 declarations + 3 var() references = 6,
+  from the shared Button), `bg-primary-600` ×1, bare `--color-primary:`
+  ×0 + `--color-primary-50:`/`-900:` ×0 + `var(--color-primary)` ×0 (all
+  assembled needles), `:where(.dark` ×16 (ui source candidates),
+  `#6366f1` ×0, `#4f46e5` ×0, `Inter` ×0, `animate-pulse` ×0 (assembled).
 
 **Anchor normalization (documented deviation):** every link targets
 `#top` (6 top-bar socials, wordmark, 3 desktop links, 4 sidebar latest

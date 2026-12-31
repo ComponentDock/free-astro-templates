@@ -336,42 +336,42 @@ recognition SHALL be given to Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for this spec
-- [ ] App typechecks (`npx astro check` clean for `apps/persona`)
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for
+- [x] `npx openspec validate --specs` passes for this spec
+- [x] App typechecks (`npx astro check` clean for `apps/persona`)
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for
       the app's instrumented source (the two islands + `data.ts`;
       `.astro` files are excluded from the coverage tool and verified by
       `astro check` + the build-output test)
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/persona`)
-- [ ] Section order matches the reference 1:1 (header → hero + action
+- [x] Build succeeds (`npm run build -w @free-astro-templates/persona`)
+- [x] Section order matches the reference 1:1 (header → hero + action
       bar → services → projects → clients → experience → contact →
       footer)
-- [ ] Design tokens from the reference used in `@theme` (accent
+- [x] Design tokens from the reference used in `@theme` (accent
       #1a73e8, accent-dark #1557b0, navy #1c1e26, ink #111827, body
       #374151, meta #4b5563, mist #f8fafc, frost #f0f4ff, primary scale
       for the shared Button, system sans-serif — no webfont link)
-- [ ] Header island: wordmark + tagline, dot-separated uppercase links,
+- [x] Header island: wordmark + tagline, dot-separated uppercase links,
       scroll > 80px → `bg-navy/90` blur, hamburger → dialog with all
       six links + close paths
-- [ ] Static hero: blurred seeded photo, 3-line bold white headline,
+- [x] Static hero: blurred seeded photo, 3-line bold white headline,
       white pill CTA → `#contact` (hover → accent)
-- [ ] Static action bar: five icon buttons with accessible names,
+- [x] Static action bar: five icon buttons with accessible names,
       desktop only, inside the hero
-- [ ] Static bands: services 3-col grid, projects numbered 01–06 with
+- [x] Static bands: services 3-col grid, projects numbered 01–06 with
       shared-Button-class CTAs, clients grayscale strip, experience
       timeline, footer with heart credit
-- [ ] Contact island: validation → `role="alert"`, success →
+- [x] Contact island: validation → `role="alert"`, success →
       `role="status"`, form unmounts on success, shared Button submit
-- [ ] Placeholder images are seeded picsum (no copied assets); lucide
+- [x] Placeholder images are seeded picsum (no copied assets); lucide
       geometry inline SVG in static bands, lucide-react in islands
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       exactly two collapsed islands, image seeds, anchor targets and
       the Component Dock footer link
-- [ ] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on all
+- [x] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on all
       five Personal Wordpress Themes rows)
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to the source site or source template name in any
+- [x] No references to the source site or source template name in any
       app file or filename — provenance stays in this spec, TEMPLATES.md
       and the commit
