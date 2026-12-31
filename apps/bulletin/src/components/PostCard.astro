@@ -1,0 +1,29 @@
+---
+/** Large style-2 news card: thumbnail on top, date, title, author
+    (reference: .single-blog-post.style-2). Static twin of the React
+    PostCard the NewsTabs island renders. */
+import { imgUrl, type NewsPost } from '../data'
+
+interface Props {
+  post: NewsPost
+}
+
+const { post } = Astro.props
+---
+
+<article>
+  <a href="#story" class="group block">
+    <img
+      src={imgUrl(post.seed, 600, 400)}
+      alt=""
+      class="w-full object-cover transition-opacity duration-500 group-hover:opacity-90"
+    />
+    <p class="mt-4 text-xs text-meta">{post.date}</p>
+    <h3 class="mt-1 text-[22px] leading-snug font-semibold text-ink transition-colors group-hover:text-accent">
+      {post.title}
+    </h3>
+  </a>
+  <p class="mt-2 text-xs text-meta">
+    by <span class="font-bold text-ink">{post.author}</span>
+  </p>
+</article>

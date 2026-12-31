@@ -1,0 +1,14 @@
+---
+/** Right sidebar of the news section: newsletter widget (React island —
+    form validation) + ad placeholder (reference: .sidebar-area
+    .newsletter-widget + .add-widget). */
+import { adWidgetLabel } from '../data'
+import NewsletterForm from './NewsletterForm'
+---
+
+<aside class="space-y-8 lg:pl-10">
+  <NewsletterForm client:load />
+  <div class="flex h-64 items-center justify-center border border-hairline bg-mist">
+    <p class="text-xs font-bold tracking-widest text-ash uppercase">{adWidgetLabel}</p>
+  </div>
+</aside>

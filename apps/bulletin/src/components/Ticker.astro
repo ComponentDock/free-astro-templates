@@ -1,0 +1,31 @@
+---
+/** Ticker bar: pink "Trending" label box beside a CSS-animated marquee
+    of headlines (reference: .breaking-news-area + #breakingNewsTicker).
+    The headline list is rendered twice so the -50% translate loops
+    seamlessly. */
+import { tickerHeadlines, tickerLabel } from '../data'
+
+const headlines = [...tickerHeadlines, ...tickerHeadlines]
+---
+
+<div class="bg-mist">
+  <div class="mx-auto flex max-w-7xl items-stretch px-4">
+    <div class="flex items-center bg-accent px-4 text-white">
+      <p class="text-xs font-extrabold tracking-widest uppercase">{tickerLabel}</p>
+    </div>
+    <div class="relative flex-1 overflow-hidden" aria-label="Breaking news headlines">
+      <ul class="animate-ticker flex w-max items-center gap-16 py-3 pl-8">
+        {headlines.map((headline) => (
+          <li>
+            <a
+              href="#news"
+              class="text-sm font-medium whitespace-nowrap text-inklight transition-colors hover:text-accent"
+            >
+              {headline}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>

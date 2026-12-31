@@ -1,0 +1,22 @@
+---
+/** Compact style-4 news row: 120px thumbnail left, date + title right
+    (reference: .single-blog-post.style-4). Static twin of the React
+    ThumbRow the NewsTabs island renders. */
+import { imgUrl, type NewsPost } from '../data'
+
+interface Props {
+  post: NewsPost
+}
+
+const { post } = Astro.props
+---
+
+<a href="#story" class="group flex gap-4">
+  <img src={imgUrl(post.seed, 120, 120)} alt="" class="h-[120px] w-[120px] shrink-0 object-cover" />
+  <div class="min-w-0">
+    <p class="text-xs text-meta">{post.date}</p>
+    <h5 class="mt-1 text-base leading-snug font-semibold text-ink transition-colors group-hover:text-accent">
+      {post.title}
+    </h5>
+  </div>
+</a>

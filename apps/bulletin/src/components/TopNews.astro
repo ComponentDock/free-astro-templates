@@ -1,0 +1,14 @@
+---
+/** Top news grid: six style-2 cards in three columns (reference:
+    .top-news-area .single-blog-post.style-2). */
+import { topNewsPosts } from '../data'
+import PostCard from './PostCard.astro'
+---
+
+<section aria-label="Top news" class="bg-white">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-[100px] md:grid-cols-2 lg:grid-cols-3">
+    {topNewsPosts.map((post) => (
+      <PostCard post={post} />
+    ))}
+  </div>
+</section>

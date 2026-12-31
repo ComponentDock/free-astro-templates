@@ -100,9 +100,9 @@ Bulletin lives in `apps/bulletin` and uses shared components from
 
 ## Design tokens
 
-| Token                       | Value     | Evidence in the reference                                                                                                                            |
-| --------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Brand (stated in this prep) | `#ef1b48` | measured from the React reference `src/index.css` (extracted from the live sheet) — Trending box, buttons, active tab, play buttons, hover states      |
+| Token                       | Value     | Evidence in the reference                                                                                                                         |
+| --------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brand (stated in this prep) | `#ef1b48` | measured from the React reference `src/index.css` (extracted from the live sheet) — Trending box, buttons, active tab, play buttons, hover states |
 
 Recorded so the palette is machine-readable: the value above is the accent
 the reference port ships in `@theme`, and the same value is redeclared on
