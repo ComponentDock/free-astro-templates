@@ -335,45 +335,45 @@ recreation SHALL credit Component Dock instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for this spec
-- [ ] App typechecks (`npx astro check` clean for `apps/lantern`)
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for
+- [x] `npx openspec validate --specs` passes for this spec
+- [x] App typechecks (`npx astro check` clean for `apps/lantern`)
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for
       the app's instrumented source (Header + NewsletterForm islands +
       `data.ts`; `.astro` files are excluded from the coverage tool and
       verified by `astro check` + the build-output test)
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/lantern`)
-- [ ] Section order matches the reference 1:1 (overlay header → hero →
+- [x] Build succeeds (`npm run build -w @free-astro-templates/lantern`)
+- [x] Section order matches the reference 1:1 (overlay header → hero →
       light-grey article grid + sidebar → dark footer)
-- [ ] Design tokens from the reference used in `@theme` (brand #f9b500,
+- [x] Design tokens from the reference used in `@theme` (brand #f9b500,
       ink #111111, coal #191919, mist #f8f8f8/#f2f2f2, ash #aaaaaa,
       grey #cccccc, lt-black #888888, tag accents, primary scale for
       the shared Button, Poppins via Google Fonts)
-- [ ] Header island: wordmark badge, search toggle, Home/Sport▾/Travel/
+- [x] Header island: wordmark badge, search toggle, Home/Sport▾/Travel/
       Beauty/Music/Art/Fashion/Contact nav, Sport dropdown with PAGE 1
       and PAGE 2, mobile menu with every link and close paths
-- [ ] Static hero: seeded 1600×900 photo + dark overlay, ART tag +
+- [x] Static hero: seeded 1600×900 photo + dark overlay, ART tag +
       headline + Continue Reading outline button, HOT NEWS snap rail
       with six mini-cards
-- [ ] Static article grid on #f8f8f8: six cards, "Whats trending"
+- [x] Static article grid on #f8f8f8: six cards, "Whats trending"
       split + three small cards, "Most Popular Videos" split + four
       play-overlay cards, LOAD MORE outline button
-- [ ] Static sidebar: TOP STORIES rows, NEWEST VIDEO list with play
+- [x] Static sidebar: TOP STORIES rows, NEWEST VIDEO list with play
       buttons, two ad placeholders
-- [ ] Static footer shell (#191919) + newsletter island (SUBSCRIBE
+- [x] Static footer shell (#191919) + newsletter island (SUBSCRIBE
       outline button) + bottom bar with copyright and Component Dock
       credit link
-- [ ] Newsletter island: error → `role="alert"`, typing clears, success
+- [x] Newsletter island: error → `role="alert"`, typing clears, success
       → `role="status"` + input reset, shared Button submit
-- [ ] Placeholder images are seeded picsum (no copied assets); lucide
+- [x] Placeholder images are seeded picsum (no copied assets); lucide
       geometry inline SVG in static components, lucide-react in islands
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       exactly two collapsed islands, image seeds, anchor targets and
       the Component Dock footer link
-- [ ] TEMPLATES.md updated by the implementer (`[~]` → `[x]` on all
+- [x] TEMPLATES.md updated by the implementer (`[~]` → `[x]` on all
       three Quitelight rows)
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to the source site or source template name in any
+- [x] No references to the source site or source template name in any
       app file or filename — provenance stays in this spec, TEMPLATES.md
       and the commit

@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 233 (2026-12-31). Iteration 0 = bootstrap (reference port
+- **Iteration:** 234 (2026-12-31). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -118,18 +118,206 @@
   `apps/bulletin`; iteration 230 = `apps/glyph`; iteration 231 =
   `apps/journal`; iteration 232 =
   `apps/persona`; iteration 233 =
-  `apps/sonder`.
-- **Current template:** `apps/sonder` — DONE and marked `[x]` in
-  TEMPLATES.md (Philosophy — FOUR rows, lines 282 + 1804 + 2500 +
-  3074 — ROW-MULTI by demo URL `componentdock-demo-sonder.surge.sh`,
-  all four flipped together).
-- **Next up (first `- [ ]`s):** 1. **Quitelight** →
-  `lantern` (componentdock-demo-lantern.surge.sh; line 283), 2.
-  **Readit** → `vellum` (componentdock-demo-vellum.surge.sh;
-  line 284), 3. **Revive** →
-  `rekindle` (componentdock-demo-rekindle.surge.sh; line 285)
+  `apps/sonder`; iteration 234 =
+  `apps/lantern`.
+- **Current template:** `apps/lantern` — DONE and marked `[x]` in
+  TEMPLATES.md (Quitelight — THREE rows, lines 283 + 483 + 2293 —
+  ROW-MULTI by demo URL `componentdock-demo-lantern.surge.sh`, all
+  three flipped together).
+- **Next up (first `- [ ]`s):** 1. **Readit** →
+  `vellum` (componentdock-demo-vellum.surge.sh; line 284), 2.
+  **Revive** → `rekindle` (componentdock-demo-rekindle.surge.sh;
+  line 285), 3. **Ruft** →
+  `odyssey` (componentdock-demo-odyssey.surge.sh; line 286)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-31, iteration 234 — `apps/lantern`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 19:08:32 → 20:08:13 = **59.7 min**
+(vitest `Duration 596.00s`) on the final formatted tree, **ONE
+attempt** — no gate failure this run (Prettier `--write apps/lantern
+openspec/specs/template-lantern` + `--check` clean + the post-prettier
+rebuild (byte-stable: lantern `dist/index.html` **47,353 B**, md5
+`158b1031d1a975eba2a513b52b7b8580`, bundle
+`index.Bg46I4wD.css` **29,301 B** — identical to the census build) +
+the `_lantern_census.mjs` needle census re-run (`CENSUS_IDENTICAL`) +
+the scoped re-run all ran BEFORE the gate; the only post-gate edits are
+markdown — TEMPLATES/README/spec checklist/this file — and no gate
+step reads them).
+
+- `astro check`: **235 app workspaces × 0 errors / 0 warnings / 0
+  hints** (235 `Result` blocks, 235 `- 0 errors` lines, 0 nonzero, 0
+  `error ts(` lines in the whole log; lantern `Result (15 files)`
+  0/0/0 at 19:26:38)
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued straight
+  to build) · `npm run build`: exit 0, **235 apps built** (235
+  `page(s) built`); lantern `dist/index.html` **47,353 B**
+- `npx vitest run`: **1029 files, 5294/5294 passed**, coverage **100%**
+  — 12303/12303 stmts, 4977/4977 branches, 5028/5028 funcs, 11364/11364
+  lines, **890 files fully covered**, "No files with missing
+  coverage"; lantern scoped re-run on the final tree
+  (`npx vitest run apps/lantern --coverage.include='apps/lantern/src/**'`):
+  4 files, **32/32 tests** (data 8 + Header 7 + NewsletterForm 4 +
+  build-output 13), 3 instrumented files **100% ×3** — 74/74 stmts,
+  34/34 branches, 20/20 funcs, 68/68 lines, "No files with missing
+  coverage"
+- TDD red executed before implementation: the two island sources were
+  moved aside and `npx vitest run apps/lantern --coverage.enabled=false`
+  → **2 test files failed** on unresolved `./Header` /
+  `./NewsletterForm` imports (data.test.ts already green, 8/8), then
+  green (4 files, 32/32) once the islands landed. No `astro check` red
+  this run — clean on the first try (15 files 0/0/0) and again after
+  the eslint fix. One `eslint` red during development: `categories`
+  was a `const` used only inside the `Category` type
+  (`@typescript-eslint/no-unused-vars`) — fixed at the root by
+  inlining the union type `Category = 'ART' | … | 'FOOD'`, then 0
+  problems.
+- Extras: openspec **235/0** · prettier clean (app + spec) · needle
+  census (`_lantern_census.mjs`) against the real `dist/` before
+  writing `build-output.test.ts` and re-run after the Prettier pass +
+  rebuild (all counts identical, byte-stable) · provenance sweeps 0
+  `colorlib` / 0 `quitelight` (content + filenames, excl.
+  node_modules/dist/.astro — NO carve-out: 0 occurrences anywhere,
+  asserted by the build-output test's assembled words
+  `['col','or','lib'].join('')` / `['Quit','elight'].join('')` per
+  docs/verification.md) · lockfile registers the workspace (= 2)
+
+**Template (iteration 234):** `apps/lantern` ← ColorLib "Quitelight"
+(the design source; TEMPLATES rows line 283 + 483 + 2293 — THREE
+copies, one demo URL `componentdock-demo-lantern.surge.sh`, ROW-MULTI,
+all three flipped together) ← React reference
+`free-react-templates/apps/lantern`. Spec-first:
+`openspec/specs/template-lantern/spec.md` committed alone (`5174663`,
+**8 requirements / 16 scenarios / 18-item checklist**; `npx openspec
+validate --specs` = **235 passed / 0 failed**) before any
+implementation; checklist ticked 18/18 after the green gate. Port:
+single-page news/blog — static **`Hero.astro`** (`id="home"`, seeded
+1600×900 photo under `bg-black/50`, ART tag + bold h1 + the
+"Continue Reading" outline anchor carrying the shared ButtonLink's
+tailwind-merge result → `#main`, right column `id="hot-news"` with the
+"HOT NEWS" heading and six white mini-cards in a CSS scroll-snap rail
+(`snap-x overflow-x-auto`, 2-per-view `lg:w-[calc(50%-0.5rem)]` — no
+JS)), static **`ArticleGrid.astro`** (`id="article"`, 6 white cards
+`sm:grid-cols-2 xl:grid-cols-3` + `id="trending"` featured split card
+
+- 3 small cards + `id="video"` featured split with a round play overlay
+- 4 play-overlay video cards + `id="load-more"` LOAD MORE outline
+  anchor with the merged class set), static **`Sidebar.astro`** (aside
+  `aria-label="Sidebar"`: `id="story"` TOP STORIES 4×120×120 rows, ad
+  placeholder, NEWEST VIDEO 4 rows with round play buttons, second ad
+  placeholder), static **`Footer.astro`** (`bg-coal`, wordmark → `#home`,
+  blurb, the island mount, bottom bar "Copyright © 2026 All rights
+  reserved · More templates at Component Dock" → componentdock) — and
+  **exactly TWO React islands, both `client:load`: `Header`** (absolute
+  overlay `bg-gradient-to-b from-black/60`: yellow "L" badge wordmark →
+  `#home`, search toggle `Open search` ⇄ `Close search` revealing the
+  `Search here` field, hamburger `lg:hidden` `Open menu` ⇄ `Close menu`
+  opening the unmounting `nav[aria-label="Mobile"]`, desktop
+  `nav[aria-label="Primary"]` Home/Sport/Travel/Beauty/Music/Art/Fashion/
+  Contact with the Sport button `aria-expanded` ⇄ ChevronDown rotate →
+  PAGE 1/PAGE 2 dropdown; Home → `#home`, every other link → `#top`)
+  and **`NewsletterForm`** (`useId` label, `noValidate`, regex email
+  helper — no zod, repo convention — shared `Button` → `role="alert"`
+  `aria-invalid` on bad input, typing clears, valid → `role="status"` +
+  input reset). Tokens `@theme`: brand `#f9b500`, ink `#111111`, coal
+  `#191919`, mist `#f8f8f8`, mist-2 `#f2f2f2`, ash `#aaaaaa`, grey
+  `#cccccc`, lt-black `#888888`, tag accents red `#e14a3d` / blue
+  `#58adee` / green `#36d98a` / indigo `#365b99`, full primary scale
+  (only 500 `#f9b500` / 600 `#e0a400` / 700 `#b48400` survive — the
+  shared Button; bare `--color-primary`, mist-2 and grey drop out as
+  unused), **Google Fonts `<link>` ships Poppins 400/500/600/700**;
+  `@source` registers `packages/ui` → `:where(.dark` ×16;
+  `@custom-variant dark` kept (repo convention); 26 seeded picsum refs
+  (hero + 6 hot news + 6 articles + 2 feature splits + 3 trending + 4
+  videos + 4 stories, all unique), none lazy.
+
+**Anchor normalization (documented deviation):** links with a real
+target keep it — `#main` ×2 (skip link + Continue Reading), `#home` ×3
+(wordmark, Home nav, footer wordmark → the hero `id="home"`),
+`#hot-news` ×6, `#article` ×12, `#trending` ×8, `#video` ×18,
+`#load-more` ×1, `#story` ×4 — each `id` present exactly ×1; the six
+nav-only decorative links (Travel/Beauty/Music/Art/Fashion/Contact —
+Sport is a button, its dropdown items unmount) target the wrapper
+`id="top"` per repo precedent (glyph, journal, sonder). 0
+`href="#"`, 0 `href="/"`. Second: the HOT NEWS "carousel" is plain CSS
+scroll-snap (the reference's swiper has no behaviour the static rail
+lacks), so the hero ships zero JS. Third: the static CTAs ("Continue
+Reading", "LOAD MORE") are plain anchors carrying the shared
+ButtonLink's tailwind-merge output (persona/bullion precedent).
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Lantern — Blog Template`; meta description names the Astro stack (0
+`&amp;` — the font URL ships unescaped); `<html lang="en">`;
+`id="top"` ×1 + `id="main"` ×1 + skip link; landmarks header ×1 /
+main ×1 / footer ×1 / nav ×1 (island Primary — the mobile panel
+unmounts) / section ×2 (hero + Latest articles) / article ×13 (6 grid +
+3 trending + 4 videos) / aside ×1, **h1 ×1** (hero) / h2 ×5 (HOT NEWS +
+2 block headings + 2 sidebar) / h3 ×22 (6 hot news + 6 grid + 2 splits
+
+- 4 stories + 4 newest) / h4 ×7 / h5–h6 ×0, form ×1 / input ×1 /
+  button ×4 (search + hamburger + Sport + SUBSCRIBE), `<ul>` ×3 /
+  `</li>` ×16 / raw `<li` ×20 (16 lis + 4 `<link>` tags share the
+  prefix) / `</p>` ×47 / `<img` ×26 / `<svg` ×54 (51 static — 12 hero +
+  35 grid + 4 sidebar — + 3 island) with `www.w3.org` ×3 (the island
+  lucide glyphs only — static `.astro` svgs ship no xmlns) /
+  `<script>` ×2 + `<style>` ×1
+  (`astro-island,astro-slot,astro-static-slot{display:contents}`); 0
+  `<script src>` / `<link>` ×4 (2 preconnects + font stylesheet +
+  bundled CSS); `localStorage` ×0 / `undefined` ×0; exactly TWO
+  `<astro-island>` `client="load"` ×2 `props="{}"` ×2
+  `{&quot;name&quot;:&quot;Header&quot;}` / `{&quot;name&quot;:&quot;NewsletterForm&quot;}`,
+  `&quot;` ×12, `<!--astro:end-->` ×2, collapsed SSR state
+  (`aria-expanded="false"` ×3 / `"true"` ×0, `Open search` ×1 /
+  `Close search` ×0, `Open menu` ×1 / `Close menu` ×0, `role="dialog"` /
+  `aria-label="Mobile"` ×0, `role="status"` / `role="alert"` ×0 + both
+  messages ×0, `Search here` / `type="search"` ×0, `aria-invalid` /
+  `aria-describedby` ×0, `noValidate` ×1, `aria-current` ×0,
+  `rel="preload"` ×0, `loading="lazy"` ×0 — no island image and no lazy
+  attrs); copy `Lantern` ×5, `HOT NEWS` ×1, `Whats trending` ×1,
+  `Most Popular Videos` ×1, `LOAD MORE` ×1, `TOP STORIES` ×1,
+  `NEWEST VIDEO` ×1, `>SUBSCRIBE<` ×1, `©` ×1 / `&copy;` ×0, `&amp;`
+  ×0; anchors `{#video:18, #article:12, #trending:8, #hot-news:6,
+#top:6, #home:3, #main:2, #story:4, #load-more:1, fonts.googleapis.com:1,
+fonts.gstatic.com:1, font css2 URL:1, componentdock:1}` = 64 total,
+  every hash target id present ×1; exact **17-entry aria-label profile**
+  in document order (Open search, Open menu, Primary, Featured post,
+  Latest articles, 5 grid play labels, Sidebar, Ad, 4 newest play labels,
+  Ad); 26 unique `picsum.photos/seed/lantern-…` refs in document order
+  (hero 1600×900 → hot-1…6 300×150 → article-1…6 400×250 →
+  trending-featured 600×400 → trending-1…3 400×250 → video-featured
+  600×400 → video-1…4 400×250 → story-1…4 120×120), no other image
+  host; fonts `Poppins` ×1 in the stylesheet href; built CSS **29,301 B**
+  carries `--color-brand:#f9b500`, `--color-ink:#111`,
+  `--color-coal:#191919`, `--color-mist:#f8f8f8`, `--color-ash:#aaa`,
+  `--color-lt-black:#888`, `--color-tag-red/blue/green/indigo`, `--font-sans:`
+- `"Poppins"` (assembled `Inter` ×0, `#6366f1` ×0, `#4f46e5` ×0),
+  `--color-primary-500/600/700` + `.bg-primary-600{` ×1 (assembled
+  `--color-primary-50:`/`-900:`/bare `var(--color-primary)` ×0, unused
+  `--color-mist-2`/`--color-grey` ×0), `:where(.dark` ×16,
+  `text-tag-red{` ×1 + `text-tag-green{` ×1, assembled `text-red-600` ×0
+- `animate-pulse` ×0.
+
+**Lesson (lantern):** TWO one-line traps — (1) a `const categories = […]
+as const` whose only consumer is the `type Category = (typeof
+categories)[number]` expression trips
+`@typescript-eslint/no-unused-vars` ("only used as a type") — inline
+the union type instead; (2) raw `<li` in a build-output needle counts
+`<link>` tags too (16 lis + 4 links = 20 here) — count `</li>` for list
+items and keep the raw needle as a combined assertion.
+
+**Commits pushed (origin/main):** `c943b2f` claim (three Quitelight
+rows `[~]`) → `5174663` spec (18-item checklist) → `dfba755` feat (17
+app files + spec Prettier pass + `package-lock.json`) → bookkeeping
+(TEMPLATES three rows `[x]`, README status total 2928 · done 550 ·
+wip 0 · todo 2378, spec checklist 18/18, PIPELINE iteration 234 + this
+gates section).
+
+**Top-3 backlog after this run:** 1. Readit → `vellum` (284), 2.
+Revive → `rekindle` (285), 3. Ruft → `odyssey` (286). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-31, iteration 233 — `apps/sonder`)
 
