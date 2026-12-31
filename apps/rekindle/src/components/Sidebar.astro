@@ -1,0 +1,137 @@
+---
+/**
+ * Six-widget sidebar (`aside aria-label="Sidebar"`): search, Instagram,
+ * Catgories, Popular Posts, Newsletter, Share this post — every box a
+ * `bg-mist p-[50px_30px]` panel. The two static forms ship
+ * `onsubmit="return false"` (the reference only preventDefaults; static
+ * markup cannot — chronicle/jobfield/journal precedent, no client JS).
+ * Static `.astro`, zero JS.
+ */
+import {
+  categoriesTitle,
+  categoryRows,
+  instagramPostLabel,
+  instagramSidebarCount,
+  instagramTitle,
+  newsletterEmailPlaceholder,
+  newsletterTitle,
+  popularPosts,
+  popularTitle,
+  shareTitle,
+  shareWidgetNames,
+  sidebarSearchLabel,
+  sidebarSearchPlaceholder,
+  subscribeLabel,
+} from '../data'
+import SocialIcons from './SocialIcons.astro'
+
+const widget = 'bg-mist p-[50px_30px]'
+const widgetTitle = 'font-serif text-xl font-bold text-ink'
+---
+
+<aside aria-label="Sidebar" class="space-y-8 bg-white pb-16 lg:pb-24">
+  <div class={widget}>
+    <form role="search" onsubmit="return false" class="flex">
+      <input
+        type="text"
+        placeholder={sidebarSearchPlaceholder}
+        aria-label={sidebarSearchPlaceholder}
+        class="h-10 w-4/5 border-0 bg-transparent px-4 text-ink outline-none"
+      />
+      <button
+        type="submit"
+        aria-label={sidebarSearchLabel}
+        class="flex h-10 w-1/5 items-center justify-center bg-white text-ink transition-opacity hover:opacity-80"
+      >
+        <svg
+          aria-hidden="true"
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m21 21-4.34-4.34"></path>
+          <circle cx="11" cy="11" r="8"></circle>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <div class={widget}>
+    <h3 class={widgetTitle}>{instagramTitle}</h3>
+    <ul class="mt-6 grid grid-cols-3 gap-2">
+      {Array.from({ length: instagramSidebarCount }, (_, index) => (
+        <li>
+          <img
+            src={`https://picsum.photos/seed/rekindle-instagram-${index + 1}/200/200`}
+            alt={instagramPostLabel(index)}
+            class="aspect-square w-full object-cover"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class={widget}>
+    <h3 class={widgetTitle}>{categoriesTitle}</h3>
+    <ul class="mt-6 space-y-4">
+      {categoryRows.map((row) => (
+        <li class="flex items-center justify-between bg-white px-5 py-3 text-sm text-muted">
+          <a href="#top" class="transition-colors hover:text-ink">
+            {row.name}
+          </a>
+          <span>{row.count}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class={widget}>
+    <h3 class={widgetTitle}>{popularTitle}</h3>
+    <ul class="mt-6 space-y-5">
+      {popularPosts.map((post) => (
+        <li class="flex gap-4">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/120/120`}
+            alt=""
+            class="h-16 w-16 shrink-0 object-cover"
+          />
+          <div>
+            <h4 class="font-serif text-sm font-semibold leading-snug text-ink">
+              <a href="#blog" class="transition-colors hover:text-ink/70">
+                {post.title}
+              </a>
+            </h4>
+            <p class="mt-1 text-xs text-muted">{post.byline}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class={widget}>
+    <h3 class={widgetTitle}>{newsletterTitle}</h3>
+    <form class={'mt-6'} onsubmit={'return false'}>
+      <input
+        type="email"
+        placeholder={newsletterEmailPlaceholder}
+        aria-label={newsletterEmailPlaceholder}
+        class="w-full border border-black/10 bg-white px-4 py-3 text-ink outline-none placeholder:text-muted"
+      />
+      <button
+        type="submit"
+        class="mt-4 block w-full bg-ink px-5 py-3 text-xs font-medium uppercase tracking-wide text-white transition-opacity hover:opacity-90"
+      >
+        {subscribeLabel}
+      </button>
+    </form>
+  </div>
+
+  <div class={widget}>
+    <h3 class={widgetTitle}>{shareTitle}</h3>
+    <SocialIcons names={shareWidgetNames} class="mt-6 text-ink" />
+  </div>
+</aside>

@@ -43,7 +43,7 @@ ships as static `.astro` markup with zero JS.
   Folder category, `hover:bg-white hover:shadow-[0_20px_30px_rgba(0,35,71,0.1)]`
   over `bg-mist`) and the pagination (prev, pages 01–04 + 09, next —
   square `rounded-none` links), 4/12 column with the `aside
-  aria-label="Sidebar"` (six `bg-mist p-[50px_30px]` widgets: search
+aria-label="Sidebar"` (six `bg-mist p-[50px_30px]` widgets: search
   form, "Instagram" 3×2 thumbnails, "Catgories" five white rows with
   counts, "Popular Posts" four 64px-thumb rows, "Newsletter" form with
   `bg-ink` Subscribe, "Share this post" four brand icons) → black
@@ -112,13 +112,13 @@ ships as static `.astro` markup with zero JS.
 
 ## Design tokens (from the React reference `src/index.css`, measured from the original stylesheet)
 
-| Token      | Value                         | Where                                    |
-| ---------- | ----------------------------- | ---------------------------------------- |
-| Ink        | `#13113a`                    | headings, nav active, buttons, read-more |
-| Muted      | `#706f87`                    | body copy, meta, excerpts                |
-| Mist       | `#f9f9ff`                    | cards + sidebar widgets                  |
-| Font serif | Playfair Display (Google)     | headings, nav, wordmark                  |
-| Font sans  | Open Sans (Google)            | body                                     |
+| Token      | Value                     | Where                                    |
+| ---------- | ------------------------- | ---------------------------------------- |
+| Ink        | `#13113a`                 | headings, nav active, buttons, read-more |
+| Muted      | `#706f87`                 | body copy, meta, excerpts                |
+| Mist       | `#f9f9ff`                 | cards + sidebar widgets                  |
+| Font serif | Playfair Display (Google) | headings, nav, wordmark                  |
+| Font sans  | Open Sans (Google)        | body                                     |
 
 ## Requirements
 
@@ -262,10 +262,10 @@ copyright bar — static `.astro`, zero JS.
 - **GIVEN** the footer is displayed
 - **WHEN** the page loads
 - **THEN** it SHALL show four columns: "About Us" + blurb, "Newsletter"
-  + tagline + the `Email Address` form (arrow submit,
-  `onsubmit="return false"`), "Instragram Feed" + eight
-  `rekindle-feed-<n>` 200×200 thumbnails, and "Follow Us" + "Let us be
-  social" + four brand icons
+  - tagline + the `Email Address` form (arrow submit,
+    `onsubmit="return false"`), "Instragram Feed" + eight
+    `rekindle-feed-<n>` 200×200 thumbnails, and "Follow Us" + "Let us be
+    social" + four brand icons
 - **AND** every internal footer icon link SHALL target `#top`
 
 #### Scenario: Copyright bar

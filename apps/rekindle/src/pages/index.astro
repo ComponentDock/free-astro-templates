@@ -1,0 +1,62 @@
+---
+/**
+ * Page shell — Open Sans + Playfair Display via Google Fonts, the static
+ * document title and the single-page composition. TWO React islands
+ * ship: the sticky Navbar (mobile-menu state) and the Banner slider
+ * (slide state + autoplay). The eight-card post grid, the pagination,
+ * the six sidebar widgets and the footer are static `.astro` with zero
+ * JS.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Banner from '../components/Banner'
+import BlogGrid from '../components/BlogGrid.astro'
+import Pagination from '../components/Pagination.astro'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+import { skipLabel } from '../data'
+
+const title = 'Rekindle — Blog Magazine Template'
+const description =
+  'Rekindle — an editorial blog magazine template with a full-width photo slider, a two-column post grid, sidebar widgets, and a black footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans text-muted">
+      <a
+        href="#main"
+        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+      >
+        {skipLabel}
+      </a>
+      <Navbar client:load />
+      <main id="main">
+        <Banner client:load />
+        <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
+          <div class="lg:col-span-8">
+            <BlogGrid />
+            <Pagination />
+          </div>
+          <div class="lg:col-span-4">
+            <Sidebar />
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

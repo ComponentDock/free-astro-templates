@@ -1,0 +1,59 @@
+---
+/**
+ * Centered pagination (`aria-label="Pagination"`): ArrowLeft, pages
+ * 01–04 + 09, ArrowRight — seven `#blog` anchors with square corners
+ * (`rounded-none`). Static `.astro`, zero JS.
+ */
+import { nextLabel, pageNumbers, paginationLabel, prevLabel } from '../data'
+
+const linkClass =
+  'rounded-none px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-white'
+---
+
+<nav aria-label={paginationLabel} class="bg-white pb-16">
+  <ul class="flex flex-wrap items-center justify-center gap-2">
+    <li>
+      <a href="#blog" aria-label={prevLabel} class={`flex items-center gap-2 ${linkClass}`}>
+        <svg
+          aria-hidden="true"
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </svg>
+        {prevLabel}
+      </a>
+    </li>
+    {pageNumbers.map((page) => (
+      <li>
+        <a href="#blog" aria-label={`Page ${page}`} class={linkClass}>
+          {page}
+        </a>
+      </li>
+    ))}
+    <li>
+      <a href="#blog" aria-label={nextLabel} class={`flex items-center gap-2 ${linkClass}`}>
+        {nextLabel}
+        <svg
+          aria-hidden="true"
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+    </li>
+  </ul>
+</nav>

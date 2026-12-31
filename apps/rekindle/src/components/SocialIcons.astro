@@ -1,0 +1,28 @@
+---
+/**
+ * Static twin of the island `SocialIcons.tsx`: brand-icon links from
+ * the simple-icons paths in `data.ts`, rendered without `xmlns` (Astro
+ * static markup precedent). Serves the sidebar share widget and the
+ * footer Follow Us column.
+ */
+import { socialLinks } from '../data'
+
+interface Props {
+  /** Brand names to render, in display order (subset of `socialLinks`). */
+  names: readonly string[]
+  class?: string
+}
+
+const { names, class: className = '' } = Astro.props
+const links = socialLinks.filter((social) => names.includes(social.name))
+---
+
+<div class={`flex items-center gap-4 ${className}`}>
+  {links.map((social) => (
+    <a href="#top" aria-label={social.label} class="transition-opacity hover:opacity-70">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-5 w-5">
+        <path d={social.path}></path>
+      </svg>
+    </a>
+  ))}
+</div>

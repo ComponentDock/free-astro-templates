@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/* Rekindle palette — measured from the reference stylesheet:
+   ink deep navy #13113a (headings, nav active, buttons, read-more),
+   muted body #706f87 (Open Sans 14px/24px 500), light lavender-grey
+   #f9f9ff (cards + sidebar widgets), footer #000000, card hover shadow
+   0 20px 30px rgba(0,35,71,0.1). No island renders the shared Button
+   (every control is a plain anchor, button or input), so no `@source
+   packages/ui` and no primary scale ship — ink is used directly
+   (vellum/bullion precedent). */
+@theme {
+  --color-ink: #13113a;
+  --color-muted: #706f87;
+  --color-mist: #f9f9ff;
+
+  /* Playfair Display (headings/nav, serif) + Open Sans (body) — Google
+     Fonts via index.astro (the original bundles its own files; DO NOT
+     copy them). */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Class-based dark mode (repo convention, docs/conventions.md). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #706f87;
+  }
+  ::selection {
+    background: #13113a;
+    color: #fff;
+  }
+}

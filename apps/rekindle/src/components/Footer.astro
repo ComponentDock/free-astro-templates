@@ -1,0 +1,92 @@
+---
+/**
+ * Black footer with four columns — About Us, Newsletter (static form
+ * with `onsubmit="return false"`), Instragram Feed ×8, Follow Us — and
+ * the copyright bar carrying the Component Dock credit link. Static
+ * `.astro`, zero JS.
+ */
+import {
+  copyright,
+  credit,
+  followUsNames,
+  followUsTagline,
+  followUsTitle,
+  footerAboutBlurb,
+  footerAboutTitle,
+  footerInstagramCount,
+  footerInstagramTitle,
+  footerNewsletterLabel,
+  footerNewsletterPlaceholder,
+  footerNewsletterTagline,
+  footerNewsletterTitle,
+} from '../data'
+import SocialIcons from './SocialIcons.astro'
+
+const columnTitle = 'font-serif text-lg font-semibold text-white'
+const feedImage = 'aspect-square w-full object-cover'
+---
+
+<footer class="bg-black text-white/70">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-12">
+    <div class="lg:col-span-3">
+      <h2 class={columnTitle}>{footerAboutTitle}</h2>
+      <p class="mt-5 leading-relaxed">{footerAboutBlurb}</p>
+    </div>
+    <div class="lg:col-span-4">
+      <h2 class={columnTitle}>{footerNewsletterTitle}</h2>
+      <p class="mt-5 text-sm">{footerNewsletterTagline}</p>
+      <form onsubmit="return false" class="mt-5 flex">
+        <input
+          type="email"
+          placeholder={footerNewsletterPlaceholder}
+          aria-label={footerNewsletterPlaceholder}
+          class="min-w-0 flex-1 border-0 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/40"
+        />
+        <button
+          type="submit"
+          aria-label={footerNewsletterLabel}
+          class="flex items-center justify-center bg-white px-3 text-ink transition-opacity hover:opacity-80"
+        >
+          <svg
+            aria-hidden="true"
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="lg:col-span-3">
+      <h2 class={columnTitle}>{footerInstagramTitle}</h2>
+      <ul class="mt-5 grid grid-cols-3 gap-2">
+        {Array.from({ length: footerInstagramCount }, (_, index) => (
+          <li>
+            <img
+              src={`https://picsum.photos/seed/rekindle-feed-${index + 1}/200/200`}
+              alt={`Instagram feed image ${index + 1}`}
+              class={feedImage}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="lg:col-span-2">
+      <h2 class={columnTitle}>{followUsTitle}</h2>
+      <p class="mt-5 text-sm">{followUsTagline}</p>
+      <SocialIcons names={followUsNames} class="mt-5 text-white/70" />
+    </div>
+  </div>
+  <div class="border-t border-white/10 px-4 py-6 text-center text-sm text-white/40">
+    {copyright} |{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      {credit}
+    </a>
+  </div>
+</footer>
