@@ -1,0 +1,25 @@
+---
+/** Square page-number links (01–04, 09); the active page is black. */
+import { activePage, paginationLabel, paginationPages } from '../data'
+---
+
+<nav aria-label={paginationLabel} class="mt-12">
+  <ul class="flex gap-1">
+    {paginationPages.map((page) => (
+      <li>
+        <a
+          href="#top"
+          aria-current={page === activePage ? 'page' : undefined}
+          class:list={[
+            'flex h-10 min-w-10 items-center justify-center border px-3 text-sm transition-colors',
+            page === activePage
+              ? 'border-black bg-black text-white'
+              : 'border-line bg-white text-ink hover:bg-soft hover:text-accent',
+          ]}
+        >
+          {page}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

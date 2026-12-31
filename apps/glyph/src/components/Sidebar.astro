@@ -1,0 +1,162 @@
+---
+/** Right-hand sidebar: search, author, popular posts, newsletter island,
+    categories. Static markup, zero JS except the mounted newsletter form:
+    the reference's search submit only preventDefaults, so the form ships
+    with `onsubmit="return false"` (chronicle/jobfield precedent — no
+    client JS ships and submission does not navigate). Widget titles carry
+    the 30×4px accent bar (`.widget_title:before`). */
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from '../components/NewsletterForm'
+import {
+  authorBio,
+  authorName,
+  authorRole,
+  authorSocials,
+  authorWidgetTitle,
+  imgUrl,
+  newsletterTitle,
+  popularPosts,
+  popularPostsTitle,
+  postCategories,
+  postCategoriesTitle,
+  searchFieldLabel,
+  searchPlaceholder,
+  searchSubmitLabel,
+  searchWidgetTitle,
+} from '../data'
+---
+
+<aside aria-label="Sidebar" class="space-y-8">
+  <section aria-labelledby="widget-search" class="border border-line bg-soft p-[30px]">
+    <h3 id="widget-search" class="relative pl-[50px] text-[21px] font-bold text-ink">
+      <span
+        aria-hidden="true"
+        class="absolute left-0 top-1/2 h-1 w-[30px] -translate-y-1/2 bg-accent"
+      ></span>
+      {searchWidgetTitle}
+    </h3>
+    <form role="search" onsubmit="return false" class="relative mt-6">
+      <label for="sidebar-search" class="sr-only">
+        {searchFieldLabel}
+      </label>
+      <input
+        id="sidebar-search"
+        type="search"
+        placeholder={searchPlaceholder}
+        class="h-[50px] w-full rounded-[5px] border border-line bg-white px-4 pr-12 text-sm text-ink placeholder:text-meta focus:border-accent focus:outline-none"
+      />
+      <button
+        type="submit"
+        aria-label={searchSubmitLabel}
+        class="absolute right-0 top-0 flex h-[50px] w-[50px] items-center justify-center text-ink transition-colors hover:text-accent"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <section aria-labelledby="widget-author" class="border border-line bg-soft p-[30px]">
+    <h3 id="widget-author" class="relative pl-[50px] text-[21px] font-bold text-ink">
+      <span
+        aria-hidden="true"
+        class="absolute left-0 top-1/2 h-1 w-[30px] -translate-y-1/2 bg-accent"
+      ></span>
+      {authorWidgetTitle}
+    </h3>
+    <div class="mt-6 text-center">
+      <img
+        src={imgUrl('glyph-author', 150, 150)}
+        alt={authorName}
+        class="mx-auto h-[150px] w-[150px] rounded-full object-cover"
+      />
+      <h4 class="mt-4 text-lg font-bold text-ink">{authorName}</h4>
+      <p class="mt-1 text-xs uppercase tracking-wide text-accent">{authorRole}</p>
+      <p class="mt-3 text-sm leading-relaxed text-body">{authorBio}</p>
+      <div class="mt-4 flex justify-center gap-3">
+        {authorSocials.map((social) => (
+          <BrandIcon name={social.name} label={social.label} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="widget-popular" class="border border-line bg-soft p-[30px]">
+    <h3 id="widget-popular" class="relative pl-[50px] text-[21px] font-bold text-ink">
+      <span
+        aria-hidden="true"
+        class="absolute left-0 top-1/2 h-1 w-[30px] -translate-y-1/2 bg-accent"
+      ></span>
+      {popularPostsTitle}
+    </h3>
+    <ul class="mt-6 space-y-5">
+      {popularPosts.map((post) => (
+        <li class="flex gap-4">
+          <img
+            src={imgUrl(post.seed, 80, 80)}
+            alt=""
+            loading="lazy"
+            class="h-20 w-20 shrink-0 object-cover"
+          />
+          <div>
+            <a
+              href="#top"
+              class="text-sm font-medium leading-snug text-ink transition-colors hover:text-accent"
+            >
+              {post.title}
+            </a>
+            <p class="mt-1 text-xs text-meta">{post.time}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="widget-newsletter" class="border border-line bg-soft p-[30px]">
+    <h3 id="widget-newsletter" class="relative pl-[50px] text-[21px] font-bold text-ink">
+      <span
+        aria-hidden="true"
+        class="absolute left-0 top-1/2 h-1 w-[30px] -translate-y-1/2 bg-accent"
+      ></span>
+      {newsletterTitle}
+    </h3>
+    <p class="mt-5 text-sm text-body">Subscribe to our newsletter for the latest updates.</p>
+    <div class="mt-5">
+      <NewsletterForm client:load variant="sidebar" />
+    </div>
+  </section>
+
+  <section aria-labelledby="widget-categories" class="border border-line bg-soft p-[30px]">
+    <h3 id="widget-categories" class="relative pl-[50px] text-[21px] font-bold text-ink">
+      <span
+        aria-hidden="true"
+        class="absolute left-0 top-1/2 h-1 w-[30px] -translate-y-1/2 bg-accent"
+      ></span>
+      {postCategoriesTitle}
+    </h3>
+    <ul class="mt-6 space-y-3">
+      {postCategories.map((category) => (
+        <li>
+          <a
+            href="#top"
+            class="flex items-center justify-between border-b-2 border-dotted border-[#eeeeee] pb-3 text-sm text-body transition-colors hover:text-accent"
+          >
+            <span>{category.label}</span>
+            <span>{category.count}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</aside>

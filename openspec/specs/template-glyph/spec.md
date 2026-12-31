@@ -38,7 +38,7 @@ sidebar + footer).
   an 8-col content column): nine `blog_style1` cards in
   `md:grid-cols-2 lg:grid-cols-3` — photo on top, white text panel pulled
   `-mt-25` (100px) over it with the soft `0px 10px 20px 0px
-  rgba(153,153,153,0.1)` shadow, light bordered category pill, meta row,
+rgba(153,153,153,0.1)` shadow, light bordered category pill, meta row,
   24px black title (hover → accent), excerpt, "Read More". Pagination:
   square 01–04 + 09 links, active page black/white, `aria-current="page"`.
   Right sidebar (five bordered `#f9f9ff` widget cards, 30px padding, titles
@@ -90,8 +90,8 @@ Glyph lives in `apps/glyph` and uses shared components from `packages/ui`
 
 ## Design tokens
 
-| Token | Value | Evidence in the reference |
-| --- | --- | --- |
+| Token                       | Value     | Evidence in the reference                                                                                                                |
+| --------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Brand (stated in this prep) | `#6f6fff` | measured from the React reference `src/index.css` (extracted from the live sheet) — nav hover, widget bars, button hover, footer accents |
 
 Recorded so the palette is machine-readable: the value above is the accent

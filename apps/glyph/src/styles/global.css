@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* The newsletter islands render the shared Button — register the ui
+   classes as candidates so its utilities compile (repo convention). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (repo convention, docs/conventions.md) — kept
+   because the reference stylesheet declares the same variant. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Glyph palette — measured from the reference stylesheet (see the spec's
+   design-token table):
+   - accent purple-blue #6f6fff — nav hover/active, widget title bars,
+     blog button hover, category/title hovers, footer links + heart
+   - ink #000 (headings, nav, blog titles, active pagination page)
+   - body/meta text #777777 · light fill #f9f9ff (banner bg, grid pill,
+     blog button, widget cards) · borders #e9e9e9 (1px)
+   - footer bg #222222 · footer input bg/border #191919
+   - font: Inconsolata (Google Fonts link in index.astro), body 1.7 */
+@theme {
+  --color-accent: #6f6fff;
+  --color-ink: #000000;
+  --color-body: #777777;
+  --color-meta: #777777;
+  --color-soft: #f9f9ff;
+  --color-line: #e9e9e9;
+  --color-footer: #222222;
+  --color-foot-input: #191919;
+  /* primary scale so shared Button/ButtonLink (bg-primary-600, hover
+     bg-primary-700) render the accent purple-blue */
+  --color-primary: #6f6fff;
+  --color-primary-50: #efefff;
+  --color-primary-100: #e0e0ff;
+  --color-primary-200: #c4c4ff;
+  --color-primary-300: #a3a3ff;
+  --color-primary-400: #8585ff;
+  --color-primary-500: #6f6fff;
+  --color-primary-600: #6f6fff;
+  --color-primary-700: #5a5aef;
+  --color-primary-800: #4747cc;
+  --color-primary-900: #3a3aa6;
+
+  --font-sans: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #777777;
+    font-family: var(--font-sans);
+    line-height: 1.7;
+  }
+}

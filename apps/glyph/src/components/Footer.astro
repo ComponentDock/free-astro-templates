@@ -1,0 +1,96 @@
+---
+/** Dark four-column footer: About, Newsletter (island), Instagram feed,
+    Follow Us — plus the copyright bar with the Component Dock credit.
+    Lucide heart geometry rendered inline. */
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from '../components/NewsletterForm'
+import {
+  footerAboutText,
+  footerAboutTitle,
+  footerCopyright,
+  footerCredit,
+  footerFollowTagline,
+  footerFollowTitle,
+  footerInstagramSeeds,
+  footerInstagramTitle,
+  footerMadeWith,
+  footerNewsletterTagline,
+  footerSocials,
+  imgUrl,
+  newsletterTitle,
+} from '../data'
+
+const footerTitleClasses = 'text-[21px] font-bold text-white'
+const heartPath =
+  'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'
+---
+
+<footer class="bg-footer text-body">
+  <div class="mx-auto max-w-6xl px-4 py-[120px] lg:px-6">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-3">
+        <h3 class={footerTitleClasses}>{footerAboutTitle}</h3>
+        <p class="mt-6 text-sm leading-relaxed">{footerAboutText}</p>
+      </div>
+      <div class="lg:col-span-4">
+        <h3 class={footerTitleClasses}>{newsletterTitle}</h3>
+        <p class="mt-6 text-sm">{footerNewsletterTagline}</p>
+        <div class="mt-6">
+          <NewsletterForm client:load variant="footer" />
+        </div>
+      </div>
+      <div class="lg:col-span-3">
+        <h3 class={footerTitleClasses}>{footerInstagramTitle}</h3>
+        <ul class="mt-6 grid grid-cols-3 gap-1.5">
+          {footerInstagramSeeds.map((seed) => (
+            <li>
+              <img
+                src={imgUrl(seed, 80, 80)}
+                alt=""
+                loading="lazy"
+                class="h-20 w-20 object-cover"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <h3 class={footerTitleClasses}>{footerFollowTitle}</h3>
+        <p class="mt-6 text-sm">{footerFollowTagline}</p>
+        <div class="mt-6 flex gap-3">
+          {footerSocials.map((social) => (
+            <BrandIcon name={social.name} label={social.label} color="muted" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-foot-input">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm sm:flex-row lg:px-6">
+      <p>{footerCopyright}</p>
+      <p>
+        {footerMadeWith}{' '}
+        <svg
+          viewBox="0 0 24 24"
+          class="inline h-4 w-4 text-accent"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d={heartPath}></path>
+        </svg>{' '}
+        <a
+          href="https://www.componentdock.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="text-accent transition-colors hover:text-white"
+        >
+          {footerCredit}
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
