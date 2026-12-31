@@ -1,0 +1,46 @@
+---
+/**
+ * Page shell — Poppins via Google Fonts (the reference's typeface), the
+ * static document title and the white single-page composition. TWO React
+ * islands ship: Navbar (mobile "Menu" burger + link list, client:load) and
+ * Newsletter (email validation → status swap, client:load). The hero,
+ * alternating article rows and footer are static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero.astro'
+import BlogList from '../components/BlogList.astro'
+import Newsletter from '../components/Newsletter'
+import Footer from '../components/Footer.astro'
+
+const title = 'Antler — Blog Template'
+const description =
+  'Antler — a minimalist personal blog template with a giant outlined wordmark, six alternating article rows, a newsletter band and a dark footer. Built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans text-[#212529]">
+      <Navbar client:load />
+      <main>
+        <Hero />
+        <BlogList />
+        <Newsletter client:load />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

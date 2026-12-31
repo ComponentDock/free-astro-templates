@@ -1,0 +1,85 @@
+---
+/**
+ * Six full-width alternating article rows — white with the image on the
+ * LEFT, ink #313b44 with the image on the RIGHT — plus a centered "View
+ * all articles" link (reference: .blog-wrap rows).
+ */
+import { imgUrl, posts, viewAllArticlesLabel } from '../data'
+import Icon from './Icon.astro'
+
+const calendarPaths = [{ d: 'M8 2v3' }, { d: 'M16 2v3' }, { d: 'M3 9h18' }]
+const calendarRects = [{ x: '3', y: '3', width: '18', height: '18', rx: '2' }]
+const userPaths = [{ d: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2' }]
+const userCircles = [{ cx: '12', cy: '7', r: '4' }]
+const commentPaths = [
+  {
+    d: 'M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719',
+  },
+]
+const chevronPaths = [{ d: 'm9 18 6-6-6-6' }]
+---
+
+<section aria-label="Articles" class="bg-white">
+  <div class="mx-auto max-w-7xl px-4 lg:px-6">
+    {posts.map((post, index) => {
+      const dark = index % 2 === 1
+      return (
+        <article
+          class:list={['mb-20 grid overflow-hidden md:grid-cols-2', dark ? 'bg-ink' : 'bg-white']}
+        >
+          <div class:list={['relative', dark && 'md:order-last']}>
+            <img
+              src={imgUrl(post.seed, 800, 600)}
+              alt={post.title}
+              class="h-64 w-full object-cover md:h-full"
+            />
+          </div>
+          <div class:list={['px-4 py-10 md:px-10', dark ? 'text-white/50' : 'text-[#212529]']}>
+            <p class="mb-2.5 text-xs font-medium uppercase tracking-wide text-accent">
+              <Icon paths={calendarPaths} rects={calendarRects} class="mr-1.5 inline h-3.5 w-3.5" />
+              <span class="mr-3">{post.date}</span>
+              <Icon paths={userPaths} circles={userCircles} class="mr-1.5 inline h-3.5 w-3.5" />
+              <span class="mr-3">{post.author}</span>
+              <Icon paths={commentPaths} class="mr-1.5 inline h-3.5 w-3.5" />
+              <span>{post.comments}</span>
+            </p>
+            <h2 class="mb-6 text-3xl font-extrabold leading-tight text-ink md:text-[45px]">
+              <a
+                href="#top"
+                class:list={[
+                  'transition-colors hover:text-accent',
+                  dark ? 'text-white' : 'text-ink',
+                ]}
+              >
+                {post.title}
+              </a>
+            </h2>
+            <div class="flex items-center gap-3">
+              <img
+                src={imgUrl(post.avatar, 60, 60)}
+                alt={post.author}
+                class="h-[60px] w-[60px] rounded-full object-cover"
+              />
+              <div>
+                <h3 class:list={['text-base font-bold', dark ? 'text-white' : 'text-ink']}>
+                  {post.author}
+                </h3>
+                <span class="text-xs uppercase tracking-widest text-accent">{post.role}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      )
+    })}
+
+    <div class="py-10 text-center">
+      <a
+        href="#top"
+        class="inline-flex items-center gap-2 text-2xl font-medium text-ink transition-colors hover:text-accent"
+      >
+        {viewAllArticlesLabel}
+        <Icon paths={chevronPaths} class="h-6 w-6" />
+      </a>
+    </div>
+  </div>
+</section>
