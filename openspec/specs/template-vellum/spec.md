@@ -252,9 +252,14 @@ The app stylesheet SHALL declare the measured palette and font via
 
 - **GIVEN** the app is built
 - **WHEN** the bundled CSS is inspected
-- **THEN** it SHALL carry `--color-brand: #ffd369`, `--color-flare:
-#f200ff`, `--color-ember: #ffba42`, `--color-ink: #000000`,
-  `--color-coal: #343a40`, `--color-cocoa: #3c312e`
+- **THEN** it SHALL carry the used tokens `--color-brand: #ffd369`,
+  `--color-ink: #000000`, `--color-coal: #343a40`, `--color-cocoa:
+#3c312e`
+- **AND** the hero gradient's `--color-flare: #f200ff` /
+  `--color-ember: #ffba42` SHALL be declared in `@theme` (the
+  reference ships them in the hero's inline gradient as literal hex
+  values, so Tailwind drops the unused declarations from the bundle —
+  unused-token drop-out, repo precedent)
 - **AND** it SHALL set `scroll-behavior: smooth`, a white body on
   black text, and the brand-gold `::selection`
 

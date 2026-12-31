@@ -1,0 +1,58 @@
+---
+/**
+ * Full-height hero (`id="top"`, aria-label="Welcome"): seeded photo
+ * under the 45° magenta→amber gradient at 80% opacity, white
+ * subheading + huge headline + paragraph, and the mouse-shaped scroll
+ * anchor → `#blog`. Static `.astro`, zero JS (the bouncing dot is a
+ * CSS animation).
+ */
+import { heroHeadline, heroImageAlt, heroParagraph, heroSubheading, scrollLabel } from '../data'
+---
+
+<section id="top" aria-label="Welcome" class="relative flex min-h-screen items-center">
+  <img
+    src="https://picsum.photos/seed/vellum-hero/1600/900"
+    alt={heroImageAlt}
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 opacity-80"
+    style="background: linear-gradient(45deg, #f200ff 0%, #ffba42 100%)"
+  ></div>
+  <div class="relative mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="text-lg text-white">{heroSubheading}</h2>
+      <h1 class="mt-2 text-5xl font-bold leading-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
+        {heroHeadline}
+      </h1>
+      <p class="mt-6 max-w-xl text-white/90">{heroParagraph}</p>
+    </div>
+  </div>
+  <a
+    href="#blog"
+    aria-label={scrollLabel}
+    class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white"
+  >
+    <span
+      aria-hidden="true"
+      class="mx-auto flex h-20 w-[30px] items-start justify-center rounded-full border-2 border-white/60"
+    >
+      <span class="mt-2 block h-8 w-[14px] animate-bounce rounded-full border border-white/60"></span>
+    </span>
+    <svg
+      aria-hidden="true"
+      class="mx-auto mt-1"
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </a>
+</section>

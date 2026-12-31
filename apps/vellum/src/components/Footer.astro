@@ -1,0 +1,129 @@
+---
+/**
+ * Dark cocoa footer (`#3c312e`): four columns — wordmark → `#top` +
+ * blurb + share icons, "latest News" (2 items), "Information"
+ * (4 links), "Have a Questions?" (address / tel: / mail: with
+ * brand-colored lucide glyphs) — over the copyright bar with the
+ * Component Dock credit link. Static `.astro`, zero JS.
+ */
+import {
+  address,
+  copyright,
+  credit,
+  email,
+  footerBlurb,
+  informationLinks,
+  latestNews,
+  phone,
+  questionsTitle,
+  siteName,
+} from '../data'
+import SocialIcons from './SocialIcons.astro'
+
+const mapPinPaths = [
+  {
+    d: 'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+  },
+]
+const phonePaths = [
+  {
+    d: 'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
+  },
+]
+const mailPaths = [{ d: 'm22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7' }]
+const mailRects = [{ x: '2', y: '4', width: '20', height: '16', rx: '2' }]
+const glyphAttrs = {
+  'aria-hidden': 'true',
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': '2',
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+} as const
+---
+
+<footer class="bg-cocoa text-white/70">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <h2 class="text-xl text-white">
+        <a href="#top">{siteName}.</a>
+      </h2>
+      <p class="mt-4 leading-relaxed">{footerBlurb}</p>
+      <div class="[&_a]:text-white/60 [&_a:hover]:text-brand">
+        <SocialIcons />
+      </div>
+    </div>
+    <div>
+      <h2 class="text-xl text-white">latest News</h2>
+      <ul class="mt-6 space-y-5">
+        {latestNews.map((item) => (
+          <li>
+            <a
+              href="#top"
+              class="font-medium leading-snug text-white/80 transition-colors hover:text-brand"
+            >
+              {item.headline}
+            </a>
+            <p class="mt-1 text-sm text-white/40">{item.meta}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-xl text-white">Information</h2>
+      <ul class="mt-6 space-y-3">
+        {informationLinks.map((link) => (
+          <li>
+            <a href="#top" class="transition-colors hover:text-brand">
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-xl text-white">{questionsTitle}</h2>
+      <ul class="mt-6 space-y-4">
+        <li class="flex items-start gap-3">
+          <svg {...glyphAttrs} class="mt-1 h-5 w-5 shrink-0 text-brand">
+            {mapPinPaths.map((path) => (
+              <path d={path.d} />
+            ))}
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>{address}</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg {...glyphAttrs} class="mt-1 h-5 w-5 shrink-0 text-brand">
+            {phonePaths.map((path) => (
+              <path d={path.d} />
+            ))}
+          </svg>
+          <a href="tel:+239****9210" class="transition-colors hover:text-brand">
+            {phone}
+          </a>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg {...glyphAttrs} class="mt-1 h-5 w-5 shrink-0 text-brand">
+            {mailPaths.map((path) => (
+              <path d={path.d} />
+            ))}
+            {mailRects.map((rect) => (
+              <rect x={rect.x} y={rect.y} width={rect.width} height={rect.height} rx={rect.rx} />
+            ))}
+          </svg>
+          <a href={`mailto:${email}`} class="transition-colors hover:text-brand">
+            {email}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 px-4 py-6 text-center text-sm text-white/40">
+    {copyright} |
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      {credit}
+    </a>
+  </div>
+</footer>

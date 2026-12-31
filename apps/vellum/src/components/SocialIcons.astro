@@ -1,0 +1,31 @@
+---
+/**
+ * Share-icon row: three simple-icons brand paths (Twitter, Facebook,
+ * Instagram). In the article list the row is revealed on card hover at
+ * desktop (`hoverReveal`); in the footer it is always visible and the
+ * wrapper tints it. Static `.astro`, zero JS.
+ */
+import { socialLinks } from '../data'
+
+interface Props {
+  /** Reveal on group-hover (desktop) instead of always visible (footer). */
+  hoverReveal?: boolean
+}
+
+const { hoverReveal = false } = Astro.props
+const tone = hoverReveal ? 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-100'
+---
+
+<div class={`mt-4 flex gap-4 transition-opacity duration-300 ${tone}`}>
+  {socialLinks.map((social) => (
+    <a
+      href="#top"
+      aria-label={social.label}
+      class="text-black/40 transition-colors hover:text-brand"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-5 w-5">
+        <path d={social.path} />
+      </svg>
+    </a>
+  ))}
+</div>

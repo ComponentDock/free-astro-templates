@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+/* Vellum palette — measured from the reference stylesheet:
+   brand gold #FFD369 (active pagination, hover fills, selection,
+   contact glyphs), hero gradient #F200FF → #FFBA42 (45deg, opacity
+   .8), header #343A40 (Bootstrap bg-dark), footer #3C312E
+   (ftco-bg-dark), ink #000 headings, category tags rgba(0,0,0,.2).
+   No island renders the shared Button (every control is a plain
+   anchor), so no `@source packages/ui` and no primary scale ship —
+   brand gold is used directly (bullion precedent). */
+@theme {
+  --color-brand: #ffd369;
+  --color-flare: #f200ff;
+  --color-ember: #ffba42;
+  --color-ink: #000000;
+  --color-coal: #343a40;
+  --color-cocoa: #3c312e;
+
+  /* Poppins (weights 400/500/700) — Google Fonts via index.astro
+     (the original bundles its own font files; DO NOT copy them). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Class-based dark mode (repo convention, docs/conventions.md). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  ::selection {
+    background: #ffd369;
+    color: #000;
+  }
+}
