@@ -1,0 +1,36 @@
+---
+/** Three-column intro row below the hero: an editorial text panel with a
+    radius-0 Read More button and two photo cards with centered black
+    category boxes that fill the accent indigo on hover. Static markup. */
+import { imgUrl, introCategories, introTag, introText, introTitle, readMoreLabel } from '../data'
+
+const buttonClasses =
+  'mt-8 inline-flex h-[60px] min-w-[175px] items-center justify-center rounded-none border border-line bg-white text-[14px] font-semibold uppercase tracking-[3px] text-ink shadow-[0_0_30px_rgba(0,0,0,0.1)] transition-colors hover:border-accent hover:bg-accent hover:text-white'
+---
+
+<section aria-label="Magazine intro" class="mx-auto max-w-6xl px-4 lg:px-6">
+  <div class="grid items-center gap-10 lg:grid-cols-3">
+    <div>
+      <div aria-hidden="true" class="mb-5 h-[2px] w-[26px] bg-[#c8c8c8]"></div>
+      <p class="text-[11px] font-semibold uppercase tracking-[3px] text-tag">{introTag}</p>
+      <h2 class="mt-3 text-2xl font-bold text-ink">{introTitle}</h2>
+      <p class="mt-4 leading-[2] text-body">{introText}</p>
+      <button type="button" class={buttonClasses}>
+        {readMoreLabel}
+      </button>
+    </div>
+    {introCategories.map((category) => (
+      <div class="relative overflow-hidden">
+        <img
+          src={imgUrl(category.seed, 600, 500)}
+          alt=""
+          loading="lazy"
+          class="h-[420px] w-full object-cover"
+        />
+        <div class="absolute top-1/2 left-1/2 flex h-[156px] w-[226px] -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-ink px-4 text-center text-[10px] font-semibold uppercase tracking-[3px] text-white transition-colors hover:bg-accent">
+          {category.title}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

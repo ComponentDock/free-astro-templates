@@ -1,0 +1,91 @@
+---
+/** Right-hand magazine sidebar: underline search, newsletter island,
+    advertisement placeholder, latest posts, and tag chips. Static markup
+    except the NewsletterForm island. */
+import NewsletterForm from './NewsletterForm'
+import {
+  advertisementSeed,
+  advertisementTitle,
+  imgUrl,
+  latestPosts,
+  latestPostsTitle,
+  sidebarSearchLabel,
+  sidebarSearchPlaceholder,
+  subscribeTitle,
+  tags,
+  tagsTitle,
+} from '../data'
+
+const widgetTitleClasses = 'mb-[30px] text-[18px] font-bold text-ink'
+---
+
+<aside aria-label="Sidebar">
+  <div class="space-y-[60px]">
+    <section aria-label={sidebarSearchLabel}>
+      <form role="search" onsubmit="return false" class="border-b border-search">
+        <label for="sidebar-search" class="sr-only">
+          {sidebarSearchLabel}
+        </label>
+        <input
+          id="sidebar-search"
+          type="search"
+          placeholder={sidebarSearchPlaceholder}
+          class="w-full pb-2 text-[13px] italic text-ink placeholder:text-search focus:border-b-ink focus:outline-none"
+        />
+        <button type="submit" class="hidden">
+          Search
+        </button>
+      </form>
+    </section>
+
+    <section aria-label={subscribeTitle}>
+      <h3 class={widgetTitleClasses}>{subscribeTitle}</h3>
+      <NewsletterForm client:load variant="sidebar" />
+    </section>
+
+    <section aria-label={advertisementTitle}>
+      <h3 class={widgetTitleClasses}>{advertisementTitle}</h3>
+      <img src={imgUrl(advertisementSeed, 300, 250)} alt="" loading="lazy" class="w-full" />
+    </section>
+
+    <section aria-label={latestPostsTitle}>
+      <h3 class={widgetTitleClasses}>{latestPostsTitle}</h3>
+      <ul class="space-y-5">
+        {latestPosts.map((post) => (
+          <li class="flex gap-4">
+            <img
+              src={imgUrl(post.seed, 115, 115)}
+              alt=""
+              loading="lazy"
+              class="h-[115px] w-[115px] shrink-0 object-cover"
+            />
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[3px] text-tag">{post.tag}</p>
+              <a
+                href="#top"
+                class="mt-1 block text-[16px] leading-snug font-bold text-ink transition-colors hover:text-accent"
+              >
+                {post.title}
+              </a>
+              <p class="mt-1 text-[11px] text-meta">{post.date}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-label={tagsTitle}>
+      <h3 class={widgetTitleClasses}>{tagsTitle}</h3>
+      <div class="flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <a
+            href="#top"
+            class="flex h-[45px] items-center border border-chip px-[35px] text-[12px] text-ink transition-colors hover:bg-accent hover:text-white"
+          >
+            {tag}
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</aside>

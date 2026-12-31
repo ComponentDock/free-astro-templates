@@ -31,38 +31,38 @@ carousel.
   Journal!" / "Hello Earth!" / "Hello Component Dock!") + six social
   icons right (Pinterest, Facebook, Twitter, Dribbble, Behance,
   Linkedin); (2) centered logo area — bold uppercase "Journal" wordmark
-  + "Lifestyle Blog" subtitle over a `#e1e1e1` hairline; (3) black nav
-  bar (sticky: white bg + `0 5px 15px rgba(0,0,0,0.15)` shadow, height
-  100→70px) — "Subscribe" button left (`#0d0d0d`, opens the newsletter
-  modal), uppercase menu Home / Pages (dropdown: Home, About Us, Single
-  Post, Contact, Coming Soon) / Catagory (two-level dropdown: Lifestyle →
-  Fashion, Travel; Music → Rock, Jazz) / About Us / Megamenu (four
-  columns "Headline 1–4", five items each) / Contact, expanding search
-  input ("Search something...") right, hamburger → `role="dialog"` mobile
-  menu (every link + expandable sections + socials); (4) hero
-  owl-carousel → three photo slides (670px), each with a black
-  "lifestyle" pill + 40px uppercase headline on a black bar, prev/next
-  arrows at 7% (`#cbcbcb` → `#0d0d0d`), auto-advance 4000ms; (5)
-  magazine intro row — 26×2px grey line + "Lifestyle" tag + "Welcome to
-  this Lifestyle blog" + paragraph + radius-0 `Read More` button, then two
-  photo cards with centered black 226×156 category boxes ("Lifestyle
-  posts" / "latest posts", hover → accent); (6) blog list — five posts,
-  alternating image-left/right (the third full-width: image top, content
-  below), each with an absolute white date box (1px `#787878` border,
-  24px numeral + 11px month), line + tag + 24px headline (hover →
-  accent) + excerpt + "By james smith · 3 comments" meta, then a
-  centered `Read More` load-more button; (7) right sidebar — underline
-  search (`role="search"`, focus border black), "Subscribe to my
-  newsletter" (email + Subscribe island), "Advertisement" placeholder,
-  "Latest Posts" (four 115px thumb rows), "Tags" (eight chips, 1px
-  `#c5c5c5`, hover → accent fill/white text); (8) instagram strip —
-  top border `#dcdcdc`, "Follow us @ Instagram" title, seven square
-  photos in a translating carousel (4 visible, prev/next, auto-advance
-  5000ms) with an indigo hover overlay + instagram glyph; (9) centered
-  footer — uppercase nav (Home / About Us / Lifestyle / Travel / Music /
-  Contact), six social icons, copyright line with inline heart +
-  Component Dock credit link; (10) newsletter modal from the nav button
-  (title + blurb + form + red 30×30 close button).
+  - "Lifestyle Blog" subtitle over a `#e1e1e1` hairline; (3) black nav
+    bar (sticky: white bg + `0 5px 15px rgba(0,0,0,0.15)` shadow, height
+    100→70px) — "Subscribe" button left (`#0d0d0d`, opens the newsletter
+    modal), uppercase menu Home / Pages (dropdown: Home, About Us, Single
+    Post, Contact, Coming Soon) / Catagory (two-level dropdown: Lifestyle →
+    Fashion, Travel; Music → Rock, Jazz) / About Us / Megamenu (four
+    columns "Headline 1–4", five items each) / Contact, expanding search
+    input ("Search something...") right, hamburger → `role="dialog"` mobile
+    menu (every link + expandable sections + socials); (4) hero
+    owl-carousel → three photo slides (670px), each with a black
+    "lifestyle" pill + 40px uppercase headline on a black bar, prev/next
+    arrows at 7% (`#cbcbcb` → `#0d0d0d`), auto-advance 4000ms; (5)
+    magazine intro row — 26×2px grey line + "Lifestyle" tag + "Welcome to
+    this Lifestyle blog" + paragraph + radius-0 `Read More` button, then two
+    photo cards with centered black 226×156 category boxes ("Lifestyle
+    posts" / "latest posts", hover → accent); (6) blog list — five posts,
+    alternating image-left/right (the third full-width: image top, content
+    below), each with an absolute white date box (1px `#787878` border,
+    24px numeral + 11px month), line + tag + 24px headline (hover →
+    accent) + excerpt + "By james smith · 3 comments" meta, then a
+    centered `Read More` load-more button; (7) right sidebar — underline
+    search (`role="search"`, focus border black), "Subscribe to my
+    newsletter" (email + Subscribe island), "Advertisement" placeholder,
+    "Latest Posts" (four 115px thumb rows), "Tags" (eight chips, 1px
+    `#c5c5c5`, hover → accent fill/white text); (8) instagram strip —
+    top border `#dcdcdc`, "Follow us @ Instagram" title, seven square
+    photos in a translating carousel (4 visible, prev/next, auto-advance
+    5000ms) with an indigo hover overlay + instagram glyph; (9) centered
+    footer — uppercase nav (Home / About Us / Lifestyle / Travel / Music /
+    Contact), six social icons, copyright line with inline heart +
+    Component Dock credit link; (10) newsletter modal from the nav button
+    (title + blurb + form + red 30×30 close button).
 - **Design tokens (from the React reference `src/index.css`, measured from
   the original stylesheet):** accent **`#30336b`** deep indigo (button
   hover fills, category boxes, tag chips, headline hovers, ticker link
@@ -93,8 +93,8 @@ carousel.
   `id="top"`); site name "Journal" replaces the source's logo word.
 - **Structure (1:1, section order):** top bar island → logo area → nav
   island (with modal) → hero island → magazine intro (static) → blog list
-  + sidebar row (static, newsletter island inside the sidebar) → instagram
-  island → footer (static, Component Dock credit).
+  - sidebar row (static, newsletter island inside the sidebar) → instagram
+    island → footer (static, Component Dock credit).
 - **Component Dock attribution:** the source's own credit line ("…made
   with ♥ by …") is recreated with the Component Dock credit (link to
   https://www.componentdock.com/) — chrome, not source copy.
@@ -104,9 +104,9 @@ Journal lives in `apps/journal` and uses shared components from
 
 ## Design tokens
 
-| Token                       | Value      | Evidence in the reference                                                                                                                 |
-| --------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Brand (stated in this prep) | `#30336b`  | measured from the React reference `src/index.css` (extracted from the live sheet) — button hover fills, category boxes, chips, hovers, overlay |
+| Token                       | Value     | Evidence in the reference                                                                                                                      |
+| --------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brand (stated in this prep) | `#30336b` | measured from the React reference `src/index.css` (extracted from the live sheet) — button hover fills, category boxes, chips, hovers, overlay |
 
 Recorded so the palette is machine-readable: the value above is the
 accent the reference port ships in `@theme`, and the same value is
@@ -449,48 +449,48 @@ line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes for this spec
-- [ ] App typechecks (`npx astro check` clean for `apps/journal`)
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for
+- [x] `npm run spec:validate` passes for this spec
+- [x] App typechecks (`npx astro check` clean for `apps/journal`)
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for
       the app's instrumented source (islands + data; `.astro` files are
       excluded from the coverage tool and verified by the build-output
       test)
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/journal`)
-- [ ] Section order matches the reference 1:1 (top bar → logo → nav →
+- [x] Build succeeds (`npm run build -w @free-astro-templates/journal`)
+- [x] Section order matches the reference 1:1 (top bar → logo → nav →
       hero → magazine intro → blog list + sidebar → instagram → footer)
-- [ ] Design tokens from the reference used in `@theme` (accent #30336b,
+- [x] Design tokens from the reference used in `@theme` (accent #30336b,
       ink #000, nearblack #0d0d0d, body #4f4d4d, meta #878787, tag
       #a1a1a1, line #dcdcdc, hairline #e1e1e1, chip #c5c5c5, input
       #787878, search #bbbec1, primary scale for the shared Button,
       Open Sans font)
-- [ ] TopBar island: "Breaking News" pill, five rotating headlines
+- [x] TopBar island: "Breaking News" pill, five rotating headlines
       (3000ms), six socials
-- [ ] Navbar island: wordmark + tagline, Subscribe → modal, Home
+- [x] Navbar island: wordmark + tagline, Subscribe → modal, Home
       `aria-current`, Pages/Catagory/Megamenu dropdowns (aria-expanded /
       aria-haspopup), expanding search, sticky white bar on scroll,
       hamburger → dialog with expandable sections
-- [ ] Hero island: lifestyle pill + 40px headline on a black bar, three
+- [x] Hero island: lifestyle pill + 40px headline on a black bar, three
       photo slides, prev/next wrap, 4000ms autoplay, timer cleared on
       unmount
-- [ ] Static bands: magazine intro (line/tag/title/button + two category
+- [x] Static bands: magazine intro (line/tag/title/button + two category
       boxes), five-post alternating list with date boxes + full-width
       third post, sidebar (search, newsletter island, ad, latest posts,
       tags), footer (nav + socials + heart credit)
-- [ ] Newsletter island: validation → alert/status, input cleared,
+- [x] Newsletter island: validation → alert/status, input cleared,
       widget (40px) + modal (60px) variants
-- [ ] Instagram island: seven squares, 4 visible, prev/next + 5000ms
+- [x] Instagram island: seven squares, 4 visible, prev/next + 5000ms
       autoplay, indigo hover overlay
-- [ ] Placeholder images are seeded picsum (no copied assets); icons from
+- [x] Placeholder images are seeded picsum (no copied assets); icons from
       lucide-react (islands) / inline SVG (static bands); Open Sans via
       ONE Google Fonts link
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       islands collapsed, image seeds, anchor targets, and the Component
       Dock footer link
-- [ ] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on line
+- [x] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on line
       280 "Original")
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the
       commit
