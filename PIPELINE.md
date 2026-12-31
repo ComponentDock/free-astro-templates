@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 227 (2026-12-31). Iteration 0 = bootstrap (reference port
+- **Iteration:** 229 (2026-12-31). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -114,16 +114,190 @@
   `apps/ochre`; iteration 223 = `apps/lede`; iteration 224 =
   `apps/newsprint`; iteration 225 = `apps/newswire`; iteration 226 =
   `apps/tidbit`; iteration 227 =
-  `apps/antler`; iteration 228 = `apps/bullion`.
-- **Current template:** `apps/bullion` — DONE and marked `[x]` in
-  TEMPLATES.md (Newsbit rows line 277 + line 2289 — ROW-MULTI by demo
-  URL `componentdock-demo-bullion.surge.sh`, both flipped together).
-- **Next up (first `- [ ]`s):** 1. **Newsflex** →
-  `bulletin` (componentdock-demo-bulletin.surge.sh; line 278), 2.
-  **Opium** → `glyph` (componentdock-demo-glyph.surge.sh; line 279), 3. **Original** → `journal`
-  (componentdock-demo-journal.surge.sh; line 280)
+  `apps/antler`; iteration 228 = `apps/bullion`; iteration 229 =
+  `apps/bulletin`.
+- **Current template:** `apps/bulletin` — DONE and marked `[x]` in
+  TEMPLATES.md (Newsflex rows line 278 + line 2290 — ROW-MULTI by demo
+  URL `componentdock-demo-bulletin.surge.sh`, both flipped together).
+- **Next up (first `- [ ]`s):** 1. **Opium** →
+  `glyph` (componentdock-demo-glyph.surge.sh; line 279), 2.
+  **Original** → `journal` (componentdock-demo-journal.surge.sh;
+  line 280), 3. **Personal Wordpress Themes** →
+  `persona` (componentdock-demo-persona.surge.sh; line 281)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-31, iteration 229 — `apps/bulletin`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 05:47:37 → 06:55:36 = **68.0 min**
+(vitest `Duration 855.86s`) on the final formatted tree, **ONE attempt**
+— no gate failure this run (Prettier `--write apps/bulletin
+openspec/specs/template-bulletin` + the post-prettier rebuild — the
+footer copyright gained its `{' '}` spacing, the two-tone wordmark still
+ships as adjacent spans — + the `_bulletin_census*.mjs` needle censuses
+against the real `dist/` all ran BEFORE the gate; the only post-gate
+edits are markdown — TEMPLATES/README/spec checklist/this file — and no
+gate step reads them).
+
+- `astro check`: **230 app workspaces × 0 errors / 0 warnings / 0
+  hints** (230 `Result` blocks, 230 `- 0 errors` / 230 `- 0 warnings` /
+  230 `- 0 hints` lines in the whole log; bulletin `Result (26 files)`
+  0/0/0 at 05:50:45)
+- `eslint .`: exit 0 (no `problems` line; the chain continued straight
+  to build) · `npm run build`: exit 0, **230 apps built** (230
+  `page(s) built`); bulletin `dist/index.html` **39,755 B**
+- `npx vitest run`: **1001 files, 5101/5101 passed**, coverage **100%**
+  — 11776/11776 stmts, 4773/4773 branches, 4862/4862 funcs, 10873/10873
+  lines, **863 files fully covered**, "No files with missing coverage";
+  bulletin scoped re-run on the final tree
+  (`npx vitest run apps/bulletin --coverage.include='apps/bulletin/src/**'`):
+  6 files, **31/31 tests** (data 10 + Navbar 4 + Hero 3 + NewsTabs 2 +
+  NewsletterForm 4 + build-output 8), 7 instrumented files 100% ×4 —
+  87/87 stmts, 35/35 branches, 32/32 funcs, 80/80 lines
+- TDD red executed before implementation: `npx vitest run apps/bulletin
+--coverage.enabled=false` → **4 test files failed** on unresolved
+  `./Navbar` / `./Hero` / `./NewsTabs` / `./NewsletterForm` imports
+  (data.test.ts already green, 10/10), then green (6 files, 31/31)
+  after the port. No `astro check` red this run — clean twice (25 files
+  0/0/0 after the components + tests, 26 files 0/0/0 after Prettier).
+- Extras: openspec **230/0** · prettier clean (app + spec) · needle
+  census (`_bulletin_census*.mjs`) against the real `dist/` re-run after
+  the Prettier pass + rebuild (byte-stable) · provenance sweeps 0
+  `colorlib` / 0 `newsflex` / 0 `newsbox` (content + filenames, excl.
+  node_modules/dist/.astro — NO carve-out: 0 occurrences anywhere,
+  asserted by the build-output test assembled words
+  `['col','or','lib'].join('')` / `['News','flex'].join('')` /
+  `['news','box'].join('')` per docs/verification.md) · lockfile
+  registers the workspace (= 2)
+
+**Template (iteration 229):** `apps/bulletin` ← ColorLib "Newsflex"
+(the design source; TEMPLATES rows line 278 + line 2290 — TWO copies,
+one demo URL `componentdock-demo-bulletin.surge.sh`, ROW-MULTI, both
+flipped together) ← React reference `free-react-templates/apps/bulletin`.
+Spec-first: `openspec/specs/template-bulletin/spec.md` committed alone
+(`f0a734a`, **12 requirements / 18 scenarios / 19-item checklist**;
+`npx openspec validate --specs` = **230 passed / 0 failed**) before any
+implementation; the checklist was ticked 19/19 after the green gate.
+Port: news magazine — static **`Ticker.astro`** (light `#f0f4f8` strip,
+solid-accent "Trending" box, the five headlines rendered twice in an
+`animate-ticker` 40s marquee → `#news`), **`VideoSection.astro`**
+(`id="video"` band: `bg-ink` photo under `bg-black/60`, 63px accent play
+circle → `#featured-video` with inline Play geometry, date + white h2
+"Traffic Problems in Time Square", six cards under the 2px accent top
+border with accent play-circle overlays), **`TopNews.astro`** (six
+`PostCard.astro` in `md:grid-cols-2 lg:grid-cols-3` `py-[100px]`),
+**`BigAdd.astro`** (`h-28` "YOUR AD HERE", `pb-[100px]`), **`Sidebar.astro`**
+(the NewsletterForm island + `h-64` ADVERTISEMENT box), **`Footer.astro`**
+(two-tone wordmark over the 2px hairline → `#top`, footer nav → `#top`,
+six socials `id="social"`, pale copyright bar "Copyright © 2026 All
+rights reserved | This template is made with ♥ by Component Dock" with
+the inline lucide heart) plus the static twins **`PostCard.astro` /
+`ThumbRow.astro`** (120×120 thumb rows) / **`BrandIcon.astro`** (6
+simple-icons glyphs) — and **exactly FOUR React islands, all
+`client:load`: `Navbar`** (two-tone wordmark, International + Pages
+dropdowns `aria-expanded`/`aria-haspopup` with their megamenus, teal
+"YOUR ADD HERE" ad, `lg:hidden` hamburger "Open menu" ⇄ "Close menu" →
+`nav[aria-label="Mobile"]` that unmounts and closes on link click, "Browse
+<item>" for childless items) · **`Hero`** (2 slides × [1 large + 2
+stacked] posts, bottom-up gradient captions, 5000 ms autoplay,
+circular prev/next wrapping at both ends) · **`NewsTabs`** (tablist
+LATEST/POPULAR/INTERNATIONAL/LOCAL — active `border-b-2 border-accent`
+— over 2 `PostCard` + 6 `ThumbRow` React twins; the pane swap unmounts
+the previous category) · **`NewsletterForm`** (54px `#d4dfe3` italic
+centered input + the shared `Button` "Subscribe", regex validation →
+`role="alert"`/`role="status"` swap, input cleared, error cleared on
+typing). Tokens `@theme`: accent `#ef1b48`, mist `#f0f4f8`, ink
+`#232323`, inklight `#404040`, meta `#636363`, ash `#8a8a8a`, pale
+`#a9a9a9`, hairline `#d6dfe2`, field `#d4dfe3`, full primary scale
+redeclared after the shared tokens import (only 500 `#f13562` / 600
+`#ef1b48` / 700 `#c8143b` survive — the shared Button's fill/hover/ring;
+bare `--color-primary` unused → dropped), Raleway 300–900 via ONE Google
+Fonts link, body 14px / 1.7; `@source` registers `packages/ui` (the
+NewsletterForm island's Button → `:where(.dark` ×16 from the ui
+candidates); `@custom-variant dark` kept (repo convention); the marquee
+`@keyframes ticker-scroll` ships in the app stylesheet; 24 seeded picsum
+refs.
+
+**Anchor normalization (documented deviation):** the React reference
+links `#top/#news/#story/#featured-video/#video/#social` with NO matching
+ids (all dead there). The port keeps every href and adds the targets:
+wrapper `id="top"`, the news column `id="news"`, the hero island section
+`id="story"`, the video band `id="video"` + its inner overlay
+`id="featured-video"`, the footer social list `id="social"` — 0
+`href="#"`, 0 `href="/"`, all 6 targets present ×1. Second deviation:
+zod → the repo's regex email helper (no zod dependency here; tidbit/
+bullion precedent), behaviour identical. Third: the footer copyright's
+`{' '}` expressions (Astro strips whitespace-only lines between tags, so
+the JSX spaces around the heart are re-added explicitly).
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Bulletin — News Magazine Template`; the meta description names the Astro
+stack (0 `&amp;` anywhere in the export); `<html lang="en">`;
+`id="top"` ×1; landmarks header ×1 / main ×1 / footer ×1 / nav ×2
+(island Main + Footer — the mobile menu unmounts) / section ×4 / article
+×8 (2 latest-pane + 6 top-news) / aside ×1, **h1 ×0** / h2 ×2 / h3 ×17 /
+h4 ×1 / h5 ×6 / h6 ×0, form ×1 / input ×1 / button ×10 (2 dropdown
+triggers + hamburger + 2 carousel arrows + 4 tabs + submit), `<ul>` ×4 /
+`<li` ×39 (24 lis + 15 `<link`) / `</li>` ×24 / `</p>` ×39,
+`<script>` ×2 + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`) + 0
+`<script src>`, `<link>` ×15 (4 head + 11 island image preloads);
+`localStorage` ×0 / `undefined` ×0; exactly FOUR `<astro-island>`
+`client="load"` `props="{}"` opts `{"name":"Navbar"|"Hero"|
+"NewsTabs"|"NewsletterForm"}` ×1 each with collapsed SSR state
+(`aria-expanded="false"` ×3, `aria-haspopup` ×2, `Open menu` ×1 /
+`Close menu` ×0, `aria-label="Mobile"` ×0, `United Kingdom` ×0 /
+`Browse ` ×0 — submenus and mobile list unmount, `role="tablist"` ×1,
+`role="tab"` ×4 with `aria-selected="true"` ×1 / `"false"` ×3,
+`role="tabpanel"` ×1, `aria-controls="pane-latest"` ×1, `Previous
+slide` ×1 / `Next slide` ×1, `role="status"`/`role="alert"` ×0 + both
+messages ×0, `aria-current` ×0, `aria-label="Subscribe"` ×0 (the submit
+is text-labelled), `noValidate` ×1, `text-red-600` ×0 (assembled),
+`rel="preload"` ×11 / `loading="lazy"` ×0, `<!--astro:end-->` ×4,
+`&quot;` ×24); seeds in document order = the two islands' 11 preloads
+(hero-1…3, latest-1…8) then their 11 `<img>`s + video-bg + video-1…6 +
+top-1…6 (35 refs / 24 unique; `<img>` ×24, `alt="` ×24 — all empty);
+anchors `{#story:17, #news:13, #top:5, #video:6, #social:6,
+#featured-video:1}` (48 total, every target id present ×1, 0
+`href="#"` / 0 `href="/"`) with the exact **20-entry aria-label profile**
+in document order (Main, Open menu, Breaking news headlines, Featured
+stories, 3 hero titles, Previous/Next slide, All the news, Featured
+video, Play featured video, Top news, Footer, 6 footer socials);
+geometry **19 `<svg>` / 19 `viewBox="0 0 24 24"` / 5 `xmlns`** (the
+island lucide glyphs only — static `.astro` svgs ship no xmlns) / 13
+`fill="none"` + `stroke-width="2"` + `stroke-linecap="round"` (8 static
+— 7 play glyphs + the heart — + 5 island) / 6 `fill="currentColor"`
+brand marks / 21 `<path>` (14 static + 7 island) / 0 `<circle>`,
+`<rect>`, `<line>`, `aria-hidden="true"` ×23 (19 svgs + 3 hero gradient
+scrims + the video overlay); entities `&amp;` ×0, `&#39;` ×0,
+`&quot;` ×24, `<!-- -->` ×0 (static markup only), `—` ×4 (title +
+description + the doubled ticker headline), `©` ×1 / `&copy;` ×0;
+external hosts exactly fonts.googleapis.com (×2), fonts.gstatic.com (×1),
+www.w3.org (×5), picsum.photos (×35), www.componentdock.com (×1); built
+CSS **28,054 B** carries `--color-accent:#ef1b48`, `--color-mist:#f0f4f8`,
+`--color-ink:#232323`, `--color-inklight:#404040`, `--color-meta:#636363`,
+`--color-ash:#8a8a8a`, `--color-pale:#a9a9a9`,
+`--color-hairline:#d6dfe2`, `--color-field:#d4dfe3`,
+`--font-sans:"Raleway"`, `--color-primary-500/600/700` (3 declarations +
+3 var() references = 6, from the shared Button), bare `--color-primary:`
+×0 + `--color-primary-50:`/`-900:` ×0 + `var(--color-primary)` ×0 (all
+assembled needles), `bg-primary-600` ×1 (the Button rule), `:where(.dark`
+×16 (ui source candidates), `#6366f1` ×0, `#4f46e5` ×0, `Inter` ×0,
+`animate-ticker` ×1 + `ticker-scroll` ×2 (keyframes + animation),
+`fill:currentColor` ×1 (the play glyphs), `animate-pulse` ×0 (assembled).
+
+**Commits pushed (origin/main):** `e29d13e` claim (both Newsflex rows
+`[~]`) → `f0a734a` spec (19-item checklist) → `6a2332e` feat (30 files
+
+- `package-lock.json`) → bookkeeping (TEMPLATES rows 278 + 2290 `[x]`,
+  README status total 2928 · done 534 · wip 0 · todo 2394, spec
+  checklist 19/19, PIPELINE current state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Opium → `glyph` (279), 2. Original →
+`journal` (280), 3. Personal Wordpress Themes → `persona` (281). Open
+decisions unchanged: Astro demo deploy target undecided; `AGENTS.md`
+still blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-31, iteration 228 — `apps/bullion`)
 

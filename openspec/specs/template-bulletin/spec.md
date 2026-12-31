@@ -343,42 +343,42 @@ line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes for this spec
-- [ ] App typechecks (`npx astro check` clean for `apps/bulletin`)
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for the
+- [x] `npm run spec:validate` passes for this spec
+- [x] App typechecks (`npx astro check` clean for `apps/bulletin`)
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for the
       app's instrumented source (islands + data; `.astro` files are excluded
       from the coverage tool and verified by the build-output test)
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/bulletin`)
-- [ ] Section order matches the reference 1:1 (header → ticker → hero →
+- [x] Build succeeds (`npm run build -w @free-astro-templates/bulletin`)
+- [x] Section order matches the reference 1:1 (header → ticker → hero →
       news row [tabs | sidebar] → video band → top news → big add → footer)
-- [ ] Design tokens from the reference used in `@theme` (accent #ef1b48,
+- [x] Design tokens from the reference used in `@theme` (accent #ef1b48,
       mist #f0f4f8, ink #232323, inklight #404040, meta #636363, ash
       #8a8a8a, pale #a9a9a9, hairline #d6dfe2, field #d4dfe3, full primary
       scale for the shared Button, Raleway font)
-- [ ] Navbar island: two-tone wordmark, two dropdowns
+- [x] Navbar island: two-tone wordmark, two dropdowns
       (aria-expanded/aria-haspopup), header ad, hamburger with a mobile
       menu that closes on link click
-- [ ] Ticker: accent "Trending" box + marquee (headline list doubled,
+- [x] Ticker: accent "Trending" box + marquee (headline list doubled,
       40s linear infinite)
-- [ ] Hero island: 1 large + 2 stacked posts per slide, prev/next wrap,
+- [x] Hero island: 1 large + 2 stacked posts per slide, prev/next wrap,
       5s autoplay
-- [ ] NewsTabs island: four tabs (LATEST active), pane swap, active tab
+- [x] NewsTabs island: four tabs (LATEST active), pane swap, active tab
       accent underline; sidebar newsletter island + ADVERTISEMENT box
-- [ ] Video band: 63px accent play circle, darkened background, six cards
+- [x] Video band: 63px accent play circle, darkened background, six cards
       under a 2px accent border
-- [ ] Top news: six cards 3-per-row; big add placeholder with 100px
+- [x] Top news: six cards 3-per-row; big add placeholder with 100px
       bottom padding
-- [ ] Footer: two-tone wordmark over the 2px hairline, nav + six socials,
+- [x] Footer: two-tone wordmark over the 2px hairline, nav + six socials,
       pale copyright bar with the Component Dock credit
-- [ ] Placeholder images are seeded picsum (no copied assets); icons from
+- [x] Placeholder images are seeded picsum (no copied assets); icons from
       lucide-react (islands) / inline SVG (static bands); Raleway via ONE
       Google Fonts link
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       4 islands collapsed, image seeds, anchor targets, and the Component
       Dock footer link
-- [ ] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on lines
+- [x] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on lines
       278 AND 2290 "Newsflex")
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
