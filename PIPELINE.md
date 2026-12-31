@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 229 (2026-12-31). Iteration 0 = bootstrap (reference port
+- **Iteration:** 230 (2026-12-31). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -115,17 +115,195 @@
   `apps/newsprint`; iteration 225 = `apps/newswire`; iteration 226 =
   `apps/tidbit`; iteration 227 =
   `apps/antler`; iteration 228 = `apps/bullion`; iteration 229 =
-  `apps/bulletin`.
-- **Current template:** `apps/bulletin` — DONE and marked `[x]` in
-  TEMPLATES.md (Newsflex rows line 278 + line 2290 — ROW-MULTI by demo
-  URL `componentdock-demo-bulletin.surge.sh`, both flipped together).
-- **Next up (first `- [ ]`s):** 1. **Opium** →
-  `glyph` (componentdock-demo-glyph.surge.sh; line 279), 2.
-  **Original** → `journal` (componentdock-demo-journal.surge.sh;
-  line 280), 3. **Personal Wordpress Themes** →
-  `persona` (componentdock-demo-persona.surge.sh; line 281)
+  `apps/bulletin`; iteration 230 = `apps/glyph`.
+- **Current template:** `apps/glyph` — DONE and marked `[x]` in
+  TEMPLATES.md (Opium rows line 279 + line 1803 + line 2495 — ROW-MULTI
+  by demo URL `componentdock-demo-glyph.surge.sh`, all three flipped
+  together).
+- **Next up (first `- [ ]`s):** 1. **Original** →
+  `journal` (componentdock-demo-journal.surge.sh; line 280), 2.
+  **Personal Wordpress Themes** →
+  `persona` (componentdock-demo-persona.surge.sh; line 281), 3.
+  **Philosophy** → `sonder` (componentdock-demo-sonder.surge.sh;
+  line 282)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-31, iteration 230 — `apps/glyph`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 08:29:09 → 09:29:42 = **60.6 min**
+(vitest `Start 09:19:36`, `Duration 605.69s`) on the final formatted
+tree, **ONE attempt** — no gate failure this run (Prettier `--write
+apps/glyph openspec/specs/template-glyph` + the post-prettier rebuild
+(byte-stable: glyph `dist/index.html` **50,283 B** before AND after the
+format pass) + the `_glyph_census.mjs` needle re-census + the scoped
+re-run all ran BEFORE the gate; the only post-gate edits are markdown —
+TEMPLATES/README/spec checklist/this file — and no gate step reads
+them).
+
+- `astro check`: **231 app workspaces × 0 errors / 0 warnings / 0
+  hints** (231 `Result` blocks, 231 `- 0 errors` / 231 `- 0 warnings` /
+  231 `- 0 hints` lines in the whole log; glyph `Result (23 files)`
+  0/0/0 at 08:46:30)
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued straight
+  to build) · `npm run build`: exit 0, **231 apps built** (231
+  `page(s) built`); glyph `dist/index.html` **50,283 B**
+- `npx vitest run`: **1008 files, 5144/5144 passed**, coverage **100%**
+  — 11888/11888 stmts, 4811/4811 branches, 4894/4894 funcs, 10980/10980
+  lines, **869 files fully covered** (1 empty file skipped), "No files
+  with missing coverage"; glyph scoped re-run on the final tree
+  (`npx vitest run apps/glyph --coverage.include='apps/glyph/src/**'`):
+  7 files, **43/43 tests** (data 11 + Navbar 8 + Hero 6 +
+  NewsletterForm 5 + BrandIcon 3 + CategoryPill 2 + build-output 8),
+  6 instrumented files 100% ×4 — 112/112 stmts, 38/38 branches, 32/32
+  funcs, 107/107 lines
+- TDD red executed before implementation: `npx vitest run apps/glyph
+--coverage.enabled=false` → **5 test files failed** on unresolved
+  `./BrandIcon` / `./CategoryPill` / `./Hero` / `./Navbar` /
+  `./NewsletterForm` imports (data.test.ts already green, 11/11), then
+  green (7 files, 43/43). No `astro check` red — clean twice (22 files
+  0/0/0 after the components + tests, 23 files 0/0/0 after the
+  build-output test + Prettier).
+- Extras: openspec **231/0** · prettier clean (app + spec) · needle
+  census (`_glyph_census.mjs` / `_glyph_needles.mjs`) against the real
+  `dist/` re-run after the Prettier pass + rebuild (byte-stable) ·
+  provenance sweeps 0 `colorlib` / 0 `opium` (content + filenames, excl.
+  node_modules/dist/.astro — NO carve-out: 0 occurrences anywhere,
+  asserted by the build-output test assembled words
+  `['col','or','lib'].join('')` / `['Op','ium'].join('')` per
+  docs/verification.md) · lockfile registers the workspace (= 2)
+
+**Template (iteration 230):** `apps/glyph` ← ColorLib "Opium" (the
+design source; TEMPLATES rows line 279 + line 1803 + line 2495 — THREE
+copies, one demo URL `componentdock-demo-glyph.surge.sh`, ROW-MULTI, all
+three flipped together) ← React reference
+`free-react-templates/apps/glyph`. Spec-first:
+`openspec/specs/template-glyph/spec.md` committed alone (`e433828`,
+**10 requirements / 19 scenarios / 19-item checklist**; `npx openspec
+validate --specs` = **231 passed / 0 failed**) before any
+implementation; checklist ticked 19/19 after the green gate.
+Port: clean minimal blog — static **`BlogGrid.astro`** (nine cards,
+`md:grid-cols-2 lg:grid-cols-3`, photo + white text panel pulled `-mt-25`
+(100px) over it with the `0px 10px 20px rgba(153,153,153,0.1)` shadow,
+light bordered pill, meta row with inline lucide calendar/message
+geometry, 24px title → accent on hover, 38px "Read More"), static
+**`Pagination.astro`** (01–04 + 09 square links, active page black with
+`aria-current="page"`), static **`Sidebar.astro`** (five bordered
+`#f9f9ff` widget cards with 30×4px accent title bars: Search
+(`role="search"` + `onsubmit="return false"`, chronicle precedent),
+About author (150px round avatar "Charlie Barber" / "Senior blog writer"
+
+- 4 socials), Popular Posts (4 × 80×80 thumb rows), Newsletter (blurb +
+  the island), Post Categories (7 dotted rows with counts), static
+  **`Footer.astro`** (dark `#222222`, About / Newsletter island /
+  Instagram 3×2 / Follow Us columns + bottom bar "Copyright © All rights
+  reserved | This template is made with ♥ by Component Dock" — inline
+  lucide heart, `{' '}` JSX-space re-adds (Astro strips whitespace-only
+  lines), credit `target="_blank"`) plus the static twins
+  **`CategoryPill.astro` / `BrandIcon.astro`** (5 brand paths, `ink` /
+  `muted` tones) — and **exactly FOUR React island mounts, all
+  `client:load` (three components): `Navbar`** (uppercase wordmark →
+  `#top`, Home `aria-current="page"` in accent, 4 header socials behind a
+  left hairline, the "Pages" toggle `aria-expanded`/`aria-haspopup` whose
+  submenu ships in the DOM CSS-hidden exactly like the reference, the
+  `lg:hidden` hamburger "Open menu" ⇄ "Close menu" → `role="dialog"`
+  "Menu" overlay panel with `nav[aria-label="Mobile"]` that unmounts and
+  closes on link/overlay/close clicks, expandable Pages submenu inside)
+  · **`Hero`** (`bg-cover` seeded 1600×700 banner, right-hand white card:
+  black pill + Calendar/MessageSquare meta + 24px h2 + excerpt + "Read
+  More" + square prev/next, 4000ms autoplay wrapping at both ends, timer
+  cleared on unmount) · **`NewsletterForm` ×2** — sidebar variant (light
+  input + black Subscribe button) and footer variant (dark `#191919` input
+- the shared `Button` ArrowRight, `rounded-none`), regex validation →
+  `role="alert"`/`role="status"` swap, input cleared, error→success
+  recovery. Tokens `@theme`: accent `#6f6fff`, ink `#000`, body/meta
+  `#777777`, soft `#f9f9ff`, line `#e9e9e9`, footer `#222222` (ships
+  minified as `#222`), foot-input `#191919`, full primary scale
+  redeclared after the shared tokens import (only 500/600 `#6f6fff` +
+  700 `#5a5aef` survive — the shared Button; bare `--color-primary` and
+  the unused steps drop out), Inconsolata 400/700 via ONE Google Fonts
+  link, body line-height 1.7; `@source` registers `packages/ui` (both
+  island mounts render the Button → `:where(.dark` ×16 from the ui
+  candidates); `@custom-variant dark` kept (repo convention); 21 seeded
+  picsum refs (20 `<img>` + the hero CSS background).
+
+**Anchor normalization (documented deviation):** every link targets
+`#top` (wordmark, nav, submenu, socials, cards, pagination, sidebar,
+footer socials) — the page wrapper carries `id="top"` ×1, so 0
+`href="#"`, 0 `href="/"`, all 54 anchors live. Second deviation: zod →
+the repo's regex email helper (no zod dependency; tidbit/bullion
+precedent), behaviour identical. Third: the search form ships
+`onsubmit="return false"` (the reference only preventDefaults; static
+markup cannot — chronicle/jobfield precedent, no client JS ships).
+Fourth: the footer copyright re-adds its JSX spaces via `{' '}`.
+
+**Build-output facts (asserted vs. the real `dist/`):** title `Glyph —
+Blog Template`; the meta description names the Astro stack (0 `&amp;`
+anywhere in the export); `<html lang="en">`; `id="top"` ×1; landmarks
+header ×1 / main ×1 / footer ×1 / nav ×2 (island Main + pagination —
+the mobile dialog unmounts, the hidden desktop submenu ships) / section
+×7 (hero island + grid + 5 widgets) / article ×9 / aside ×1, **h1 ×0**
+/ h2 ×1 / h3 ×18 / h4 ×1 / h5–h6 ×0, form ×3 / input ×3 / button ×7
+(pages toggle + hamburger + 2 hero arrows + search submit + 2
+submits), `<ul>` ×6 / `<li` ×33 (29 lis + 4 `<link`) / `</li>` ×29 /
+`</p>` ×22, `<script>` ×2 + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`) + 0
+`<script src>`, `<link>` ×4 (2 preconnects + font stylesheet + bundled
+CSS); `localStorage` ×0 / `undefined` ×0; exactly FOUR `<astro-island>`
+`client="load"` ×1 each — Navbar + Hero `props="{}"`,
+NewsletterForm `props="{&quot;variant&quot;:[0,&quot;sidebar&quot;]}"` ×1
+
+- `[0,&quot;footer&quot;]` ×1 — `opts {"name":"Navbar"|"Hero"|
+"NewsletterForm"×2}`, `&quot;` ×32, `<!--astro:end-->` ×4, collapsed
+  SSR state (`aria-expanded="false"` ×2, `aria-haspopup` ×1,
+  `Single Blog` ×1 + `>Elements<` ×1 (CSS-hidden submenu), `Open menu` ×1
+  / `Close menu` ×0, `role="dialog"` ×0 / `aria-label="Mobile"` ×0,
+  `role="status"`/`role="alert"` ×0 + both messages ×0,
+  `aria-current="page"` ×2 (Home + page 01), `noValidate` ×2,
+  `aria-live` ×1, `text-red-600` ×0 (assembled), `rel="preload"` ×0 /
+  `loading="lazy"` ×19); seeds in document order `glyph-hero` (the CSS
+  background) then `glyph-post-1…9`, `glyph-author`, `glyph-pop-1…4`,
+  `glyph-ig-1…6` (21 refs / 21 unique; `<img>` ×20, `alt="` ×20);
+  anchors `{#top: 54}` with `id="top"` ×1, 0 `href="#"` / 0 `href="/"`
+  with the exact **24-entry aria-label profile** in document order (Main,
+  Toggle pages menu, 4 header socials, Open menu, Featured posts,
+  Previous/Next slide, Latest posts, Blog pagination, Sidebar, Submit
+  search, 4 author socials, Subscribe ×2, 4 footer socials); geometry
+  **49 `<svg>` / 49 `viewBox="0 0 24 24"` / 8 `xmlns`** (the island
+  lucide glyphs only — static `.astro` svgs ship no xmlns) / 37
+  `fill="none"` + `stroke-width="2"` + linecap + linejoin (29 static — 27
+  grid glyphs + search lens + heart — + 8 island) / 12
+  `fill="currentColor"` (8 static brand marks + 4 island header socials)
+  / 82 `<path>` / 1 `<circle>` (the search lens) / 10 `<rect>` (9 grid
+  calendars + the hero island's) / 0 `<line>`, `aria-hidden="true"` ×54
+  (49 svgs + 5 widget title bars); entities `&amp;` ×0, `&#39;` ×0,
+  `&quot;` ×32, `<!-- -->` ×0 (static markup only), `—` ×6 (title +
+  description + 4 grid headlines), `©` ×1 / `&copy;` ×0; external hosts
+  exactly fonts.googleapis.com (×2), fonts.gstatic.com (×1), www.w3.org
+  (×8), picsum.photos (×21), www.componentdock.com (×1); built CSS
+  **23,400 B** carries `--color-accent:#6f6fff`, `--color-ink:#000`,
+  `--color-body:#777`, `--color-meta:#777`, `--color-soft:#f9f9ff`,
+  `--color-line:#e9e9e9`, `--color-footer:#222`,
+  `--color-foot-input:#191919`, `--font-sans:"Inconsolata"`,
+  `--color-primary-500/600/700` (3 declarations + 3 var() references =
+  6, from the shared Button), `bg-primary-600` ×1, bare
+  `--color-primary:` ×0 + `--color-primary-50:`/`-900:` ×0 +
+  `var(--color-primary)` ×0 (all assembled needles),
+  `:where(.dark` ×16 (ui source candidates), `#6366f1` ×0, `#4f46e5` ×0,
+  `Inter` ×0, `animate-pulse` ×0 (assembled).
+
+**Commits pushed (origin/main):** `e3aeb0e` claim (all three Opium rows
+`[~]`) → `e433828` spec (19-item checklist) → `1e24f14` feat (25 app
+files + spec Prettier pass + `package-lock.json`) → bookkeeping
+(TEMPLATES rows 279 + 1803 + 2495 `[x]`, README status total 2928 ·
+done 537 · wip 0 · todo 2391, spec checklist 19/19, PIPELINE current
+state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Original → `journal` (280), 2. Personal
+Wordpress Themes → `persona` (281), 3. Philosophy → `sonder` (282).
+Open decisions unchanged: Astro demo deploy target undecided;
+`AGENTS.md` still blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-31, iteration 229 — `apps/bulletin`)
 

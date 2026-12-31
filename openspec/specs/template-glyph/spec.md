@@ -334,42 +334,42 @@ SHALL credit Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes for this spec
-- [ ] App typechecks (`npx astro check` clean for `apps/glyph`)
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for the
+- [x] `npm run spec:validate` passes for this spec
+- [x] App typechecks (`npx astro check` clean for `apps/glyph`)
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for the
       app's instrumented source (islands + data + shared React helpers;
       `.astro` files are excluded from the coverage tool and verified by
       the build-output test)
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/glyph`)
-- [ ] Section order matches the reference 1:1 (header → hero banner →
+- [x] Build succeeds (`npm run build -w @free-astro-templates/glyph`)
+- [x] Section order matches the reference 1:1 (header → hero banner →
       blog grid + pagination | sidebar → footer → copyright bar)
-- [ ] Design tokens from the reference used in `@theme` (accent #6f6fff,
+- [x] Design tokens from the reference used in `@theme` (accent #6f6fff,
       ink #000, body/meta #777777, soft #f9f9ff, line #e9e9e9, footer
       #222222, foot-input #191919, full primary scale for the shared
       Button, Inconsolata font)
-- [ ] Navbar island: wordmark, Home `aria-current`, Pages dropdown
+- [x] Navbar island: wordmark, Home `aria-current`, Pages dropdown
       (aria-expanded/aria-haspopup), four header socials, hamburger →
       dialog menu with expandable Pages submenu that closes on link click
-- [ ] Hero island: black pill + meta + title + excerpt + Read More,
+- [x] Hero island: black pill + meta + title + excerpt + Read More,
       prev/next wrap, 4000ms autoplay, timer cleared on unmount
-- [ ] Blog grid: nine cards, `-mt-25` overlapping white panel with the
+- [x] Blog grid: nine cards, `-mt-25` overlapping white panel with the
       soft shadow, light pills, 24px titles
-- [ ] Pagination: 01–04 + 09, active page black with aria-current
-- [ ] Sidebar: search form, author card, four popular posts, newsletter
+- [x] Pagination: 01–04 + 09, active page black with aria-current
+- [x] Sidebar: search form, author card, four popular posts, newsletter
       island, seven categories with counts
-- [ ] Newsletter island ×2: sidebar (black button) + footer (dark input +
+- [x] Newsletter island ×2: sidebar (black button) + footer (dark input +
       accent arrow Button), validation → alert/status, input cleared
-- [ ] Footer: four columns, Instagram 3×2 grid, dark bottom bar with the
+- [x] Footer: four columns, Instagram 3×2 grid, dark bottom bar with the
       Component Dock credit + accent heart
-- [ ] Placeholder images are seeded picsum (no copied assets); icons from
+- [x] Placeholder images are seeded picsum (no copied assets); icons from
       lucide-react (islands) / inline SVG (static bands); Inconsolata via
       ONE Google Fonts link
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       islands collapsed, image seeds, anchor targets, and the Component
       Dock footer link
-- [ ] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on lines
+- [x] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on lines
       279, 1803 AND 2495 "Opium")
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit
