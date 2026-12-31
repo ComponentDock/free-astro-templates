@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 231 (2026-12-31). Iteration 0 = bootstrap (reference port
+- **Iteration:** 233 (2026-12-31). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -117,18 +117,202 @@
   `apps/antler`; iteration 228 = `apps/bullion`; iteration 229 =
   `apps/bulletin`; iteration 230 = `apps/glyph`; iteration 231 =
   `apps/journal`; iteration 232 =
-  `apps/persona`.
-- **Current template:** `apps/persona` — DONE and marked `[x]` in
-  TEMPLATES.md (Personal Wordpress Themes — FIVE rows, lines 281 +
-  1561 + 2497 + 2625 + 2867 — ROW-MULTI by demo URL
-  `componentdock-demo-persona.surge.sh`, all five flipped together).
-- **Next up (first `- [ ]`s):** 1. **Philosophy** →
-  `sonder` (componentdock-demo-sonder.surge.sh; line 282), 2.
-  **Quitelight** → `lantern` (componentdock-demo-lantern.surge.sh;
-  line 283), 3. **Readit** →
-  `vellum` (componentdock-demo-vellum.surge.sh; line 284)
+  `apps/persona`; iteration 233 =
+  `apps/sonder`.
+- **Current template:** `apps/sonder` — DONE and marked `[x]` in
+  TEMPLATES.md (Philosophy — FOUR rows, lines 282 + 1804 + 2500 +
+  3074 — ROW-MULTI by demo URL `componentdock-demo-sonder.surge.sh`,
+  all four flipped together).
+- **Next up (first `- [ ]`s):** 1. **Quitelight** →
+  `lantern` (componentdock-demo-lantern.surge.sh; line 283), 2.
+  **Readit** → `vellum` (componentdock-demo-vellum.surge.sh;
+  line 284), 3. **Revive** →
+  `rekindle` (componentdock-demo-rekindle.surge.sh; line 285)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-31, iteration 233 — `apps/sonder`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 16:36:21 → 17:35:12 = **58.9 min**
+(vitest `Start 17:25:08`, `Duration 603.50s`) on the final formatted
+tree, **ONE attempt** — no gate failure this run (Prettier `--write
+apps/sonder openspec/specs/template-sonder` + the post-prettier
+rebuild (byte-stable: sonder `dist/index.html` **42,915 B** — identical
+to the census build) + the `_sonder_census*.mjs` needle censuses
+against the real `dist/` + the scoped re-run all ran BEFORE the gate;
+the only post-gate edits are markdown — TEMPLATES/README/spec
+checklist/this file — and no gate step reads them).
+
+- `astro check`: **234 app workspaces × 0 errors / 0 warnings / 0
+  hints** (234 `Result` blocks, 234 `- 0 errors` lines, 0 nonzero, 0
+  `error ts(` lines in the whole log; sonder `Result (17 files)`
+  0/0/0)
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued straight
+  to build) · `npm run build`: exit 0, **234 apps built** (234
+  `astro build` runs); sonder `dist/index.html` **42,915 B**
+- `npx vitest run`: **1025 files, 5262/5262 passed**, coverage **100%**
+  — 12229/12229 stmts, 4943/4943 branches, 5008/5008 funcs, 11296/11296
+  lines, **887 files fully covered** (1 empty file skipped), "No files
+  with missing coverage"; sonder scoped: 5 files, **36/36 tests**
+  (build-output 13 + Navbar 8 + data 8 + NewsletterForm 5 + BrandIcon
+  2), 4 instrumented files **100% ×4** —
+  `data.ts` / `BrandIcon.tsx` / `Navbar.tsx` / `NewsletterForm.tsx`
+  all 100 stmts / 100 branches / 100 funcs / 100 lines
+- TDD red executed before implementation: `npx vitest run apps/sonder
+--coverage.enabled=false` → **4 test files failed** on unresolved
+  `./data` / `./Navbar` / `./NewsletterForm` / `./BrandIcon` imports,
+  then green (23/23) once the data + island layer landed, 36/36 after
+  the static components + build-output test. One `astro check` red
+  during development (5 errors): `BlogGrid.astro` spread a plain
+  object literal into `<svg {...iconAttrs}>` and `stroke-linecap`
+  widened to `string` (ts2322, union `"round" | "butt" | …`) — fixed
+  at the root with `as const`, clean twice after (17 files 0/0/0).
+  Two build-output needles corrected against the real export (NOT
+  weakened): the quote card's `<blockquote` open tag counts 1 (the
+  word `blockquote` appears ×2 only because `</blockquote>` shares
+  it) and the anchor profile must skip the hashed `/_astro/*.css`
+  href.
+- Extras: openspec **234/0** · prettier clean (app + spec) · needle
+  censuses (`_sonder_census.mjs`, `_sonder_census2.mjs`,
+  `_sonder_css_census.mjs`, `_sonder_svgs.mjs`, `_sonder_li*.mjs`)
+  written before `build-output.test.ts` and re-run after the Prettier
+  pass + rebuild (all counts held) · provenance sweeps 0 `colorlib` /
+  0 `philosophy` (content + filenames incl. file CONTENTS, excl.
+  node_modules/dist/.astro — NO carve-out, asserted by the build-output
+  test's assembled words `['col','or','lib'].join('')` /
+  `['Phil','osophy'].join('')` per docs/verification.md) · lockfile
+  registers the workspace (`grep -c apps/sonder package-lock.json` = 2)
+
+**Template (iteration 233):** `apps/sonder` ← ColorLib "Philosophy"
+(the design source; TEMPLATES rows line 282 + 1804 + 2500 + 3074 —
+FOUR copies, one demo URL `componentdock-demo-sonder.surge.sh`,
+ROW-MULTI, all four flipped together) ← React reference
+`free-react-templates/apps/sonder`.
+Spec-first: `openspec/specs/template-sonder/spec.md` committed alone
+(`6b5a2c2`, **8 requirements / 17 scenarios / 18-item checklist**;
+`npx openspec validate --specs` = **234 passed / 0 failed**) before any
+implementation; checklist ticked 18/18 after the green gate. Port:
+single-page lifestyle blog — static **`FeaturedPosts.astro`**
+(`bg-charcoal` + the diagonal line texture, 1 big seeded photo card
+`lg:col-span-3` `sm:h-[34rem]` with gradient scrim, cyan `bg-pill`
+category, serif title, "JD" monogram + author/date, + 2 stacked
+`lg:col-span-2` cards `800×500`), static **`BlogGrid.astro`**
+(`bg-mist py-24`, CSS-columns masonry `columns-1 sm:columns-2
+lg:columns-3`, 6 standard cards 600×400 + date/excerpt/`bg-chip`
+tags/author and ONE quote card with the lucide Quote glyph + Esther
+Banks attribution, then decorative pagination Prev / 1–5 / Next with
+page 2 `aria-current="page"`), static **`PopularTags.astro`** (white
+band, 2-col `Popular Posts` 4 mini-cards `300×300` + `Tags` 11-chip
+cloud with `hover:bg-brand`), static **`Footer.astro`** (`bg-coal`,
+Quick Links / Archives / Social `BrandIcon.astro` columns + "Our
+Newsletter" block mounting the island, bottom bar `© Copyright Sonder
+2038` · Component Dock credit link + static `<a href="#top">Back to
+top` with the inline ArrowUp glyph), static **`BrandIcon.astro`** twin
+— plus **exactly TWO React islands, both `client:load`: `Navbar`**
+(dark `#111` header with the diagonal texture: 5 labeled social links,
+serif wordmark, search toggle `Open search` ⇄ `Close search` revealing
+the `Search...` field, desktop nav Home/Styles/About/Contact + the
+Categories/Blog dropdowns `aria-expanded` ⇄ with `ChevronDown` rotate,
+hamburger `Open menu` ⇄ `Close menu` opening the unmounting
+`nav[aria-label="Mobile"]` panel with every link + sub-menu item)
+and **`NewsletterForm`** (`useId` label, `noValidate`, regex email
+helper — no zod, repo convention, shared `Button` `#0054a5` "Send" →
+`role="alert"` `aria-invalid` on bad input, typing clears, valid →
+`role="status"` + input reset + error→success recovery) with the
+**`BrandIcon.tsx`** island helper (5 simple-icons paths). Tokens
+`@theme`: brand `#0054a5`, charcoal `#111111`, coal `#151515`, mist
+`#f2f2f2`, pill `#01aef0`, chip `#e2e2e2`, ink `#000000`, meta
+`#767676`/`#727272`/`#656565`, full primary scale (only 500/600/700
+survive — the shared Button; bare `--color-primary` and unused steps
+drop out), **Google Fonts `<link>` ships: Libre Baskerville (serif
+headlines) + Poppins (sans body, the Metropolis approximation —
+documented in the spec)**; `@source` registers `packages/ui` →
+`:where(.dark` ×16; `@custom-variant dark` kept (repo convention);
+`html { scroll-behavior: smooth }` + `::selection` brand blue; 13
+seeded picsum refs (3 featured + 6 grid + 4 popular, all unique).
+
+**Anchor normalization (documented deviation):** the reference's
+decorative single-page anchors (`#styles`, `#salad`, `#january`,
+dropdown items…) have no matching section ids — per repo precedent
+(glyph, journal) every decorative internal anchor targets the wrapper
+`id="top"` (**50 × `#top`**) and the skip link targets `main#main`
+(**1 × `#main`**, both ids present ×1); 0 `href="#"`, 0 `href="/"`.
+Second: the back-to-top control is a static `<a href="#top">` instead
+of the reference's scroll listener (identical behavior on a static
+page, zero JS). Third: the search field and mobile menu are
+client-only (they mount on toggle), so their SSR copies ship collapsed.
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Sonder — Lifestyle Blog Template`; meta description names the Astro
+stack (0 `&amp;` — the font URL ships unescaped); `<html lang="en">`;
+`id="top"` ×1 + `id="main"` ×1 + skip link `href="#main"` ×1;
+landmarks header ×1 / main ×1 / footer ×1 / nav ×5 (island Primary +
+pagination + 3 footer navs — the mobile panel unmounts) / section ×3 /
+article ×10 (3 featured + 7 grid), **h1 ×0** (the reference ships no
+h1) / h2 ×3 / h3 ×16 (2 featured small + 6 grid + 4 popular + 4 footer)
+/ h4–h6 ×0, `<blockquote` ×1 + `</blockquote>` ×1, form ×1 / input ×1
+/ button ×5 (search + hamburger + 2 dropdowns + Send) / `<ul>` ×6 /
+`</li>` ×32 (30 bare `<li>` + 2 `<li class="relative">` dropdown rows;
+raw `<li` counts 36 because 4 `<link>` tags share the prefix) /
+`</p>` ×23 / `<img` ×13 / `<svg` ×36 (10 island + 26 static) with
+`www.w3.org` ×5 (lucide svgs inside islands only) / `<script>` ×2 +
+`<style>` ×1 (`astro-island,astro-slot,astro-static-slot{display:contents}`)
+
+- 0 `<script src>` / `<link>` ×4 (2 preconnects + font stylesheet +
+  bundled CSS); `localStorage` ×0 / `undefined` ×0; exactly TWO
+  `<astro-island>` `client="load"` ×2 `props="{}"` ×2
+  `{&quot;name&quot;:&quot;Navbar&quot;}` / `{&quot;name&quot;:&quot;NewsletterForm&quot;}`,
+  `&quot;` ×12, `<!--astro:end-->` ×2, collapsed SSR state
+  (`aria-expanded="false"` ×4 / `"true"` ×0, `Open search` ×1 /
+  `Close search` ×0, `Open menu` ×1 / `Close menu` ×0, `role="dialog"` /
+  `aria-label="Mobile"` ×0, `role="status"` / `role="alert"` ×0 + both
+  messages ×0, `Search...` / `type="search"` ×0, `aria-invalid` /
+  `aria-describedby` ×0, `noValidate` ×1, `aria-current="page"` ×1,
+  assembled `text-red-400` / `text-emerald-400` ×0, `rel="preload"` ×0,
+  `loading="lazy"` ×10 = 6 grid + 4 popular); copy `Sonder` ×4 (title +
+  description + wordmark + copyright), featured titles ×1 each, quote ×1
+- `Esther Banks` ×1, `By John Doe on` ×4, `bg-pill` ×3, `bg-chip` ×23
+  (11 tag chips + 12 grid tags), `Prev`/`Next` ×1, `Our Newsletter` ×1,
+  `>Send<` ×1, `Back to top` ×1, `©` ×1 / `&copy;` ×0; anchors
+  `{#top:50, #main:1, fonts.googleapis.com:1, fonts.gstatic.com:1, font
+css2 URL:1, componentdock:1}` = 55 total, every hash target ×1; exact
+  **16-entry aria-label profile** in document order (Header social
+  links, Facebook, Twitter, Instagram, Pinterest, LinkedIn, Open search,
+  Open menu, Primary, Featured posts, Blog posts, Pagination, Popular
+  posts and tags, Quick links, Archives, Social); 13 unique
+  `picsum.photos/seed/sonder-…` refs in document order
+  (sonder-featured-1/800/1000 → featured-2/3 800×500 → post-1…6 600×400
+  → popular-1…4 300×300), no other image host; fonts
+  `Libre+Baskerville` ×1 + `Poppins` ×1 in the stylesheet href; built
+  CSS **27,347 B** carries `--color-brand:#0054a5`, `--color-charcoal:#111`
+  (minified from #111111), `--color-coal:#151515`, `--color-mist:#f2f2f2`,
+  `--color-pill:#01aef0`, `--color-chip:#e2e2e2`, `--color-ink:#000`,
+  `--color-meta`/`-2`/`-3`, `--font-serif:` + `"Libre Baskerville"` ×1,
+  `--font-sans:` + `"Poppins"` ×1 (assembled `Inter` ×0),
+  `--color-primary-500/600/700` + `.bg-primary-600{` ×1 (assembled
+  `--color-primary-50:`/`-900:` ×0), `:where(.dark` ×16, `.text-red-400`
+  ×1 + `.text-emerald-400` ×1 (island rules compile; the text ships
+  client-side), assembled `text-red-600` ×0.
+
+**Lesson (sonder):** THREE one-line traps — (1) a plain object literal
+spread as `<svg {...iconAttrs}>` in a `.astro` file fails `astro check`
+(ts2322: `stroke-linecap` widens to `string`) — declare it `as const`;
+(2) tag needles ≠ word needles: `<blockquote` opens ×1 while the bare
+word `blockquote` counts ×2 (the closing tag shares it), and raw `<li`
+×36 includes 4 `<link>` tags — count `</li>` for list items; (3) the
+anchor-profile loop must skip the hashed `/_astro/*.css` href or the
+`toEqual` sees a 7th entry.
+
+**Commits pushed (origin/main):** `7461e4d` claim (four Philosophy
+rows `[~]`) → `6b5a2c2` spec (18-item checklist) → `4fa7b5e` feat (20
+app files + `package-lock.json`) → bookkeeping (TEMPLATES four rows
+`[x]`, README status total 2928 · done 547 · wip 0 · todo 2381, spec
+checklist 18/18, PIPELINE iteration 233 + this gates section).
+
+**Top-3 backlog after this run:** 1. Quitelight → `lantern` (283), 2. Readit → `vellum` (284), 3. Revive → `rekindle` (285). Open
+decisions unchanged: Astro demo deploy target undecided; `AGENTS.md`
+still blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-31, iteration 232 — `apps/persona`)
 

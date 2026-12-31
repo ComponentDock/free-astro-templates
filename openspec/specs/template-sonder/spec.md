@@ -334,44 +334,44 @@ Component Dock instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for this spec
-- [ ] App typechecks (`npx astro check` clean for `apps/sonder`)
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for
+- [x] `npx openspec validate --specs` passes for this spec
+- [x] App typechecks (`npx astro check` clean for `apps/sonder`)
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for
       the app's instrumented source (Navbar + NewsletterForm + BrandIcon
       islands/helpers + `data.ts`; `.astro` files are excluded from the
       coverage tool and verified by `astro check` + the build-output
       test)
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/sonder`)
-- [ ] Section order matches the reference 1:1 (header → featured →
+- [x] Build succeeds (`npm run build -w @free-astro-templates/sonder`)
+- [x] Section order matches the reference 1:1 (header → featured →
       masonry grid + pagination → popular posts + tags → footer)
-- [ ] Design tokens from the reference used in `@theme` (brand #0054a5,
+- [x] Design tokens from the reference used in `@theme` (brand #0054a5,
       charcoal #111111, coal #151515, mist #f2f2f2, pill #01aef0, chip
       #e2e2e2, ink #000000, meta #767676/#727272/#656565, primary
       scale for the shared Button, Libre Baskerville + Poppins via
       Google Fonts)
-- [ ] Header island: wordmark, five labeled social links, search
+- [x] Header island: wordmark, five labeled social links, search
       toggle, Home/Styles/About/Contact + Categories/Blog dropdowns,
       mobile menu with every link and close paths
-- [ ] Static featured block: 1 big + 2 small seeded-photo cards with
+- [x] Static featured block: 1 big + 2 small seeded-photo cards with
       cyan pills, serif titles, author + date
-- [ ] Static masonry grid: 6 standard cards + 1 quote card on #f2f2f2,
+- [x] Static masonry grid: 6 standard cards + 1 quote card on #f2f2f2,
       pagination with page 2 `aria-current="page"`
-- [ ] Static popular strip: four mini-cards + eleven tag chips on white
-- [ ] Static footer: Quick Links / Archives / Social columns + newsletter
+- [x] Static popular strip: four mini-cards + eleven tag chips on white
+- [x] Static footer: Quick Links / Archives / Social columns + newsletter
       island (`#0054a5` Send) + bottom bar with copyright, Component
       Dock credit link and back-to-top
-- [ ] Newsletter island: error → `role="alert"`, typing clears, success →
+- [x] Newsletter island: error → `role="alert"`, typing clears, success →
       `role="status"` + input reset, shared Button submit
-- [ ] Placeholder images are seeded picsum (no copied assets); lucide
+- [x] Placeholder images are seeded picsum (no copied assets); lucide
       geometry inline SVG in static components, lucide-react in islands
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       exactly two collapsed islands, image seeds, anchor targets and
       the Component Dock footer link
-- [ ] TEMPLATES.md updated by the implementer (`[~]` → `[x]` on all
+- [x] TEMPLATES.md updated by the implementer (`[~]` → `[x]` on all
       four Philosophy rows)
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to the source site or source template name in any
+- [x] No references to the source site or source template name in any
       app file or filename — provenance stays in this spec, TEMPLATES.md
       and the commit
