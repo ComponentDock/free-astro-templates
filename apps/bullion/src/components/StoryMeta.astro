@@ -1,0 +1,68 @@
+---
+/** Story metadata row: byline, date, view count (bolt) and comment count
+    (chat bubbles) — ported from the React reference's StoryMeta component
+    (reference: .list-li-mr-20 meta lists). */
+import { cn } from '@free-astro-templates/ui'
+
+interface Props {
+  author: string
+  date: string
+  views: string
+  comments: string
+  /** Cards use a bold dark author; hero captions use an accent author. */
+  accentAuthor?: boolean
+  /** Hero captions sit on dark images: render meta in white. */
+  light?: boolean
+  class?: string
+}
+
+const {
+  author,
+  date,
+  views,
+  comments,
+  accentAuthor = true,
+  light = false,
+  class: className,
+} = Astro.props
+
+const authorClass = cn(
+  'font-bold',
+  accentAuthor ? 'text-accent' : light ? 'text-white' : 'text-ink',
+)
+const iconClass = 'h-3.5 w-3.5 text-accent'
+const stroke = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': '2',
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+  'aria-hidden': 'true',
+} as const
+---
+
+<ul
+  class={cn(
+    'flex flex-wrap items-center gap-x-4 gap-y-1 text-xs',
+    light ? 'text-white/80' : 'text-meta',
+    className,
+  )}
+>
+  <li>
+    by <span class={authorClass}>{author}</span>
+  </li>
+  <li>{date}</li>
+  <li class="flex items-center gap-1">
+    <svg {...stroke} class={iconClass}>
+      <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path>
+    </svg>
+    {views}
+  </li>
+  <li class="flex items-center gap-1">
+    <svg {...stroke} class={iconClass}>
+      <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
+    </svg>
+    {comments}
+  </li>
+</ul>

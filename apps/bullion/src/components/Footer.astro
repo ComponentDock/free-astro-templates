@@ -1,0 +1,95 @@
+---
+/** Dark charcoal footer: brand column, two MOST POPULAR columns with
+    accent headings, then a bottom bar with legal links and social icons
+    (reference: footer.bg-191 / .color-ccc / .color-ash). */
+import {
+  bottomBarLinks,
+  brandName,
+  copyrightText,
+  footerBlurb,
+  footerMostPopular,
+  mostPopularTitle,
+  socials,
+} from '../data'
+import BrandIcon from './BrandIcon.astro'
+
+const firstPopular = footerMostPopular.slice(0, 2)
+const secondPopular = footerMostPopular.slice(2)
+const columns = [firstPopular, secondPopular]
+---
+
+<footer class="bg-dark text-subline">
+  <div class="mx-auto max-w-7xl px-4 pt-[50px] pb-5">
+    <div class="grid gap-10 md:grid-cols-3">
+      <div>
+        <a href="#top" class="text-2xl font-extrabold uppercase tracking-wide text-white">
+          {brandName}
+        </a>
+        <p class="mt-5 mb-5 text-sm leading-relaxed">{footerBlurb}</p>
+        <p class="text-xs text-ash">
+          {copyrightText}
+          <svg
+            viewBox="0 0 24 24"
+            class="inline h-3 w-3 text-accent"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path>
+          </svg>
+          by{' '}
+          <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+            Component Dock
+          </a>
+        </p>
+      </div>
+
+      {columns.map((posts) => (
+        <div>
+          <h5 class="mb-5 text-sm font-bold uppercase text-accent">{mostPopularTitle}</h5>
+          <ul>
+            {posts.map((post, index) => (
+              <li class={index > 0 ? 'mt-4 border-t border-white/20 pt-4' : ''}>
+                <a
+                  href="#post"
+                  class="text-sm font-bold text-white transition-colors hover:text-accent"
+                >
+                  {post.headline}
+                </a>
+                <h6 class="mt-1 text-xs text-ash">
+                  by {post.author}, {post.date}
+                </h6>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="my-5 border-t border-white/20" aria-hidden="true"></div>
+
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between" id="legal">
+      <ul class="flex flex-wrap gap-x-5 gap-y-1 text-[0.9em] text-ash">
+        {bottomBarLinks.map((link) => (
+          <li>
+            <a href="#legal" class="transition-colors hover:text-white">
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul class="flex items-center gap-x-4 text-ash">
+        {socials.map((social) => (
+          <li>
+            <a href="#social" aria-label={social.label} class="transition-colors hover:text-white">
+              <BrandIcon name={social.name} class="h-4 w-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>

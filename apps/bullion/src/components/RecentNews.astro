@@ -1,0 +1,40 @@
+---
+/** RECENT NEWS column: one large image card plus four mini posts with
+    100×100 thumbnails (reference: .p-title + .wh-100x/.ml-120). */
+import { imgUrl, recentMiniPosts, recentNewsCard, recentNewsTitle } from '../data'
+import MiniPostRow from './MiniPostRow.astro'
+import SectionTitle from './SectionTitle.astro'
+import StoryMeta from './StoryMeta.astro'
+---
+
+<section>
+  <SectionTitle>{recentNewsTitle}</SectionTitle>
+  <div class="grid gap-10 md:grid-cols-2">
+    <article>
+      <img
+        src={imgUrl(recentNewsCard.seed, 600, 450)}
+        alt={recentNewsCard.headline}
+        class="w-full object-cover"
+      />
+      <h3 class="pt-5 text-lg font-bold">
+        <a href="#post" class="text-ink transition-colors hover:text-accent">
+          {recentNewsCard.headline}
+        </a>
+      </h3>
+      <StoryMeta
+        author={recentNewsCard.author}
+        date={recentNewsCard.date}
+        views={recentNewsCard.views}
+        comments={recentNewsCard.comments}
+        accentAuthor={false}
+        class="mt-3"
+      />
+      <p class="mt-3 text-sm leading-relaxed text-meta">{recentNewsCard.blurb}</p>
+    </article>
+    <div class="space-y-5">
+      {recentMiniPosts.map((post) => (
+        <MiniPostRow post={post} />
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* Class-based dark mode (repo convention, docs/conventions.md) — kept
+   because the reference stylesheet declares the same variant. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Bullion palette — measured from the reference stylesheet (see the spec's
+   design-token table):
+   - accent golden yellow #f9b500 — author names, view/comment icons,
+     price-ticker bg, button borders/fills, newsletter button, footer
+     headings, "Download for free" link
+   - dark charcoal #191919 — top utility bar + footer bg (footer text #ccc)
+   - ink near-black #111 — bylines on white, banner overlay, text on
+     accent fills
+   - greys: meta #888, ash #aaa (utility links, copyright), #ccc
+     (p-title underlines, dividers), #ddd/#eee (dropdown/mobile separators)
+   - font: Encode Sans Expanded (Google Fonts); body 14px, line-height 1.7 */
+@theme {
+  --color-accent: #f9b500;
+  --color-dark: #191919;
+  --color-ink: #111111;
+  --color-meta: #888888;
+  --color-ash: #aaaaaa;
+  --color-subline: #cccccc;
+  --color-softedge: #dddddd;
+  --color-separator: #eeeeee;
+  /* primary scale so shared Button/ButtonLink (bg-primary-600) render the
+     accent #f9b500 fills; 700 = a darker hover shade */
+  --color-primary: #f9b500;
+  --color-primary-50: #fef8e0;
+  --color-primary-100: #fdeeb3;
+  --color-primary-200: #fbe280;
+  --color-primary-300: #fad64d;
+  --color-primary-400: #f9cc26;
+  --color-primary-500: #f9c200;
+  --color-primary-600: #f9b500;
+  --color-primary-700: #d99d00;
+  --color-primary-800: #b58400;
+  --color-primary-900: #8f6800;
+
+  --font-sans: 'Encode Sans Expanded', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}

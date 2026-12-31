@@ -1,0 +1,47 @@
+---
+/** CRYPTO MINING NEWS: five image cards plus a bordered accent "view
+    more" button (reference: .btn-brdr-primary — 45px, 1px accent border,
+    2px radius; hover fills accent with black text). The shared
+    ButtonLink (outline variant, size md) base is cn()-merged with the
+    reference's overrides in the frontmatter (ochre/zine precedent),
+    then rendered as plain `.astro` markup — no JS. */
+import { cn } from '@free-astro-templates/ui'
+import { imgUrl, miningCards, miningNewsTitle, viewMoreLabel } from '../data'
+import SectionTitle from './SectionTitle.astro'
+import StoryMeta from './StoryMeta.astro'
+
+const viewMoreClass = cn(
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium',
+  'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+  'border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800',
+  'h-10 px-4 text-sm',
+  'mt-8 h-[45px] rounded-[2px] border-accent text-accent uppercase hover:bg-accent hover:text-black',
+)
+---
+
+<section id="more">
+  <SectionTitle>{miningNewsTitle}</SectionTitle>
+  <div class="grid gap-x-6 gap-y-10 md:grid-cols-2">
+    {miningCards.map((card) => (
+      <article>
+        <img src={imgUrl(card.seed, 600, 450)} alt={card.headline} class="w-full object-cover" />
+        <h4 class="pt-5 text-base font-bold">
+          <a href="#post" class="text-ink transition-colors hover:text-accent">
+            {card.headline}
+          </a>
+        </h4>
+        <StoryMeta
+          author={card.author}
+          date={card.date}
+          views={card.views}
+          comments={card.comments}
+          accentAuthor={false}
+          class="mt-3"
+        />
+      </article>
+    ))}
+  </div>
+  <a href="#more" class={viewMoreClass}>
+    {viewMoreLabel}
+  </a>
+</section>

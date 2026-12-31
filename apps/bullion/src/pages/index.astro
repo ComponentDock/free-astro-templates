@@ -1,0 +1,58 @@
+---
+/**
+ * Page shell — Encode Sans Expanded via Google Fonts (the reference's
+ * typeface), the static document title and the white single-page
+ * composition. TWO React islands ship: Header (expanding search,
+ * GUIDES & ANALYTICS dropdown, mobile menu — client:load) and
+ * NewsletterForm (email validation → status swap, client:load). The top
+ * bar, hero mosaic, news columns, sidebar widgets and footer are static
+ * `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import TopBar from '../components/TopBar.astro'
+import Header from '../components/Header'
+import HeroMosaic from '../components/HeroMosaic.astro'
+import RecentNews from '../components/RecentNews.astro'
+import CryptoMining from '../components/CryptoMining.astro'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Bullion — Crypto News Template'
+const description =
+  'Bullion — a crypto news magazine template with a featured-story mosaic, recent and mining news columns, a price ticker sidebar and a newsletter form. Built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans text-ink">
+      <header>
+        <TopBar />
+        <Header client:load />
+      </header>
+      <main id="section">
+        <HeroMosaic />
+        <div class="mx-auto grid max-w-7xl gap-14 px-4 py-14 lg:grid-cols-3">
+          <div id="post" class="space-y-14 lg:col-span-2">
+            <RecentNews />
+            <CryptoMining />
+          </div>
+          <Sidebar />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

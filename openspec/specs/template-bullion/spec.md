@@ -37,26 +37,26 @@ header (search toggle + dropdown + mobile menu) and the newsletter form.
   plus a bottom row of three stories; every tile has a bottom-up black
   gradient (`to-t from-black/70 via-black/40 to-black/10`), white caption
   (bold headline + StoryMeta: "by <accent author>" + date + bolt view count
-  + chat comment count), `group-hover:scale-105` image zoom. Main row
-  (`max-w-7xl lg:grid-cols-3`, left column spans 2): "RECENT NEWS"
-  (uppercase section title with 1px `#ccc` underline — one 600×450 image
-  card + four 100×100-thumbnail mini posts) then "CRYPTO MINING NEWS"
-  (five image cards in `md:grid-cols-2`) + a bordered accent "VIEW MORE
-  CRYPTO MINING EVENTS" button (45px, 1px `#F9B500` border, 2px radius,
-  accent text, hover fills accent with black text). Right sidebar: solid
-  `#F9B500` price ticker (six `1 BTC = $13,2323`-style rows, white bottom
-  borders), "POPULAR POSTS" four mini posts, a dark-overlay banner
-  ("Available for mobile & desktop" + accent underlined "Download for
-  free"), and the NEWSLETTER widget (blurb + 45px email input with 1px
-  accent border + 45×45 accent paper-plane submit button). Very dark
-  `#191919` footer: white "Bullion" wordmark + blurb + copyright line with
-  an accent heart and the Component Dock credit; two "MOST POPULAR"
-  columns (accent headings, bold white headlines, ash bylines, `white/20`
-  dividers); `white/20` divider; bottom bar with legal links left (Terms &
-  Conditions / Privacy policy / Jobs advertising / Contact us) and the same
-  5 social icons right. Brand accent is bright golden yellow `#F9B500`;
-  text near-black `#111` on white; font **Encode Sans Expanded** (Google
-  Fonts, 300–800), body 14px / line-height 1.7.
+  - chat comment count), `group-hover:scale-105` image zoom. Main row
+    (`max-w-7xl lg:grid-cols-3`, left column spans 2): "RECENT NEWS"
+    (uppercase section title with 1px `#ccc` underline — one 600×450 image
+    card + four 100×100-thumbnail mini posts) then "CRYPTO MINING NEWS"
+    (five image cards in `md:grid-cols-2`) + a bordered accent "VIEW MORE
+    CRYPTO MINING EVENTS" button (45px, 1px `#F9B500` border, 2px radius,
+    accent text, hover fills accent with black text). Right sidebar: solid
+    `#F9B500` price ticker (six `1 BTC = $13,2323`-style rows, white bottom
+    borders), "POPULAR POSTS" four mini posts, a dark-overlay banner
+    ("Available for mobile & desktop" + accent underlined "Download for
+    free"), and the NEWSLETTER widget (blurb + 45px email input with 1px
+    accent border + 45×45 accent paper-plane submit button). Very dark
+    `#191919` footer: white "Bullion" wordmark + blurb + copyright line with
+    an accent heart and the Component Dock credit; two "MOST POPULAR"
+    columns (accent headings, bold white headlines, ash bylines, `white/20`
+    dividers); `white/20` divider; bottom bar with legal links left (Terms &
+    Conditions / Privacy policy / Jobs advertising / Contact us) and the same
+    5 social icons right. Brand accent is bright golden yellow `#F9B500`;
+    text near-black `#111` on white; font **Encode Sans Expanded** (Google
+    Fonts, 300–800), body 14px / line-height 1.7.
 - **Design tokens (from the React reference `src/index.css`, which measured
   them from the original stylesheet):** accent golden yellow **`#f9b500`**
   (author names, view/comment icons, ticker bg, button borders/fills,
@@ -85,9 +85,9 @@ header (search toggle + dropdown + mobile menu) and the newsletter form.
 - **Structure (1:1, section order):** top utility bar → white header
   (wordmark / expanding search / desktop nav + dropdown / hamburger +
   mobile menu) → hero mosaic → main row (RECENT NEWS + CRYPTO MINING NEWS
-  + view-more button | sidebar: ticker, POPULAR POSTS, download banner,
-  NEWSLETTER) → dark footer (brand column, two MOST POPULAR columns,
-  divider, bottom bar).
+  - view-more button | sidebar: ticker, POPULAR POSTS, download banner,
+    NEWSLETTER) → dark footer (brand column, two MOST POPULAR columns,
+    divider, bottom bar).
 - **Component Dock attribution:** the source's own credit line ("…made
   with ♥ by …") is replaced by the Component Dock credit (link to
   https://www.componentdock.com/) — chrome, not source copy.
@@ -98,8 +98,9 @@ Bullion lives in `apps/bullion` and uses shared components from
 ## Design tokens
 
 <!-- brand-claim:2026-10-23 -->
-| Token | Value | Evidence in the reference |
-| --- | --- | --- |
+
+| Token                       | Value     | Evidence in the reference                                                                                                                            |
+| --------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Brand (stated in this prep) | `#f9b500` | live sheet paints it ×20 — `background` on `.bg-primary`; styles.css (77,811 B, sha256 f0d0fd35e2b5) · <https://preview.colorlib.com/theme/newsbit/> |
 
 Recorded so the palette is machine-readable: the prep already states this colour in its design notes, and this row carries the same value with the live-sheet evidence.
@@ -315,8 +316,7 @@ line, the recreation SHALL credit Component Dock
 - [ ] Design tokens from the reference used in `@theme` (accent #f9b500,
       dark #191919, ink #111, greys #888/#aaa/#ccc/#ddd/#eee, Encode Sans
       Expanded font, full primary scale for the shared ButtonLink)
-- [ ] Hero mosaic: 600px container, 2/3-1/3 top rows (big story + 2 stack)
-      + bottom row (3 stories), bottom-up black gradient, white captions
+- [ ] Hero mosaic: 600px container, 2/3-1/3 top rows (big story + 2 stack) + bottom row (3 stories), bottom-up black gradient, white captions
       with accent byline + view/comment counts, hover image zoom
 - [ ] Section titles: uppercase bold with 1px #ccc underline (p-title
       pattern)

@@ -1,0 +1,51 @@
+---
+/** Right sidebar: solid-accent price ticker, POPULAR POSTS mini list,
+    dark-overlay download banner and the newsletter form island
+    (reference: the accent ticker list block / the dark banner overlay /
+    the fused newsletter form). */
+import {
+  bannerHeading,
+  bannerLinkLabel,
+  imgUrl,
+  popularPosts,
+  popularPostsTitle,
+  tickerRows,
+} from '../data'
+import MiniPostRow from './MiniPostRow.astro'
+import NewsletterForm from './NewsletterForm'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<aside class="lg:pl-10">
+  <div class="space-y-12">
+    <ul class="bg-accent text-center">
+      {tickerRows.map((row) => (
+        <li class="border-b border-white py-[15px] text-sm font-bold text-ink">{row}</li>
+      ))}
+    </ul>
+
+    <div>
+      <SectionTitle>{popularPostsTitle}</SectionTitle>
+      <div class="space-y-5">
+        {popularPosts.map((post) => (
+          <MiniPostRow post={post} />
+        ))}
+      </div>
+    </div>
+
+    <div class="relative" id="download">
+      <img src={imgUrl('bullion-banner-1', 600, 450)} alt="" class="w-full object-cover" />
+      <div class="absolute inset-0 flex flex-col items-center justify-center bg-ink/70 p-6 text-center">
+        <h4 class="text-lg font-bold text-white">{bannerHeading}</h4>
+        <a
+          href="#download"
+          class="mt-4 border-b border-accent pb-1 text-sm font-medium text-accent transition-colors hover:text-white"
+        >
+          {bannerLinkLabel}
+        </a>
+      </div>
+    </div>
+
+    <NewsletterForm client:load />
+  </div>
+</aside>
