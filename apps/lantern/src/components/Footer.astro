@@ -1,0 +1,22 @@
+---
+/** Dark footer (#191919): wordmark, short blurb, the newsletter form
+    (React island for validation + success state) and the bottom bar
+    with copyright and a Component Dock credit link — static apart from
+    the island. */
+import NewsletterForm from './NewsletterForm'
+import { copyright, credit, footerBlurb, siteName } from '../data'
+---
+
+<footer class="bg-coal pb-20 pt-16 text-center text-ash">
+  <a href="#home" class="text-2xl font-bold tracking-wide text-white">
+    {siteName}
+  </a>
+  <p class="mx-auto mt-4 max-w-md px-4 text-sm leading-relaxed">{footerBlurb}</p>
+  <NewsletterForm client:load />
+  <p class="mx-auto mt-12 max-w-7xl border-t border-white/10 px-4 pt-6 text-xs">
+    {copyright} ·{' '}
+    <a href="https://www.componentdock.com/" class="transition-colors hover:text-white">
+      {credit}
+    </a>
+  </p>
+</footer>

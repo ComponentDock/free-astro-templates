@@ -114,21 +114,21 @@ and video blocks, the sidebar, and the footer shell — ships as static
 
 ## Design tokens (from the React reference `src/index.css`, measured from the original stylesheet)
 
-| Token          | Value                            | Where                                                          |
-| -------------- | -------------------------------- | -------------------------------------------------------------- |
-| Brand yellow   | `#f9b500`                        | CTA hover fills, focus borders, selection, wordmark badge      |
-| Ink            | `#111111`                        | headings/links text, button hover text                         |
-| Coal           | `#191919`                        | footer bg                                                      |
-| Mist           | `#f8f8f8`                        | main content section bg                                        |
-| Mist 2         | `#f2f2f2`                        | subtle alt background                                          |
-| Ash            | `#aaaaaa`                        | category tags, LOAD MORE text, ad labels                       |
-| Grey           | `#cccccc`                        | meta greys                                                     |
-| Lt black       | `#888888`                        | card meta rows (heart/comment counts)                          |
-| Tag accents    | `#e14a3d` / `#58adee` / `#36d98a` / `#365b99` | decorative per-category tag hues (red/blue/green/indigo) |
-| White          | `#ffffff`                        | card bg, text on dark hero/header/footer                        |
-| Font sans      | Poppins (Google Fonts)           | whole template (600-weight nav/headlines)                      |
-| Buttons        | 45px, 2px radius, 1px border     | Continue Reading / LOAD MORE / SUBSCRIBE                       |
-| Section rhythm | `max-w-7xl` container, `py-12`   | main content section                                           |
+| Token          | Value                                         | Where                                                     |
+| -------------- | --------------------------------------------- | --------------------------------------------------------- |
+| Brand yellow   | `#f9b500`                                     | CTA hover fills, focus borders, selection, wordmark badge |
+| Ink            | `#111111`                                     | headings/links text, button hover text                    |
+| Coal           | `#191919`                                     | footer bg                                                 |
+| Mist           | `#f8f8f8`                                     | main content section bg                                   |
+| Mist 2         | `#f2f2f2`                                     | subtle alt background                                     |
+| Ash            | `#aaaaaa`                                     | category tags, LOAD MORE text, ad labels                  |
+| Grey           | `#cccccc`                                     | meta greys                                                |
+| Lt black       | `#888888`                                     | card meta rows (heart/comment counts)                     |
+| Tag accents    | `#e14a3d` / `#58adee` / `#36d98a` / `#365b99` | decorative per-category tag hues (red/blue/green/indigo)  |
+| White          | `#ffffff`                                     | card bg, text on dark hero/header/footer                  |
+| Font sans      | Poppins (Google Fonts)                        | whole template (600-weight nav/headlines)                 |
+| Buttons        | 45px, 2px radius, 1px border                  | Continue Reading / LOAD MORE / SUBSCRIBE                  |
+| Section rhythm | `max-w-7xl` container, `py-12`                | main content section                                      |
 
 ## Requirements
 

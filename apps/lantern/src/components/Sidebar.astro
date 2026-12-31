@@ -1,0 +1,75 @@
+---
+/** Right sidebar column: TOP STORIES rows (120x120 thumb + title), an
+    ad placeholder, a NEWEST VIDEO list with round play buttons, and a
+    second ad placeholder — static `.astro`, zero JS. Lucide Play
+    geometry inline. */
+import {
+  adLabel,
+  imgUrl,
+  newestVideoTitle,
+  newestVideos,
+  playLabel,
+  topStories,
+  topStoriesTitle,
+} from '../data'
+
+const playPath =
+  'M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'
+const adBlockClasses =
+  'flex items-center justify-center rounded-[2px] border-2 border-dashed border-ash/50'
+---
+
+<aside aria-label="Sidebar" class="lg:col-span-4">
+  <h2 class="text-base font-bold uppercase tracking-[0.15em]">{topStoriesTitle}</h2>
+  <ul id="story" class="mt-5 space-y-5">
+    {topStories.map((story) => (
+      <li class="flex gap-4">
+        <img src={imgUrl(story.seed, 120, 120)} alt="" class="h-24 w-24 shrink-0 object-cover" />
+        <h3 class="text-sm font-bold leading-snug">
+          <a href="#story" class="transition-colors hover:text-brand">
+            {story.title}
+          </a>
+        </h3>
+      </li>
+    ))}
+  </ul>
+
+  <div role="img" aria-label={adLabel} class={`mt-8 h-72 ${adBlockClasses}`}>
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ash">{adLabel}</p>
+  </div>
+
+  <h2 class="mt-10 text-base font-bold uppercase tracking-[0.15em]">{newestVideoTitle}</h2>
+  <ul class="mt-5 space-y-5">
+    {newestVideos.map((video) => (
+      <li class="flex items-center gap-4">
+        <a
+          href="#video"
+          aria-label={playLabel(video.title)}
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/50 transition-colors hover:bg-brand"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-4 w-4 text-white"
+            aria-hidden="true"
+          >
+            <path d={playPath}></path>
+          </svg>
+        </a>
+        <h3 class="text-sm font-bold leading-snug">
+          <a href="#video" class="transition-colors hover:text-brand">
+            {video.title}
+          </a>
+        </h3>
+      </li>
+    ))}
+  </ul>
+
+  <div role="img" aria-label={adLabel} class={`mt-10 h-48 ${adBlockClasses}`}>
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ash">{adLabel}</p>
+  </div>
+</aside>

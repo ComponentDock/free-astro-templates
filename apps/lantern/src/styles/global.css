@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* The newsletter island renders the shared Button — register the ui
+   classes as candidates so its utilities compile (repo convention). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (repo convention, docs/conventions.md). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Lantern palette — measured from the reference stylesheet (see the
+   spec's design-token table):
+   - brand yellow #f9b500 — CTA hover fills, focus borders, selection,
+     the wordmark badge
+   - ink #111111 (headings/links) · coal #191919 (footer bg)
+   - mist #f8f8f8 (main content section bg) · mist-2 #f2f2f2 (subtle
+     alt background)
+   - ash #aaaaaa (category tags, LOAD MORE, ad labels) · grey #cccccc
+     · lt-black #888888 (card meta rows)
+   - decorative category-tag accents: red #e14a3d, blue #58adee,
+     green #36d98a, indigo #365b99
+   - fonts: Poppins (whole template) — Google Fonts via index.astro
+     (the original bundles its own font files; DO NOT copy them) */
+@theme {
+  --color-brand: #f9b500;
+  --color-ink: #111111;
+  --color-coal: #191919;
+  --color-mist: #f8f8f8;
+  --color-mist-2: #f2f2f2;
+  --color-ash: #aaaaaa;
+  --color-grey: #cccccc;
+  --color-lt-black: #888888;
+  --color-tag-red: #e14a3d;
+  --color-tag-blue: #58adee;
+  --color-tag-green: #36d98a;
+  --color-tag-indigo: #365b99;
+
+  /* primary scale so shared Button (bg-primary-600, hover
+     bg-primary-700, ring-primary-500) renders the brand yellow */
+  --color-primary: #f9b500;
+  --color-primary-50: #fff8e6;
+  --color-primary-100: #ffefc2;
+  --color-primary-200: #ffdf86;
+  --color-primary-300: #ffcf4a;
+  --color-primary-400: #ffc21f;
+  --color-primary-500: #f9b500;
+  --color-primary-600: #e0a400;
+  --color-primary-700: #b48400;
+  --color-primary-800: #8a6500;
+  --color-primary-900: #5c4300;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+  ::selection {
+    background: #f9b500;
+    color: #111111;
+  }
+}
