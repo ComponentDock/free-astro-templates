@@ -305,45 +305,45 @@ line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes for this spec
-- [ ] App typechecks (`npx astro check` clean for `apps/bullion`)
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for the
+- [x] `npm run spec:validate` passes for this spec
+- [x] App typechecks (`npx astro check` clean for `apps/bullion`)
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for the
       app's instrumented source (islands + data; `.astro` files are excluded
       from the coverage tool and verified by the build-output test)
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/bullion`)
-- [ ] Section order matches the reference 1:1 (top bar → header → hero
+- [x] Build succeeds (`npm run build -w @free-astro-templates/bullion`)
+- [x] Section order matches the reference 1:1 (top bar → header → hero
       mosaic → main row [recent news / crypto mining / sidebar] → footer)
-- [ ] Design tokens from the reference used in `@theme` (accent #f9b500,
+- [x] Design tokens from the reference used in `@theme` (accent #f9b500,
       dark #191919, ink #111, greys #888/#aaa/#ccc/#ddd/#eee, Encode Sans
       Expanded font, full primary scale for the shared ButtonLink)
-- [ ] Hero mosaic: 600px container, 2/3-1/3 top rows (big story + 2 stack) + bottom row (3 stories), bottom-up black gradient, white captions
+- [x] Hero mosaic: 600px container, 2/3-1/3 top rows (big story + 2 stack) + bottom row (3 stories), bottom-up black gradient, white captions
       with accent byline + view/comment counts, hover image zoom
-- [ ] Section titles: uppercase bold with 1px #ccc underline (p-title
+- [x] Section titles: uppercase bold with 1px #ccc underline (p-title
       pattern)
-- [ ] Cards: 600×450 images, bold headlines, meta rows (byline, date, bolt
+- [x] Cards: 600×450 images, bold headlines, meta rows (byline, date, bolt
       count, chat count); mini posts 100×100 thumbnails
-- [ ] View-more button: 45px, 1px solid accent border, radius 2px, accent
+- [x] View-more button: 45px, 1px solid accent border, radius 2px, accent
       text, hover = accent bg + black text
-- [ ] Price ticker: solid #f9b500 bg, six rows, white row separators,
+- [x] Price ticker: solid #f9b500 bg, six rows, white row separators,
       centered bold text
-- [ ] Newsletter island: 45px input with 1px accent border, 45×45 accent
+- [x] Newsletter island: 45px input with 1px accent border, 45×45 accent
       paper-plane button (hover black bg), zod-free regex validation with
       role="alert" error / role="status" success and input cleared
-- [ ] Header island: expanding search form, GUIDES & ANALYTICS dropdown
+- [x] Header island: expanding search form, GUIDES & ANALYTICS dropdown
       (aria-expanded/aria-haspopup), lg:hidden hamburger with mobile menu
       that closes on link click
-- [ ] Footer: #191919 bg, white wordmark + blurb + copyright, two MOST
+- [x] Footer: #191919 bg, white wordmark + blurb + copyright, two MOST
       POPULAR columns with accent headings, bottom bar with legal links +
       social icons
-- [ ] Placeholder images are seeded picsum (no copied assets); icons from
+- [x] Placeholder images are seeded picsum (no copied assets); icons from
       lucide-react (islands) / inline SVG (static bands); Encode Sans
       Expanded via ONE Google Fonts link
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       2 islands collapsed, image seeds, anchor targets, and the Component
       Dock footer link
-- [ ] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on lines
+- [x] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on lines
       277 AND 2289 "Newsbit")
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit

@@ -113,17 +113,192 @@
   iteration 220 = `apps/zine`; iteration 221 = `apps/tome`; iteration 222 =
   `apps/ochre`; iteration 223 = `apps/lede`; iteration 224 =
   `apps/newsprint`; iteration 225 = `apps/newswire`; iteration 226 =
-  `apps/tidbit`; iteration 227 = `apps/antler`.
-- **Current template:** `apps/antler` — DONE and marked `[x]` in
-  TEMPLATES.md (Moose row line 276 — ROW single by demo URL
-  `componentdock-demo-antler.surge.sh`).
-- **Next up (first `- [ ]`s):** 1. **Newsbit** →
-  `bullion` (componentdock-demo-bullion.surge.sh; line 277), 2.
-  **Newsflex** → `bulletin` (componentdock-demo-bulletin.surge.sh;
-  line 278), 3. **Opium** →
-  `glyph` (componentdock-demo-glyph.surge.sh; line 279)
+  `apps/tidbit`; iteration 227 =
+  `apps/antler`; iteration 228 = `apps/bullion`.
+- **Current template:** `apps/bullion` — DONE and marked `[x]` in
+  TEMPLATES.md (Newsbit rows line 277 + line 2289 — ROW-MULTI by demo
+  URL `componentdock-demo-bullion.surge.sh`, both flipped together).
+- **Next up (first `- [ ]`s):** 1. **Newsflex** →
+  `bulletin` (componentdock-demo-bulletin.surge.sh; line 278), 2.
+  **Opium** → `glyph` (componentdock-demo-glyph.surge.sh; line 279), 3. **Original** → `journal`
+  (componentdock-demo-journal.surge.sh; line 280)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-31, iteration 228 — `apps/bullion`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 02:58:53 → 04:06:49 = **67.9 min**
+(vitest `Duration 615.56s`) on the final formatted tree, **ONE attempt**
+— no gate failure this run (Prettier `--write apps/bullion
+openspec/specs/template-bullion` + the post-prettier rebuild
+(byte-identical `dist/index.html`, md5 `612b54f0e5afae4088e2ff3bc6498a13`)
+
+- the `_bullion_census.mjs` / `_bullion_probe*.mjs` needle censuses
+  against the real `dist/` + the provenance sweeps all ran BEFORE the
+  gate; the only post-gate edits are markdown — TEMPLATES/README/spec
+  checklist/this file — and no gate step reads them).
+
+* `astro check`: **229 app workspaces × 0 errors / 0 warnings / 0
+  hints** (229 `Result` blocks, 229 `- 0 errors` / 229 `- 0 warnings` /
+  229 `- 0 hints` lines in the whole log; bullion `Result (21 files)`
+  0/0/0)
+* `eslint .`: exit 0 (no `problems` line; the chain continued straight
+  to build) · `npm run build`: exit 0, **229 apps built** (229
+  `page(s) built`); bullion `dist/index.html` **45,820 B**
+* `npx vitest run`: **995 files, 5070/5070 passed**, coverage **100%**
+  — 11689/11689 stmts, 4738/4738 branches, 4830/4830 funcs,
+  10793/10793 lines, **856 files fully covered**, "No files with
+  missing coverage"; bullion scoped re-run on the final tree
+  (`npx vitest run apps/bullion --coverage.include='apps/bullion/src/**'`):
+  4 files, **26/26 tests** (data 9 + Header 5 + NewsletterForm 4 +
+  build-output 8), 3 instrumented files 100% ×4 — 71/71 stmts, 26/26
+  branches, 19/19 funcs, 67/67 lines, "No files with missing coverage"
+* TDD red executed before implementation: `npx vitest run apps/bullion
+--coverage.enabled=false` → **2 test files failed** on unresolved
+  `./Header` / `./NewsletterForm` imports (data.test.ts already green,
+  9/9), then green (4 files, 26/26) after the port. One `astro check`
+  red during development, fixed at the root: the StoryMeta `.astro`
+  svg spread's `stroke-linecap` widened to `string` (2 × ts(2322)) —
+  solved with `as const`, then 0/0/0.
+* Extras: openspec **229/0** · prettier clean (app + spec + TEMPLATES +
+  README) · needle census against the real `dist/` re-run after the
+  prettier pass + rebuild (byte-stable) · provenance sweeps 0
+  `colorlib` / 0 `newsbit` (content + filenames, excl.
+  node_modules/dist/.astro — NO carve-out: 0 occurrences anywhere,
+  asserted by the build-output test assembled words
+  `['col','or','lib'].join('')` / `['News','bit'].join('')` per
+  docs/verification.md) · lockfile registers the workspace (= 2)
+
+**Template (iteration 228):** `apps/bullion` ← ColorLib "Newsbit"
+(the design source; TEMPLATES rows line 277 + line 2289 — TWO copies,
+one demo URL `componentdock-demo-bullion.surge.sh`, ROW-MULTI, both
+flipped together) ← React reference `free-react-templates/apps/bullion`.
+Spec-first: `openspec/specs/template-bullion/spec.md` committed alone
+(`169fd26`, **9 requirements / 13 scenarios / 20-item checklist**;
+`npx openspec validate --specs` = **229 passed / 0 failed**) before any
+implementation; the checklist was ticked 20/20 after the green gate.
+Port: crypto-news magazine — static **`TopBar.astro`** (dark `#191919`
+utility bar, 4 links → `#top`, 5 brand glyphs → `#social`),
+**`HeroMosaic.astro`** (6-tile `lg:grid-cols-3 lg:grid-rows-3`
+600px mosaic — one `lg:col-span-2 lg:row-span-2` big story + 2 stacked
+right tiles + a bottom row of 3, every tile with the bottom-up black
+gradient, white caption and StoryMeta; placements cn-merged in the
+frontmatter like the reference's `cn(...)` calls),
+**`RecentNews.astro`** (image card + 4 `MiniPostRow`s),
+**`CryptoMining.astro`** (5 `md:grid-cols-2` cards + the view-more
+anchor — shared ButtonLink outline/md base cn-merged with the
+reference's 45px/2px-radius/accent-border overrides, rendered as plain
+markup), **`Sidebar.astro`** (solid-accent 6-row price ticker, 4
+popular minis, dark-overlay download banner `id="download"`, and the
+NewsletterForm island mounted inside), **`Footer.astro`** (brand column
+
+- 2 MOST POPULAR columns + `white/20` divider + bottom bar with legal
+  links `id="legal"`, Component Dock credit with the inline lucide heart)
+  plus the static twins **`SectionTitle.astro` / `MiniPostRow.astro` /
+  `StoryMeta.astro`** (inline lucide Zap + MessageCircle geometry) /
+  **`BrandIcon.astro`** (5 brand paths) — and **exactly TWO React
+  islands, both `client:load`: `Header`** (wordmark, expanding search
+  form `role="search"` with placeholder "Search here", uppercase desktop
+  nav + the GUIDES & ANALYTICS dropdown `aria-expanded`/`aria-haspopup`
+  → PAGE 1/PAGE 2, `lg:hidden` hamburger "Open menu" ⇄ "Close menu"
+  opening the `aria-label="Mobile"` menu that unmounts and closes on link
+  click)
+  and **`NewsletterForm`** (45px accent-bordered input + 45×45 accent
+  paper-plane button, regex validation → `role="alert"`/`role="status"`
+  swap, input cleared, SectionTitle markup inlined — a React island
+  cannot render an `.astro` component). Tokens `@theme`: accent `#f9b500`,
+  dark `#191919`, ink `#111`, meta `#888`, ash `#aaa`, subline `#ccc`,
+  softedge `#ddd`, separator `#eee`, full primary scale declared (50
+  `#fef8e0` … 900 `#8f6800`) but unused → ALL dropped from the build,
+  Encode Sans Expanded 300–800 via ONE Google Fonts link, body 14px /
+  1.7; `@custom-variant dark` kept (the view-more outline base carries
+  3 `dark:` utilities → `:where(.dark` ×3); no `@source` (no island
+  renders a shared ui component); 21 seeded picsum refs.
+
+**Anchor normalization (documented deviation):** the React reference
+links `#section/#story/#post/#more/#download/#legal/#social` with NO
+matching ids (all dead there). The port keeps every href and adds the
+targets: wrapper `id="top"`, `<main id="section">`, hero wrapper
+`id="story"`, left column `id="post"`, mining section `id="more"`,
+banner `id="download"`, bottom bar `id="legal"`, top-bar social list
+`id="social"` — 0 `href="#"`, 0 `href="/"`, all 8 targets present.
+Second deviation: zod → the repo's regex email helper (no zod
+dependency here; tidbit precedent), behaviour identical.
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Bullion — Crypto News Template`; the meta description names the Astro
+stack (no `&` → it ships unescaped; the page's only `&amp;` ×3 are the
+dropdown label, the banner heading and the Terms link); `<html
+lang="en">`; `id="top"` ×1; landmarks header ×1 / main ×1 / footer ×1 /
+nav ×1 (island Main — the mobile menu, search row and dropdown submenu
+all unmount) / section ×2 / article ×6 / aside ×1, **h1 ×0** / h2 ×4 /
+h3 ×7 / h4 ×6 / h5 ×10 / h6 ×12, form ×1 / input ×1 / button ×4
+(dropdown trigger + search + menu + Subscribe), `<ul>` ×20 / `<li` ×85
+(81 lis + 4 `<link`) / `</li>` ×81 / `</p>` ×4, `<script>` ×2 (island
+loader + hydration bootstrap) + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`), 0
+`<script src>`, `<link>` ×4 (2 preconnects + font stylesheet + bundled
+CSS); `localStorage` ×0 / `undefined` ×0; exactly TWO `<astro-island>`
+`client="load"` `props="{}"` opts `{"name":"Header"|"NewsletterForm"}`
+×1 each with collapsed SSR state (`aria-expanded="false"` ×3,
+`aria-haspopup` ×1, `Open search` ×1 / `Close search` ×0, `Open menu` ×1
+/ `Close menu` ×0, `aria-label="Mobile"` ×0, `role="search"` ×0,
+`type="search"` ×0, `Search here` ×0, `Guides &amp; analytics` ×1,
+`role="status"`/`role="alert"` ×0 + both messages ×0,
+`aria-label="Subscribe"` ×1, `aria-current` ×0, `noValidate` ×1,
+`text-red-600` ×0, `rel="preload"`/`loading="lazy"` ×0 (neither island
+carries an image), `<!--astro:end-->` ×2, `&quot;` ×12); seeds in
+document order = hero-1…6 + recent-1 + mini-1…4 + mine-1…5 + pop-1…4 +
+banner-1 (21 refs / 21 unique; `<img>` ×21, `alt="` ×21 = 14 headline
+alts + 7 empty); anchors `{#post:18, #social:10, #top:6, #story:6,
+#section:4, #legal:4, #more:1, #download:1}` (50 total, every target
+id present ×1, 0 `href="#"` / 0 `href="/"`) with the exact **14-entry
+aria-label profile** in document order (5 top-bar socials, Main, Open
+search, Open menu, Subscribe, 5 footer socials); geometry **39 `<svg>`
+/ 39 `viewBox="0 0 24 24"` / 4 `xmlns`** (the island lucide glyphs
+only — static `.astro` svgs ship no xmlns) / 29 `fill="none"` +
+`stroke-width="2"` + `stroke-linecap="round"` (25 static — 24 story
+metas + the footer heart — + 4 island) / 10 `fill="currentColor"` brand
+marks / 42 `<path>` (35 static + 7 island) / 1 `<circle>` (the search
+lens) / 0 `<rect>`, 0 `<line>`, `aria-hidden="true"` ×46 (39 svgs + 6
+gradient scrims + the banner overlay); entities `&amp;` ×3, `&#39;` ×0,
+`&quot;` ×12, `<!-- -->` ×0 (static markup only), `—` ×2 (title +
+description), `©` ×1 / `&copy;` ×0; external hosts exactly
+fonts.googleapis.com (×2), fonts.gstatic.com (×1), www.w3.org (×4),
+picsum.photos (×21), www.componentdock.com (×1); built CSS **20,474 B**
+carries `--color-accent:#f9b500`, `--color-dark:#191919`,
+`--color-ink:#111`, `--color-meta:#888`, `--color-ash:#aaa`,
+`--color-subline:#ccc`, `--color-softedge:#ddd`,
+`--color-separator:#eee`, `--font-sans:"Encode Sans Expanded"`,
+`:where(.dark` ×3 (the view-more outline base), bare `--color-primary:`
+×0 + `--color-primary-50:`/`-500:`/`-600:`/`-700:`/`-900:` ×0 + the
+`--color-primary-` prefix ×0 (no shared Button renders → every primary
+step drops), `#6366f1` ×0, `#4f46e5` ×0, `Inter` ×0, `animate-pulse`
+×0 (assembled needles).
+
+**Lesson (bullion):** TWO new scanner self-traps beyond the
+iteration-220 pair — (1) a comment literal `.bg-primary` (copied from
+the reference's CSS-class note) inside a `.astro` frontmatter comment
+generated a real `.bg-primary{background-color:var(--color-primary)}`
+rule into the build: reword the comment; (2) a raw
+`'var(--color-primary)'` needle inside `build-output.test.ts` made the
+theme-usage pass mark the bare `--color-primary` token as USED and emit
+it into `:root` (×1 with zero `var()` references) — assemble the needle
+as `['var(--color-', 'primary)'].join('')` and the bare token drops out
+again (rebuilt and verified ×0).
+
+**Commits pushed (origin/main):** `ae2dc75` claim (both Newsbit rows
+`[~]`) → `169fd26` spec (20-item checklist) → `2b551ed` feat (25 files
+
+- `package-lock.json`) → bookkeeping (TEMPLATES rows 277 + 2289 `[x]`,
+  README status total 2928 · done 532 · wip 0 · todo 2396, spec
+  checklist 20/20, PIPELINE current state + this gates section).
+
+**PIPELINE top-3 backlog:** 1. Newsflex → `bulletin` (278), 2. Opium →
+`glyph` (279), 3. Original → `journal` (280). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-31, iteration 227 — `apps/antler`)
 
