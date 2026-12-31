@@ -1,0 +1,24 @@
+---
+/**
+ * Clients — static band on `bg-mist`: row of six grayscale seeded
+ * placeholder logos (160×80) that drop the filter on hover.
+ */
+import { clientSeeds, clientsTitle, imgUrl } from '../data'
+---
+
+<section id="clients" aria-label={clientsTitle} class="bg-mist py-24 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 lg:px-6">
+    <h2 class="text-center text-3xl font-bold text-ink lg:text-4xl">{clientsTitle}</h2>
+    <ul class="mt-12 flex flex-wrap items-center justify-center gap-10">
+      {clientSeeds.map((seed, index) => (
+        <li>
+          <img
+            src={imgUrl(seed, 160, 80)}
+            alt={`Client ${index + 1}`}
+            class="h-16 w-32 object-cover grayscale transition-all hover:grayscale-0"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

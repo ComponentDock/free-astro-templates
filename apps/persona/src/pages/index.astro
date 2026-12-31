@@ -1,0 +1,47 @@
+---
+/**
+ * Page shell — system sans-serif stack (the reference imports no
+ * webfont, so NO Google Fonts link ships), the static document title and
+ * the single-page composition. TWO React islands ship: the fixed Header
+ * (scroll state + mobile dialog) and the ContactForm (validation). The
+ * hero, action bar, services, projects, clients, experience and footer
+ * are static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Header from '../components/Header'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import Projects from '../components/Projects.astro'
+import Clients from '../components/Clients.astro'
+import Experience from '../components/Experience.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+
+const title = 'Persona — Personal Branding Website Template'
+const description =
+  'Persona — a personal branding website template with a fixed transparent header, blurred hero, services and projects grids, client logos, experience timeline and a validated contact form. Built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans">
+      <Header client:load />
+      <main>
+        <Hero />
+        <Services />
+        <Projects />
+        <Clients />
+        <Experience />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

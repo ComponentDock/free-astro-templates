@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* The ContactForm island renders the shared Button — register the ui
+   classes as candidates so its utilities compile (repo convention). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (repo convention, docs/conventions.md) — kept
+   because the reference stylesheet declares the same variant. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Persona palette — measured from the reference stylesheet (see the
+   spec's design-token table):
+   - accent blue #1a73e8 — links, CTA buttons, focus rings, hovers,
+     icon tiles, timeline dots, section accents
+   - accent-dark #1557b0 — showcase CTA hover fill
+   - navy #1c1e26 — floating action bar, footer, scrolled header
+   - ink #111827 (headings) · body #374151 · meta #4b5563
+   - mist #f8fafc (services + clients bands, form fields)
+     · frost #f0f4ff (experience band, icon tiles)
+   - hero pill CTA: white bg, dark text, radius 999px, hover → accent
+   - font: system sans-serif stack (the reference imports no webfont —
+     no Google Fonts link ships) */
+@theme {
+  --color-accent: #1a73e8;
+  --color-accent-dark: #1557b0;
+  --color-navy: #1c1e26;
+  --color-ink: #111827;
+  --color-body: #374151;
+  --color-meta: #4b5563;
+  --color-mist: #f8fafc;
+  --color-frost: #f0f4ff;
+  /* primary scale so shared Button/ButtonLink (fill, hover, focus ring)
+     render the accent blue */
+  --color-primary: #1a73e8;
+  --color-primary-50: #eaf2fd;
+  --color-primary-100: #d3e4fb;
+  --color-primary-200: #a7c9f6;
+  --color-primary-300: #7baef1;
+  --color-primary-400: #4f93ec;
+  --color-primary-500: #2378e8;
+  --color-primary-600: #1a73e8;
+  --color-primary-700: #1557b0;
+  --color-primary-800: #10408a;
+  --color-primary-900: #0c2f66;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #ffffff;
+    color: #374151;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+}

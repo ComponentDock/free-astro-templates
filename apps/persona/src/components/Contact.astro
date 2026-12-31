@@ -1,0 +1,68 @@
+---
+/**
+ * Contact — static section shell: heading, intro and the details list
+ * (email `mailto:` / phone `tel:` / location with inline lucide glyphs)
+ * are static markup; the validated form ships as the ContactForm island
+ * (`client:load`) in the left column.
+ */
+import ContactForm from './ContactForm'
+import { contactEmail, contactIntro, contactLocation, contactPhone, contactTitle } from '../data'
+import { mailPaths, mapPinPaths, phonePaths } from './glyphs'
+
+const details = [
+  { label: 'Email', value: contactEmail, href: `mailto:${contactEmail}`, paths: mailPaths },
+  {
+    label: 'Phone',
+    value: contactPhone,
+    href: `tel:${contactPhone.replace(/[^\d+]/g, '')}`,
+    paths: phonePaths,
+  },
+  { label: 'Location', value: contactLocation, href: null, paths: mapPinPaths },
+] as const
+---
+
+<section id="contact" aria-label={contactTitle} class="bg-white py-24 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 lg:px-6">
+    <h2 class="text-center text-3xl font-bold text-ink lg:text-4xl">{contactTitle}</h2>
+    <p class="mx-auto mt-4 max-w-xl text-center text-sm text-body">{contactIntro}</p>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-2">
+      <div>
+        <ContactForm client:load />
+      </div>
+
+      <ul class="space-y-6">
+        {details.map((detail) => (
+          <li class="flex items-start gap-4">
+            <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-frost text-accent">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-5 w-5"
+                aria-hidden="true"
+                set:html={detail.paths}
+              />
+            </span>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-meta">{detail.label}</p>
+              {detail.href ? (
+                <a href={detail.href} class="text-sm font-medium text-ink hover:text-accent">
+                  {detail.value}
+                </a>
+              ) : (
+                <p class="text-sm font-medium text-ink">{detail.value}</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

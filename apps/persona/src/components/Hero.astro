@@ -1,0 +1,55 @@
+---
+/**
+ * Hero — static section (`#home`): full-bleed seeded photo blurred for
+ * the bokeh look, `bg-navy/20` scrim, centered three-line bold white
+ * headline, white pill CTA → `#contact` (hover → accent) with the inline
+ * ArrowRight glyph, and the floating ActionBar. Zero client JS.
+ */
+import ActionBar from './ActionBar.astro'
+import { heroCtaHref, heroCtaLabel, heroHeadline, heroSeed, imgUrl } from '../data'
+import { arrowRightPaths } from './glyphs'
+---
+
+<section
+  id="home"
+  aria-label={heroHeadline[0]}
+  class="relative flex min-h-screen items-center justify-center overflow-hidden"
+>
+  <img
+    src={imgUrl(heroSeed, 1920, 1080)}
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 h-full w-full scale-110 object-cover blur-sm"
+  />
+  <div class="absolute inset-0 bg-navy/20" aria-hidden="true"></div>
+
+  <div class="relative z-10 px-4 text-center">
+    <h1 class="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+      {heroHeadline.map((line) => (
+        <span class="block">{line}</span>
+      ))}
+    </h1>
+    <a
+      href={heroCtaHref}
+      class="mt-8 inline-block rounded-full bg-white px-9 py-3.5 text-sm font-semibold text-ink shadow-lg transition-colors hover:bg-accent hover:text-white"
+    >
+      {heroCtaLabel}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="ml-2 inline h-4 w-4"
+        aria-hidden="true"
+        set:html={arrowRightPaths}
+      />
+    </a>
+  </div>
+
+  <ActionBar />
+</section>

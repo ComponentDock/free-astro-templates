@@ -1,0 +1,66 @@
+---
+/**
+ * Footer — static dark-navy band: wordmark + tagline → `#home`, the six
+ * section links (each → its own id), and the copyright line with the
+ * inline accent heart and the Component Dock credit link. Zero JS.
+ */
+import {
+  brandName,
+  brandTagline,
+  footerCopyright,
+  footerCredit,
+  footerCreditUrl,
+  footerLinks,
+} from '../data'
+import { heartPaths } from './glyphs'
+---
+
+<footer class="bg-navy py-14 text-center">
+  <div class="mx-auto max-w-6xl px-4 lg:px-6">
+    <a href="#home" class="inline-block">
+      <span class="block text-2xl font-bold tracking-wide text-white">{brandName}</span>
+      <span class="mt-1 block text-[10px] uppercase tracking-[0.25em] text-white/60">
+        {brandTagline}
+      </span>
+    </a>
+
+    <nav aria-label="Footer" class="mt-6">
+      <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        {footerLinks.map((link) => (
+          <li>
+            <a
+              href={`#${link.toLowerCase().replace(/\s+/g, '-')}`}
+              class="text-xs font-semibold uppercase tracking-[1px] text-white/70 transition-colors hover:text-accent"
+            >
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <p class="mt-6 text-xs text-white/50">
+      {footerCopyright}{' '}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="inline h-3 w-3 text-accent"
+        aria-hidden="true"
+        set:html={heartPaths}
+      />{' '}
+      <a
+        href={footerCreditUrl}
+        class="font-semibold text-white/70 transition-colors hover:text-accent"
+      >
+        {footerCredit}
+      </a>
+    </p>
+  </div>
+</footer>
