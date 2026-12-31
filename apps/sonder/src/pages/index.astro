@@ -1,0 +1,54 @@
+---
+/** Page shell — Libre Baskerville (serif headlines) + Poppins (sans
+ *  body, the Metropolis approximation) via Google Fonts, the static
+ *  document title and the single-page composition. TWO React islands
+ *  ship: the dark Navbar (search toggle, Categories/Blog dropdowns,
+ *  mobile menu) and the footer NewsletterForm (validation). The featured
+ *  block, masonry grid + pagination, popular strip + tags and the footer
+ *  columns/bottom bar are static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import FeaturedPosts from '../components/FeaturedPosts.astro'
+import BlogGrid from '../components/BlogGrid.astro'
+import PopularTags from '../components/PopularTags.astro'
+import Footer from '../components/Footer.astro'
+import { skipLabel } from '../data'
+
+const title = 'Sonder — Lifestyle Blog Template'
+const description =
+  'Sonder — a lifestyle blog template with a dark featured-post header, a masonry post grid with pagination, a popular posts and tags strip, and a newsletter footer. Built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+    >
+      {skipLabel}
+    </a>
+    <div id="top" class="min-h-screen bg-white font-sans text-ink">
+      <Navbar client:load />
+      <main id="main">
+        <FeaturedPosts />
+        <BlogGrid />
+        <PopularTags />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

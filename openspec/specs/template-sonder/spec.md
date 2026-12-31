@@ -106,21 +106,21 @@ columns and bottom bar — ships as static `.astro` markup with zero JS.
 
 ## Design tokens (from the React reference `src/index.css`, measured from the original stylesheet)
 
-| Token          | Value                                                                    | Where                                                     |
-| -------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Brand blue     | `#0054a5`                                                                | links, focus borders, newsletter Send button, selection   |
-| Dark charcoal  | `#111111`                                                                | pageheader bg (diagonal repeating-linear-gradient lines), featured block |
-| Coal           | `#151515`                                                                | footer bg                                                 |
-| Light grey     | `#f2f2f2`                                                                | masonry grid section bg                                   |
-| Cyan pill      | `#01aef0`                                                                | featured + masonry category pills, quote glyph            |
-| Chip           | `#e2e2e2`                                                                | tag cloud chips                                           |
-| Ink            | `#000000`                                                                | headings, active pagination page                          |
-| Meta greys     | `#767676` / `#727272` / `#656565`                                        | bylines, excerpts, meta rows                              |
-| White          | `#ffffff`                                                                | popular/tags strip bg, text on dark sections              |
-| Font serif     | Libre Baskerville (Google Fonts)                                          | h2/h3 headlines, blockquote, wordmark                     |
-| Font sans      | Poppins (Google Fonts; Metropolis approximation)                          | body, nav, buttons, forms                                 |
-| Buttons        | uppercase, tracking `.25em`, `#0054a5` bg → white hover                   | newsletter Send (shared `Button` from `packages/ui`)       |
-| Section rhythm | ~96px vertical padding (`py-24`), `max-w-7xl` container                   | all sections                                              |
+| Token          | Value                                                   | Where                                                                    |
+| -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Brand blue     | `#0054a5`                                               | links, focus borders, newsletter Send button, selection                  |
+| Dark charcoal  | `#111111`                                               | pageheader bg (diagonal repeating-linear-gradient lines), featured block |
+| Coal           | `#151515`                                               | footer bg                                                                |
+| Light grey     | `#f2f2f2`                                               | masonry grid section bg                                                  |
+| Cyan pill      | `#01aef0`                                               | featured + masonry category pills, quote glyph                           |
+| Chip           | `#e2e2e2`                                               | tag cloud chips                                                          |
+| Ink            | `#000000`                                               | headings, active pagination page                                         |
+| Meta greys     | `#767676` / `#727272` / `#656565`                       | bylines, excerpts, meta rows                                             |
+| White          | `#ffffff`                                               | popular/tags strip bg, text on dark sections                             |
+| Font serif     | Libre Baskerville (Google Fonts)                        | h2/h3 headlines, blockquote, wordmark                                    |
+| Font sans      | Poppins (Google Fonts; Metropolis approximation)        | body, nav, buttons, forms                                                |
+| Buttons        | uppercase, tracking `.25em`, `#0054a5` bg → white hover | newsletter Send (shared `Button` from `packages/ui`)                     |
+| Section rhythm | ~96px vertical padding (`py-24`), `max-w-7xl` container | all sections                                                             |
 
 ## Requirements
 

@@ -1,0 +1,105 @@
+---
+/** Featured block below the header: one large photo post on the left and
+    two smaller stacked posts on the right, dark charcoal background —
+    static, zero JS (the reference wires no behaviour either). */
+import { featuredPosts, imgUrl } from '../data'
+
+const big = featuredPosts[0]!
+const small = featuredPosts.slice(1)
+
+const pillClasses =
+  'inline-block bg-pill px-6 py-1 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-white'
+
+const calendarPath =
+  '<path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path>'
+const userPath =
+  '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
+---
+
+<section aria-label="Featured posts" class="bg-charcoal text-white">
+  <div class="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+    <div class="grid gap-6 lg:grid-cols-5">
+      <article class="group relative overflow-hidden lg:col-span-3">
+        <img
+          src={imgUrl(big.seed!, 800, 1000)}
+          alt=""
+          class="h-96 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[34rem]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-8 sm:p-10">
+          <span class={pillClasses}>{big.category}</span>
+          <h2 class="mt-5 max-w-xl font-serif text-2xl leading-snug sm:text-3xl">{big.title}</h2>
+          <p class="mt-5 flex items-center gap-4 text-xs text-white/70">
+            <span class="flex items-center gap-2">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-[0.65rem] font-bold">
+                JD
+              </span>
+              <span>{big.author}</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg
+                viewBox="0 0 24 24"
+                class="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={calendarPath}
+              />
+              {big.date}
+            </span>
+          </p>
+        </div>
+      </article>
+
+      <div class="grid gap-6 lg:col-span-2">
+        {small.map((post) => (
+          <article class="group relative overflow-hidden">
+            <img
+              src={imgUrl(post.seed!, 800, 500)}
+              alt=""
+              class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-64"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <span class={pillClasses}>{post.category}</span>
+              <h3 class="mt-4 font-serif text-lg leading-snug sm:text-xl">{post.title}</h3>
+              <p class="mt-3 flex items-center gap-3 text-xs text-white/70">
+                <span class="flex items-center gap-1.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    set:html={userPath}
+                  />
+                  {post.author}
+                </span>
+                <span class="flex items-center gap-1.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    set:html={calendarPath}
+                  />
+                  {post.date}
+                </span>
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

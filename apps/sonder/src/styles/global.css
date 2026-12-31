@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import '@free-astro-templates/ui/tokens.css';
+
+/* The newsletter island renders the shared Button — register the ui
+   classes as candidates so its utilities compile (repo convention). */
+@source '../../../../packages/ui/src';
+
+/* Class-based dark mode (repo convention, docs/conventions.md). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sonder palette — measured from the reference stylesheet (see the
+   spec's design-token table):
+   - brand blue #0054a5 — links, focus borders, newsletter Send button,
+     tag-chip hover, selection
+   - dark charcoal #111111 (pageheader bg + diagonal line texture,
+     featured block) · coal #151515 (footer)
+   - light grey #f2f2f2 (masonry grid section) · white (popular/tags strip)
+   - cyan #01aef0 (category pills, quote glyph) · chip #e2e2e2 (tags)
+   - ink #000000 (headings, active pagination) · meta greys
+     #767676 / #727272 / #656565 (bylines, excerpts, meta rows)
+   - fonts: Libre Baskerville (serif headlines) + Poppins (sans body)
+     — Google Fonts via index.astro (the original bundles its own font
+     files; DO NOT copy them) */
+@theme {
+  --color-brand: #0054a5;
+  --color-charcoal: #111111;
+  --color-coal: #151515;
+  --color-mist: #f2f2f2;
+  --color-pill: #01aef0;
+  --color-chip: #e2e2e2;
+  --color-ink: #000000;
+  --color-meta: #767676;
+  --color-meta-2: #727272;
+  --color-meta-3: #656565;
+
+  /* primary scale so shared Button/ButtonLink (bg-primary-600, hover
+     bg-primary-700) render the brand blue */
+  --color-primary: #0054a5;
+  --color-primary-50: #e6f0f9;
+  --color-primary-100: #c7deef;
+  --color-primary-200: #8fbcdc;
+  --color-primary-300: #5799c9;
+  --color-primary-400: #2b79b9;
+  --color-primary-500: #0066c2;
+  --color-primary-600: #0054a5;
+  --color-primary-700: #00427f;
+  --color-primary-800: #00315f;
+  --color-primary-900: #00203f;
+
+  --font-serif: 'Libre Baskerville', ui-serif, Georgia, serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  ::selection {
+    background: #0054a5;
+    color: #ffffff;
+  }
+}

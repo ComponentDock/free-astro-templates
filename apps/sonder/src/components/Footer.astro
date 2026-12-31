@@ -1,0 +1,101 @@
+---
+/** Dark multi-column footer: Quick Links / Archives / Social columns,
+    the "Our Newsletter" block (React island for validation) and the
+    bottom bar with copyright, Component Dock credit and back-to-top —
+    static apart from the island. Lucide arrow geometry inline. */
+import BrandIcon from './BrandIcon.astro'
+import NewsletterForm from './NewsletterForm'
+import {
+  archives,
+  copyright,
+  credit,
+  newsletterBlurb,
+  newsletterTitle,
+  quickLinks,
+  socialLabels,
+  socialLinks,
+} from '../data'
+
+const linkClasses = 'block py-1.5 text-sm text-white/60 transition-colors hover:text-white'
+const arrowUpPath = '<path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path>'
+---
+
+<footer class="bg-coal text-white">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+    <nav aria-label="Quick links">
+      <h3 class="text-xs font-bold uppercase tracking-[0.25em] text-white">Quick Links</h3>
+      <ul class="mt-6">
+        {quickLinks.map((link) => (
+          <li>
+            <a href="#top" class={linkClasses}>
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Archives">
+      <h3 class="text-xs font-bold uppercase tracking-[0.25em] text-white">Archives</h3>
+      <ul class="mt-6">
+        {archives.map((month) => (
+          <li>
+            <a href="#top" class={linkClasses}>
+              {month}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Social">
+      <h3 class="text-xs font-bold uppercase tracking-[0.25em] text-white">Social</h3>
+      <ul class="mt-6">
+        {socialLinks.map((name) => (
+          <li>
+            <a href="#top" class={linkClasses}>
+              <span class="inline-flex items-center gap-3">
+                <BrandIcon name={name} class="h-4 w-4" />
+                {socialLabels[name]}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h3 class="text-xs font-bold uppercase tracking-[0.25em] text-white">{newsletterTitle}</h3>
+      <p class="mt-6 text-sm leading-relaxed text-white/60">{newsletterBlurb}</p>
+      <NewsletterForm client:load />
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6">
+      <p class="text-xs text-white/50">
+        {copyright} ·
+        <a href="https://www.componentdock.com/" class="hover:text-white">
+          {credit}
+        </a>
+      </p>
+      <a
+        href="#top"
+        class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-white"
+      >
+        Back to top
+        <svg
+          viewBox="0 0 24 24"
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          set:html={arrowUpPath}
+        />
+      </a>
+    </div>
+  </div>
+</footer>

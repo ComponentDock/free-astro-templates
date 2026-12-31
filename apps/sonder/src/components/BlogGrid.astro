@@ -1,0 +1,101 @@
+---
+/** Masonry-style grid of mixed-format post cards on a light grey
+    background, followed by decorative pagination — static, zero JS. */
+import { blogPosts, currentPage, imgUrl, paginationPages } from '../data'
+
+const chipClasses =
+  'inline-block bg-chip px-4 py-1 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-meta-2'
+
+const calendarPath =
+  '<path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path>'
+const userPath =
+  '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
+const quotePath =
+  '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>'
+const chevronLeftPath = '<path d="m15 18-6-6 6-6"></path>'
+const chevronRightPath = '<path d="m9 18 6-6-6-6"></path>'
+
+const iconAttrs = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': '2',
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+  'aria-hidden': 'true',
+} as const
+---
+
+<section aria-label="Blog posts" class="bg-mist py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="columns-1 gap-8 sm:columns-2 lg:columns-3">
+      {blogPosts.map((post) =>
+        post.kind === 'quote' ? (
+          <article class="mb-8 break-inside-avoid bg-white p-10 text-center shadow-sm">
+            <svg {...iconAttrs} class="mx-auto h-10 w-10 text-pill" set:html={quotePath} />
+            <blockquote class="mt-6">
+              <p class="font-serif text-xl italic leading-relaxed text-ink">{post.quote}</p>
+              <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-meta">
+                {post.attribution}
+              </p>
+            </blockquote>
+          </article>
+        ) : (
+          <article class="mb-8 break-inside-avoid bg-white shadow-sm">
+            <img
+              src={imgUrl(post.seed!, 600, 400)}
+              alt=""
+              loading="lazy"
+              class="h-56 w-full object-cover"
+            />
+            <div class="p-8">
+              <p class="flex items-center gap-2 text-xs text-meta">
+                <svg {...iconAttrs} class="h-3.5 w-3.5" set:html={calendarPath} />
+                {post.date}
+              </p>
+              <h3 class="mt-4 font-serif text-xl leading-snug text-ink">{post.title}</h3>
+              <p class="mt-4 text-sm leading-relaxed text-meta-3">{post.excerpt}</p>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                {post.tags?.map((tag) => (
+                  <span class={chipClasses}>{tag}</span>
+                ))}
+                <span class="ml-auto flex items-center gap-1.5 text-xs text-meta">
+                  <svg {...iconAttrs} class="h-3.5 w-3.5" set:html={userPath} />
+                  {post.author}
+                </span>
+              </div>
+            </div>
+          </article>
+        ),
+      )}
+    </div>
+
+    <nav aria-label="Pagination" class="mt-14 flex items-center justify-center gap-2">
+      <a
+        href="#top"
+        class="flex h-11 items-center gap-1 px-4 text-xs font-semibold uppercase tracking-[0.2em] text-meta transition-colors hover:text-brand"
+      >
+        <svg {...iconAttrs} class="h-4 w-4" set:html={chevronLeftPath} />
+        Prev
+      </a>
+      {paginationPages.map((page) => (
+        <a
+          href="#top"
+          aria-current={page === currentPage ? 'page' : undefined}
+          class={`flex h-11 w-11 items-center justify-center text-xs font-semibold uppercase tracking-[0.2em] transition-colors ${
+            page === currentPage ? 'bg-ink text-white' : 'bg-white text-meta hover:text-brand'
+          }`}
+        >
+          {page}
+        </a>
+      ))}
+      <a
+        href="#top"
+        class="flex h-11 items-center gap-1 px-4 text-xs font-semibold uppercase tracking-[0.2em] text-meta transition-colors hover:text-brand"
+      >
+        Next
+        <svg {...iconAttrs} class="h-4 w-4" set:html={chevronRightPath} />
+      </a>
+    </nav>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+/** White strip with a 2-column Popular Posts list and a Tags chip cloud
+    — static, zero JS. */
+import { popularPosts, tagCloud, imgUrl } from '../data'
+
+const chipClasses =
+  'inline-block bg-chip px-5 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.2em] text-meta-2 transition-colors hover:bg-brand hover:text-white'
+---
+
+<section aria-label="Popular posts and tags" class="bg-white py-24">
+  <div class="mx-auto grid max-w-7xl gap-16 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="font-serif text-2xl text-ink">Popular Posts</h2>
+      <ul class="mt-8 grid gap-8 sm:grid-cols-2">
+        {popularPosts.map((post) => (
+          <li>
+            <a href="#top" class="group">
+              <img
+                src={imgUrl(post.seed, 300, 300)}
+                alt=""
+                loading="lazy"
+                class="h-28 w-full object-cover"
+              />
+              <h3 class="mt-4 font-serif text-base leading-snug text-ink transition-colors group-hover:text-brand">
+                {post.title}
+              </h3>
+              <p class="mt-2 text-xs text-meta">
+                By {post.author} on {post.date}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-serif text-2xl text-ink">Tags</h2>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {tagCloud.map((tag) => (
+          <a href="#top" class={chipClasses}>
+            {tag}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
