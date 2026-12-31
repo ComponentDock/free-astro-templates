@@ -249,41 +249,41 @@ credit Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for this spec
-- [ ] Full gate (`npm run gate`) passes: `astro check` clean + `eslint .`
+- [x] `npx openspec validate --specs` passes for this spec
+- [x] Full gate (`npm run gate`) passes: `astro check` clean + `eslint .`
       0 errors + `npm run build` + `npx vitest run` all pass with 100%
       coverage thresholds met
-- [ ] Section order matches the reference 1:1 (navbar, hero wordmark +
+- [x] Section order matches the reference 1:1 (navbar, hero wordmark +
       intro + author card, 6 alternating blog rows + view-all link,
       newsletter, footer, copyright bar)
-- [ ] Design tokens in `@theme`: accent `#588da8`, ink `#313b44`, footer bg
+- [x] Design tokens in `@theme`: accent `#588da8`, ink `#313b44`, footer bg
       `#141b25`, soft `#f8f9fa`, black `#000`, full primary scale
-- [ ] Font: Poppins (weights 200–900) via Google Fonts `<link>`
-- [ ] Navbar island: transparent over hero on desktop (black text, hairline
+- [x] Font: Poppins (weights 200–900) via Google Fonts `<link>`
+- [x] Navbar island: transparent over hero on desktop (black text, hairline
       link separators, active #588da8); black bg + white links + "Menu"
       burger with aria-expanded on mobile
-- [ ] Hero: wordmark "Antler" 16vw/900/#313b44 with a hollow mid-word
+- [x] Hero: wordmark "Antler" 16vw/900/#313b44 with a hollow mid-word
       "nt" span (1px stroke), light-weight intro headline + 18px
       paragraph left, 70px circular avatar author card right
-- [ ] Blog list: 6 alternating rows (white/image-left, #313b44/image-right),
+- [x] Blog list: 6 alternating rows (white/image-left, #313b44/image-right),
       meta (12px uppercase #588da8), 45px/800 titles (white on dark rows),
       author block with circular avatar + name + uppercase #588da8 role;
       centered 24px "View all articles" + chevron-right
-- [ ] Newsletter island: bg-soft band, "Subscribe to our Newsletter", fused
+- [x] Newsletter island: bg-soft band, "Subscribe to our Newsletter", fused
       input (radius 5px 0 0 5px, border #313b44) + Subscribe button (bg
       #313b44, radius 0 5px 5px 0), validated with error + success states
-- [ ] Footer: #141b25, logo + blurb + 3 circular #588da8 social links,
+- [x] Footer: #141b25, logo + blurb + 3 circular #588da8 social links,
       "Info" links with chevron-right, "Have a Questions?" contact block
-- [ ] Copyright bar: black, centered "Copyright © {year} All rights
+- [x] Copyright bar: black, centered "Copyright © {year} All rights
       reserved | This template is made with ♥ by Antler"
-- [ ] Placeholder images seeded (`picsum.photos/seed/antler-<n>/<w>/<h>`);
+- [x] Placeholder images seeded (`picsum.photos/seed/antler-<n>/<w>/<h>`);
       no copied assets
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       2 islands collapsed, 13 images / 11 unique seeds, `#top` anchors,
       and the Component Dock footer link
-- [ ] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on line 276
+- [x] `TEMPLATES.md` updated by the implementer (`[~]` → `[x]` on line 276
       "Moose")
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
       filename — provenance stays in this spec, TEMPLATES.md and the commit

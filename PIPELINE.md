@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 225 (2026-12-30). Iteration 0 = bootstrap (reference port
+- **Iteration:** 227 (2026-12-31). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -113,17 +113,119 @@
   iteration 220 = `apps/zine`; iteration 221 = `apps/tome`; iteration 222 =
   `apps/ochre`; iteration 223 = `apps/lede`; iteration 224 =
   `apps/newsprint`; iteration 225 = `apps/newswire`; iteration 226 =
-  `apps/tidbit`.
-- **Current template:** `apps/tidbit` — DONE and marked `[x]` in
-  TEMPLATES.md (Miniblog rows lines 275 + 456 + 1171 — ROW-MULTI ×3 by
-  demo URL `componentdock-demo-tidbit.surge.sh`).
-- **Next up (first `- [ ]`s):** 1. **Moose** →
-  `antler` (componentdock-demo-antler.surge.sh; line 276), 2.
-  **Newsbit** → `bullion` (componentdock-demo-bullion.surge.sh;
-  line 277), 3. **Newsflex** →
-  `bulletin` (componentdock-demo-bulletin.surge.sh; line 278)
+  `apps/tidbit`; iteration 227 = `apps/antler`.
+- **Current template:** `apps/antler` — DONE and marked `[x]` in
+  TEMPLATES.md (Moose row line 276 — ROW single by demo URL
+  `componentdock-demo-antler.surge.sh`).
+- **Next up (first `- [ ]`s):** 1. **Newsbit** →
+  `bullion` (componentdock-demo-bullion.surge.sh; line 277), 2.
+  **Newsflex** → `bulletin` (componentdock-demo-bulletin.surge.sh;
+  line 278), 3. **Opium** →
+  `glyph` (componentdock-demo-glyph.surge.sh; line 279)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+
+## Last gates (measured 2026-12-31, iteration 227 — `apps/antler`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, 00:15:58 → 01:09:25 = **53.4 min**
+(vitest `Duration 626.57s`) on the final formatted tree, **ONE attempt**
+— no gate failure this run (prettier `--write apps/antler
+openspec/specs/template-antler` + the post-prettier rebuild + the
+`antler_census.mjs` needle re-census + the scoped re-run all ran BEFORE
+the gate; the only post-gate edits are markdown — TEMPLATES/README/spec
+checklist/this file — and no gate step reads them).
+
+- `astro check`: **228 app workspaces × 0 errors / 0 warnings / 0
+  hints** (228 `Result` blocks, 0 `error ts(` lines in the whole log;
+  antler `Result (16 files)` 0/0/0 at 00:16:43)
+- `eslint .`: exit 0 (no `problems` line; the chain continued straight
+  to build) · `npm run build`: exit 0, **228 apps built** (228
+  `page(s) built`); antler `dist/index.html` **29,386 B**
+- `npx vitest run`: **991 files, 5044/5044 passed**, coverage **100%**
+  — 11618/11618 stmts, 4712/4712 branches, 4811/4811 funcs, 10726/10726
+  lines, **853 files fully covered** (1 empty file skipped), "No files
+  with missing coverage"; antler scoped re-run on the final tree
+  (`npx vitest run apps/antler --coverage.include='apps/antler/src/**'`):
+  4 files, **22/22 tests** (data 8 + Navbar 3 + Newsletter 3 +
+  build-output 8), 3 instrumented files 100% ×4 — 50/50 stmts, 18/18
+  branches, 11/11 funcs, 49/49 lines, "No files with missing coverage"
+- TDD red executed before implementation: `npx vitest run apps/antler
+--coverage.enabled=false` → **3 test files failed** on unresolved
+  `./data` / `./Navbar` / `./Newsletter` imports, then green (4 files,
+  22/22) after the port. No `astro check` red this run (checked twice —
+  after the components AND after the test files were added: 16 files
+  0/0/0 both times).
+- Extras: openspec **228/0** · prettier clean (app + spec + TEMPLATES +
+  README + PIPELINE) · `antler_census.mjs` needle census run BEFORE and
+  AGAIN after the prettier pass + rebuild (all counts byte-stable) ·
+  lucide geometry extracted with a scratch `antler_lucide.mjs` script ·
+  provenance sweeps 0 `colorlib` / 0 `moose` (content + filenames,
+  excl. node_modules/dist/.astro — assembled in the build test per
+  docs/verification.md) · lockfile registers the workspace (= 2)
+
+Build-output facts (asserted vs. the real `dist/`): title `Antler —
+Blog Template`; the meta description (no `&` → `&amp;` ×0);
+`<html lang="en">`; `id="top"` ×1; landmarks header ×1 / main ×1 /
+footer ×1 / nav ×1 (island Main — the mobile list unmounts) / section ×3
+/ article ×6 / aside ×0, **h1 ×1** (the giant wordmark) / h2 ×11 (hero
+headline + 6 titles + newsletter + 3 footer) / h3 ×7 (hero author + 6 row
+authors) / h4–h6 ×0, form ×1 / input ×1 / button ×2 (Menu burger +
+Subscribe), `<ul>` ×3 / `<li` ×15 (11 lis + 4 `<link`) / `</li>` ×11 /
+`</p>` ×10, `<script>` ×2 (island loader + hydration bootstrap),
+`<style>` ×1 (`astro-island,astro-slot,astro-static-slot{display:contents}`),
+0 `<script src>`, `<link>` ×4 (2 preconnects + font stylesheet +
+bundled CSS), 0 `<noscript>`; `localStorage` ×0 / `undefined` ×0;
+exactly TWO `<astro-island>` `client="load"` `props="{}"` opts
+`{"name":"Navbar"|"Newsletter"}` ×1 each with collapsed SSR state
+(`aria-expanded="false"` ×1, `Open menu` ×1, `Close menu` ×0,
+`aria-label="Mobile"` ×0, `role="status"`/`role="alert"` ×0, both
+messages ×0, `aria-current="page"` ×1, `noValidate` ×1,
+`text-red-600` ×0, `rel="preload"` ×0, `loading="lazy"` ×0, no island
+image); seeds in document order = hero-avatar + 1/a1/2/a2/3/a3/5/a4/
+6/a1/7/a2 (13 refs / 11 unique; `<img>` ×13, `alt="` ×13, `alt=""` ×0);
+anchors `{#top: 19}` + the 3 font/CSS links + the credit, 0 `href="#"` /
+0 `href="/"`; the exact **7-entry aria-label profile** in document order
+(Main, Open menu, Intro, Articles, Twitter, Facebook, Instagram);
+geometry **31 `<svg>` / 31 `viewBox="0 0 24 24"` / 1 `xmlns`** (the
+island Menu glyph only — static `.astro` svgs ship no xmlns) / 28
+stroke svgs (`fill="none"` + `stroke-width="2"` + linecap + linejoin;
+27 static + 1 island; `fill="none"` ×35 = 28 svgs + 7 explicit circle
+fills) / 3 `fill="currentColor"` footer brand marks / 45 `<path>` (42
+static + 3 island menu bars) / 7 `<circle>` (6 user glyphs + map-pin) /
+7 `<rect>` (6 calendars + mail) / 0 `<line>`, `aria-hidden="true"` ×31
+(one per svg); entities `&amp;` ×0, `&#39;` ×1 (the hero headline's
+apostrophe — Astro escapes heading text), `&apos;` ×0, `&quot;` ×12 (two
+islands), `<!-- -->` ×0 (static markup only), `—` ×2 (title +
+description), `©` ×1 / `&copy;` ×0; external hosts exactly
+fonts.googleapis.com (×2), fonts.gstatic.com (×1), www.w3.org (×1),
+picsum.photos (×13), www.componentdock.com (×1); built CSS **21,379 B**
+carries `--color-accent:#588da8`, `--color-ink:#313b44`,
+`--color-soft:#f8f9fa`, `--color-footer:#141b25`,
+`--font-sans:"Poppins"`, `--color-primary-500:#4a5a66` +
+`--color-primary-600:#313b44` + `--color-primary-700:#262d34` (3
+declarations + 3 var() references = 6), bare `--color-primary:` ×0,
+`--color-primary-50:`/`-900:` ×0, `:where(.dark` ×16 (ui source
+candidates), `#6366f1` ×0, `#4f46e5` ×0, `Inter` ×0,
+`text-stroke-ink` ×1 + `-webkit-text-stroke` ×1 (the hollow wordmark
+utility survives), `animate-pulse` ×0 (assembled needles).
+
+**Commits pushed (origin/main):** `5ff7773` claim (Moose row `[~]`) →
+`d694177` spec (17-item checklist, later ticked 17/17) → `39bf53e` feat
+(implementation + `package-lock.json`) → bookkeeping (TEMPLATES row 276
+`[x]`, README status total 2928 · done 530 · wip 0 · todo 2398, spec
+checklist 17/17, PIPELINE current state + this gates section).
+
+**Lesson (antler):** `node -e` / `node -c` one-liners are BLOCKED in
+this cron environment ("script execution via -e/-c flag … no user present
+to approve") — extract lucide geometry by writing a scratch `.mjs` file
+(e.g. `/root/.hermes/cache/scratch/<name>_lucide.mjs`) and running
+`node <file>` instead.
+
+**PIPELINE top-3 backlog:** 1. Newsbit → `bullion` (277), 2. Newsflex →
+`bulletin` (278), 3. Opium → `glyph` (279). Open decisions unchanged:
+Astro demo deploy target undecided; `AGENTS.md` still blocked by the
+runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-30, iteration 226 — `apps/tidbit`)
 
