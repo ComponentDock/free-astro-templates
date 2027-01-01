@@ -403,48 +403,48 @@ asset, icon font, or stylesheet from the source SHALL be copied.
 
 ## Verification checklist
 
-- [ ] `openspec/specs/template-sojourn/spec.md` present with the REAL
+- [x] `openspec/specs/template-sojourn/spec.md` present with the REAL
       section list (two-tier header → banner slider → post grid +
       sidebar → Instagram strip → footer).
-- [ ] Design tokens above (rust `#af7152`, dark `#171717`, Poppins +
+- [x] Design tokens above (rust `#af7152`, dark `#171717`, Poppins +
       Lato + Raleway, sharp radius-0 buttons, 50vh slider) captured in
       the spec.
-- [ ] `npx openspec validate --specs` passes for this spec.
-- [ ] TDD red seen before the implementation (failing island/data
+- [x] `npx openspec validate --specs` passes for this spec.
+- [x] TDD red seen before the implementation (failing island/data
       tests on unresolved components).
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for
       the app's instrumented source (Header island + BannerSlider
       island + NewsletterForm island + `data.ts`; `.astro` files are
       excluded from the coverage tool and verified by `astro check` +
       the build-output test)
-- [ ] App typechecks (`npx astro check` clean for `apps/sojourn`)
-- [ ] `npx eslint .` exits 0 with 0 errors
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/sojourn`)
-- [ ] Section order matches the reference 1:1 (light header-top +
+- [x] App typechecks (`npx astro check` clean for `apps/sojourn`)
+- [x] `npx eslint .` exits 0 with 0 errors
+- [x] Build succeeds (`npm run build -w @free-astro-templates/sojourn`)
+- [x] Section order matches the reference 1:1 (light header-top +
       dark nav → banner slider → eight-post grid (1st/6th full-width) + five-widget sidebar → six-tile Instagram strip → footer)
-- [ ] Header island: wordmark + tagline + hamburger, five-link dark
+- [x] Header island: wordmark + tagline + hamburger, five-link dark
       nav with Home `aria-current="page"`, slide-in dialog open/close
       paths with body scroll lock
-- [ ] BannerSlider island: two seeded 1600×900 slides, category tag +
+- [x] BannerSlider island: two seeded 1600×900 slides, category tag +
       uppercase serif title + Read More, 5000 ms autoplay wrapping,
       two indicators with `aria-current` + prev/next arrows
-- [ ] Static post grid: eight cards, first/sixth `md:col-span-2`,
+- [x] Static post grid: eight cards, first/sixth `md:col-span-2`,
       category/serif title/meta list/excerpt/Read more
-- [ ] Static sidebar: About + Instagram + Recent Posts + Ad widgets;
+- [x] Static sidebar: About + Instagram + Recent Posts + Ad widgets;
       NewsletterForm island validates email (`role="status"` /
       `role="alert"`)
-- [ ] Static Instagram strip (six tiles) and footer (wordmark +
+- [x] Static Instagram strip (six tiles) and footer (wordmark +
       copyright + Component Dock credit + four social icons)
-- [ ] Placeholder images are seeded picsum (no copied assets); lucide
+- [x] Placeholder images are seeded picsum (no copied assets); lucide
       geometry inside islands, inline SVG brand paths in
       SocialIcons.astro
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       three collapsed islands, anchor targets, image seeds and the
       Component Dock footer link
-- [ ] TEMPLATES.md updated by the implementer (line 287 `[~]` → `[x]`)
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to
+- [x] TEMPLATES.md updated by the implementer (line 287 `[~]` → `[x]`)
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to the source site or source template name in any
+- [x] No references to the source site or source template name in any
       app file or filename — provenance stays in this spec,
       TEMPLATES.md and the commit

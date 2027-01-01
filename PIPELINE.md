@@ -120,16 +120,17 @@
   `apps/persona`; iteration 233 =
   `apps/sonder`; iteration 234 =
   `apps/lantern`; iteration 235 = `apps/vellum`; iteration 236 =
-  `apps/rekindle`; iteration 237 = `apps/odyssey`.
-- **Current template:** `apps/odyssey` — DONE and marked `[x]` in
-  TEMPLATES.md (Ruft — THREE rows, lines 286 + 494 + 3077 —
-  ROW-MULTI ×3).
-- **Next up (first `- [ ]`s):** 1. **Sasha** →
-  `sojourn` (componentdock-demo-sojourn.surge.sh; line 287), 2.
-  **Sensive** →
-  `serif` (componentdock-demo-serif.surge.sh; line 288), 3.
+  `apps/rekindle`; iteration 237 = `apps/odyssey`; iteration 238 =
+  `apps/sojourn`.
+- **Current template:** `apps/sojourn` — DONE and marked `[x]` in
+  TEMPLATES.md (Sasha — ONE row, line 287, ROW-SINGLE).
+- **Next up (first `- [ ]`s):** 1. **Sensive** →
+  `serif` (componentdock-demo-serif.surge.sh; line 288), 2.
   **Shout** →
-  `clamor` (componentdock-demo-clamor.surge.sh; line 289)
+  `clamor` (componentdock-demo-clamor.surge.sh; line 289), 3.
+  **Stories** →
+  `fable` (componentdock-demo-fable.surge.sh; lines 290 + 506 —
+  ROW-MULTI ×2)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -137,6 +138,196 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-01, iteration 238 — `apps/sojourn`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, **08:43:51 → 10:03:55 = 80.1 min**
+(vitest `Start 09:52:42`, `Duration 671.67s`) on the final formatted
+tree, **ONE green attempt** — no gate failure this run (Prettier
+`--write apps/sojourn openspec/specs/template-sojourn` + `--check`
+clean and the scoped re-run all ran BEFORE the gate; the only post-gate
+edits are markdown — TEMPLATES/README/spec checklist/this file — and
+no gate step reads them).
+
+- `astro check`: **239 app workspaces × 0 errors / 0 warnings / 0
+  hints** — 239 `Result` blocks, **0** `error ts(` lines, **0**
+  nonzero `- N errors` lines; sojourn `Result (18 files)` **0/0/0** at
+  09:23:39 (17 files 0/0/0 on the first try, 18 after the
+  build-output test)
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued straight
+  to build) · `npm run build`: exit 0, **239 apps built** (239
+  `page(s) built`); sojourn `dist/index.html` **50,769 B**, md5
+  `231ba568271428f470c41a2524019820` — byte-identical to the pre-test
+  production build — bundle `index.Bi1lwl0c.css` **25,707 B**, md5
+  `2532225f18a226c3e8f3f9bd98a41955` (identical across the census
+  build, the test-present rebuild and the gate build)
+- `npx vitest run`: **1048 files, 5440/5440 passed**, coverage
+  **100%** — 12614/12614 stmts, 5067/5067 branches, 5121/5121 funcs,
+  11647/11647 lines, **905 files fully covered**, 1 empty file skipped,
+  "No files with missing coverage"; sojourn scoped
+  (`npx vitest run apps/sojourn --coverage.include='apps/sojourn/src/**'`):
+  **5 files, 39/39 tests** (data 10 + Header 6 + BannerSlider 6 +
+  NewsletterForm 4 + build-output 13), 4 instrumented files **100% ×4**
+  — 88/88 stmts, 24/24 branches, 26/26 funcs, 79/79 lines
+- TDD red executed before implementation: `npx vitest run apps/sojourn
+--coverage.enabled=false` → **3 test files failed** on unresolved
+  `./Header` / `./BannerSlider` / `./NewsletterForm` imports
+  (data.test.ts already green, 10/10), then green (4 files, 26/26)
+  once the islands landed, 39/39 with the build-output test. No
+  `astro check` red and no `eslint` red this run — clean on the first
+  try and again after Prettier.
+- **Self-trap (iteration 238):** the raw needle `backdrop-blur` in
+  `build-output.test.ts` made the candidate scanner emit a NEW
+  `.backdrop-blur{…}` rule into the bundle (+325 B, `index.D5jGURL3`)
+  — fixed at the root by asserting `backdrop-blur-sm` (already in
+  `BannerSlider.tsx`), after which the test-present rebuild returned to
+  the byte-identical `index.Bi1lwl0c.css`. Two needle corrections
+  against the real export (NOT weakened): `ROAD TRIP TRAVEL GEAR`
+  counts **2** (post title + its aria-label), and the section-order
+  marker must be `aria-label="Instagram strip"` because the meta
+  description mentions the strip first (`indexOf` found the
+  description at 295). Note: the vitest-triggered `buildOnce` runs with
+  `NODE_ENV` ≠ production, so its island chunks ship `jsxDEV` and the
+  html md5 differs from `npm run build` ONLY in the hashed
+  `component-url`/`renderer-url` filenames — content assertions and the
+  CSS are identical.
+- Extras: openspec **239/0** · prettier clean (app + spec) · needle
+  census (`_sojourn_census.mjs` / `_sojourn_census2.mjs`) measured
+  against the real `dist/` before `build-output.test.ts` was written ·
+  provenance sweeps 0 `colorlib` / 0 `sasha` (content + filenames,
+  excl. node_modules/dist/.astro — NO carve-out: 0 occurrences
+  anywhere, asserted by the build-output test's assembled words
+  `['col','or','lib'].join('')` / `['Sa','sha'].join('')` per
+  docs/verification.md) · lockfile registers the workspace (= 2)
+
+**Template (iteration 238):** `apps/sojourn` ← ColorLib "Sasha" (the
+design source; TEMPLATES row line **287 — ONE copy**, ROW-SINGLE, one
+demo URL `componentdock-demo-sojourn.surge.sh`) ← React reference
+`free-react-templates/apps/sojourn`. Spec-first:
+`openspec/specs/template-sojourn/spec.md` committed alone (`7f07f52`,
+**11 requirements / 17 scenarios / 20-item checklist**; `npx openspec
+validate --specs` = **239 passed / 0 failed**), checklist 20/20 after
+the green gate. Port: single-page travel/lifestyle blog — static
+**`PostGrid.astro`** (`aria-label="Blog posts"`, eight cards
+`md:grid-cols-2` with the first and sixth `md:col-span-2`: linked
+900×560 seeded photo, rust 11px uppercase category, serif `h2` title
+link, `aria-label="Post meta"` list (date · MessageCircle comments ·
+three inline brand icons), excerpt, the rust "Read more" anchor
+carrying the shared ButtonLink's twMerge result), static
+**`Sidebar.astro`** (`aside aria-label="Sidebar"`, five bordered
+widgets: About me 120×120 round avatar "Emily Hart" / "Travel writer &
+photographer" / bio, Newsletter + the island, Instagram 3×2 106×106
+tiles with `group-hover:scale-110 group-hover:skew-x-[5deg]` +
+`bg-black/50`, Recent Posts four 100×100 rows, Ad
+`border-dashed border-soft bg-mist`), static
+**`InstagramStrip.astro`** (`aria-label="Instagram strip"`,
+`grid-cols-3 md:grid-cols-6`, six 320×320 tiles, same hover), static
+**`Footer.astro`** (serif wordmark → `#top`, `© <year> Sojourn. All
+rights reserved. |` + underlined "Component Dock" credit — `{' '}`
+re-adds the JSX space — four brand icons right) plus the static twin
+**`SocialIcons.astro`** (4 simple-icons paths, `gap` override handled
+so only one `gap-*` ships) — and **exactly THREE React islands, all
+`client:load`: `Header`** (light `header-top`: wordmark + `Travel &
+Lifestyle Blog` tagline + hamburger `aria-controls` the panel id;
+dark `#171717` `nav[aria-label="Main navigation"]` five uppercase
+links with Home `aria-current="page"` in rust; the fixed left slide-in
+`role="dialog"` `aria-modal` panel that unmounts on close/overlay/link
+click and locks body scroll while open) · **`BannerSlider`**
+(`h-[50vh] min-h-[360px]`, two fading 1600×900 slides under
+`bg-black/25`, bordered category tag + uppercase serif `h2` + white
+"Read More" pill, 5000 ms autoplay wrapping, two `Go to slide <n>`
+indicators with `aria-current`, circular prev/next, timer cleared on
+unmount) · **`NewsletterForm`** (regex email helper — no zod, repo
+convention — shared `Button` rust submit → `role="status"` /
+`role="alert"`, `aria-invalid` boolean ships `"false"` at rest).
+Tokens `@theme`: brand `#af7152` + full primary 50–900 ramp (the
+shared Button + the static read-more anchor → `.bg-primary-600{` ×1),
+ink `#171717`, mist `#f7f7f7`, soft `#e1e1e1`, hairline `#eaeaea`,
+meta `#999999`; **ONE Google Fonts link** Poppins 300–700 + Lato
+400/700 + Raleway 400–600 (`--font-serif`/`--font-sans`/`--font-body`);
+`@source packages/ui` → `:where(.dark` ×16; `@custom-variant dark`
+kept (repo convention); `html { scroll-behavior: smooth }` + rust
+`::selection`; 28 seeded picsum refs (**28 unique**, none lazy, the
+two banner slides ship as island `rel="preload"` links).
+
+**Anchor normalization (documented deviation):** the React reference
+decoratively targets `href="#"` everywhere; per repo precedent every
+decorative internal anchor targets the wrapper `id="top"` (**76 ×
+`#top`** — wordmark + 5 nav + banner pill + 8 posts × (image + title +
+button + 3 meta socials) + 6 sidebar insta + 4 recent + 6 strip +
+footer wordmark + 4 footer socials) plus `#main` (skip link ×1), both
+ids present ×1; 0 `href="#"`, 0 `href="/"`, every hash target resolves
+(the slide-in links ship client-side only — the panel unmounts).
+Second: the two banner `h2` titles and the newsletter form live in
+islands (the reference composes them there); Astro SSRs island markup,
+so the export still carries 9 `h2` and the collapsed form.
+Third: `{' '}` re-adds the footer copyright's space (Astro strips the
+newline, precedent rekindle/glyph).
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Sojourn — Travel Blog Template`; meta description names the Astro
+stack; `&amp;` ×2 (tagline + author role — the font URL ships
+unescaped) and `&#39;` ×4 (the "California 'Tunnel Tree'" post title +
+aria-label + recent pair); `<html lang="en">`; `id="top"` ×1 +
+`id="main"` ×1; landmarks header ×1 / main ×1 / footer ×1 / nav ×1
+(island Main — the panel unmounts) / section ×8 (banner + grid + 5
+widgets + strip) / article ×8 / aside ×1, **h1 ×0** (the reference
+ships none) / h2 ×9 (banner + 8 titles) / h3 ×4 / h4 ×4 / h5–h6 ×0,
+form ×1 / input ×1 / button ×6 (hamburger + 2 indicators + 2 arrows +
+submit), `<ul>` ×12 / `</li>` ×45 / raw `<li` ×51 (45 lis + 6
+`<link>` tags share the prefix) / `</p>` ×16 / `<img` ×28 (`alt="` ×28,
+`alt=""` ×15) / `<svg` ×39 (36 static — 8 MessageCircle + 28 brand — +
+3 island) with `www.w3.org` ×3 / `<script>` ×2 + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`); 0
+`<script src>` / `<link>` ×6 (2 preconnects + font stylesheet +
+bundled CSS + 2 island image preloads) / `rel="preload"` ×2 /
+`loading="lazy"` ×0 / `onsubmit` ×0; `localStorage` ×0 / `undefined`
+×0; exactly THREE `<astro-island>` `client="load"` ×3 `props="{}"` ×3
+`{&quot;name&quot;:&quot;Header&quot;}` / `BannerSlider` /
+`NewsletterForm`, `&quot;` ×18, `<!--astro:end-->` ×3, collapsed SSR
+state (`aria-expanded="false"` ×1 / `"true"` ×0, `Open navigation
+menu` ×1 / close labels ×0, `role="dialog"` / `aria-modal` /
+`Slide-in navigation` ×0, `sojourn-slide-menu` ×1 via
+`aria-controls`, `aria-current="page"` ×1 + `aria-current="true"` ×1,
+`Go to slide ` ×2, `duration-700` ×2, `aria-hidden="false"` ×1,
+`role="status"` / `role="alert"` ×0, `aria-invalid="false"` ×1,
+`h-[50vh]` ×1, `bg-black/25` ×1, `lg:block` ×1 + `sm:block` ×1, `bg-ink`
+×1); copy `Sojourn` ×5, `Travel &amp; Lifestyle Blog` ×1, `Natural
+summer` ×1, `Cruise to Alaska` ×3, `Read More` ×1 + `Read more` ×8,
+`Blog posts` ×1, `Post meta` ×8, `Emily Hart` ×1, `Email Address` ×2,
+`Instagram feed image ` ×6 + `Instagram strip image ` ×6,
+`Lorem ipsum dolor sit amet` ×8, `ROAD TRIP TRAVEL GEAR` ×2,
+`All rights reserved` ×1, `© ${new Date().getFullYear()} Sojourn. All
+rights reserved.` ×1 / `&copy;` ×0, `Component Dock` ×1; anchors
+`{#top: 76, #main: 1, fonts.googleapis.com: 2, fonts.gstatic.com: 1,
+font css2 URL: 1, 2 banner preload hrefs, componentdock: 1}` = 83
+total, every hash target id present ×1; the exact **60-entry
+aria-label profile** in document order; 28 unique
+`picsum.photos/seed/sojourn-…` refs in document order (banner-1…2
+1600×900 → post-1…8 900×560 → writer 120×120 → insta-1…6 106×106 →
+recent-1…4 100×100 → ad 300×120 → strip-1…6 320×320), no other image
+host; fonts `Poppins` + `Lato` + `Raleway` in the one stylesheet href;
+built CSS **25,707 B** carries `--color-brand:#af7152`,
+`--color-ink:#171717`, `--color-mist:#f7f7f7`, `--color-soft:#e1e1e1`,
+`--color-hairline:#eaeaea`, `--color-meta:#999`,
+`--color-primary-500/600/700` + `.bg-primary-600{` ×1,
+`--font-serif:` + `"Poppins"`, `--font-sans:` + `"Lato"`,
+`--font-body:` + `"Raleway"` (assembled `Inter` ×0, `#6366f1` ×0,
+`#4f46e5` ×0), `:where(.dark` ×16, `scroll-behavior` ×1, `::selection`
+×1, assembled `animate-` ×0.
+
+**Commits pushed (origin/main):** `e84436b` claim (Sasha row `[~]`)
+→ `7f07f52` spec (20-item checklist) → `85c7045` feat (15 app files +
+`package-lock.json`) → `2d2122c` test (5 test files) → bookkeeping
+(TEMPLATES line 287 `[x]`, README status total 2928 · done 557 · wip 0
+· todo 2371, spec checklist 20/20, PIPELINE iteration 238 + this gates
+section).
+
+**Top-3 backlog after this run:** 1. Sensive → `serif` (288), 2.
+Shout → `clamor` (289), 3. Stories → `fable` (290 + 506 — TWO rows).
+Open decisions unchanged: Astro demo deploy target undecided;
+`AGENTS.md` still blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2027-01-01, iteration 237 — `apps/odyssey`)
 
