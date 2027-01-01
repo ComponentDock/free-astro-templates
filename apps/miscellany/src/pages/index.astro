@@ -1,0 +1,53 @@
+---
+/**
+ * Page shell — Roboto via Google Fonts, the static document title and
+ * the single-page composition. THREE React islands ship: the Navbar
+ * (dark-mode toggle + off-canvas menu + Blog dropdown open state), the
+ * HeroSlider (active-slide index with wrapping controls) and the
+ * photo-carousel blog card (PhotoSliderCard, mounted from
+ * BlogSection). The blog grid, pagination, Instagram strip and footer
+ * are static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import HeroSlider from '../components/HeroSlider'
+import BlogSection from '../components/BlogSection.astro'
+import InstagramStrip from '../components/InstagramStrip.astro'
+import Footer from '../components/Footer.astro'
+import { documentTitle, skipLabel } from '../data'
+
+const title = documentTitle
+const description =
+  'Miscellany — a minimalist magazine blog template with a full-bleed photo hero slider, overlapping white blog cards, a photo-carousel and video card, an Instagram strip and a dark four-column footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-ink">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+    >
+      {skipLabel}
+    </a>
+    <Navbar client:load />
+    <main id="main">
+      <HeroSlider client:load />
+      <BlogSection />
+      <InstagramStrip />
+    </main>
+    <Footer />
+  </body>
+</html>

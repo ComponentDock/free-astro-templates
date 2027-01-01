@@ -1,0 +1,117 @@
+---
+/**
+ * Static dark footer — Navigational / Recent Post / Archive columns,
+ * the Tags chip row, the copyright line and the Component Dock credit.
+ * Hover fills are CSS-only; zero JS.
+ */
+import { Check } from 'lucide-react'
+import {
+  footerArchive,
+  footerCopyright,
+  footerNavigational,
+  footerRecentPosts,
+  footerTags,
+  siteName,
+} from '../data'
+
+const picsum = (seed: string, width: number, height: number) =>
+  `https://picsum.photos/seed/${seed}/${width}/${height}`
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-coal py-16 text-white/60 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div>
+        <h2 class="mb-6 text-sm font-bold uppercase tracking-wider text-white">{siteName}</h2>
+        <p class="text-sm leading-relaxed">
+          A small river named Duden flows by their place and supplies it with the necessary
+          regelialia.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="mb-6 text-sm font-bold uppercase tracking-wider text-white">Navigational</h2>
+        <ul class="space-y-2">
+          {footerNavigational.map((link) => (
+            <li>
+              <a
+                href="#"
+                class="inline-flex items-center gap-2 text-sm transition-colors hover:text-brand"
+              >
+                <Check className="h-4 w-4" aria-hidden="true" />
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mb-6 text-sm font-bold uppercase tracking-wider text-white">Recent Post</h2>
+        <ul class="space-y-4">
+          {footerRecentPosts.map((post) => (
+            <li class="flex items-center gap-3">
+              <img
+                src={picsum(post.seed, 96, 96)}
+                alt=""
+                loading="lazy"
+                class="h-12 w-12 rounded object-cover"
+              />
+              <div>
+                <h3 class="text-sm font-medium text-white/80 transition-colors hover:text-brand">
+                  <a href="#">{post.title}</a>
+                </h3>
+                <p class="text-xs">{post.date}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mb-6 text-sm font-bold uppercase tracking-wider text-white">Archive</h2>
+        <ul class="space-y-2">
+          {footerArchive.map((month) => (
+            <li>
+              <a
+                href="#"
+                class="inline-flex items-center gap-2 text-sm transition-colors hover:text-brand"
+              >
+                <Check className="h-4 w-4" aria-hidden="true" />
+                {month}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <h2 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Tags</h2>
+      <ul class="flex flex-wrap gap-2">
+        {footerTags.map((tag) => (
+          <li>
+            <a
+              href="#"
+              class="inline-block rounded border border-white/20 px-3 py-1 text-[13px] text-white/60 transition-colors hover:bg-brand hover:text-white"
+            >
+              {tag}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="mt-12 text-center text-sm">
+      Copyright © {year} | {footerCopyright}
+    </p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

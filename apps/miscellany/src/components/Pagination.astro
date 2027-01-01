@@ -1,0 +1,46 @@
+---
+/**
+ * Static pagination — pages 1–4, prev/next arrows, current page
+ * highlighted with the brand accent. No state: it is chrome, not a
+ * working pager, exactly like the reference.
+ */
+import { paginationNextLabel, paginationPages, paginationPrevLabel } from '../data'
+---
+
+<div class="flex justify-center pt-2">
+  <ul class="flex items-center gap-2">
+    <li>
+      <a
+        href="#"
+        aria-label={paginationPrevLabel}
+        class="flex h-10 w-10 items-center justify-center rounded border border-black/10 text-heading transition-colors hover:bg-brand hover:text-white dark:border-white/20 dark:text-white"
+      >
+        «
+      </a>
+    </li>
+    {paginationPages.map((page) => (
+      <li>
+        <a
+          href="#"
+          aria-current={page === 1 ? 'page' : undefined}
+          class={
+            page === 1
+              ? 'flex h-10 w-10 items-center justify-center rounded border transition-colors border-brand bg-brand text-white'
+              : 'flex h-10 w-10 items-center justify-center rounded border transition-colors border-black/10 text-heading hover:bg-brand hover:text-white dark:border-white/20 dark:text-white'
+          }
+        >
+          {page}
+        </a>
+      </li>
+    ))}
+    <li>
+      <a
+        href="#"
+        aria-label={paginationNextLabel}
+        class="flex h-10 w-10 items-center justify-center rounded border border-black/10 text-heading transition-colors hover:bg-brand hover:text-white dark:border-white/20 dark:text-white"
+      >
+        »
+      </a>
+    </li>
+  </ul>
+</div>

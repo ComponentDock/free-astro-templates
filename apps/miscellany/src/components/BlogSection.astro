@@ -1,0 +1,92 @@
+---
+/**
+ * Static blog grid — the reference's mixed 3/3/3, 3/3/3, 8/4, 3/3/3,
+ * 4/8 rows of overlapping white description boxes. Zero JS except the
+ * one photo-carousel card, which ships as a `client:load` island
+ * (PhotoSliderCard). Pagination closes the section.
+ */
+import { Play } from 'lucide-react'
+import PhotoSliderCard from './PhotoSliderCard'
+import Pagination from './Pagination.astro'
+import { blogCards, blogSectionLabel, cardExcerpt, readMoreLabel, videoPlayLabel } from '../data'
+
+const picsum = (seed: string, width: number, height: number) =>
+  `https://picsum.photos/seed/${seed}/${width}/${height}`
+
+const rowRanges: Array<[number, number]> = [
+  [0, 3],
+  [3, 6],
+  [6, 8],
+  [8, 11],
+  [11, 13],
+]
+---
+
+<section aria-label={blogSectionLabel} id="blog" class="py-16 md:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    {rowRanges.map(([start, end]) => (
+      <div class="grid grid-cols-12 gap-x-6 gap-y-14 pb-14">
+        {blogCards.slice(start, end).map((card) => (
+          <div class={card.wide ? 'col-span-12 md:col-span-8' : 'col-span-12 md:col-span-4'}>
+            <article class="mb-4">
+              {card.slider ? (
+                <PhotoSliderCard client:load />
+              ) : card.video ? (
+                <div class="relative">
+                  <img
+                    src={picsum(card.seed, 800, 500)}
+                    alt=""
+                    loading="lazy"
+                    class="h-64 w-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-black/30 transition-colors hover:bg-black/60"
+                    aria-hidden="true"
+                  />
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <button
+                      type="button"
+                      aria-label={videoPlayLabel}
+                      class="flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-[0_14px_30px_-15px_rgba(0,0,0,0.75)] transition-transform hover:scale-105"
+                    >
+                      <Play className="h-10 w-10 fill-brand text-brand" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <img
+                  src={picsum(card.seed, 800, 500)}
+                  alt=""
+                  loading="lazy"
+                  class="h-64 w-full object-cover"
+                />
+              )}
+              <div class="relative z-10 mx-auto -mt-12 w-[90%] bg-white p-6 shadow-md dark:bg-coal">
+                <p class="mb-2 text-xs font-medium uppercase tracking-widest text-ink dark:text-white/70">
+                  <a href="#" class="font-bold text-heading hover:text-brand dark:text-white">
+                    {card.category}
+                  </a>{' '}
+                  <span>{card.date}</span> <span>By {card.author}</span>
+                </p>
+                <h2 class="mb-2 text-[28px] font-bold leading-snug text-heading dark:text-white">
+                  <a href="#" class="transition-colors hover:text-brand">
+                    {card.title}
+                  </a>
+                </h2>
+                <p>{cardExcerpt}</p>
+                <a
+                  href="#"
+                  class="mt-3 inline-block text-sm font-medium uppercase tracking-wide text-brand hover:underline"
+                >
+                  {readMoreLabel} →
+                </a>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    ))}
+
+    <Pagination />
+  </div>
+</section>
