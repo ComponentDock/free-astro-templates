@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Fable brand palette — measured from the reference design (live DOM +
+   stylesheet): brand orange #fd5f00 (link hover, active nav item, submit
+   button background), accent yellow #ffd615 (logo accent dot, hero text
+   panel, blog card category text, 10px square heading dot, contact
+   icons), counter icon gradient #6b75ff → #59b7ff, body #333 on white,
+   footer #1f1f1f. */
+@theme {
+  /* Brand orange scale so shared Button/ButtonLink `primary` variants
+     resolve to #fd5f00 (700 = hover-darkened orange). */
+  --color-primary-50: #fff4ec;
+  --color-primary-100: #ffe6d5;
+  --color-primary-200: #ffc8aa;
+  --color-primary-300: #ffa573;
+  --color-primary-400: #ff8242;
+  --color-primary-500: #fd5f00;
+  --color-primary-600: #e35600;
+  --color-primary-700: #bd4800;
+  --color-primary-800: #963a00;
+  --color-primary-900: #6f2b00;
+
+  --color-brand: #fd5f00;
+  --color-accent: #ffd615;
+  --color-ink: #333333;
+  --color-coal: #1f1f1f;
+  --color-paper: #f8f9fa;
+  --color-counter-from: #6b75ff;
+  --color-counter-to: #59b7ff;
+  --color-meta: #999999;
+
+  /* Poppins (body) + Playfair Display (serif headings) — Google Fonts via
+     index.astro (the original bundles its own files; DO NOT copy them). */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #000;
+  }
+}

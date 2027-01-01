@@ -1,0 +1,52 @@
+---
+/**
+ * About Stories — static, zero JS: dark section with a Watch Video link,
+ * serif heading, paragraph, italic serif signature and a food photo.
+ */
+import { Play } from 'lucide-react'
+import {
+  aboutImageAlt,
+  aboutImageSeed,
+  aboutName,
+  aboutParagraph,
+  aboutSectionLabel,
+  signature,
+  watchVideoLabel,
+} from '../data'
+---
+
+<section aria-label={aboutSectionLabel} class="bg-coal py-20 dark:bg-black">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid items-center gap-10 md:grid-cols-[1fr_2fr]">
+      <div>
+        {/* Watch Video — popup link in the reference. */}
+        <p class="mb-6">
+          <a
+            href="#"
+            class="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:text-accent"
+          >
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/10">
+              <Play aria-hidden="true" className="h-5 w-5 text-accent" />
+            </span>
+            {watchVideoLabel}
+          </a>
+        </p>
+        <h2 class="font-serif text-4xl font-normal leading-tight text-white md:text-5xl">
+          {aboutName}
+        </h2>
+        <p class="mt-5 max-w-md text-sm leading-relaxed text-white/70">{aboutParagraph}</p>
+        {/* Signature — italic serif with an underline. */}
+        <p class="mt-8 font-serif text-2xl italic text-white/80 underline decoration-white/20 decoration-1 underline-offset-8">
+          {signature}
+        </p>
+      </div>
+      <div>
+        <img
+          src={`https://picsum.photos/seed/${aboutImageSeed}/900/600`}
+          alt={aboutImageAlt}
+          class="h-80 w-full object-cover md:h-[420px]"
+        />
+      </div>
+    </div>
+  </div>
+</section>

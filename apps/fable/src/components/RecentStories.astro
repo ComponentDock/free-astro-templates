@@ -1,0 +1,47 @@
+---
+/**
+ * Recent Stories — static, zero JS: serif heading with the 10px yellow
+ * square dot after the last word, then three large photo cards with a
+ * gradient overlay, category label, serif title and "Read More" link.
+ */
+import { ArrowRight } from 'lucide-react'
+import { heroReadMore, recentLabel, recentStories } from '../data'
+---
+
+<section aria-label={recentLabel} class="py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="mb-10 font-serif text-3xl font-normal text-ink dark:text-white">
+      {recentLabel}
+      <span aria-hidden="true" class="ml-2 inline-block h-2.5 w-2.5 bg-accent"></span>
+    </h2>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {recentStories.map((story) => (
+        <article class="group relative overflow-hidden">
+          <img
+            src={`https://picsum.photos/seed/${story.seed}/600/500`}
+            alt={story.title}
+            class="h-72 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <span class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+          <div class="absolute inset-x-0 bottom-0 p-6">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              {story.category}
+            </span>
+            <h3 class="mt-2 font-serif text-2xl leading-snug text-white">
+              <a href="#" class="transition-colors hover:text-accent">
+                {story.title}
+              </a>
+            </h3>
+            <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-white">
+              <a href="#" class="inline-flex items-center gap-2 hover:text-accent">
+                {heroReadMore}
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
