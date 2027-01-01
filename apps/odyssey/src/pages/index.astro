@@ -1,0 +1,63 @@
+---
+/**
+ * Page shell — Playfair Display + Roboto via Google Fonts, the static
+ * document title and the single-page composition. FOUR React islands
+ * ship: the fixed Navbar (scroll background + mobile menu + dropdowns),
+ * the Hero slider (slide state), the PostSlider carousel (translate
+ * state) and the NewsletterForm (email validation). The blog list with
+ * pagination, the four static sidebar widgets and the footer are
+ * static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import Hero from '../components/Hero'
+import PostSlider from '../components/PostSlider'
+import BlogList from '../components/BlogList.astro'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+import { skipLabel } from '../data'
+
+const title = 'Odyssey — Travel Blog Template'
+const description =
+  'Odyssey — a travel blog template with a purple-gradient hero, a featured post slider, a blog list with sidebar widgets, and a dark footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans text-ink">
+      <a
+        href="#main"
+        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+      >
+        {skipLabel}
+      </a>
+      <Navbar client:load />
+      <main id="main">
+        <Hero client:load />
+        <PostSlider client:load />
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="grid gap-14 lg:grid-cols-12">
+            <div class="lg:col-span-8">
+              <BlogList />
+            </div>
+            <Sidebar />
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

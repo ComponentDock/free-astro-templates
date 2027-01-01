@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+/* Shared components in packages/ui are outside this app's source tree, so
+   their classes must be registered explicitly (Tailwind 4 auto-detection
+   only scans from this stylesheet's project root). The islands render the
+   shared Button/ButtonLink (PostSlider pill, NewsletterForm submit). */
+@source '../../../../packages/ui/src';
+
+/* Odyssey palette — measured from the reference stylesheet:
+   primary purple #8050fa (scrolled navbar, buttons, hover states, banner
+   overlay rgba(128,80,250,0.8)), ink #222222 (footer + body), light
+   lavender-grey #f9f9ff, border #e9e9e9, meta #888888, card shadow
+   0 10px 30px rgba(0,0,0,0.05). The primary ramp is declared so the
+   shared Button primary variant resolves to the brand purple (the ramp
+   mirrors the React reference's index.css exactly). */
+@theme {
+  --color-primary-50: #f3eeff;
+  --color-primary-100: #e5d9ff;
+  --color-primary-200: #cbb3ff;
+  --color-primary-300: #a98aff;
+  --color-primary-400: #8f66fc;
+  --color-primary-500: #8050fa;
+  --color-primary-600: #6f3df0;
+  --color-primary-700: #5a2cd6;
+  --color-primary-800: #4722ad;
+  --color-primary-900: #381b87;
+
+  --color-brand: #8050fa;
+  --color-ink: #222222;
+  --color-mist: #f9f9ff;
+  --color-soft: #e9e9e9;
+  --color-meta: #888888;
+
+  /* Playfair Display (headings, wordmark, hero H1 at weight 300) +
+     Roboto (body/nav/meta) — Google Fonts via index.astro (the original
+     bundles its own files; DO NOT copy them). */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Class-based dark mode (repo convention, docs/conventions.md). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #222;
+  }
+  ::selection {
+    background: #8050fa;
+    color: #fff;
+  }
+}
