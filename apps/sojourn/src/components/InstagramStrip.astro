@@ -1,0 +1,29 @@
+---
+/**
+ * Full-width Instagram strip (`aria-label="Instagram strip"`): six
+ * 320×320 seeded tiles in a `grid-cols-3 md:grid-cols-6` row with the
+ * hover zoom (`scale-110 skew-x-[5deg]`) + dark overlay. Static
+ * `.astro`, zero JS.
+ */
+import { stripCount, stripLabel, stripTileLabel, topAnchor } from '../data'
+---
+
+<section aria-label={stripLabel} class="border-t border-hairline bg-white">
+  <ul class="grid grid-cols-3 md:grid-cols-6">
+    {Array.from({ length: stripCount }, (_, index) => (
+      <li>
+        <a href={topAnchor} class="group relative block overflow-hidden">
+          <img
+            src={`https://picsum.photos/seed/sojourn-strip-${index + 1}/320/320`}
+            alt={stripTileLabel(index)}
+            class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-110 group-hover:skew-x-[5deg]"
+          />
+          <span
+            aria-hidden="true"
+            class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+/* Shared components in packages/ui are outside this app's source tree, so
+   their classes must be registered explicitly (Tailwind 4 auto-detection
+   only scans from this stylesheet's project root). The islands render the
+   shared Button/ButtonLink (banner Read More pill, newsletter submit). */
+@source '../../../../packages/ui/src';
+
+/* Sojourn palette — measured from the reference stylesheet:
+   primary rust #af7152 (buttons, hover links, active nav, newsletter
+   submit), dark #171717 (header-bottom bar + body text), surfaces
+   #f7f7f7/#e1e1e1/#eaeaea, meta gray #999999. The primary ramp is
+   declared so the shared Button/ButtonLink primary variant resolves to
+   the brand rust (the ramp mirrors the React reference's index.css
+   exactly). */
+@theme {
+  --color-primary-50: #faf3ef;
+  --color-primary-100: #f2e2d8;
+  --color-primary-200: #e2c3af;
+  --color-primary-300: #d0a284;
+  --color-primary-400: #c18868;
+  --color-primary-500: #af7152;
+  --color-primary-600: #9a6145;
+  --color-primary-700: #83513a;
+  --color-primary-800: #6b4230;
+  --color-primary-900: #553527;
+
+  --color-brand: #af7152;
+  --color-ink: #171717;
+  --color-mist: #f7f7f7;
+  --color-soft: #e1e1e1;
+  --color-hairline: #eaeaea;
+  --color-meta: #999999;
+
+  /* Poppins (headings, wordmark, banner titles) + Lato (nav, buttons,
+     meta) + Raleway (body, footer) — Google Fonts via index.astro (the
+     original bundles its own files; DO NOT copy them). */
+  --font-serif: 'Poppins', Georgia, serif;
+  --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Raleway', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Class-based dark mode (repo convention, docs/conventions.md). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: #171717;
+    font-family: var(--font-body);
+  }
+  ::selection {
+    background: #af7152;
+    color: #fff;
+  }
+}

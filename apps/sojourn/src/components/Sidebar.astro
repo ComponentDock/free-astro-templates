@@ -1,0 +1,102 @@
+---
+/**
+ * Sidebar (`aria-label="Sidebar"`, centered): five bordered widgets —
+ * About me (avatar/name/role/bio), Newsletter (tagline + the validation
+ * ISLAND), Instagram (3×2 106×106 tiles with hover zoom + dark
+ * overlay), Recent Posts (four 100×100 thumb rows), Ad placeholder
+ * (`border-dashed border-soft bg-mist`). Static `.astro`, zero JS:
+ * only the newsletter form is an island.
+ */
+import {
+  adAlt,
+  adLabel,
+  aboutBio,
+  aboutName,
+  aboutRole,
+  aboutWidgetLabel,
+  instagramTileLabel,
+  instagramTitle,
+  newsletterTagline,
+  newsletterTitle,
+  recentPosts,
+  recentPostsTitle,
+  sidebarInstaCount,
+  topAnchor,
+} from '../data'
+import NewsletterForm from './NewsletterForm'
+---
+
+<aside aria-label="Sidebar" class="space-y-10 text-center">
+  {/* About me */}
+  <section aria-label={aboutWidgetLabel} class="border border-hairline p-8">
+    <img
+      src="https://picsum.photos/seed/sojourn-writer/120/120"
+      alt=""
+      class="mx-auto h-24 w-24 rounded-full object-cover"
+    />
+    <h3 class="mt-5 font-serif text-xl font-semibold text-ink">{aboutName}</h3>
+    <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-meta">{aboutRole}</p>
+    <p class="mt-4 text-sm leading-relaxed text-ink/70">{aboutBio}</p>
+  </section>
+
+  {/* Newsletter — the validation island mounts here. */}
+  <section aria-label={newsletterTitle} class="border border-hairline p-8">
+    <h3 class="font-serif text-xl font-semibold text-ink">{newsletterTitle}</h3>
+    <p class="mt-2 text-sm text-meta">{newsletterTagline}</p>
+    <NewsletterForm client:load />
+  </section>
+
+  {/* Instagram feed */}
+  <section aria-label={instagramTitle} class="border border-hairline p-8">
+    <h3 class="font-serif text-xl font-semibold text-ink">{instagramTitle}</h3>
+    <ul class="mt-6 grid grid-cols-3 gap-2">
+      {Array.from({ length: sidebarInstaCount }, (_, index) => (
+        <li>
+          <a href={topAnchor} class="group relative block overflow-hidden">
+            <img
+              src={`https://picsum.photos/seed/sojourn-insta-${index + 1}/106/106`}
+              alt={instagramTileLabel(index)}
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 group-hover:skew-x-[5deg]"
+            />
+            <span
+              aria-hidden="true"
+              class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* Recent posts */}
+  <section aria-label={recentPostsTitle} class="border border-hairline p-8 text-left">
+    <h3 class="text-center font-serif text-xl font-semibold text-ink">{recentPostsTitle}</h3>
+    <ul class="mt-6 space-y-5">
+      {recentPosts.map((post) => (
+        <li class="flex gap-4">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/100/100`}
+            alt=""
+            class="h-[100px] w-[100px] shrink-0 object-cover"
+          />
+          <div>
+            <h4 class="text-sm font-semibold leading-snug text-ink">
+              <a href={topAnchor} class="transition-colors hover:text-brand">
+                {post.title}
+              </a>
+            </h4>
+            <p class="mt-1 text-[11px] text-meta">{post.date}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* Ad widget */}
+  <section
+    aria-label={adLabel}
+    class="flex min-h-[120px] items-center justify-center border border-dashed border-soft bg-mist"
+  >
+    <img src="https://picsum.photos/seed/sojourn-ad/300/120" alt={adAlt} class="w-full" />
+  </section>
+</aside>

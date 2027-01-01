@@ -1,0 +1,26 @@
+---
+/**
+ * Footer (`border-t border-hairline bg-white`): centered row — serif
+ * wordmark (link), the copyright line + underlined Component Dock
+ * credit, four brand social icons on the right. Static `.astro`, zero
+ * JS. The copyright year resolves at BUILD time; the build-output test
+ * asserts it at TEST time (year-needle rule, PIPELINE Current state).
+ */
+import { copyright, footerCredit, siteName, topAnchor } from '../data'
+import SocialIcons from './SocialIcons.astro'
+---
+
+<footer class="border-t border-hairline bg-white">
+  <div class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-8 sm:px-6 md:flex-row md:justify-between">
+    <a href={topAnchor} class="font-serif text-xl font-bold text-ink">
+      {siteName}
+    </a>
+    <p class="text-center text-xs text-meta">
+      {copyright} |{' '}
+      <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+        {footerCredit}
+      </a>
+    </p>
+    <SocialIcons className="text-ink" />
+  </div>
+</footer>
