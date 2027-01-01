@@ -120,15 +120,16 @@
   `apps/persona`; iteration 233 =
   `apps/sonder`; iteration 234 =
   `apps/lantern`; iteration 235 = `apps/vellum`; iteration 236 =
-  `apps/rekindle`.
-- **Current template:** `apps/rekindle` — DONE and marked `[x]` in
-  TEMPLATES.md (Revive — TWO rows, lines 285 + 2294 — ROW-MULTI).
-- **Next up (first `- [ ]`s):** 1. **Ruft** →
-  `odyssey` (componentdock-demo-odyssey.surge.sh; line 286), 2.
-  **Sasha** →
-  `sojourn` (componentdock-demo-sojourn.surge.sh; line 287), 3.
+  `apps/rekindle`; iteration 237 = `apps/odyssey`.
+- **Current template:** `apps/odyssey` — DONE and marked `[x]` in
+  TEMPLATES.md (Ruft — THREE rows, lines 286 + 494 + 3077 —
+  ROW-MULTI ×3).
+- **Next up (first `- [ ]`s):** 1. **Sasha** →
+  `sojourn` (componentdock-demo-sojourn.surge.sh; line 287), 2.
   **Sensive** →
-  `serif` (componentdock-demo-serif.surge.sh; line 288)
+  `serif` (componentdock-demo-serif.surge.sh; line 288), 3.
+  **Shout** →
+  `clamor` (componentdock-demo-clamor.surge.sh; line 289)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -136,6 +137,87 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-01, iteration 237 — `apps/odyssey`)
+
+Two single `npm run gate` runs (`check && lint && build && test`) as
+background processes: attempt 1 launched **04:55:51**, GATE_EXIT=0
+(~05:55, vitest `Duration 566.74s`) on the implemented tree; prettier
+then reformatted 4 of the new files (`BlogList.astro`,
+`NewsletterForm.tsx` + its test, the spec), and attempt 2 — the exact
+tree pushed — launched **05:55:57**, **GATE_EXIT=0** (~07:01, vitest
+`Duration 931.05s`; the Next.js twin's hourly cron overlapped again).
+Numbers below are attempt 2.
+
+- `astro check`: **238 app workspaces × 0 errors / 0 warnings / 0
+  hints** — 238 `Result` blocks, **0** `error ts(` lines, **0**
+  nonzero `- N errors` lines; odyssey `Result (19 files)` **0/0/0**
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued
+  straight to build) · `npm run build`: exit 0, **238 apps built**
+  (238 `Complete!`); odyssey `dist/index.html` **59,226 B**, md5
+  `4490617364b32411648189e025e987b8`; bundle `index.TjG3OevB.css`
+  **28,748 B**, md5 `5d460594b78e670cceff2985cc168672`
+- `npx vitest run`: **1043 files, 5401/5401 passed**, coverage
+  **100%** — 12526/12526 stmts, 5043/5043 branches, 5095/5095 funcs,
+  11568/11568 lines; Duration 931.05s. Odyssey scoped
+  (`npx vitest run apps/odyssey --coverage.enabled=false`): **6
+  files, 44/44** (data 8 + Navbar 9 + Hero 6 + PostSlider 4 +
+  NewsletterForm 4 + build-output 13)
+- TDD red executed before implementation: `npx vitest run apps/odyssey
+--coverage.enabled=false` → **4 test files failed** on unresolved
+  `./Navbar` / `./Hero` / `./PostSlider` / `./NewsletterForm` imports
+  (data.test.ts already green, 8/8), green after implementation. One
+  `astro check` red: 2 hints from the deprecated React `FormEvent`
+  type → switched to `SyntheticEvent<HTMLFormElement>`, back to
+  0/0/0; no `eslint` red. Two test expectations corrected to the
+  reference, not the component: aria-hidden slider slides drop out of
+  the accessibility tree (count via text query, as the React test
+  does) and `aria-invalid` always ships `"false"` (boolean prop)
+- Extras: openspec **238/0** · prettier clean for every file touched
+  (repo-wide `prettier --check .` still flags 97 pre-existing files
+  elsewhere — none in apps/odyssey, the spec, TEMPLATES, README or
+  PIPELINE) · needle census (`_odyssey_census.mjs`) measured against
+  the real `dist/` before `build-output.test.ts` was written (30 img
+  / 22 unique, 47 aria-labels in document order, 4 collapsed islands,
+  `&amp;`×9 = the "Food & Travel" meta ×9 with the font URL shipping
+  unescaped, `&quot;`×24 = 4 islands × 6 prop quotes, 53 svg / 23
+  with `xmlns` = island lucide glyphs) · provenance sweeps 0
+  `colorlib` / 0 `ruft` (content + filenames, excl.
+  node_modules/dist/.astro — NO carve-out: 0 occurrences anywhere,
+  asserted by the build-output test's assembled words
+  `['col','or','lib'].join('')` / `['Ru','ft'].join('')` per
+  docs/verification.md) · lockfile committed with the new workspace
+
+**Template (iteration 237):** `apps/odyssey` ← ColorLib "Ruft" (the
+design source; TEMPLATES rows lines **286 + 494 + 3077 — THREE
+copies**, one demo URL `componentdock-demo-odyssey.surge.sh`,
+ROW-MULTI ×3, all three flipped together) ← React reference
+`free-react-templates/apps/odyssey`. Spec-first:
+`openspec/specs/template-odyssey/spec.md` committed alone (`8993e7c`,
+**11 requirements / 21 scenarios / 21-item checklist**; `npx openspec
+validate --specs` = **238 passed / 0 failed**), then `c828844` feat +
+`ddd8054` test. FOUR islands, all `client:load` — `Navbar` (fixed
+transparent → `bg-brand/90` past scrollY 40, desktop Pages/Blog
+dropdowns, mobile panel that unmounts on close), `Hero` (three
+fading 1600×800 slides, right-edge arrows, 3 indicators, wrap-around),
+`PostSlider` (4-card `translateX` carousel overlapping the hero via
+`-mt-16`, shared `ButtonLink` Read More pill), `NewsletterForm`
+(email pattern → `role="status"` / `role="alert"`, shared `Button`)
+— everything else static `.astro` (`BlogList` 5 posts + pagination,
+`Sidebar` 4 widgets + the island, `Footer`, `SocialIcons`). Anchors
+`#top` ×14 / `#blog` ×41 / `#main` ×1, every id exactly once, zero
+`href="#"`. Fonts ONE Google Fonts link: Playfair Display 300/400/
+600/700 + Roboto 400/500/700 (the reference's exact request); brand
+purple ramp declared because the islands render the shared
+Button/ButtonLink (`@source packages/ui` → the 16 measured
+`:where(.dark…` selectors in the built CSS). Copyright year resolves
+at build time; the build-output test asserts it with
+`new Date().getFullYear()` (year-needle rule).
+
+**Bookkeeping (iteration 237):** TEMPLATES all three Ruft rows
+`[~]` → `[x]`, README regenerated (total 2928 · done 556 · wip 0 ·
+todo 2372), spec checklist 21/21, PIPELINE iteration 237 + this
+gates section.
 
 ## Last gates (measured 2027-01-01, iteration 236 — `apps/rekindle`)
 

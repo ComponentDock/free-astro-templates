@@ -428,51 +428,51 @@ asset, icon font, or stylesheet from the source SHALL be copied.
 
 ## Verification checklist
 
-- [ ] `openspec/specs/template-odyssey/spec.md` present with the REAL
+- [x] `openspec/specs/template-odyssey/spec.md` present with the REAL
       section list (fixed navbar → hero → post slider → blog list +
       sidebar → footer).
-- [ ] Design tokens above (purple `#8050fa`, Playfair Display +
+- [x] Design tokens above (purple `#8050fa`, Playfair Display +
       Roboto, pill buttons, card shadow) captured in the spec.
-- [ ] `npx openspec validate --specs` passes for this spec.
-- [ ] TDD red seen before the implementation (failing island/data
+- [x] `npx openspec validate --specs` passes for this spec.
+- [x] TDD red seen before the implementation (failing island/data
       tests on unresolved components).
-- [ ] Tests at 100% coverage (lines/functions/branches/statements)
+- [x] Tests at 100% coverage (lines/functions/branches/statements)
       for the app's instrumented source (Navbar island + Hero island +
       PostSlider island + NewsletterForm island + `data.ts`; `.astro`
       files are excluded from the coverage tool and verified by
       `astro check` + the build-output test)
-- [ ] App typechecks (`npx astro check` clean for `apps/odyssey`)
-- [ ] `npx eslint .` exits 0 with 0 errors
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/odyssey`)
-- [ ] Section order matches the reference 1:1 (fixed navbar → hero →
+- [x] App typechecks (`npx astro check` clean for `apps/odyssey`)
+- [x] `npx eslint .` exits 0 with 0 errors
+- [x] Build succeeds (`npm run build -w @free-astro-templates/odyssey`)
+- [x] Section order matches the reference 1:1 (fixed navbar → hero →
       post slider → five-post blog list + pagination → five-widget
       sidebar → dark footer)
-- [ ] Navbar island: paper-plane logo + "Odyssey" wordmark, six links
+- [x] Navbar island: paper-plane logo + "Odyssey" wordmark, six links
       with Pages/Blog dropdowns, scroll `bg-brand/90`, mobile menu
       close paths, Home `aria-current="page"`
-- [ ] Hero island: three seeded 1600×800 slides, two-line serif h1,
+- [x] Hero island: three seeded 1600×800 slides, two-line serif h1,
       purple overlay, right-edge arrows, three indicators with
       `aria-current` + wrap-around
-- [ ] PostSlider island: four cards with author/meta block, title,
+- [x] PostSlider island: four cards with author/meta block, title,
       excerpt, Read More pill → `#blog`, `translateX` wrap-around
-- [ ] Static blog list (`id="blog"`): five posts with 800×450 image
+- [x] Static blog list (`id="blog"`): five posts with 800×450 image
       link, serif title, meta card, continue Reading + pagination
       (01–04/09)
-- [ ] Static sidebar: search + author + Popular Posts + Post
+- [x] Static sidebar: search + author + Popular Posts + Post
       Categories widgets; NewsletterForm island validates email
-- [ ] Static footer: About Us / Newsletter / Instagram Feed ×8 /
+- [x] Static footer: About Us / Newsletter / Instagram Feed ×8 /
       Follow Us columns + copyright bar with Component Dock credit
-- [ ] Placeholder images are seeded picsum (no copied assets); lucide
+- [x] Placeholder images are seeded picsum (no copied assets); lucide
       geometry inside islands, inline SVG brand paths in
       SocialIcons.astro
-- [ ] `build-output.test.ts` asserts the export: title, section
+- [x] `build-output.test.ts` asserts the export: title, section
       order, four collapsed islands, anchor targets, image seeds and
       the Component Dock footer link
-- [ ] TEMPLATES.md updated by the implementer (all three Ruft rows
+- [x] TEMPLATES.md updated by the implementer (all three Ruft rows
       `[~]` → `[x]`)
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to the source site or source template name in any
+- [x] No references to the source site or source template name in any
       app file or filename — provenance stays in this spec,
       TEMPLATES.md and the commit
