@@ -40,7 +40,7 @@ markup with zero JS.
   2. Banner hero (`aria-label="Travel destinations slideshow"`):
      three fading 1600×800 seeded photos (`opacity-100`/`opacity-0`),
      the purple gradient overlay (`bg-gradient-to-t from-brand/80
-     to-brand/80`), centered white serif `h1` "Charter Yacht" /
+to-brand/80`), centered white serif `h1` "Charter Yacht" /
      "The Luxury Of Traveling" (`font-light`), circular prev/next
      arrows on the right edge, three dot indicators with
      `aria-current="true"` on the active one.
@@ -58,7 +58,7 @@ markup with zero JS.
        `h3` title link, excerpt, "continue Reading" pill, and the
        white author/meta card (avatar + name + the four-item meta
        list) — then the pagination nav (`aria-label="Blog
-       pagination"`): Previous, pages 01/02/03/04/09 (aria-label
+pagination"`): Previous, pages 01/02/03/04/09 (aria-label
        `Page <n>`, `aria-current="page"` on 01), Next.
      - Sidebar (`aside aria-label="Sidebar"`): five bordered widgets —
        search (rounded-full field "Search Posts" + circular purple
@@ -135,7 +135,7 @@ from `packages/ui` are used inside the two islands that need them
   unreachable-return hint on the second literal).
 - The copyright year resolves at BUILD time in the footer
   frontmatter (`© ${new Date().getFullYear()} Odyssey. All rights
-  reserved.`); the build-output test asserts the year at TEST time
+reserved.`); the build-output test asserts the year at TEST time
   with the same expression (midnight-year-rollover rule, PIPELINE
   Current state).
 - The header stays `fixed` (reference) with the scroll threshold at
@@ -147,15 +147,15 @@ from `packages/ui` are used inside the two islands that need them
 
 ## Design tokens (from the React reference `src/index.css`, measured from the original stylesheet)
 
-| Token      | Value                          | Where                                       |
-| ---------- | ------------------------------ | ------------------------------------------- |
-| Brand      | `#8050fa` (+ 50–900 ramp)      | scrolled navbar, buttons, hover, overlay    |
-| Ink        | `#222222`                      | footer surface, body text                   |
-| Mist       | `#f9f9ff`                      | pill buttons, light surfaces                |
-| Soft       | `#e9e9e9`                      | borders                                     |
-| Meta       | `#888888`                      | meta/placeholder text                       |
-| Font serif | Playfair Display (Google)      | headings, wordmark, hero H1 (300)           |
-| Font sans  | Roboto (Google)                | body, nav, meta                             |
+| Token      | Value                     | Where                                    |
+| ---------- | ------------------------- | ---------------------------------------- |
+| Brand      | `#8050fa` (+ 50–900 ramp) | scrolled navbar, buttons, hover, overlay |
+| Ink        | `#222222`                 | footer surface, body text                |
+| Mist       | `#f9f9ff`                 | pill buttons, light surfaces             |
+| Soft       | `#e9e9e9`                 | borders                                  |
+| Meta       | `#888888`                 | meta/placeholder text                    |
+| Font serif | Playfair Display (Google) | headings, wordmark, hero H1 (300)        |
+| Font sans  | Roboto (Google)           | body, nav, meta                          |
 
 ## Requirements
 
