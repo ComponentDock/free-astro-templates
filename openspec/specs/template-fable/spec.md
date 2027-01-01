@@ -246,22 +246,22 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes
-- [ ] `npx astro check` clean for `apps/fable`
-- [ ] `npx eslint .` 0 errors
-- [ ] `npx vitest run` all pass, 100% coverage on `apps/fable` shared/island code (`.astro` excluded per AGENTS.md, verified by `astro check` + `build-output.test.ts`)
-- [ ] `npm run build` succeeds (`apps/fable/dist/index.html` produced)
-- [ ] Section order matches the reference 1:1; brand tokens (#fd5f00, #ffd615, Poppins + Playfair Display) used via `@theme`
-- [ ] No source assets copied (picsum seeds `fable-<n>`, Google Fonts link, lucide/inline-SVG icons only)
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
-- [ ] Navigation bar — site name "Fable", five section links, dark-mode toggle, off-canvas mobile menu
-- [ ] Hero slider — two split slides with subheading, serif h1, paragraph and black "Read More" CTA, wrapping prev/next controls
-- [ ] Recent Stories — heading with yellow square dot + three photo cards with category, serif title and Read More link
-- [ ] Blog list with sidebar — dated entries with thumbnail/category/date/title/excerpt/Read More; About Me, search and Categories boxes
-- [ ] About section — dark section with heading, paragraph, Watch Video link, image and italic serif signature
-- [ ] Counter section — four stat blocks with blue-gradient icon circles, bold numbers and labels
-- [ ] Newsletter subscribe — heading, email input, orange submit; invalid email shows `role="alert"` and blocks, valid email replaces the form with `role="status"`
-- [ ] Footer — brand + description + socials, Information, Categories, Have a Questions?, copyright
-- [ ] Page composition — skip link, banner/main/contentinfo landmarks, title "Fable — Food & Lifestyle Blog Template"
-- [ ] Exactly THREE islands (`Navbar`, `HeroSlider`, `Subscribe`, all `client:load`); all other sections static `.astro`
+- [x] `npx openspec validate --specs` passes
+- [x] `npx astro check` clean for `apps/fable`
+- [x] `npx eslint .` 0 errors
+- [x] `npx vitest run` all pass, 100% coverage on `apps/fable` shared/island code (`.astro` excluded per AGENTS.md, verified by `astro check` + `build-output.test.ts`)
+- [x] `npm run build` succeeds (`apps/fable/dist/index.html` produced)
+- [x] Section order matches the reference 1:1; brand tokens (#fd5f00, #ffd615, Poppins + Playfair Display) used via `@theme`
+- [x] No source assets copied (picsum seeds `fable-<n>`, Google Fonts link, lucide/inline-SVG icons only)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to the source site (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
+- [x] Navigation bar — site name "Fable", five section links, dark-mode toggle, off-canvas mobile menu
+- [x] Hero slider — two split slides with subheading, serif h1, paragraph and black "Read More" CTA, wrapping prev/next controls
+- [x] Recent Stories — heading with yellow square dot + three photo cards with category, serif title and Read More link
+- [x] Blog list with sidebar — dated entries with thumbnail/category/date/title/excerpt/Read More; About Me, search and Categories boxes
+- [x] About section — dark section with heading, paragraph, Watch Video link, image and italic serif signature
+- [x] Counter section — four stat blocks with blue-gradient icon circles, bold numbers and labels
+- [x] Newsletter subscribe — heading, email input, orange submit; invalid email shows `role="alert"` and blocks, valid email replaces the form with `role="status"`
+- [x] Footer — brand + description + socials, Information, Categories, Have a Questions?, copyright
+- [x] Page composition — skip link, banner/main/contentinfo landmarks, title "Fable — Food & Lifestyle Blog Template"
+- [x] Exactly THREE islands (`Navbar`, `HeroSlider`, `Subscribe`, all `client:load`); all other sections static `.astro`

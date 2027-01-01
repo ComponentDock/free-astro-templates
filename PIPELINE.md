@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 240 (2027-01-01). Iteration 0 = bootstrap (reference port
+- **Iteration:** 241 (2027-01-01). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -122,18 +122,18 @@
   `apps/lantern`; iteration 235 = `apps/vellum`; iteration 236 =
   `apps/rekindle`; iteration 237 = `apps/odyssey`; iteration 238 =
   `apps/sojourn`; iteration 239 = `apps/serif`; iteration 240 =
-  `apps/clamor`.
-- **Current template:** `apps/clamor` — DONE and marked `[x]` in
-  TEMPLATES.md (Shout — TWO rows, lines 289 + 1811, ROW-MULTI ×2,
-  one demo URL `componentdock-demo-clamor.surge.sh`, both flipped
+  `apps/clamor`; iteration 241 = `apps/fable`.
+- **Current template:** `apps/fable` — DONE and marked `[x]` in
+  TEMPLATES.md (Stories — TWO rows, lines 290 + 506, ROW-MULTI ×2,
+  one demo URL `componentdock-demo-fable.surge.sh`, both flipped
   together).
-- **Next up (first `- [ ]`s):** 1. **Stories** →
-  `fable` (componentdock-demo-fable.surge.sh; lines 290 + 506 —
-  ROW-MULTI ×2), 2. **Stuff** →
+- **Next up (first `- [ ]`s):** 1. **Stuff** →
   `miscellany` (componentdock-demo-miscellany.surge.sh; lines 291 +
-  507 + 2297 — ROW-MULTI ×3), 3. **Sunzine** →
+  507 + 2297 — ROW-MULTI ×3), 2. **Sunzine** →
   `aperture` (componentdock-demo-aperture.surge.sh; lines 292 +
-  1888 + 2559 + 2653 — ROW-MULTI ×4)
+  1888 + 2559 + 2653 — ROW-MULTI ×4), 3. **Suppablog** →
+  `scribble` (componentdock-demo-scribble.surge.sh; lines 293 +
+  1571 + 2511 — ROW-MULTI ×3)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -141,6 +141,91 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-01, iteration 241 — `apps/fable`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process with stdout captured to
+`~/.hermes/cache/scratch/gate-fable.log`, **GATE_EXIT=0**, **17:23:15
+→ 18:30:35 = 67.3 min** (vitest `Duration 672.85s`) on the final
+formatted tree, **ONE green attempt** — no gate step failed. Process
+note (not a gate failure): the first launch at 17:16 was killed after
+~7 min because it piped through `tail -80` (which would have reported
+`tail`'s exit code as `GATE_EXIT` and withheld the log); the relaunch
+at 17:23 wrote the full log and captured npm's own `$?`.
+
+- `npm run check` (astro check across **242** app workspaces):
+  **exit 0** — the chain reached `lint`; **242 `Result (...)` blocks
+  in the log, every one 0 errors / 0 warnings / 0 hints** (`grep -c
+"Result ("` = 242 — this run retained the aggregate, unlike 240);
+  fable scope straight from the gate log: `Result (19 files): 0
+errors / 0 warnings / 0 hints`.
+- `npx eslint .`: **exit 0** (chain reached `build`; `> eslint .`
+  emitted no diagnostics in the log).
+- `npm run build`: exit 0, **242 apps built** (242 `page(s) built`
+  lines); fable `dist/index.html` **34,967 B** md5
+  `5e544f6418ec163e50522f45f3cc22dd`, CSS `index.LnucQ0n-.css`
+  **26,611 B** md5 `d9837e674f9624403d969f616e3a254c` — the gate build
+  is the export `vitest` asserted against (the test runs after the
+  build step in the chain).
+- `npx vitest run`: **1065 files, 5546/5546 passed**, coverage
+  **100%** — 12924/12924 stmts, 5150/5150 branches, 5200/5200 funcs,
+  11929/11929 lines (from `coverage/coverage-summary.json`); fable
+  scoped: **4 instrumented files, 98/98 stmts, all 100%** (data 63 +
+  Navbar 14 + Subscribe 13 + HeroSlider 8 — the `.astro` files and
+  tests are excluded by the coverage config, see docs/verification.md).
+  Scoped pre-gate run: 5 test files, **29/29** (data 8 + Navbar 5 +
+  HeroSlider 3 + Subscribe 3 + build-output 10).
+- Extras: `npx openspec validate --specs` **242 passed / 0 failed** ·
+  prettier clean (app + spec) · provenance grep (`colorlib`,
+  case-insensitive, contents AND filenames under `apps/fable`)
+  **exit 1 = no matches** · the build-output test's own
+  runtime-assembled sweep green · TDD red seen first (3 test files
+  failed on unresolved island/data imports) · `git status --short`
+  clean, `HEAD == origin/main`.
+
+**Template (iteration 241):** `apps/fable` ← ColorLib "Stories"
+(lines 290 + 506 — TWO rows, ROW-MULTI ×2, one demo URL
+`componentdock-demo-fable.surge.sh`) ← React reference
+`free-react-templates/apps/fable`. Spec-first:
+`openspec/specs/template-fable/spec.md` committed alone (`9c5a647`,
+**11 requirements / 15 scenarios / 19-item checklist**), checklist
+19/19. TDD red: `npx vitest run apps/fable --coverage.enabled=false`
+→ **3 test files failed** (unresolved island imports), then green.
+THREE islands / THREE `client:load` mounts: `Navbar` (dark-mode
+toggle state + off-canvas menu open state; panel UNMOUNTS while
+closed, this design has no `aria-expanded`/`aria-controls`),
+`HeroSlider` (2 split slides, active-slide state, wrapping prev/next —
+only the ACTIVE slide SSRs, so the second heading counts 0 in the
+export), `Subscribe` (`role="alert"` error → `role="status"` success
+replacing the form; `aria-invalid="false"` ships collapsed). Static
+`.astro`: RecentStories (yellow square dot + 3 overlay cards),
+BlogSection (2 entries + About Me / search / Categories sidebar),
+About (dark, Watch Video, italic signature), Counter (4 blue-gradient
+icon circles), Footer (4 columns + copyright + Component Dock
+credit), SocialIcons twin. Tokens `@theme`: brand `#fd5f00` +
+primary ramp, accent `#ffd615`, ink `#333`, coal `#1f1f1f`, paper
+`#f8f9fa`, counter gradient `#6b75ff → #59b7ff`; ONE Google Fonts
+link (Poppins + Playfair Display); 9 `img` + 1 island preload = 10
+`picsum.photos/seed/` refs; provenance sweeps 0 `colorlib`.
+
+- **Self-traps (iteration 241):** (1) the source-template name
+  "Stories" COLLIDES with the design's own copy ("Recent Stories"
+  heading + aria-label, three "About Stories" surfaces) — a zero-
+  occurrence sweep is impossible, so the build-output test uses the
+  lede pattern: **5 exact html occurrences** (all mandated copy),
+  0 in the stylesheet, 0 lowercase, and the filename sweep asserts
+  `toEqual(['recentstories.astro'])` — the one file named after the
+  design's own section heading, never the bare source name.
+  (2) `GATE_EXIT=$?` after a `cmd | tail` pipeline is TAIL's status,
+  not npm's — always redirect to a log file and capture `$?`
+  directly. (3) needle census was measured pre-Prettier; Prettier
+  reflowed `.astro` files and the export md5 changed
+  (`ee7924b9…` → `5e544f64…`, CSS `index.CKMIW7CJ.css` →
+  `index.LnucQ0n-.css`) — re-ran the scoped tests against a fresh
+  post-prettier build BEFORE the gate; every counted needle held.
+  (4) Tailwind minifies theme values: assert `--color-meta:#999`,
+  not `#999999`.
 
 ## Last gates (measured 2027-01-01, iteration 240 — `apps/clamor`)
 
