@@ -64,20 +64,20 @@ content types (no source assets copied).
   2. Featured flex (`<section aria-label="Featured posts">`, flex
      `flex-col md:flex-row`):
      a. Static pink intro panel (`IntroPanel.astro`, 30% width):
-        `bg-primary-600`, `h-[320px] md:h-[600px] md:w-[30%]`,
-        table-style centered white content — `h1` "We Are Functional
-        & Creative Agency" (`font-serif text-3xl md:text-[40px]`) +
-        uppercase sub-line "html5 blog template" (`text-xs
-        tracking-[2px] text-white/70`).
+     `bg-primary-600`, `h-[320px] md:h-[600px] md:w-[30%]`,
+     table-style centered white content — `h1` "We Are Functional
+     & Creative Agency" (`font-serif text-3xl md:text-[40px]`) +
+     uppercase sub-line "html5 blog template" (`text-xs
+ tracking-[2px] text-white/70`).
      b. Slider island (70% width, `h-[320px] md:h-[600px] md:w-[70%]`,
-        `overflow-hidden`): five absolutely-positioned slides
-        (`opacity` crossfade, `duration-500`, `data-active`, first
-        active), each a 1200×600 seeded photo + `bg-black/30` overlay
-        + bottom-pinned (`bottom-16 px-8`) white `h2` title and
-        uppercase meta "Feb 08, 2018 | Web Design | 4"; prev/next
-        round `bg-white/20 backdrop-blur-sm` chevron buttons
-        (`aria-label` Previous/Next slide) wrap around; autoplay
-        every 5000 ms, timer cleared on unmount.
+     `overflow-hidden`): five absolutely-positioned slides
+     (`opacity` crossfade, `duration-500`, `data-active`, first
+     active), each a 1200×600 seeded photo + `bg-black/30` overlay
+     - bottom-pinned (`bottom-16 px-8`) white `h2` title and
+       uppercase meta "Feb 08, 2018 | Web Design | 4"; prev/next
+       round `bg-white/20 backdrop-blur-sm` chevron buttons
+       (`aria-label` Previous/Next slide) wrap around; autoplay
+       every 5000 ms, timer cleared on unmount.
   3. Blog grid (static `BlogGrid.astro`,
      `aria-label="Blog posts"`, `py-28`): centered intro heading —
      `text-[10px] uppercase tracking-widest text-label` span "Most
@@ -85,21 +85,21 @@ content types (no source assets copied).
      — then `grid gap-8 md:grid-cols-2 lg:grid-cols-3` of nine white
      cards (`rounded-[2px] shadow-sm text-center`, `group`):
      a. Image post (×5): full-width 600×400 seeded photo scaling
-        `group-hover:scale-110`, `px-[30px] py-10` desc with serif
-        `text-2xl` h3 title, meta line with a MessageCircle glyph
-        ("Feb 07, 2018 | Web Design | 4"), excerpt paragraph, pink
-        rounded-full "Read More" ButtonLink + ArrowRight.
+     `group-hover:scale-110`, `px-[30px] py-10` desc with serif
+     `text-2xl` h3 title, meta line with a MessageCircle glyph
+     ("Feb 07, 2018 | Web Design | 4"), excerpt paragraph, pink
+     rounded-full "Read More" ButtonLink + ArrowRight.
      b. Video post: 300px photo under `bg-black/50` → `group-hover
-        :bg-black/70` with a centered 90px white circular Play button
-        (`shadow-[0_14px_30px_-15px_rgba(0,0,0,0.7)]`, `hover:scale-110`,
-        `aria-label` "Play video").
+ :bg-black/70` with a centered 90px white circular Play button
+     (`shadow-[0_14px_30px_-15px_rgba(0,0,0,0.7)]`, `hover:scale-110`,
+     `aria-label` "Play video").
      c. Quote post: `bg-surface` blockquote (`font-serif text-xl
-        text-gray-600`) with the quote text + "— John Doe"
-        attribution; meta + Read More below, NO title heading.
+ text-gray-600`) with the quote text + "— John Doe"
+     attribution; meta + Read More below, NO title heading.
      d. Audio post: `h-[180px] bg-border-soft` area with a Music
-        glyph (`aria-label` "Audio post player") above the desc.
+     glyph (`aria-label` "Audio post player") above the desc.
      e. Gallery post: two side-by-side 400×400 seeded tiles
-        (`grid grid-cols-2`, `h-[250px]`).
+     (`grid grid-cols-2`, `h-[250px]`).
   4. Instagram strip (static `InstagramStrip.astro`,
      `aria-label="Instagram feed"`, `pb-28`): centered
      `font-serif text-base uppercase tracking-widest` h2 "Instagram"
@@ -108,28 +108,28 @@ content types (no source assets copied).
   5. Footer (static `Footer.astro`, `bg-white py-24`), three columns
      (`md:grid-cols-3 gap-12`):
      a. About Me: `font-serif text-lg uppercase tracking-widest` h2,
-        96px round seeded portrait (alt "Portrait of Vanessa
-        Morgan"), serif author name "Vanessa Morgan", blurb "A small
-        river named Duden flows by their place and supplies.", static
-        SocialIcons twin (`text-brand`, four pink 24px brand glyphs).
+     96px round seeded portrait (alt "Portrait of Vanessa
+     Morgan"), serif author name "Vanessa Morgan", blurb "A small
+     river named Duden flows by their place and supplies.", static
+     SocialIcons twin (`text-brand`, four pink 24px brand glyphs).
      b. Latest Blog: h2 + four `mb-8 flex` rows — 80×80 seeded thumb
-        + date line "February 9, 2018" with a Calendar glyph
-        (`text-[13px] text-date`) + serif `text-lg text-latest` title
-        link (hover → brand).
-     c. Newsletter: h2 + blurb + the NewsletterForm ISLAND — rounded-
-        full `bg-surface` email input (placeholder "Enter Email
-        address", `focus:border-brand`), red `role="alert"` error
-        "Please enter a valid email address." for invalid input, and
-        a full-width pink rounded-full "Subscribe" Button; on a valid
-        submit the form is replaced by `role="status"` "Thanks for
-        subscribing!".
-     Bottom copyright bar (`border-t border-border-soft pt-6`,
-     centered): `© <year> Clamor. All rights reserved.` (year
-     resolved at build time) over the underlined "Component Dock"
-     credit → `https://www.componentdock.com/`.
+     - date line "February 9, 2018" with a Calendar glyph
+       (`text-[13px] text-date`) + serif `text-lg text-latest` title
+       link (hover → brand).
+       c. Newsletter: h2 + blurb + the NewsletterForm ISLAND — rounded-
+       full `bg-surface` email input (placeholder "Enter Email
+       address", `focus:border-brand`), red `role="alert"` error
+       "Please enter a valid email address." for invalid input, and
+       a full-width pink rounded-full "Subscribe" Button; on a valid
+       submit the form is replaced by `role="status"` "Thanks for
+       subscribing!".
+       Bottom copyright bar (`border-t border-border-soft pt-6`,
+       centered): `© <year> Clamor. All rights reserved.` (year
+       resolved at build time) over the underlined "Component Dock"
+       credit → `https://www.componentdock.com/`.
   6. Off-canvas menu island (part of the Header island, renders
      NOTHING while closed): `fixed inset-y-0 right-0 z-[1002]
-     w-[360px] max-w-full bg-white px-10 py-16` shadowed panel —
+w-[360px] max-w-full bg-white px-10 py-16` shadowed panel —
      close button (`aria-label` "Close off-canvas menu", hover →
      brand); search form (sr-only label, `type="search"` input
      placeholder "Enter any key to search...", pink submit button
@@ -137,7 +137,7 @@ content types (no source assets copied).
      not navigate); uppercase menu links Blog (active →
      `text-brand`, `aria-current="page"`) / Single Blog / About me /
      Contact me (each closes the panel on click, `border-b
-     border-border-soft py-3`); About Me block (head-title h3,
+border-border-soft py-3`); About Me block (head-title h3,
      64px round portrait, name, blurb, `text-brand` socials);
      Instagram h3 + 2×2 grid of four 300×150 seeded tiles
      (alt "Menu Instagram image N").
@@ -190,8 +190,9 @@ content types (no source assets copied).
 ## Design tokens
 
 <!-- brand-claim:2027-01-01 -->
-| Token | Value | Evidence in the reference |
-| --- | --- | --- |
+
+| Token                       | Value     | Evidence in the reference                                                                                                                      |
+| --------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | Brand (stated in this prep) | `#ff63b5` | live sheet paints it — `background` on the off-canvas search button; preview CSS `css/style.css` · <https://preview.colorlib.com/theme/shout/> |
 
 Recorded so the palette is machine-readable: the prep already states
