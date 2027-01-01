@@ -332,51 +332,51 @@ source-site provenance strings.
 
 ## Verification checklist
 
-- [ ] `npx openspec validate --specs` passes for this spec
-- [ ] App typechecks (`npx astro check` clean for `apps/rekindle`)
-- [ ] Tests at 100% coverage (lines/functions/branches/statements) for
+- [x] `npx openspec validate --specs` passes for this spec
+- [x] App typechecks (`npx astro check` clean for `apps/rekindle`)
+- [x] Tests at 100% coverage (lines/functions/branches/statements) for
       the app's instrumented source (Navbar island + Banner island +
       SocialIcons island helper + `data.ts`; `.astro` files are
       excluded from the coverage tool and verified by `astro check` +
       the build-output test)
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/rekindle`)
-- [ ] Section order matches the reference 1:1 (sticky header → banner
+- [x] Build succeeds (`npm run build -w @free-astro-templates/rekindle`)
+- [x] Section order matches the reference 1:1 (sticky header → banner
       slider → eight-card post grid + pagination → six-widget sidebar →
       black footer)
-- [ ] Design tokens from the reference used in `@theme` (ink #13113a,
+- [x] Design tokens from the reference used in `@theme` (ink #13113a,
       muted #706f87, mist #f9f9ff, Playfair Display + Open Sans via
       Google Fonts)
-- [ ] Header island: left/right link groups, centered "Rekindle"
+- [x] Header island: left/right link groups, centered "Rekindle"
       wordmark → `#top`, Home `aria-current="page"`, hamburger mobile
       menu with all six links and its close paths
-- [ ] Banner island: four seeded 1600×900 slides, `h1` headline,
+- [x] Banner island: four seeded 1600×900 slides, `h1` headline,
       rotated "sharre now" share strip, four indicators with
       `aria-current` + click switching + 4000 ms autoplay (timer
       cleared on unmount)
-- [ ] Static blog section (`id="blog"`): eight cards with 800×600
+- [x] Static blog section (`id="blog"`): eight cards with 800×600
       image link, serif title link, meta glyphs, excerpt, Read More +
       category row, reference hover shadow
-- [ ] Static pagination: prev + 01/02/03/04/09 + next, all → `#blog`,
+- [x] Static pagination: prev + 01/02/03/04/09 + next, all → `#blog`,
       `rounded-none`
-- [ ] Static sidebar: six `bg-mist` widgets (search with
+- [x] Static sidebar: six `bg-mist` widgets (search with
       `onsubmit="return false"`, Instagram ×6, Catgories ×5, Popular
       Posts ×4, Newsletter, Share ×4)
-- [ ] Static footer: About Us / Newsletter / Instragram Feed ×8 /
+- [x] Static footer: About Us / Newsletter / Instragram Feed ×8 /
       Follow Us columns + copyright bar with Component Dock credit
-- [ ] Placeholder images are seeded picsum (no copied assets); lucide
+- [x] Placeholder images are seeded picsum (no copied assets); lucide
       geometry inline SVG in static components, lucide-react in the
       Navbar island
-- [ ] `build-output.test.ts` asserts the export: title, section order,
+- [x] `build-output.test.ts` asserts the export: title, section order,
       exactly two collapsed islands, thirty image seeds, anchor
       targets and the Component Dock footer link
-- [ ] TEMPLATES.md updated by the implementer (both Revive rows
+- [x] TEMPLATES.md updated by the implementer (both Revive rows
       `[~]` → `[x]`)
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to the source site or source template name in any
+- [x] No references to the source site or source template name in any
       app file or filename — provenance stays in this spec, TEMPLATES.md
       and the commit
-- [ ] No shared `Button` renders (all controls are plain anchors,
+- [x] No shared `Button` renders (all controls are plain anchors,
       buttons or inputs), so no `@source packages/ui` and no primary
       scale ship

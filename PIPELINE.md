@@ -119,16 +119,227 @@
   `apps/journal`; iteration 232 =
   `apps/persona`; iteration 233 =
   `apps/sonder`; iteration 234 =
-  `apps/lantern`; iteration 235 = `apps/vellum`.
-- **Current template:** `apps/vellum` — DONE and marked `[x]` in
-  TEMPLATES.md (Readit — ONE row, line 284 — ROW-SINGLE).
-- **Next up (first `- [ ]`s):** 1. **Revive** →
-  `rekindle` (componentdock-demo-rekindle.surge.sh; line 285), 2.
-  **Ruft** → `odyssey` (componentdock-demo-odyssey.surge.sh;
-  line 286), 3. **Sasha** →
-  `sojourn` (componentdock-demo-sojourn.surge.sh; line 287)
+  `apps/lantern`; iteration 235 = `apps/vellum`; iteration 236 =
+  `apps/rekindle`.
+- **Current template:** `apps/rekindle` — DONE and marked `[x]` in
+  TEMPLATES.md (Revive — TWO rows, lines 285 + 2294 — ROW-MULTI).
+- **Next up (first `- [ ]`s):** 1. **Ruft** →
+  `odyssey` (componentdock-demo-odyssey.surge.sh; line 286), 2.
+  **Sasha** →
+  `sojourn` (componentdock-demo-sojourn.surge.sh; line 287), 3.
+  **Sensive** →
+  `serif` (componentdock-demo-serif.surge.sh; line 288)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
+- **Year-needle rule (learned iteration 236):** any build-output
+  assertion on a copyright year MUST resolve
+  `new Date().getFullYear()` at test time when the app resolves the
+  year at build time — a hardcoded year breaks the gate at every
+  midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-01, iteration 236 — `apps/rekindle`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, **01:58:15 → 03:14:38 = 76.4
+min** (vitest `Duration 626.00s`) on the final formatted tree, **ONE
+green attempt**. CAVEAT: attempt 1 (launched ≈00:22:47, ended
+01:22:09, **GATE_EXIT=1**) failed ONLY on the midnight year rollover —
+43 build-output suites / 56 tests hardcoded `© 2026` while those apps
+resolve the year at build time (`new Date().getFullYear()`), so the
+01:03–01:11 builds emitted `© 2027` (check, lint and build were all
+green in attempt 1; only `vitest` failed). Fixed at the root by
+asserting `© ${new Date().getFullYear()}` at TEST time in exactly
+those 43 files (56 year needles; the `Sept 10, 2026` post-date copy
+needle in bloom and the `2026-12-28` census-date comments were left
+alone — both are static); the 43-file subset re-run was green (43
+files, 339/339) before attempt 2. Also note: the Next.js twin's
+hourly cron ran concurrently (load ≈10), slowing the check phase to
+≈18 s/workspace (iteration 235 ran ≈8.4 s/workspace).
+
+- `astro check`: **237 app workspaces × 0 errors / 0 warnings / 0
+  hints** — 237 `Result` blocks, 237 `- 0 errors` / 237 `- 0
+warnings` / 237 `- 0 hints` lines, **0** `error ts(` lines, **0**
+  nonzero `- N errors` lines; rekindle `Result (18 files)` **0/0/0**
+  at 02:37:25 (17 files after the components, 18 after the
+  build-output test)
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued
+  straight to build) · `npm run build`: exit 0, **237 apps built**
+  (237 `astro build` runs + 237 `page(s) built`); rekindle
+  `dist/index.html` **50,098 B**, md5
+  `254a28950f5ccbc3bbc88f9e59438b4c` — byte-identical across the
+  pre-test build, the test-present rebuild and the gate rebuild
+  (bundle `index.GfJnxxUA.css` **19,043 B**, md5
+  `f857807efeb2f8787befbb04c6ddf574`, same three builds)
+- `npx vitest run`: **1037 files, 5357/5357 passed**, coverage
+  **100%** — 12412/12412 stmts, 5009/5009 branches, 5058/5058 funcs,
+  11464/11464 lines, **896 files fully covered**, "No files with
+  missing coverage"; rekindle scoped re-run on the final tree
+  (`npx vitest run apps/rekindle --coverage.include='apps/rekindle/src/**'`):
+  **5 files, 38/38 tests** (data 8 + Navbar 6 + Banner 8 +
+  SocialIcons 3 + build-output 13), 4 instrumented files **100% ×4**
+  — 70/70 stmts, 18/18 branches, 21/21 funcs, 64/64 lines
+- TDD red executed before implementation: `npx vitest run apps/rekindle
+--coverage.enabled=false` → **3 test files failed** on unresolved
+  `./Navbar` / `./Banner` / `./SocialIcons` imports (data.test.ts
+  already green, 8/8), then green. No `astro check` red — clean on the
+  first try; no `eslint` red. One test red during development: the
+  SocialIcons subset test assumed `names` order, but
+  `socialLinks.filter` preserves SOURCE order (the reference's exact
+  behavior) — the expectation was corrected to the reference
+  behavior, not the component.
+- Extras: openspec **237/0** · prettier clean (app + spec) · needle
+  census (`_rekindle_census.mjs`) against the real `dist/` before
+  writing `build-output.test.ts`, and the test-present rebuild was
+  hash-identical (no Tailwind self-trap: the
+  `hover:shadow-[0_20px_30px_…` needle was assembled from two
+  fragments so the test file adds no candidate) · provenance sweeps 0
+  `colorlib` / 0 `revive` (content + filenames, excl.
+  node_modules/dist/.astro — NO carve-out: 0 occurrences anywhere,
+  asserted by the build-output test's assembled words
+  `['col','or','lib'].join('')` / `['Re','vive'].join('')` per
+  docs/verification.md) · lockfile registers the workspace (= 2)
+
+**Template (iteration 236):** `apps/rekindle` ← ColorLib "Revive"
+(the design source; TEMPLATES rows line 285 + 2294 — TWO copies, one
+demo URL `componentdock-demo-rekindle.surge.sh`, ROW-MULTI, both
+flipped together) ← React reference `free-react-templates/apps/rekindle`.
+Spec-first: `openspec/specs/template-rekindle/spec.md` committed alone
+(`e2ef1f8`, **8 requirements / 16 scenarios / 19-item checklist**;
+`npx openspec validate --specs` = **237 passed / 0 failed**) before
+any implementation; checklist ticked 19/19 after the green gate. Port:
+single-page blog magazine — static **`BlogGrid.astro`** (`id="blog"`,
+`aria-label="Blog posts"`, eight `md:grid-cols-2` cards: linked
+800×600 photo, serif `h3` title link, Calendar/MessageCircle meta,
+excerpt, "Read More" + ArrowRight and Folder category, `bg-mist` →
+white + `hover:shadow-[0_20px_30px_rgba(0,35,71,0.1)]`), static
+**`Pagination.astro`** (`aria-label="Pagination"`, ArrowLeft +
+`01/02/03/04/09` + ArrowRight, seven `#blog` anchors,
+`rounded-none`), static **`Sidebar.astro`** (`aside
+aria-label="Sidebar"`, six `bg-mist p-[50px_30px]` widgets: search
+`role="search"` with the Search submit, "Instagram" 3×2 thumbnails,
+"Catgories" five white rows, "Popular Posts" four 64px-thumb rows,
+"Newsletter" with the `bg-ink` Subscribe, "Share this post" — the two
+static forms ship `onsubmit="return false"`), static
+**`Footer.astro`** (`bg-black`, four columns — About Us blurb,
+Newsletter form with the arrow button, "Instragram Feed" ×8,
+"Follow Us" + four icons — and the bottom bar "Copyright © All rights
+reserved | This template is made with ♥ by Component Dock" →
+`https://www.componentdock.com/`) plus the static twin
+**`SocialIcons.astro`** — and **exactly TWO React islands, both
+`client:load`: `Navbar`** (sticky white bar `shadow-sm`: left links
+Home/Category/Archive, centered serif wordmark "Rekindle" → `#top`,
+right links Elements/Blog Detail/Contact in italic Playfair, Home
+`aria-current="page"`, `md:hidden` hamburger "Open menu" ⇄ "Close
+menu" → the unmounting six-link panel) and **`Banner`**
+(`aria-label="Home banner"`: four fading `rekindle-banner-<n>`
+1600×900 slides on the `bg-black/20` scrim, white serif `h1` "Make the
+world a better place with camera", the `-rotate-90` share strip with
+Facebook/Twitter/Pinterest + "sharre now", four dot indicators with
+`aria-current="true"` on the active one, 4000 ms autoplay wrapping,
+timer cleared on unmount) with the **`SocialIcons.tsx`** island helper
+(a React island cannot render an `.astro` component). Tokens `@theme`:
+ink `#13113a`, muted `#706f87`, mist `#f9f9ff`; `--font-serif`
+Playfair Display + `--font-sans` Open Sans, ONE Google Fonts link
+requesting Open Sans 400/500/600 + Playfair Display 400/600/700; no
+`@source packages/ui` and no primary scale (islands render no shared
+component — `cn` only, so `:where(.dark` ×0); `@custom-variant dark`
+kept (repo convention); 30 unique seeded picsum refs (4 banner + 8
+posts + 6 instagram + 4 popular + 8 feed), none lazy, the four banner
+slides ship as island `rel="preload"` links.
+
+**Anchor normalization (documented deviation):** every link resolves —
+`#main` (skip link ×1), `#blog` (the blog section: 24 card links + 7
+pagination + 4 Popular Post titles = 35), `#top` (the page wrapper:
+island nav 7 + banner socials 3 + category rows 5 + sidebar share 4 +
+footer follow 4 = 23) with each id present exactly ×1; 0 `href="#"`,
+0 `href="/"`. Second: the two sidebar forms and the footer form are
+static markup with `onsubmit="return false"` (the reference only
+preventDefaults; static markup cannot — chronicle/jobfield/journal
+precedent). Third: the reference's `document.title` effect becomes the
+static `<title>`; the `h1` lives inside the Banner island (Astro SSRs
+island markup, so the export still carries exactly one `h1`).
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Rekindle — Blog Magazine Template`; meta description names the Astro
+stack; **0 `&amp;`** (the font URL's `&family=` ships unescaped) and
+**16 `&#39;`** (Astro escapes the post copy's apostrophes);
+`<html lang="en">`; `id="top"` ×1 + `id="main"` ×1 + `id="blog"` ×1;
+landmarks header ×1 / main ×1 / footer ×1 / nav ×2 (island Main
+navigation + pagination — the mobile panel unmounts) / section ×2
+(banner + blog) / article ×8 / aside ×1, **h1 ×1** (island) / h2 ×4
+(footer) / h3 ×13 (8 titles + 5 widget titles) / h4 ×4 (popular
+titles) / h5–h6 ×0, form ×3 / input ×3 / button ×8 (hamburger + 4
+indicators + search + subscribe + arrow), `<ul>` ×6 / `</li>` ×33 /
+raw `<li` ×41 (33 lis + 8 `<link>` tags share the prefix) / `</p>`
+×23 / `<img` ×30 (`alt="` ×30, `alt=""` ×4) / `<svg` ×48 (44 static —
+32 grid glyphs + 2 pager + search + footer arrow + 8 brand marks — +
+4 island) with `www.w3.org` ×1 (the island lucide glyph only) /
+`<script>` ×2 + `<style>` ×1
+(`astro-island,astro-slot,astro-static-slot{display:contents}`); 0
+`<script src>` / `<link>` ×8 (2 preconnects + font stylesheet +
+bundled CSS + 4 island image preloads) / `rel="preload"` ×4 /
+`loading="lazy"` ×0; `localStorage` ×0 / `undefined` ×0; exactly TWO
+`<astro-island>` `client="load"` ×1 each `props="{}"` ×1
+`{&quot;name&quot;:&quot;Navbar&quot;}` / `{&quot;name&quot;:&quot;Banner&quot;}`,
+`&quot;` ×12, `<!--astro:end-->` ×2, collapsed SSR state
+(`aria-expanded="false"` ×1 / `"true"` ×0, `Open menu` ×1 / `Close
+menu` ×0, `role="dialog"` / `aria-label="Mobile"` ×0, `role="status"` /
+`role="alert"` ×0, `aria-current="true"` ×1 + `aria-current="page"`
+×1, `opacity-100` ×1 + `opacity-0` ×3 + `aria-hidden="false"` ×1,
+`onsubmit="return false"` ×3, `role="search"` ×1, `md:hidden` ×1 +
+`md:flex` ×2); copy `Rekindle` ×3, `Make the world a better place with
+camera` ×1, `sharre now` ×1, `Catgories` ×1, `Read More` ×8, `>Previous<`
+×1 + `>Next<` ×1 + `aria-label="Page 01"` ×1, `>Subscribe<` ×1,
+`>Copyright © All rights reserved | <` ×1, `©` ×1 / `&copy;` ×0,
+`made with ♥ by Component Dock` ×1; anchors `#top: 23, #blog: 35,
+#main: 1, fonts.googleapis.com: 1, fonts.gstatic.com: 1, font css2
+URL: 1, 4 banner preload hrefs, componentdock: 1` = 69 total, every
+hash target id present ×1; the exact **41-entry aria-label profile**
+in document order (Main navigation, Open menu, Home banner, 3 strip
+shares, 4 slide indicators, Blog posts, 8 card titles, Pagination,
+Previous, 5 pages, Next, Sidebar, Search Posts, Search, Enter email, 4
+sidebar shares, Email Address, Subscribe to newsletter, 4 footer
+shares); 30 unique `picsum.photos/seed/rekindle-…` refs in document
+order (banner-1…4 1600×900 → rekindle-1…8 800×600 →
+instagram-1…6 200×200 → popular-1…4 120×120 → feed-1…8 200×200), no
+other image host; fonts `Open+Sans` ×1 + `Playfair+Display` ×1 in the
+stylesheet href; built CSS **19,043 B** carries
+`--color-ink:#13113a`, `--color-muted:#706f87`, `--color-mist:#f9f9ff`,
+`--font-serif:` + `"Playfair Display"`, `--font-sans:` + `"Open Sans"`
+(assembled `Inter` ×0, `#6366f1` ×0, `#4f46e5` ×0),
+assembled `--color-primary` ×0 (no shared Button renders),
+assembled `:where(.dark` ×0 (no `@source packages/ui`), `20px 30px` ×1
+(the card hover shadow) + `50px_30px` ×1 (the widget padding),
+assembled `animate-pulse` ×0.
+
+**Lesson (rekindle, trap 1):** astro check reports ts(7027)
+"Unreachable code detected" on the SECOND literal
+`onsubmit="return false"` in one `.astro` file — TypeScript parses the
+second attribute value as a `return` statement (probe-verified: one
+literal per file is clean, two hint; the first literal in Sidebar and
+the footer's only literal stay as-is per repo precedent). Fix: write
+the second one as the expression form `onsubmit={"return false"}` —
+identical HTML output (`onsubmit="return false"` ×3 in the export),
+0 hints.
+
+**Lesson (rekindle, trap 2 — repo-wide):** the 2027 midnight rollover
+broke 43 build-output suites whose `© 2026` needles were hardcoded
+while their apps resolve the year at build time. Root fix: assert the
+year at TEST time (`© ${new Date().getFullYear()}`) — never hardcode
+a year in a needle for a dynamic-year app. Recorded as a standing rule
+in Current state above.
+
+**Commits pushed (origin/main):** `5ae0e86` claim (both Revive rows
+`[~]`) → `e2ef1f8` spec (19-item checklist) → `38271dd` feat (19 app
+files + spec Prettier pass + `package-lock.json`) → `63c04e5` test
+(the 43-suite year fix) → bookkeeping (TEMPLATES two rows `[x]`,
+README status total 2928 · done 553 · wip 0 · todo 2375, spec
+checklist 19/19, PIPELINE iteration 236 + this gates section).
+
+**Top-3 backlog after this run:** 1. Ruft → `odyssey` (286), 2.
+Sasha → `sojourn` (287), 3. Sensive → `serif` (288). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2026-12-31, iteration 235 — `apps/vellum`)
 
