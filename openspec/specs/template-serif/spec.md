@@ -488,46 +488,46 @@ asset from the source design SHALL be downloaded or committed.
 
 ## Verification checklist
 
-- [ ] `openspec/specs/template-serif/spec.md` present with the REAL
+- [x] `openspec/specs/template-serif/spec.md` present with the REAL
       section list (header → hero banner → featured slider → recent
       posts + sidebar → pagination → footer).
-- [ ] Design tokens above (orange `#ff9907`, ink `#3a414e`, Lora +
+- [x] Design tokens above (orange `#ff9907`, ink `#3a414e`, Lora +
       Source Sans Pro, sharp radius-0 buttons, 550px hero) captured in
       the spec.
-- [ ] `npx openspec validate --specs` passes for this spec.
-- [ ] TDD red seen before the implementation (failing island/data
+- [x] `npx openspec validate --specs` passes for this spec.
+- [x] TDD red seen before the implementation (failing island/data
       tests on unresolved components).
-- [ ] Tests at 100% coverage (lines/functions/branches/statements)
+- [x] Tests at 100% coverage (lines/functions/branches/statements)
       for the app's instrumented source (Header island + SocialIcons
       island helper + FeaturedSlider island + NewsletterForm island +
       `data.ts`; `.astro` files are excluded from the coverage tool
       and verified by `astro check` + the build-output test)
-- [ ] App typechecks (`npx astro check` clean for `apps/serif`)
-- [ ] `npx eslint .` exits 0 with 0 errors
-- [ ] Build succeeds (`npm run build -w @free-astro-templates/serif`)
-- [ ] Section order matches the reference 1:1 (white header → 550px
+- [x] App typechecks (`npx astro check` clean for `apps/serif`)
+- [x] `npx eslint .` exits 0 with 0 errors
+- [x] Build succeeds (`npm run build -w @free-astro-templates/serif`)
+- [x] Section order matches the reference 1:1 (white header → 550px
       hero → 3-up featured slider → four recent posts + four-widget
       sidebar → pagination → black footer)
-- [ ] Header island: serif wordmark + five-link nav with Home
+- [x] Header island: serif wordmark + five-link nav with Home
       `aria-current="page"` + Pages dropdown (hover/focus) + socials +
       search + sticky scroll flip + mobile menu open/close paths
-- [ ] FeaturedSlider island: six seeded cards, translateX track,
+- [x] FeaturedSlider island: six seeded cards, translateX track,
       5000 ms autoplay wrapping, prev/next notch arrows
-- [ ] NewsletterForm island (both variants): subscribe replaces the
+- [x] NewsletterForm island (both variants): subscribe replaces the
       form with the success message
-- [ ] Static hero, recent posts, pagination, Category/Popular/Tags
+- [x] Static hero, recent posts, pagination, Category/Popular/Tags
       widgets and footer (wordmark + copyright + Component Dock credit + six Instagram thumbs + static SocialIcons twin)
-- [ ] Placeholder images are seeded picsum (no copied assets); lucide
+- [x] Placeholder images are seeded picsum (no copied assets); lucide
       geometry inside islands, inline SVG brand paths in both
       SocialIcons twins
-- [ ] `build-output.test.ts` asserts the export: title, section
+- [x] `build-output.test.ts` asserts the export: title, section
       order, three collapsed islands (four mounts), anchor targets,
       image seeds and the Component Dock footer link
-- [ ] TEMPLATES.md updated by the implementer (both Sensive rows
+- [x] TEMPLATES.md updated by the implementer (both Sensive rows
       `[~]` → `[x]`)
-- [ ] README status counts regenerated after bookkeeping
-- [ ] Footer credits Component Dock with a link to
+- [x] README status counts regenerated after bookkeeping
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to the source site or source template name in any
+- [x] No references to the source site or source template name in any
       app file or filename — provenance stays in this spec,
       TEMPLATES.md and the commit

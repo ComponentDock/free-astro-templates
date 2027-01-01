@@ -121,16 +121,18 @@
   `apps/sonder`; iteration 234 =
   `apps/lantern`; iteration 235 = `apps/vellum`; iteration 236 =
   `apps/rekindle`; iteration 237 = `apps/odyssey`; iteration 238 =
-  `apps/sojourn`.
-- **Current template:** `apps/sojourn` — DONE and marked `[x]` in
-  TEMPLATES.md (Sasha — ONE row, line 287, ROW-SINGLE).
-- **Next up (first `- [ ]`s):** 1. **Sensive** →
-  `serif` (componentdock-demo-serif.surge.sh; line 288), 2.
-  **Shout** →
-  `clamor` (componentdock-demo-clamor.surge.sh; line 289), 3.
-  **Stories** →
+  `apps/sojourn`; iteration 239 = `apps/serif`.
+- **Current template:** `apps/serif` — DONE and marked `[x]` in
+  TEMPLATES.md (Sensive — TWO rows, lines 288 + 2295, ROW-MULTI ×2,
+  one demo URL `componentdock-demo-serif.surge.sh`, both flipped
+  together).
+- **Next up (first `- [ ]`s):** 1. **Shout** →
+  `clamor` (componentdock-demo-clamor.surge.sh; lines 289 + 1811 —
+  ROW-MULTI ×2), 2. **Stories** →
   `fable` (componentdock-demo-fable.surge.sh; lines 290 + 506 —
-  ROW-MULTI ×2)
+  ROW-MULTI ×2), 3. **Stuff** →
+  `miscellany` (componentdock-demo-miscellany.surge.sh; lines 291 +
+  507 + 2297 — ROW-MULTI ×3)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -138,6 +140,241 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-01, iteration 239 — `apps/serif`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, **11:50:48 → 13:02:32 = 71.7
+min** (vitest `Start 12:52:12`, `Duration 620.36s`) on the final
+formatted tree, **ONE green attempt** — no gate failure this run
+(Prettier `--write apps/serif openspec/specs/template-serif` +
+`--check` clean, the post-prettier byte-stable rebuild, the scoped
+re-run and the provenance sweeps all ran BEFORE the gate; the only
+post-gate edits are markdown — TEMPLATES/README/spec checklist/this
+file — and no gate step reads them). CAVEAT: a first gate launch
+(≈11:47) was killed at ~11:48 to relaunch with a completion hook the
+runtime does not support in cron sessions — its stale `exit=143` file
+was deleted before polling; the numbers below are the relaunched run.
+
+- `astro check`: **240 app workspaces × 0 errors / 0 warnings / 0
+  hints** — 240 `Result` blocks, **0** `error ts(` lines, **0**
+  nonzero `- N errors` / `- N warnings` / `- N hints` lines; serif
+  `Result (20 files)` **0/0/0** at 12:27:55 (19 files after the
+  components, 20 after the build-output test — first try clean, no
+  `astro check` red this run)
+- `eslint .`: exit 0 (0 `problem` matches; the chain continued
+  straight to build) · `npm run build`: exit 0, **240 apps built**
+  (240 `page(s) built`); serif `dist/index.html` **35,920 B**, md5
+  `7a515f53ae7706995ed227aae340642a` — byte-identical across the
+  pre-test production build, the test-present rebuild, the
+  post-Prettier rebuild and the gate build; bundle
+  `index.DKXH19e0.css` **22,788 B**, md5
+  `980058f4ecbf313495beb6fb8679fd52` (same four builds)
+- `npx vitest run`: **1053 files, 5480/5480 passed**, coverage
+  **100%** — 12726/12726 stmts, 5107/5107 branches, 5153/5153 funcs,
+  11746/11746 lines, **910 files fully covered**, "No files with
+  missing coverage"; serif scoped re-run on the final tree
+  (`npx vitest run apps/serif --coverage.include='apps/serif/src/**'`):
+  **5 files, 40/40 tests** (data 11 + Header 8 + FeaturedSlider 4 +
+  NewsletterForm 4 + build-output 13), 5 instrumented files **100%
+  ×5** — 112/112 stmts, 40/40 branches, 32/32 funcs, 99/99 lines
+- TDD red executed before implementation: `npx vitest run apps/serif
+--coverage.enabled=false` → **4 test files failed** (3 island tests
+  on unresolved `./Header` / `./FeaturedSlider` / `./NewsletterForm`
+  imports + one `data.test.ts` missing-import ReferenceError), then
+  green (4 files, 27/27) once the islands landed, 40/40 with the
+  build-output test. No `astro check` red and no `eslint` red this
+  run — clean on the first try and again after Prettier.
+- **Self-trap (iteration 239 — FOUR needles in one file):**
+  `build-output.test.ts` is scanned by Tailwind like any other source
+  file, and four needles changed the bundle: (1) the raw
+  `.bg-primary-600{` needle generated a REAL `.bg-primary-600{…}`
+  rule (which also emitted `--color-primary-600` into `:root`), (2)
+  the raw `--color-primary-500:` and `--color-menu:` needles marked
+  those theme keys as USED, so Tailwind emitted them without any rule
+  referencing them, (3) the bare `from-sky-from` / `to-sky-to`
+  needles generated standalone `.from-sky-from{…}` / `.to-sky-to{…}`
+  gradient rules (+ a reordered `@property --tw-gradient-*` block),
+  (4) the English word "transition" in a comment generated a
+  `.transition{…}` rule (vellum lesson again). All four fixed at the
+  root — needles assembled (`['--color-primary-', '500:'].join('')`,
+  `['.bg-primary-', '600{'].join('')`, `['--color-', 'menu:'].join('')`,
+  `['from', '-sky-from'].join('')`) and the comment reworded — after
+  which the test-present rebuild returned byte-identical
+  (`7a515f53…` / `980058f4…`) to the test-absent baseline (proved by
+  moving the test file aside, rebuilding, diffing the two stylesheets
+  rule-by-rule, then rebuilding with the test present).
+- Extras: openspec **240/0** · prettier clean (app + spec + TEMPLATES
+  - README + PIPELINE) · needle censuses (`_serif_census*.mjs`)
+    measured against the real `dist/` BEFORE `build-output.test.ts` was
+    written (20 img / 20 unique, 20 aria-labels in document order, 4
+    islands, `&amp;`×1 = "Tours & Travels" with the font URL shipping
+    unescaped, `&#x27;`×2 = the two featured titles, `&quot;`×32 = 4
+    islands × 6 opts + 2 variant props × 4, 18 svg / 6 with `xmlns` =
+    island lucide glyphs only) · census scratch files deleted before the
+    gate · provenance sweeps 0 `colorlib` / 0 `sensive` (content +
+    filenames, excl. node_modules/dist/.astro — NO carve-out: 0
+    occurrences anywhere, asserted by the build-output test's assembled
+    words `['col','or','lib'].join('')` / `['Sen','sive'].join('')` per
+    docs/verification.md) · lockfile registers the workspace (= 2)
+
+**Template (iteration 239):** `apps/serif` ← ColorLib "Sensive" (the
+design source; TEMPLATES rows lines **288 + 2295 — TWO copies**,
+ROW-MULTI ×2, one demo URL `componentdock-demo-serif.surge.sh`, both
+flipped together) ← React reference `free-react-templates/apps/serif`.
+Spec-first: `openspec/specs/template-serif/spec.md` committed alone
+(`f29ab97`, **15 requirements / 21 scenarios / 19-item checklist**;
+`npx openspec validate --specs` = **240 passed / 0 failed**),
+checklist 19/19 after the green gate (the commit subject says "12
+requirements" — miscounted at commit time; the file has 15). Port:
+single-page magazine blog — static **`Hero.astro`**
+(`aria-label="Hero banner"`, `h-[550px]` 1920×550 seeded photo under
+`bg-black/30`, white `h3` "Tours & Travels" + `h1` "Amazing Places on
+earth" + `h4` date), static **`RecentPosts.astro`**
+(`aria-label="Recent blog posts"`, four 800×450 cards: absolute white
+`max-w-[415px]` meta bar "Admin / January 12,2019 / 2 Comments",
+serif 27px `h3` (group-hover → brand), "Tag: …" line, excerpt, black
+READ MORE anchor `px-[42px]` orange text inverting to `hover:bg-brand
+hover:text-ink-deep` with the inline ArrowRight glyph), static
+**`Pagination.astro`** (`aria-label="Blog pagination"`, Previous /
+1 / 2 / Next white `shadow-sm` pills, page 1 `aria-current="page"` +
+`aria-label="Page 1"`), static **`Sidebar.astro`** (four
+`bg-widget px-[30px] py-12` widgets, each `h2` with the
+`after:w-[20%]` orange underline: Newsletter + the island, Category
+five white rows `(03)…(10)` with `hover:shadow-[0_10px_30px_rgba(153,153,153,0.2)]`,
+Popular Post three 80×80 thumbs + "Admin | Dec 15", Tags eight pill
+links), static **`Footer.astro`** (`bg-black` four columns — serif
+wordmark + About Us + "Learn more", Newsletter column with the island,
+Instagram Feed 3×2 `h-[72px]` thumbs, Follow Us + the static twin —
+over the `© <year> Serif. All rights reserved.` bar with the
+underlined "Component Dock" credit → `https://www.componentdock.com/`)
+plus the static twin **`SocialIcons.astro`** (4 simple-icons paths) —
+and **exactly THREE React islands, FOUR `client:load` mounts: `Header`**
+(white `h-[70px]` bar: serif wordmark → `#top`, centered `lg:flex`
+five-link nav (Home `aria-current="page"` in brand orange), the Pages
+dropdown `aria-haspopup`/`aria-expanded` opening on hover/focus with
+items inverting to the `sky-from → sky-to` gradient and closing when
+pointer/focus leaves, four brand socials + the Search button, sticky
+`scrollY > 100` → `fixed inset-x-0 top-0 shadow-[0_3px_16px_…]`
+(`data-sticky="false"` ships), `lg:hidden` hamburger `aria-controls`
+`serif-mobile-menu` toggling the UNMOUNTING mobile panel whose links
+close it) · **`FeaturedSlider`** (`translateX` track
+`data-slider-track` `duration-500`, 6 cards `w-1/3` 560×420 seeded
+photos, black `bg-coal` label chip + serif `h3` + "2 days ago", 5000
+ms autoplay wrapping `maxIndex = 3`, `bg-arrow` notch prev/next at
+`-left-14`/`-right-14` `lg:flex`, timer cleared on unmount) ·
+**`NewsletterForm`** (`variant="sidebar" | "footer"` — two mounts:
+sidebar `h-[50px]` input `placeholder="Enter email"` + black
+SUBSCRIBE, footer `bg-footer-input` input `placeholder="Enter your
+email"` + orange ArrowRight `aria-label="Subscribe to newsletter"`; on
+submit the form is replaced by "Thanks for subscribing!" — the
+reference only preventDefaults). Tokens `@theme`: brand `#ff9907` +
+full primary 50–900 ramp (NO shared component renders it — `cn` only —
+so every ramp step drops out of the built CSS), ink `#3a414e`,
+ink-deep `#000022`, coal `#222222`, footer-input `#191919`, meta
+`#777777`/`#999999`, cat `#797979`, tag `#555555`, widget `#f9f9ff`,
+arrow `#f5f9fc`, hairline `#ededed`, sky `#4dabff → #62ddff`; **ONE
+Google Fonts link** Lora 400/700 + Source Sans Pro 300/400/600/700
+(`--font-serif`/`--font-sans`); `@source packages/ui` OMITTED (only
+`cn` is imported, vellum/bullion precedent → `:where(.dark` ×0);
+`@custom-variant dark` kept (repo convention); `html {
+scroll-behavior: smooth }` + brand `::selection`; 20 seeded picsum
+refs (**20 unique**, none lazy; the 6 slider images ship as island
+`rel="preload"` links).
+
+**Anchor normalization (documented deviation):** the React reference
+decoratively targets `href="#"` everywhere; per repo precedent every
+decorative internal anchor targets the wrapper `id="top"` (**37 ×
+`#top`** — header wordmark + 5 nav + 4 socials, 4 READ MORE, 4 pager,
+5 category rows + 8 tags, footer wordmark + Learn more + 4 socials)
+plus `#main` (skip link ×1), both ids present ×1; 0 `href="#"`, 0
+`href="/"`, every hash target resolves (the mobile panel and the
+dropdown unmount, so their links ship client-side only). Second: the
+two newsletter forms are islands in otherwise-static shells (the
+reference owns the state in the whole widget/footer components).
+Third: `&#x27;` (not `&#39;`) — Astro escapes text apostrophes to
+`&#x27;`; the curly apostrophes in the excerpt ship raw.
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Serif — Blog`; meta description names the Astro stack; `&amp;` ×1
+(Tours & Travels — the font URL ships unescaped), `&#x27;` ×2 (the
+two featured titles), `&quot;` ×32; `<html lang="en">`; `id="top"` ×1
+
+- `id="main"` ×1; landmarks header ×1 / main ×1 / footer ×1 / nav ×2
+  (island Main + pagination — the mobile panel and dropdown unmount) /
+  section ×3 (hero + slider + recent posts) / article ×10 (6 slides + 4
+  posts) / aside ×1, **h1 ×1** (hero) / h2 ×4 (widgets) / h3 ×18 (hero
+  category + 6 slides + 4 titles + 3 popular + 4 footer) / h4 ×1 (hero
+  date) / h5–h6 ×0, form ×2 / input ×2 / button ×6 (search +
+  hamburger + 2 arrows + 2 submits), `<ul>` ×6 / `</li>` ×31 (5 + 4 +
+  5 + 3 + 8 + 6) / raw `<li` ×41 (31 lis + 10 `<link>` tags share the
+  prefix) / `</p>` ×27 / `<img` ×20 (`alt="` ×20, `alt=""` ×9) / `<svg`
+  ×18 (8 static — 4 read-more arrows + 4 footer brand — + 10 island)
+  with `www.w3.org` ×6 (the island lucide glyphs only — static `.astro`
+  svgs ship no xmlns) / `<script>` ×2 + `<style>` ×1
+  (`astro-island,astro-slot,astro-static-slot{display:contents}`); 0
+  `<script src>` / `<link` ×10 (2 preconnects + font stylesheet +
+  bundled CSS + 6 island image preloads) / `rel="preload"` ×6 /
+  `loading="lazy"` ×0 / `onsubmit` ×0; `localStorage` ×0 /
+  `undefined` ×0; exactly FOUR `<astro-island>` `client="load"` ×4,
+  `props="{}"` ×2 (Header + FeaturedSlider)
+  `{&quot;name&quot;:&quot;Header&quot;}` / `FeaturedSlider` ×1 each /
+  `NewsletterForm` ×2
+  `{&quot;variant&quot;:[0,&quot;sidebar&quot;]}` ×1 +
+  `{&quot;variant&quot;:[0,&quot;footer&quot;]}` ×1,
+  `<!--astro:end-->` ×4, collapsed SSR state
+  (`aria-expanded="false"` ×2 — hamburger + Pages link, `"true"` ×0,
+  `Open menu` ×1 / `Close menu` ×0, `Mobile navigation` ×0,
+  `serif-mobile-menu` ×1 via `aria-controls` but `id="serif-mobile-menu"`
+  ×0 (element unmounted), `Pages submenu` / `>Blog Details<` ×0,
+  `aria-haspopup` ×1, `data-sticky="false"` ×1 / `"true"` ×0,
+  `aria-current="page"` ×2 (island Home + page 1), `translateX(-0%)` ×1,
+  `Previous slides` / `Next slides` ×1 each, `role="status"` /
+  `role="alert"` / `aria-invalid` / `Thanks for subscribing!` ×0,
+  `role="dialog"` / `aria-modal` ×0, `novalidate` ×0, `type="email"` ×2
+- `required` ×2); copy `Serif` ×6 (title + description + 2 wordmarks
+- about text + copyright), `Tours &amp; Travels` ×1, `Amazing Places
+on earth` ×1, `December 12, 2018` ×1, `2 days ago` ×6, `FASHION` ×2,
+  `READ MORE` ×4, `Admin / January 12,2019 / 2 Comments` ×4, `Tag:
+travel, life style, technology, fashion` ×4, `Over yielding` ×4,
+  `>Previous<` / `>Next<` ×1 each, `Stay update with our latest` ×2,
+  `placeholder="Enter email"` / `placeholder="Enter your email"` ×1
+  each, `SUBSCRIBE` ×1, `Subscribe to newsletter` ×1, `(03)` ×1,
+  `Instagram feed image ` ×6, `All rights reserved` ×1, `©
+${new Date().getFullYear()} Serif. All rights reserved.` ×1 / `&copy;`
+  ×0, `Component Dock` ×1; anchors `{#top: 37, #main: 1,
+fonts.googleapis.com: 2, fonts.gstatic.com: 1, font css2 URL: 1, 6
+slider preload hrefs, componentdock: 1}` = 49 total, every hash
+  target id present ×1; the exact **20-entry aria-label profile** in
+  document order (Main navigation, 4 header socials, Search, Open menu,
+  Hero banner, Featured posts, Previous/Next slides, Recent blog posts,
+  Blog pagination, Page 1, Page 2, Subscribe to newsletter, 4 footer
+  socials); 20 unique `picsum.photos/seed/serif-…` refs in document
+  order (hero 1920×550 → slide-1…6 560×420 → post-1…4 800×450 →
+  popular-1…3 100×100 → insta-1…6 100×100), no other image host; fonts
+  `Lora` + `Source+Sans+Pro` in the one stylesheet href; built CSS
+  **22,788 B** carries `--color-brand:#ff9907`, `--color-ink`,
+  `--color-ink-deep`, `--color-coal`, `--color-footer-input`,
+  `--color-meta`/`-light`, `--color-cat`, `--color-tag`,
+  `--color-widget`, `--color-arrow`, `--color-hairline`,
+  `--color-sky-from/to`, `--font-serif:` + `"Lora"`, `--font-sans:` +
+  `"Source Sans Pro"` (assembled `Inter` ×0, `#6366f1` ×0, `#4f46e5`
+  ×0), assembled `--color-primary-500:` / `.bg-primary-600{` /
+  `--color-menu:` ×0 (all dropped — declared but unused), `:where(.dark`
+  ×0 (no `@source packages/ui`), `scroll-behavior` ×1, `::selection`
+  ×1, assembled `animate-` ×0).
+
+**Commits pushed (origin/main):** `d0752ae` claim (both Sensive rows
+`[~]`) → `f29ab97` spec (19-item checklist) → `304f8ca` feat (23 app
+files + `package-lock.json`) → bookkeeping (TEMPLATES two rows `[x]`,
+README status total 2928 · done 559 · wip 0 · todo 2369, spec
+checklist 19/19, PIPELINE iteration 239 + this gates section).
+
+**Top-3 backlog after this run:** 1. Shout → `clamor` (289 + 1811 —
+TWO rows), 2. Stories → `fable` (290 + 506 — TWO rows), 3. Stuff →
+`miscellany` (291 + 507 + 2297 — THREE rows). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still
+blocked by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2027-01-01, iteration 238 — `apps/sojourn`)
 
