@@ -1,0 +1,56 @@
+---
+/**
+ * Recent blog posts — static markup, zero JS: four large posts, each with
+ * the 800×450 seeded photo, the white meta bar overlay, serif title, tag
+ * line, excerpt and the black READ MORE anchor that inverts to orange.
+ */
+import { postImageAlt, postsLabel, readMoreLabel, recentPosts, topAnchor } from '../data'
+---
+
+<section aria-label={postsLabel} class="pb-10">
+  <div class="flex flex-col gap-14">
+    {recentPosts.map((post, index) => (
+      <article class="group">
+        {/* thumb — photo with the white thumb-info meta bar overlay. */}
+        <div class="relative">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/800/450`}
+            alt={postImageAlt(index)}
+            class="w-full object-cover"
+          />
+          <p class="absolute bottom-0 left-0 max-w-[415px] bg-white px-5 py-2.5 text-[15px] text-meta">
+            {post.meta}
+          </p>
+        </div>
+
+        <div class="pt-[30px]">
+          <h3 class="font-serif text-[27px] leading-snug text-ink transition-colors group-hover:text-brand">
+            {post.title}
+          </h3>
+          <p class="mt-2 font-serif text-sm text-tag">Tag: {post.tags}</p>
+          <p class="mt-4 leading-relaxed text-meta">{post.excerpt}</p>
+          {/* READ MORE — black button, orange text; inverts on hover. */}
+          <a
+            href={topAnchor}
+            class="mt-6 inline-flex items-center gap-2 bg-coal px-[42px] py-3 text-[13px] font-medium uppercase text-brand transition-colors hover:bg-brand hover:text-ink-deep"
+          >
+            {readMoreLabel}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

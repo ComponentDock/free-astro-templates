@@ -1,0 +1,42 @@
+---
+/**
+ * Pagination — static markup, zero JS: Previous / 1 / 2 / Next white pills,
+ * page 1 marked current.
+ */
+import { nextPageLabel, pageLabel, paginationLabel, previousPageLabel, topAnchor } from '../data'
+
+const pages = [1, 2]
+---
+
+<nav aria-label={paginationLabel} class="flex justify-center pt-2">
+  <ul class="flex items-center gap-3">
+    <li>
+      <a
+        href={topAnchor}
+        class="inline-block bg-white px-5 py-2.5 font-serif text-sm font-bold text-ink shadow-sm transition-colors hover:bg-coal hover:text-brand"
+      >
+        {previousPageLabel}
+      </a>
+    </li>
+    {pages.map((page) => (
+      <li>
+        <a
+          href={topAnchor}
+          aria-current={page === 1 ? 'page' : undefined}
+          aria-label={pageLabel(page)}
+          class="inline-block bg-white px-5 py-2.5 font-serif text-sm font-bold text-ink shadow-sm transition-colors hover:bg-coal hover:text-brand"
+        >
+          {page}
+        </a>
+      </li>
+    ))}
+    <li>
+      <a
+        href={topAnchor}
+        class="inline-block bg-white px-5 py-2.5 font-serif text-sm font-bold text-ink shadow-sm transition-colors hover:bg-coal hover:text-brand"
+      >
+        {nextPageLabel}
+      </a>
+    </li>
+  </ul>
+</nav>

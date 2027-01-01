@@ -1,0 +1,94 @@
+---
+/**
+ * Sidebar — static markup, zero JS except the mounted NewsletterForm island:
+ * four #f9f9ff widgets, each with the orange-underlined h2 title.
+ */
+import NewsletterForm from './NewsletterForm'
+import {
+  categories,
+  categoryTitle,
+  newsletterTagline,
+  newsletterTitle,
+  popularPostTitle,
+  popularPosts,
+  tags,
+  tagsTitle,
+} from '../data'
+---
+
+<aside class="flex flex-col gap-[30px]">
+  {/* newsletter-widget — the form is the only island in the sidebar. */}
+  <div class="bg-widget px-[30px] py-12">
+    <h2 class="relative pb-3 text-xl font-bold text-ink after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-[20%] after:bg-brand">
+      {newsletterTitle}
+    </h2>
+    <p class="mb-5 mt-5 text-center text-meta">{newsletterTagline}</p>
+    <NewsletterForm variant="sidebar" client:load />
+  </div>
+
+  {/* post-category-widget — five white rows with counts. */}
+  <div class="bg-widget px-[30px] py-12">
+    <h2 class="relative pb-3 text-xl font-bold text-ink after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-[20%] after:bg-brand">
+      {categoryTitle}
+    </h2>
+    <ul class="mt-6 flex flex-col gap-[15px]">
+      {categories.map((category) => (
+        <li>
+          <a
+            href="#top"
+            class="flex items-center justify-between bg-white px-5 py-[13px] text-sm font-light text-cat transition-all hover:shadow-[0_10px_30px_rgba(153,153,153,0.2)] hover:text-brand"
+          >
+            <span>{category.name}</span>
+            <span>({category.count})</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* popular-post-widget — three thumbnail rows. */}
+  <div class="bg-widget px-[30px] py-12">
+    <h2 class="relative pb-3 text-xl font-bold text-ink after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-[20%] after:bg-brand">
+      {popularPostTitle}
+    </h2>
+    <ul class="mt-6 flex flex-col gap-5">
+      {popularPosts.map((post) => (
+        <li class="flex gap-4">
+          <img
+            src={`https://picsum.photos/seed/${post.seed}/100/100`}
+            alt=""
+            class="h-[80px] w-[80px] shrink-0 object-cover"
+          />
+          <div>
+            <p class="text-sm text-meta-light">
+              {post.author} | {post.date}
+            </p>
+            <h3 class="mt-1 font-serif text-base font-bold leading-snug text-ink transition-colors hover:text-brand">
+              {post.title}
+            </h3>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* tag_cloud_widget — pill links (the reference reuses the previous title
+      here; the recreation uses "Tags"). */}
+  <div class="bg-widget px-[30px] py-12">
+    <h2 class="relative pb-3 text-xl font-bold text-ink after:absolute after:bottom-0 after:left-0 after:h-[4px] after:w-[20%] after:bg-brand">
+      {tagsTitle}
+    </h2>
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <li>
+          <a
+            href="#top"
+            class="inline-block border border-transparent bg-white px-[21px] py-[3px] text-sm text-meta transition-colors hover:bg-coal hover:text-brand"
+          >
+            {tag}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</aside>

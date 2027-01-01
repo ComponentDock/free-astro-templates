@@ -1,0 +1,67 @@
+---
+/**
+ * Page shell — Lora + Source Sans Pro via Google Fonts, the static document
+ * title and the single-page composition. THREE React islands ship (four
+ * mounts): the Header (sticky/dropdown/mobile-menu state), the
+ * FeaturedSlider (track/autoplay state) and the NewsletterForm twice
+ * (sidebar + footer subscribe state). The hero, the recent-posts column,
+ * the pagination, the three remaining sidebar widgets and the footer
+ * columns are static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Header from '../components/Header'
+import FeaturedSlider from '../components/FeaturedSlider'
+import Hero from '../components/Hero.astro'
+import RecentPosts from '../components/RecentPosts.astro'
+import Pagination from '../components/Pagination.astro'
+import Sidebar from '../components/Sidebar.astro'
+import Footer from '../components/Footer.astro'
+import { documentTitle, skipLabel } from '../data'
+
+const title = documentTitle
+const description =
+  'Serif — an editorial magazine-style blog template with a sticky header, a full-width hero banner, a featured posts slider, a recent posts column with sidebar widgets, and a black footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="top" class="min-h-screen bg-white font-sans text-ink">
+      <a
+        href="#main"
+        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+      >
+        {skipLabel}
+      </a>
+      <Header client:load />
+      <main id="main">
+        <Hero />
+        <FeaturedSlider client:load />
+        <div class="mx-auto max-w-7xl px-4 pb-24 sm:px-8">
+          <div class="grid gap-14 lg:grid-cols-12">
+            <div class="lg:col-span-8">
+              <RecentPosts />
+              <Pagination />
+            </div>
+            <div class="lg:col-span-4">
+              <Sidebar />
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
