@@ -1,0 +1,15 @@
+---
+/**
+ * Pink intro panel — static 30% column of the featured flex (zero JS):
+ * table-centered white Tenor Sans headline + uppercase sub-line beside
+ * the FeaturedSlider island.
+ */
+import { introHeadline, introSubline } from '../data'
+---
+
+<div class="flex h-[320px] items-center justify-center bg-primary-600 px-8 text-center md:h-[600px] md:w-[30%]">
+  <div>
+    <h1 class="font-serif text-3xl leading-snug text-white md:text-[40px]">{introHeadline}</h1>
+    <p class="mt-4 text-xs uppercase tracking-[2px] text-white/70">{introSubline}</p>
+  </div>
+</div>

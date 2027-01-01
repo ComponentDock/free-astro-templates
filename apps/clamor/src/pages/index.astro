@@ -1,0 +1,57 @@
+---
+/**
+ * Page shell — Tenor Sans + Open Sans via Google Fonts, the static
+ * document title and the single-page composition. THREE React islands
+ * ship: the Header (off-canvas menu open state + search input state),
+ * the FeaturedSlider (active-slide + autoplay state) and the
+ * NewsletterForm (validate + success state). The pink intro panel, the
+ * nine-card blog grid, the Instagram strip and the footer columns are
+ * static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Header from '../components/Header'
+import FeaturedSlider from '../components/FeaturedSlider'
+import IntroPanel from '../components/IntroPanel.astro'
+import BlogGrid from '../components/BlogGrid.astro'
+import InstagramStrip from '../components/InstagramStrip.astro'
+import Footer from '../components/Footer.astro'
+import { documentTitle, skipLabel, sliderLabel } from '../data'
+
+const title = documentTitle
+const description =
+  'Clamor — a personal blog and creative-agency template with a pink intro panel, a five-slide featured carousel, a multi-variant blog card grid, an Instagram strip, a slide-in off-canvas menu, and a white three-column footer, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Open+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-page font-sans text-muted">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+    >
+      {skipLabel}
+    </a>
+    <Header client:load />
+    <main id="main">
+      <section aria-label={sliderLabel} class="flex flex-col md:flex-row">
+        <IntroPanel />
+        <FeaturedSlider client:load />
+      </section>
+      <BlogGrid />
+      <InstagramStrip />
+    </main>
+    <Footer />
+  </body>
+</html>
