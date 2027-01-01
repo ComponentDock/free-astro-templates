@@ -174,7 +174,7 @@ describe('build output (dist/index.html)', () => {
   })
 
   it('renders the footer with copyright, Astro stack and credit', () => {
-    expect(flat).toContain('© 2026 Chroma Studio. All rights reserved.')
+    expect(flat).toContain(`© ${new Date().getFullYear()} Chroma Studio. All rights reserved.`)
     expect(flat).toContain('crafted with Astro and Tailwind CSS')
     expect(flat).toContain('More templates at <a href="https://www.componentdock.com/"')
     expect(flat).toContain('Component Dock')

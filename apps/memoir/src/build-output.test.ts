@@ -257,7 +257,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(text, 'December 2018')).toBe(1) // the source typo is fixed
     expect(count(text, 'Decob14')).toBe(0)
     expect(count(text, 'June 28, 2019')).toBe(2) // post 1 + popular 1
-    expect(count(text, '© 2026 All rights reserved')).toBe(1)
+    expect(count(text, `© ${new Date().getFullYear()} All rights reserved`)).toBe(1)
     expect(count(text, 'by Free Astro Templates')).toBe(1)
     expect(count(text, 'Type a keyword and hit enter')).toBe(0) // a placeholder, not text
 

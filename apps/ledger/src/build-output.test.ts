@@ -195,7 +195,7 @@ describe('build output (dist/index.html)', () => {
 
   it('renders the footer with its credit and the newsletter island', () => {
     expect(count(html, 'aria-label="love"')).toBe(1)
-    expect(html).toContain('© 2026 All rights reserved')
+    expect(html).toContain(`© ${new Date().getFullYear()} All rights reserved`)
     expect(text).toContain('made with by Component Dock')
     expect(count(html, '>Component Dock<')).toBe(1)
     expect(count(html, 'href="https://www.componentdock.com/"')).toBe(1)

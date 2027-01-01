@@ -183,7 +183,9 @@ describe('build output (dist/index.html)', () => {
     expect(count(flat, '78/A, Green lane, Kings road, NYC-1989')).toBe(1)
     expect(count(flat, 'finlone@gmail.com')).toBe(1)
     expect(count(flat, '+10 (87) 728 2870')).toBe(1)
-    expect(count(flat, 'Copyright © 2026 All rights reserved | Snip')).toBe(1)
+    expect(count(flat, `Copyright © ${new Date().getFullYear()} All rights reserved | Snip`)).toBe(
+      1,
+    )
     expect(count(flat, '© ')).toBe(1)
     // Footer social roundels (inline brand paths, aria-labelled) → #contact.
     expect(

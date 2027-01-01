@@ -296,7 +296,9 @@ describe('build output (dist/index.html)', () => {
     expect(
       count(flat, 'Join 2,000+ developers already on the waitlist. No credit card required.'),
     ).toBe(1)
-    expect(count(tight, '>© 2026 Blastoff. All rights reserved.</p>')).toBe(1)
+    expect(count(tight, `>© ${new Date().getFullYear()} Blastoff. All rights reserved.</p>`)).toBe(
+      1,
+    )
     expect(count(tight, '>Privacy Policy</a>')).toBe(1)
     expect(count(tight, '>Terms of Service</a>')).toBe(1)
     expect(count(tight, '>Style Guide</a>')).toBe(1)

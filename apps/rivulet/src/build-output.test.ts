@@ -140,7 +140,9 @@ describe('build output (dist/index.html)', () => {
     expect(count(html, 'bg-footer')).toBe(1)
     expect(count(html, 'h-14 w-14 border-[10px] border-white')).toBe(1)
     expect(count(html, 'bg-sky-500')).toBe(2) // header island + footer droplet
-    expect(html).toContain('© 2026 All rights reserved | This template is made with <svg')
+    expect(html).toContain(
+      `© ${new Date().getFullYear()} All rights reserved | This template is made with <svg`,
+    )
     expect(html).toContain('</svg> by <a href="https://www.componentdock.com/"')
     expect(count(html, '>Component Dock<')).toBe(1)
     expect(count(html, 'target="_blank"')).toBe(1)

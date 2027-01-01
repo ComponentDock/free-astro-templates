@@ -140,7 +140,9 @@ describe('build output (dist/index.html)', () => {
     // The NewsletterForm island SSRs its field and submit button.
     expect(flat).toContain('id="newsletter-email"')
     expect(flat).toContain('>Send</button>')
-    expect(flat).toContain('Copyright © 2026 WordpressApp. All rights reserved.')
+    expect(flat).toContain(
+      `Copyright © ${new Date().getFullYear()} WordpressApp. All rights reserved.`,
+    )
     expect(flat).toContain('More templates at <a href="https://www.componentdock.com/"')
     expect(flat).toContain('Component Dock')
     // The three brand socials render once each (footer only).

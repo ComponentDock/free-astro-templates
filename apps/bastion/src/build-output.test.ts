@@ -262,7 +262,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(tight, '>Contact Us</h2>')).toBe(1)
     expect(count(flat, 'href="mailto:hello@bastion.studio"')).toBe(1)
     expect(flat, 'Have a project in mind').toContain('Have a project in mind')
-    expect(count(tight, '>© 2026 Bastion. All rights reserved.</')).toBe(1)
+    expect(count(tight, `>© ${new Date().getFullYear()} Bastion. All rights reserved.</`)).toBe(1)
     // Copyright bar + Component Dock credit.
     expect(count(tight, '>Component Dock</a>')).toBe(1)
     expect(count(flat, 'href="https://www.componentdock.com/"')).toBe(1)

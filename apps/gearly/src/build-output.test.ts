@@ -209,7 +209,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(html, 'aria-label="GitHub"')).toBe(1)
     expect(count(html, 'aria-label="X"')).toBe(1)
     expect(count(html, 'aria-label="LinkedIn"')).toBe(1)
-    expect(flat).toContain('Copyright © 2026 All rights reserved | Gearly')
+    expect(flat).toContain(`Copyright © ${new Date().getFullYear()} All rights reserved | Gearly`)
     // The credit keeps the reference's single space before the anchor.
     expect(count(flat, 'More templates at <a href="https://www.componentdock.com/"')).toBe(1)
     expect(count(flat, 'Component Dock')).toBe(1)

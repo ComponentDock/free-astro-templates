@@ -233,7 +233,7 @@ describe('build output (dist/index.html)', () => {
       'Gallery',
       'See the latest photos',
       '203 Fake St. Mountain View',
-      '© 2026 Shanti', // the copyright precedes the credit strip
+      `© ${new Date().getFullYear()} Shanti`, // the copyright precedes the credit strip
       'Component Dock',
     ]
     // Document order, measured in the tag-stripped body text.
@@ -352,7 +352,7 @@ describe('build output (dist/index.html)', () => {
     expect(
       count(
         text,
-        '© 2026 Shanti — a free Astro template from the free-astro-templates collection.',
+        `© ${new Date().getFullYear()} Shanti — a free Astro template from the free-astro-templates collection.`,
       ),
     ).toBe(1)
 

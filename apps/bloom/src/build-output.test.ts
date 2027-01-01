@@ -219,7 +219,9 @@ describe('build output (dist/index.html)', () => {
     for (const service of ['Body Care', 'Massage', 'Hydrotherapy', 'Yoga', 'Sauna', 'Aquazone']) {
       expect(count(body, service)).toBe(1)
     }
-    expect(count(flat, 'Copyright © 2026 All rights reserved | Bloom')).toBe(1)
+    expect(count(flat, `Copyright © ${new Date().getFullYear()} All rights reserved | Bloom`)).toBe(
+      1,
+    )
     // Anchor map (measured): navbar wordmark + navbar Home + footer wordmark
     // → #home (3); navbar About → #about (1); navbar Experts → #experts (1);
     // navbar Work → #work (1); navbar Contact + footer socials ×3 → #contact

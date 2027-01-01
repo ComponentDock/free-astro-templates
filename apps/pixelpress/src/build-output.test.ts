@@ -172,7 +172,9 @@ describe('build output (dist/index.html)', () => {
     expect(count(html, 'componentdock.com')).toBe(1)
     expect(count(html, '>Component Dock<')).toBe(1)
     expect(html).toContain('More templates at <a')
-    expect(count(html, 'Copyright © 2026 Pixelpress — Game news template')).toBe(1)
+    expect(
+      count(html, `Copyright © ${new Date().getFullYear()} Pixelpress — Game news template`),
+    ).toBe(1)
   })
 
   it('carries the exact aria-label profile', () => {

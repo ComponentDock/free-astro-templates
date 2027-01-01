@@ -160,7 +160,7 @@ describe('build output (dist/index.html)', () => {
       'About', // footer
       'Latest Posts',
       'office@youremail.com',
-      '© 2026', // year resolved at build time
+      `© ${new Date().getFullYear()}`, // year resolved at build time
       'Component Dock',
     ]
     const positions = markers.map((marker) => text.indexOf(marker))
@@ -242,7 +242,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(text, 'Oct 10, 2018')).toBe(1)
     expect(count(text, 'Your Company Ltd')).toBe(1)
     expect(count(text, 'office@youremail.com')).toBe(1)
-    expect(count(text, '© 2026')).toBe(1) // year resolved at build time
+    expect(count(text, `© ${new Date().getFullYear()}`)).toBe(1) // year resolved at build time
     expect(count(text, 'Free Astro Template')).toBe(1)
     // Product prices: six latest + the eight server-rendered top sellers.
     expect(count(text, '$35.00')).toBe(2)

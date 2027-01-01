@@ -171,7 +171,7 @@ describe('build output (dist/index.html)', () => {
       '10000+',
       'We want you to express yourself',
       'Subscribe to our Newsletter',
-      'Copyright © 2026 Couture. All rights reserved.',
+      `Copyright © ${new Date().getFullYear()} Couture. All rights reserved.`,
       'More templates at',
     ]
     // Document order, measured in the tag-stripped body text (the intro

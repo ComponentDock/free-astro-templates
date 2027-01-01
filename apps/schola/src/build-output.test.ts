@@ -415,7 +415,7 @@ describe('build output (dist/index.html)', () => {
     ]) {
       expect(count(flat, link)).toBe(1)
     }
-    expect(count(tight, '>© 2026 Schola. All rights reserved.</')).toBe(1)
+    expect(count(tight, `>© ${new Date().getFullYear()} Schola. All rights reserved.</`)).toBe(1)
     // Copyright bar + Component Dock credit.
     expect(count(tight, '>Component Dock</a>')).toBe(1)
     expect(count(flat, 'href="https://www.componentdock.com/"')).toBe(1)

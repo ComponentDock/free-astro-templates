@@ -189,7 +189,7 @@ describe('build output (dist/index.html)', () => {
 
   it('renders the footer with its credit and legal links', () => {
     expect(count(html, 'pt-[70px]')).toBe(1)
-    expect(html).toContain('Copyright © 2026 All rights reserved')
+    expect(html).toContain(`Copyright © ${new Date().getFullYear()} All rights reserved`)
     expect(text).toContain('made with by Component Dock')
     expect(count(html, '>Component Dock<')).toBe(1)
     expect(count(html, 'href="https://www.componentdock.com/"')).toBe(1)
@@ -214,7 +214,7 @@ describe('build output (dist/index.html)', () => {
       'Slow mornings start the day right',
       'A river walk in the early light',
       'The orchard at golden hour',
-      'Copyright © 2026',
+      `Copyright © ${new Date().getFullYear()}`,
       'Component Dock',
       'Terms &amp; Conditions',
     ]

@@ -143,7 +143,7 @@ describe('build output (dist/index.html)', () => {
       'How to Find Us',
       'Navigation',
       'Newsletter',
-      '© 2026 Amber Barber Shop',
+      `© ${new Date().getFullYear()} Amber Barber Shop`,
     ]
     const positions = markers.map((marker) => body.indexOf(marker))
     expect(positions.every((position) => position >= 0)).toBe(true)
@@ -238,7 +238,9 @@ describe('build output (dist/index.html)', () => {
     expect(count(flat, 'Your Email Address')).toBe(1)
     expect(count(flat, '>Subscribe<')).toBe(1)
     expect(count(body, '+10 367 267 2678')).toBe(1)
-    expect(count(flat, '© 2026 Amber Barber Shop. All rights reserved.')).toBe(1)
+    expect(
+      count(flat, `© ${new Date().getFullYear()} Amber Barber Shop. All rights reserved.`),
+    ).toBe(1)
     for (const social of ['GitHub', 'X', 'LinkedIn']) {
       expect(count(flat, `aria-label="${social}"`)).toBe(1)
     }

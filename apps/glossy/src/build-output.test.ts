@@ -193,7 +193,7 @@ describe('build output (dist/index.html)', () => {
     }
     expect(count(html, 'Won’t greater earth')).toBe(1)
     // Bottom bar: © line with the brand heart + the Component Dock credit.
-    expect(count(html, '© 2026')).toBe(1)
+    expect(count(html, `© ${new Date().getFullYear()}`)).toBe(1)
     expect(count(html, 'All rights reserved | This template is made with')).toBe(1)
     expect(count(html, 'made with')).toBe(1)
     expect(text).toContain('made with by Component Dock')
@@ -227,7 +227,7 @@ describe('build output (dist/index.html)', () => {
       'hello@glossy.example',
       'WHMCS-bridge',
       'Your Email Address',
-      '© 2026',
+      `© ${new Date().getFullYear()}`,
       'Component Dock',
     ]
     let previous = -1

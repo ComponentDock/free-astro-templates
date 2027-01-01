@@ -262,7 +262,9 @@ describe('build output (dist/index.html)', () => {
     expect(count(flat, 'Your Email Address')).toBe(1)
     expect(count(flat, '>Subscribe<')).toBe(1)
     expect(count(flat, 'aria-label="Subscribe"')).toBe(0) // bare button, as in the reference
-    expect(count(flat, 'Copyright © 2026 All rights reserved | Stylely')).toBe(1)
+    expect(
+      count(flat, `Copyright © ${new Date().getFullYear()} All rights reserved | Stylely`),
+    ).toBe(1)
     expect(count(flat, '© ')).toBe(1)
     // Footer social roundels (inline brand paths, aria-labelled) → #contact.
     expect(

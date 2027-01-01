@@ -289,7 +289,9 @@ describe('build output (dist/index.html)', () => {
       expect(count(tight, heading)).toBe(1)
     }
     expect(count(flat, 'We use cookies to improve your experience on our site.')).toBe(1)
-    expect(count(tight, '>© 2026 Coursely. All rights reserved.</p>')).toBe(1)
+    expect(count(tight, `>© ${new Date().getFullYear()} Coursely. All rights reserved.</p>`)).toBe(
+      1,
+    )
     // Brand chrome: navbar island + footer home links.
     expect(count(html, 'aria-label="Coursely home"')).toBe(2)
     // Provenance: the source site's name/slug never ship — and never

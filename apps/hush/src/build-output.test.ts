@@ -238,7 +238,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(flat, 'welcome@hushretreat.org')).toBe(1)
     expect(count(flat, '(555) 234-5678')).toBe(1)
     expect(count(flat, '1247 Monastery Road')).toBe(1)
-    expect(count(flat, '© 2026 Hush Retreat. All rights reserved.')).toBe(1)
+    expect(count(flat, `© ${new Date().getFullYear()} Hush Retreat. All rights reserved.`)).toBe(1)
     expect(count(flat, 'More templates at')).toBe(1)
     // The credit keeps its authored inline space (Astro trims newline-only
     // whitespace between tags — see the sentient iteration's disclosure).

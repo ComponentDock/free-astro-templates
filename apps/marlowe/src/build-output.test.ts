@@ -176,7 +176,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(html, 'border-white/15')).toBe(12) // 11 tag pills + the newsletter input
     expect(count(html, 'border-white/10')).toBe(5) // the five footer category rules
     expect(count(html, 'placeholder-white/40')).toBe(1)
-    expect(html).toContain('Copyright © 2026 All rights reserved')
+    expect(html).toContain(`Copyright © ${new Date().getFullYear()} All rights reserved`)
     expect(text).toContain('made with by Component Dock')
     expect(count(html, '>Component Dock<')).toBe(1)
     expect(count(html, 'href="https://www.componentdock.com/"')).toBe(1)
@@ -200,7 +200,7 @@ describe('build output (dist/index.html)', () => {
       '21.2K Followers',
       'Popular Posts',
       'Instagram',
-      'Copyright © 2026',
+      `Copyright © ${new Date().getFullYear()}`,
       'Component Dock',
     ]
     let previous = -1

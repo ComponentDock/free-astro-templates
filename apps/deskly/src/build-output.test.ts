@@ -221,7 +221,7 @@ describe('build output (dist/index.html)', () => {
       'What Our Members Say',
       'Frequently Asked Questions',
       'See It for Yourself',
-      '© 2026 Deskly. All rights reserved.',
+      `© ${new Date().getFullYear()} Deskly. All rights reserved.`,
     ]
     const positions = markers.map((marker) => flat.indexOf(marker))
     expect(positions.every((position) => position >= 0)).toBe(true)

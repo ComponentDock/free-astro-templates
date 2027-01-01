@@ -160,7 +160,7 @@ describe('build output (dist/index.html)', () => {
       'See the latest photos', // gallery h2
       'Popular Links', // footer column
       'info@yourdomain.com', // contact row
-      '© 2026', // year resolved at build time
+      `© ${new Date().getFullYear()}`, // year resolved at build time
       'Component Dock',
     ]
     const positions = markers.map((marker) => text.indexOf(marker))
@@ -272,7 +272,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(text, '203 Fake St. Mountain View, San Francisco, California, USA')).toBe(1)
     expect(count(text, '+2 392 3929 210')).toBe(1)
     expect(count(text, 'info@yourdomain.com')).toBe(1)
-    expect(count(text, '© 2026')).toBe(1) // year resolved at build time
+    expect(count(text, `© ${new Date().getFullYear()}`)).toBe(1) // year resolved at build time
     expect(count(text, 'Free Astro Template')).toBe(1)
     // Pricing figures (dollar amounts).
     expect(count(text, '449')).toBe(1)

@@ -280,7 +280,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(flat, 'Mon–Fri: 9am–8pm')).toBe(1)
     expect(count(flat, 'Beverly Hills, CA 90210')).toBe(1)
     expect(count(flat, 'Stay Updated')).toBe(1)
-    expect(count(flat, '© 2026 Sooth Spa. All rights reserved.')).toBe(1)
+    expect(count(flat, `© ${new Date().getFullYear()} Sooth Spa. All rights reserved.`)).toBe(1)
     expect(count(flat, 'Privacy Policy')).toBe(1)
     expect(count(flat, 'Terms of Service')).toBe(1)
     expect(count(flat, 'Style Guide')).toBe(1)

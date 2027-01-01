@@ -192,7 +192,7 @@ describe('build output (dist/index.html)', () => {
       'What Customers Saying', // testimony h2 (island)
       'Recent From Blog', // blog h2
       'Have a Questions?', // footer column
-      '© 2026', // year resolved at build time
+      `© ${new Date().getFullYear()}`, // year resolved at build time
       'Component Dock', // marketplace credit
     ]
     const positions = markers.map((marker) => text.indexOf(marker))
@@ -312,7 +312,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(text, '203 Fake St. Mountain View')).toBe(1)
 
     // © bar + credit.
-    expect(count(text, '© 2026')).toBe(1)
+    expect(count(text, `© ${new Date().getFullYear()}`)).toBe(1)
     expect(count(text, 'Free Astro Template')).toBe(1)
     expect(count(text, 'Component Dock')).toBe(1)
 

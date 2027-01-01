@@ -200,7 +200,7 @@ describe('build output (dist/index.html)', () => {
       'Samantha Smith',
       'Contact us',
       'text-tagline">Model Agency', // the footer tagline (the title also names the template)
-      '© 2026 Allure — Free Astro Template',
+      `© ${new Date().getFullYear()} Allure — Free Astro Template`,
       'More templates at',
     ]
     let previous = -1
@@ -251,7 +251,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(text, 'Contact us')).toBe(1)
     expect(count(text, 'Send Message')).toBe(1)
     expect(count(text, 'Model Agency')).toBe(1)
-    expect(count(text, '© 2026 Allure — Free Astro Template')).toBe(1)
+    expect(count(text, `© ${new Date().getFullYear()} Allure — Free Astro Template`)).toBe(1)
     expect(count(text, '+34 5667 77833')).toBe(4)
     expect(count(text, '1095 Lodgeville Road')).toBe(1)
     expect(count(html, '>1.79m / 5&#x27;10&quot;<')).toBe(1) // the Height stat value

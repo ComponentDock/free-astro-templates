@@ -139,7 +139,7 @@ describe('build output (dist/index.html)', () => {
       '203 Fake St. Mountain View, San Francisco, California, USA',
       '+2 392 3929 210',
       'info@yourdomain.com',
-      '© 2026', // year resolved at build time
+      `© ${new Date().getFullYear()}`, // year resolved at build time
       'Component Dock',
     ]
     const positions = markers.map((marker) => text.indexOf(marker))
@@ -205,7 +205,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(text, 'July 12, 2018')).toBe(2)
     expect(count(text, 'Admin')).toBe(2)
     expect(count(text, '19')).toBe(2)
-    expect(count(text, '© 2026')).toBe(1) // year resolved at build time
+    expect(count(text, `© ${new Date().getFullYear()}`)).toBe(1) // year resolved at build time
     expect(count(text, 'Free Astro Template')).toBe(1)
     expect(count(text, 'Component Dock')).toBe(1)
     // Anchor map (measured): header logo + overlay Home + five footer site

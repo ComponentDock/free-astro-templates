@@ -161,7 +161,7 @@ describe('build output (dist/index.html)', () => {
       'Information', // footer
       'Have a Questions?',
       'info@yourdomain.com',
-      '© 2026', // year resolved at build time
+      `© ${new Date().getFullYear()}`, // year resolved at build time
       'Component Dock',
     ]
     const positions = markers.map((marker) => text.indexOf(marker))
@@ -236,7 +236,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(text, '$34.50')).toBe(1)
     expect(count(text, '$54.50')).toBe(1)
     expect(count(text, '$89.50')).toBe(1)
-    expect(count(text, '© 2026')).toBe(1) // year resolved at build time
+    expect(count(text, `© ${new Date().getFullYear()}`)).toBe(1) // year resolved at build time
     expect(count(text, 'Free Astro Template')).toBe(1)
     expect(count(text, 'Jeff Nucci')).toBe(1)
     expect(count(text, '203 Fake St. Mountain View')).toBe(1)

@@ -327,7 +327,7 @@ describe('build output (dist/index.html)', () => {
     // Component Dock credit — with its space intact.
     expect(count(html, 'More templates at <a href="https://www.componentdock.com/"')).toBe(1)
     expect(count(html, 'at<a')).toBe(0)
-    expect(count(text, '© 2026 Wedlock. All rights reserved.')).toBe(1)
+    expect(count(text, `© ${new Date().getFullYear()} Wedlock. All rights reserved.`)).toBe(1)
 
     // Every external https host the document references.
     const hosts = [...html.matchAll(/(?:href|src)="https:\/\/([^/"]+)/g)].map((m) => m[1])

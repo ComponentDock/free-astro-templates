@@ -152,7 +152,7 @@ describe('build output (dist/index.html)', () => {
       'Paris Fashion Week', // first post title
       'Useful Links', // footer column
       '1180 Fashion Avenue', // contact block
-      '© 2026', // year resolved at build time
+      `© ${new Date().getFullYear()}`, // year resolved at build time
       'Component Dock', // marketplace credit
     ]
     const positions = markers.map((marker) => text.indexOf(marker))
@@ -210,7 +210,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(text, 'Simple Blog Post')).toBe(2)
     expect(count(text, 'Useful Links')).toBe(1)
     expect(count(text, 'Component Dock')).toBe(1)
-    expect(count(text, '© 2026')).toBe(1)
+    expect(count(text, `© ${new Date().getFullYear()}`)).toBe(1)
     expect(count(text, 'Skip to main content')).toBe(1)
     // Blog card tag row + the three split "20 / Jan" date badges (the
     // footer's "20 January 2019" recent-post dates are the only other

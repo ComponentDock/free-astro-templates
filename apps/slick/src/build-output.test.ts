@@ -188,7 +188,9 @@ describe('build output (dist/index.html)', () => {
     expect(count(flat, 'contact@slickbarber.com')).toBe(1)
     expect(count(flat, 'Monday — Friday')).toBe(1)
     expect(count(flat, '9am — 6pm')).toBe(1)
-    expect(count(flat, 'Copyright © 2026 All rights reserved | Slick')).toBe(1)
+    expect(count(flat, `Copyright © ${new Date().getFullYear()} All rights reserved | Slick`)).toBe(
+      1,
+    )
     expect(count(flat, '© ')).toBe(1)
     // Footer social roundels (inline brand paths, aria-labelled) → #contact.
     expect(

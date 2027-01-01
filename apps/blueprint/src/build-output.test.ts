@@ -196,7 +196,7 @@ describe('build output (dist/index.html)', () => {
     expect(flat).toContain('<circle cx="12" cy="10" r="3">')
     expect(flat).toContain('d="M13.832 16.568a1 1 0 0 0 1.213-.303')
     expect(flat).toContain('x="2" y="4" width="20" height="16" rx="2"')
-    expect(flat).toContain('© 2026 Blueprint. All rights reserved.')
+    expect(flat).toContain(`© ${new Date().getFullYear()} Blueprint. All rights reserved.`)
     expect(flat).toContain('More templates at <a href="https://www.componentdock.com/"')
     expect(flat).toContain('Component Dock')
   })

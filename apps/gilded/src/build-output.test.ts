@@ -212,7 +212,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(text, 'Hair Salon')).toBe(3) // hero line + about h2 + © bar
     expect(count(text, 'Book Now')).toBe(2) // navbar pill + CTA band
     expect(count(text, 'Book An Appointment')).toBe(1)
-    expect(count(text, '© 2026')).toBe(1) // year resolved at build time
+    expect(count(text, `© ${new Date().getFullYear()}`)).toBe(1) // year resolved at build time
     expect(count(text, "You're")).toBe(1) // raw apostrophe, unescaped
     for (const name of ['Mila Hartley', 'Teigan Duran', 'Tanya Ramsay', 'Donna Carr']) {
       expect(count(text, name)).toBe(1)

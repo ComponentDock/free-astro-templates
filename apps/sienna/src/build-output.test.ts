@@ -224,7 +224,9 @@ describe('build output (dist/index.html)', () => {
     expect(count(body, '659, Rocky beach bullevard')).toBe(1)
     expect(count(body, '+44 6532 986 652')).toBe(1)
     expect(count(body, 'contact@siennabarber.com')).toBe(1)
-    expect(count(flat, 'Copyright © 2026 All rights reserved | Sienna')).toBe(1)
+    expect(
+      count(flat, `Copyright © ${new Date().getFullYear()} All rights reserved | Sienna`),
+    ).toBe(1)
     for (const feature of [
       'Best Place',
       'Best Equipment',

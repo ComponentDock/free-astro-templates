@@ -217,7 +217,7 @@ describe('build output (dist/index.html)', () => {
       'Our Leaders',
       'What Students Say',
       "Don't Miss Out",
-      '© 2026 Ignite Youth. All rights reserved.',
+      `© ${new Date().getFullYear()} Ignite Youth. All rights reserved.`,
     ]
     const positions = markers.map((marker) => flat.indexOf(marker))
     expect(positions.every((position) => position >= 0)).toBe(true)

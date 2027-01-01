@@ -180,7 +180,7 @@ describe('build output (dist/index.html)', () => {
     expect(flat).toContain('>Terms</a>')
     expect(flat).toContain('>Contact Us</a>')
     expect(flat).toContain('id="newsletter-email"')
-    expect(flat).toContain('Copyright © 2026 Boost. All rights reserved.')
+    expect(flat).toContain(`Copyright © ${new Date().getFullYear()} Boost. All rights reserved.`)
     expect(flat).toContain('More templates at <a href="https://www.componentdock.com/"')
     expect(flat).toContain('Component Dock')
     // The four brand socials render once each (footer only).

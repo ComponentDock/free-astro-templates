@@ -346,7 +346,7 @@ describe('build output (dist/index.html)', () => {
     expect(count(flat, '“')).toBe(1)
     expect(count(flat, '”')).toBe(1)
     expect(count(html, '&copy;')).toBe(0) // the © ships as a raw character
-    expect(flat).toContain('© 2026 Lustre. All rights reserved.')
+    expect(flat).toContain(`© ${new Date().getFullYear()} Lustre. All rights reserved.`)
   })
 
   it('compiles the reference palette into the built stylesheet', () => {

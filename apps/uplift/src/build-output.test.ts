@@ -248,7 +248,9 @@ describe('build output (dist/index.html)', () => {
     // Newsletter + footer copy.
     expect(count(flat, 'Thanks for subscribing')).toBe(0)
     expect(count(flat, 'Get stories of impact in your inbox, once a month.')).toBe(1)
-    expect(count(flat, '© 2026 Uplift Foundation. All rights reserved.')).toBe(1)
+    expect(
+      count(flat, `© ${new Date().getFullYear()} Uplift Foundation. All rights reserved.`),
+    ).toBe(1)
     expect(count(flat, 'We use cookies to improve your experience on our site.')).toBe(1)
     expect(count(flat, 'More templates at <a')).toBe(1)
     expect(count(flat, 'More templates at<a')).toBe(0)
