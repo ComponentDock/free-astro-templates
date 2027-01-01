@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 234 (2026-12-31). Iteration 0 = bootstrap (reference port
+- **Iteration:** 240 (2027-01-01). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -121,18 +121,19 @@
   `apps/sonder`; iteration 234 =
   `apps/lantern`; iteration 235 = `apps/vellum`; iteration 236 =
   `apps/rekindle`; iteration 237 = `apps/odyssey`; iteration 238 =
-  `apps/sojourn`; iteration 239 = `apps/serif`.
-- **Current template:** `apps/serif` — DONE and marked `[x]` in
-  TEMPLATES.md (Sensive — TWO rows, lines 288 + 2295, ROW-MULTI ×2,
-  one demo URL `componentdock-demo-serif.surge.sh`, both flipped
+  `apps/sojourn`; iteration 239 = `apps/serif`; iteration 240 =
+  `apps/clamor`.
+- **Current template:** `apps/clamor` — DONE and marked `[x]` in
+  TEMPLATES.md (Shout — TWO rows, lines 289 + 1811, ROW-MULTI ×2,
+  one demo URL `componentdock-demo-clamor.surge.sh`, both flipped
   together).
-- **Next up (first `- [ ]`s):** 1. **Shout** →
-  `clamor` (componentdock-demo-clamor.surge.sh; lines 289 + 1811 —
-  ROW-MULTI ×2), 2. **Stories** →
+- **Next up (first `- [ ]`s):** 1. **Stories** →
   `fable` (componentdock-demo-fable.surge.sh; lines 290 + 506 —
-  ROW-MULTI ×2), 3. **Stuff** →
+  ROW-MULTI ×2), 2. **Stuff** →
   `miscellany` (componentdock-demo-miscellany.surge.sh; lines 291 +
-  507 + 2297 — ROW-MULTI ×3)
+  507 + 2297 — ROW-MULTI ×3), 3. **Sunzine** →
+  `aperture` (componentdock-demo-aperture.surge.sh; lines 292 +
+  1888 + 2559 + 2653 — ROW-MULTI ×4)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -140,6 +141,80 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-01, iteration 240 — `apps/clamor`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process, **GATE_EXIT=0**, **14:34:43 → 15:51:31 = 76.8
+min** (vitest `Start 15:40:31`, `Duration 659.52s`) on the final
+formatted tree, **ONE green attempt** — no gate failure this run
+(Prettier `--write apps/clamor openspec/specs/template-clamor` +
+scoped re-run all ran BEFORE the gate; the only post-gate edits are
+markdown — TEMPLATES/README/this file — and no gate step reads them).
+
+- `npm run check` (astro check across **241** app workspaces):
+  **exit 0** — the chain reached `lint`. The gate's per-workspace
+  stdout was captured through `tail -60`, so the aggregate Result
+  count was not retained this run; the clamor scope was re-measured
+  standalone after the gate: `Result (22 files): 0 errors / 0
+warnings / 0 hints`.
+- `npx eslint .`: **exit 0** (chain reached `build`); re-run
+  standalone after the gate → `ESLINT_EXIT=0`, 0 errors.
+- `npm run build`: exit 0, **241 apps built** (241 `dist/index.html`
+  present, counted); clamor `dist/index.html` **37,627 B** md5
+  `1b6d856aaa459b89f1c08733cd1b6b30`, CSS `index.ClfO-zDn.css`
+  **22,083 B** md5 `911402c4fe2e91202375927cbe697e30` — the gate
+  build is the exact export `vitest` asserted against (the test ran
+  15:40:31, after the last build finished 15:40:30).
+- `npx vitest run`: **1060 files, 5517/5517 passed**, coverage
+  **100%** — 12826/12826 stmts, 5128/5128 branches, 5180/5180 funcs,
+  11837/11837 lines, **916 files fully covered**, "No files with
+  missing coverage", 1 empty file skipped; clamor scoped: **7 files,
+  37/37** (data 14 + build-output 9 + OffCanvasMenu 5 +
+  FeaturedSlider 3 + Header 2 + NewsletterForm 2 + SocialIcons 2).
+- Extras: `npx openspec validate --specs` **241 passed / 0 failed** ·
+  prettier clean (app + spec) · provenance grep (`colorlib` +
+  `shout`, case-insensitive, contents AND filenames under
+  `apps/clamor`) **exit 1 = no matches** · the build-output test's
+  own runtime-assembled sweep green · `git status --short` clean,
+  `HEAD == origin/main`.
+
+**Template (iteration 240):** `apps/clamor` ← ColorLib "Shout"
+(lines 289 + 1811 — TWO rows, ROW-MULTI ×2, one demo URL
+`componentdock-demo-clamor.surge.sh`) ← React reference
+`free-react-templates/apps/clamor`. Spec-first:
+`openspec/specs/template-clamor/spec.md` committed alone (`e54b232`,
+**9 requirements / 17 scenarios / 14-item checklist**), checklist
+14/14. TDD red: `npx vitest run apps/clamor --coverage.enabled=false`
+→ **6 test files failed** (unresolved island/data imports), then
+green. THREE islands / THREE `client:load` mounts: `Header`
+(off-canvas open state + search input; panel UNMOUNTS while closed,
+`aria-controls` target absent), `FeaturedSlider` (5-slide opacity
+crossfade `data-active`, 5000 ms autoplay, prev/next chevrons wrap),
+`NewsletterForm` (`role="alert"` error → `role="status"` success
+replacing the form). Static `.astro`: IntroPanel (30% pink panel),
+BlogGrid + BlogCard (image/video/quote/audio/gallery), InstagramStrip,
+Footer (3 columns + copyright + Component Dock credit), SocialIcons
+twin. Tokens `@theme`: brand `#ff63b5` + ramp (600 `#ff63b5`, 700
+`#ff7dc1`), ink `#000`, page whitesmoke, surface `#fafafa`; ONE
+Google Fonts link (Tenor Sans + Open Sans); 26 img / 31
+`picsum.photos/seed/` refs (26 src + 5 island preloads), 18 `href="#"`
+(logo + 9 Read More + 4 footer socials + 4 latest titles — same as
+the React reference), provenance sweeps 0 `colorlib` / 0 `shout`.
+
+- **Self-traps (iteration 240):** (1) the installed React types
+  DEPRECATE `FormEvent` — `astro check` reported 4 hints; switched
+  both form handlers to `SubmitEvent` (repo archon/appmint pattern)
+  → 0/0/0. (2) lucide components rendered from `.astro` must take
+  `className`, not `class` — probed `react-dom/server` in scratch:
+  `class` renders but logs "Invalid DOM property" warnings; all four
+  BlogCard glyphs switched. (3) the provenance sweep lowercases file
+  contents but the assembled source-template word is mixed-case —
+  compare `.toLowerCase()` on BOTH sides or the sweep silently passes.
+  (4) needle census measured BEFORE Prettier; re-ran the scoped
+  tests against the post-prettier rebuild before launching the gate —
+  every needle count held (export 37,620 B pre-prettier → 37,627 B
+  at the gate; no counted needle changed).
 
 ## Last gates (measured 2027-01-01, iteration 239 — `apps/serif`)
 
