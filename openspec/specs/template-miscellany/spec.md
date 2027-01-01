@@ -40,7 +40,7 @@ required.
     bg.
   - Hero meta icon accent: **#F7AF1D** (yellow).
   - Body text: **#666666** on **#fff**; `font-family: "Roboto", Arial,
-    sans-serif`, weight 300, font-size 16px, line-height 2.
+sans-serif`, weight 300, font-size 16px, line-height 2.
   - Headings: **#000**, weight 400 (h1/h2/h3). Nav logo: 24px, weight
     700, uppercase. Section headings: 16px, uppercase, letter-spacing
     2px, weight 700. Blog card title: 28px, weight 700, black link.
@@ -257,21 +257,21 @@ Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes
-- [ ] `npx astro check` clean inside `apps/miscellany`
-- [ ] `npx eslint .` reports 0 errors
-- [ ] `npx vitest run` all green with 100% lines/functions/branches/statements (islands + data instrumented; `.astro` files excluded per docs/verification.md)
-- [ ] Build-output test asserts the exported HTML: section order, landmarks, island markup (`<astro-island client="load">` × 3), picsum/Google Fonts placeholders, Component Dock footer link
-- [ ] `npm run build` succeeds and produces `apps/miscellany/dist/`
-- [ ] Section order matches the reference 1:1; brand tokens (#F6490D, #F7AF1D, Roboto, white card overlap -3em) used via `@theme`
-- [ ] No design-site assets copied (picsum seeds `miscellany-<n>`, Google Fonts links, lucide icons only)
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
-- [ ] Navigation bar — site name "Miscellany", section links, Blog dropdown, dark-mode toggle (island)
-- [ ] Hero slider — 4 slides with meta line (category/date/"By Rich") and bold headline (island)
-- [ ] Blog grid — photo, uppercase meta line, bold 28px title, excerpt; mixed rows; overlap box
-- [ ] Photo slider card cycles photos with wrapping controls (island); video card shows the 90px white play button
-- [ ] Pagination — page numbers 1–4 with prev/next arrows, current page highlighted
-- [ ] Instagram strip — heading "Instagram" + eight square tiles with plus hover
-- [ ] Footer — Navigational / Recent Post / Archive / Tags columns + copyright
-- [ ] Page composition — banner/main/contentinfo landmarks, title "Miscellany — Blog Template"
+- [x] `npm run spec:validate` passes
+- [x] `npx astro check` clean inside `apps/miscellany`
+- [x] `npx eslint .` reports 0 errors
+- [x] `npx vitest run` all green with 100% lines/functions/branches/statements (islands + data instrumented; `.astro` files excluded per docs/verification.md)
+- [x] Build-output test asserts the exported HTML: section order, landmarks, island markup (`<astro-island client="load">` × 3), picsum/Google Fonts placeholders, Component Dock footer link
+- [x] `npm run build` succeeds and produces `apps/miscellany/dist/`
+- [x] Section order matches the reference 1:1; brand tokens (#F6490D, #F7AF1D, Roboto, white card overlap -3em) used via `@theme`
+- [x] No design-site assets copied (picsum seeds `miscellany-<n>`, Google Fonts links, lucide icons only)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
+- [x] Navigation bar — site name "Miscellany", section links, Blog dropdown, dark-mode toggle (island)
+- [x] Hero slider — 4 slides with meta line (category/date/"By Rich") and bold headline (island)
+- [x] Blog grid — photo, uppercase meta line, bold 28px title, excerpt; mixed rows; overlap box
+- [x] Photo slider card cycles photos with wrapping controls (island); video card shows the 90px white play button
+- [x] Pagination — page numbers 1–4 with prev/next arrows, current page highlighted
+- [x] Instagram strip — heading "Instagram" + eight square tiles with plus hover
+- [x] Footer — Navigational / Recent Post / Archive / Tags columns + copyright
+- [x] Page composition — banner/main/contentinfo landmarks, title "Miscellany — Blog Template"

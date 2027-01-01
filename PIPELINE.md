@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 241 (2027-01-01). Iteration 0 = bootstrap (reference port
+- **Iteration:** 242 (2027-01-01). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -122,18 +122,19 @@
   `apps/lantern`; iteration 235 = `apps/vellum`; iteration 236 =
   `apps/rekindle`; iteration 237 = `apps/odyssey`; iteration 238 =
   `apps/sojourn`; iteration 239 = `apps/serif`; iteration 240 =
-  `apps/clamor`; iteration 241 = `apps/fable`.
-- **Current template:** `apps/fable` — DONE and marked `[x]` in
-  TEMPLATES.md (Stories — TWO rows, lines 290 + 506, ROW-MULTI ×2,
-  one demo URL `componentdock-demo-fable.surge.sh`, both flipped
+  `apps/clamor`; iteration 241 = `apps/fable`; iteration 242 =
+  `apps/miscellany`.
+- **Current template:** `apps/miscellany` — DONE and marked `[x]` in
+  TEMPLATES.md (Stuff — THREE rows, lines 291 + 507 + 2297, ROW-MULTI ×3,
+  one demo URL `componentdock-demo-miscellany.surge.sh`, all three flipped
   together).
-- **Next up (first `- [ ]`s):** 1. **Stuff** →
-  `miscellany` (componentdock-demo-miscellany.surge.sh; lines 291 +
-  507 + 2297 — ROW-MULTI ×3), 2. **Sunzine** →
-  `aperture` (componentdock-demo-aperture.surge.sh; lines 292 +
-  1888 + 2559 + 2653 — ROW-MULTI ×4), 3. **Suppablog** →
+- **Next up (first `- [ ]`s):** 1. **Sunzine** →
+  `aperture` (componentdock-demo-aperture.surge.sh; lines 292 + 1888 +
+  2559 + 2653 — ROW-MULTI ×4), 2. **Suppablog** →
   `scribble` (componentdock-demo-scribble.surge.sh; lines 293 +
-  1571 + 2511 — ROW-MULTI ×3)
+  1571 + 2511 — ROW-MULTI ×3), 3. **Videomag** →
+  `montage` (componentdock-demo-montage.surge.sh; lines 294 +
+  2301 — ROW-MULTI ×2)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -141,6 +142,107 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-01, iteration 242 — `apps/miscellany`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process with stdout captured to
+`~/.hermes/cache/scratch/gate242.log`, **GATE_EXIT=0**, **20:02:26
+→ 21:13:42 = 71.3 min** (vitest `Duration 763.14s`) on the final
+formatted tree, **ONE green attempt** — no gate step failed.
+
+- `npm run check` (astro check across **243** app workspaces):
+  **exit 0** — the chain reached `lint`; **243 `Result (...)` blocks
+  in the log, every one 0 errors / 0 warnings / 0 hints** (`grep -c
+"Result ("` = 243); miscellany scope straight from the gate log:
+  `Result (17 files): 0 errors / 0 warnings / 0 hints`.
+- `npx eslint .`: **exit 0** (chain reached `build`; `> eslint .`
+  emitted no diagnostics in the log).
+- `npm run build`: exit 0, **243 apps built** (243 `page(s) built`
+  lines); miscellany `dist/index.html` **45,137 B** md5
+  `f937d71077926c58ee9ad0d2693fc149`, CSS `index.CFj_mgct.css`
+  **22,852 B** md5 `b6a2464e955fb7e6ea49115a3bc79e69` — the gate build
+  is the export `vitest` asserted against (the test runs after the
+  build step in the chain).
+- `npx vitest run`: **1070 files, 5579/5579 passed**, coverage
+  **100%** — 13004/13004 stmts, 5174/5174 branches, 5232/5232 funcs,
+  11996/11996 lines (from `coverage/coverage-summary.json`); miscellany
+  scoped: **4 instrumented files all 100%** (data.ts, Navbar.tsx,
+  HeroSlider.tsx, PhotoSliderCard.tsx — the `.astro` files and tests
+  are excluded by the coverage config, see docs/verification.md).
+  Scoped pre-gate run: 5 test files, **33/33** (data 7 + Navbar 7 +
+  HeroSlider 4 + PhotoSliderCard 4 + build-output 11).
+- Extras: `npx openspec validate --specs` **243 passed / 0 failed** ·
+  `npx prettier --check apps/miscellany` clean · provenance grep
+  (`colorlib`, case-insensitive, contents AND filenames under
+  `apps/miscellany`) **no matches** · the build-output test's own
+  runtime-assembled sweep green · `npm run readme:status` → total 2928 ·
+  done 566 · wip 0 · todo 2362 · `git status --short` clean,
+  `HEAD == origin/main`.
+
+**Template (iteration 242):** `apps/miscellany` ← ColorLib "Stuff"
+(lines 291 + 507 + 2297 — THREE rows, ROW-MULTI ×3, one demo URL
+`componentdock-demo-miscellany.surge.sh`, all three flipped together)
+← React reference `free-react-templates/apps/miscellany`. Spec-first:
+`openspec/specs/template-miscellany/spec.md` committed alone
+(`6b10e84`, **9 requirements / 18 scenarios / 18-item checklist**,
+checklist 18/18). THREE islands / THREE `client:load` mounts:
+`Navbar` (dark-mode toggle + off-canvas menu + Blog dropdown open
+state; panel UNMOUNTS while closed, the dropdown button always ships
+`aria-expanded="false"` — count 1, unlike fable which has no such
+attribute), `HeroSlider` (4 slides, active-slide index, wrapping
+prev/next + 4 dots — only the ACTIVE slide SSRs, its author text
+ships as `By <!-- -->Rich`), `PhotoSliderCard` (6 photos, wrapping
+controls, mounted from the static `BlogSection.astro`). Static
+`.astro`, zero JS: `BlogSection` (13 cards in 3-3-3 / 3-3-3 / 8-4 /
+3-3-3 / 4-8 rows, overlapping `-mt-12 w-[90%]` white boxes, video
+card with 90px white play button), `Pagination` (pages 1–4, current
+highlighted), `InstagramStrip` (8 tiles, CSS plus hover), `Footer`
+(Navigational / Recent Post / Archive / Tags + Component Dock credit).
+Tokens `@theme`: brand `#f6490d` + ramp, accent `#f7af1d`, ink
+`#666`, heading `#000`, coal `#212125`; ONE Google Fonts link
+(Roboto 300/400/500/700); 25 img + 1 island preload = 26 picsum
+refs; source template's name count 0 in export, stylesheet and
+filenames (the design's copy never spells it).
+
+**TDD/dev note (not a gate failure):** tests and implementation were
+written in one pass, so the first scoped `vitest` run was already
+green (33/33); the real red was `npx astro check` — **4 × ts2322**
+because lucide React components rendered inside `.astro` were passed
+`class` instead of `className` (root-caused to `className`, no
+suppression), after which check went 0/0/0.
+
+**PIPELINE top-3 backlog:** 1. Sunzine → `aperture` (292 + 1888 +
+2559 + 2653 — FOUR rows), 2. Suppablog → `scribble` (293 + 1571 +
+2511 — THREE rows), 3. Videomag → `montage` (294 + 2301 — TWO rows).
+
+**Notes learned this run:**
+
+- **lucide React components inside `.astro` take `className`, not
+  `class`** (miscellany): `astro check` fails with ts2322 "Property
+  'class' does not exist on type … LucideProps" for every `<Icon
+class=…>` in a `.astro` template; write `className` (Astro passes
+  it through to React as the class attribute) — static `.astro`
+  elements keep plain `class`.
+- **The build-output test is itself a Tailwind source** (miscellany):
+  adding `src/build-output.test.ts` (whose string needles contain
+  class names like `w-[90%]`, `rounded-full bg-white/90`) made the
+  next build emit extra utilities — the stylesheet grew 22,806 →
+  22,852 B and the content hash changed
+  (`index.CaEAwpq4.css` → `index.CFj_mgct.css`) while every asserted
+  count held. Rebuild (and re-measure if counts move) AFTER writing
+  the test, never before.
+- **Island SSR splits text nodes with `<!-- -->`** (miscellany): the
+  hero's `By {author}` exports as `By <!-- -->Rich`, so a plain
+  `By Rich` needle counts only the 13 static cards — assert the
+  separator separately (`<!-- -->Rich` = 1) instead of a total.
+- **A Google Fonts URL ships its `&display=swap` raw** (miscellany):
+  `dist/index.html` contains `&amp;` **0** times even though the font
+  link carries a separator — do not assume HTML escaping there.
+- **Always-measured `aria-expanded`** (miscellany): a dropdown button
+  that renders the attribute unconditionally ships
+  `aria-expanded="false"` (count 1) in collapsed SSR state — measure,
+  don't copy the previous app's "count 0" note.
 
 ## Last gates (measured 2027-01-01, iteration 241 — `apps/fable`)
 
