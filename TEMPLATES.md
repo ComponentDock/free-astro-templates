@@ -537,7 +537,7 @@
 - [ ] **Wordpress Business Themes** — [colorlib](https://colorlib.com/wp/template/wordpress-business-themes/) · [react demo](https://componentdock-demo-slate.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wordpress-business-themes1.jpg)
 - [ ] **Wordpress Dentist Themes** — [colorlib](https://colorlib.com/wp/template/wordpress-dentist-themes/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/dentist-wordpress-themes-1.jpg) · [react demo](https://componentdock-demo-mintly.surge.sh)
 - [ ] **Workout** — [colorlib](https://colorlib.com/wp/template/workout/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/workout-free-template.jpg) · [react demo](https://componentdock-demo-sweatly.surge.sh)
-- [ ] **World** — [colorlib](https://colorlib.com/wp/template/world/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/world-free-template-1.jpg) · [react demo](https://componentdock-demo-atlas.surge.sh)
+- [~] **World** — [colorlib](https://colorlib.com/wp/template/world/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/world-free-template-1.jpg) · [react demo](https://componentdock-demo-atlas.surge.sh)
 - [ ] **Xgym** — [colorlib](https://colorlib.com/wp/template/xgym/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/xgym-free-template.jpg) · [react demo](https://componentdock-demo-bolt.surge.sh)
 - [ ] **Yaseen** — [colorlib](https://colorlib.com/wp/template/yaseen/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yaseen-creative-photography-website-landing-page-template.jpg) · [react demo](https://componentdock-demo-pixora.surge.sh)
 - [ ] **Yoga** — [colorlib](https://colorlib.com/wp/template/yoga/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yoga-free-template.jpg) · [react demo](https://componentdock-demo-lotus.surge.sh)
@@ -2302,7 +2302,7 @@
 - [ ] **Viral** — [colorlib](https://colorlib.com/wp/template/viral/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/viralstory-free-template.jpg) · [react demo](https://componentdock-demo-newsflow.surge.sh)
 - [x] **Vizew** — [colorlib](https://colorlib.com/wp/template/vizew/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/vizew-free-template.jpg) · [react demo](https://componentdock-demo-newsline.surge.sh)
 - [x] **Webmag** — [colorlib](https://colorlib.com/wp/template/webmag/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/webmag-free-template.jpg) · [react demo](https://componentdock-demo-newsstand.surge.sh)
-- [ ] **World** — [colorlib](https://colorlib.com/wp/template/world/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/world-free-template-1.jpg) · [react demo](https://componentdock-demo-atlas.surge.sh)
+- [~] **World** — [colorlib](https://colorlib.com/wp/template/world/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/world-free-template-1.jpg) · [react demo](https://componentdock-demo-atlas.surge.sh)
 
 ## Medical (32)
 
