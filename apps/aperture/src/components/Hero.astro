@@ -1,0 +1,15 @@
+---
+/**
+ * Welcome headline — static markup, zero JS (hover effects are CSS-only),
+ * so no island ships here.
+ */
+import { heroHeading, heroSectionLabel } from '../data'
+---
+
+<section id="home" aria-label={heroSectionLabel} class="py-20">
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <h1 class="font-display text-3xl font-normal uppercase leading-relaxed text-ink md:text-4xl">
+      {heroHeading}
+    </h1>
+  </div>
+</section>
