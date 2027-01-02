@@ -352,32 +352,32 @@ instead.
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes for
+- [x] `npm run spec:validate` passes for
       `openspec/specs/template-parchment`
-- [ ] `npx astro check` clean inside `apps/parchment`
-- [ ] `npx eslint .` reports 0 errors
-- [ ] `npx vitest run` all green with 100% lines/functions/branches/
+- [x] `npx astro check` clean inside `apps/parchment`
+- [x] `npx eslint .` reports 0 errors
+- [x] `npx vitest run` all green with 100% lines/functions/branches/
       statements (islands + data instrumented; `.astro` files excluded
       per docs/verification.md)
-- [ ] Build-output test asserts the exported HTML: section order,
+- [x] Build-output test asserts the exported HTML: section order,
       landmarks, exactly four `<astro-island client="load">` mounts
       (Header, FeaturedSlider, Pagination, NewsletterForm), collapsed
       header/slider/pagination/newsletter SSR state, picsum images,
       Google Fonts link, Component Dock footer link
-- [ ] `npm run build` succeeds and produces `apps/parchment/dist/`
-- [ ] Section order matches the reference 1:1: white header over the
+- [x] `npm run build` succeeds and produces `apps/parchment/dist/`
+- [x] Section order matches the reference 1:1: white header over the
       gray featured slider → entries grid + pagination → white
       popular/categories/site-links section → navy footer band
-- [ ] Navy `#111860` + hover `#0d134a` + indigo `#1d28a1` + dropdown
+- [x] Navy `#111860` + hover `#0d134a` + indigo `#1d28a1` + dropdown
       `#151515` + section `#f2f2f2` + hover gray `#dddddd` in `@theme`;
       Libre Baskerville + Nunito Sans loaded via ONE Google Fonts link;
       body background #111860 visible behind the footer band
-- [ ] No ColorLib assets copied (picsum seeds `parchment-<n>`, Google
+- [x] No ColorLib assets copied (picsum seeds `parchment-<n>`, Google
       Fonts link, lucide icons + inline SVG brand icons only)
-- [ ] Featured slider implemented with client-side state (dots +
+- [x] Featured slider implemented with client-side state (dots +
       prev/next, wrap-around)
-- [ ] Footer credits Component Dock with a link to
+- [x] Footer credits Component Dock with a link to
       https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file
+- [x] No references to ColorLib (name, domain or URL) in any app file
       or filename — provenance stays in this spec, TEMPLATES.md and the
       PR

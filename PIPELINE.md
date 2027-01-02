@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 247 (2027-01-02). Iteration 0 = bootstrap (reference port
+- **Iteration:** 249 (2027-01-02). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -126,14 +126,14 @@
   `apps/miscellany`; iteration 243 = `apps/aperture`; iteration 244 =
   `apps/scribble`; iteration 245 = `apps/montage`; iteration 246 =
   `apps/newsline`; iteration 247 = `apps/newsstand`; iteration 248 =
-  `apps/typeface`.
-- **Current template:** `apps/typeface` — DONE and marked `[x]` in
-  TEMPLATES.md (Wordify — ONE row, line 297, ROW-SINGLE,
-  demo `componentdock-demo-typeface.surge.sh`).
-- **Next up (first `- [ ]`s):** 1. **Wordsmith** →
-  `parchment` (componentdock-demo-parchment.surge.sh; line 298 — ONE row), 2. **World** →
-  `atlas` (componentdock-demo-atlas.surge.sh; lines 299 + 540 + 2305 — ROW-MULTI ×3), 3. **Yummy** →
-  `zesty` (componentdock-demo-zesty.surge.sh; lines 300 + 1579 + 2564 — ROW-MULTI ×3)
+  `apps/typeface`; iteration 249 = `apps/parchment`.
+- **Current template:** `apps/parchment` — DONE and marked `[x]` in
+  TEMPLATES.md (Wordsmith — ONE row, line 298, ROW-SINGLE,
+  demo `componentdock-demo-parchment.surge.sh`).
+- **Next up (first `- [ ]`s):** 1. **World** →
+  `atlas` (componentdock-demo-atlas.surge.sh; lines 299 + 540 + 2305 — ROW-MULTI ×3), 2. **Yummy** →
+  `zesty` (componentdock-demo-zesty.surge.sh; lines 300 + 1579 + 2564 — ROW-MULTI ×3), 3. **Yummy 2** →
+  `umami` (componentdock-demo-umami.surge.sh; lines 301 + 1320 + 1876 — ROW-MULTI ×3)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -141,6 +141,175 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-02, iteration 249 — `apps/parchment`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process with stdout captured to
+`~/.hermes/cache/scratch/gate249.log`, **GATE_EXIT=0**, **17:13:18 →
+18:32:05 = 78.8 min**, **ONE green attempt** — no gate step failed
+(Prettier `--write apps/parchment`, the scoped re-runs, the provenance
+greps and the scratch census all ran BEFORE the gate; the only post-gate
+edits are markdown — TEMPLATES/README/spec checklist/this file — plus
+ONE comment-only line in `build-output.test.ts` correcting the CSS
+byte figures, re-verified afterwards by scoped re-runs: vitest 42/42,
+`eslint .` 0, `prettier --check` clean, `astro check` 0/0/0).
+
+- `npm run check` (astro check across **250** app workspaces): **exit
+  0** — the chain reached `lint`; **250 `Result (...)` blocks**, every
+  one 0 errors / 0 warnings / 0 hints (**0** `- N errors/warnings/hints`
+  lines; parchment scope: `Result (26 files): 0 errors / 0 warnings /
+  0 hints` at 17:43:20).
+- `npx eslint .`: **exit 0** (chain reached `build`; no diagnostics in
+  the log).
+- `npm run build`: exit 0, **250 apps built** (250 `page(s) built`
+  lines); parchment `dist/index.html` **39,199 B** md5
+  `3205a78ecdf38d2c6a3ac22237f973db`, CSS `index.IHa3DCTi.css`
+  **23,846 B** md5 `10d55660ed34d4e5cd4bc3a73a69de1e` (the pre-Prettier
+  census build carried `index.CyfVVxzi.css` 23,790 B — Prettier's
+  reformat shifted some Tailwind candidates; every needle in the
+  build-output test passed against BOTH builds).
+- `npx vitest run`: **1111 files, 5832/5832 passed**, coverage
+  **100%** — 13594/13594 stmts, 5369/5369 branches, 5422/5422 funcs,
+  12549/12549 lines, "No files with missing coverage"; parchment
+  scoped (`npx vitest run apps/parchment
+  --coverage.include='apps/parchment/src/**'`): **9 files, 42/42
+  tests** (data 12 + Logo 1 + Navbar 3 + SearchOverlay 4 + Header 3 +
+  FeaturedSlider 4 + Pagination 3 + NewsletterForm 2 + build-output
+  10), **8 files fully covered, "No files with missing coverage"** —
+  109/109 stmts, 40/40 branches, 38/38 funcs, 102/102 lines (the
+  `.astro` files are excluded per docs/verification.md and verified by
+  `astro check` + the build-output test).
+- Extras: openspec **250 passed / 0 failed** · `prettier --check
+  apps/parchment` clean · provenance greps (`colorlib` + `wordify` +
+  `wordsmith`, contents + filenames under `apps/parchment`) **exit 1 =
+  no matches** · TDD red first: **8 test files failed** (all imports
+  unresolved), then green (8 files, 32), 42/42 with the build-output
+  test · `npm run readme:status` → total 2928 · done 581 · wip 0 ·
+  todo 2347 · `git status --short` clean, `HEAD == origin/main`.
+
+**Template (iteration 249):** `apps/parchment` ← ColorLib "Wordsmith"
+(TEMPLATES row line **298 — ONE copy**, ROW-SINGLE, one demo URL
+`componentdock-demo-parchment.surge.sh`) ← React reference
+`free-react-templates/apps/parchment`. Spec-first:
+`openspec/specs/template-parchment/spec.md` committed alone (`fc966b7`,
+**10 requirements / 15 scenarios / 12-item checklist**; `npx openspec
+validate --specs` = **250 passed / 0 failed**), checklist 12/12 after
+the green gate. TDD red: `npx vitest run apps/parchment
+--coverage.enabled=false` → **8 test files failed** (every module
+unresolved), then green (8 files, 32), 42/42 with the build-output
+test. Port: minimal editorial blog one-pager on the navy `#111860`
+body (the page background shows through as the footer band) — static
+**`EntriesGrid.astro`** (`aria-label="Latest entries"`, `bg-section`
+3/2/1-column grid of 12 white centered cards mounting the Pagination
+island), static **`EntryCard.astro`** (600×400 hover-scale thumb,
+indigo `text-link` uppercase category, Libre Baskerville h2, date
+pinned `bottom-9`, `shadow-[0_1px_3px_rgba(0,0,0,.12)]`), static
+**`ExtraSection.astro`** (`aria-label="Popular posts list"` — 3
+double-rule h3s: 1px full-width rule + 90px × 2px `bg-brand` bar;
+POPULAR POSTS 2-col grid of 6 thumb+title+meta articles, CATEGORIES 6
+links, SITE LINKS 6 links), static **`Footer.astro`** (`About Parchment`
+3 paragraphs / `Our Newsletter` blurb + the island / copyright
+`© Copyright All rights reserved | This template is made with ♥ by
+Parchment` / 5 `SocialIcon.astro` links / the "More templates at
+Component Dock" → `https://www.componentdock.com/` credit), static
+**`SocialIcon.astro`** — and **exactly FOUR React islands, all
+`client:load`: `Header`** (white 78px absolute bar: italic Libre
+Baskerville "parchment." wordmark left, centered uppercase desktop nav
+with 2 click dropdowns — `aria-haspopup`/`aria-expanded` ⇄ over the
+`bg-dropdown #151515` panel, `group-hover:block` too — hamburger
+`aria-controls="mobile-menu"` ⇄ `Open navigation menu`/`Close navigation
+menu` with Menu/X swap opening the full-screen `bg-paper` mobile panel
+(current link bold `text-brand`), SEARCH trigger → full-screen search
+overlay with the 6rem bold bottom-bordered input + hint, Escape/close
+→ **`FeaturedSlider`** (3 slides `h-[372px] md:h-[600px]`, 40%
+`bg-black/40` overlay, uppercase category + `h1` headline + 42px avatar
+meta, 70px white circle prev/next arrows with wrap-around, 3 dots —
+active = `border-[3px] bg-transparent` + `aria-current="true"`) →
+**`Pagination`** (`Prev 1 2 3 4 5 … 8 Next`, `h-[3.6rem]` numbers,
+`hover:bg-hover-gray`, current `bg-brand text-white`, clamped prev/next)
+→ **`NewsletterForm`** (mail-icon `bg-black/25` email input + black
+`Send` → `role="status"` "Thanks for subscribing!"). Tokens `@theme`:
+brand `#111860` / brand-hover `#0d134a` (source-declared, unused by
+utilities so Tailwind omits it from the bundle — asserted in the source
+`@theme` instead) / link `#1d28a1` / ink `#000` / paper `#fff` /
+section `#f2f2f2` / dropdown `#151515` / hover-gray `#dddddd`
+(bundles minified as `#ddd`); `--font-heading` Libre Baskerville +
+`--font-body` Nunito Sans; ONE Google Fonts link
+(`Libre+Baskerville:ital,wght@0,400;0,700;1,400` +
+`Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800`); 22
+picsum refs = 20 `<img>` + 2 island `rel="preload" as="image"` (slide 1
++ the avatar), **20 unique seeds** parchment-1, 4…22 (only slide 1
+SSRs); provenance greps (`colorlib`/`wordify`/`wordsmith`, contents +
+filenames) **no matches**, source-name count 0 in export/CSS/filenames.
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Parchment — Minimal Blog Template`; meta description names the Astro
+stack; `&amp;` ×0 (slide 3's headline with the ampersand is
+client-side only), `&#39;` ×0 / `&#x27;` ×0, `&quot;` ×24 (4 island
+`opts` JSON blocks × 6 quotes); `<html lang="en">`; `id="main"` ×1;
+landmarks header ×1 (island) / main ×1 / footer ×1 / nav ×2 (header
+island + pagination; mobile panel absent) / section ×5 (slider +
+entries + extra + footer about + newsletter) / article ×18 (12 cards +
+6 popular) / aside ×0, **h1 ×1** (active slide) / h2 ×12 (cards) /
+h3 ×3 (s-extra) / h4 ×2 (footer) / h5 ×6 (popular) / h6 ×0, button
+×18 (header 4 + slider 5 + pagination 8 + newsletter 1) / form ×1 /
+input ×1 / `role="search"` ×0 / img ×20 (`alt="` ×20) / `<svg` ×14
+(5 brand marks without `xmlns` + 9 lucide glyphs with `xmlns` →
+`xmlns` ×9) / `<path` ×16 / `<circle` ×1 (Search) / `<rect` ×1 (Mail)
+/ `<script` ×2 + `<style` ×1 (`astro-island …{display:contents}`) /
+0 `<script src` / `<link` ×6 (2 preconnects + font + css + 2 island
+image preloads) / `rel="preload"` ×2 / `loading="lazy"` ×0, `<ul` ×7 /
+`</li>` ×41 / raw `<li` ×47 (41 lis + 6 `<link>` tags) / `</p>` ×37 /
+`<p class` ×37 / bare `<p>` ×0; `localStorage` ×0 / `undefined` ×0;
+exactly FOUR `<astro-island>` `client="load"` ×4 `props="{}"` ×4
+`component-export="Header"` ×1 + `"FeaturedSlider"` ×1 +
+`"Pagination"` ×1 + `"NewsletterForm"` ×1 (**`default` ×0**) — bare
+`component-export` ×6 (4 attributes + 2 backtick uses inside Astro's
+inline loader script) — `{&quot;name&quot;:&quot;Header` /
+`FeaturedSlider` / `Pagination` / `NewsletterForm` ×1 each,
+`<!--astro:end-->` ×4, collapsed SSR state (`aria-expanded="false"` ×3
+/ `"true"` ×0 — hamburger + both dropdowns, `aria-haspopup` ×2,
+`aria-controls="mobile-menu"` ×1, `Open navigation menu` ×1 /
+`Close navigation menu` ×0, `Open search` ×1 / `Close search` ×0,
+search overlay absent — hint ×0 / `role="search"` ×0, newsletter FORM
+not success — `Thanks for subscribing!` ×0 / `role="status"` ×0,
+`aria-current` ×3 = `page` ×2 (Home + page 1) + `true` ×1 (slide dot
+1), `role="dialog"` / `aria-modal` / `role="alert"` / `aria-invalid`
+×0, "Go to slide " ×3); copy `Parchment` ×5, `parchment.` ×2, slide-1
+title ×2 (slide + card 9), `The Pomodoro Technique Really Works.` ×1
+(card only), `Jonathan Smith` ×1, `John Doe` ×6 (popular meta),
+`June 02, 2018` ×3, `Categories` ×2, `About Parchment` ×2,
+`Our Newsletter` ×2, `© Copyright All rights reserved` ×1, `Made
+with ♥ by Parchment` ×1 (in "This template is made with ♥ by
+Parchment"), `href="#"` ×67, `©` ×1 / `&copy;` ×0, `More templates at`
+×1; the exact **28-entry aria-label profile** in document order
+(`parchment. home` → Main navigation → Open navigation menu → Open
+search → Featured posts → Previous/Next slide → Go to slide 1/2/3 →
+Latest entries → Page navigation → Previous page → Page 1…5 → Page 8 →
+Next page → Popular posts list → About Parchment → Our Newsletter →
+Email address → footer Facebook/Twitter/Instagram/Pinterest/Google+);
+20 unique-src picsum refs in document order (slide 1600×900 → avatar
+84×84 → 12 cards 600×400 → 6 popular 200×200), 20 unique seeds; fonts
+`Libre+Baskerville` + `Nunito+Sans` in the one stylesheet href; built
+CSS **23,846 B** carries `--color-brand:#111860` + `--color-link` /
+`--color-ink` / `--color-paper` / `--color-section` /
+`--color-dropdown` / `--color-hover-gray`, `--font-heading:` +
+`Libre Baskerville`, `--font-body:` + `Nunito Sans` (assembled `Inter`
+×0, `:where(.dark` ×0 — no `@source packages/ui`, `cn` only),
+`scroll-behavior` ×1, `::selection` ×1.
+
+**Commits pushed (origin/main):** `2ae3278` claim (Wordsmith row
+`[~]`) → `fc966b7` spec (12-item checklist) → `b15f527` feat (app +
+`package-lock.json`) → bookkeeping (TEMPLATES line 298 `[x]`, README
+status, spec checklist 12/12, PIPELINE iteration 249 + this gates
+section).
+
+**Top-3 backlog after this run:** 1. World → `atlas` (299 + 540 + 2305
+— THREE rows), 2. Yummy → `zesty` (300 + 1579 + 2564 — THREE rows), 3.
+Yummy 2 → `umami` (301 + 1320 + 1876 — THREE rows). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still blocked
+by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2027-01-02, iteration 248 — `apps/typeface`)
 

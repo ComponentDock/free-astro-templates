@@ -14,9 +14,11 @@ import { fileURLToPath } from 'node:url'
  *
  * Every needle below was pre-measured against the real export with the
  * scratch `parchment_census.mjs` script (counts printed 2027-01-02,
- * iteration 249 — html 39,199 B / css `index.CyfVVxzi.css` 23,790 B;
- * the island `component-url` hashes differ between the production build
- * and the vitest-triggered build, so hashes are never asserted).
+ * iteration 249 — html 39,199 B / css `index.IHa3DCTi.css` 23,846 B on
+ * the gate build; the pre-Prettier census build carried
+ * `index.CyfVVxzi.css` 23,790 B and every needle below passed on both;
+ * the island `component-url` hashes differ between builds, so hashes are
+ * never asserted).
  * This comment deliberately never spells the source template's name or
  * the source site's domain: those words are assembled at runtime below
  * (docs/verification.md provenance sweep) and must stay absent from the
