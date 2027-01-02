@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 245 (2027-01-02). Iteration 0 = bootstrap (reference port
+- **Iteration:** 246 (2027-01-02). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -124,16 +124,16 @@
   `apps/sojourn`; iteration 239 = `apps/serif`; iteration 240 =
   `apps/clamor`; iteration 241 = `apps/fable`; iteration 242 =
   `apps/miscellany`; iteration 243 = `apps/aperture`; iteration 244 =
-  `apps/scribble`; iteration 245 = `apps/montage`.
-- **Current template:** `apps/montage` — DONE and marked `[x]` in
-  TEMPLATES.md (Videomag — TWO rows, lines 294 + 2301, ROW-MULTI ×2,
-  demo `componentdock-demo-montage.surge.sh`, both flipped together).
-- **Next up (first `- [ ]`s):** 1. **Vizew** →
-  `newsline` (componentdock-demo-newsline.surge.sh; lines 295 +
-  2303 — ROW-MULTI ×2), 2. **Webmag** → `newsstand`
-  (componentdock-demo-newsstand.surge.sh; lines 296 + 2304 —
-  ROW-MULTI ×2), 3. **Wordify** → `typeface`
-  (componentdock-demo-typeface.surge.sh; line 297 — ONE row)
+  `apps/scribble`; iteration 245 = `apps/montage`; iteration 246 =
+  `apps/newsline`.
+- **Current template:** `apps/newsline` — DONE and marked `[x]` in
+  TEMPLATES.md (Vizew — TWO rows, lines 295 + 2303, ROW-MULTI ×2,
+  demo `componentdock-demo-newsline.surge.sh`, both flipped together).
+- **Next up (first `- [ ]`s):** 1. **Webmag** →
+  `newsstand` (componentdock-demo-newsstand.surge.sh; lines 296 +
+  2304 — ROW-MULTI ×2), 2. **Wordify** → `typeface`
+  (componentdock-demo-typeface.surge.sh; line 297 — ONE row), 3. **Wordsmith** → `parchment`
+  (componentdock-demo-parchment.surge.sh; line 298 — ONE row)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -142,41 +142,60 @@
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
 
-## Last gates (measured 2027-01-02, iteration 245 — `apps/montage`)
+## Last gates (measured 2027-01-02, iteration 246 — `apps/newsline`)
 
 Single `npm run gate` (`check && lint && build && test`) run as a
 background process with stdout captured to
-`~/.hermes/cache/scratch/gate245.log`, **GATE_EXIT=0**, **05:55:43 →
-06:59:06 = 63.4 min** (vitest `Start 06:48:38`, `Duration 627.42s`) on
+`~/.hermes/cache/scratch/gate246.log`, **GATE_EXIT=0**, **08:40:56 →
+09:56:07 = 75.2 min** (vitest `Start 09:45:34`, `Duration 632.78s`) on
 the final formatted tree, **ONE green attempt** — no gate step failed
-(Prettier `--write apps/montage`, the scoped re-run, the provenance
-greps and the test-file-absent CSS byte-diff all ran BEFORE the gate;
-the only post-gate edits are markdown — TEMPLATES/README/this file —
-and no gate step reads them).
+(Prettier `--write apps/newsline`, the scoped re-run, the provenance
+greps and the scratch census all ran BEFORE the gate; the only
+post-gate edits are markdown — TEMPLATES/README/this file/spec
+checklist — and no gate step reads them).
 
-- `npm run check` (astro check across **246** app workspaces): **exit
-  0** — the chain reached `lint`; **246 `Result (...)` blocks**, every
-  one 0 errors / 0 warnings / 0 hints (246 of each of `- 0 errors`,
-  `- 0 warnings`, `- 0 hints`, **0** `error ts(` lines); montage scope:
-  `Result (21 files): 0 errors / 0 warnings / 0 hints` at 06:16:24).
+- `npm run check` (astro check across **247** app workspaces): **exit
+  0** — the chain reached `lint`; **247 `Result (...)` blocks**, every
+  one 0 errors / 0 warnings / 0 hints (247 of each of `- 0 errors`,
+  `- 0 warnings`, `- 0 hints`, **0** `error ts(` lines; newsline scope:
+  `Result (24 files): 0 errors / 0 warnings / 0 hints` at 09:12:55).
 - `npx eslint .`: **exit 0** (chain reached `build`; `> eslint .`
   emitted no diagnostics in the log).
-- `npm run build`: exit 0, **246 apps built** (246 `page(s) built`
-  lines); montage `dist/index.html` **64,814 B** md5
-  `d00d23fe411b20490672f520a13c6100`, CSS `index.f7UPGERf.css`
-  **20,005 B** md5 `338704a0ee1f845767f3436c47c692ab` — byte-identical
-  to the pre-gate build (the gate build is the export `vitest`
-  asserted against).
-- `npx vitest run`: **1084 files, 5667/5667 passed**, coverage
-  **100%** — 13171/13171 stmts, 5241/5241 branches, 5290/5290 funcs,
-  12154/12154 lines, **935 files fully covered**, 1 empty file skipped;
-  montage scoped **5 files / 32 tests**, 4 instrumented files
-  **100% ×4** (`data.ts`, `Navbar.tsx`, `VideoTabs.tsx`, `PostMeta.tsx`
-  — `.astro` files excluded per docs/verification.md).
-- Extras: openspec **246 passed / 0 failed** · `prettier --check`
-  clean · provenance greps (`colorlib` + `videomag`, contents +
+- `npm run build`: exit 0, **247 apps built** (247 `page(s) built`
+  lines); newsline `dist/index.html` **104,021 B** md5
+  `7ce80f0e181723b838b90267edbb7b7f`, CSS `index.Cdgxp27x.css`
+  **20,173 B** — names/sizes identical to the pre-gate census build
+  (the gate build is the export `vitest` asserted against).
+- `npx vitest run`: **1091 files, 5710/5710 passed**, coverage
+  **100%** — 13289/13289 stmts, 5288/5288 branches, 5329/5329 funcs,
+  12262/12262 lines, **941 files fully covered**, 1 empty file skipped;
+  newsline scoped **7 files / 43 tests**, 6 instrumented files
+  **100% ×6** (`data.ts`, `Navbar.tsx`, `Hero.tsx`, `VideoCarousel.tsx`,
+  `Sidebar.tsx`, `PostMeta.tsx` — `.astro` files excluded per
+  docs/verification.md).
+- Extras: openspec **247 passed / 0 failed** · `prettier --check`
+  clean · provenance greps (`colorlib` + `vizew`, contents +
   filenames) **no matches** · `npm run readme:status` → total 2928 ·
-  done 575 · wip 0 · todo 2353.
+  done 577 · wip 0 · todo 2351.
+
+**Lessons (iteration 246):**
+
+- **Apostrophes encode differently on three surfaces** (newsline,
+  extends dispatch/ivory): static `.astro` text ships `&#39;` (5 in
+  the export), island SSR text ships `&#x27;` (6), and serialized
+  island props keep the raw `'` (1 — the business carousel's videos
+  inside one `props` attribute). Assert each context with its own
+  measured count; never assume one encoding for the whole document.
+- **A component's `className`/`class` prop lands on the element it is
+  given, not the wrapper** (newsline): `PostMeta` puts the color class
+  on each `<li>` while the optional `className` prop goes on the `<ul>`
+  — the run's only red→green fix was the test querying the wrong
+  element (query the `li` for the color, the `ul` for the prop).
+- **Count needle CONTEXTS, not just visible text** (newsline):
+  `Subscribe` = 6 = 3 channel buttons + sidebar submit + footer submit
+  - the footer form's `aria-label`; `Featured Videos` = 3 = heading +
+    region name + one island's serialized `props`. Write the breakdown
+    into the build-output comment so the next edit knows what it moves.
 
 **Lessons (iteration 245):**
 

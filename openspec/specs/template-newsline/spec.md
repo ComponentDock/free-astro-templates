@@ -381,38 +381,38 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes for
-  `openspec/specs/template-newsline`
-- [ ] `npx astro check` clean inside `apps/newsline`
-- [ ] `npx eslint .` reports 0 errors
-- [ ] `npx vitest run` all green with 100%
-  lines/functions/branches/statements (islands + data instrumented;
-  `.astro` files excluded per docs/verification.md)
-- [ ] Build-output test asserts the exported HTML: section order,
-  landmarks, exactly six `<astro-island client="load">` mounts (Navbar,
-  Hero, VideoCarousel ×3, Sidebar), collapsed dropdown/mobile/playlist
-  SSR state, picsum images, Google Fonts link, Component Dock footer
-  link
-- [ ] `npm run build` succeeds and produces `apps/newsline/dist/`
-- [ ] Section order matches the reference 1:1: top header → navbar →
-  hero (featured + playlist) → trending grid → featured/category
-  blocks + sidebar → footer
-- [ ] Brand red `#DB4437` in `@theme`; Roboto loaded via Google Fonts
-  `<link>`
-- [ ] Playlist swaps the featured video on activation; active row shows
-  brand red left border
-- [ ] Placeholder images seeded `picsum.photos/seed/newsline-<n>/...`;
-  no source assets copied
-- [ ] Footer credits Component Dock with a link to
-  https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or
-  filename — provenance stays in this spec, TEMPLATES.md and the commit
-  text
-- [ ] Navbar island — Pages/Features dropdowns, mobile menu, sticky red
-  bar (static markup is `.astro`)
-- [ ] Hero island — playlist swap with red active border, play overlay,
-  duration badge
-- [ ] VideoCarousel island ×3 — prev/next rotation of the card grid
-- [ ] Sidebar island — subscribe toggles + newsletter clear-on-submit
-- [ ] Static sections — top header (CSS ticker), trending grid, latest
-  news, footer (`.astro`, zero JS)
+- [x] `npm run spec:validate` passes for
+      `openspec/specs/template-newsline`
+- [x] `npx astro check` clean inside `apps/newsline`
+- [x] `npx eslint .` reports 0 errors
+- [x] `npx vitest run` all green with 100%
+      lines/functions/branches/statements (islands + data instrumented;
+      `.astro` files excluded per docs/verification.md)
+- [x] Build-output test asserts the exported HTML: section order,
+      landmarks, exactly six `<astro-island client="load">` mounts (Navbar,
+      Hero, VideoCarousel ×3, Sidebar), collapsed dropdown/mobile/playlist
+      SSR state, picsum images, Google Fonts link, Component Dock footer
+      link
+- [x] `npm run build` succeeds and produces `apps/newsline/dist/`
+- [x] Section order matches the reference 1:1: top header → navbar →
+      hero (featured + playlist) → trending grid → featured/category
+      blocks + sidebar → footer
+- [x] Brand red `#DB4437` in `@theme`; Roboto loaded via Google Fonts
+      `<link>`
+- [x] Playlist swaps the featured video on activation; active row shows
+      brand red left border
+- [x] Placeholder images seeded `picsum.photos/seed/newsline-<n>/...`;
+      no source assets copied
+- [x] Footer credits Component Dock with a link to
+      https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or
+      filename — provenance stays in this spec, TEMPLATES.md and the commit
+      text
+- [x] Navbar island — Pages/Features dropdowns, mobile menu, sticky red
+      bar (static markup is `.astro`)
+- [x] Hero island — playlist swap with red active border, play overlay,
+      duration badge
+- [x] VideoCarousel island ×3 — prev/next rotation of the card grid
+- [x] Sidebar island — subscribe toggles + newsletter clear-on-submit
+- [x] Static sections — top header (CSS ticker), trending grid, latest
+      news, footer (`.astro`, zero JS)
