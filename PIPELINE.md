@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 244 (2027-01-02). Iteration 0 = bootstrap (reference port
+- **Iteration:** 245 (2027-01-02). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -124,18 +124,16 @@
   `apps/sojourn`; iteration 239 = `apps/serif`; iteration 240 =
   `apps/clamor`; iteration 241 = `apps/fable`; iteration 242 =
   `apps/miscellany`; iteration 243 = `apps/aperture`; iteration 244 =
-  `apps/scribble`.
-- **Current template:** `apps/scribble` — DONE and marked `[x]` in
-  TEMPLATES.md (Suppablog — THREE rows, lines 293 + 1571 + 2511,
-  ROW-MULTI ×3, demo `componentdock-demo-scribble.surge.sh`, all three
-  flipped together).
-- **Next up (first `- [ ]`s):** 1. **Videomag** →
-  `montage` (componentdock-demo-montage.surge.sh; lines 294 +
-  2301 — ROW-MULTI ×2), 2. **Vizew** →
+  `apps/scribble`; iteration 245 = `apps/montage`.
+- **Current template:** `apps/montage` — DONE and marked `[x]` in
+  TEMPLATES.md (Videomag — TWO rows, lines 294 + 2301, ROW-MULTI ×2,
+  demo `componentdock-demo-montage.surge.sh`, both flipped together).
+- **Next up (first `- [ ]`s):** 1. **Vizew** →
   `newsline` (componentdock-demo-newsline.surge.sh; lines 295 +
-  2303 — ROW-MULTI ×2), 3. **Webmag** → `newsstand`
+  2303 — ROW-MULTI ×2), 2. **Webmag** → `newsstand`
   (componentdock-demo-newsstand.surge.sh; lines 296 + 2304 —
-  ROW-MULTI ×2)
+  ROW-MULTI ×2), 3. **Wordify** → `typeface`
+  (componentdock-demo-typeface.surge.sh; line 297 — ONE row)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -143,6 +141,67 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-02, iteration 245 — `apps/montage`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process with stdout captured to
+`~/.hermes/cache/scratch/gate245.log`, **GATE_EXIT=0**, **05:55:43 →
+06:59:06 = 63.4 min** (vitest `Start 06:48:38`, `Duration 627.42s`) on
+the final formatted tree, **ONE green attempt** — no gate step failed
+(Prettier `--write apps/montage`, the scoped re-run, the provenance
+greps and the test-file-absent CSS byte-diff all ran BEFORE the gate;
+the only post-gate edits are markdown — TEMPLATES/README/this file —
+and no gate step reads them).
+
+- `npm run check` (astro check across **246** app workspaces): **exit
+  0** — the chain reached `lint`; **246 `Result (...)` blocks**, every
+  one 0 errors / 0 warnings / 0 hints (246 of each of `- 0 errors`,
+  `- 0 warnings`, `- 0 hints`, **0** `error ts(` lines); montage scope:
+  `Result (21 files): 0 errors / 0 warnings / 0 hints` at 06:16:24).
+- `npx eslint .`: **exit 0** (chain reached `build`; `> eslint .`
+  emitted no diagnostics in the log).
+- `npm run build`: exit 0, **246 apps built** (246 `page(s) built`
+  lines); montage `dist/index.html` **64,814 B** md5
+  `d00d23fe411b20490672f520a13c6100`, CSS `index.f7UPGERf.css`
+  **20,005 B** md5 `338704a0ee1f845767f3436c47c692ab` — byte-identical
+  to the pre-gate build (the gate build is the export `vitest`
+  asserted against).
+- `npx vitest run`: **1084 files, 5667/5667 passed**, coverage
+  **100%** — 13171/13171 stmts, 5241/5241 branches, 5290/5290 funcs,
+  12154/12154 lines, **935 files fully covered**, 1 empty file skipped;
+  montage scoped **5 files / 32 tests**, 4 instrumented files
+  **100% ×4** (`data.ts`, `Navbar.tsx`, `VideoTabs.tsx`, `PostMeta.tsx`
+  — `.astro` files excluded per docs/verification.md).
+- Extras: openspec **246 passed / 0 failed** · `prettier --check`
+  clean · provenance greps (`colorlib` + `videomag`, contents +
+  filenames) **no matches** · `npm run readme:status` → total 2928 ·
+  done 575 · wip 0 · todo 2353.
+
+**Lessons (iteration 245):**
+
+- **A test local named after a layout utility breaks the
+  test-file-absent byte-diff** (montage): `const { container } =
+render(...)` in `PostMeta.test.tsx` pulled that utility into the
+  export — CSS 20,277 B / md5 `8681273f…` with tests present vs
+  20,005 B / `338704a0…` with them moved out. Tailwind scans test
+  sources for candidates, COMMENTS included, so even documenting the
+  trap with the literal word re-adds the rule. Rename the variable and
+  describe the trap without spelling the utility name (both test files
+  and `build-output.test.ts` now do this).
+- **`FormEvent` is deprecated in the React types** (montage):
+  `astro check` reports ts(6385) as a hint and the gate convention
+  reads 0/0/0, so the submit handler types
+  `SubmitEvent<HTMLFormElement>` — the archon/appmint/coverly pattern.
+- **Dropdowns with identical children need flag assertions**
+  (montage): "closing Pages when Features opens" cannot be asserted via
+  `queryByRole('link', {name:'Catagory'})` — both menus list the same
+  five links. Assert `aria-expanded` on both buttons plus
+  `getAllByRole(...)` length 1 instead.
+
+**Top-3 backlog after this run:** 1. Vizew → `newsline` (295 + 2303 —
+TWO rows), 2. Webmag → `newsstand` (296 + 2304 — TWO rows), 3. Wordify
+→ `typeface` (297 — ONE row).
 
 ## Last gates (measured 2027-01-02, iteration 244 — `apps/scribble`)
 
