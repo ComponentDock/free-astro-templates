@@ -251,18 +251,18 @@ Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes
-- [ ] `npx astro check` clean inside `apps/scribble`
-- [ ] `npx eslint .` reports 0 errors
-- [ ] `npx vitest run` all green with 100% lines/functions/branches/statements (islands + data instrumented; `.astro` files excluded per docs/verification.md)
-- [ ] Build-output test asserts the exported HTML: section order, landmarks, island markup (`<astro-island client="load">` × 1), collapsed sidebar state (toggle `aria-expanded="false"`), the single picsum background image, Google Fonts link, Component Dock footer link
-- [ ] `npm run build` succeeds and produces `apps/scribble/dist/`
-- [ ] Section order matches the reference 1:1; brand tokens (#0697AE, #D8588C, #2D2D2D, #333333, #242424, Montserrat + Libre Baskerville) used via `@theme`
-- [ ] No design-site assets copied (picsum seed `scribble-1`, Google Fonts link, lucide + inline SVG icons only)
-- [ ] Content column shifts via `html.sidebar-open` while the sidebar is open (documented deviation from the reference's React state)
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
-- [ ] Left rail — logo, hamburger toggle, 6 social icons, scroll-to-top (inside the Sidebar island)
-- [ ] Slide-in sidebar — search field, site title/description, nav Home/About/Scroll/Contact, copyright line (island)
-- [ ] Blog list — featured post with excerpt + read-more arrow, 5 posts, LOAD MORE ENTRIES (static `.astro`)
-- [ ] Featured image panel + page composition — title "Scribble — Blog Template", main/contentinfo landmarks (static `.astro`)
+- [x] `npm run spec:validate` passes
+- [x] `npx astro check` clean inside `apps/scribble`
+- [x] `npx eslint .` reports 0 errors
+- [x] `npx vitest run` all green with 100% lines/functions/branches/statements (islands + data instrumented; `.astro` files excluded per docs/verification.md)
+- [x] Build-output test asserts the exported HTML: section order, landmarks, island markup (`<astro-island client="load">` × 1), collapsed sidebar state (toggle `aria-expanded="false"`), the single picsum background image, Google Fonts link, Component Dock footer link
+- [x] `npm run build` succeeds and produces `apps/scribble/dist/`
+- [x] Section order matches the reference 1:1; brand tokens (#0697AE, #D8588C, #2D2D2D, #333333, #242424, Montserrat + Libre Baskerville) used via `@theme`
+- [x] No design-site assets copied (picsum seed `scribble-1`, Google Fonts link, lucide + inline SVG icons only)
+- [x] Content column shifts via `html.sidebar-open` while the sidebar is open (documented deviation from the reference's React state)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
+- [x] Left rail — logo, hamburger toggle, 6 social icons, scroll-to-top (inside the Sidebar island)
+- [x] Slide-in sidebar — search field, site title/description, nav Home/About/Scroll/Contact, copyright line (island)
+- [x] Blog list — featured post with excerpt + read-more arrow, 5 posts, LOAD MORE ENTRIES (static `.astro`)
+- [x] Featured image panel + page composition — title "Scribble — Blog Template", main/contentinfo landmarks (static `.astro`)

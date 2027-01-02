@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 242 (2027-01-01). Iteration 0 = bootstrap (reference port
+- **Iteration:** 244 (2027-01-02). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -123,17 +123,18 @@
   `apps/rekindle`; iteration 237 = `apps/odyssey`; iteration 238 =
   `apps/sojourn`; iteration 239 = `apps/serif`; iteration 240 =
   `apps/clamor`; iteration 241 = `apps/fable`; iteration 242 =
-  `apps/miscellany`; iteration 243 = `apps/aperture`.
-- **Current template:** `apps/aperture` — DONE and marked `[x]` in
-  TEMPLATES.md (Sunzine — FOUR rows, lines 292 + 1888 + 2559 + 2653,
-  ROW-MULTI ×4, one demo URL `componentdock-demo-aperture.surge.sh`,
-  all four flipped together).
-- **Next up (first `- [ ]`s):** 1. **Suppablog** →
-  `scribble` (componentdock-demo-scribble.surge.sh; lines 293 +
-  1571 + 2511 — ROW-MULTI ×3), 2. **Videomag** →
+  `apps/miscellany`; iteration 243 = `apps/aperture`; iteration 244 =
+  `apps/scribble`.
+- **Current template:** `apps/scribble` — DONE and marked `[x]` in
+  TEMPLATES.md (Suppablog — THREE rows, lines 293 + 1571 + 2511,
+  ROW-MULTI ×3, demo `componentdock-demo-scribble.surge.sh`, all three
+  flipped together).
+- **Next up (first `- [ ]`s):** 1. **Videomag** →
   `montage` (componentdock-demo-montage.surge.sh; lines 294 +
-  2301 — ROW-MULTI ×2), 3. **Vizew** → `newsline`
-  (componentdock-demo-newsline.surge.sh; lines 295 + 2303 —
+  2301 — ROW-MULTI ×2), 2. **Vizew** →
+  `newsline` (componentdock-demo-newsline.surge.sh; lines 295 +
+  2303 — ROW-MULTI ×2), 3. **Webmag** → `newsstand`
+  (componentdock-demo-newsstand.surge.sh; lines 296 + 2304 —
   ROW-MULTI ×2)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
@@ -142,6 +143,177 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-02, iteration 244 — `apps/scribble`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process with stdout captured to
+`~/.hermes/cache/scratch/gate244.log`, **GATE_EXIT=0**, **03:14:25 →
+04:25:13 = 70.8 min** (vitest `Start 04:12:32`, `Duration 760.51s`) on
+the final formatted tree, **ONE green attempt** — no gate step failed
+(Prettier `--write apps/scribble`, the scoped re-run, the provenance
+greps and the test-file-absent CSS byte-diff all ran BEFORE the gate;
+the only post-gate edits are markdown — TEMPLATES/README/spec
+checklist/this file — and no gate step reads them).
+
+- `npm run check` (astro check across **245** app workspaces):
+  **exit 0** — the chain reached `lint`; **245 `Result (...)` blocks
+  in the log, every one 0 errors / 0 warnings / 0 hints** (`grep -c
+"Result ("` = 245, **0** `error ts(` lines, **0** nonzero `- N
+errors` lines); scribble scope straight from the gate log:
+  `Result (16 files): 0 errors / 0 warnings / 0 hints` at 03:45:57.
+- `npx eslint .`: **exit 0** (chain reached `build`; `> eslint .`
+  emitted no diagnostics in the log).
+- `npm run build`: exit 0, **245 apps built** (245 `page(s) built`
+  lines); scribble `dist/index.html` **18,804 B** md5
+  `cee291f555e6d1b95fdc5851c3d95693`, CSS `index.C9lHSMqC.css`
+  **13,022 B** md5 `85e8b0de336dfc14cf3baafc071a6ad2` — byte-identical
+  to the pre-gate build (the gate build is the export `vitest`
+  asserted against).
+- `npx vitest run`: **1079 files, 5635/5635 passed**, coverage
+  **100%** — 13093/13093 stmts, 5209/5209 branches, 5262/5262 funcs,
+  12082/12082 lines, **931 files fully covered**, 1 empty file
+  skipped, "No files with missing coverage"; scribble scoped pre-gate
+  run (`npx vitest run apps/scribble --coverage.include='apps/scribble/src/**'`):
+  **5 files, 29/29 tests** (data 6 + Sidebar 4 + Rail 4 + SocialIcon
+  2 + build-output 13), 4 instrumented files **100% ×4** — 33/33
+  stmts, 11/11 branches, 10/10 funcs, 32/32 lines.
+- Extras: `npx openspec validate --specs` **245 passed / 0 failed** ·
+  `npx prettier --check apps/scribble` clean · provenance greps
+  (`colorlib` + `suppablog`, case-insensitive, contents AND filenames
+  under `apps/scribble`) **exit 1 = no matches** · the build-output
+  test's own runtime-assembled sweep green · **Tailwind self-trap
+  avoided**: a test-file-absent rebuild is byte-identical (css md5
+  `85e8b0de…` both ways — the earlier 13,095 B bundle differed only
+  because `SocialIcon.test.tsx` briefly carried an `h-8 w-8` example
+  size used nowhere in the app) · TDD red first: **4 test files
+  failed** on unresolved imports · `npm run readme:status` → total
+  2928 · done 573 · wip 0 · todo 2355 · `git status --short` clean,
+  `HEAD == origin/main`.
+
+**Template (iteration 244):** `apps/scribble` ← ColorLib "Suppablog"
+(lines 293 + 1571 + 2511 — THREE rows, ROW-MULTI ×3, one demo URL
+`componentdock-demo-scribble.surge.sh`, all three flipped together)
+← React reference `free-react-templates/apps/scribble`. Spec-first:
+`openspec/specs/template-scribble/spec.md` committed alone (`771d5cb`,
+**7 requirements / 13 scenarios / 15-item checklist**, `npx openspec
+validate --specs` = 245 passed / 0 failed), checklist 15/15 after the
+green gate. TDD red: `npx vitest run apps/scribble
+--coverage.enabled=false` → **4 test files failed** on unresolved
+`./SocialIcon` / `./Rail` / `./Sidebar` / `../data` imports, then
+green (4 files, 16/16), 29/29 with the build-output test. Port:
+single-page editorial blog — static **`BlogList.astro`**
+(`max-w-[470px]` column: featured article — pink uppercase category +
+`• February 12, 2016` date, 34/48px headline link, serif excerpt +
+the ArrowRight read-more anchor — then 5 articles (headline →
+category + date) + the `LOAD MORE ENTRIES` anchor), static
+**`FeaturedImage.astro`** (`aria-hidden` fixed right-half
+`w-[calc(50%-50px)]` cover panel with the seeded `scribble-1/900/1200`
+background, `hidden … lg:block`), static **`Footer.astro`** (`ml-16
+md:ml-[100px]` border-t bar "More templates at Component Dock" →
+`https://www.componentdock.com/`) — and **exactly ONE React island,
+`client:load`: `Sidebar`** (the whole 420px shell: 320px dark panel —
+search input `placeholder="Type here to search..."` → site-title `h1`
+
+- description → `Primary` nav Home/About/Scroll/Contact → build-time-year
+  copyright — plus the **`Rail`** sub-component: teal `ArrowUp` logo,
+  hamburger toggle `aria-expanded` ⇄ `Open menu`/`Close menu`, six
+  simple-icons socials via **`SocialIcon`**, `SquareChevronUp`
+  scroll-to-top). Collapsed SSR ships
+  `-translate-x-[calc(100%_-_4rem)] md:-translate-x-[320px]` and
+  `aria-expanded="false"` (count 1). Tokens `@theme`: brand `#0697ae`,
+  blush `#d8588c`, ink `#242424`, charcoal `#2d2d2d`, coal `#333333`
+  (minified `#333` in the bundle), body `#5b5b5b`, ash `#848484`, mist
+  `#aabdbd`, fog `#c0d3d3`; ONE Google Fonts link (`Libre+Baskerville:ital,wght@0,400;1,400` + `Montserrat:wght@400;700`); 1
+  picsum ref (a CSS background — the export carries **0 `<img>`**);
+  provenance greps (`colorlib`/`suppablog`, contents + filenames) **no
+  matches**, source-name count 0 in export/CSS/filenames.
+
+**Content-shift deviation (documented):** the reference shifts `<main>`
+from React state (`menuOpen && 'md:ml-[420px]'`); a static `.astro`
+`<main>` cannot read island state, so the island toggles `sidebar-open`
+on `<html>` (the repo's dark-mode class pattern) and `global.css`
+carries the unlayered rule `@media (width>=768px){html.sidebar-open
+main{margin-left:420px}}` — same behaviour, zero extra JS; the island
+test asserts the class flips on toggle and clears on unmount. Second:
+the reference's `document.title` effect becomes the static `<title>`.
+Third: the reference hardcodes `© 2026` in the sidebar copyright; this
+port resolves `new Date().getFullYear()` at build time and the
+build-output test asserts `© ${new Date().getFullYear()}` (year-needle
+rule). Fourth: decorative `href="#"` stays verbatim — **25 in the
+export** (11 island + 14 blog column) + `href="#main"` ×1, matching
+the React reference and iteration 243's precedent.
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Scribble — Blog Template`; meta description names the Astro stack;
+`&amp;` ×0 (the font URL ships `&family=` raw and the copy has no
+ampersand), `&#39;` ×1 ("It's all about experience"), `&#x27;` ×0,
+`&quot;` ×6 (the island `opts` attribute); `<html lang="en">`;
+`id="main"` ×1; landmarks header ×0 (the rail is a plain div) / main ×1
+/ footer ×1 / nav ×1 (island panel) / section ×0 / article ×6 /
+aside ×0, **h1 ×1** / h2 ×6 / h3–h6 ×0, button ×2 (toggle +
+scroll-to-top) / input ×1 / form ×0 / img ×0 / alt ×0, `<svg` ×9
+(three lucide with `xmlns` ×3 + six hand-written brand paths) /
+`<script` ×2 + `<style` ×1 (`astro-island …{display:contents}`) / 0
+`<script src>` / `<link` ×4 (2 preconnects + font + css) /
+`rel="preload"` ×0 / `loading="lazy"` ×0, `<ul` ×2 / `</li>` ×10 /
+raw `<li` ×14 (10 lis + 4 `<link>` tags) / `</p>` ×10 / `<p>` ×1;
+`localStorage` ×0 / `undefined` ×0; exactly ONE `<astro-island>`
+`client="load"` ×1 `props="{}"` ×1 `component-export="default"` ×1
+`{&quot;name&quot;:&quot;Sidebar&quot;` ×1 `<!--astro:end-->` ×1,
+collapsed SSR state (`Open menu` ×1 / `Close menu` ×0,
+`aria-expanded="false"` ×1 / `"true"` ×0, `aria-label="Primary"` ×1,
+`sidebar-open` ×0 in HTML / ×1 in the stylesheet, `translate-x-0` ×0,
+the two closed translate classes ×1 each); copy `Scribble` ×7 (title +
+meta + h1 + description + copyright ×2 + logo label), featured title
+×1, `February 12, 2016` ×6, `LOAD MORE ENTRIES` ×1, `Read more` ×1 /
+`Read More` ×0, `CRAFTING` ×0 (uppercase is CSS-only), `More templates
+at` ×1, `© ${new Date().getFullYear()} Scribble HTML Template.` ×1 /
+`&copy;` ×0, `Component Dock` ×1; anchors `{href="#": 25, #main: 1,
+fonts.googleapis.com: 2, fonts.gstatic.com: 1, font css2 URL: 1
+(family= ×2), picsum: 1, componentdock: 1}`; the exact **11-entry
+aria-label profile** in document order (Primary, Scribble — home,
+Open menu, Twitter, YouTube, Facebook, Vimeo, Behance, RSS, Scroll to
+top, Read more); heading order h1 `Scribble` → featured → 5 post
+titles; 1 unique `picsum.photos/seed/scribble-1/900/1200` ref, no
+other image host; fonts `Libre+Baskerville` + `Montserrat` in the one
+stylesheet href; built CSS **13,022 B** carries
+`--color-brand:#0697ae`, `--color-blush:#d8588c`,
+`--color-ink:#242424`, `--color-coal:#333`, `--color-charcoal:#2d2d2d`,
+`--color-body:#5b5b5b`, `--color-ash:#848484`, `--color-mist:#aabdbd`
+(×2 — token + the `border-mist/40` alpha), `--color-fog:#c0d3d3`,
+`--font-display:` + `"Montserrat"`, `--font-serif:` + `"Libre
+Baskerville"` (assembled `Inter` ×0), `html.sidebar-open` ×1 +
+`margin-left:420px` ×1 + `transition-property:margin` ×1,
+`scroll-behavior` ×1, `::selection` ×1, `:where(.dark` ×0 (no
+`@source packages/ui`).
+
+**Lessons (scribble):** (1) **the test files ARE Tailwind sources —
+again.** `SocialIcon.test.tsx`'s "custom size class" example
+(`h-8 w-8`, used nowhere in the app) emitted `.h-8`/`.w-8` into the
+bundle (13,095 → 13,022 B after switching to the already-used
+`h-6 w-6`); the final `build-output.test.ts` adds ZERO candidates —
+proved by a test-file-absent rebuild hashing byte-identical
+(`85e8b0de…`). Bare-utility words kept out of the test file: `inline`
+(×3 comments → "style attribute"/"hand-written"), `contents`
+(assembled `['conte','nts}</style>']`), `relative` (replaced with
+`full.slice(appDir.length + 1)`), `h-8`/`w-8` (→ `h-6 w-6`). (2) The app's own files passed `astro check` clean on the
+FIRST try (15 files 0/0/0); the only red came from
+`build-output.test.ts` itself — ts(7053) implicit index (`path[...]`)
+and ts(2532) possibly-undefined regex group — both fixed at the root
+(no casts, no `!`, no suppression), after which 16 files 0/0/0.
+
+**Commits pushed (origin/main):** `409ce2f` claim (all three Suppablog
+rows `[~]`) → `771d5cb` spec (15-item checklist) → `34e90ea` feat (18
+app files + `package-lock.json`) → bookkeeping (TEMPLATES three rows
+`[x]`, README status total 2928 · done 573 · wip 0 · todo 2355, spec
+checklist 15/15, PIPELINE iteration 244 + this gates section).
+
+**Top-3 backlog after this run:** 1. Videomag → `montage` (294 + 2301 —
+TWO rows), 2. Vizew → `newsline` (295 + 2303 — TWO rows), 3. Webmag →
+`newsstand` (296 + 2304 — TWO rows). Open decisions unchanged: Astro
+demo deploy target undecided; `AGENTS.md` still blocked by the runtime —
+rules live in README/docs.
 
 ## Last gates (measured 2027-01-02, iteration 243 — `apps/aperture`)
 
