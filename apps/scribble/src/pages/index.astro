@@ -1,0 +1,50 @@
+---
+/**
+ * Page shell — Libre Baskerville + Montserrat via Google Fonts, the static
+ * document title and the single-page composition. ONE React island ships:
+ * the Sidebar (menu-open state — shell translate classes, toggle
+ * label/aria-expanded, and the `sidebar-open` class it flips on <html> so
+ * the static content column can shift right on md+). Blog list, page
+ * footer and the featured image panel are static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Sidebar from '../components/Sidebar'
+import BlogList from '../components/BlogList.astro'
+import Footer from '../components/Footer.astro'
+import FeaturedImage from '../components/FeaturedImage.astro'
+import { documentTitle, skipLabel } from '../data'
+
+const title = documentTitle
+const description =
+  'Scribble — a minimal editorial blog template with a fixed navigation rail, slide-in sidebar, a featured post list, and a full-height image panel, built with Astro, Tailwind CSS, and TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-serif text-body">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+    >
+      {skipLabel}
+    </a>
+    <Sidebar client:load />
+    <main id="main" class="ml-16 transition-[margin] duration-300 md:ml-[100px]">
+      <BlogList />
+    </main>
+    <Footer />
+    <FeaturedImage />
+  </body>
+</html>

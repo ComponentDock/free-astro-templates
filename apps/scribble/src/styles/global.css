@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+/* Scribble brand palette — measured from the reference design's
+   live DOM + stylesheet:
+   brand teal #0697AE (logo bg, title/toggle hover), pink #D8588C (category
+   links), dark surfaces #2D2D2D (rail/search) + #333333 (menu panel),
+   title ink #242424, body text #5B5B5B, muted #848484, dates #AABDBD,
+   load-more #C0D3D3. Display font Montserrat (titles/nav/meta), body font
+   Libre Baskerville (serif editorial text). */
+@theme {
+  --color-brand: #0697ae;
+  --color-blush: #d8588c;
+  --color-ink: #242424;
+  --color-charcoal: #2d2d2d;
+  --color-coal: #333333;
+  --color-body: #5b5b5b;
+  --color-ash: #848484;
+  --color-mist: #aabdbd;
+  --color-fog: #c0d3d3;
+
+  /* Montserrat (display) + Libre Baskerville (serif) — Google Fonts via
+     index.astro (the original bundles its own files; DO NOT copy them). */
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Libre Baskerville', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: var(--color-body);
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+}
+
+/* The Sidebar island flips `sidebar-open` on <html> while the panel is
+   open; the static content column then shifts right on md+ (the
+   reference's `menuOpen && 'md:ml-[420px]'` on <main>). Deliberately
+   unlayered so it outranks the utility layer's `md:ml-[100px]`. */
+@media (min-width: 768px) {
+  html.sidebar-open main {
+    margin-left: 420px;
+  }
+}
