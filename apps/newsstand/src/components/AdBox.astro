@@ -1,0 +1,14 @@
+---
+/**
+ * Reference ad box: bordered placeholder with an image, inside the second
+ * posts section's main column. Static — zero JS.
+ */
+import { adImgAlt, adLabel, adImage } from '../data'
+---
+
+<div class="border border-line p-2">
+  <p class="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-muted">
+    {adLabel}
+  </p>
+  <img src={adImage} alt={adImgAlt} class="mx-auto h-[250px] w-[300px] object-cover" />
+</div>

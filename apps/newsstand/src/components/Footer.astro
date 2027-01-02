@@ -1,0 +1,104 @@
+---
+/**
+ * Light footer (reference `footer#footer` — white, not dark): brand +
+ * Privacy Policy / Advertisement links + 13px muted copyright (col-span-5),
+ * About Us and Categories link columns (col-span-4), and the newsletter
+ * form with a 48px square orange paper-plane button + social icons
+ * (col-span-3), over the Component Dock credit line. The newsletter form
+ * is the second `client:load` island; everything else is static.
+ */
+import {
+  aboutHeading,
+  aboutLinks,
+  categoriesHeading,
+  categoryLinks,
+  copyrightLine,
+  footerLabel,
+  footerNavLabel,
+  footerNavLinks,
+  newsletterHeading,
+  siteName,
+  socialLabel,
+  socialLinks,
+} from '../data'
+import { NewsletterForm } from './NewsletterForm'
+import SocialIcon from './SocialIcon.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer aria-label={footerLabel} class="mt-10 bg-white pb-10">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <div class="lg:col-span-5">
+      <a
+        href="#"
+        class="font-heading text-2xl font-bold uppercase tracking-wide text-ink transition-colors hover:text-brand"
+      >
+        {siteName}
+      </a>
+      <nav aria-label={footerNavLabel} class="mt-5">
+        <ul class="flex gap-6">
+          {footerNavLinks.map((link) => (
+            <li>
+              <a href="#" class="text-sm font-semibold text-ink transition-colors hover:text-brand">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p class="mt-5 text-[13px] text-muted">
+        Copyright © {year} {copyrightLine}
+      </p>
+    </div>
+    <div class="grid grid-cols-2 gap-8 lg:col-span-4">
+      <div>
+        <h3 class="mb-4 font-heading text-base font-bold text-ink">{aboutHeading}</h3>
+        <ul class="flex flex-col gap-2">
+          {aboutLinks.map((link) => (
+            <li>
+              <a href="#" class="text-sm text-body transition-colors hover:text-brand">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-heading text-base font-bold text-ink">{categoriesHeading}</h3>
+        <ul class="flex flex-col gap-2">
+          {categoryLinks.map((link) => (
+            <li>
+              <a href="#" class="text-sm text-body transition-colors hover:text-brand">
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="lg:col-span-3">
+      <h3 class="mb-4 font-heading text-base font-bold text-ink">{newsletterHeading}</h3>
+      <NewsletterForm client:load />
+      <ul aria-label={socialLabel} class="mt-6 flex gap-3">
+        {socialLinks.map((social) => (
+          <li>
+            <a
+              href={social.href}
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-line/60 text-ink transition-colors hover:bg-brand hover:text-white"
+            >
+              <SocialIcon name={social.name} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

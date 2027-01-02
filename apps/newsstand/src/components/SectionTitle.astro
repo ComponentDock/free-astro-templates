@@ -1,0 +1,21 @@
+---
+/**
+ * Reference `.section-title`: 28px, capitalized, 40px bottom margin;
+ * `.text-center` variant for the grey band. Static — zero JS.
+ */
+interface Props {
+  title: string
+  center?: boolean
+}
+
+const { title, center = false } = Astro.props
+---
+
+<h2
+  class:list={[
+    'mb-10 font-heading text-[28px] font-bold capitalize text-ink',
+    center && 'text-center',
+  ]}
+>
+  {title}
+</h2>

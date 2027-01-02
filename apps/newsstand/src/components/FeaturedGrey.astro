@@ -1,0 +1,21 @@
+---
+/**
+ * Section 2 (reference `section.section-grey`): #f8f9fb band with #dfe3eb
+ * top/bottom hairlines, centered "Featured Posts" heading and two large
+ * rounded post cards. Static — zero JS.
+ */
+import { featuredGreyLabel, featuredHeading, featuredLarge } from '../data'
+import PostCard from './PostCard.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<section aria-label={featuredGreyLabel} class="border-y border-line bg-grey">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <SectionTitle title={featuredHeading} center />
+    <div class="grid gap-6 md:grid-cols-2">
+      {featuredLarge.map((post) => (
+        <PostCard post={post} large />
+      ))}
+    </div>
+  </div>
+</section>

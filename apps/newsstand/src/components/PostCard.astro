@@ -1,0 +1,51 @@
+---
+/**
+ * Reference `.post` card: image with a dark bottom gradient overlay holding
+ * the uppercase category badge (cat-N color), date and 18px bold title. The
+ * large variant is used for the grey-band featured cards (1200×675, 10px
+ * radius). Static — zero JS.
+ */
+import { badgeColor, postImage, type Post } from '../data'
+
+interface Props {
+  post: Post
+  large?: boolean
+}
+
+const { post, large = false } = Astro.props
+const [width, height] = large ? [1200, 675] : [800, 500]
+---
+
+<article class="group relative overflow-hidden rounded-[10px]">
+  <img
+    src={postImage(post, width, height)}
+    alt={post.title}
+    class:list={[
+      'w-full object-cover transition-transform duration-300 group-hover:scale-105',
+      large ? 'h-72 md:h-96' : 'h-52 sm:h-56',
+    ]}
+  />
+  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-5">
+    <div class="mb-3 flex items-center gap-2">
+      <span
+        class:list={[
+          'rounded px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white',
+          badgeColor(post.categoryId),
+        ]}
+      >
+        {post.category}
+      </span>
+      <span class="text-xs font-light text-white/85">{post.date}</span>
+    </div>
+    <h3
+      class:list={[
+        'font-heading font-bold leading-snug text-white',
+        large ? 'text-xl md:text-2xl' : 'text-lg',
+      ]}
+    >
+      <a href="#" class="transition-colors hover:text-brand">
+        {post.title}
+      </a>
+    </h3>
+  </div>
+</article>

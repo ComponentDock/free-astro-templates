@@ -1,0 +1,32 @@
+---
+/**
+ * Section 1 (white): main column with the "Recent Posts" 28px heading and
+ * six post cards (3×2 grid) + sidebar "Most Read" widget list. Static —
+ * zero JS.
+ */
+import { mostRead, mostReadHeading, recentHeading, recentPosts, recentSectionLabel } from '../data'
+import PostCard from './PostCard.astro'
+import PostWidget from './PostWidget.astro'
+import SectionTitle from './SectionTitle.astro'
+---
+
+<section aria-label={recentSectionLabel} class="bg-white">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[2fr_1fr] lg:px-8">
+    <div>
+      <SectionTitle title={recentHeading} />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {recentPosts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    </div>
+    <aside aria-label={mostReadHeading}>
+      <SectionTitle title={mostReadHeading} />
+      <div class="flex flex-col gap-5">
+        {mostRead.map((post) => (
+          <PostWidget post={post} />
+        ))}
+      </div>
+    </aside>
+  </div>
+</section>
