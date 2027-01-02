@@ -243,18 +243,18 @@ Component Dock (`https://www.componentdock.com/`) instead.
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes
-- [ ] `npx astro check` clean inside `apps/aperture`
-- [ ] `npx eslint .` reports 0 errors
-- [ ] `npx vitest run` all green with 100% lines/functions/branches/statements (islands + data instrumented; `.astro` files excluded per docs/verification.md)
-- [ ] Build-output test asserts the exported HTML: section order, landmarks, island markup (`<astro-island client="load">` × 2), all 20 tiles SSR'd, picsum/Google Fonts placeholders, Component Dock footer link
-- [ ] `npm run build` succeeds and produces `apps/aperture/dist/`
-- [ ] Section order matches the reference 1:1; brand tokens (#0ECE91, #111111, #B7B7B7, #222222, Aldrich + Raleway) used via `@theme`
-- [ ] No design-site assets copied (picsum seeds `aperture-<n>`, Google Fonts links, lucide icons only)
-- [ ] Footer credits Component Dock with a link to https://www.componentdock.com/
-- [ ] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
-- [ ] Navigation bar — site name "Aperture", section links, About dropdown, search overlay, mobile menu (island)
-- [ ] Hero — centered uppercase welcome headline (static `.astro`)
-- [ ] Gallery — six category filters with green underline, 20 masonry tiles with hover captions, filtering hides non-matching tiles (island)
-- [ ] Footer — logo, copyright line with heart, social icons (static `.astro`)
-- [ ] Page composition — banner/main/contentinfo landmarks, title "Aperture — Photography Template"
+- [x] `npm run spec:validate` passes
+- [x] `npx astro check` clean inside `apps/aperture`
+- [x] `npx eslint .` reports 0 errors
+- [x] `npx vitest run` all green with 100% lines/functions/branches/statements (islands + data instrumented; `.astro` files excluded per docs/verification.md)
+- [x] Build-output test asserts the exported HTML: section order, landmarks, island markup (`<astro-island client="load">` × 2), all 20 tiles SSR'd, picsum/Google Fonts placeholders, Component Dock footer link
+- [x] `npm run build` succeeds and produces `apps/aperture/dist/`
+- [x] Section order matches the reference 1:1; brand tokens (#0ECE91, #111111, #B7B7B7, #222222, Aldrich + Raleway) used via `@theme`
+- [x] No design-site assets copied (picsum seeds `aperture-<n>`, Google Fonts links, lucide icons only)
+- [x] Footer credits Component Dock with a link to https://www.componentdock.com/
+- [x] No references to ColorLib (name, domain or URL) in any app file or filename — provenance stays in this spec, TEMPLATES.md and the commit text
+- [x] Navigation bar — site name "Aperture", section links, About dropdown, search overlay, mobile menu (island)
+- [x] Hero — centered uppercase welcome headline (static `.astro`)
+- [x] Gallery — six category filters with green underline, 20 masonry tiles with hover captions, filtering hides non-matching tiles (island)
+- [x] Footer — logo, copyright line with heart, social icons (static `.astro`)
+- [x] Page composition — banner/main/contentinfo landmarks, title "Aperture — Photography Template"

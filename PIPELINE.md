@@ -123,18 +123,18 @@
   `apps/rekindle`; iteration 237 = `apps/odyssey`; iteration 238 =
   `apps/sojourn`; iteration 239 = `apps/serif`; iteration 240 =
   `apps/clamor`; iteration 241 = `apps/fable`; iteration 242 =
-  `apps/miscellany`.
-- **Current template:** `apps/miscellany` — DONE and marked `[x]` in
-  TEMPLATES.md (Stuff — THREE rows, lines 291 + 507 + 2297, ROW-MULTI ×3,
-  one demo URL `componentdock-demo-miscellany.surge.sh`, all three flipped
-  together).
-- **Next up (first `- [ ]`s):** 1. **Sunzine** →
-  `aperture` (componentdock-demo-aperture.surge.sh; lines 292 + 1888 +
-  2559 + 2653 — ROW-MULTI ×4), 2. **Suppablog** →
+  `apps/miscellany`; iteration 243 = `apps/aperture`.
+- **Current template:** `apps/aperture` — DONE and marked `[x]` in
+  TEMPLATES.md (Sunzine — FOUR rows, lines 292 + 1888 + 2559 + 2653,
+  ROW-MULTI ×4, one demo URL `componentdock-demo-aperture.surge.sh`,
+  all four flipped together).
+- **Next up (first `- [ ]`s):** 1. **Suppablog** →
   `scribble` (componentdock-demo-scribble.surge.sh; lines 293 +
-  1571 + 2511 — ROW-MULTI ×3), 3. **Videomag** →
+  1571 + 2511 — ROW-MULTI ×3), 2. **Videomag** →
   `montage` (componentdock-demo-montage.surge.sh; lines 294 +
-  2301 — ROW-MULTI ×2)
+  2301 — ROW-MULTI ×2), 3. **Vizew** → `newsline`
+  (componentdock-demo-newsline.surge.sh; lines 295 + 2303 —
+  ROW-MULTI ×2)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -142,6 +142,89 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-02, iteration 243 — `apps/aperture`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process with stdout captured to
+`~/.hermes/cache/scratch/gate243b.log`, **GATE_EXIT=0**, **00:11:26
+→ 01:20:16 = 68.8 min** (vitest `Duration 715.86s`) on the final
+formatted tree. **Two attempts:** the first run
+(`gate243.log`, 22:46:07 → 23:54, exit 1) failed on exactly ONE
+build-output needle — `count(css, '--color-dim')` expected 0, got 1 —
+root cause: the needle had been "measured" with a broken grep
+(`grep --color-heart …` parses the leading `--` as an OPTION, errors
+out and prints 0), so the assertion was wrong, not the build. Fixed to
+the real values (`--color-dim:#707070` = 1, `--color-heart:#b91b1b`
+= 1 — every `@theme` var ships in `:root` even when unused) and the
+second attempt was green, one shot.
+
+- `npm run check` (astro check across **244** app workspaces):
+  **exit 0** — the chain reached `lint`; **244 `Result (...)` blocks
+  in the log, every one 0 errors / 0 warnings / 0 hints** (`grep -c
+"Result ("` = 244); aperture scope straight from the gate log:
+  `Result (13 files): 0 errors / 0 warnings / 0 hints`.
+- `npx eslint .`: **exit 0** (chain reached `build`; no diagnostics in
+  the log).
+- `npm run build`: exit 0, **244 apps built** (244 `page(s) built`
+  lines); aperture `dist/index.html` **31,546 B** md5
+  `59d51abbe038638f6374b994ea4877ff`, CSS `index.DaclOYOF.css`
+  **19,252 B** md5 `ec8b5175bc78443dd1d5c387d82bfc2f` — the gate build
+  is the export `vitest` asserted against (the test runs after the
+  build step in the chain).
+- `npx vitest run`: **1074 files, 5606/5606 passed**, coverage
+  **100%** — 13060/13060 stmts, 5198/5198 branches, 5252/5252 funcs,
+  12050/12050 lines (from `coverage/coverage-summary.json`); aperture
+  scoped: **3 instrumented files all 100%** (data.ts, Navbar.tsx,
+  Gallery.tsx — the `.astro` files and tests are excluded by the
+  coverage config, see docs/verification.md). Scoped pre-gate run: 4
+  test files, **27/27** (data 6 + Navbar 7 + Gallery 4 + build-output
+  10).
+- Extras: `npx openspec validate --specs` **244 passed / 0 failed** ·
+  `npx prettier --check apps/aperture` clean · provenance grep
+  (`colorlib`/`sunzine`, case-insensitive, contents AND filenames under
+  `apps/aperture`) **no matches** · `npm run readme:status` → total
+  2928 · done 570 · wip 0 · todo 2358 · `git status --short` clean,
+  `HEAD == origin/main`.
+
+**Template (iteration 243):** `apps/aperture` ← ColorLib "Sunzine"
+(lines 292 + 1888 + 2559 + 2653 — FOUR rows, ROW-MULTI ×4, one demo
+URL `componentdock-demo-aperture.surge.sh`, all four flipped together)
+← React reference `free-react-templates/apps/aperture`. Spec-first:
+`openspec/specs/template-aperture/spec.md` committed alone (`aad3a30`,
+**8 requirements / 15 scenarios / 15-item checklist**, `npx openspec
+validate --specs` = 244 passed / 0 failed), checklist 15/15. Real red
+before green: first `npx astro check` → **1 × ts(2322)** (the lucide
+`Camera` in `Footer.astro` given `class` instead of `className` — the
+iteration-242 trap again) plus **1 hint ts(6385)** (`React.FormEvent`
+is deprecated in @types/react 19 → `type SubmitEvent`), then 0/0/0.
+Ported the React reference → `apps/aperture` (11 files): static
+**`Hero.astro`** (centered uppercase welcome headline) and
+**`Footer.astro`** (dark #222222 bar: camera logo, copyright line with
+build-time `new Date().getFullYear()`, three inline-SVG social glyphs +
+Component Dock credit) — plus exactly **TWO islands / TWO
+`client:load` mounts**: `Navbar` (About dropdown always ships
+`aria-expanded="false"`, mobile panel + search overlay UNMOUNT while
+closed) and `Gallery` (active category filter; all 20 masonry tiles
+SSR with "All" pressed — `aria-pressed` ×6 = 1 true + 5 false, 20
+`<h3>` captions, 20 picsum imgs). Tokens `@theme`: brand `#0ece91`,
+ink `#111111`, muted `#b7b7b7`, dim `#707070`, coal `#222222`, heart
+`#b91b1b`; ONE Google Fonts link (Aldrich + Raleway); 20 picsum refs;
+provenance grep (`colorlib`/`sunzine`, contents + filenames) **no
+matches**, source-template name count **0** in export/CSS/filenames.
+Build-output needles measured by scratch `aperture_needles.mjs`
+(re-measured against the gate export — html 31,546 B, css 19,252 B).
+
+**Lessons (aperture):** (1) **never measure a needle with
+`grep --something`** — a leading `--` is parsed as a grep OPTION, the
+command errors and prints 0, and the bogus 0 becomes a failing
+assertion an hour later; use `grep -o -e '<needle>'` (this cost the
+first gate attempt). (2) **every `@theme` var ships in `:root` even
+when no utility uses it** — assert presence with the authored value
+(`--color-dim:#707070`), never absence. (3) The `.astro` +
+lucide `class`→`className` ts(2322) and the `React.FormEvent`
+ts(6385) hint both bite every new app that ports a React header
+verbatim — fix before the first `astro check`.
 
 ## Last gates (measured 2027-01-01, iteration 242 — `apps/miscellany`)
 
@@ -22380,29 +22463,20 @@ border-line`, `Copyright © 2026 Zest. All rights reserved.` + the
 
 ## Backlog (top of TEMPLATES.md — first three `- [ ]`)
 
-1. **Katt** → `apps/zine` (react demo: componentdock-demo-zine.surge.sh; line 269)
-2. **Libro** → `apps/tome` (react demo: componentdock-demo-tome.surge.sh; line 270)
-3. **Lifeleck** → `apps/ochre` (react demo: componentdock-demo-ochre.surge.sh; line 271)
+1. **Suppablog** → `apps/scribble` (react demo: componentdock-demo-scribble.surge.sh; lines 293 + 1571 + 2511)
+2. **Videomag** → `apps/montage` (react demo: componentdock-demo-montage.surge.sh; lines 294 + 2301)
+3. **Vizew** → `apps/newsline` (react demo: componentdock-demo-newsline.surge.sh; lines 295 + 2303)
 
-2,415 entries not started (README status: total 2928 · done 513 ·
-wip 0 · todo 2415 — measured from `node scripts/readme-status.mjs`
-after marking Juli (saffron, iteration 219) done — TWO lines flipped
-this time (lines 268 under Blog + 2483 under Website, one demo URL
-`componentdock-demo-saffron.surge.sh`, ROW-MULTI). The run before that
-(iteration 218, volt) flipped TWO lines (lines 267 under Blog + 1794
-under Website, one demo URL
-`componentdock-demo-volt.surge.sh`, ROW-MULTI). The run before that
-(iteration 217, trailhead) flipped ONE line (Hikers 266). The run
-before that (iteration 216, savor) flipped TWO lines (lines 265 under
-Blog + 1864, one demo URL
-`componentdock-demo-savor.surge.sh`, ROW-MULTI; Flavor 6 at line 1863
-shares that URL but was already `[x]`). The run before that (iteration
-215, crumb) flipped ONE line (Foode 264). The run before that
-(iteration 214, feast) flipped three rows by demo URL (Foodblog
-line 263 + Flatter lines 1083/1862, ROW-MULTI).
-The run before that (iteration 212, roam) flipped Fantasy's TWO rows the
-same way — lines 261 under Blog and 3066 under Travel, one demo URL,
-`componentdock-demo-roam.surge.sh`.
+2,358 entries not started (README status: total 2928 · done 570 ·
+wip 0 · todo 2358 — measured from `node scripts/readme-status.mjs`
+after marking Sunzine (aperture, iteration 243) done — FOUR lines
+flipped (lines 292 under Blog + 1888 + 2559 + 2653, one demo URL
+`componentdock-demo-aperture.surge.sh`, ROW-MULTI ×4). The run before
+that (iteration 242, miscellany) flipped THREE lines (lines 291 under
+Blog + 507 + 2297, one demo URL
+`componentdock-demo-miscellany.surge.sh`, ROW-MULTI). The run before
+that (iteration 241, fable) flipped ONE line. The run before that
+(iteration 240, clamor) flipped TWO lines.
 Duplicate source entries are
 synced in ONE pass: entries with the same ColorLib source URL AND the same
 react demo URL are the same app, so a completed app marks every
@@ -22432,6 +22506,16 @@ repo has already built.
 
 - Orient: `git pull --rebase origin main`, read this file, then claim the
   first `- [ ]` in `TEMPLATES.md` (commit the `[~]` mark early).
+- **Measure build-output needles with `grep -o -e '<needle>'`** — a
+  needle that starts with `--` is parsed by grep as an OPTION, the
+  command errors and prints a bogus 0 (aperture: `--color-dim`/
+  `--color-heart` "measured" 0, actually 1 → one failed gate attempt).
+- **Every `@theme` var ships in `:root` even when no utility uses it**
+  (aperture) — assert `--color-dim:#707070` = 1, never absence.
+- **New app porting a React header: fix `class`→`className` on lucide
+  components inside `.astro` (ts2322) and `React.FormEvent`→`type
+SubmitEvent` (ts6385 hint) BEFORE the first `astro check`** — both
+  hit iterations 242 and 243.
 - **Build-test `@theme` needles must use the MINIFIED hex** (saffron):
   lightningcss shorthand-normalises the built CSS — assert
   `--color-ink:#444`, `--color-body:#555`, `--color-rule:#ddd` (not the
