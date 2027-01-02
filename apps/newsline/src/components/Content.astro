@@ -1,0 +1,33 @@
+---
+/**
+ * Main content grid (reference `.post-area`): Featured / Sport /
+ * Business carousels + Latest News in the left column, widget sidebar
+ * in the right column. The three carousels and the sidebar are
+ * `client:load` islands (rotation + subscribe/form state); this
+ * section wrapper itself is static.
+ */
+import {
+  businessHeading,
+  businessVideos,
+  contentSectionLabel,
+  featuredHeading,
+  featuredVideos,
+  sportHeading,
+  sportVideos,
+} from '../data'
+import LatestNews from './LatestNews.astro'
+import Sidebar from './Sidebar'
+import VideoCarousel from './VideoCarousel'
+---
+
+<section aria-label={contentSectionLabel} class="bg-night">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-3 lg:px-8">
+    <div class="flex flex-col gap-14 lg:col-span-2">
+      <VideoCarousel client:load heading={featuredHeading} videos={featuredVideos} large={true} />
+      <VideoCarousel client:load heading={sportHeading} videos={sportVideos} />
+      <VideoCarousel client:load heading={businessHeading} videos={businessVideos} />
+      <LatestNews />
+    </div>
+    <Sidebar client:load />
+  </div>
+</section>

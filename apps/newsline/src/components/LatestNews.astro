@@ -1,0 +1,43 @@
+---
+/**
+ * Latest News (reference `.latest-news-area`): heading above a list of
+ * post rows (thumbnail left, title + meta right). Static `.astro` —
+ * zero JS.
+ */
+import { cardImage, latestNews, latestNewsHeading, latestNewsSectionLabel } from '../data'
+import PostMeta from './PostMeta.astro'
+---
+
+<section aria-label={latestNewsSectionLabel}>
+  <h3 class="mb-6 font-display text-xl font-bold uppercase tracking-wide text-white">
+    {latestNewsHeading}
+  </h3>
+  <ul class="flex flex-col gap-5">
+    {latestNews.map((post) => (
+      <li>
+        <article class="flex gap-4">
+          <a href="#" class="shrink-0">
+            <img
+              src={cardImage(post, 140, 90)}
+              alt={post.title}
+              class="h-[90px] w-[140px] object-cover"
+            />
+          </a>
+          <div>
+            <p class="mb-1 font-display text-xs font-bold uppercase tracking-widest text-brand">
+              {post.category}
+            </p>
+            <h4 class="font-display text-base font-bold leading-snug text-white">
+              <a href="#" class="transition-colors hover:text-brand">
+                {post.title}
+              </a>
+            </h4>
+            <div class="mt-1.5">
+              <PostMeta meta={post.meta} />
+            </div>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ul>
+</section>

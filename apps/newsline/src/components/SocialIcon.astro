@@ -1,0 +1,18 @@
+---
+/**
+ * Inline brand icon (simple-icons path data) — lucide dropped brand
+ * icons, so the top-bar + footer social stacks render these directly.
+ */
+import { socialPaths, type SocialName } from '../data'
+
+interface Props {
+  name: SocialName
+  class?: string
+}
+
+const { name, class: className = 'h-4 w-4' } = Astro.props
+---
+
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" class={className}>
+  <path d={socialPaths[name]} />
+</svg>

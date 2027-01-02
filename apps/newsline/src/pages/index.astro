@@ -1,0 +1,54 @@
+---
+/**
+ * Page shell — Roboto via Google Fonts, the static document title and
+ * the single-page composition. SIX React islands ship, all
+ * `client:load`: Navbar (dropdown / mobile-menu state), Hero
+ * (playlist swap), VideoCarousel ×3 (prev/next rotation, mounted from
+ * Content.astro) and Sidebar (subscribe + newsletter state). TopHeader,
+ * TrendingVideos, Content's wrapper and LatestNews and Footer are
+ * static `.astro` with zero JS.
+ */
+import '../styles/global.css'
+import Content from '../components/Content.astro'
+import Footer from '../components/Footer.astro'
+import Hero from '../components/Hero'
+import Navbar from '../components/Navbar'
+import TopHeader from '../components/TopHeader.astro'
+import TrendingVideos from '../components/TrendingVideos.astro'
+import { documentTitle, siteDescription, skipLabel } from '../data'
+
+const title = documentTitle
+const description = siteDescription
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-night font-display text-white">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+    >
+      {skipLabel}
+    </a>
+    <TopHeader />
+    <Navbar client:load />
+    <main id="main">
+      <Hero client:load />
+      <TrendingVideos />
+      <Content />
+    </main>
+    <Footer />
+  </body>
+</html>
