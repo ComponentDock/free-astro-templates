@@ -1,0 +1,31 @@
+---
+/**
+ * PostMeta — shared post meta row (reference `div.post-meta`): circular
+ * avatar + author + bullet + date + bullet + comment count. Static `.astro`
+ * twin of PostMeta.tsx (the hero island renders its own copy).
+ */
+import { MessageCircle } from 'lucide-react'
+import { cn } from '@free-astro-templates/ui'
+import { authorAvatar, authorName, commentCount, postDate } from '../data'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<div
+  class={cn(
+    'flex items-center gap-1.5 text-[13px] uppercase tracking-[.1em] text-muted',
+    className,
+  )}
+>
+  <img src={authorAvatar} alt="" class="h-[30px] w-[30px] rounded-full object-cover" />
+  <span>{authorName}</span>
+  <span aria-hidden="true">•</span>
+  <span>{postDate}</span>
+  <span aria-hidden="true">•</span>
+  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+  <span>{commentCount}</span>
+</div>

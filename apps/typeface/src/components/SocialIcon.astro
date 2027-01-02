@@ -1,0 +1,19 @@
+---
+/**
+ * SocialIcon — inline brand icon (simple-icons path data). Static `.astro`
+ * markup; no JS. The island twin (if an island ever needs one) would live
+ * in SocialIcon.tsx.
+ */
+import { socialPaths, type SocialName } from '../data'
+
+interface Props {
+  name: SocialName
+  class?: string
+}
+
+const { name, class: className = 'h-5 w-5' } = Astro.props
+---
+
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" class={className}>
+  <path d={socialPaths[name]}></path>
+</svg>

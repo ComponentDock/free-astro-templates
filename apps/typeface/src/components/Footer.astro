@@ -1,0 +1,114 @@
+---
+/**
+ * Footer — dark footer (reference `footer.site-footer`, bg #262626): about
+ * column, latest post entries, quick links + social, and the copyright bar
+ * with an original attribution (the source credit is replaced) over the
+ * Component Dock credit line. Static `.astro`; the year resolves at build
+ * time (year-needle rule).
+ */
+import SocialIcon from './SocialIcon.astro'
+import {
+  commentCount,
+  footerAboutHeading,
+  footerAboutText,
+  footerCopyright,
+  footerLatestHeading,
+  footerPosts,
+  footerSocials,
+  imgUrl,
+  postDate,
+  quickLinks,
+  quickLinksHeading,
+  readMoreLabel,
+  socialHeading,
+  socialLabels,
+} from '../data'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="mt-20 bg-footer px-4 py-20 text-white/50">
+  <div class="mx-auto grid max-w-[1250px] gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <section aria-label={footerAboutHeading}>
+      <h3 class="mb-6 font-heading text-sm font-bold tracking-[.2em] text-white uppercase">
+        {footerAboutHeading}
+      </h3>
+      <img src={imgUrl('typeface-13', 400, 260)} alt="" class="w-full object-cover" />
+      <p class="mt-4 text-sm leading-relaxed">{footerAboutText}</p>
+      <a href="#" class="mt-3 inline-block text-sm text-white underline-offset-4 hover:underline">
+        {readMoreLabel}
+      </a>
+    </section>
+
+    <section aria-label={footerLatestHeading}>
+      <h3 class="mb-6 font-heading text-sm font-bold tracking-[.2em] text-white uppercase">
+        {footerLatestHeading}
+      </h3>
+      <ul class="space-y-5">
+        {footerPosts.map((post) => (
+          <li>
+            <a href="#" class="group flex gap-4">
+              <img
+                src={imgUrl(post.seed, 120, 120)}
+                alt=""
+                class="h-20 w-20 shrink-0 object-cover"
+              />
+              <span>
+                <span class="font-heading text-lg leading-snug text-white transition-colors group-hover:text-brand-hover">
+                  {post.title}
+                </span>
+                <span class="mt-1 block text-sm">
+                  {postDate} • {commentCount} comments
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-label={quickLinksHeading}>
+      <h3 class="mb-6 font-heading text-sm font-bold tracking-[.2em] text-white uppercase">
+        {quickLinksHeading}
+      </h3>
+      <ul class="space-y-2.5">
+        {quickLinks.map((link) => (
+          <li>
+            <a href="#" class="text-sm text-white transition-colors hover:text-brand-hover">
+              {link}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-label={socialHeading}>
+      <h3 class="mb-6 font-heading text-sm font-bold tracking-[.2em] text-white uppercase">
+        {socialHeading}
+      </h3>
+      <ul class="space-y-2.5">
+        {footerSocials.map((name) => (
+          <li>
+            <a
+              href="#"
+              aria-label={socialLabels[name]}
+              class="flex items-center gap-3 text-sm text-white transition-colors hover:text-brand-hover"
+            >
+              <SocialIcon name={name} class="h-4 w-4" />
+              {socialLabels[name]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <div class="mx-auto mt-16 max-w-[1250px] border-t border-white/10 pt-8 text-center text-sm">
+    <p>{footerCopyright(year)}</p>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at{' '}
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>
