@@ -352,20 +352,20 @@ own credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes for
+- [x] `npm run spec:validate` passes for
       `openspec/specs/template-newsstand`
-- [ ] `npx astro check` clean inside `apps/newsstand`
-- [ ] `npx eslint .` reports 0 errors
-- [ ] `npx vitest run` all green with 100% lines/functions/branches/
+- [x] `npx astro check` clean inside `apps/newsstand`
+- [x] `npx eslint .` reports 0 errors
+- [x] `npx vitest run` all green with 100% lines/functions/branches/
       statements (islands + data instrumented; `.astro` files excluded
       per docs/verification.md)
-- [ ] Build-output test asserts the exported HTML: section order,
+- [x] Build-output test asserts the exported HTML: section order,
       landmarks, exactly two `<astro-island client="load">` mounts
       (Navbar, NewsletterForm), collapsed search/drawer SSR state,
       picsum images, Google Fonts link, Component Dock footer link
-- [ ] `npm run build` succeeds and produces `apps/newsstand/dist/`
-- [ ] Section order matches the reference 1:1: fixed header → Recent
+- [x] `npm run build` succeeds and produces `apps/newsstand/dist/`
+- [x] Section order matches the reference 1:1: fixed header → Recent
       Posts + Most Read → grey Featured Posts band → Featured Posts +
       widgets → light footer
-- [ ] Brand orange `#FF8700` + category accents in `@theme`; Nunito +
+- [x] Brand orange `#FF8700` + category accents in `@theme`; Nunito +
       Nunito Sans loaded via ONE Google Fonts link

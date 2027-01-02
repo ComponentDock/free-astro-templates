@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Iteration:** 246 (2027-01-02). Iteration 0 = bootstrap (reference port
+- **Iteration:** 247 (2027-01-02). Iteration 0 = bootstrap (reference port
   `apps/expanda`), iteration 1 = `apps/drift`; iterations 2–4 landed
   `apps/orbit`, `apps/vista`, `apps/tears`; iteration 5 = `apps/blaze`;
   iteration 6 = `apps/cloud`; iteration 7 = `apps/flick`;
@@ -125,15 +125,14 @@
   `apps/clamor`; iteration 241 = `apps/fable`; iteration 242 =
   `apps/miscellany`; iteration 243 = `apps/aperture`; iteration 244 =
   `apps/scribble`; iteration 245 = `apps/montage`; iteration 246 =
-  `apps/newsline`.
-- **Current template:** `apps/newsline` — DONE and marked `[x]` in
-  TEMPLATES.md (Vizew — TWO rows, lines 295 + 2303, ROW-MULTI ×2,
-  demo `componentdock-demo-newsline.surge.sh`, both flipped together).
-- **Next up (first `- [ ]`s):** 1. **Webmag** →
-  `newsstand` (componentdock-demo-newsstand.surge.sh; lines 296 +
-  2304 — ROW-MULTI ×2), 2. **Wordify** → `typeface`
-  (componentdock-demo-typeface.surge.sh; line 297 — ONE row), 3. **Wordsmith** → `parchment`
-  (componentdock-demo-parchment.surge.sh; line 298 — ONE row)
+  `apps/newsline`; iteration 247 = `apps/newsstand`.
+- **Current template:** `apps/newsstand` — DONE and marked `[x]` in
+  TEMPLATES.md (Webmag — TWO rows, lines 296 + 2304, ROW-MULTI ×2,
+  demo `componentdock-demo-newsstand.surge.sh`, both flipped together).
+- **Next up (first `- [ ]`s):** 1. **Wordify** →
+  `typeface` (componentdock-demo-typeface.surge.sh; line 297 — ONE row), 2. **Wordsmith** → `parchment`
+  (componentdock-demo-parchment.surge.sh; line 298 — ONE row), 3. **World** →
+  `atlas` (componentdock-demo-atlas.surge.sh; lines 299 + 540 + 2305 — ROW-MULTI ×3)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -141,6 +140,169 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-02, iteration 247 — `apps/newsstand`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process with stdout captured to
+`~/.hermes/cache/scratch/gate247.log`, **GATE_EXIT=0**, **11:35:43 →
+12:52:54 = 77.2 min** (vitest `Duration 664.78s`) on the final
+formatted tree, **ONE green attempt** — no gate step failed (Prettier
+`--write apps/newsstand`, the scoped re-runs, the provenance greps and
+the scratch census all ran BEFORE the gate; the only post-gate edits
+are markdown — TEMPLATES/README/spec checklist/this file — and no gate
+step reads them).
+
+- `npm run check` (astro check across **248** app workspaces): **exit
+  0** — the chain reached `lint`; **248 `Result (...)` blocks**, every
+  one 0 errors / 0 warnings / 0 hints (**248** of each of `0 errors`,
+  `0 warnings`, `0 hints`, **0** `error ts(` lines; newsstand scope:
+  `Result (28 files): 0 errors / 0 warnings / 0 hints` at 11:58:13).
+- `npx eslint .`: **exit 0** (chain reached `build`; no diagnostics in
+  the log).
+- `npm run build`: exit 0, **248 apps built** (248 `page(s) built`
+  lines); newsstand `dist/index.html` **33,292 B** md5
+  `14e79849a7bd869c345fef74ca4229e0`, CSS `index.D8FCPJTx.css`
+  **20,095 B** md5 `21b66166b84554ca99f9dc61f8414605` — byte-identical
+  to the pre-gate census build AND to the rebuild with the build-output
+  test file present (no Tailwind self-trap: the test file adds zero
+  candidates).
+- `npx vitest run`: **1097 files, 5754/5754 passed**, coverage
+  **100%** — 13386/13386 stmts, 5305/5305 branches, 5352/5352 funcs,
+  12355/12355 lines; newsstand scoped
+  (`npx vitest run apps/newsstand --coverage.include='apps/newsstand/src/**'`):
+  **6 files, 44/44 tests** (data 15 + Navbar 8 + SearchOverlay 5 +
+  AsideDrawer 4 + NewsletterForm 3 + build-output 9), **7 files fully
+  covered, "No files with missing coverage"** — 97/97 stmts, 17/17
+  branches, 23/23 funcs, 93/93 lines.
+- Extras: openspec **248 passed / 0 failed** · `prettier --check
+apps/newsstand openspec/specs/template-newsstand` clean · provenance
+  greps (`colorlib` + `webmag`, contents AND filenames under
+  `apps/newsstand`) **no matches** · TDD red first: **4 test files
+  failed** on unresolved `./SearchOverlay` / `./AsideDrawer` /
+  `./Navbar` / `./NewsletterForm` imports, `data.test.ts` already green
+  (15/15) · `npm run readme:status` → total 2928 · done 579 · wip 0 ·
+  todo 2349 · `git status --short` clean, `HEAD == origin/main`.
+
+**Template (iteration 247):** `apps/newsstand` ← ColorLib "Webmag"
+(TEMPLATES rows lines **296 + 2304 — TWO copies**, ROW-MULTI ×2, one
+demo URL `componentdock-demo-newsstand.surge.sh`, both flipped
+together) ← React reference `free-react-templates/apps/newsstand`.
+Spec-first: `openspec/specs/template-newsstand/spec.md` committed alone
+(`5d81c74`, **10 requirements / 18 scenarios / 8-item checklist**;
+`npx openspec validate --specs` = **248 passed / 0 failed**), checklist
+8/8 after the green gate. TDD red: first `npx vitest run apps/newsstand
+--coverage.enabled=false` → **4 test files failed** on unresolved
+island imports (data green), then green (5 files, 35), 44/44 with the
+build-output test. Port: single-page magazine landing — static
+**`RecentPosts.astro`** (`aria-label="Recent posts"`, 28px capitalized
+h2 + six cards `sm:grid-cols-2 lg:grid-cols-3`, image + dark bottom
+gradient overlay carrying the uppercase category badge, date and 18px
+title link, beside the "Most Read" aside with four 105×70 thumb rows),
+static **`FeaturedGrey.astro`** (`border-y border-line bg-grey`,
+centered h2 + two large `h-72 md:h-96` 1200×675 cards), static
+**`PostsSidebar.astro`** (`aria-label="Featured posts with sidebar"`:
+four cards + the bordered `AdBox` (Advertisement label + 300×250
+image), sidebar "Most Read" + `CategoriesWidget` (four colored links
+with colored count badges 340/74/41/35) + `TagsWidget` (nine pill
+links)), static **`Footer.astro`** (light: wordmark + Privacy Policy /
+Advertisement nav + build-time-year copyright, About Us + Categories
+link columns, "Join our Newsletter" heading + the island + five round
+social links, over the "More templates at Component Dock" credit →
+`https://www.componentdock.com/`) plus static twins
+**`SectionTitle.astro`** / **`PostCard.astro`** / **`PostWidget.astro`**
+/ **`AdBox.astro`** / **`CategoriesWidget.astro`** / **`TagsWidget.astro`**
+/ **`SocialIcon.astro`** — and **exactly TWO React islands, both
+`client:load`: `Navbar`** (fixed white 70px bar: wordmark → `#`,
+six hairline-divided nav cells with category hover colors via the
+shared `cn`, hamburger `aria-controls="nav-aside"` + search toggle,
+both `aria-expanded="false"` collapsed; owns the **`SearchOverlay`**
+sub-component — `role="search"`, placeholder "Enter Your Search ...",
+autofocus, Escape/submit/close all close it — and the
+**`AsideDrawer`** sub-component — `role="dialog" aria-modal`
+"Menu drawer", wordmark + close, six stacked links that close it on
+click, "Recent Posts" ×3 widget rows via the island
+**`PostWidget.tsx`** twin, "Follow us" + five socials via the island
+**`SocialIcon.tsx`** twin) and **`NewsletterForm`** (label "Email
+address" + required email input "Enter your email" + 48px square
+orange Send button `aria-label="Subscribe"`; valid submit →
+`role="status"` "Thanks for subscribing!" replacing the form; invalid
+submit exercised via direct `fireEvent.submit`; typed
+`SubmitEvent<HTMLFormElement>`). Tokens `@theme`: brand `#ff8700` +
+brand-dark `#e67a00`, cat-1 `#4bb92f`, cat-3 `#8d00ff`, cat-4
+`#0078ff`, ink `#212631`, body `#3d455c`, muted `#5c6a7d`, line
+`#dfe3eb`, grey `#f8f9fb`; fonts `--font-sans` Nunito +
+`--font-heading` Nunito Sans; ONE Google Fonts link
+(`Nunito:wght@300;400;600;700` + `Nunito+Sans:wght@700;800`); 21
+picsum refs (**17 unique seeds** newsstand-1…17, none lazy — the
+islands ship no images); provenance greps (`colorlib`/`webmag`,
+contents + filenames) **no matches**, source-name count 0 in
+export/CSS/filenames.
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Newsstand — Magazine &amp; Blog Template`; meta description names the
+Astro stack; `&amp;` ×2 (title + description — the font URL's
+`&family=` ships raw), `&#39;` ×2 (the two "TypeScript's Strict Mode"
+widget rows), `&#x27;` ×0, `&quot;` ×12 (2 island `opts` JSON blocks ×
+6 quotes); `<html lang="en">`; `id="main"` ×1; landmarks header ×1 /
+main ×1 / footer ×1 / nav ×2 (header island + footer links — the
+drawer's nav unmounts) / section ×3 / article ×20 (12 cards + 8 Most
+Read rows) / aside ×2, **h1 ×0** / h2 ×6 / h3 ×23 (12 card titles + 8
+widget rows + 3 footer headings) / h4–h6 ×0, button ×3 (aside toggle +
+search toggle + newsletter submit) / input ×1 / form ×1 / img ×21
+(`alt="` ×21) / `<svg` ×8 (5 static brand marks without `xmlns` + 3
+island lucide glyphs with `xmlns` → `xmlns` ×3) / `<path` ×11 /
+`<script` ×2 + `<style` ×1 (`astro-island …{display:contents}`) / 0
+`<script src>` / `<link` ×4 (2 preconnects + font + css) /
+`rel="preload"` ×0 (no island ships an img) / `loading="lazy"` ×0,
+`<ul` ×7 / `</li>` ×33 / raw `<li` ×37 (33 lis + 4 `<link>` tags) /
+`</p>` ×2 / `<p class` ×2 / bare `<p>` ×0; `localStorage` ×0 /
+`undefined` ×0; exactly TWO `<astro-island>` `client="load"` ×2
+`props="{}"` ×2 `component-export="Navbar"` ×1 +
+`component-export="NewsletterForm"` ×1 (**`default` ×0** — named
+exports) `{&quot;name&quot;:&quot;Navbar` /
+`{&quot;name&quot;:&quot;NewsletterForm` ×1 each,
+`<!--astro:end-->` ×2, collapsed SSR state (`Open search` ×1 /
+`Close search` ×0, `Open menu` ×1 / `Close menu` ×0,
+`aria-expanded="false"` ×2 / `"true"` ×0, `aria-controls="nav-aside"`
+×1, `role="search"` / `role="dialog"` / `aria-modal` / "Menu drawer" /
+"Enter Your Search ..." ×0, `role="status"` / "Thanks for
+subscribing!" / `aria-invalid` ×0, `aria-label="Main"` ×1, 0
+`aria-current`); the exact **17-entry aria-label profile** in document
+order (Main, Open menu, Open search, Recent posts, Most Read, Featured
+posts, Featured posts with sidebar, Sidebar, Footer, Footer links,
+Subscribe, Social links, Facebook, X, Pinterest, YouTube, TikTok);
+anchors `{#main: 1, #: 55, fonts.googleapis.com: 2, fonts.gstatic.com:
+1, font css2 URL: 1, stylesheet: 1, componentdock: 1}` = 63 total;
+21 unique refs in document order (recent-1…6 800×500 → widget-13…16
+150×100 → grey-7/8 1200×675 → featured-9…12 800×500 → widget-13…16
+again → ad-17 300×250), no other image host; fonts `Nunito` ×2 +
+`Nunito+Sans` ×1 in the one stylesheet href; built CSS **20,095 B**
+carries `--color-brand:#ff8700` (×2) + `--color-brand-dark`,
+`--color-cat-1` ×4, `--color-ink/body/muted/line/grey`, `--font-sans`
+
+- `--font-heading` + `Nunito Sans` (assembled `Inter` ×0, `#6366f1`
+  ×0, `#4f46e5` ×0), `scroll-behavior` ×1, `::selection` ×1,
+  `:where(.dark` ×0 (no `@source packages/ui` — `cn` only), assembled
+  `animate-` ×0.
+
+**Needle corrections during development (not weakened — re-measured
+against the real export):** bare `74` appears 5× (asset hashes), so the
+JavaScript count asserts `>74<`; `January 21, 2018` = 2 (widget rows
+carry no date — only the recent + featured cards); a post title appears
+4× (recent + grey band × img alt + title link).
+
+**Commits pushed (origin/main):** `fbb6436` claim (both Webmag rows
+`[~]`) → `5d81c74` spec (8-item checklist) → `ba779b8` feat (31 files
+incl. `package-lock.json`) → bookkeeping (TEMPLATES two rows `[x]`,
+README status total 2928 · done 579 · wip 0 · todo 2349, spec
+checklist 8/8, PIPELINE iteration 247 + this gates section).
+
+**Top-3 backlog after this run:** 1. Wordify → `typeface` (297 — ONE
+row), 2. Wordsmith → `parchment` (298 — ONE row), 3. World → `atlas`
+(299 + 540 + 2305 — THREE rows). Open decisions unchanged: Astro demo deploy
+target undecided; `AGENTS.md` still blocked by the runtime — rules live
+in README/docs.
 
 ## Last gates (measured 2027-01-02, iteration 246 — `apps/newsline`)
 
