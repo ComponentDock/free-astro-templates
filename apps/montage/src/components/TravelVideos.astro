@@ -1,0 +1,76 @@
+---
+/**
+ * Travel videos section (reference `.travel-videos-area`): section heading,
+ * one featured card with a play overlay, and horizontal post rows.
+ * Static `.astro` — zero JS.
+ */
+import {
+  cardImage,
+  playLabel,
+  rowImage,
+  travelFeatured,
+  travelHeading,
+  travelRows,
+  travelSectionLabel,
+} from '../data'
+import PostMeta from './PostMeta.astro'
+---
+
+<section aria-label={travelSectionLabel} class="bg-white">
+  <div class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+    <h2 class="mb-6 inline-block border-b-2 border-brand pb-1 font-display text-2xl font-bold uppercase tracking-wide">
+      {travelHeading}
+    </h2>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <article class="relative overflow-hidden">
+        <img
+          src={cardImage(travelFeatured, 700, 420)}
+          alt={travelFeatured.title}
+          class="h-[280px] w-full object-cover sm:h-[380px]"
+        />
+        <a
+          href="#"
+          aria-label={playLabel(travelFeatured.title)}
+          class="absolute inset-0 flex items-center justify-center"
+        >
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/40 text-white backdrop-blur-sm transition-colors hover:bg-brand">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="ml-0.5 h-6 w-6">
+              <polygon points="6 3 20 12 6 21 6 3"></polygon>
+            </svg>
+          </span>
+        </a>
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+          <h3 class="font-display text-xl font-bold text-white">
+            <a href="#" class="transition-colors hover:text-brand">
+              {travelFeatured.title}
+            </a>
+          </h3>
+          <div class="mt-2">
+            <PostMeta meta={travelFeatured.meta} onImage />
+          </div>
+        </div>
+      </article>
+      <ul class="flex flex-col justify-between gap-4">
+        {travelRows.map((row) => (
+          <li>
+            <article class="flex gap-4">
+              <a href="#" class="shrink-0">
+                <img src={rowImage(row)} alt={row.title} class="h-[90px] w-[120px] object-cover" />
+              </a>
+              <div>
+                <h3 class="font-display text-base font-bold leading-snug text-ink">
+                  <a href="#" class="transition-colors hover:text-brand">
+                    {row.title}
+                  </a>
+                </h3>
+                <div class="mt-1.5">
+                  <PostMeta meta={row.meta} />
+                </div>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

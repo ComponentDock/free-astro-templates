@@ -1,0 +1,59 @@
+---
+/**
+ * Dark footer (reference `footer.footer-area`): widget columns (Useful
+ * Links / About Us / Video Categories), social links, a copyright bar and
+ * the Component Dock credit line. Static `.astro` — zero JS.
+ */
+import { footerColumns, footerCopyright, footerLabel, socialLabel, socialLinks } from '../data'
+import SocialIcon from './SocialIcon.astro'
+
+const year = new Date().getFullYear()
+---
+
+<footer aria-label={footerLabel} class="bg-footer">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-3">
+      {footerColumns.map((column) => (
+        <div>
+          <h2 class="mb-5 font-display text-lg font-bold text-white">{column.title}</h2>
+          {column.links && (
+            <ul class="flex flex-col gap-2">
+              {column.links.map((link) => (
+                <li>
+                  <a href="#" class="text-sm text-body transition-colors hover:text-brand">
+                    {link}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {column.text && <p class="text-sm leading-relaxed text-body">{column.text}</p>}
+        </div>
+      ))}
+    </div>
+    <div class="mt-10 flex flex-col items-start justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+      <ul aria-label={socialLabel} class="flex gap-4">
+        {socialLinks.map((social) => (
+          <li>
+            <a
+              href={social.href}
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center border border-white/20 text-white transition-colors hover:border-brand hover:bg-brand"
+            >
+              <SocialIcon name={social.name} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="text-xs text-body">
+        Copyright © {year} {footerCopyright}
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

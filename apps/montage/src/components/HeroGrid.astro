@@ -1,0 +1,81 @@
+---
+/**
+ * Masonry-style featured hero grid (reference `.hero-area`): one large card
+ * on the left with a play overlay, three split cards on the right, all on
+ * the light #EDF1F4 background. Static `.astro` — zero JS.
+ */
+import { defaultMeta, featuredTag, heroCards, heroImage, playLabel } from '../data'
+import PostMeta from './PostMeta.astro'
+
+const featured = heroCards[0]!
+const rest = heroCards.slice(1)
+---
+
+<section aria-label="Featured videos" class="bg-mist">
+  <div class="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 py-6 sm:px-6 lg:flex-row lg:px-8">
+    <article class="relative w-full overflow-hidden lg:w-1/2">
+      <img
+        src={heroImage(featured)}
+        alt={featured.title}
+        class="h-[320px] w-full object-cover sm:h-[440px] lg:h-[700px]"
+      />
+      <a
+        href="#"
+        aria-label={playLabel(featured.title)}
+        class="absolute inset-0 flex items-center justify-center"
+      >
+        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/40 text-white backdrop-blur-sm transition-colors hover:bg-brand">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="ml-1 h-7 w-7">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          </svg>
+        </span>
+      </a>
+      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+        <p class="mb-2 inline-block bg-brand px-2 py-1 font-display text-xs font-bold uppercase tracking-widest text-white">
+          {featuredTag}
+        </p>
+        <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+          <a href="#" class="transition-colors hover:text-brand">
+            {featured.title}
+          </a>
+        </h2>
+        <div class="mt-3">
+          <PostMeta meta={defaultMeta} onImage />
+        </div>
+      </div>
+    </article>
+    <div class="flex w-full flex-col gap-1.5 lg:w-1/2">
+      {rest.map((card) => (
+        <article class="relative flex-1 overflow-hidden">
+          <img src={heroImage(card)} alt={card.title} class="h-full w-full object-cover" />
+          <a
+            href="#"
+            aria-label={playLabel(card.title)}
+            class="absolute inset-0 flex items-center justify-center"
+          >
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/40 text-white backdrop-blur-sm transition-colors hover:bg-brand">
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                class="ml-0.5 h-5 w-5"
+              >
+                <polygon points="6 3 20 12 6 21 6 3" />
+              </svg>
+            </span>
+          </a>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+            <p class="mb-1 inline-block bg-brand px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-widest text-white">
+              {featuredTag}
+            </p>
+            <h3 class="font-display text-base font-bold text-white sm:text-lg">
+              <a href="#" class="transition-colors hover:text-brand">
+                {card.title}
+              </a>
+            </h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

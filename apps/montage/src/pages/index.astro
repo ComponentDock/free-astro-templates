@@ -1,0 +1,57 @@
+---
+/**
+ * Page shell — Montserrat via Google Fonts, the static document title and
+ * the single-page composition. Exactly TWO React islands ship, both
+ * `client:load`: the Navbar (dropdown / mobile-menu / search state) and
+ * VideoTabs (tab selection + card rotation). Header, hero grid, travel
+ * videos, small videos, ad banner and footer are static `.astro` with
+ * zero JS.
+ */
+import '../styles/global.css'
+import Navbar from '../components/Navbar'
+import VideoTabs from '../components/VideoTabs'
+import Header from '../components/Header.astro'
+import HeroGrid from '../components/HeroGrid.astro'
+import TravelVideos from '../components/TravelVideos.astro'
+import SmallVideos from '../components/SmallVideos.astro'
+import AdBanner from '../components/AdBanner.astro'
+import Footer from '../components/Footer.astro'
+import { documentTitle, skipLabel, siteDescription } from '../data'
+
+const title = documentTitle
+const description = siteDescription
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white font-display text-ink">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+    >
+      {skipLabel}
+    </a>
+    <Header />
+    <Navbar client:load />
+    <main id="main">
+      <HeroGrid />
+      <VideoTabs client:load />
+      <TravelVideos />
+      <SmallVideos />
+      <AdBanner />
+    </main>
+    <Footer />
+  </body>
+</html>
