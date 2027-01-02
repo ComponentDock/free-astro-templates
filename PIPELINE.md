@@ -125,14 +125,15 @@
   `apps/clamor`; iteration 241 = `apps/fable`; iteration 242 =
   `apps/miscellany`; iteration 243 = `apps/aperture`; iteration 244 =
   `apps/scribble`; iteration 245 = `apps/montage`; iteration 246 =
-  `apps/newsline`; iteration 247 = `apps/newsstand`.
-- **Current template:** `apps/newsstand` — DONE and marked `[x]` in
-  TEMPLATES.md (Webmag — TWO rows, lines 296 + 2304, ROW-MULTI ×2,
-  demo `componentdock-demo-newsstand.surge.sh`, both flipped together).
-- **Next up (first `- [ ]`s):** 1. **Wordify** →
-  `typeface` (componentdock-demo-typeface.surge.sh; line 297 — ONE row), 2. **Wordsmith** → `parchment`
-  (componentdock-demo-parchment.surge.sh; line 298 — ONE row), 3. **World** →
-  `atlas` (componentdock-demo-atlas.surge.sh; lines 299 + 540 + 2305 — ROW-MULTI ×3)
+  `apps/newsline`; iteration 247 = `apps/newsstand`; iteration 248 =
+  `apps/typeface`.
+- **Current template:** `apps/typeface` — DONE and marked `[x]` in
+  TEMPLATES.md (Wordify — ONE row, line 297, ROW-SINGLE,
+  demo `componentdock-demo-typeface.surge.sh`).
+- **Next up (first `- [ ]`s):** 1. **Wordsmith** →
+  `parchment` (componentdock-demo-parchment.surge.sh; line 298 — ONE row), 2. **World** →
+  `atlas` (componentdock-demo-atlas.surge.sh; lines 299 + 540 + 2305 — ROW-MULTI ×3), 3. **Yummy** →
+  `zesty` (componentdock-demo-zesty.surge.sh; lines 300 + 1579 + 2564 — ROW-MULTI ×3)
   — duplicate-safe: group by demo URL, never by name or source alone.
 - **Rule:** every run ends with a clean tree and `HEAD == origin/main`.
 - **Year-needle rule (learned iteration 236):** any build-output
@@ -140,6 +141,178 @@
   `new Date().getFullYear()` at test time when the app resolves the
   year at build time — a hardcoded year breaks the gate at every
   midnight rollover (43 suites failed that way on 2027-01-01).
+
+## Last gates (measured 2027-01-02, iteration 248 — `apps/typeface`)
+
+Single `npm run gate` (`check && lint && build && test`) run as a
+background process with stdout captured to
+`~/.hermes/cache/scratch/gate248.log`, **GATE_EXIT=0**, **14:31:21 →
+15:41:23 = 70.0 min** on the final formatted tree, **ONE green attempt**
+— no gate step failed (Prettier `--write apps/typeface`, the scoped
+re-runs, the provenance greps, the scratch census and the
+test-file-absent byte-diff all ran BEFORE the gate; the only post-gate
+edits are markdown — TEMPLATES/README/spec checklist/this file — and no
+gate step reads them).
+
+- `npm run check` (astro check across **249** app workspaces): **exit
+  0** — the chain reached `lint`; **249 `Result (...)` blocks**, every
+  one 0 errors / 0 warnings / 0 hints (**0** `- N errors/warnings/hints`
+  lines; typeface scope: `Result (20 files): 0 errors / 0 warnings /
+0 hints` at 15:11:13).
+- `npx eslint .`: **exit 0** (chain reached `build`; no diagnostics in
+  the log).
+- `npm run build`: exit 0, **249 apps built** (249 `page(s) built`
+  lines); typeface `dist/index.html` **48,605 B** md5
+  `446fa71f52d4c949943090c9095618a6`, CSS `index.XLWCO5X4.css`
+  **21,695 B** md5 `746caf03e3d3f47f9fb18756c13825cc` — byte-identical
+  across the pre-test census build, the test-file-present rebuild, the
+  post-Prettier rebuild and the gate build (no Tailwind self-trap: the
+  test file adds zero candidates — `Inter` ×0, `position:static` ×2
+  both before and after).
+- `npx vitest run`: **1102 files, 5790/5790 passed**, coverage
+  **100%** — 13485/13485 stmts, 5329/5329 branches, 5384/5384 funcs,
+  12447/12447 lines, 1 empty file skipped; typeface scoped
+  (`npx vitest run apps/typeface --coverage.include='apps/typeface/src/**'`):
+  **5 files, 36/36 tests** (data 15 + Header 5 + HeroSlider 5 +
+  Pagination 4 + build-output 7), **5 files fully covered, "No files
+  with missing coverage"** — 99/99 stmts, 24/24 branches, 32/32 funcs,
+  92/92 lines.
+- Extras: openspec **249 passed / 0 failed** · `prettier --check
+apps/typeface openspec/specs/template-typeface` clean · provenance
+  greps (`colorlib` + `wordify`, contents + filenames under
+  `apps/typeface`) **exit 1 = no matches** · TDD red first: **4 test
+  files failed** (3 unresolved island imports + 1 data.test import
+  typo), then green · `npm run readme:status` → total 2928 · done 580 ·
+  wip 0 · todo 2348 · `git status --short` clean, `HEAD == origin/main`.
+
+**Template (iteration 248):** `apps/typeface` ← ColorLib "Wordify"
+(TEMPLATES row line **297 — ONE copy**, ROW-SINGLE, one demo URL
+`componentdock-demo-typeface.surge.sh`) ← React reference
+`free-react-templates/apps/typeface`. Spec-first:
+`openspec/specs/template-typeface/spec.md` committed alone (`3813531`,
+**10 requirements / 15 scenarios / 8-item checklist**; `npx openspec
+validate --specs` = **249 passed / 0 failed**), checklist 8/8 after the
+green gate. TDD red: `npx vitest run apps/typeface
+--coverage.enabled=false` → **4 test files failed** (Header /
+HeroSlider / Pagination unresolved imports + `nextSlideLabel` missing
+from the data.test import list), then green (4 files, 26), 36/36 with
+the build-output test. Port: minimal blog one-pager on the framed white
+sheet (20px `bg-page p-5` body + `border border-card-border border-t-0
+bg-white` 1250px sheet over the `#ccc` page) — static **`TopBar.astro`**
+(`bg-brand px-4 py-2.5`: 4 simple-icons brand marks at `text-white/50`
+
+- `role="search"` form with the dark-purple `#510bc4` input
+  "Type keyword to search...", focus `#3d0894`), static
+  **`BlogGrid.astro`** (`aria-label="Latest posts"`, h2 + 8 cards
+  `md:grid-cols-2`: 600×400 img + `border border-card-border border-t-0`
+  body with hover dim `group-hover:opacity-70` + `-translate-y-px` +
+  `shadow-[0_3px_50px_-2px_rgba(0,0,0,.2)]`, meta + 18px title + excerpt,
+  mounting the Pagination island), static **`Sidebar.astro`** (search
+  input `bg-input` "Type a keyword and hit enter" → bio card with the
+  avatar popping `-top-14` over the border, "David Craig", rounded
+  `Read my bio`, 4 socials → Popular Posts 3 rows → Categories Food 12 /
+  Travel 22 / Lifestyle 37 / Business 42 / Adventure 14 with dotted
+  `border-[#dee2e6]` separators and `text-[#ccc]` counts → Tags 6
+  dotted-underline pills), static **`Footer.astro`** (`bg-footer
+#262626`: About Us image+copy+Read More / Latest Post 3 rows /
+  Quick Links 5 / Social 5 icon links, `Copyright © <build-time-year>
+All Rights Reserved | Made with ♥ by Typeface` over the `border-white/10`
+  bar → the "More templates at Component Dock" credit →
+  `https://www.componentdock.com/`), plus static twins **`PostMeta.astro`**
+  / **`SocialIcon.astro`** — and **exactly THREE React islands, all
+  `client:load`: `Header`** (the logo block + nav in one island because
+  the hamburger lives in the logo and the panel in the nav: 90px/40px
+  Josefin Sans `h1` wordmark link, hamburger `aria-controls="site-nav"`
+  `aria-expanded` ⇄ `Open navigation menu`/`Close navigation menu` with the
+  `X`/`Menu` swap, uppercase nav Home (`aria-current="page"`) / Business /
+  Travel / Categories / About / Contact with two click dropdowns
+  (`aria-haspopup`, `aria-expanded` ⇄, `group-hover:block` submenu +
+  `hover:bg-brand hover:text-white` items) and the `bg-line` mobile
+  collapse that stacks every link + child while open), **`HeroSlider`**
+  (3 slides `h-[500px]`, 30% `bg-black/30` overlay → 40% on group hover,
+  purple badge + white meta/headline/excerpt capped `md:max-w-[50%]`,
+  hover-revealed `opacity-0 group-hover:opacity-100` prev/next chevrons
+  wrapping, 3 dots `aria-current="true"` on the active, 5000 ms autoplay
+  wrapping, timer cleared on unmount) and **`Pagination`** (`‹ 1–5 ›`
+  `h-10 w-10` circles, active `border-brand bg-brand text-white`,
+  clamped `goTo`) with the island-only twin **`PostMeta.tsx`** (the hero
+  renders the same meta row the static cards render). Tokens `@theme`:
+  brand `#6610f2`, brand-hover `#8540f5`, brand-dark `#510bc4`,
+  brand-darker `#3d0894`, footer `#262626`, card-border `#efefef`, line
+  `#e6e6e6`, input `#f7f7f7`, ink `#000`, body `#6c757d`, muted
+  `#b3b3b3`, page `#ccc`; `--font-heading` Josefin Sans + `--font-body`
+  Inconsolata (300/18px/1.9); ONE Google Fonts link
+  (`Inconsolata:wght@300;400` + `Josefin+Sans:wght@400;600;700`); 28
+  picsum refs = 26 `<img>` + 2 island `rel="preload" as="image"` (hero
+  slide + hero avatar), **13 unique seeds** typeface-1…13 (only slide 1
+  SSRs); provenance greps (`colorlib`/`wordify`, contents + filenames)
+  **no matches**, source-name count 0 in export/CSS/filenames.
+
+**Build-output facts (asserted vs. the real `dist/`):** title
+`Typeface — Minimal Blog Template`; meta description names the Astro
+stack; `&amp;` ×0 / `&#39;` ×0 / `&#x27;` ×0 (no apostrophe or
+ampersand in the copy; the font URL's `&family=` ships raw),
+`&quot;` ×18 (3 island `opts` JSON blocks × 6 quotes); `<html
+lang="en">`; `id="main"` ×1; landmarks header ×1 / main ×1 / footer ×1 /
+nav ×2 (header island + pagination) / section ×9 (grid + 3 sidebar +
+4 footer + hero island) / article ×8 / aside ×1, **h1 ×1** (island
+logo) / h2 ×2 (Latest Posts + bio name) / h3 ×16 / h4–h6 ×0, button
+×15 (hero 5 + pagination 7 + header island 3) / form ×1 / input ×2 /
+img ×26 (`alt="` ×26) / `<svg` ×31 (13 brand marks without `xmlns` +
+18 lucide glyphs with `xmlns` → `xmlns` ×18) / `<path` ×33 /
+`<circle` ×2 (the two Search glyphs) / `<script` ×2 + `<style` ×1
+(`astro-island …{display:contents}`) / 0 `<script src` / `<link` ×6
+(2 preconnects + font + css + 2 island image preloads) /
+`rel="preload"` ×2 / `loading="lazy"` ×0, `<ul` ×12 / `</li>` ×58 /
+raw `<li` ×64 (58 lis + 6 `<link>` tags) / `</p>` ×12 / `<p class`
+×11 / bare `<p>` ×1 (the footer copyright paragraph, verbatim);
+`localStorage` ×0 / `undefined` ×0; exactly THREE `<astro-island>`
+`client="load"` ×3 `props="{}"` ×3 `component-export="Header"` ×1 +
+`"HeroSlider"` ×1 + `"Pagination"` ×1 (**`default` ×0**) — bare
+`component-export` ×5 (3 attributes + 2 backtick uses inside Astro's
+inline loader script) — `{&quot;name&quot;:&quot;Header` /
+`HeroSlider` / `Pagination` ×1 each, `<!--astro:end-->` ×3, collapsed
+SSR state (`aria-expanded="false"` ×3 / `"true"` ×0 — hamburger + both
+dropdowns, `aria-haspopup` ×2, `Open navigation menu` ×1 / close ×0,
+`aria-controls="site-nav"` ×1, `aria-current` ×3 = `page` ×2 (Home +
+page 1) + `true` ×1 (active hero dot), `role="dialog"` / `aria-modal` /
+`role="status"` / `role="alert"` / `aria-invalid` ×0, "Go to slide " ×3,
+`role="search"` ×1); copy `Typeface` ×5, `Latest Posts` ×1, `Popular
+Posts` ×2, `About Us` ×3, `Latest Post` ×3, `Mira Cole` ×9, `March 15,
+2018` ×15, post title ×15, `>12<`…`>14<` ×1 each, `>Food<` ×4 (hero
+badge + dropdown child + sidebar category + tag), `href="#"` ×60, `©` ×1
+/ `&copy;` ×0, `Made with ♥ by Typeface` ×1; anchors `{#main: 1, #: 60,
+fonts.googleapis.com: 2, fonts.gstatic.com: 1, font css2 URL: 1,
+/_astro/index.XLWCO5X4.css: 1, picsum: 2, componentdock: 1}` = 69;
+the exact **40-entry aria-label profile** in document order (top-bar
+Twitter/Facebook/Instagram/YouTube → Search the site ×2 (form + input)
+→ Open navigation menu → Main navigation → Featured posts →
+Previous/Next slide → Go to slide 1/2/3 → Latest posts → Page navigation
+→ Previous page → Page 1…5 → Next page → Search the blog → bio
+Facebook/Twitter/Instagram/YouTube → Popular Posts → Categories → Tags →
+About Us → Latest Post → Quick Links → Social → footer
+Twitter/Facebook/Instagram/Vimeo/YouTube); 26 unique-src picsum refs in
+document order (hero 1600×900 → hero avatar 60/60 → 8 cards 600×400
+alternating with avatars → bio 200×200 → popular 120×120 ×3 → footer
+about 400×260 → footer thumbs 120×120 ×3), 13 unique seeds; fonts
+`Inconsolata` + `Josefin+Sans` in the one stylesheet href; built CSS
+**21,695 B** carries `--color-brand:#6610f2` + `--color-brand-hover` /
+`-dark` / `-darker`, `--color-footer`, `--color-card-border`,
+`--color-page`, `--font-heading:` + `Josefin Sans`, `--font-body:` +
+`Inconsolata` (assembled `Inter` ×0, `#6366f1` ×0, `#4f46e5` ×0),
+`scroll-behavior` ×1, `::selection` ×1, `:where(.dark` ×0 (no
+`@source packages/ui` — `cn` only).
+
+**Commits pushed (origin/main):** `1177b0f` claim (Wordify row `[~]`)
+→ `3813531` spec (8-item checklist) → feat (app + `package-lock.json`)
+→ bookkeeping (TEMPLATES line 297 `[x]`, README status, spec checklist
+8/8, PIPELINE iteration 248 + this gates section).
+
+**Top-3 backlog after this run:** 1. Wordsmith → `parchment` (298 —
+ONE row), 2. World → `atlas` (299 + 540 + 2305 — THREE rows), 3.
+Yummy → `zesty` (300 + 1579 + 2564 — THREE rows). Open decisions
+unchanged: Astro demo deploy target undecided; `AGENTS.md` still blocked
+by the runtime — rules live in README/docs.
 
 ## Last gates (measured 2027-01-02, iteration 247 — `apps/newsstand`)
 

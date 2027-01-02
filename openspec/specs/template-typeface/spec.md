@@ -357,23 +357,23 @@ credit line, the recreation SHALL credit Component Dock
 
 ## Verification checklist
 
-- [ ] `npm run spec:validate` passes for
+- [x] `npm run spec:validate` passes for
       `openspec/specs/template-typeface`
-- [ ] `npx astro check` clean inside `apps/typeface`
-- [ ] `npx eslint .` reports 0 errors
-- [ ] `npx vitest run` all green with 100% lines/functions/branches/
+- [x] `npx astro check` clean inside `apps/typeface`
+- [x] `npx eslint .` reports 0 errors
+- [x] `npx vitest run` all green with 100% lines/functions/branches/
       statements (islands + data instrumented; `.astro` files excluded
       per docs/verification.md)
-- [ ] Build-output test asserts the exported HTML: section order,
+- [x] Build-output test asserts the exported HTML: section order,
       landmarks, exactly three `<astro-island client="load">` mounts
       (Header, HeroSlider, Pagination), collapsed nav/dropdown SSR
       state, picsum images, Google Fonts link, Component Dock footer
       link
-- [ ] `npm run build` succeeds and produces `apps/typeface/dist/`
-- [ ] Section order matches the reference 1:1: purple top bar → giant
+- [x] `npm run build` succeeds and produces `apps/typeface/dist/`
+- [x] Section order matches the reference 1:1: purple top bar → giant
       centered logo → uppercase nav → hero slider → Latest Posts +
       pagination → sidebar → dark footer
-- [ ] Brand purple `#6610f2` + dark purple `#510bc4`/`#3d0894` and the
+- [x] Brand purple `#6610f2` + dark purple `#510bc4`/`#3d0894` and the
       `#262626` footer in `@theme`; Josefin Sans + Inconsolata loaded
       via ONE Google Fonts link; body frame (20px padding + 1px
       `#efefef` border, no top border) reproduced on the `#ccc` page
