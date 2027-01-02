@@ -1,0 +1,82 @@
+---
+/**
+ * Deep navy footer — no background of its own, the #111860 page background
+ * shows through: About column, newsletter column (mounting the
+ * `NewsletterForm` island — the only client JS in the footer), social
+ * icons, copyright bar, and the marketplace credit line.
+ */
+import SocialIcon from './SocialIcon.astro'
+import { NewsletterForm } from './NewsletterForm'
+import {
+  copyrightDivider,
+  copyrightText,
+  footerAboutHeading,
+  footerAboutParagraphs,
+  footerCredit,
+  newsletterBlurb,
+  newsletterHeading,
+  socialLabels,
+} from '../data'
+
+const footerSocials = ['facebook', 'twitter', 'instagram', 'pinterest', 'google'] as const
+---
+
+<footer class="px-4 pt-16 pb-16 text-white/50 md:pt-32 md:pb-32">
+  <div class="mx-auto max-w-[1170px]">
+    <div class="grid gap-14 md:grid-cols-2 md:gap-10">
+      <section aria-label={footerAboutHeading}>
+        <h4 class="relative mb-10 pb-6 text-sm font-bold tracking-[.25rem] text-white uppercase">
+          {footerAboutHeading}
+          <span
+            aria-hidden="true"
+            class="absolute bottom-0 left-0 h-px w-[120px] bg-white/10"
+          ></span>
+        </h4>
+        {footerAboutParagraphs.map((paragraph) => (
+          <p class="mb-4 text-[1.5rem] leading-relaxed">{paragraph}</p>
+        ))}
+      </section>
+
+      <section aria-label={newsletterHeading}>
+        <h4 class="relative mb-10 pb-6 text-sm font-bold tracking-[.25rem] text-white uppercase">
+          {newsletterHeading}
+          <span
+            aria-hidden="true"
+            class="absolute bottom-0 left-0 h-px w-[120px] bg-white/10"
+          ></span>
+        </h4>
+        <p class="mb-8 text-[1.5rem] leading-relaxed">{newsletterBlurb}</p>
+        <NewsletterForm client:load />
+      </section>
+    </div>
+
+    <div class="mt-16 flex flex-col items-center justify-between gap-8 border-t border-white/10 pt-8 md:flex-row">
+      <p class="text-center text-[1.4rem]">
+        <span>{copyrightText}</span>
+        <span aria-hidden="true" class="mx-3 text-white/10">
+          {copyrightDivider}
+        </span>
+        <span>{footerCredit}</span>
+      </p>
+      <ul class="flex items-center gap-6">
+        {footerSocials.map((name) => (
+          <li>
+            <a
+              href="#"
+              aria-label={socialLabels[name]}
+              class="text-white transition-colors hover:text-white/70"
+            >
+              <SocialIcon name={name} className="h-7 w-7" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl px-4 pt-6 text-center text-xs opacity-70">
+    More templates at
+    <a href="https://www.componentdock.com/" class="underline underline-offset-4">
+      Component Dock
+    </a>
+  </div>
+</footer>

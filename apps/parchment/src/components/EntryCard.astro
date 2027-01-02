@@ -1,0 +1,42 @@
+---
+/**
+ * White centered post card (reference `article.item-entry`): cover
+ * thumbnail with hover scale, indigo uppercase category link, serif title,
+ * and the date pinned near the card bottom.
+ */
+import { imgUrl, type Entry } from '../data'
+
+interface Props {
+  entry: Entry
+}
+
+const { entry } = Astro.props
+---
+
+<article class="relative overflow-hidden bg-paper text-center shadow-[0_1px_3px_rgba(0,0,0,.12)]">
+  <a href="#" class="group block">
+    <div class="overflow-hidden">
+      <img
+        src={imgUrl(entry.seed, 600, 400)}
+        alt=""
+        class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    </div>
+    <div class="px-6 pt-6 pb-14">
+      <p class="mb-5">
+        <a
+          href="#"
+          class="text-sm font-bold tracking-[.25rem] text-link uppercase transition-colors hover:text-ink"
+        >
+          {entry.category}
+        </a>
+      </p>
+      <h2 class="font-heading text-2xl leading-snug text-ink transition-colors group-hover:text-ink/70">
+        {entry.title}
+      </h2>
+    </div>
+  </a>
+  <p class="absolute bottom-9 left-0 w-full text-[1.3rem] tracking-[.2rem] text-black/80 uppercase">
+    {entry.date}
+  </p>
+</article>

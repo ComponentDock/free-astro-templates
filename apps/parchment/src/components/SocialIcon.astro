@@ -1,0 +1,25 @@
+---
+/**
+ * Inline brand icon — lucide-react removed brand icons, so the social
+ * stacks render simple-icons / Font Awesome path data directly.
+ */
+import { socialIcons, type SocialName } from '../data'
+
+interface Props {
+  name: SocialName
+  className?: string
+}
+
+const { name, className = 'h-5 w-5' } = Astro.props
+const icon = socialIcons[name]
+---
+
+<svg
+  viewBox={icon.viewBox}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+>
+  <path d={icon.path}></path>
+</svg>

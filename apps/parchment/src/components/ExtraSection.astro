@@ -1,0 +1,98 @@
+---
+/**
+ * White "extra" section: Popular Posts (2-column grid), Categories, and
+ * Site Links columns. Each heading carries the double-rule treatment: a 1px
+ * full-width rule + a 90px × 2px navy bar. Fully static — zero JS.
+ */
+import {
+  categoriesHeading,
+  categoriesLinks,
+  imgUrl,
+  popularHeading,
+  popularLabel,
+  popularPosts,
+  siteLinks,
+  siteLinksHeading,
+} from '../data'
+
+const categories = categoriesLinks
+const links = siteLinks
+---
+
+<section aria-label={popularLabel} class="bg-paper pt-24 pb-24 md:pt-32 md:pb-32">
+  <div class="mx-auto max-w-[1170px] px-4">
+    <div class="grid gap-16 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-7">
+        <h3 class="relative mb-12 pt-6 text-sm font-bold tracking-[.25rem] text-ink uppercase">
+          <span aria-hidden="true" class="absolute top-0 left-0 h-px w-full bg-black/10"></span>
+          <span aria-hidden="true" class="absolute top-0 left-0 h-[2px] w-[90px] bg-brand"></span>
+          {popularHeading}
+        </h3>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
+          {popularPosts.map((post) => (
+            <article class="flex gap-4 text-left">
+              <a href="#" class="shrink-0">
+                <img src={imgUrl(post.seed, 200, 200)} alt="" class="h-20 w-20 object-cover" />
+              </a>
+              <div>
+                <h5 class="font-heading text-lg leading-snug text-ink transition-colors hover:text-ink/70">
+                  <a href="#">{post.title}</a>
+                </h5>
+                <p class="mt-1.5 text-[1.3rem] text-black/50">{post.meta}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="grid gap-16 sm:grid-cols-2">
+          <div>
+            <h3 class="relative mb-12 pt-6 text-sm font-bold tracking-[.25rem] text-ink uppercase">
+              <span aria-hidden="true" class="absolute top-0 left-0 h-px w-full bg-black/10"></span>
+              <span
+                aria-hidden="true"
+                class="absolute top-0 left-0 h-[2px] w-[90px] bg-brand"
+              ></span>
+              {categoriesHeading}
+            </h3>
+            <ul class="space-y-2.5">
+              {categories.map((name) => (
+                <li>
+                  <a
+                    href="#"
+                    class="text-[1.6rem] text-black/70 transition-colors hover:text-brand"
+                  >
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 class="relative mb-12 pt-6 text-sm font-bold tracking-[.25rem] text-ink uppercase">
+              <span aria-hidden="true" class="absolute top-0 left-0 h-px w-full bg-black/10"></span>
+              <span
+                aria-hidden="true"
+                class="absolute top-0 left-0 h-[2px] w-[90px] bg-brand"
+              ></span>
+              {siteLinksHeading}
+            </h3>
+            <ul class="space-y-2.5">
+              {links.map((name) => (
+                <li>
+                  <a
+                    href="#"
+                    class="text-[1.6rem] text-black/70 transition-colors hover:text-brand"
+                  >
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

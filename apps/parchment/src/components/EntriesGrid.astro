@@ -1,0 +1,21 @@
+---
+/**
+ * Light-gray content section: responsive 3/2/1-column grid of twelve post
+ * cards + centered pagination (the pagination is the page's only island in
+ * this section — active-page state needs client JS).
+ */
+import { entries, entriesLabel } from '../data'
+import EntryCard from './EntryCard.astro'
+import { Pagination } from './Pagination'
+---
+
+<section aria-label={entriesLabel} class="bg-section pt-16 pb-16 md:pt-24 md:pb-24">
+  <div class="mx-auto max-w-[1170px] px-4">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      {entries.map((entry) => (
+        <EntryCard entry={entry} />
+      ))}
+    </div>
+    <Pagination client:load />
+  </div>
+</section>
