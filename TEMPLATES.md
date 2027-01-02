@@ -296,7 +296,7 @@
 - [x] **Webmag** — [colorlib](https://colorlib.com/wp/template/webmag/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/webmag-free-template.jpg) · [react demo](https://componentdock-demo-newsstand.surge.sh)
 - [x] **Wordify** — [colorlib](https://colorlib.com/wp/template/wordify/) · [react demo](https://componentdock-demo-typeface.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wordify-free-template.jpg)
 - [x] **Wordsmith** — [colorlib](https://colorlib.com/wp/template/wordsmith/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/wordsmith-free-template.jpg) · [react demo](https://componentdock-demo-parchment.surge.sh)
-- [ ] **World** — [colorlib](https://colorlib.com/wp/template/world/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/world-free-template-1.jpg) · [react demo](https://componentdock-demo-atlas.surge.sh)
+- [~] **World** — [colorlib](https://colorlib.com/wp/template/world/) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/world-free-template-1.jpg) · [react demo](https://componentdock-demo-atlas.surge.sh)
 - [ ] **Yummy** — [colorlib](https://colorlib.com/wp/template/yummy/) · [react demo](https://componentdock-demo-zesty.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yummy-minimal-food-blog-website-template.jpg)
 - [ ] **Yummy 2** — [colorlib](https://colorlib.com/wp/template/yummy-2/) · [react demo](https://componentdock-demo-umami.surge.sh) · ![preview](https://colorlib.com/wp/wp-content/uploads/sites/2/yummy-free-template.jpg)
 
